@@ -25,7 +25,9 @@ To see what a simulated reader might take away from the article, run:
 uv run --env-file .env brainlint check article.md --reader-summary
 ```
 
-The standalone view shows up to two takeaways drawn from extracted explanations, with
+When the extraction identifies a sequence of instructions, the view shows the steps in source
+order and a stated purpose when supported. The JSON outcome includes their text and locators
+in `instructions` and `purpose`. The standalone view shows up to two takeaways drawn from extracted explanations, with
 source lines. It compares each reader’s starting knowledge with their final modeled
 knowledge, distinguishes introductions from worked examples, and lists questions still
 open after the final sentence. It also shows previously familiar concepts used in the

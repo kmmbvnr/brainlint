@@ -176,3 +176,58 @@ def test_learning_lists_labels_and_keeps_teaching_context(lang, name, pronoun, s
     assert ("line 1" if lang == "en" else "стр. 1") in learning
     assert all(item["source"] == item["explanation"] == sentence for item in model["learned"])
     assert len(model["learned"]) == 2
+
+
+@pytest.mark.parametrize(
+    ("lang", "actions", "reason", "header"),
+    [
+        (
+            "en",
+            ["Mark the current water level.", "Read the mark after one minute."],
+            "This helps you spot a slow leak.",
+            "What to do",
+        ),
+        (
+            "ru",
+            ["Отметьте уровень воды.", "Сверьте уровень с отметкой через минуту."],
+            "Так можно заметить медленную утечку.",
+            "Что сделать",
+        ),
+    ],
+)
+def test_procedure_preserves_steps_and_stated_purpose(lang, actions, reason, header, monkeypatch):
+    monkeypatch.setenv("COLUMNS", "48")
+    rows = [(s, {"role": "instruction"}) for s in actions]
+    rows.append((reason, {"role": "motivation", "claims": [reason]}))
+    result = evaluate(rows, overrides={"lang": lang})
+    (model,) = json.loads(format_json([result]))["texts"][0]["summary"]["reader_outcomes"]
+    assert [(a["text"], a["line"]) for a in model["instructions"]] == list(
+        zip(actions, [1, 3], strict=True)
+    )
+    assert model["purpose"] == [{"text": reason, "source": reason, "sentence": "s3", "line": 5}]
+    out = format_reader_summary([result])
+    assert header in out and max(map(len, out.splitlines())) <= 48
+    assert all(s in " ".join(out.split()) for s in [*actions, reason])
+
+
+def test_descriptive_passage_preserves_explanation_and_open_question():
+    result = evaluate(
+        [
+            (
+                "Why do bands form?",
+                {
+                    "role": "open_question",
+                    "questions_opened": [{"id": "q", "text": "Why do bands form?"}],
+                },
+            ),
+            (
+                "Minerals settle in layers.",
+                {"role": "mechanism", "claims": ["Minerals settle in layers."]},
+            ),
+            ("See the chart:", {"role": "instruction"}),
+        ]
+    )
+    (model,) = result.analysis.reader_outcomes
+    assert not model["instructions"] and not model["purpose"]
+    assert model["takeaways"][0]["text"] == "Minerals settle in layers."
+    assert model["open_questions"][0]["text"] == "Why do bands form?"

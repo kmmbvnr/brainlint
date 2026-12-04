@@ -177,6 +177,8 @@ def format_reader_summary(results: list[LintResult]) -> str:
         ]
         lines.append(("Читатели: " if ru else "Readers: ") + ", ".join(audience))
         sections = [
+            ("instructions", "What to do", "Что сделать"),
+            ("purpose", "Stated purpose", "Для чего это нужно"),
             ("takeaways", "What the text explains", "Что объясняет текст"),
             ("learned", "Modeled learning", "Что читатель мог усвоить"),
             ("prior", "Already familiar", "Уже знакомо"),
@@ -195,6 +197,8 @@ def format_reader_summary(results: list[LintResult]) -> str:
                         continue
                     prefix = ""
                     if key == "learned":
+                        if item.get("example_use_only"):
+                            continue
                         label = item["text"].casefold()
                         if label in shown_labels or not _standalone_label(
                             item, reader["takeaways"]
