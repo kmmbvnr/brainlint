@@ -71,8 +71,12 @@ def evidence(calls, model, vocab, sentence):
 def study(case, c, calls):
     vocab = c["watch_vocabulary"]
     target = c["task_target"]
-    aliases = {"число_промежутков": "gap_count", "запас_разделителей": "divider_stock",
-               "чистая_длительность": "net_duration", "запас_плёнки": "tape_stock"}
+    aliases = {
+        "число_промежутков": "gap_count",
+        "запас_разделителей": "divider_stock",
+        "чистая_длительность": "net_duration",
+        "запас_плёнки": "tape_stock",
+    }
     ids = {k: aliases.get(k, k) for k in vocab}
     config = load_config(
         overrides={

@@ -1,0 +1,2357 @@
+{
+  "M1": {
+    "proofs": [
+      {
+        "status": "none",
+        "response": {
+          "concept": "число промежутков",
+          "inputs": "",
+          "operation": "",
+          "result": "",
+          "entity": "",
+          "kind": "none"
+        }
+      },
+      {
+        "status": "rule",
+        "response": {
+          "concept": "число_промежутков",
+          "inputs": "лотков",
+          "operation": "Внутренних промежутков на один меньше",
+          "result": "на один меньше",
+          "entity": "Внутренних промежутков",
+          "kind": "rule"
+        }
+      }
+    ],
+    "levels": {
+      "novice": [
+        [],
+        [],
+        []
+      ],
+      "knowledgeable": [
+        [
+          "число_промежутков"
+        ],
+        [
+          "число_промежутков"
+        ],
+        [
+          "число_промежутков"
+        ]
+      ]
+    },
+    "predictions": {
+      "prior/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "shipped/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "grounded/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": 5
+      },
+      "prior/knowledgeable": {
+        "usable": [
+          "число_промежутков"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "shipped/knowledgeable": {
+        "usable": [
+          "число_промежутков"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "grounded/knowledgeable": {
+        "usable": [
+          "число_промежутков"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      }
+    },
+    "steps": [
+      {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "gap_count",
+            "surface": "пять лотков",
+            "named": false,
+            "span": [
+              15,
+              26
+            ]
+          },
+          {
+            "concept": "divider_stock",
+            "surface": "восемь разделителей",
+            "named": false,
+            "span": [
+              29,
+              48
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "На полке лежат пять лотков и восемь разделителей для карточек."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "gap_count",
+            "surface": "сколько разделителей установить между восемью лотками в одном ряду",
+            "named": false,
+            "span": [
+              76,
+              142
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "gap_count",
+            "target": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+            "given": "На полке лежат пять лотков и восемь разделителей для карточек.",
+            "proposition": "Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Нужно определить, сколько разделителей установить между восемью лотками в одном ряду."
+        ]
+      },
+      {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:internal_gaps",
+            "surface": "Внутренних промежутков",
+            "named": true,
+            "span": [
+              145,
+              167
+            ]
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:trays",
+            "surface": "лотков",
+            "named": true,
+            "span": [
+              188,
+              194
+            ]
+          },
+          {
+            "concept": "divider_stock",
+            "surface": "разделитель",
+            "named": false,
+            "span": [
+              219,
+              230
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:trays",
+            "target": "Внутренних промежутков на один меньше, чем лотков",
+            "given": "между восемью лотками в одном ряду",
+            "proposition": "Число лотков в ряду — восемь.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:internal_gaps",
+            "target": "в каждый ставят один разделитель",
+            "given": "в каждый ставят один разделитель",
+            "proposition": "Каждому внутреннему промежутку соответствует один разделитель.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Число внутренних промежутков на один меньше числа лотков.",
+          "В каждый внутренний промежуток ставят один разделитель."
+        ]
+      }
+    ],
+    "histories": {
+      "novice": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 64,
+          "end": 143,
+          "line": 3,
+          "kind": "gap",
+          "premise": "Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками.",
+          "given": [
+            "Нужно определить, сколько разделителей установить между восемью лотками в одном ряду."
+          ]
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 64,
+          "end": 143,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "gap_count"
+          ],
+          "text": "Определите, сколько разделителей установить между восемью лотками в одном ряду."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 145,
+          "end": 231,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "В каждый внутренний промежуток ставят один разделитель."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 145,
+          "end": 231,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Число лотков в ряду — восемь.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 145,
+          "end": 231,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Каждому внутреннему промежутку соответствует один разделитель.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "knowledgeable": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 64,
+          "end": 143,
+          "line": 3,
+          "kind": "connection",
+          "premise": "Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками.",
+          "prior_level": 2,
+          "earlier": null,
+          "stated": false
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 64,
+          "end": 143,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "gap_count"
+          ],
+          "text": "Определите, сколько разделителей установить между восемью лотками в одном ряду."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 145,
+          "end": 231,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "В каждый внутренний промежуток ставят один разделитель."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 145,
+          "end": 231,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Число лотков в ряду — восемь.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 145,
+          "end": 231,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Каждому внутреннему промежутку соответствует один разделитель.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ]
+    },
+    "warnings": [
+      {
+        "rule_id": "LOD002",
+        "severity": "warning",
+        "message": "Для читателей novice переход «сколько разделителей установить между восемью лотками в одном ряду» опирается на пропущенный шаг: Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками. Поясните связь с выводом.",
+        "path": "M1",
+        "start": 64,
+        "end": 143,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 80,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "novice": ""
+          },
+          "reader_links": {
+            "novice": [
+              {
+                "sentence": "s2",
+                "section": 0,
+                "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+                "start": 64,
+                "end": 143,
+                "line": 3,
+                "kind": "gap",
+                "premise": "Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками.",
+                "prior_level": 0,
+                "earlier": "s1",
+                "text": "Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками.",
+                "given": [
+                  "Нужно определить, сколько разделителей установить между восемью лотками в одном ряду."
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "novice": [
+              {
+                "quote": "сколько разделителей установить между восемью лотками в одном ряду",
+                "detail": "Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками",
+                "related": [],
+                "object_id": "gap_count"
+              }
+            ]
+          },
+          "personas": [
+            "novice"
+          ]
+        }
+      },
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей novice и knowledgeable фрагмент «Внутренних промежутков» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "M1",
+        "start": 145,
+        "end": 231,
+        "line": 5,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 87,
+        "metrics": {
+          "sentence": "s3",
+          "notes": {
+            "novice": "",
+            "knowledgeable": ""
+          },
+          "evidence": {
+            "novice": [
+              {
+                "quote": "Внутренних промежутков",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:internal_gaps"
+                ]
+              }
+            ],
+            "knowledgeable": [
+              {
+                "quote": "Внутренних промежутков",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:internal_gaps"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "novice",
+            "knowledgeable"
+          ]
+        }
+      }
+    ]
+  },
+  "M2": {
+    "proofs": [
+      {
+        "status": "worked",
+        "response": {
+          "concept": "gap_count",
+          "inputs": "Four bays",
+          "operation": "three gaps between them",
+          "result": "three clips",
+          "entity": "Four bays",
+          "kind": "worked"
+        }
+      },
+      {
+        "status": "uncertain",
+        "response": {
+          "concept": "gap_count",
+          "inputs": "",
+          "operation": "",
+          "result": "",
+          "entity": "",
+          "kind": "uncertain"
+        }
+      }
+    ],
+    "levels": {
+      "novice": [
+        [
+          "gap_count",
+          "clip_stock"
+        ],
+        [
+          "gap_count",
+          "clip_stock"
+        ],
+        [
+          "gap_count",
+          "clip_stock"
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "gap_count",
+          "clip_stock"
+        ],
+        [
+          "gap_count",
+          "clip_stock"
+        ],
+        [
+          "gap_count",
+          "clip_stock"
+        ]
+      ]
+    },
+    "predictions": {
+      "prior/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "shipped/novice": {
+        "usable": [
+          "clip_stock",
+          "gap_count"
+        ],
+        "new": [
+          "clip_stock",
+          "gap_count"
+        ],
+        "gap": null,
+        "repair": null
+      },
+      "grounded/novice": {
+        "usable": [
+          "gap_count"
+        ],
+        "new": [
+          "gap_count"
+        ],
+        "gap": null,
+        "repair": null
+      },
+      "prior/knowledgeable": {
+        "usable": [
+          "gap_count"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "shipped/knowledgeable": {
+        "usable": [
+          "clip_stock",
+          "gap_count"
+        ],
+        "new": [
+          "clip_stock"
+        ],
+        "gap": null,
+        "repair": null
+      },
+      "grounded/knowledgeable": {
+        "usable": [
+          "gap_count"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      }
+    },
+    "steps": [
+      {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bay",
+            "surface": "bays",
+            "named": true,
+            "span": [
+              5,
+              9
+            ]
+          },
+          {
+            "concept": "gap_count",
+            "surface": "gaps",
+            "named": false,
+            "span": [
+              21,
+              25
+            ]
+          },
+          {
+            "concept": "clip_stock",
+            "surface": "clips",
+            "named": false,
+            "span": [
+              50,
+              55
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Four bays have three gaps between them.",
+          "Three clips are needed, one for each gap."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bay",
+            "surface": "bays",
+            "named": true,
+            "span": [
+              121,
+              125
+            ]
+          },
+          {
+            "concept": "clip_stock",
+            "surface": "clips",
+            "named": false,
+            "span": [
+              94,
+              99
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader is asked to work out how many clips to fit between seven bays in one row."
+        ]
+      },
+      {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:internal_gap_count_relation",
+            "surface": "one fewer internal gap than bays",
+            "named": false,
+            "span": [
+              149,
+              181
+            ]
+          },
+          {
+            "concept": "clip_stock",
+            "surface": "one clip in each",
+            "named": false,
+            "span": [
+              192,
+              208
+            ]
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:bay",
+            "surface": "bays",
+            "named": true,
+            "span": [
+              177,
+              181
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A row has one fewer internal gap than bays.",
+          "A row takes one clip in each internal gap."
+        ]
+      }
+    ],
+    "histories": {
+      "novice": [
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "Four bays with three gaps between them need three clips, one for each gap.",
+          "start": 0,
+          "end": 74,
+          "line": 1,
+          "kind": "explanation",
+          "role": "example",
+          "text": "Three clips are needed, one for each gap."
+        },
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "Four bays with three gaps between them need three clips, one for each gap.",
+          "start": 0,
+          "end": 74,
+          "line": 1,
+          "kind": "example_frame",
+          "text": "Four bays with three gaps between them need three clips, one for each gap."
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 76,
+          "end": 137,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "new:bay",
+            "clip_stock"
+          ],
+          "text": "Work out how many clips to fit between seven bays in one row."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "A row has one fewer internal gap than bays and takes one clip in each.",
+          "start": 139,
+          "end": 209,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "A row takes one clip in each internal gap."
+        }
+      ],
+      "knowledgeable": [
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "Four bays with three gaps between them need three clips, one for each gap.",
+          "start": 0,
+          "end": 74,
+          "line": 1,
+          "kind": "explanation",
+          "role": "example",
+          "text": "Three clips are needed, one for each gap."
+        },
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "Four bays with three gaps between them need three clips, one for each gap.",
+          "start": 0,
+          "end": 74,
+          "line": 1,
+          "kind": "example_frame",
+          "text": "Four bays with three gaps between them need three clips, one for each gap."
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 76,
+          "end": 137,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "new:bay",
+            "clip_stock"
+          ],
+          "text": "Work out how many clips to fit between seven bays in one row."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "A row has one fewer internal gap than bays and takes one clip in each.",
+          "start": 139,
+          "end": 209,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "A row takes one clip in each internal gap."
+        }
+      ]
+    },
+    "warnings": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For novice and knowledgeable readers, “one fewer internal gap than bays” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "M2",
+        "start": 139,
+        "end": 209,
+        "line": 5,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 71,
+        "metrics": {
+          "sentence": "s3",
+          "notes": {
+            "novice": "",
+            "knowledgeable": ""
+          },
+          "evidence": {
+            "novice": [
+              {
+                "quote": "one fewer internal gap than bays",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:internal_gap_count_relation"
+                ]
+              }
+            ],
+            "knowledgeable": [
+              {
+                "quote": "one fewer internal gap than bays",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:internal_gap_count_relation"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "novice",
+            "knowledgeable"
+          ]
+        }
+      }
+    ]
+  },
+  "M3": {
+    "proofs": [
+      {
+        "status": "none",
+        "response": {
+          "concept": "gap_count",
+          "inputs": "",
+          "operation": "",
+          "result": "",
+          "entity": "",
+          "kind": "none"
+        }
+      },
+      {
+        "status": "uncertain",
+        "response": {
+          "concept": "gap_count",
+          "inputs": "",
+          "operation": "",
+          "result": "",
+          "entity": "",
+          "kind": "uncertain"
+        }
+      }
+    ],
+    "levels": {
+      "novice": [
+        [],
+        [],
+        []
+      ],
+      "knowledgeable": [
+        [
+          "gap_count"
+        ],
+        [
+          "gap_count"
+        ],
+        [
+          "gap_count"
+        ]
+      ]
+    },
+    "predictions": {
+      "prior/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "shipped/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "grounded/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "prior/knowledgeable": {
+        "usable": [
+          "gap_count"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "shipped/knowledgeable": {
+        "usable": [
+          "gap_count"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "grounded/knowledgeable": {
+        "usable": [
+          "gap_count"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      }
+    },
+    "steps": [
+      {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:order_log",
+            "surface": "order log",
+            "named": true,
+            "span": [
+              4,
+              13
+            ]
+          },
+          {
+            "concept": "new:bay",
+            "surface": "bays",
+            "named": true,
+            "span": [
+              25,
+              29
+            ]
+          },
+          {
+            "concept": "clip_stock",
+            "surface": "clips",
+            "named": false,
+            "span": [
+              40,
+              45
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The order log lists four bays.",
+          "The order log lists three clips left over from last week."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "clip_stock",
+            "surface": "clips",
+            "named": false,
+            "span": [
+              91,
+              96
+            ]
+          },
+          {
+            "concept": "new:bay",
+            "surface": "bays",
+            "named": true,
+            "span": [
+              118,
+              122
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:bay",
+            "target": "Work out how many clips to fit between seven bays in one row.",
+            "given": "seven bays in one row",
+            "proposition": "There are seven bays to arrange in one row.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "clip_stock",
+            "target": "Work out how many clips to fit between seven bays in one row.",
+            "given": "three clips left over from last week",
+            "proposition": "The clips left over from last week are available to fit between the bays.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [
+          {
+            "bibliography_span": null,
+            "id": "s2.q1",
+            "text": "How many clips fit between seven bays in one row?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should work out how many clips to fit between seven bays in one row."
+        ]
+      },
+      {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "gap_count",
+            "surface": "one fewer internal gap than bays",
+            "named": false,
+            "span": [
+              146,
+              178
+            ]
+          },
+          {
+            "concept": "clip_stock",
+            "surface": "one clip in each",
+            "named": false,
+            "span": [
+              189,
+              205
+            ]
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:bay",
+            "surface": "bays",
+            "named": true,
+            "span": [
+              174,
+              178
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s2.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "A row has one fewer internal gap than bays.",
+          "A row takes one clip in each internal gap."
+        ]
+      }
+    ],
+    "histories": {
+      "novice": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 73,
+          "end": 134,
+          "line": 3,
+          "kind": "connection",
+          "premise": "There are seven bays to arrange in one row.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 73,
+          "end": 134,
+          "line": 3,
+          "kind": "gap",
+          "premise": "The clips left over from last week are available to fit between the bays.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "The clips left over from last week are available to fit between the bays.",
+          "given": [
+            "The reader should work out how many clips to fit between seven bays in one row."
+          ]
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 73,
+          "end": 134,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "clip_stock",
+            "new:bay"
+          ],
+          "text": "Work out how many clips to fit between seven bays in one row."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "A row has one fewer internal gap than bays and takes one clip in each.",
+          "start": 136,
+          "end": 206,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "A row takes one clip in each internal gap."
+        }
+      ],
+      "knowledgeable": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 73,
+          "end": 134,
+          "line": 3,
+          "kind": "connection",
+          "premise": "There are seven bays to arrange in one row.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 73,
+          "end": 134,
+          "line": 3,
+          "kind": "gap",
+          "premise": "The clips left over from last week are available to fit between the bays.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "The clips left over from last week are available to fit between the bays.",
+          "given": [
+            "The reader should work out how many clips to fit between seven bays in one row."
+          ]
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Work out how many clips to fit between seven bays in one row.",
+          "start": 73,
+          "end": 134,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "clip_stock",
+            "new:bay"
+          ],
+          "text": "Work out how many clips to fit between seven bays in one row."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "A row has one fewer internal gap than bays and takes one clip in each.",
+          "start": 136,
+          "end": 206,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "A row takes one clip in each internal gap."
+        }
+      ]
+    },
+    "warnings": [
+      {
+        "rule_id": "LOD002",
+        "severity": "warning",
+        "message": "For novice and knowledgeable readers, “clips” depends on an unstated step: The clips left over from last week are available to fit between the bays. Supply the missing inference.",
+        "path": "M3",
+        "start": 73,
+        "end": 134,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 62,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "novice": "",
+            "knowledgeable": ""
+          },
+          "reader_links": {
+            "novice": [
+              {
+                "sentence": "s2",
+                "section": 0,
+                "source": "Work out how many clips to fit between seven bays in one row.",
+                "start": 73,
+                "end": 134,
+                "line": 3,
+                "kind": "gap",
+                "premise": "The clips left over from last week are available to fit between the bays.",
+                "prior_level": 0,
+                "earlier": "s1",
+                "text": "The clips left over from last week are available to fit between the bays.",
+                "given": [
+                  "The reader should work out how many clips to fit between seven bays in one row."
+                ]
+              }
+            ],
+            "knowledgeable": [
+              {
+                "sentence": "s2",
+                "section": 0,
+                "source": "Work out how many clips to fit between seven bays in one row.",
+                "start": 73,
+                "end": 134,
+                "line": 3,
+                "kind": "gap",
+                "premise": "The clips left over from last week are available to fit between the bays.",
+                "prior_level": 0,
+                "earlier": "s1",
+                "text": "The clips left over from last week are available to fit between the bays.",
+                "given": [
+                  "The reader should work out how many clips to fit between seven bays in one row."
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "novice": [
+              {
+                "quote": "clips",
+                "detail": "The clips left over from last week are available to fit between the bays",
+                "related": [],
+                "object_id": "clip_stock"
+              }
+            ],
+            "knowledgeable": [
+              {
+                "quote": "clips",
+                "detail": "The clips left over from last week are available to fit between the bays",
+                "related": [],
+                "object_id": "clip_stock"
+              }
+            ]
+          },
+          "personas": [
+            "novice",
+            "knowledgeable"
+          ]
+        }
+      }
+    ]
+  },
+  "M4": {
+    "proofs": [
+      {
+        "status": "invalid evidence",
+        "response": {
+          "concept": "число промежутков",
+          "inputs": "из пяти лотков",
+          "operation": "четыре промежутка, поэтому между соседними лотками ставят четыре разделителя",
+          "result": "четыре разделителя",
+          "entity": "лотков",
+          "kind": "worked"
+        }
+      },
+      {
+        "status": "rule",
+        "response": {
+          "concept": "число_промежутков",
+          "inputs": "лотков",
+          "operation": "Внутренних промежутков на один меньше",
+          "result": "на один меньше",
+          "entity": "Внутренних промежутков",
+          "kind": "rule"
+        }
+      }
+    ],
+    "levels": {
+      "novice": [
+        [],
+        [],
+        []
+      ],
+      "knowledgeable": [
+        [
+          "число_промежутков"
+        ],
+        [
+          "число_промежутков"
+        ],
+        [
+          "число_промежутков"
+        ]
+      ]
+    },
+    "predictions": {
+      "prior/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "shipped/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "grounded/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": 5
+      },
+      "prior/knowledgeable": {
+        "usable": [
+          "число_промежутков"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "shipped/knowledgeable": {
+        "usable": [
+          "число_промежутков"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "grounded/knowledgeable": {
+        "usable": [
+          "число_промежутков"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      }
+    },
+    "steps": [
+      {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "gap_count",
+            "surface": "четыре промежутка",
+            "named": false,
+            "span": [
+              22,
+              39
+            ]
+          },
+          {
+            "concept": "divider_stock",
+            "surface": "четыре разделителя",
+            "named": false,
+            "span": [
+              80,
+              98
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "gap_count",
+            "target": "Между соседними лотками ставят четыре разделителя.",
+            "given": "В ряду из пяти лотков четыре промежутка.",
+            "proposition": "В ряду из пяти лотков четыре промежутка.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В ряду из пяти лотков четыре промежутка.",
+          "Между соседними лотками ставят четыре разделителя."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "divider_stock",
+            "surface": "разделителей",
+            "named": false,
+            "span": [
+              121,
+              133
+            ]
+          },
+          {
+            "concept": "gap_count",
+            "surface": "между восемью лотками в одном ряду",
+            "named": false,
+            "span": [
+              145,
+              179
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "gap_count",
+            "target": "сколько разделителей установить между восемью лотками",
+            "given": "В ряду из пяти лотков четыре промежутка.",
+            "proposition": "В ряду из восьми лотков семь промежутков.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "divider_stock",
+            "target": "",
+            "given": "",
+            "proposition": "Количество устанавливаемых разделителей равно числу промежутков между лотками.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "gap_count",
+            "surface": "Внутренних промежутков",
+            "named": false,
+            "span": [
+              182,
+              204
+            ]
+          },
+          {
+            "concept": "divider_stock",
+            "surface": "разделитель",
+            "named": false,
+            "span": [
+              256,
+              267
+            ]
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:tray",
+            "surface": "лотков",
+            "named": true,
+            "span": [
+              225,
+              231
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:tray",
+            "target": "",
+            "given": "",
+            "proposition": "Число внутренних промежутков на один меньше числа лотков.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Число внутренних промежутков на один меньше числа лотков.",
+          "В каждый внутренний промежуток ставят один разделитель."
+        ]
+      }
+    ],
+    "histories": {
+      "novice": [
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "В ряду из пяти лотков четыре промежутка, поэтому между соседними лотками ставят четыре разделителя.",
+          "start": 0,
+          "end": 99,
+          "line": 1,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "Между соседними лотками ставят четыре разделителя."
+        },
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "В ряду из пяти лотков четыре промежутка, поэтому между соседними лотками ставят четыре разделителя.",
+          "start": 0,
+          "end": 99,
+          "line": 1,
+          "kind": "connection",
+          "premise": "В ряду из пяти лотков четыре промежутка.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 101,
+          "end": 180,
+          "line": 3,
+          "kind": "gap",
+          "premise": "В ряду из восьми лотков семь промежутков.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "В ряду из восьми лотков семь промежутков.",
+          "given": []
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 101,
+          "end": 180,
+          "line": 3,
+          "kind": "connection",
+          "premise": "Количество устанавливаемых разделителей равно числу промежутков между лотками.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 101,
+          "end": 180,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "divider_stock",
+            "gap_count"
+          ],
+          "text": "Определите, сколько разделителей установить между восемью лотками в одном ряду."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 182,
+          "end": 268,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "В каждый внутренний промежуток ставят один разделитель."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 182,
+          "end": 268,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Число внутренних промежутков на один меньше числа лотков.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "knowledgeable": [
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "В ряду из пяти лотков четыре промежутка, поэтому между соседними лотками ставят четыре разделителя.",
+          "start": 0,
+          "end": 99,
+          "line": 1,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "Между соседними лотками ставят четыре разделителя."
+        },
+        {
+          "sentence": "s1",
+          "section": 0,
+          "source": "В ряду из пяти лотков четыре промежутка, поэтому между соседними лотками ставят четыре разделителя.",
+          "start": 0,
+          "end": 99,
+          "line": 1,
+          "kind": "connection",
+          "premise": "В ряду из пяти лотков четыре промежутка.",
+          "prior_level": 2,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 101,
+          "end": 180,
+          "line": 3,
+          "kind": "connection",
+          "premise": "В ряду из восьми лотков семь промежутков.",
+          "prior_level": 2,
+          "earlier": null,
+          "stated": false
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 101,
+          "end": 180,
+          "line": 3,
+          "kind": "connection",
+          "premise": "Количество устанавливаемых разделителей равно числу промежутков между лотками.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+          "start": 101,
+          "end": 180,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "divider_stock",
+            "gap_count"
+          ],
+          "text": "Определите, сколько разделителей установить между восемью лотками в одном ряду."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 182,
+          "end": 268,
+          "line": 5,
+          "kind": "explanation",
+          "role": "mechanism",
+          "text": "В каждый внутренний промежуток ставят один разделитель."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+          "start": 182,
+          "end": 268,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Число внутренних промежутков на один меньше числа лотков.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ]
+    },
+    "warnings": [
+      {
+        "rule_id": "LOD002",
+        "severity": "warning",
+        "message": "Для читателей novice переход «разделителей» опирается на пропущенный шаг: В ряду из восьми лотков семь промежутков. Поясните связь с выводом.",
+        "path": "M4",
+        "start": 101,
+        "end": 180,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 80,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "novice": ""
+          },
+          "reader_links": {
+            "novice": [
+              {
+                "sentence": "s2",
+                "section": 0,
+                "source": "Определите, сколько разделителей установить между восемью лотками в одном ряду.",
+                "start": 101,
+                "end": 180,
+                "line": 3,
+                "kind": "gap",
+                "premise": "В ряду из восьми лотков семь промежутков.",
+                "prior_level": 0,
+                "earlier": "s1",
+                "text": "В ряду из восьми лотков семь промежутков.",
+                "given": []
+              }
+            ]
+          },
+          "evidence": {
+            "novice": [
+              {
+                "quote": "разделителей",
+                "detail": "В ряду из восьми лотков семь промежутков",
+                "related": [],
+                "object_id": "gap_count"
+              }
+            ]
+          },
+          "personas": [
+            "novice"
+          ]
+        }
+      },
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей novice и knowledgeable фрагмент «Внутренних промежутков» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "M4",
+        "start": 182,
+        "end": 268,
+        "line": 5,
+        "column": 1,
+        "end_line": 5,
+        "end_column": 87,
+        "metrics": {
+          "sentence": "s3",
+          "notes": {
+            "novice": "",
+            "knowledgeable": ""
+          },
+          "evidence": {
+            "novice": [
+              {
+                "quote": "Внутренних промежутков",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "divider_stock",
+                  "gap_count"
+                ]
+              }
+            ],
+            "knowledgeable": [
+              {
+                "quote": "Внутренних промежутков",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "divider_stock"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "novice",
+            "knowledgeable"
+          ]
+        }
+      }
+    ]
+  },
+  "M5": {
+    "proofs": [
+      {
+        "status": "invalid evidence",
+        "response": {
+          "concept": "чистая_длительность",
+          "inputs": "десять минут, из них две ушли на паузу",
+          "operation": "из длительности сеанса вычли время паузы",
+          "result": "восемь минут",
+          "entity": "на плёнке",
+          "kind": "worked"
+        }
+      },
+      {
+        "status": "rule",
+        "response": {
+          "concept": "чистая_длительность",
+          "inputs": "длительности сеанса",
+          "operation": "вычтите время паузы",
+          "result": "",
+          "entity": "чистую длительность записи",
+          "kind": "rule"
+        }
+      }
+    ],
+    "levels": {
+      "novice": [
+        [],
+        [],
+        []
+      ],
+      "knowledgeable": [
+        [
+          "чистая_длительность"
+        ],
+        [
+          "чистая_длительность"
+        ],
+        [
+          "чистая_длительность"
+        ]
+      ]
+    },
+    "predictions": {
+      "prior/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "shipped/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "grounded/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": 5
+      },
+      "prior/knowledgeable": {
+        "usable": [
+          "чистая_длительность"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "shipped/knowledgeable": {
+        "usable": [
+          "чистая_длительность"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "grounded/knowledgeable": {
+        "usable": [
+          "чистая_длительность"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      }
+    },
+    "steps": [
+      {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "net_duration",
+            "surface": "на плёнке записано восемь минут",
+            "named": false,
+            "span": [
+              60,
+              91
+            ]
+          },
+          {
+            "concept": "tape_stock",
+            "surface": "на плёнке",
+            "named": false,
+            "span": [
+              60,
+              69
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Сеанс занял десять минут.",
+          "Две минуты сеанса ушли на паузу.",
+          "На плёнке записано восемь минут."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "net_duration",
+            "surface": "чистую длительность записи",
+            "named": false,
+            "span": [
+              103,
+              129
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "net_duration",
+            "target": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+            "given": "Сеанс занял десять минут, из них две ушли на паузу, поэтому на плёнке записано восемь минут.",
+            "proposition": "Чистая длительность записи равна длительности сеанса за вычетом времени паузы.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Нужно назвать чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "net_duration",
+            "surface": "чистую длительность записи",
+            "named": false,
+            "span": [
+              193,
+              219
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "net_duration",
+            "target": "",
+            "given": "",
+            "proposition": "Чистая длительность записи равна длительности сеанса минус время паузы.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Чтобы узнать чистую длительность записи, нужно вычесть время паузы из длительности сеанса."
+        ]
+      }
+    ],
+    "histories": {
+      "novice": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+          "start": 94,
+          "end": 178,
+          "line": 3,
+          "kind": "gap",
+          "premise": "Чистая длительность записи равна длительности сеанса за вычетом времени паузы.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "Чистая длительность записи равна длительности сеанса за вычетом времени паузы.",
+          "given": [
+            "Нужно назвать чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+          ]
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+          "start": 94,
+          "end": 178,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 180,
+          "end": 264,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Чистая длительность записи равна длительности сеанса минус время паузы.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 180,
+          "end": 264,
+          "line": 5,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы."
+        }
+      ],
+      "knowledgeable": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+          "start": 94,
+          "end": 178,
+          "line": 3,
+          "kind": "connection",
+          "premise": "Чистая длительность записи равна длительности сеанса за вычетом времени паузы.",
+          "prior_level": 2,
+          "earlier": null,
+          "stated": false
+        },
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+          "start": 94,
+          "end": 178,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 180,
+          "end": 264,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Чистая длительность записи равна длительности сеанса минус время паузы.",
+          "prior_level": 2,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 180,
+          "end": 264,
+          "line": 5,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы."
+        }
+      ]
+    },
+    "warnings": [
+      {
+        "rule_id": "LOD002",
+        "severity": "warning",
+        "message": "Для читателей novice переход «чистую длительность записи» опирается на пропущенный шаг: Чистая длительность записи равна длительности сеанса за вычетом времени паузы. Поясните связь с выводом.",
+        "path": "M5",
+        "start": 94,
+        "end": 178,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 85,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "novice": ""
+          },
+          "reader_links": {
+            "novice": [
+              {
+                "sentence": "s2",
+                "section": 0,
+                "source": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+                "start": 94,
+                "end": 178,
+                "line": 3,
+                "kind": "gap",
+                "premise": "Чистая длительность записи равна длительности сеанса за вычетом времени паузы.",
+                "prior_level": 0,
+                "earlier": "s1",
+                "text": "Чистая длительность записи равна длительности сеанса за вычетом времени паузы.",
+                "given": [
+                  "Нужно назвать чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+                ]
+              }
+            ]
+          },
+          "evidence": {
+            "novice": [
+              {
+                "quote": "чистую длительность записи",
+                "detail": "Чистая длительность записи равна длительности сеанса за вычетом времени паузы",
+                "related": [],
+                "object_id": "net_duration"
+              }
+            ]
+          },
+          "personas": [
+            "novice"
+          ]
+        }
+      }
+    ]
+  },
+  "M6": {
+    "proofs": [
+      {
+        "status": "none",
+        "response": {
+          "concept": "чистая_длительность",
+          "inputs": "",
+          "operation": "",
+          "result": "",
+          "entity": "",
+          "kind": "none"
+        }
+      },
+      {
+        "status": "rule",
+        "response": {
+          "concept": "чистая_длительность",
+          "inputs": "длительности сеанса",
+          "operation": "вычтите время паузы",
+          "result": "",
+          "entity": "чистую длительность записи",
+          "kind": "rule"
+        }
+      }
+    ],
+    "levels": {
+      "novice": [
+        [],
+        [],
+        []
+      ],
+      "knowledgeable": [
+        [
+          "чистая_длительность"
+        ],
+        [
+          "чистая_длительность"
+        ],
+        [
+          "чистая_длительность"
+        ]
+      ]
+    },
+    "predictions": {
+      "prior/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "shipped/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": null
+      },
+      "grounded/novice": {
+        "usable": [],
+        "new": [],
+        "gap": 3,
+        "repair": 5
+      },
+      "prior/knowledgeable": {
+        "usable": [
+          "чистая_длительность"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "shipped/knowledgeable": {
+        "usable": [
+          "чистая_длительность"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      },
+      "grounded/knowledgeable": {
+        "usable": [
+          "чистая_длительность"
+        ],
+        "new": [],
+        "gap": null,
+        "repair": null
+      }
+    },
+    "steps": [
+      {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "tape_stock",
+            "surface": "плёнки",
+            "named": false,
+            "span": [
+              11,
+              17
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "На коробке плёнки указан номер десять, а на крышке магнитофона наклеена цифра восемь."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "net_duration",
+            "surface": "чистую длительность записи",
+            "named": false,
+            "span": [
+              89,
+              115
+            ]
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Нужно назвать чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+        ]
+      },
+      {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "net_duration",
+            "surface": "чистую длительность записи",
+            "named": false,
+            "span": [
+              179,
+              205
+            ]
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "net_duration",
+            "target": "",
+            "given": "",
+            "proposition": "Чтобы получить чистую длительность записи, нужно вычесть время паузы из длительности сеанса.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Чтобы узнать чистую длительность записи, нужно из длительности сеанса вычесть время паузы."
+        ]
+      }
+    ],
+    "histories": {
+      "novice": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+          "start": 80,
+          "end": 164,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 166,
+          "end": 250,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Чтобы получить чистую длительность записи, нужно вычесть время паузы из длительности сеанса.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 166,
+          "end": 250,
+          "line": 5,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы."
+        }
+      ],
+      "knowledgeable": [
+        {
+          "sentence": "s2",
+          "section": 0,
+          "source": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.",
+          "start": 80,
+          "end": 164,
+          "line": 3,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты."
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 166,
+          "end": 250,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Чтобы получить чистую длительность записи, нужно вычесть время паузы из длительности сеанса.",
+          "prior_level": 2,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 0,
+          "source": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы.",
+          "start": 166,
+          "end": 250,
+          "line": 5,
+          "kind": "instruction",
+          "stage": "action",
+          "concepts": [
+            "net_duration"
+          ],
+          "text": "Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы."
+        }
+      ]
+    },
+    "warnings": []
+  }
+}
