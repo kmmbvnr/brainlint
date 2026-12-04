@@ -1,0 +1,195 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "Нужно осмотреть номера на обоих концах полки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": false,
+            "surface": "номера"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Нужно осмотреть номера на обоих концах полки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "surface": "номера"
+          }
+        ]
+      },
+      "text": "Осмотрите номера на обоих концах полки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "У полки в примере на концах стоят номера четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Хранитель отмечает полученную разность шесть как размах номеров полки."
+        ],
+        "introduced": [
+          {
+            "concept": "shelf_span",
+            "named": false,
+            "surface": "размах"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "given": "",
+            "proposition": "Нужно осмотреть номера на обоих концах полки.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "У полки в примере на концах стоят номера четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Хранитель отмечает полученную разность шесть как размах номеров полки."
+        ],
+        "introduced": [
+          {
+            "concept": "shelf_span",
+            "named": true,
+            "surface": "размах"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "given": "",
+            "proposition": "Нужно осмотреть номера на обоих концах полки.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": []
+      },
+      "text": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "В каталог нужно записать код полки с номерами шесть и четырнадцать."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "given": "",
+            "proposition": "Размах номеров полки находят, вычитая меньший крайний номер из большего.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "index_code",
+            "given": "Хранитель отмечает полученную разность шесть как размах номеров полки.",
+            "proposition": "В качестве кода полки в каталог записывают размах её номеров.",
+            "stated_in_text": false,
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "id": "s3.q1",
+            "text": "Какой код записать для полки с номерами шесть и четырнадцать?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "surface": "код полки"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "В каталог нужно записать код полки с номерами шесть и четырнадцать."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "given": "",
+            "proposition": "Размах номеров полки находят, вычитая меньший крайний номер из большего.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "index_code",
+            "given": "Хранитель отмечает полученную разность шесть как размах номеров полки.",
+            "proposition": "В качестве кода полки в каталог записывают размах её номеров.",
+            "stated_in_text": false,
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "text": "Какой код записать для полки с номерами шесть и четырнадцать?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "surface": "код полки"
+          }
+        ]
+      },
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "ru",
+    "model": "gpt-6.2-astra",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "P01"
+}

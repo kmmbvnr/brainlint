@@ -1,0 +1,311 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "A label on a linen packet has a square.",
+          "The same label has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "A label on a linen packet has a square.",
+          "The same label has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "text": "A label on a linen packet has a square and a circle."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The archive field for linen is blank.",
+          "The routing field for linen is blank."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "archive"
+          },
+          {
+            "concept": "routing_entry",
+            "named": false,
+            "surface": "routing fields"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The archive field for linen is blank.",
+          "The routing field for linen is blank."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "archive"
+          },
+          {
+            "concept": "routing_entry",
+            "named": true,
+            "surface": "routing fields"
+          }
+        ]
+      },
+      "text": "Both the archive and routing fields are blank."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The example linen packet has the square word ash.",
+          "The example linen packet has the circle word elm.",
+          "The archive field for the example linen packet reads elm ash.",
+          "The archive field for linen takes the circle word first and the square word second."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the archive field"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:circle_word",
+            "given": "",
+            "proposition": "For the example packet, the circle word is elm.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "new:square_word",
+            "given": "",
+            "proposition": "For the example packet, the square word is ash.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "To fill the archive field for linen, copy the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:circle_word",
+            "named": true,
+            "surface": "the circle word"
+          },
+          {
+            "concept": "new:square_word",
+            "named": true,
+            "surface": "the square word"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The example linen packet has the square word ash.",
+          "The example linen packet has the circle word elm.",
+          "The archive field for the example linen packet reads elm ash.",
+          "The archive field for linen takes the circle word first and the square word second."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "the archive field"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:circle_word",
+            "given": "",
+            "proposition": "For the example packet, the circle word is elm.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "new:square_word",
+            "given": "",
+            "proposition": "For the example packet, the square word is ash.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "To fill the archive field for linen, copy the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:circle_word",
+            "named": true,
+            "surface": "the circle word"
+          },
+          {
+            "concept": "new:square_word",
+            "named": true,
+            "surface": "the square word"
+          }
+        ]
+      },
+      "text": "For example, on a linen packet marked square ash and circle elm, the archive field reads elm ash: copy the circle word first, then the square word."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The new linen packet has the square word oak.",
+          "The new linen packet has the circle word pine."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The linen archive field takes the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "the archive field reads elm ash: copy the circle word first, then the square word",
+            "proposition": "The instruction refers back to the linen archive field used in the worked example rather than to the routing field.",
+            "stated_in_text": false,
+            "target": "fill in the field"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "id": "s4.q1",
+            "text": "What goes in the archive field for the linen packet marked square oak and circle pine?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:square_word",
+            "named": true,
+            "surface": "square oak"
+          },
+          {
+            "concept": "new:circle_word",
+            "named": true,
+            "surface": "circle pine"
+          },
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the field"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The new linen packet has the square word oak.",
+          "The new linen packet has the circle word pine."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The linen archive field takes the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "the archive field reads elm ash: copy the circle word first, then the square word",
+            "proposition": "The instruction refers back to the linen archive field used in the worked example rather than to the routing field.",
+            "stated_in_text": false,
+            "target": "fill in the field"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "text": "What goes in the archive field for the linen packet marked square oak and circle pine?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:square_word",
+            "named": true,
+            "surface": "square oak"
+          },
+          {
+            "concept": "new:circle_word",
+            "named": true,
+            "surface": "circle pine"
+          },
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the field"
+          }
+        ]
+      },
+      "text": "For the linen packet marked square oak and circle pine, fill in the field."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "en",
+    "model": "gpt-6.2-astra",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B17"
+}

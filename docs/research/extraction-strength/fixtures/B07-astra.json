@@ -1,0 +1,88 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "A label on a linen packet has a square.",
+          "The same label has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "A label on a linen packet has a square.",
+          "The same label has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "text": "A label on a linen packet has a square and a circle."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The linen packet is marked square oak and circle pine.",
+          "The archive field for the linen packet marked square oak and circle pine is to be filled in."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the archive field"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The linen packet is marked square oak and circle pine.",
+          "The archive field for the linen packet marked square oak and circle pine is to be filled in."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "the archive field"
+          }
+        ]
+      },
+      "text": "For the linen packet marked square oak and circle pine, fill in the archive field."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "en",
+    "model": "gpt-6.2-astra",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B07"
+}

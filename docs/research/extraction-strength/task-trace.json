@@ -1,0 +1,1820 @@
+[
+  {
+    "case": "B07",
+    "arm": "none",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "new:linen_packet_label",
+        "target": "",
+        "given": "",
+        "proposition": "The linen packet is marked with square oak and circle pine.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "new:linen_packet_label",
+        "target": "",
+        "given": "",
+        "proposition": "The linen packet is marked with square oak and circle pine.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B10",
+    "arm": "none",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "new:mug_mass_with_water",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "У кружки с водой масса семьсот граммов.",
+        "stated_in_text": true
+      },
+      {
+        "concept": "new:empty_mug_mass",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "Масса кружки без воды — двести граммов.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "new:mug_mass_with_water",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "У кружки с водой масса семьсот граммов.",
+        "stated_in_text": true
+      },
+      {
+        "concept": "new:empty_mug_mass",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "Масса кружки без воды — двести граммов.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B09",
+    "arm": "none",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "",
+        "given": "",
+        "proposition": "The archive field is formed by copying the circle word first, then the square word.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "",
+        "given": "",
+        "proposition": "The archive field is formed by copying the circle word first, then the square word.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B03",
+    "arm": "none",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "new:fill_equals_difference",
+        "target": "заполните поле «налив»",
+        "given": "Для поля «налив» из девятисот вычитают триста и записывают шестьсот.",
+        "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "new:fill_equals_difference",
+        "target": "заполните поле «налив»",
+        "given": "Для поля «налив» из девятисот вычитают триста и записывают шестьсот.",
+        "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B17",
+    "arm": "none",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "fill in the field",
+        "given": "",
+        "proposition": "The archive field is formed by copying the circle word first, then the square word.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "fill in the field",
+        "given": "",
+        "proposition": "The archive field is formed by copying the circle word first, then the square word.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B18",
+    "arm": "none",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "new:mass_difference_gives_water_mass",
+        "target": "заполните поле",
+        "given": "для поля «налив» из девятисот вычитают триста и записывают шестьсот",
+        "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу кружки без воды из массы кружки с водой.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "new:mass_difference_gives_water_mass",
+        "target": "заполните поле",
+        "given": "для поля «налив» из девятисот вычитают триста и записывают шестьсот",
+        "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу кружки без воды из массы кружки с водой.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B01",
+    "arm": "none",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "new:linen_packet_label",
+        "target": "",
+        "given": "",
+        "proposition": "The linen packet is marked with square oak and circle pine.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "new:linen_packet_label",
+        "target": "",
+        "given": "",
+        "proposition": "The linen packet is marked with square oak and circle pine.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B14",
+    "arm": "none",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "new:mug_mass_with_water",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "У кружки с водой масса семьсот граммов.",
+        "stated_in_text": true
+      },
+      {
+        "concept": "new:empty_mug_mass",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "Масса кружки без воды — двести граммов.",
+        "stated_in_text": true
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "new:mug_mass_with_water",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "У кружки с водой масса семьсот граммов.",
+        "stated_in_text": true
+      },
+      {
+        "concept": "new:empty_mug_mass",
+        "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+        "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+        "proposition": "Масса кружки без воды — двести граммов.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "P01",
+    "arm": "none",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "new:shelf_number_difference",
+        "target": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+        "given": "Хранитель вычитает четыре из десяти и отмечает размах шесть.",
+        "proposition": "Чтобы записать код полки с номерами шесть и четырнадцать, нужно определить разницу между этими номерами.",
+        "stated_in_text": false
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "new:shelf_number_difference",
+        "target": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+        "given": "Хранитель вычитает четыре из десяти и отмечает размах шесть.",
+        "proposition": "Чтобы записать код полки с номерами шесть и четырнадцать, нужно определить разницу между этими номерами.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "gap",
+          5,
+          null,
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ],
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "gap",
+          5,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B07",
+    "arm": "luna",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "B10",
+    "arm": "luna",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "Масса кружки с водой — 700 граммов, масса пустой кружки — 200 граммов.",
+        "proposition": "Масса воды равна разности между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false,
+        "target": "Заполнить поле «налив» значением 500 граммов."
+      }
+    ],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "B09",
+    "arm": "luna",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "given": "Copy the circle word first, then the square word.",
+        "proposition": "The archive field should contain the circle word first, followed by the square word.",
+        "stated_in_text": true,
+        "target": "fill in the archive field"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "fill in the archive field",
+        "given": "Copy the circle word first, then the square word.",
+        "proposition": "The archive field should contain the circle word first, followed by the square word.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B03",
+    "arm": "luna",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "Для поля «налив» из массы кружки с водой вычитают массу пустой кружки.",
+        "proposition": "Значение поля «налив» получают, вычитая массу пустой кружки из массы кружки с водой.",
+        "stated_in_text": true,
+        "target": "заполните поле «налив»"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле «налив»",
+        "given": "Для поля «налив» из массы кружки с водой вычитают массу пустой кружки.",
+        "proposition": "Значение поля «налив» получают, вычитая массу пустой кружки из массы кружки с водой.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B17",
+    "arm": "luna",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "given": "",
+        "proposition": "The archive field is filled by copying the circle word first, then the square word.",
+        "stated_in_text": true,
+        "target": ""
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "",
+        "given": "",
+        "proposition": "The archive field is filled by copying the circle word first, then the square word.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B18",
+    "arm": "luna",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "Для поля «налив» из девятисот вычитают триста.",
+        "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.",
+        "stated_in_text": true,
+        "target": "заполните поле"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле",
+        "given": "Для поля «налив» из девятисот вычитают триста.",
+        "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B01",
+    "arm": "luna",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "B14",
+    "arm": "luna",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "Масса кружки с водой — 700 граммов, масса пустой кружки — 200 граммов.",
+        "proposition": "Масса воды равна разности между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false,
+        "target": "Заполнить поле «налив» значением 500 граммов."
+      }
+    ],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "P01",
+    "arm": "luna",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "B07",
+    "arm": "sol",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "B10",
+    "arm": "sol",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» записывают массу воды — разность между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false,
+        "target": "заполните поле «налив»"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле «налив»",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» записывают массу воды — разность между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B09",
+    "arm": "sol",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "given": "",
+        "proposition": "To fill the linen archive field, copy the circle word first, then the square word.",
+        "stated_in_text": true,
+        "target": ""
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "",
+        "given": "",
+        "proposition": "To fill the linen archive field, copy the circle word first, then the square word.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s2"
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s2"
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B03",
+    "arm": "sol",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "Для поля «налив» кружки из девятисот граммов вычитают триста граммов.",
+        "proposition": "В поле «налив» кружки записывают разность между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false,
+        "target": "заполните поле «налив»"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле «налив»",
+        "given": "Для поля «налив» кружки из девятисот граммов вычитают триста граммов.",
+        "proposition": "В поле «налив» кружки записывают разность между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "example_assumption",
+          3,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B17",
+    "arm": "sol",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "given": "",
+        "proposition": "To fill the linen archive field, copy the circle word first and the square word second.",
+        "stated_in_text": true,
+        "target": ""
+      },
+      {
+        "concept": "archive_entry",
+        "given": "For a linen packet marked square ash and circle elm, the archive field reads elm ash.",
+        "proposition": "The instruction continues the preceding archive-field example, so the field to fill is the archive field rather than the routing field.",
+        "stated_in_text": false,
+        "target": "fill in the field"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "",
+        "given": "",
+        "proposition": "To fill the linen archive field, copy the circle word first and the square word second.",
+        "stated_in_text": true
+      },
+      {
+        "concept": "archive_entry",
+        "target": "fill in the field",
+        "given": "For a linen packet marked square ash and circle elm, the archive field reads elm ash.",
+        "proposition": "The instruction continues the preceding archive-field example, so the field to fill is the archive field rather than the routing field.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s3"
+        ],
+        [
+          "connection",
+          5,
+          "example_assumption",
+          3,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s3"
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B18",
+    "arm": "sol",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "Для поля «налив» из 900 граммов вычитают 300 граммов.",
+        "proposition": "Правило из предыдущего примера применимо к новой кружке: в поле «налив» записывают разность масс кружки с водой и без воды.",
+        "stated_in_text": false,
+        "target": "заполните поле"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле",
+        "given": "Для поля «налив» из 900 граммов вычитают 300 граммов.",
+        "proposition": "Правило из предыдущего примера применимо к новой кружке: в поле «налив» записывают разность масс кружки с водой и без воды.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s2"
+        ],
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "connection",
+          5,
+          "example_assumption",
+          3,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ],
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B01",
+    "arm": "sol",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [],
+    "kept_premises": [],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B14",
+    "arm": "sol",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» записывают массу воды — разность между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false,
+        "target": "заполните поле «налив»"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле «налив»",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» записывают массу воды — разность между массой кружки с водой и массой пустой кружки.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "gap",
+          5,
+          null,
+          null,
+          "s2"
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "P01",
+    "arm": "sol",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "index_code",
+        "given": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть.",
+        "proposition": "Код полки определяется размахом номеров на её концах.",
+        "stated_in_text": false,
+        "target": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "index_code",
+        "target": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+        "given": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть.",
+        "proposition": "Код полки определяется размахом номеров на её концах.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "gap",
+          5,
+          null,
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B07",
+    "arm": "astra",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "B10",
+    "arm": "astra",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» кружки записывают массу воды: из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": false,
+        "target": "заполните поле «налив»"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле «налив»",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» кружки записывают массу воды: из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B09",
+    "arm": "astra",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "given": "",
+        "proposition": "The archive field for linen lists the circle word first and the square word second.",
+        "stated_in_text": true,
+        "target": ""
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "",
+        "given": "",
+        "proposition": "The archive field for linen lists the circle word first and the square word second.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s2"
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s2"
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B03",
+    "arm": "astra",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "",
+        "proposition": "Для поля «налив» из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": true,
+        "target": ""
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "",
+        "given": "",
+        "proposition": "Для поля «налив» из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": true
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s2"
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "earlier_claim",
+          3,
+          "s2"
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B17",
+    "arm": "astra",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "archive_entry",
+        "given": "",
+        "proposition": "The linen archive field takes the circle word first and the square word second.",
+        "stated_in_text": true,
+        "target": ""
+      },
+      {
+        "concept": "archive_entry",
+        "given": "the archive field reads elm ash: copy the circle word first, then the square word",
+        "proposition": "The instruction refers back to the linen archive field used in the worked example rather than to the routing field.",
+        "stated_in_text": false,
+        "target": "fill in the field"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "archive_entry",
+        "target": "",
+        "given": "",
+        "proposition": "The linen archive field takes the circle word first and the square word second.",
+        "stated_in_text": true
+      },
+      {
+        "concept": "archive_entry",
+        "target": "fill in the field",
+        "given": "the archive field reads elm ash: copy the circle word first, then the square word",
+        "proposition": "The instruction refers back to the linen archive field used in the worked example rather than to the routing field.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "example_assumption",
+          3,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          3,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B18",
+    "arm": "astra",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "для поля «налив» из девятисот вычитают триста и записывают шестьсот",
+        "proposition": "Для новой кружки заполняют то же поле «налив» по тому же правилу: из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": false,
+        "target": "заполните поле"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле",
+        "given": "для поля «налив» из девятисот вычитают триста и записывают шестьсот",
+        "proposition": "Для новой кружки заполняют то же поле «налив» по тому же правилу: из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s2"
+        ],
+        [
+          "connection",
+          5,
+          "example_assumption",
+          3,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          "s1"
+        ],
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "B01",
+    "arm": "astra",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [],
+    "kept_premises": [],
+    "history": {
+      "novice": [],
+      "knowledgeable": []
+    }
+  },
+  {
+    "case": "B14",
+    "arm": "astra",
+    "line": 3,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "fill_field",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» кружки записывают массу воды: из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": false,
+        "target": "заполните поле «налив»"
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "fill_field",
+        "target": "заполните поле «налив»",
+        "given": "массой семьсот граммов с водой и двести без воды",
+        "proposition": "В поле «налив» кружки записывают массу воды: из массы кружки с водой вычитают массу пустой кружки.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "gap",
+          3,
+          null,
+          null,
+          null
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "case": "P01",
+    "arm": "astra",
+    "line": 5,
+    "raw_role": "instruction",
+    "raw_premises": [
+      {
+        "concept": "shelf_span",
+        "given": "",
+        "proposition": "Размах номеров полки находят, вычитая меньший крайний номер из большего.",
+        "stated_in_text": true,
+        "target": ""
+      },
+      {
+        "concept": "index_code",
+        "given": "Хранитель отмечает полученную разность шесть как размах номеров полки.",
+        "proposition": "В качестве кода полки в каталог записывают размах её номеров.",
+        "stated_in_text": false,
+        "target": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+      }
+    ],
+    "kept_premises": [
+      {
+        "concept": "shelf_span",
+        "target": "",
+        "given": "",
+        "proposition": "Размах номеров полки находят, вычитая меньший крайний номер из большего.",
+        "stated_in_text": true
+      },
+      {
+        "concept": "index_code",
+        "target": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+        "given": "Хранитель отмечает полученную разность шесть как размах номеров полки.",
+        "proposition": "В качестве кода полки в каталог записывают размах её номеров.",
+        "stated_in_text": false
+      }
+    ],
+    "history": {
+      "novice": [
+        [
+          "connection",
+          3,
+          "earlier_claim",
+          1,
+          "s1"
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "gap",
+          5,
+          null,
+          null,
+          "s1"
+        ]
+      ],
+      "knowledgeable": [
+        [
+          "connection",
+          3,
+          "earlier_claim",
+          1,
+          "s1"
+        ],
+        [
+          "connection",
+          5,
+          "stated_in_text",
+          null,
+          null
+        ],
+        [
+          "connection",
+          5,
+          "configured_prior",
+          null,
+          null
+        ]
+      ]
+    }
+  }
+]
