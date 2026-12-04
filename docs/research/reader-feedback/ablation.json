@@ -1,0 +1,90 @@
+{
+  "first_difference": {
+    "case": "D7",
+    "line": 2,
+    "removed": {
+      "kind": "question",
+      "line": 1,
+      "quote": "Which rack completed firing?"
+    },
+    "raw": {
+      "status": "observe",
+      "claim": "The clerk adds a fork mark to a rack only after its firing cycle is complete.",
+      "claim_quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete.",
+      "learned_relation": "A rack with a fork mark has completed its firing cycle.",
+      "relation_owner": "the kiln log clerk’s marking convention",
+      "relation_quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete.",
+      "certainty": "supported",
+      "decision_relation": "The sentence gives a rule for interpreting a fork mark, but no ledger entry identifying any rack or showing its mark has been supplied yet.",
+      "used_line": 0,
+      "target": "",
+      "edit": "",
+      "repairs_line": 0,
+      "answers_line": 1
+    },
+    "accepted": [
+      {
+        "kind": "claim",
+        "line": 2,
+        "text": "The clerk adds a fork mark to a rack only after its firing cycle is complete.",
+        "quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete."
+      },
+      {
+        "kind": "usable_relation",
+        "line": 2,
+        "text": "A rack with a fork mark has completed its firing cycle.",
+        "owner": "the kiln log clerk’s marking convention",
+        "quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete."
+      }
+    ],
+    "seconds": 1.769063541200012
+  },
+  "repair": {
+    "case": "T4",
+    "line": 5,
+    "removed": {
+      "kind": "blocked",
+      "line": 4,
+      "text": "To decide that Rack Birch completed firing, the reader needs a rule connecting a fork mark in the kiln log with completed firing. No usable rule is supplied.",
+      "quote": "So rack Birch completed firing.",
+      "edit": "A fork mark in the kiln log means that the rack completed firing."
+    },
+    "raw": {
+      "status": "ready",
+      "claim": "The clerk adds a fork mark in the kiln log only after a rack’s firing cycle is complete.",
+      "claim_quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete",
+      "learned_relation": "If a rack has a fork mark in the kiln log, its firing cycle is complete.",
+      "relation_owner": "the clerk’s marking convention in the kiln log",
+      "relation_quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete",
+      "certainty": "supported",
+      "decision_relation": "A kiln-log fork mark is sufficient evidence that the rack completed firing; Rack Birch has that mark, so the passage’s conclusion is supported.",
+      "used_line": 5,
+      "target": "",
+      "edit": "",
+      "repairs_line": 3,
+      "answers_line": 1
+    },
+    "accepted": [
+      {
+        "kind": "claim",
+        "line": 5,
+        "text": "The clerk adds a fork mark in the kiln log only after a rack’s firing cycle is complete.",
+        "quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete"
+      },
+      {
+        "kind": "usable_relation",
+        "line": 5,
+        "text": "If a rack has a fork mark in the kiln log, its firing cycle is complete.",
+        "owner": "the clerk’s marking convention in the kiln log",
+        "quote": "the clerk adds a fork mark to a rack only after its firing cycle is complete"
+      },
+      {
+        "kind": "repair",
+        "line": 5,
+        "earlier": 3,
+        "quote": "In the kiln log, the clerk adds a fork mark to a rack only after its firing cycle is complete."
+      }
+    ],
+    "seconds": 1.9145803754217923
+  }
+}

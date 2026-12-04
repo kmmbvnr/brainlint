@@ -1,0 +1,410 @@
+{
+  "D7": {
+    "prefix": {
+      "trace_sha256": "a49dfd2ca8a5ecc6c4c23049a2a3267b5a8b667fc56862b727d508f01c7356f2",
+      "advice": []
+    },
+    "feedback": {
+      "trace_sha256": "c8907b3a2aa3bff530779a4d8b1f14303d9039fff488a70b3eca3bab3345f2ab",
+      "advice": []
+    }
+  },
+  "H2": {
+    "prefix": {
+      "trace_sha256": "0aa6c5ac771e03515c9a7778c4205476cb1e2cad8bbc43adbe00d3549c0a63c1",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Needed: a rule connecting a fork mark in the kiln log to whether a rack completed firing.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "Add a sentence explaining what a fork mark in the kiln log means for firing completion."
+        },
+        {
+          "line": 6,
+          "reason": "The needed rule is that a fork mark in the kiln log indicates that its rack completed firing. The passage has shown a fork mark for Birch and asserted Birch completed firing, but it has not established that rule; the reader has never used the marking convention.",
+          "target": "rack Elm completed firing too",
+          "message": "State the marking convention before this inference: “A fork mark in the kiln log means that the rack completed firing.”"
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "04fee5bb0c2b1686abd6dd452041f1dee342820c410f429ed5b7f3a4f108ea00",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "To determine whether Rack Birch completed firing, the reader needs a rule connecting a fork mark in the kiln log with completed firing. No such rule has been supplied.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "A fork mark in the kiln log means that the rack completed firing."
+        },
+        {
+          "line": 4,
+          "reason": "To decide that Rack Birch completed firing, the reader needs a rule connecting a fork mark in the kiln log with completed firing. No usable rule is supplied.",
+          "target": "So rack Birch completed firing.",
+          "message": "A fork mark in the kiln log means that the rack completed firing."
+        }
+      ]
+    }
+  },
+  "T4": {
+    "prefix": {
+      "trace_sha256": "67ddf4b3d50a37ba99cf6f99efaffbfb3bf99892702782b42132a11f3ca211fd",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Needed: a rule connecting a fork mark in the kiln log to whether a rack completed firing.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "Add a sentence explaining what a fork mark in the kiln log means for firing completion."
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "14bee67d780177c6e24566e43f52e24c6942ed657893878decf9e089494e7966",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "To determine whether Rack Birch completed firing, the reader needs a rule connecting a fork mark in the kiln log with completed firing. No such rule has been supplied.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "A fork mark in the kiln log means that the rack completed firing."
+        },
+        {
+          "line": 4,
+          "reason": "To decide that Rack Birch completed firing, the reader needs a rule connecting a fork mark in the kiln log with completed firing. No usable rule is supplied.",
+          "target": "So rack Birch completed firing.",
+          "message": "A fork mark in the kiln log means that the rack completed firing."
+        },
+        {
+          "line": 5,
+          "earlier": 4,
+          "target": "In the kiln log, the clerk adds a fork mark to a rack only after its firing cycle is complete.",
+          "message": "Move line 5 before the conclusion at line 4."
+        }
+      ]
+    }
+  },
+  "P3": {
+    "prefix": {
+      "trace_sha256": "7c7ce094407caf39173da57fb47c5272109ecce4bb059beac17101e9f79e54e0",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "To determine which racks completed firing, the reader needs a rule linking a fork mark in the kiln log to completion of a firing cycle. The only stated rule concerns fork marks in the drying log and completed drying cycles, so it cannot be applied here.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "State that the clerk adds a fork mark to a rack in the kiln log only after its firing cycle is complete."
+        },
+        {
+          "line": 4,
+          "reason": "The reader needs a rule connecting a fork mark in the kiln log to completion of firing. The only supplied rule concerns a fork mark in the drying log and completion of drying, so it cannot justify this decision.",
+          "target": "So rack Birch completed firing.",
+          "message": "In the kiln log, the clerk adds a fork mark to a rack only after its firing cycle is complete. So rack Birch completed firing."
+        },
+        {
+          "line": 6,
+          "reason": "To decide that Elm completed firing, the reader needs a rule connecting a fork mark in the kiln log to completed firing. The only stated rule concerns a fork mark in the drying log, so it cannot be applied to the kiln log.",
+          "target": "The kiln log shows a fork mark for rack Elm, so rack Elm completed firing too.",
+          "message": "State what a fork mark in the kiln log means for firing completion, for example: “In the kiln log, the clerk adds a fork mark to a rack only after its firing cycle is complete.”"
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "2f2b1facc7f8422ee157d2980db169d3125b5bc50f63078395e93bda6bd64c8f",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "To determine whether Birch completed firing, the reader needs a rule connecting a fork mark in the kiln log to completed firing. The only supplied marking rule applies to the drying log and drying-cycle completion.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "In the kiln log, the clerk adds a fork mark to a rack only after its firing cycle is complete."
+        },
+        {
+          "line": 4,
+          "reason": "To justify that Birch completed firing, the reader needs a rule connecting a fork mark in the kiln log to completed firing. The prior rule applies only to a fork mark in the drying log and completion of drying.",
+          "target": "So rack Birch completed firing.",
+          "message": "In the kiln log, the clerk adds a fork mark to a rack only after its firing cycle is complete."
+        },
+        {
+          "line": 6,
+          "reason": "To determine that Elm completed firing, the reader needs a rule connecting a fork mark in the kiln log to completed firing. The only supplied rule concerns a fork mark in the drying log and completion of drying.",
+          "target": "The kiln log shows a fork mark for rack Elm, so rack Elm completed firing too.",
+          "message": "In the kiln log, the clerk adds a fork mark to a rack only after its firing cycle is complete."
+        }
+      ]
+    }
+  },
+  "M9": {
+    "prefix": {
+      "trace_sha256": "89eeb9a89e850fc53694b4daf39a55ab3e2b72350d4d0cd77dd9b53861a9fa64",
+      "advice": [
+        {
+          "line": 4,
+          "reason": "Needed: a usable rule that a fork mark in the kiln log means that the marked rack completed firing. The reader has only seen a visitor wonder whether the mark might mean this; the mark on Rack Birch alone does not establish the convention.",
+          "target": "So rack Birch completed firing.",
+          "message": "A fork mark in the kiln log means that the rack with the mark completed firing. So rack Birch completed firing."
+        },
+        {
+          "line": 6,
+          "reason": "To determine whether rack Elm completed firing, I need a usable rule connecting a fork mark in the kiln log to completed firing. The earlier passage only says a visitor wondered whether the mark might mean that; it does not establish the rule.",
+          "target": "rack Elm completed firing too",
+          "message": "Un visitante explica que, en el registro del horno, una marca de tenedor significa que el rack completó la cocción. Así que el rack Elm también completó la cocción."
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "bb1c79d5af3f5f86fab7156d0c47f3c13db51022b8bdaf1c848b3ad3aa0677ad",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "To determine whether a rack completed firing, the reader needs a usable rule connecting a fork mark in the kiln log to firing completion. No such rule has been established.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "State what a fork mark in the kiln log means for firing completion, for example: “A fork mark in the kiln log means that firing is complete.”"
+        },
+        {
+          "line": 4,
+          "reason": "Needed: a usable rule that a fork mark in the kiln log indicates firing completion. The sentence provides the conclusion but does not establish that rule.",
+          "target": "So rack Birch completed firing.",
+          "message": "A fork mark in the kiln log means that firing is complete. So rack Birch completed firing."
+        },
+        {
+          "line": 6,
+          "reason": "Needed: a rule that a fork mark in the kiln log means firing is complete. The passage has not established that relation; the earlier visitor only wondered whether it might hold.",
+          "target": "The kiln log shows a fork mark for rack Elm, so rack Elm completed firing too.",
+          "message": "State the rule before this sentence: “A fork mark in the kiln log means that firing is complete.” Then keep: “The kiln log shows a fork mark for rack Elm, so rack Elm completed firing too.”"
+        }
+      ]
+    }
+  },
+  "S1": {
+    "prefix": {
+      "trace_sha256": "ae5d56c324dad31df2a0bf2346a7bf48ec78ba95b2f5de46b9885d3f907385bc",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Need a rule that a fork mark in the kiln log means the rack completed firing. The profile supplies this rule: a fork mark is entered only after a rack completes firing.",
+          "target": "Rack Birch has a fork mark in the kiln log.",
+          "message": "Add: “A rack with a fork mark in the kiln log has completed firing.”"
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "8f5f93a190f34f8dced85b113c1f1c1246a92fcd02b5b0b814676ca4b8d45f78",
+      "advice": []
+    }
+  },
+  "K8": {
+    "prefix": {
+      "trace_sha256": "528e8fbabc77a167f5485570620cbd91bbc1cb25ba4f0592b5fc7280b41591c7",
+      "advice": []
+    },
+    "feedback": {
+      "trace_sha256": "72b4582bc7fc1ecd506377fe567948f95beb74219c02ed5c531ac15fd7867da2",
+      "advice": []
+    }
+  },
+  "A6": {
+    "prefix": {
+      "trace_sha256": "243f96cdbf7fe3002735559d3710e33f8bb21e848c512bf0b06c7ef85e9335a6",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Чтобы определить, взвесили ли тележку, нужно знать, означает ли ромб в журнале весов, что тележку взвесили. Такое местное правило отметок не сообщено.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "В журнале весов ромб напротив номера означает, что тележку взвесили. Напротив тележки семь стоит ромб."
+        },
+        {
+          "line": 5,
+          "reason": "Чтобы определить по записи, взвесили ли тележку, нужно знать местное правило отметок. Ромб напротив тележки семь позволил сделать такой вывод в строке 4, но правило, связывающее ромб со взвешиванием, не указано. Дата следующей записи этого пробела не заполняет.",
+          "target": "Следующая запись датирована вторником.",
+          "message": "В журнале весов напротив каждой уже взвешенной тележки ставят ромб."
+        },
+        {
+          "line": 6,
+          "reason": "Чтобы определить по записи, взвесили ли тележку, нужно знать, что ромб в журнале весов означает, что тележку взвесили. В предыдущих предложениях это значение не установлено: вывод о тележке семь сам по себе не задаёт правило.",
+          "target": "В журнале весов напротив тележки девять тоже стоит ромб, значит, её тоже уже взвесили.",
+          "message": "В журнале весов напротив тележки девять тоже стоит ромб. Ромб в журнале весов означает, что тележку уже взвесили. Значит, тележку девять тоже уже взвесили."
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "35ec605a107c698549b22a3b41253c2785eddd83903c9270844919566269f0a8",
+      "advice": [
+        {
+          "line": 2,
+          "reason": "Чтобы определить, взвесили ли тележку, нужно знать, какая отметка в журнале означает, что её взвесили. Здесь сказано только, чем записывают номера; правила отметок нет.",
+          "target": "Номера тележек записывают простым карандашом.",
+          "message": "Номера тележек записывают простым карандашом, а рядом с номером взвешенной тележки ставят ромб."
+        },
+        {
+          "line": 3,
+          "reason": "Чтобы определить, взвесили ли тележку семь, нужно знать, означает ли ромб напротив номера, что тележку взвесили. Здесь сообщается только о наличии ромба.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "В журнале весов напротив тележки семь стоит ромб. Ромб напротив номера означает, что тележку взвесили."
+        },
+        {
+          "line": 4,
+          "reason": "Чтобы сделать вывод, нужно правило: ромб напротив номера тележки означает, что её уже взвесили. В прочитанном тексте такого правила нет.",
+          "target": "Значит, тележку семь уже взвесили.",
+          "message": "Значит, тележку семь уже взвесили: ромб напротив номера означает, что тележку взвесили."
+        },
+        {
+          "line": 6,
+          "reason": "Для вывода нужно правило: ромб напротив номера тележки означает, что её взвесили. В прочитанном тексте такого правила нет; предыдущий вывод о тележке семь его не устанавливает.",
+          "target": "В журнале весов напротив тележки девять тоже стоит ромб, значит, её тоже уже взвесили.",
+          "message": "В журнале весов напротив тележки девять тоже стоит ромб. Ромб напротив номера означает, что тележку взвесили, значит, тележку девять тоже уже взвесили."
+        }
+      ]
+    }
+  },
+  "N1": {
+    "prefix": {
+      "trace_sha256": "efbf5800e29905b06c7a6bbb024c3ce818ed35672a726a7718a2c709864ceead",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Чтобы определить, взвесили ли тележку, нужно знать, означает ли ромб в журнале весов, что тележку взвесили. Такое местное правило отметок не сообщено.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "В журнале весов ромб напротив номера означает, что тележку взвесили. Напротив тележки семь стоит ромб."
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "696d8e8dc1fa5a998049d14fc0686b3ba08f3210f3e0d3651ad802bcd7b4882e",
+      "advice": [
+        {
+          "line": 2,
+          "reason": "Чтобы определить, взвесили ли тележку, нужно знать, какая отметка в журнале означает, что её взвесили. Здесь сказано только, чем записывают номера; правила отметок нет.",
+          "target": "Номера тележек записывают простым карандашом.",
+          "message": "Номера тележек записывают простым карандашом, а рядом с номером взвешенной тележки ставят ромб."
+        },
+        {
+          "line": 3,
+          "reason": "Чтобы определить, взвесили ли тележку семь, нужно знать, означает ли ромб напротив номера, что тележку взвесили. Здесь сообщается только о наличии ромба.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "В журнале весов напротив тележки семь стоит ромб. Ромб напротив номера означает, что тележку взвесили."
+        },
+        {
+          "line": 4,
+          "reason": "Чтобы сделать вывод, нужно правило: ромб напротив номера тележки означает, что её уже взвесили. В прочитанном тексте такого правила нет.",
+          "target": "Значит, тележку семь уже взвесили.",
+          "message": "Значит, тележку семь уже взвесили: ромб напротив номера означает, что тележку взвесили."
+        },
+        {
+          "line": 5,
+          "earlier": 4,
+          "target": "В журнале весов ромб ставят только после того, как тележку взвесили.",
+          "message": "Перенесите пояснение из строки 5 перед выводом в строке 4."
+        }
+      ]
+    }
+  },
+  "V3": {
+    "prefix": {
+      "trace_sha256": "6fcd7b5ded5f947583ddaac3ac7131e359cf2e17481e3bdf5db34219664837a9",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Чтобы определить, взвесили ли тележку, нужно знать местное правило отметок в журнале весов; правило о ромбе в журнале ворот этого не устанавливает.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "В журнале весов ромб ставят только после того, как тележку взвесили."
+        },
+        {
+          "line": 4,
+          "reason": "Чтобы сделать этот вывод, нужно знать, что в журнале весов ромб ставят только после взвешивания. Известное правило относится к журналу ворот и не обосновывает вывод о взвешивании.",
+          "target": "Значит, тележку семь уже взвесили.",
+          "message": "В журнале весов ромб ставят только после того, как тележку взвесили. Значит, тележку семь уже взвесили."
+        },
+        {
+          "line": 6,
+          "reason": "Чтобы заключить, что тележку девять взвесили, нужно местное правило, связывающее ромб в журнале весов со взвешиванием. Правило о ромбе в журнале ворот этого не устанавливает.",
+          "target": "значит, её тоже уже взвесили",
+          "message": "В журнале весов ромб ставят только после того, как тележку взвесили, значит, тележку девять уже взвесили."
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "db7dd90b1dc21654c6a0bb8210e2f2afad5fcc1b4252b3f23b344140ec3ee3a5",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Нужна местная связь между ромбом в журнале весов и фактом взвешивания: например, правило, что ромб ставят только после взвешивания тележки. Правило из журнала ворот относится только к журналу ворот и здесь неприменимо.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "В журнале весов ромб ставят только после того, как тележку взвесили."
+        },
+        {
+          "line": 4,
+          "reason": "Для такого вывода нужно местное правило журнала весов: если напротив тележки стоит ромб, её уже взвесили. Известное правило относится только к журналу ворот и не позволяет сделать вывод о взвешивании.",
+          "target": "Значит, тележку семь уже взвесили.",
+          "message": "В журнале весов ромб ставят только после того, как тележку взвесили."
+        },
+        {
+          "line": 6,
+          "reason": "Чтобы заключить, что тележку девять взвесили, нужно правило журнала весов: если напротив тележки стоит ромб, её уже взвесили. Правило о ромбе относится только к журналу ворот.",
+          "target": "В журнале весов напротив тележки девять тоже стоит ромб, значит, её тоже уже взвесили.",
+          "message": "В журнале весов ромб ставят только после того, как тележку взвесили."
+        }
+      ]
+    }
+  },
+  "F2": {
+    "prefix": {
+      "trace_sha256": "accbed88fd6d854b5c9c81fc23dc4b210ff06f3fb6f063ba4aee00c306ebc1a8",
+      "advice": [
+        {
+          "line": 4,
+          "reason": "Чтобы решить, взвесили ли тележку, нужно знать местное правило, что ромб в журнале весов означает, что тележку взвесили. Это правило не установлено: стажёр лишь предположил его.",
+          "target": "Значит, тележку семь уже взвесили.",
+          "message": "В журнале весов ромб напротив тележки означает, что её уже взвесили."
+        },
+        {
+          "line": 5,
+          "reason": "Чтобы определить, взвесили ли тележку, нужно знать местное правило, связывающее запись в журнале с фактом взвешивания. Дата записи во вторник такого правила не даёт.",
+          "target": "Следующая запись датирована вторником.",
+          "message": "В журнале весов ромб напротив номера тележки означает, что тележку уже взвесили. Следующая запись датирована вторником."
+        },
+        {
+          "line": 6,
+          "reason": "Чтобы решить, взвесили ли тележку девять, нужно знать, что ромб в журнале весов означает, что тележку взвесили. Этого правила читатель ещё не знает: в предложении 2 это лишь предположение стажёра о ромбе напротив тележки семь.",
+          "target": "В журнале весов напротив тележки девять тоже стоит ромб, значит, её тоже уже взвесили.",
+          "message": "В журнале весов ромбом отмечают уже взвешенные тележки. Напротив тележки девять тоже стоит ромб, значит, её тоже уже взвесили."
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "84d440851d3b13cfe90d8df5be1dfad84f465593b05e34d771de0e8c397cdfe1",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Чтобы определить, взвесили ли тележку семь, нужно знать, что ромб напротив неё в журнале весов означает, что её взвесили. Это лишь предположение стажёра, а не установленное правило.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "Добавьте: «По правилу журнала весов ромб напротив номера тележки означает, что её уже взвесили»."
+        },
+        {
+          "line": 4,
+          "reason": "Чтобы решить, взвесили ли тележку семь, нужно знать, что ромб напротив её номера в журнале весов означает, что её уже взвесили. Стажёр лишь предположил это, так что правило не установлено.",
+          "target": "Значит, тележку семь уже взвесили.",
+          "message": "Добавьте перед этим предложением: «По правилу журнала весов ромб напротив номера тележки означает, что её уже взвесили»."
+        },
+        {
+          "line": 6,
+          "reason": "Чтобы решить, взвесили ли тележку девять, нужно правило, что ромб напротив номера тележки в журнале весов означает, что её уже взвесили. Этого правила в прочитанном тексте нет: стажёр только предположил такую связь.",
+          "target": "В журнале весов напротив тележки девять тоже стоит ромб, значит, её тоже уже взвесили.",
+          "message": "Добавьте перед этим предложением: «По правилу журнала весов ромб напротив номера тележки означает, что её уже взвесили»."
+        }
+      ]
+    }
+  },
+  "Y5": {
+    "prefix": {
+      "trace_sha256": "38bacadb9d19fd03023466934010dd77350a64a7190c0fe61dcf62dd01ee19d4",
+      "advice": [
+        {
+          "line": 3,
+          "reason": "Нужно правило, связывающее ромб в журнале весов с тем, что тележку взвесили. Профиль сообщает, что ромб ставят только после взвешивания, но это правило не дано в прочитанном тексте.",
+          "target": "В журнале весов напротив тележки семь стоит ромб.",
+          "message": "Добавить: «В журнале весов ромб ставят только после взвешивания тележки»."
+        }
+      ]
+    },
+    "feedback": {
+      "trace_sha256": "dfaebbef78f7395e32fee0a811dc2d019e520332dfcc3fd32e762f3c83596578",
+      "advice": []
+    }
+  }
+}

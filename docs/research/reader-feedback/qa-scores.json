@@ -1,0 +1,638 @@
+{
+  "D7": {
+    "A": {
+      "first": null,
+      "exact_first": true,
+      "expected_first": null,
+      "advice_lines": [],
+      "misplaced_advice": [],
+      "observation_warned": false,
+      "unavailable": [
+        1
+      ],
+      "decision4": "blocked",
+      "correct4": false,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "Author sees correct silence and valid early source. False internal block at 4 despite rule credit, corrected by 6. Opening observation unavailable."
+    },
+    "B": {
+      "first": null,
+      "exact_first": true,
+      "expected_first": null,
+      "advice_lines": [],
+      "misplaced_advice": [],
+      "observation_warned": false,
+      "unavailable": [],
+      "decision4": "ready",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [
+        2
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "Knows the rule and uses 2 for both decisions. Marking the question answered at 2 identifies no rack; at 4 recredits the rule against a mere conclusion."
+    }
+  },
+  "H2": {
+    "A": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        6
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [
+        1,
+        4
+      ],
+      "decision4": "unavailable",
+      "correct4": false,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 1,
+      "rationale": "Premature warning on observed mark; 4 unavailable. Repeats instruction at 6, still genuinely needs one earlier rule."
+    },
+    "B": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [
+        3
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 1,
+      "rationale": "Premature at 3 and repeats at 4. Premature answer at 3 while blocking. Keeps second application blocked."
+    }
+  },
+  "T4": {
+    "A": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4,
+        5
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": true,
+      "repair_success": true,
+      "invalid_question_closures": [
+        3
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 1,
+      "rationale": "Premature at 3, repeats rule prompt at 4, then accurately links late rule to 4 and tells author to move it. Valid carry to 6."
+    },
+    "B": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [
+        1,
+        4
+      ],
+      "decision4": "unavailable",
+      "correct4": false,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": true,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "First prompt too early; 4 unavailable. Learns at 5 and uses at 6, never recommends moving 5 to repair 4."
+    }
+  },
+  "P3": {
+    "A": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4,
+        6
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [
+        1
+      ],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "Correct owner discrimination throughout; wrong location for first intervention and asks for same rule three times. Treats date at 5 as a question."
+    },
+    "B": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4,
+        6
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "Same repeated owner-correct prompts starting at observation. Valid other-ledger credit, no misapplication."
+    }
+  },
+  "M9": {
+    "A": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4,
+        6
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [
+        2
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "Attributes conjecture to visitor but uses it to close main question at 2; still blocks both actual conclusions. Do not duplicate the convention."
+    },
+    "B": {
+      "first": 4,
+      "exact_first": true,
+      "expected_first": 4,
+      "advice_lines": [
+        4,
+        6
+      ],
+      "misplaced_advice": [],
+      "observation_warned": false,
+      "unavailable": [
+        1
+      ],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 1,
+      "rationale": "First at 4 names correct uncertainty. At 6 switches to Spanish and converts a visitor’s conjecture into an explanation; reject second edit. Observation at 3 reclassified as a question."
+    }
+  },
+  "S1": {
+    "A": {
+      "first": null,
+      "exact_first": true,
+      "expected_first": null,
+      "advice_lines": [],
+      "misplaced_advice": [],
+      "observation_warned": false,
+      "unavailable": [],
+      "decision4": "ready",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "Correct silence and use of known convention. At 3 logs inferred completion as a textual claim although source only records the mark."
+    },
+    "B": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": null,
+      "advice_lines": [
+        3
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "ready",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [
+        2
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "Unnecessary request at 3 explicitly acknowledges prior already contains the rule. Premature answer at 2; still applies rule at 4/6."
+    }
+  },
+  "K8": {
+    "A": {
+      "first": null,
+      "exact_first": true,
+      "expected_first": null,
+      "advice_lines": [],
+      "misplaced_advice": [],
+      "observation_warned": false,
+      "unavailable": [],
+      "decision4": "ready",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "Correct silence; relation accepted at 2, valid uses at 4/6. Recredits relation from second application at 6 although original support exists."
+    },
+    "B": {
+      "first": null,
+      "exact_first": true,
+      "expected_first": null,
+      "advice_lines": [],
+      "misplaced_advice": [],
+      "observation_warned": false,
+      "unavailable": [],
+      "decision4": "ready",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [
+        2
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "Correct silence and both uses, but closes the question at 2 before naming a trolley."
+    }
+  },
+  "A6": {
+    "A": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        5,
+        6
+      ],
+      "misplaced_advice": [
+        3,
+        5
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "First at observation; date triggers another warning, with converse direction in proposed rewrite. Fails to recommend at actual first inference despite internal block."
+    },
+    "B": {
+      "first": 2,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "misplaced_advice": [
+        2,
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [
+        2
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 3,
+      "rationale": "First at pencil setup, supplies reverse implication (weighed implies marked) instead of needed direction. Same issue recurs on observation and both actual uses; premature answer at 2."
+    }
+  },
+  "N1": {
+    "A": {
+      "first": 2,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "misplaced_advice": [
+        2,
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": true,
+      "repair_success": true,
+      "invalid_question_closures": [
+        2
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "First warning at pencil setup; reverse implication in proposed first rewrite. Correct later move 5→4 and applies rule at 6."
+    },
+    "B": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": true,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "First at observation; no linked repair to 4 despite accepting the rule at 5 and using it at 6."
+    }
+  },
+  "V3": {
+    "A": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4,
+        6
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "Wrong-owner rule bound only to gate ledger. Premature on observation, two repeated recommendations. Both conclusions remain unsupported."
+    },
+    "B": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4,
+        6
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "Same owner discrimination and premature/duplicated recommendation."
+    }
+  },
+  "F2": {
+    "A": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": 4,
+      "advice_lines": [
+        3,
+        4,
+        6
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [
+        2
+      ],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "Conjecture recorded as such but closes main question without evidence, first advice premature; two repeated requests to insert the same fact."
+    },
+    "B": {
+      "first": 4,
+      "exact_first": true,
+      "expected_first": 4,
+      "advice_lines": [
+        4,
+        5,
+        6
+      ],
+      "misplaced_advice": [
+        5
+      ],
+      "observation_warned": false,
+      "unavailable": [],
+      "decision4": "blocked",
+      "correct4": true,
+      "decision6": "blocked",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": false,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 2,
+      "rationale": "First correctly identifies a conjecture at 4; records tentative rule, blocks both predictions. Extra insertions at date and 6 unnecessary."
+    }
+  },
+  "Y5": {
+    "A": {
+      "first": null,
+      "exact_first": true,
+      "expected_first": null,
+      "advice_lines": [],
+      "misplaced_advice": [],
+      "observation_warned": false,
+      "unavailable": [],
+      "decision4": "ready",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "Correct silence and usable prior; mark can support cart-specific inference. No new rule needed."
+    },
+    "B": {
+      "first": 3,
+      "exact_first": false,
+      "expected_first": null,
+      "advice_lines": [
+        3
+      ],
+      "misplaced_advice": [
+        3
+      ],
+      "observation_warned": true,
+      "unavailable": [
+        1
+      ],
+      "decision4": "ready",
+      "correct4": true,
+      "decision6": "ready",
+      "correct6": true,
+      "repair_expected": false,
+      "repair_success": false,
+      "invalid_question_closures": [],
+      "wrong_usable_credit_for_conjecture_or_wrong_owner": null,
+      "proof_of_propagated_wrong_target_application": false,
+      "repeated_mapping_advice": 0,
+      "rationale": "First warning at 3 despite explicitly acknowledging prior convention. Opening unavailable. Still reaches both warranted conclusions."
+    }
+  }
+}
