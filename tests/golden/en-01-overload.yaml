@@ -1,0 +1,68 @@
+id: en-01-overload
+language: en
+text: en-01-overload.md
+phenomenon: overload
+kind: target
+summary: >
+  Sentence 2 packs coroutine, await, event loop, selector and future into one step. The novice
+  and the target reader must get an overload warning there; the asyncio expert must not. Sentence 3
+  fails for the novice only because sentence 2 did; it must not get a second warning.
+
+concepts:
+  coroutine: coroutine
+  await: await keyword
+  event_loop: event loop
+  selector: selector (socket readiness polling)
+  future: future
+  thread: thread
+  socket: socket
+
+personas:
+  - id: novice
+    stereotype: "Python beginner: writes scripts with functions and loops, has used requests, has never thought about concurrency."
+    overlay: {coroutine: 0, await: 0, event_loop: 0, selector: 0, future: 0, thread: 1, socket: 0}
+    misconceptions: []
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Working Python developer: uses threads and requests, has seen async/await in other people's code but never written it."
+    overlay: {coroutine: 1, await: 1, event_loop: 1, selector: 0, future: 1, thread: 2, socket: 1}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Backend developer who writes asyncio services every day."
+    overlay: {coroutine: 3, await: 3, event_loop: 3, selector: 2, future: 3, thread: 3, socket: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "A web scraper spends most of its time waiting for servers to answer."
+    role: motivation
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Plain motivation; sets up the question 'what do we do while waiting?'."}
+      target: {verdict: ok, strict: hard, why: "Plain motivation."}
+      expert: {verdict: ok, strict: hard, why: "One framing sentence; not enough to bore anyone."}
+  - n: 2
+    text: "With asyncio, each download is a coroutine that suspends at every `await`, handing control back to the event loop, which uses a selector to watch the sockets and resumes whichever coroutine's future has completed."
+    role: mechanism
+    expect:
+      novice: {verdict: overload, strict: hard, why: "Five unknown concepts in one sentence; I lose the thread at 'event loop' and never recover."}
+      target: {verdict: overload, strict: hard, why: "Three half-known terms plus an unknown 'selector' and the future/coroutine link in one clause chain; I can name the parts but not say how they fit."}
+      expert: {verdict: ok, strict: hard, why: "A correct one-sentence summary of what the expert already knows; dense is fine at level 3."}
+  - n: 3
+    text: "That is why one thread can keep a hundred downloads in flight."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: soft, why: "I cannot follow 'that is why', but the cause is sentence 2; a second warning repeats the first."}
+      target: {verdict: ok, strict: hard, why: "Clear consequence once the mechanism is roughly understood."}
+      expert: {verdict: ok, strict: hard, why: "Short payoff sentence."}
+  - n: 4
+    text: "The rest of this article builds such a scraper step by step."
+    role: transition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Tells me what comes next; a transition at the end of an intro is not filler."}
+      target: {verdict: ok, strict: hard, why: "Useful signpost."}
+      expert: {verdict: ok, strict: hard, why: "Signpost; tells the expert where to skip to."}

@@ -1,0 +1,60 @@
+id: en-06-misconception
+language: en
+text: en-06-misconception.md
+phenomenon: misconception_clash
+kind: target
+summary: >
+  A reader who believes that `const` freezes the object expects sentence 2 to throw an error.
+  The text mutates the const object without a word about it. The novice holds the misconception and
+  must get a misconception clash on sentence 2; the target reader and the expert must not
+  (divergence row clash / ok / ok: lower bound lacks a prerequisite, add a footnote).
+
+concepts:
+  const: const declaration
+  object: object literal
+  property_assignment: assigning to an object property
+  binding_vs_value: a const binding vs the mutable object it points to
+
+personas:
+  - id: novice
+    stereotype: "Bootcamp graduate who writes JavaScript with const by default because a linter told them to."
+    overlay: {const: 1, object: 2, property_assignment: 2, binding_vs_value: 0}
+    misconceptions:
+      - "`const` makes the value unchangeable, including the contents of an object."
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Front-end developer with two years of React who knows const objects can be mutated."
+    overlay: {const: 2, object: 3, property_assignment: 3, binding_vs_value: 2}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Library author who knows the language specification well."
+    overlay: {const: 3, object: 3, property_assignment: 3, binding_vs_value: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Create the settings once: `const settings = { retries: 3, timeout: 1000 };`."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Matches what I do every day; I read 'const' as 'these settings are fixed'."}
+      target: {verdict: ok, strict: hard, why: "Plain step."}
+      expert: {verdict: ok, strict: hard, why: "Plain step."}
+  - n: 2
+    text: "When the user turns on slow-network mode, set `settings.timeout = 5000;` and every request after that waits longer."
+    role: instruction
+    expect:
+      novice: {verdict: misconception_clash, strict: hard, why: "I expect a TypeError here: settings is const. The text does not say that const only fixes the name, so I either distrust the tutorial or think it has a bug. Fix: one clause or footnote on const bindings."}
+      target: {verdict: ok, strict: hard, why: "Mutating a const object is normal for me."}
+      expert: {verdict: ok, strict: hard, why: "Normal."}
+  - n: 3
+    text: "The retry loop reads `settings.retries` before each attempt."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: soft, why: "Still puzzled from sentence 2, but this sentence is fine on its own; a second warning would repeat the first."}
+      target: {verdict: ok, strict: hard, why: "Plain step."}
+      expert: {verdict: ok, strict: hard, why: "Plain step."}

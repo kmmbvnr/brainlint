@@ -1,0 +1,61 @@
+id: en-07-example-after-dense
+language: en
+text: en-07-example-after-dense.md
+phenomenon: overload
+kind: control
+summary: >
+  Sentence 1 is a dense definition for a novice (closure, scope of creation, variable lifetime), but
+  sentences 2-3 work through an example that covers every part of it. The window aggregator must
+  suppress the overload on sentence 1, and the example must not be flagged as redundant. Nothing
+  fires for anyone; the expert may at most get a soft note.
+
+concepts:
+  function: function
+  closure: closure
+  enclosing_scope: scope where a function was created
+  variable_lifetime: variable outlives the call that created it
+  inner_function: function defined and returned inside another function
+
+personas:
+  - id: novice
+    stereotype: "Python learner who knows functions, return values and local variables, and has never returned a function from a function."
+    overlay: {function: 2, closure: 0, enclosing_scope: 1, variable_lifetime: 0, inner_function: 0}
+    misconceptions:
+      - "Local variables are destroyed as soon as the function returns."
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Python developer who uses decorators from libraries but has never named or written a closure."
+    overlay: {function: 3, closure: 1, enclosing_scope: 2, variable_lifetime: 1, inner_function: 2}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Python core contributor who knows cell objects and free variables."
+    overlay: {function: 3, closure: 3, enclosing_scope: 3, variable_lifetime: 3, inner_function: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "A closure is a function together with the variables from the scope where it was created, and those variables stay alive for as long as the function does."
+    role: definition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Dense on its own, and it contradicts my belief about local variables, but sentences 2-3 resolve both right away; a warning here would push the author to split a definition that already works."}
+      target: {verdict: ok, strict: hard, why: "Puts a name on what decorators do."}
+      expert: {verdict: ok, strict: hard, why: "Precise enough."}
+  - n: 2
+    text: "For example, `make_counter()` sets `count = 0` and returns an inner function `increment` that adds one to `count`."
+    role: example
+    expect:
+      novice: {verdict: ok, strict: hard, why: "The example I need; returning a function is new but shown concretely. Must not be flagged as filler or redundant."}
+      target: {verdict: ok, strict: hard, why: "Classic example."}
+      expert: {verdict: ok, strict: soft, why: "The textbook example bores the expert a little; a soft 'can skip' note on 2-3 would be tolerable, 'delete' would not."}
+  - n: 3
+    text: "After `make_counter()` has returned, calling `increment()` three times gives 1, 2 and 3, because `count` is still alive inside the closure."
+    role: example
+    expect:
+      novice: {verdict: ok, strict: hard, why: "This is where my misconception is corrected, explicitly ('still alive'); no clash."}
+      target: {verdict: ok, strict: hard, why: "Clear payoff."}
+      expert: {verdict: ok, strict: soft, why: "See sentence 2."}
