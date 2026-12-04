@@ -128,3 +128,127 @@ def test_single_new_marker_in_return_instruction(tmp_path, capsys):
     )
     (item,) = json.loads(capsys.readouterr().out)["texts"][0]["summary"]["passage_review"]
     assert item["action"] == "keep" and item["later_use"]["text"] == rows[2]
+
+
+@pytest.mark.parametrize(
+    "lang,task,resume,permission,history,ordinary",
+    [
+        (
+            "en",
+            "Inspect the print batch.",
+            "Release the batch at the loading dock.",
+            "A countersignature permits the press operator to proceed.",
+            "The print shop formerly displayed its retired logo on visitor stationery.",
+            "The reception desk stocks blue envelopes.",
+        ),
+        (
+            "ru",
+            "Сверьте остаток на складе.",
+            "Внесите остаток в ведомость.",
+            "Второй свидетель придаёт исправлению законную силу.",
+            "Прежний заведующий коллекционировал сувенирные марки.",
+            "На стене конторы висит календарь.",
+        ),
+    ],
+)
+def test_permission_and_disposable_background(
+    tmp_path, capsys, lang, task, resume, permission, history, ordinary
+):
+    path = tmp_path / "guide.txt"
+    fixture = tmp_path / "signals.json"
+    for claim, expected in [(permission, []), (history, ["cut"]), (ordinary, [])]:
+        rows = [task, claim, resume]
+        path.write_text("\n\n".join(rows))
+        fixture.write_text(
+            json.dumps(
+                {
+                    "extractions": [
+                        {"text": text, "extraction": {"role": role}}
+                        for text, role in zip(
+                            rows, ("instruction", "claim", "instruction"), strict=True
+                        )
+                    ],
+                    "signals": [{"text": claim, "persona_id": "target", "rule_id": "RED002"}],
+                }
+            )
+        )
+        assert cli.main(
+            [
+                "check",
+                str(path),
+                "--backend",
+                "replay",
+                "--fixtures",
+                str(fixture),
+                "--lang",
+                lang,
+                "--passage-review",
+                "--format",
+                "json",
+            ]
+        ) in (0, 1)
+        items = json.loads(capsys.readouterr().out)["texts"][0]["summary"]["passage_review"]
+        assert [item["action"] for item in items] == expected
+
+
+@pytest.mark.parametrize(
+    "resume", ["Внесите акт замены в журнал пломбы.", "Внесите его номер в журнал пломбы."]
+)
+def test_permission_in_rst_followed_by_its_example(tmp_path, capsys, resume):
+    claim = "Подпись начальника разрешает изменить запись."
+    example = "Например, начальник подписывает акт при повреждении оттиска."
+    start = "Запишите номер пломбы в журнал."
+    note = "При повреждении пломбы получите у начальника смены акт замены."
+    path = tmp_path / "guide.rst"
+    path.write_text(
+        f"{start}\n\n.. note::\n    {note}\n\nОформление замены\n=================\n\n"
+        f"{claim}\n\n{example}\n\n{resume}"
+    )
+    rows = [start, note, claim, example, resume]
+    fixture = tmp_path / "responses.json"
+    fixture.write_text(
+        json.dumps(
+            {
+                "extractions": [
+                    {
+                        "text": text,
+                        "extraction": {
+                            "role": role,
+                            "used": [{"concept": "new:replacement", "surface": "акт замены"}]
+                            if "акт замены" in text and "акт замены" in resume
+                            else [],
+                        },
+                    }
+                    for text, role in zip(
+                        rows,
+                        ["instruction", "instruction", "claim", "example", "instruction"],
+                        strict=True,
+                    )
+                ],
+                "signals": [
+                    {"text": text, "persona_id": "target", "rule_id": "RED002"}
+                    for text in (claim, example)
+                ],
+            }
+        )
+    )
+    assert cli.main(
+        [
+            "check",
+            str(path),
+            "--backend",
+            "replay",
+            "--fixtures",
+            str(fixture),
+            "--lang",
+            "ru",
+            "--passage-review",
+            "--format",
+            "json",
+        ]
+    ) in (0, 1)
+    summary = json.loads(capsys.readouterr().out)["texts"][0]["summary"]
+    assert summary["passage_review_status"] == "supplied_signals"
+    assert [(i["thought"]["line"], i["action"]) for i in summary["passage_review"]] == [
+        (11, "keep")
+    ]
