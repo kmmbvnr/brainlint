@@ -9,7 +9,13 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
+from brainlint.backends import build_backends
 from brainlint.cli import main
+from brainlint.config import load_config
+from brainlint.diagnostics import LineIndex
+from brainlint.linter import lint
+from brainlint.passage import passage_review, review_status
+from brainlint.sources import read_source
 from scripts.measurement_extraction import dump
 from scripts.record_decisions import decision_cost
 
@@ -92,10 +98,58 @@ def execute(live):
         print(buffer.getvalue(), end="")
 
 
+def audit():
+    for filename in CASES:
+        path = DATA / "texts" / filename
+        cfg = load_config(
+            str(DATA / (filename.split("-")[0] + ".yaml")),
+            overrides={
+                "llm": {
+                    "backend": "replay",
+                    "fixtures": str(DATA / "records" / (path.stem + ".json")),
+                }
+            },
+        )
+        extractor, decider = build_backends(cfg)
+        result = lint(read_source(str(path)), cfg, extractor, decider)
+        index = LineIndex(result.source_text)
+        candidates = []
+        for step in result.analysis.steps:
+            decision = step.personas[0].decision
+            if any(signal.rule_id == "RED002" for signal in decision.candidates):
+                s = step.sentence
+                candidates.append(
+                    {
+                        "sentence": s.id,
+                        "line": index.position(s.span[0])[0],
+                        "span": s.span,
+                        "role": step.extraction.role,
+                        "text": s.text,
+                    }
+                )
+        print(
+            json.dumps(
+                {
+                    "file": filename,
+                    "sentences": len(result.analysis.steps),
+                    "evaluated": review_status(result, cfg, decider),
+                    "candidates": candidates,
+                    "displayed": passage_review(result),
+                },
+                ensure_ascii=False,
+            )
+        )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--live", action="store_true")
-    if parser.parse_args().live:
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--live", action="store_true")
+    modes.add_argument("--audit", action="store_true")
+    args = parser.parse_args()
+    if args.audit:
+        audit()
+    elif args.live:
         import openai
 
         if os.environ.get("BRAINLINT_OFFLINE") == "1":

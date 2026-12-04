@@ -1,0 +1,323 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "docs/research/publication-transfer/texts/rust-control.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "By the same token, if your slice includes the last byte of the `String`, you can drop the trailing number.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "your slice",
+            "named": true
+          },
+          {
+            "concept": "new:string",
+            "surface": "the `String`",
+            "named": true
+          },
+          {
+            "concept": "new:trailing_number",
+            "surface": "the trailing number",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice",
+            "target": "you can drop the trailing number",
+            "given": "your slice includes the last byte of the `String`",
+            "proposition": "Including the last byte of the String's slice makes the trailing number unnecessary.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If your slice includes the last byte of the String, you can drop the trailing number."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "your slice",
+            "named": true
+          },
+          {
+            "concept": "new:string",
+            "surface": "the `String`",
+            "named": true
+          },
+          {
+            "concept": "new:trailing_number",
+            "surface": "the trailing number",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice",
+            "proposition": "Including the last byte of the String's slice makes the trailing number unnecessary.",
+            "stated_in_text": false,
+            "target": "you can drop the trailing number",
+            "given": "your slice includes the last byte of the `String`"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If your slice includes the last byte of the String, you can drop the trailing number."
+        ]
+      }
+    },
+    {
+      "text": "That means these are equal:",
+      "extraction": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "these",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "these",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "You can also drop both values to take a slice of the entire string.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "a slice",
+            "named": true
+          },
+          {
+            "concept": "new:string",
+            "surface": "the entire string",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You can omit both slice-bound values to take a slice of the entire string."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "a slice",
+            "named": true
+          },
+          {
+            "concept": "new:string",
+            "surface": "the entire string",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You can omit both slice-bound values to take a slice of the entire string."
+        ]
+      }
+    },
+    {
+      "text": "So these are equal:",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "these",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice",
+            "target": "these are equal",
+            "given": "You can omit both slice-bound values to take a slice of the entire string.",
+            "proposition": "The two forms being compared denote the same slice.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The two forms being compared are equal."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice",
+            "surface": "these",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice",
+            "proposition": "The two forms being compared denote the same slice.",
+            "stated_in_text": false,
+            "target": "these are equal",
+            "given": "You can omit both slice-bound values to take a slice of the entire string."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The two forms being compared are equal."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {
+    "eb12ad07c177472850183e56b7edfdd2c743b0d9e025c28bda2c1cd11a6fdc94": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.02
+        }
+      ],
+      "usage": {
+        "input_tokens": 469,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 469
+      }
+    },
+    "d4304e588fdd62e2d071369cfe34d8ddbaeccd531e8ffd4c37136a080d7f2248": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.23
+        }
+      ],
+      "usage": {
+        "input_tokens": 449,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 449
+      }
+    },
+    "1eb3319927962174244bc88f96738b971fa67f187295b9cbb048284fab87967f": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 499,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 499
+      }
+    },
+    "ac39bebf95b9014ed9b82c4cc7f053c59cd1858a30afdab5f1930dc542bcac07": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 542,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 542
+      }
+    }
+  },
+  "signals": []
+}

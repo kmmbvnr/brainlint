@@ -1,0 +1,1555 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "docs/research/publication-transfer/texts/django-new.rst",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Now, create a polls/results.html template:",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:template",
+            "surface": "template",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new_template",
+            "surface": "template",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Now, go to /polls/1/ in your browser and vote in the question.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:browser",
+            "surface": "your browser",
+            "named": true
+          },
+          {
+            "concept": "new:polls_question",
+            "surface": "the question",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:polls_question",
+            "target": "vote in the question",
+            "given": "go to /polls/1/ in your browser",
+            "proposition": "A question is available at the polls page and can be voted on.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should go to /polls/1/ in their browser and vote in the question."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:browser",
+            "surface": "your browser",
+            "named": true
+          },
+          {
+            "concept": "new:polls_question",
+            "surface": "the question",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:polls_question",
+            "proposition": "A question is available at the polls page and can be voted on.",
+            "stated_in_text": false,
+            "target": "vote in the question",
+            "given": "go to /polls/1/ in your browser"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should go to /polls/1/ in their browser and vote in the question."
+        ]
+      }
+    },
+    {
+      "text": "You should see a results page that gets updated each time you vote.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:template",
+            "surface": "results page",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "You",
+            "named": false
+          },
+          {
+            "concept": "new:polls_question",
+            "surface": "you vote",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:polls_question",
+            "target": "",
+            "given": "",
+            "proposition": "Voting updates the results page each time.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should see a results page.",
+          "The results page gets updated each time the reader votes."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:template",
+            "surface": "results page",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "You",
+            "named": false
+          },
+          {
+            "concept": "new:polls_question",
+            "surface": "you vote",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:polls_question",
+            "proposition": "Voting updates the results page each time.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should see a results page.",
+          "The results page gets updated each time the reader votes."
+        ]
+      }
+    },
+    {
+      "text": "If you submit the form without having chosen a choice, you should see the error message.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:polls_question",
+            "surface": "the form",
+            "named": true
+          },
+          {
+            "concept": "new:template",
+            "surface": "the error message",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:polls_question",
+            "target": "",
+            "given": "",
+            "proposition": "Submitting the form without choosing a choice causes an error message to appear.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If the reader submits the form without choosing a choice, the reader should see the error message."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:polls_question",
+            "surface": "the form",
+            "named": true
+          },
+          {
+            "concept": "new:polls_question",
+            "surface": "a choice",
+            "named": true
+          },
+          {
+            "concept": "new:template",
+            "surface": "the error message",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:polls_question",
+            "proposition": "Submitting the form without choosing a choice causes an error message to appear.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If the reader submits the form without choosing a choice, the reader should see the error message."
+        ]
+      }
+    },
+    {
+      "text": "The detail() (from Tutorial 3 ) and results() views are very short -- and, as mentioned above, redundant.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:detail_view",
+            "surface": "The detail() (from Tutorial 3 )",
+            "named": true
+          },
+          {
+            "concept": "new:results_view",
+            "surface": "results() views",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:redundant_views",
+            "target": "",
+            "given": "",
+            "proposition": "The detail() and results() views are redundant.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The detail() and results() views are very short.",
+          "The detail() and results() views are redundant."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:detail_view",
+            "surface": "The detail() (from Tutorial 3 )",
+            "named": true
+          },
+          {
+            "concept": "new:results_view",
+            "surface": "results() views",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:redundant_views",
+            "proposition": "The detail() and results() views are redundant.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The detail() and results() views are very short.",
+          "The detail() and results() views are redundant."
+        ]
+      }
+    },
+    {
+      "text": "The index() view, which displays a list of polls, is similar.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:index_view",
+            "surface": "The index() view",
+            "named": true
+          },
+          {
+            "concept": "new:polls_list",
+            "surface": "a list of polls",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:index_view",
+            "target": "",
+            "given": "",
+            "proposition": "The index() view displays a list of polls.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The index() view is similar to the detail() and results() views."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:index_view",
+            "surface": "The index() view",
+            "named": true
+          },
+          {
+            "concept": "new:polls_list",
+            "surface": "a list of polls",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:index_view",
+            "proposition": "The index() view displays a list of polls.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The index() view is similar to the detail() and results() views."
+        ]
+      }
+    },
+    {
+      "text": "These views represent a common case of basic web development: getting data from the database according to a parameter passed in the URL, loading a template and returning the rendered template.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:common_web_development_case",
+            "surface": "a common case of basic web development",
+            "named": true
+          },
+          {
+            "concept": "new:database_data_retrieval",
+            "surface": "getting data from the database according to a parameter passed in the URL",
+            "named": false
+          },
+          {
+            "concept": "new:template_loading_and_rendering",
+            "surface": "loading a template and returning the rendered template",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:detail_view",
+            "surface": "These views",
+            "named": false
+          },
+          {
+            "concept": "new:results_view",
+            "surface": "These views",
+            "named": false
+          },
+          {
+            "concept": "new:index_view",
+            "surface": "These views",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:detail_view",
+            "target": "",
+            "given": "",
+            "proposition": "The detail() view is one of the views being discussed.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:results_view",
+            "target": "",
+            "given": "",
+            "proposition": "The results() view is one of the views being discussed.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:index_view",
+            "target": "",
+            "given": "",
+            "proposition": "The index() view is one of the views being discussed.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "These views represent a common case of basic web development.",
+          "These views get data from the database according to a parameter passed in the URL.",
+          "These views load a template and return the rendered template."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:common_web_development_case",
+            "surface": "a common case of basic web development",
+            "named": true
+          },
+          {
+            "concept": "new:database_data_retrieval",
+            "surface": "getting data from the database according to a parameter passed in the URL",
+            "named": false
+          },
+          {
+            "concept": "new:template_loading_and_rendering",
+            "surface": "loading a template and returning the rendered template",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:detail_view",
+            "surface": "These views",
+            "named": false
+          },
+          {
+            "concept": "new:results_view",
+            "surface": "These views",
+            "named": false
+          },
+          {
+            "concept": "new:index_view",
+            "surface": "These views",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:detail_view",
+            "proposition": "The detail() view is one of the views being discussed.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:results_view",
+            "proposition": "The results() view is one of the views being discussed.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:index_view",
+            "proposition": "The index() view is one of the views being discussed.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "These views represent a common case of basic web development.",
+          "These views get data from the database according to a parameter passed in the URL.",
+          "These views load a template and return the rendered template."
+        ]
+      }
+    },
+    {
+      "text": "Because this is so common, Django provides a shortcut, called the \"generic views\" system.",
+      "extraction": {
+        "role": "motivation",
+        "introduced": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the \"generic views\" system",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:common_web_development_case",
+            "surface": "this",
+            "named": false
+          },
+          {
+            "concept": "new:template_loading_and_rendering",
+            "surface": "getting data from the database according to a parameter passed in the URL, loading a template and returning the rendered template",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:common_web_development_case",
+            "target": "",
+            "given": "",
+            "proposition": "The described pattern of retrieving database data and rendering a template occurs commonly.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:generic_views_system",
+            "target": "",
+            "given": "",
+            "proposition": "Because the pattern is common, Django provides a shortcut called the generic views system.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Django provides a shortcut called the generic views system because the described pattern is common."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "motivation",
+        "introduced": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the \"generic views\" system",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:common_web_development_case",
+            "surface": "this",
+            "named": false
+          },
+          {
+            "concept": "new:template_loading_and_rendering",
+            "surface": "getting data from the database according to a parameter passed in the URL, loading a template and returning the rendered template",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:common_web_development_case",
+            "proposition": "The described pattern of retrieving database data and rendering a template occurs commonly.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:generic_views_system",
+            "proposition": "Because the pattern is common, Django provides a shortcut called the generic views system.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Django provides a shortcut called the generic views system because the described pattern is common."
+        ]
+      }
+    },
+    {
+      "text": "Generic views abstract common patterns to the point where you don't even need to write Python code to write an app.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:generic_views_abstraction",
+            "surface": "Generic views abstract common patterns to the point where you don't even need to write Python code to write an app",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "Generic views",
+            "named": true
+          },
+          {
+            "concept": "new:common_web_development_case",
+            "surface": "common patterns",
+            "named": false
+          },
+          {
+            "concept": "new:python_code",
+            "surface": "Python code",
+            "named": true
+          },
+          {
+            "concept": "new:app",
+            "surface": "an app",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:generic_views_system",
+            "target": "you don't even need to write Python code to write an app",
+            "given": "Django provides a shortcut called the generic views system because the described pattern is common.",
+            "proposition": "The generic views system abstracts common patterns enough that an app can be written without Python code.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Generic views abstract common patterns to the point where a person does not even need to write Python code to write an app."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:generic_views_abstraction",
+            "surface": "Generic views abstract common patterns to the point where you don't even need to write Python code to write an app",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "Generic views",
+            "named": true
+          },
+          {
+            "concept": "new:common_web_development_case",
+            "surface": "common patterns",
+            "named": false
+          },
+          {
+            "concept": "new:python_code",
+            "surface": "Python code",
+            "named": true
+          },
+          {
+            "concept": "new:app",
+            "surface": "an app",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:generic_views_system",
+            "proposition": "The generic views system abstracts common patterns enough that an app can be written without Python code.",
+            "stated_in_text": false,
+            "target": "you don't even need to write Python code to write an app",
+            "given": "Django provides a shortcut called the generic views system because the described pattern is common."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Generic views abstract common patterns to the point where a person does not even need to write Python code to write an app."
+        ]
+      }
+    },
+    {
+      "text": "For example, the ListView and DetailView generic views abstract the concepts of \"display a list of objects\" and \"display a detail page for a particular type of object\" respectively.",
+      "extraction": {
+        "role": "example",
+        "introduced": [
+          {
+            "concept": "new:listview",
+            "surface": "ListView",
+            "named": true
+          },
+          {
+            "concept": "new:detailview",
+            "surface": "DetailView",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "generic views",
+            "named": true
+          },
+          {
+            "concept": "new:object_list_display",
+            "surface": "display a list of objects",
+            "named": false
+          },
+          {
+            "concept": "new:object_detail_display",
+            "surface": "display a detail page for a particular type of object",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The ListView generic view abstracts the concept of displaying a list of objects.",
+          "The DetailView generic view abstracts the concept of displaying a detail page for a particular type of object."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [
+          {
+            "concept": "new:listview",
+            "surface": "ListView",
+            "named": true
+          },
+          {
+            "concept": "new:detailview",
+            "surface": "DetailView",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "generic views",
+            "named": true
+          },
+          {
+            "concept": "new:object_list_display",
+            "surface": "display a list of objects",
+            "named": false
+          },
+          {
+            "concept": "new:object_detail_display",
+            "surface": "display a detail page for a particular type of object",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The ListView generic view abstracts the concept of displaying a list of objects.",
+          "The DetailView generic view abstracts the concept of displaying a detail page for a particular type of object."
+        ]
+      }
+    },
+    {
+      "text": "Let's convert our poll app to use the generic views system, so we can delete a bunch of our own code.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:app",
+            "surface": "our poll app",
+            "named": true
+          },
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the generic views system",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:generic_views_system",
+            "target": "",
+            "given": "",
+            "proposition": "Using the generic views system will allow the poll app's own code to be deleted.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "We will convert our poll app to use the generic views system.",
+          "Using the generic views system will allow us to delete some of our own code."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:app",
+            "surface": "our poll app",
+            "named": true
+          },
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the generic views system",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:generic_views_system",
+            "proposition": "Using the generic views system will allow the poll app's own code to be deleted.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "We will convert our poll app to use the generic views system.",
+          "Using the generic views system will allow us to delete some of our own code."
+        ]
+      }
+    },
+    {
+      "text": "We'll have to take a few steps to make the conversion.",
+      "extraction": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:app",
+            "surface": "our poll app",
+            "named": true
+          },
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the conversion",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "We will have to take a few steps to make the conversion."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:app",
+            "surface": "our poll app",
+            "named": true
+          },
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the conversion",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "We will have to take a few steps to make the conversion."
+        ]
+      }
+    },
+    {
+      "text": "We will:",
+      "extraction": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the conversion",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "the conversion",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Convert the URLconf.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "generic views",
+            "named": true
+          },
+          {
+            "concept": "new:app",
+            "surface": "the conversion",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should convert the URLconf."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "generic views",
+            "named": true
+          },
+          {
+            "concept": "new:app",
+            "surface": "the conversion",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should convert the URLconf."
+        ]
+      }
+    },
+    {
+      "text": "Delete some of the old, unneeded views.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:redundant_views",
+            "surface": "old, unneeded views",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should delete some of the old, unneeded views."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:redundant_views",
+            "surface": "old, unneeded views",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should delete some of the old, unneeded views."
+        ]
+      }
+    },
+    {
+      "text": "Introduce new views based on Django's generic views.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "Django's generic views",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Introduce new views based on Django's generic views."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "Django's generic views",
+            "named": true
+          },
+          {
+            "concept": "new:generic_views_system",
+            "surface": "new views",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Introduce new views based on Django's generic views."
+        ]
+      }
+    },
+    {
+      "text": "Read on for details.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "details",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should continue reading to learn the details."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:generic_views_system",
+            "surface": "details",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should continue reading to learn the details."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {
+    "5bf9dd8fc8c9d527f796e3f7e0c071b0587bb419c9a156c92a02ee5691cf22d1": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 309,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 309
+      }
+    },
+    "db51572b1ddce5fccae69bd0d37edda81982cfb9967a1ec549fab2445fc2a072": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 483,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 483
+      }
+    },
+    "0f1d2b889330d01639089085ed4d7f0354dd72f026e0f75b10ed1ed5c0a8d7c9": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 581,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 581
+      }
+    },
+    "38332179a4d04aa0e819594f671cb13b42cc3143053a6a9f6e045e57c32744ab": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 580,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 580
+      }
+    },
+    "bf8f79025a58a8defe3a76c95320d5be72bc70e418c87b6f13e4bcf8602d53b1": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.17
+        }
+      ],
+      "usage": {
+        "input_tokens": 590,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      }
+    },
+    "b518aa7e25d31b17f464f4bfb7d202942c5dd9609613e497a1cd503a2479b77e": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.04
+        }
+      ],
+      "usage": {
+        "input_tokens": 686,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 686
+      }
+    },
+    "ac62e29b612dea10cf91d0deb849ddc3a6fd1ef4c1f6353776f52f597b688387": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 1069,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1069
+      }
+    },
+    "cb379123456d4c40700e7423db114b8810e8a2d6440e053acfdf39c1880e1bc6": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.8
+        }
+      ],
+      "usage": {
+        "input_tokens": 1132,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1132
+      }
+    },
+    "f7225afa5a5580fde57bab38477ab65c77f45464c7d794ceafbc7f6730caab47": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.84
+        }
+      ],
+      "usage": {
+        "input_tokens": 1283,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1121,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1121,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1283
+      }
+    },
+    "03b168340e76d20f17e168f0ab37e70a62fe9a18997bc6f38e6ba48cbd9bf110": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.9
+        }
+      ],
+      "usage": {
+        "input_tokens": 1397,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1235,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1235,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1397
+      }
+    },
+    "cb9d9dea19c13a42b6f82fba09ec9fd23bc18237862bb10b8780bb205f1b911b": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.9
+        }
+      ],
+      "usage": {
+        "input_tokens": 1592,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1430,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1430,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1592
+      }
+    },
+    "6debee2c1e2d0af61619cce498eadfb8d165c0829b48ae9af5d626786bce096a": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 1545,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1383,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1383,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1545
+      }
+    },
+    "e3fca78196f2eed8ad04fc6bddc9b50b38e6956ecd89b07c33f14f254acaffa2": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.59
+        }
+      ],
+      "usage": {
+        "input_tokens": 1514,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1352,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1352,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1514
+      }
+    },
+    "6cf7695758a4121259991a344e7abc324dba6e27e68db931e704e7e14b622d0b": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 1553,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1391,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1391,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1553
+      }
+    },
+    "c1b6e6323b5b11e2ec06ab789d3c17423ddaf39bf6661c82338b91e38106291b": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 1579,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1417,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1417,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1579
+      }
+    },
+    "a74662b48eb67d375be5ec762fc641ecd1eb07f583fc96f7a5a1faf44c5706f3": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.24
+        }
+      ],
+      "usage": {
+        "input_tokens": 1636,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1474,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1474,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1636
+      }
+    },
+    "36845d01af39718bd2736b17a87cea6321117eb49a068c04d94ec704630d24a6": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.95
+        }
+      ],
+      "usage": {
+        "input_tokens": 1642,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1480,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1480,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1642
+      }
+    }
+  },
+  "signals": []
+}

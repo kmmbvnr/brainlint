@@ -1,0 +1,59 @@
+Passage review — docs/research/publication-transfer/texts/rust-old.md
+No passage edits suggested.
+Passage review — docs/research/publication-transfer/texts/django-old.rst
+No passage edits suggested.
+Passage review — docs/research/publication-transfer/texts/rust-control.md
+No passage edits suggested.
+Passage review — docs/research/publication-transfer/texts/rust-new.md
+No passage edits suggested.
+Passage review — docs/research/publication-transfer/texts/django-new.rst
+
+novice — Complete and test the voting flow before converting views.
+Keep this passage
+Later text returns to this detail.
+  Passage (line 29): Because this is so common, Django provides a shortcut,
+called the "generic views" system.
+  Earlier task (line 16): Now, go to ``/polls/1/`` in your browser and vote in
+the question.
+  Task resumes (line 39): Let's convert our poll app to use the generic views
+system, so we can delete a bunch of our own code.
+  Later use (line 32): Generic views abstract common patterns to the point where
+you don't even need to write Python code to write an app.
+
+novice — Complete and test the voting flow before converting views.
+Keep this passage
+Later text returns to this detail.
+  Passage (line 32): Generic views abstract common patterns to the point where
+you don't even need to write Python code to write an app.
+  Earlier task (line 16): Now, go to ``/polls/1/`` in your browser and vote in
+the question.
+  Task resumes (line 39): Let's convert our poll app to use the generic views
+system, so we can delete a bunch of our own code.
+  Later use (line 33): For example, the
+:class:`~django.views.generic.list.ListView` and
+:class:`~django.views.generic.detail.DetailView` generic views abstract the
+concepts of "display a list of objects" and "display a detail page for a
+particular type of object" respectively.
+
+novice — Complete and test the voting flow before converting views.
+Keep this passage
+Later text returns to this detail.
+  Passage (line 33): For example, the
+:class:`~django.views.generic.list.ListView` and
+:class:`~django.views.generic.detail.DetailView` generic views abstract the
+concepts of "display a list of objects" and "display a detail page for a
+particular type of object" respectively.
+  Earlier task (line 16): Now, go to ``/polls/1/`` in your browser and vote in
+the question.
+  Task resumes (line 39): Let's convert our poll app to use the generic views
+system, so we can delete a bunch of our own code.
+  Later use (line 39): Let's convert our poll app to use the generic views
+system, so we can delete a bunch of our own code.
+
+novice — Complete and test the voting flow before converting views.
+Keep this passage
+This passage explains or qualifies the task.
+  Passage (line 41): We will:
+  Earlier task (line 39): Let's convert our poll app to use the generic views
+system, so we can delete a bunch of our own code.
+  Task resumes (line 43): Convert the URLconf.
