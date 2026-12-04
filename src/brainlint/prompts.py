@@ -95,6 +95,27 @@ for _field in ("target", "given"):
     _premise["required"].append(_field)
     _premise["properties"][_field] = {"type": "string"}
 
+REPAIR_VERSION = "extract-v3-repair-1"
+REPAIR_SCHEMA = deepcopy(SCHEMA)
+REPAIR_SCHEMA["required"].append("repairs")
+REPAIR_SCHEMA["properties"]["repairs"] = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["number", "evidence"],
+        "properties": {"number": {"type": "integer"}, "evidence": {"type": "string"}},
+    },
+}
+REPAIR_INSTRUCTION = (
+    "For each numbered earlier missing premise, decide whether the CURRENT sentence "
+    "actually asserts that relation, including by paraphrase. Check participants, direction, "
+    "owner, scope, conditions and negation. Reversed roles, an unrelated participant or shared "
+    "topic alone cannot repair it. For each established premise return its number and an exact "
+    "current-sentence quote establishing the relation. Otherwise return an empty repairs list. "
+    "Preserve any distinct prerequisite the current sentence itself needs."
+)
+
 INFERENCE = {
     "en": "For an unstated prerequisite, quote the target conclusion from the current sentence "
     "in target and the fact from the current sentence or preceding text/claims in given. "

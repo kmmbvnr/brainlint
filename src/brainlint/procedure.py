@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass, field
 
 from brainlint.models import Role
+from brainlint.repair import grounded_repair
 
 
 @dataclass
@@ -73,7 +74,18 @@ class ProcedureHistory:
         # Only prior evidence can support a link. Retain the original gap when a
         # later sentence explicitly states its premise.
         for key, gap in list(self.pending.items()):
-            if any(c.strip(" .").casefold() == key for c in extraction.claims):
+            exact = any(c.strip(" .").casefold() == key for c in extraction.claims)
+            if extraction.repairs is None:
+                semantic = grounded_repair(gap, text, extraction)
+            else:
+                semantic = any(
+                    r.earlier == gap["sentence"]
+                    and r.premise == gap["premise"]
+                    and r.evidence.strip()
+                    and r.evidence in text
+                    for r in extraction.repairs
+                )
+            if exact or semantic:
                 event(
                     "repair", earlier=gap["sentence"], premise=gap["premise"], text=gap["premise"]
                 )
@@ -122,7 +134,7 @@ class ProcedureHistory:
                     text=premise,
                     given=list(extraction.claims),
                 )
-                self.pending[key] = gap
+                self.pending[key] = {**gap, "concept": pre.concept}
 
         self.cue = None
         # Ignore quoted samples addressed to another actor, including continuation

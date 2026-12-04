@@ -48,6 +48,7 @@ def test_extraction_has_the_d11_d12_d20_fields() -> None:
         "prerequisites",
         "questions_opened",
         "questions_closed",
+        "repairs",
         "misconceptions",
         "claims",
     }

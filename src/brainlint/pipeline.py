@@ -151,7 +151,18 @@ class _TextState:
     questions: dict[str, OpenQuestion] = field(default_factory=dict)
     claims: list[str] = field(default_factory=list)
 
+    prior_premises: list[tuple[str, str]] = field(default_factory=list)
+
     def advance(self, sentence: Sentence, extraction: Extraction) -> None:
+        repaired = {(r.earlier, r.premise) for r in extraction.repairs or ()}
+        self.prior_premises = [p for p in self.prior_premises if p not in repaired]
+        self.prior_premises.extend(
+            (sentence.id, p.proposition)
+            for p in extraction.prerequisites
+            if not p.stated_in_text and p.proposition
+        )
+        # Bound the extra context without evicting the reader's actual gap history.
+        self.prior_premises = self.prior_premises[-8:]
         self.read.append(sentence)
         self.claims.extend(extraction.claims)
         for concept_id in extraction.concept_ids():
@@ -393,6 +404,7 @@ def run(
         context = ExtractionContext(
             language=language,
             read_so_far=tuple(text_state.read),
+            prior_premises=tuple(text_state.prior_premises),
             known_concepts=tuple(text_state.concepts),
             open_questions=tuple(text_state.questions.values()),
             legacy_questions=tuple(legacy_questions.values())

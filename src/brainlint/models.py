@@ -9,7 +9,14 @@ from __future__ import annotations
 from enum import IntEnum, StrEnum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_serializer,
+    model_validator,
+)
 
 ConceptId = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")]
 """Canonical concept id: ASCII snake_case in every language, e.g. ``event_loop``."""
@@ -224,6 +231,12 @@ class MisconceptionHit(_Model):
     relation: Literal["contradicts", "addresses"]
 
 
+class PremiseRepair(_Model):
+    earlier: str
+    premise: str
+    evidence: str
+
+
 class Extraction(_Model):
     """Structure of one sentence, read against the text so far. No difficulty judgement (D1).
 
@@ -242,6 +255,15 @@ class Extraction(_Model):
     misconceptions: list[MisconceptionHit] = Field(default_factory=list)
     claims: list[str] = Field(default_factory=list)
     """Short canonical propositions the sentence asserts (D20)."""
+
+    repairs: list[PremiseRepair] | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler):
+        data = handler(self)
+        if self.repairs is None:
+            data.pop("repairs", None)  # Preserve the original replay format for legacy rows.
+        return data
 
     def concept_ids(self) -> list[str]:
         """Distinct concepts the sentence introduces or uses, in order of appearance."""

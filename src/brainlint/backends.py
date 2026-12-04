@@ -62,6 +62,7 @@ class ExtractionContext:
     claims: tuple[str, ...] = ()
     """Atomic claims of the sentences read so far (D20), to judge ``stated_in_text``."""
 
+    prior_premises: tuple[tuple[str, str], ...] = ()
     legacy_questions: tuple[OpenQuestion, ...] | None = None
     """Pre-equivalence open IDs for exact lookup of historical offline recordings."""
 
