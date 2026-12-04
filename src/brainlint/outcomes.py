@@ -11,6 +11,7 @@ def reader_outcomes(personas, states, steps, sections, index):
     first_seen = {}
     mentions = Counter()
     explained = set()
+    explanations = {}
     introduced = {}
     demonstrated = {}
     addressed = {}
@@ -33,6 +34,12 @@ def reader_outcomes(personas, states, steps, sections, index):
             introduced.setdefault(ref.concept, loc)
             if extraction.role in (Role.DEFINITION, Role.MECHANISM):
                 explained.add(ref.concept)
+                if (
+                    ref.concept not in personas.concepts
+                    and loc == introduced[ref.concept]
+                    and (len(extraction.introduced) > 1 or not ref.named)
+                ):
+                    explanations[ref.concept] = sentence.text
         for hit in extraction.misconceptions:
             if hit.relation == "addresses":
                 addressed.setdefault(hit.id, loc)
@@ -87,6 +94,11 @@ def reader_outcomes(personas, states, steps, sections, index):
                 learned.append(
                     concept_item(cid, where)
                     | {
+                        **(
+                            {"explanation": explanations[cid]}
+                            if not example and cid in explanations
+                            else {}
+                        ),
                         "from": int(start),
                         "to": int(end),
                         "evidence": "example" if example else "introduction",

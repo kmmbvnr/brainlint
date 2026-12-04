@@ -105,7 +105,9 @@ def test_standalone_outcome_matches_json(capsys, examples, lang, article, title)
     assert models[0]["takeaways"] and models[0]["learned"] != models[-1]["learned"]
 
 
-def test_empty_and_long_output():
+@pytest.mark.parametrize("width", [48, 60, 78])
+def test_empty_and_long_output(monkeypatch, width):
+    monkeypatch.setenv("COLUMNS", str(width))
     empty = evaluate([])
     out = format_reader_summary([empty])
     assert "No modeled knowledge gain" in out and "No questions left open" in out
@@ -122,7 +124,9 @@ def test_empty_and_long_output():
         for n in range(30)
     ]
     result = evaluate(rows)
+    result.path = "/long-directory" * 9 + "/article.md"
     report = format_reader_summary([result])
+    assert report.splitlines()[0].endswith("/article.md")
     assert "27 more" in report and "…" in report
-    assert all(len(line) <= 78 for line in report.splitlines())
+    assert all(len(line) <= width for line in report.splitlines())
     assert len(result.analysis.reader_outcomes[0]["learned"]) == 30
