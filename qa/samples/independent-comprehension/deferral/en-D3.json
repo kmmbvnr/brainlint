@@ -1,0 +1,55 @@
+{
+  "extractions": [
+    {
+      "text": "Open the specimen drawer.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Open the specimen drawer."
+        ]
+      }
+    },
+    {
+      "text": "Each mount has a numbered tab.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Each mount has a numbered tab."
+        ]
+      }
+    },
+    {
+      "text": "Choose the mount for this exercise.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Choose the mount for this exercise."
+        ]
+      }
+    },
+    {
+      "text": "Set it on the table.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Set it on the table."
+        ]
+      }
+    },
+    {
+      "text": "Before this exercise ends, we will identify the workshop that made the mount.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Before this exercise ends, we will identify the workshop that made the mount."
+        ],
+        "questions_opened": [
+          {
+            "id": "s5.q1",
+            "text": "Which workshop made the mount?"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "M1": {
+    "lang": "ru",
+    "concepts": [
+      "число_промежутков",
+      "запас_разделителей"
+    ],
+    "text": "На полке лежат пять лотков и восемь разделителей для карточек.\n\nОпределите, сколько разделителей установить между восемью лотками в одном ряду.\n\nВнутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+    "priors": {
+      "novice": "Умеет считать и вычитать, впервые расставляет разделители.",
+      "knowledgeable": "Знает правило подсчёта внутренних промежутков и ставит по одному разделителю."
+    },
+    "watch_vocabulary": {
+      "число_промежутков": "число промежутков",
+      "запас_разделителей": "запас разделителей"
+    },
+    "task_target": "число_промежутков"
+  },
+  "M2": {
+    "lang": "en",
+    "concepts": [
+      "gap_count",
+      "clip_stock"
+    ],
+    "text": "Four bays with three gaps between them need three clips, one for each gap.\n\nWork out how many clips to fit between seven bays in one row.\n\nA row has one fewer internal gap than bays and takes one clip in each.",
+    "priors": {
+      "novice": "Counts and subtracts, has never fitted clips between bays.",
+      "knowledgeable": "Already uses one clip per internal gap and knows the gap-count rule."
+    },
+    "watch_vocabulary": {
+      "gap_count": "gap count",
+      "clip_stock": "clip stock"
+    },
+    "task_target": "gap_count"
+  },
+  "M3": {
+    "lang": "en",
+    "concepts": [
+      "gap_count",
+      "clip_stock"
+    ],
+    "text": "The order log lists four bays and three clips left over from last week.\n\nWork out how many clips to fit between seven bays in one row.\n\nA row has one fewer internal gap than bays and takes one clip in each.",
+    "priors": {
+      "novice": "Counts and subtracts, has never fitted clips between bays.",
+      "knowledgeable": "Already uses one clip per internal gap and knows the gap-count rule."
+    },
+    "watch_vocabulary": {
+      "gap_count": "gap count",
+      "clip_stock": "clip stock"
+    },
+    "task_target": "gap_count"
+  },
+  "M4": {
+    "lang": "ru",
+    "concepts": [
+      "число_промежутков",
+      "запас_разделителей"
+    ],
+    "text": "В ряду из пяти лотков четыре промежутка, поэтому между соседними лотками ставят четыре разделителя.\n\nОпределите, сколько разделителей установить между восемью лотками в одном ряду.\n\nВнутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель.",
+    "priors": {
+      "novice": "Умеет считать и вычитать, впервые расставляет разделители.",
+      "knowledgeable": "Знает правило подсчёта внутренних промежутков и ставит по одному разделителю."
+    },
+    "watch_vocabulary": {
+      "число_промежутков": "число промежутков",
+      "запас_разделителей": "запас разделителей"
+    },
+    "task_target": "число_промежутков"
+  },
+  "M5": {
+    "lang": "ru",
+    "concepts": [
+      "чистая_длительность",
+      "запас_плёнки"
+    ],
+    "watch_vocabulary": {
+      "чистая_длительность": "длительность записи без паузы",
+      "запас_плёнки": "остаток плёнки"
+    },
+    "task_target": "чистая_длительность",
+    "priors": {
+      "novice": "Умеет вычитать, впервые рассчитывает чистую длительность записи.",
+      "knowledgeable": "Вычитает длительность пауз из длительности сеанса, чтобы узнать чистую длительность."
+    },
+    "text": "Сеанс занял десять минут, из них две ушли на паузу, поэтому на плёнке записано восемь минут.\n\nНазовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.\n\nЧтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы."
+  },
+  "M6": {
+    "lang": "ru",
+    "concepts": [
+      "чистая_длительность",
+      "запас_плёнки"
+    ],
+    "watch_vocabulary": {
+      "чистая_длительность": "длительность записи без паузы",
+      "запас_плёнки": "остаток плёнки"
+    },
+    "task_target": "чистая_длительность",
+    "priors": {
+      "novice": "Умеет вычитать, впервые рассчитывает чистую длительность записи.",
+      "knowledgeable": "Вычитает длительность пауз из длительности сеанса, чтобы узнать чистую длительность."
+    },
+    "text": "На коробке плёнки номер десять, а на крышке магнитофона наклеена цифра восемь.\n\nНазовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.\n\nЧтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы."
+  }
+}
