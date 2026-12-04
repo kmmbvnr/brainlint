@@ -1,8 +1,6 @@
 """Rule registry (as Airlint's).
 
-A rule is an id, a name, a default severity and a ``check`` function. Rules with no check are
-reserved: they appear in the registry and config, but no built-in check runs yet. Signals that
-the decision layer raises for a reserved rule (the replay backend) still become diagnostics.
+A rule can run in the per-persona decider or provide a diagnostic check over the analysis.
 """
 
 from __future__ import annotations

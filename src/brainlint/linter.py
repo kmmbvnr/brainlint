@@ -11,6 +11,7 @@ from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.models import PersonaSet, Section, Sentence
 from brainlint.pipeline import SentenceStep, run
 from brainlint.rules import REGISTRY, Rule, all_rules
+from brainlint.rules.messages import message as reader_message
 from brainlint.sources import SourceText
 from brainlint.splitter import split_source
 
@@ -181,15 +182,29 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 for p in step.personas
                 if p.persona_id in notes and p.decision.also
             }
+            signals = [
+                signal
+                for p in step.personas
+                for signal in p.decision.signals
+                if signal.rule_id == rule_id and signal.quote
+            ]
+            metrics = {"sentence": step.sentence.id, "notes": notes}
+            if also:
+                metrics["also"] = also
+            if signals:
+                first = signals[0]
+                reasons = list(dict.fromkeys(s.detail for s in signals if s.detail))
+                related = list(dict.fromkeys(i for s in signals for i in s.related))
+                if related:
+                    metrics["related"] = related
+                message = reader_message(
+                    ctx.config.lang, rule_id, personas, first.quote, ", ".join(reasons), related
+                )
             diagnostics.append(
                 ctx.diagnostic(
                     *step.sentence.span,
                     message,
-                    {
-                        "sentence": step.sentence.id,
-                        "notes": notes,
-                        **({"also": also} if also else {}),
-                    },
+                    metrics,
                     personas=personas,
                 )
             )

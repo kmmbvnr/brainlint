@@ -103,7 +103,7 @@ def test_text_format_is_airlint_shaped(capsys, examples) -> None:
     assert code == 1
     lines = out.splitlines()
     assert lines[0] == (
-        f"{examples / 'en/event-loop.md'}:9:1: LOD001 Too many new or not-yet-integrated "
+        f"{examples / 'en/event-loop.md'}:9:1: LOD001 [warning] Too many new or not-yet-integrated "
         "elements in one step for target: Task queue, asynchronous operation and callback "
         "in one step."
     )
@@ -120,7 +120,7 @@ def test_explain_prints_one_line_per_sentence_with_persona_columns(capsys, examp
     assert len(rows) == 10
     assert rows[3].startswith("9:1 ")
     # load/ceiling: the numbers come from the live recording; the arithmetic is tested elsewhere
-    assert re.search(r" \d+/2! LOD003 +\d+/3 LOD001 +\d+/5 ", rows[3])
+    assert re.search(r" \d+/2! LOD003 +\d+/3! LOD001 +\d+/5 ", rows[3])
     assert rows[3].endswith("puts its callback into the task queue.")
     assert AIRLINT_TEXT_LINE.match(lines[12])  # the findings follow the timeline
 

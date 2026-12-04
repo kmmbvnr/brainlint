@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import re
 
+from brainlint.config import MemoryParameters
 from brainlint.models import ConceptState, Extraction, Mastery, Persona, ReaderState, Role, Sentence
 
 
@@ -12,13 +13,16 @@ def word_count(text: str) -> int:
     return len(re.findall(r"\w+(?:[-’']\w+)*", text))
 
 
-def prepare(state: ReaderState, extraction: Extraction, now: float, number: int, memory) -> None:
+def prepare(
+    state: ReaderState, extraction: Extraction, now: float, number: int, memory: MemoryParameters
+) -> None:
     """Compute activation only for concepts this step needs, before refreshing their traces."""
     for cid in extraction.concept_ids():
         concept = state.concepts.get(cid)
         if not concept or not concept.mentions:
             continue
         if number - concept.last_step <= memory.hot_window_clauses:
+            concept.activation = 1.0
             concept.cold = False
             continue
         concept.activation = math.log(
@@ -49,6 +53,9 @@ def advance(
         concept.last_seen = sentence.id
         concept.last_step = number
         concept.cold = False
+    for ref in (*extraction.introduced, *extraction.used):
+        if ref.surface and (ref.named or not state.concepts[ref.concept].surface):
+            state.concepts[ref.concept].surface = ref.surface
     state.beliefs.difference_update(
         hit.id for hit in extraction.misconceptions if hit.relation == "addresses"
     )

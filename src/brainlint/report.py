@@ -10,11 +10,17 @@ from brainlint.linter import LintResult
 
 
 def format_text(results: list[LintResult]) -> str:
-    lines = [
-        f"{d.path}:{d.line}:{d.column}: {d.rule_id} {d.message}"
-        for r in results
-        for d in r.diagnostics
-    ]
+    ru = {"info": "справка", "warning": "предупреждение", "error": "ошибка"}
+    lines = []
+    for result in results:
+        for diagnostic in result.diagnostics:
+            badge = diagnostic.severity
+            if result.summary.get("lang") == "ru":
+                badge = ru[badge]
+            lines.append(
+                f"{diagnostic.path}:{diagnostic.line}:{diagnostic.column}: "
+                f"{diagnostic.rule_id} [{badge}] {diagnostic.message}"
+            )
     return "\n".join(lines) + ("\n" if lines else "")
 
 
@@ -31,7 +37,7 @@ def format_explain(results: list[LintResult]) -> str:
     """Load timeline: one line per sentence, one column per persona.
 
     A cell is ``load/ceiling`` (distinct concepts the persona knows at level 0-1, against the
-    persona's load ceiling; ``!`` when over it) followed by the rules raised for that persona.
+    persona's load ceiling) followed by ``!`` and the final rules raised for that persona.
     The primary persona is marked with ``*``.
     """
     out: list[str] = []
@@ -42,13 +48,19 @@ def format_explain(results: list[LintResult]) -> str:
         personas = analysis.personas
         out.append(f"== {r.path} (lang: {analysis.lang}, backend: {analysis.backend})")
         index = LineIndex(r.source_text)
+        findings = {}
+        for d in r.diagnostics:
+            for reader in d.metrics.get("personas", []):
+                ids = findings.setdefault((d.metrics.get("sentence"), reader), [])
+                if d.rule_id not in ids:
+                    ids.append(d.rule_id)
         rows = []
         for step in analysis.steps:
             line, column = index.position(step.sentence.span[0])
             cells = []
             for p in step.personas:
-                over = "!" if p.load > p.load_ceiling else ""
-                rules = ",".join(p.rule_ids)
+                rules = ",".join(findings.get((step.sentence.id, p.persona_id), []))
+                over = "!" if rules else ""
                 cells.append(f"{p.load}/{p.load_ceiling}{over} {rules}".rstrip())
             rows.append((f"{line}:{column}", cells, step.sentence.text))
         headers = [p.id + ("*" if p.id == personas.primary.id else "") for p in personas.personas]

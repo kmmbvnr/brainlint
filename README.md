@@ -35,14 +35,14 @@ brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--e
   URLs are masked as in Airlint. Headings start sections and are not sentences. Inline code stays
   in the sentence. Offsets are code points into the original file (BOM removed); lines and
   columns are 1-based.
-- Text output: `path:line:col: RULE message`. JSON: `{version, diagnostics, texts}`, where each
+- Text output: `path:line:col: RULE [severity] message`. JSON: `{version, diagnostics, texts}`, where each
   diagnostic has `rule_id, severity, message, path, start, end, line, column, end_line,
   end_column, metrics`. The affected personas are in `metrics.personas` and named in the
   message. `texts[].summary.personas` holds the divergence matrix: rule ids per persona for each
   sentence with a finding.
 - `--explain` prints a load timeline before the findings: one line per sentence, one column per
   persona. A cell such as `4/2! LOD003` means 4 concepts in the step that this persona knows at
-  level 0-1, against a load ceiling of 2, and rule LOD003 raised. `*` marks the primary persona.
+  level 0–1 or needs to reactivate, against a load ceiling of 2, and rule LOD003 raised. `*` marks the primary persona.
 - Exit codes: 0 no findings, 1 findings, 2 error.
 - `--backend replay` replays recorded responses from `llm.fixtures` or `--fixtures`. A sentence
   without a recording is an error; replay never calls a model.
@@ -77,8 +77,14 @@ the rules with their `implemented` flag.
 
 ## Rules
 
-All rule ids are reserved; no built-in check is implemented yet. Signals recorded in replay
-fixtures become diagnostics, so the output format can be exercised end to end.
+The per-sentence decider implements LOD001–003, MEM001, MIS001, QUD001 and RED001.
+It reports the highest-priority enabled finding for each reader. Lower-priority matches
+appear in JSON under `metrics.also`, keyed by persona. Definitions and examples update
+mastery after the sentence is scored. The `memory` settings control reading speed and decay.
+
+Live and extraction-only replay runs use the same decider. Fixtures containing explicit
+signals replay those decisions. Run `uv run python -m tests.golden_runner` for the offline
+comparison with the annotated English and Russian cases.
 
 | Id | Name | What it flags |
 |---|---|---|

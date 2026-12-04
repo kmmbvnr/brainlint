@@ -227,7 +227,7 @@ def save_recording(
 
 
 def build_decider(config: Config) -> Decider:
-    """The decider alone: replayed signals for the replay backend, else none yet."""
+    """Use recorded decisions when present, otherwise compute them from the extraction."""
     if config.backend == "replay":
         return build_backends(config)[1]
     return RuleDecider(config)

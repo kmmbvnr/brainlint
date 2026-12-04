@@ -29,7 +29,7 @@ class PersonaStep:
     persona_id: str
     load: int
     """Distinct concepts introduced or used in the step that this reader knows at level 0-1
-    (D13; cold concepts join once activation decay exists)."""
+    or must reactivate after a gap (D13/D22)."""
     load_ceiling: int
     decision: Decision
 

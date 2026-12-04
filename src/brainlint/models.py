@@ -252,6 +252,7 @@ class ConceptState(_Model):
     level: Mastery
     activation: float = 1.0
     cold: bool = False
+    surface: str = ""
     taught: bool = False
     last_step: int = 0
     mentions: list[float] = Field(default_factory=list)
@@ -305,6 +306,9 @@ class Signal(_Model):
 
     rule_id: RuleId
     note: str = ""
+    quote: str = ""
+    detail: str = ""
+    related: list[str] = Field(default_factory=list)
 
 
 class Decision(_Model):

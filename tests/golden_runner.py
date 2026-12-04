@@ -9,7 +9,7 @@ import yaml
 
 from brainlint.config import load_config
 from brainlint.linter import lint
-from brainlint.rules.decider import PRIORITY
+from brainlint.rules.decider import PRIORITY, RuleDecider
 from brainlint.sources import read_source
 
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +52,7 @@ def score(case, result):
             if hard:
                 if hit:
                     counts[verdict]["hit"] += 1
-                elif verdict != "ok":
+                else:
                     counts[verdict]["miss"] += 1
                 for rule in unexpected:
                     counts[rule]["FP"] += 1
@@ -80,7 +80,9 @@ def main():
                 "llm": {"backend": "replay", "fixtures": str(fixture)},
             }
         )
-        result = lint(read_source(str(path.parent / case["text"])), config)
+        result = lint(
+            read_source(str(path.parent / case["text"])), config, decider=RuleDecider(config)
+        )
         if [s.text for s in result.analysis.sentences] != [s["text"] for s in case["sentences"]]:
             raise ValueError(f"{path}: sentence alignment failed")
         counts, details = score(case, result)
