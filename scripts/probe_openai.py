@@ -15,8 +15,8 @@ or the API key.
 
 Usage::
 
-    python3 scripts/probe_openai.py            # dry run: print the planned requests, no network
-    python3 scripts/probe_openai.py --live     # needs OPENAI_API_KEY in the environment
+    uv run python scripts/probe_openai.py         # dry run: planned requests, no network
+    uv run python scripts/probe_openai.py --live  # needs OPENAI_API_KEY in the environment
 
 The budget guard stops before any call that would exceed 20 calls or an estimated $1.00.
 Standard-tier prices are hard-coded from the official pages on 2026-12-04, see

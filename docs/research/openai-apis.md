@@ -24,8 +24,10 @@ only in secondary sources are marked **unverified**. Numbers derived here are ma
 - **Cost of a 200-sentence article with 3 personas** (estimate): **$0.05** with extraction only,
   and **$0.06** with the optional Decisions request per sentence. The cost doesn't grow with the
   number of personas, except for a few predicate questions.
-- **Live probe:** not run. `OPENAI_API_KEY` is not set in the researcher's environment. The script
-  is ready: `scripts/probe_openai.py` (15 calls, guard at 20 calls and $1).
+- **Live probe** (2026-12-04, 15 calls, about $0.0013): both APIs work in English and Russian.
+  Luna extraction took 1.5–1.9 s per call and Decisions 0.40–0.63 s, measured from the client.
+  So per-sentence extraction, not Decisions, limits wall-clock time: about 6 minutes for a
+  200-sentence article run sequentially. See §5.
 
 ## 1. Decisions API: facts
 
@@ -183,8 +185,8 @@ It can overlap with the extraction of the next sentence.
 
 The on-disk cache (D10) makes a re-run cost only the changed sentences. Extraction is sequential
 because each sentence reads the state left by the previous one, so wall-clock time is about 200 ×
-the per-call latency. That latency is unknown until the probe runs; no official absolute figure
-exists.
+the per-call latency: at the probe's median of 1.8 s, about 6 minutes per 200 sentences
+(measured; no official absolute figure exists).
 
 ## 5. Live probe
 
@@ -204,10 +206,45 @@ exists.
   Decisions latency, whether Russian `choice`/`predicate` answers are sensible, and whether
   `contradicts_transaction_is_snapshot` gets a high probability on sentence 3 of
   `ru-05-misconception` (the expected MIS001 case).
-- **Status:** **not run.** The key is not set in the researcher's session environment, and the
-  researcher's standing instruction is to use it only when set. To run it, the owner can execute
-  `python3 scripts/probe_openai.py --live` with the key exported, or set the key in the research
-  session.
+- **Status:** run on 2026-12-04 with `uv run python scripts/probe_openai.py --live` (Python ≥ 3.11),
+  using the owner's key from `.env`. Records:
+  [probes/2026-12-04/probe.json](probes/2026-12-04/probe.json). 15 calls, all HTTP 200, about
+  $0.0013 in total.
+
+**Probe results** (one run each, so this is no calibration):
+
+| Measure | Extraction (Responses, Luna, effort `none`) | Decisions (Luna) |
+|---|---|---|
+| Latency, client-side, min / median / max | 1,545 / 1,793 / 1,905 ms | 403 / 515 / 629 ms |
+| Input tokens per call | 513–584 | 355–550 |
+| Output tokens per call | 83–150 (0 reasoning) | 0 (not charged) |
+| Cached tokens | 0 (prompt below the 1,024-token threshold) | 0 |
+
+- **Token counts.** The probe's minimal prompt has no few-shot examples and a small state, so it
+  uses about 550 input and 120 output tokens. That is well under §2's assumption of 3,000 / 300.
+  The §2 estimate stays as the planning figure, because a production prompt with a concept
+  vocabulary and examples will be larger. With the probe's sizes, extraction would cost about
+  $0.11 per 1,000 sentences, and nothing would be cached.
+- **Latency.** Decisions is about 3.5× faster than Luna extraction here. That is less than the
+  official "about 10×" claim, which compares Decisions with Responses on comparable work. It is
+  also far above the unverified "≈150 ms"; client-side figures include network time.
+- **Russian.** Both APIs gave sensible Russian answers. Extraction returned Russian claims and
+  ASCII concept IDs (`hash_table`, `hash_function`).
+- **Questions.** Extraction opened the question on sentence 2 and closed it on sentence 3 in both
+  the en and ru texts. Decisions `answers_<q>` agreed: 1.00 (en) and 0.85 (ru).
+- **Misconception (MIS001).** On `ru-05-misconception`, extraction marked
+  `transaction_is_snapshot` as `contradicts` on sentence 3 only, which is correct. Decisions gave
+  1.00 on sentence 3 but also **0.44 on sentence 2**, which only sets the scene. A threshold above
+  0.5 separates the two in this one case. OpenAI's advice to calibrate thresholds on labelled data
+  applies.
+- **Role.** The two APIs disagreed on 2 of 6 sentences. On en sentence 3 ("The answer is the event
+  loop."), extraction said `claim` while Decisions said `mechanism` with confidence 0.41. On ru
+  sentence 3 of the misconception case, it was `example` vs `claim`. Role needs labelled golden
+  cases before either API's role is trusted for exemptions (D16).
+- **Canonicalisation.** Luna invented long descriptive IDs such as
+  `javascript_single_thread_execution` and `sequential_statement_execution` when no vocabulary was
+  supplied. This confirms that extraction needs the persona overlay vocabulary in the prompt
+  (D11, concept trap 5).
 
 ## Sources
 

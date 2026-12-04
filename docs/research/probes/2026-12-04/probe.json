@@ -1,0 +1,4827 @@
+[
+  {
+    "case": "en-event-loop",
+    "sentence_index": 1,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"en\", \"known_concepts\": [], \"open_questions\": [], \"previous_sentence\": \"\", \"misconception_watch_list\": []}\n\nSENTENCE:\nJavaScript runs your code on a single thread, i.e. one statement at a time."
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:13+00:00",
+    "http_status": 200,
+    "latency_ms": 1545,
+    "usage": {
+      "input_tokens": 513,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 98,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 611
+    },
+    "estimated_usd": 0.0001,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796383993,
+      "created_at": 1796383992,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_0e485e0fb1b67040006b12a4f8bdb087d2bab433333aa405b8",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[{\"id\":\"javascript_single_thread_execution\",\"surface\":\"JavaScript runs your code on a single thread\"},{\"id\":\"sequential_statement_execution\",\"surface\":\"one statement at a time\"}],\"used_as_known\":[],\"prerequisites\":[],\"role\":\"claim\",\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"JavaScript runs code on a single thread.\",\"JavaScript executes one statement at a time.\"]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_0e485e0fb1b67040006b12a4f9037087d2a292c2d1fff8819d",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 513,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 611
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "en-event-loop",
+    "sentence_index": 2,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"en\", \"known_concepts\": [\"javascript_single_thread_execution\", \"sequential_statement_execution\"], \"open_questions\": [], \"previous_sentence\": \"JavaScript runs your code on a single thread, i.e. one statement at a time.\", \"misconception_watch_list\": []}\n\nSENTENCE:\nSo how does a page stay responsive while it waits for the network?"
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:15+00:00",
+    "http_status": 200,
+    "latency_ms": 1879,
+    "usage": {
+      "input_tokens": 538,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 655
+    },
+    "estimated_usd": 0.000112,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796383995,
+      "created_at": 1796383994,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_06ee26ab860b1ffe006b12a4fa4b6887d2a73a795c742a54ba",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[],\"used_as_known\":[{\"id\":\"javascript_single_thread_execution\",\"surface\":\"a page stay responsive while it waits for the network\"}],\"prerequisites\":[{\"concept\":\"A page may wait for the network while still needing to respond.\",\"stated_in_text\":false}],\"role\":\"open_question\",\"questions_opened\":[{\"id\":\"page_responsiveness_during_network_wait\",\"text\":\"How does a page stay responsive while it waits for the network?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_06ee26ab860b1ffe006b12a4fa8da087d2b252473a6120c1f6",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 538,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 117,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 655
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "en-event-loop",
+    "sentence_index": 2,
+    "endpoint": "/v1/decisions",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "input": "PREVIOUS: JavaScript runs your code on a single thread, i.e. one statement at a time.\nCURRENT: So how does a page stay responsive while it waits for the network?",
+      "questions": [
+        {
+          "type": "choice",
+          "name": "role",
+          "instructions": "What is the rhetorical role of the CURRENT sentence?",
+          "choices": [
+            {
+              "value": "definition"
+            },
+            {
+              "value": "mechanism"
+            },
+            {
+              "value": "example"
+            },
+            {
+              "value": "analogy"
+            },
+            {
+              "value": "recap"
+            },
+            {
+              "value": "transition"
+            },
+            {
+              "value": "open_question"
+            },
+            {
+              "value": "filler"
+            },
+            {
+              "value": "instruction"
+            },
+            {
+              "value": "claim"
+            },
+            {
+              "value": "motivation"
+            },
+            {
+              "value": "paraphrase"
+            }
+          ]
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "instructions": "Does the CURRENT sentence only restate what the PREVIOUS sentence already said, adding no new fact?"
+        }
+      ]
+    },
+    "date": "2026-12-04T11:33:16+00:00",
+    "http_status": 200,
+    "latency_ms": 515,
+    "usage": {
+      "input_tokens": 355,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 355
+    },
+    "estimated_usd": 3.6e-05,
+    "response": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "choice",
+          "name": "role",
+          "choice": "open_question",
+          "probabilities": [
+            {
+              "value": "definition",
+              "probability": 0.01
+            },
+            {
+              "value": "mechanism",
+              "probability": 0.01
+            },
+            {
+              "value": "example",
+              "probability": 0.01
+            },
+            {
+              "value": "analogy",
+              "probability": 0.0
+            },
+            {
+              "value": "recap",
+              "probability": 0.0
+            },
+            {
+              "value": "transition",
+              "probability": 0.13
+            },
+            {
+              "value": "open_question",
+              "probability": 0.83
+            },
+            {
+              "value": "filler",
+              "probability": 0.0
+            },
+            {
+              "value": "instruction",
+              "probability": 0.0
+            },
+            {
+              "value": "claim",
+              "probability": 0.0
+            },
+            {
+              "value": "motivation",
+              "probability": 0.01
+            },
+            {
+              "value": "paraphrase",
+              "probability": 0.0
+            }
+          ],
+          "confidence": 0.81
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 355,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 355
+      }
+    }
+  },
+  {
+    "case": "en-event-loop",
+    "sentence_index": 3,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"en\", \"known_concepts\": [\"javascript_single_thread_execution\", \"sequential_statement_execution\"], \"open_questions\": [{\"id\": \"page_responsiveness_during_network_wait\", \"text\": \"How does a page stay responsive while it waits for the network?\"}], \"previous_sentence\": \"So how does a page stay responsive while it waits for the network?\", \"misconception_watch_list\": []}\n\nSENTENCE:\nThe answer is the event loop."
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:17+00:00",
+    "http_status": 200,
+    "latency_ms": 1667,
+    "usage": {
+      "input_tokens": 556,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 83,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 639
+    },
+    "estimated_usd": 9.7e-05,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796383997,
+      "created_at": 1796383996,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_0c4b458e34c63667006b12a4fcacfc87d2b2c3fd09e94da34b",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[{\"id\":\"event_loop\",\"surface\":\"event loop\"}],\"used_as_known\":[],\"prerequisites\":[],\"role\":\"claim\",\"questions_opened\":[],\"questions_closed\":[\"page_responsiveness_during_network_wait\"],\"misconceptions\":[],\"claims\":[\"The event loop is the answer to how a page stays responsive while waiting for the network.\"]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_0c4b458e34c63667006b12a4fcf63c87d282bcc065ec33be08",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 556,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 639
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "en-event-loop",
+    "sentence_index": 3,
+    "endpoint": "/v1/decisions",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "input": "PREVIOUS: So how does a page stay responsive while it waits for the network?\nCURRENT: The answer is the event loop.",
+      "questions": [
+        {
+          "type": "choice",
+          "name": "role",
+          "instructions": "What is the rhetorical role of the CURRENT sentence?",
+          "choices": [
+            {
+              "value": "definition"
+            },
+            {
+              "value": "mechanism"
+            },
+            {
+              "value": "example"
+            },
+            {
+              "value": "analogy"
+            },
+            {
+              "value": "recap"
+            },
+            {
+              "value": "transition"
+            },
+            {
+              "value": "open_question"
+            },
+            {
+              "value": "filler"
+            },
+            {
+              "value": "instruction"
+            },
+            {
+              "value": "claim"
+            },
+            {
+              "value": "motivation"
+            },
+            {
+              "value": "paraphrase"
+            }
+          ]
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "instructions": "Does the CURRENT sentence only restate what the PREVIOUS sentence already said, adding no new fact?"
+        },
+        {
+          "type": "predicate",
+          "name": "answers_page_responsiveness_during_network_wait",
+          "instructions": "Does the CURRENT sentence answer this question: How does a page stay responsive while it waits for the network?"
+        }
+      ]
+    },
+    "date": "2026-12-04T11:33:18+00:00",
+    "http_status": 200,
+    "latency_ms": 510,
+    "usage": {
+      "input_tokens": 508,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 508
+    },
+    "estimated_usd": 5.1e-05,
+    "response": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "choice",
+          "name": "role",
+          "choice": "mechanism",
+          "probabilities": [
+            {
+              "value": "definition",
+              "probability": 0.27
+            },
+            {
+              "value": "mechanism",
+              "probability": 0.46
+            },
+            {
+              "value": "example",
+              "probability": 0.01
+            },
+            {
+              "value": "analogy",
+              "probability": 0.0
+            },
+            {
+              "value": "recap",
+              "probability": 0.01
+            },
+            {
+              "value": "transition",
+              "probability": 0.03
+            },
+            {
+              "value": "open_question",
+              "probability": 0.0
+            },
+            {
+              "value": "filler",
+              "probability": 0.0
+            },
+            {
+              "value": "instruction",
+              "probability": 0.0
+            },
+            {
+              "value": "claim",
+              "probability": 0.21
+            },
+            {
+              "value": "motivation",
+              "probability": 0.01
+            },
+            {
+              "value": "paraphrase",
+              "probability": 0.0
+            }
+          ],
+          "confidence": 0.41
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "answers_page_responsiveness_during_network_wait",
+          "probability": 1.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 508,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 508
+      }
+    }
+  },
+  {
+    "case": "ru-hash-table",
+    "sentence_index": 1,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"ru\", \"known_concepts\": [], \"open_questions\": [], \"previous_sentence\": \"\", \"misconception_watch_list\": []}\n\nSENTENCE:\nХеш-таблица хранит пары «ключ — значение» и находит значение по ключу почти мгновенно."
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:19+00:00",
+    "http_status": 200,
+    "latency_ms": 1630,
+    "usage": {
+      "input_tokens": 519,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 89,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 608
+    },
+    "estimated_usd": 9.6e-05,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796383999,
+      "created_at": 1796383998,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_038c72e31c847b9f006b12a4fedda887d2bdfdbdb2372b380a",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[{\"id\":\"hash_table\",\"surface\":\"Хеш-таблица\"}],\"used_as_known\":[],\"prerequisites\":[],\"role\":\"definition\",\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Хеш-таблица хранит пары «ключ — значение».\",\"Хеш-таблица находит значение по ключу почти мгновенно.\"]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_038c72e31c847b9f006b12a4ff314487d28d5e22841b06485d",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 519,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 89,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 608
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "ru-hash-table",
+    "sentence_index": 2,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"ru\", \"known_concepts\": [\"hash_table\"], \"open_questions\": [], \"previous_sentence\": \"Хеш-таблица хранит пары «ключ — значение» и находит значение по ключу почти мгновенно.\", \"misconception_watch_list\": []}\n\nSENTENCE:\nКак ей удаётся не перебирать все ключи?"
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:21+00:00",
+    "http_status": 200,
+    "latency_ms": 1885,
+    "usage": {
+      "input_tokens": 534,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 126,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 660
+    },
+    "estimated_usd": 0.000116,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796384001,
+      "created_at": 1796384000,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_09c3a5493b75ddc4006b12a500847087d2b3f0a3824bd01bba",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[],\"used_as_known\":[{\"id\":\"hash_table\",\"surface\":\"ей\"}],\"prerequisites\":[{\"concept\":\"Хеш-таблица хранит пары «ключ — значение» и позволяет быстро находить значение по ключу\",\"stated_in_text\":true}],\"role\":\"open_question\",\"questions_opened\":[{\"id\":\"how_hash_table_avoids_checking_every_key\",\"text\":\"Как хеш-таблица находит значение по ключу, не перебирая все ключи?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_09c3a5493b75ddc4006b12a500e23487d2a189e0cc3e6beee4",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 534,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 126,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 660
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "ru-hash-table",
+    "sentence_index": 2,
+    "endpoint": "/v1/decisions",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "input": "PREVIOUS: Хеш-таблица хранит пары «ключ — значение» и находит значение по ключу почти мгновенно.\nCURRENT: Как ей удаётся не перебирать все ключи?",
+      "questions": [
+        {
+          "type": "choice",
+          "name": "role",
+          "instructions": "What is the rhetorical role of the CURRENT sentence?",
+          "choices": [
+            {
+              "value": "definition"
+            },
+            {
+              "value": "mechanism"
+            },
+            {
+              "value": "example"
+            },
+            {
+              "value": "analogy"
+            },
+            {
+              "value": "recap"
+            },
+            {
+              "value": "transition"
+            },
+            {
+              "value": "open_question"
+            },
+            {
+              "value": "filler"
+            },
+            {
+              "value": "instruction"
+            },
+            {
+              "value": "claim"
+            },
+            {
+              "value": "motivation"
+            },
+            {
+              "value": "paraphrase"
+            }
+          ]
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "instructions": "Does the CURRENT sentence only restate what the PREVIOUS sentence already said, adding no new fact?"
+        }
+      ]
+    },
+    "date": "2026-12-04T11:33:22+00:00",
+    "http_status": 200,
+    "latency_ms": 491,
+    "usage": {
+      "input_tokens": 359,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 359
+    },
+    "estimated_usd": 3.6e-05,
+    "response": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "choice",
+          "name": "role",
+          "choice": "open_question",
+          "probabilities": [
+            {
+              "value": "definition",
+              "probability": 0.01
+            },
+            {
+              "value": "mechanism",
+              "probability": 0.09
+            },
+            {
+              "value": "example",
+              "probability": 0.0
+            },
+            {
+              "value": "analogy",
+              "probability": 0.0
+            },
+            {
+              "value": "recap",
+              "probability": 0.0
+            },
+            {
+              "value": "transition",
+              "probability": 0.0
+            },
+            {
+              "value": "open_question",
+              "probability": 0.9
+            },
+            {
+              "value": "filler",
+              "probability": 0.0
+            },
+            {
+              "value": "instruction",
+              "probability": 0.0
+            },
+            {
+              "value": "claim",
+              "probability": 0.0
+            },
+            {
+              "value": "motivation",
+              "probability": 0.0
+            },
+            {
+              "value": "paraphrase",
+              "probability": 0.0
+            }
+          ],
+          "confidence": 0.89
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 359,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 359
+      }
+    }
+  },
+  {
+    "case": "ru-hash-table",
+    "sentence_index": 3,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"ru\", \"known_concepts\": [\"hash_table\"], \"open_questions\": [{\"id\": \"how_hash_table_avoids_checking_every_key\", \"text\": \"Как хеш-таблица находит значение по ключу, не перебирая все ключи?\"}], \"previous_sentence\": \"Как ей удаётся не перебирать все ключи?\", \"misconception_watch_list\": []}\n\nSENTENCE:\nОтвет — хеш-функция."
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:24+00:00",
+    "http_status": 200,
+    "latency_ms": 1770,
+    "usage": {
+      "input_tokens": 557,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 691
+    },
+    "estimated_usd": 0.000123,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796384003,
+      "created_at": 1796384002,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_0a78ec7fde45418e006b12a502dd7487d284801b2b70d44c5d",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[{\"id\":\"hash_function\",\"surface\":\"хеш-функция\"}],\"used_as_known\":[{\"id\":\"hash_table\",\"surface\":\"хеш-таблица\"}],\"prerequisites\":[{\"concept\":\"хеш-таблица\",\"stated_in_text\":true}],\"role\":\"claim\",\"questions_opened\":[],\"questions_closed\":[\"how_hash_table_avoids_checking_every_key\"],\"misconceptions\":[],\"claims\":[\"Хеш-функция является ответом на вопрос о том, как хеш-таблица находит значение по ключу, не перебирая все ключи.\"]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_0a78ec7fde45418e006b12a5032ccc87d2b21e9524941e14f5",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 557,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 134,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 691
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "ru-hash-table",
+    "sentence_index": 3,
+    "endpoint": "/v1/decisions",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "input": "PREVIOUS: Как ей удаётся не перебирать все ключи?\nCURRENT: Ответ — хеш-функция.",
+      "questions": [
+        {
+          "type": "choice",
+          "name": "role",
+          "instructions": "What is the rhetorical role of the CURRENT sentence?",
+          "choices": [
+            {
+              "value": "definition"
+            },
+            {
+              "value": "mechanism"
+            },
+            {
+              "value": "example"
+            },
+            {
+              "value": "analogy"
+            },
+            {
+              "value": "recap"
+            },
+            {
+              "value": "transition"
+            },
+            {
+              "value": "open_question"
+            },
+            {
+              "value": "filler"
+            },
+            {
+              "value": "instruction"
+            },
+            {
+              "value": "claim"
+            },
+            {
+              "value": "motivation"
+            },
+            {
+              "value": "paraphrase"
+            }
+          ]
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "instructions": "Does the CURRENT sentence only restate what the PREVIOUS sentence already said, adding no new fact?"
+        },
+        {
+          "type": "predicate",
+          "name": "answers_how_hash_table_avoids_checking_every_key",
+          "instructions": "Does the CURRENT sentence answer this question: Как хеш-таблица находит значение по ключу, не перебирая все ключи?"
+        }
+      ]
+    },
+    "date": "2026-12-04T11:33:24+00:00",
+    "http_status": 200,
+    "latency_ms": 629,
+    "usage": {
+      "input_tokens": 515,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 515
+    },
+    "estimated_usd": 5.1e-05,
+    "response": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "choice",
+          "name": "role",
+          "choice": "mechanism",
+          "probabilities": [
+            {
+              "value": "definition",
+              "probability": 0.02
+            },
+            {
+              "value": "mechanism",
+              "probability": 0.92
+            },
+            {
+              "value": "example",
+              "probability": 0.0
+            },
+            {
+              "value": "analogy",
+              "probability": 0.0
+            },
+            {
+              "value": "recap",
+              "probability": 0.0
+            },
+            {
+              "value": "transition",
+              "probability": 0.0
+            },
+            {
+              "value": "open_question",
+              "probability": 0.0
+            },
+            {
+              "value": "filler",
+              "probability": 0.0
+            },
+            {
+              "value": "instruction",
+              "probability": 0.0
+            },
+            {
+              "value": "claim",
+              "probability": 0.05
+            },
+            {
+              "value": "motivation",
+              "probability": 0.01
+            },
+            {
+              "value": "paraphrase",
+              "probability": 0.0
+            }
+          ],
+          "confidence": 0.91
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "answers_how_hash_table_avoids_checking_every_key",
+          "probability": 0.85
+        }
+      ],
+      "usage": {
+        "input_tokens": 515,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 515
+      }
+    }
+  },
+  {
+    "case": "ru-misconception",
+    "sentence_index": 1,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"ru\", \"known_concepts\": [], \"open_questions\": [], \"previous_sentence\": \"\", \"misconception_watch_list\": [{\"id\": \"transaction_is_snapshot\", \"text\": \"Повторный SELECT внутри одной транзакции всегда возвращает те же данные, что и первый.\"}]}\n\nSENTENCE:\nОткройте транзакцию командой `BEGIN` и выполните `SELECT balance FROM accounts WHERE id = 1`."
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:26+00:00",
+    "http_status": 200,
+    "latency_ms": 1793,
+    "usage": {
+      "input_tokens": 552,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 665
+    },
+    "estimated_usd": 0.000112,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796384006,
+      "created_at": 1796384005,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_03accaaa19a04e22006b12a505441887d2b6e1ecede83b6c99",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[],\"used_as_known\":[{\"id\":\"transaction\",\"surface\":\"транзакцию\"},{\"id\":\"select_query\",\"surface\":\"SELECT balance FROM accounts WHERE id = 1\"}],\"prerequisites\":[{\"concept\":\"транзакция\",\"stated_in_text\":false},{\"concept\":\"SELECT-запрос\",\"stated_in_text\":false}],\"role\":\"instruction\",\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"transaction_is_snapshot\",\"relation\":\"none\"}],\"claims\":[]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_03accaaa19a04e22006b12a5059f7887d2b71c2126cebbffe1",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 552,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 113,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 665
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "ru-misconception",
+    "sentence_index": 2,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"ru\", \"known_concepts\": [\"transaction\", \"select_query\"], \"open_questions\": [], \"previous_sentence\": \"Откройте транзакцию командой `BEGIN` и выполните `SELECT balance FROM accounts WHERE id = 1`.\", \"misconception_watch_list\": [{\"id\": \"transaction_is_snapshot\", \"text\": \"Повторный SELECT внутри одной транзакции всегда возвращает те же данные, что и первый.\"}]}\n\nSENTENCE:\nПока транзакция открыта, другой клиент списывает со счёта 100 рублей и делает `COMMIT`."
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:28+00:00",
+    "http_status": 200,
+    "latency_ms": 1905,
+    "usage": {
+      "input_tokens": 584,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 150,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 734
+    },
+    "estimated_usd": 0.000133,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796384008,
+      "created_at": 1796384007,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_0e1473dd26cc7e47006b12a5070c2c87d28e84e1f6d62af200",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[],\"used_as_known\":[{\"id\":\"transaction\",\"surface\":\"транзакция\"}],\"prerequisites\":[{\"concept\":\"transaction\",\"stated_in_text\":true},{\"concept\":\"другой клиент\",\"stated_in_text\":false},{\"concept\":\"списание со счёта\",\"stated_in_text\":false},{\"concept\":\"COMMIT\",\"stated_in_text\":false}],\"role\":\"example\",\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"transaction_is_snapshot\",\"relation\":\"none\"}],\"claims\":[\"Пока транзакция открыта, другой клиент списывает со счёта 100 рублей.\",\"Другой клиент делает COMMIT.\"]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_0e1473dd26cc7e47006b12a5075ce887d2ab0d77db0c8029c9",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 584,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 150,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 734
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "ru-misconception",
+    "sentence_index": 2,
+    "endpoint": "/v1/decisions",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "input": "PREVIOUS: Откройте транзакцию командой `BEGIN` и выполните `SELECT balance FROM accounts WHERE id = 1`.\nCURRENT: Пока транзакция открыта, другой клиент списывает со счёта 100 рублей и делает `COMMIT`.",
+      "questions": [
+        {
+          "type": "choice",
+          "name": "role",
+          "instructions": "What is the rhetorical role of the CURRENT sentence?",
+          "choices": [
+            {
+              "value": "definition"
+            },
+            {
+              "value": "mechanism"
+            },
+            {
+              "value": "example"
+            },
+            {
+              "value": "analogy"
+            },
+            {
+              "value": "recap"
+            },
+            {
+              "value": "transition"
+            },
+            {
+              "value": "open_question"
+            },
+            {
+              "value": "filler"
+            },
+            {
+              "value": "instruction"
+            },
+            {
+              "value": "claim"
+            },
+            {
+              "value": "motivation"
+            },
+            {
+              "value": "paraphrase"
+            }
+          ]
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "instructions": "Does the CURRENT sentence only restate what the PREVIOUS sentence already said, adding no new fact?"
+        },
+        {
+          "type": "predicate",
+          "name": "contradicts_transaction_is_snapshot",
+          "instructions": "Does the CURRENT sentence state or imply something that contradicts this belief: Повторный SELECT внутри одной транзакции всегда возвращает те же данные, что и первый."
+        }
+      ]
+    },
+    "date": "2026-12-04T11:33:28+00:00",
+    "http_status": 200,
+    "latency_ms": 403,
+    "usage": {
+      "input_tokens": 550,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 550
+    },
+    "estimated_usd": 5.5e-05,
+    "response": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "choice",
+          "name": "role",
+          "choice": "example",
+          "probabilities": [
+            {
+              "value": "definition",
+              "probability": 0.01
+            },
+            {
+              "value": "mechanism",
+              "probability": 0.07
+            },
+            {
+              "value": "example",
+              "probability": 0.65
+            },
+            {
+              "value": "analogy",
+              "probability": 0.0
+            },
+            {
+              "value": "recap",
+              "probability": 0.0
+            },
+            {
+              "value": "transition",
+              "probability": 0.0
+            },
+            {
+              "value": "open_question",
+              "probability": 0.0
+            },
+            {
+              "value": "filler",
+              "probability": 0.0
+            },
+            {
+              "value": "instruction",
+              "probability": 0.01
+            },
+            {
+              "value": "claim",
+              "probability": 0.26
+            },
+            {
+              "value": "motivation",
+              "probability": 0.0
+            },
+            {
+              "value": "paraphrase",
+              "probability": 0.0
+            }
+          ],
+          "confidence": 0.62
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "contradicts_transaction_is_snapshot",
+          "probability": 0.44
+        }
+      ],
+      "usage": {
+        "input_tokens": 550,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 550
+      }
+    }
+  },
+  {
+    "case": "ru-misconception",
+    "sentence_index": 3,
+    "endpoint": "/v1/responses",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "reasoning": {
+        "effort": "none"
+      },
+      "input": [
+        {
+          "role": "developer",
+          "content": "You extract the structure of ONE sentence of an explanatory text. You see only the text read so\nfar, summarised as state, and the current sentence. Never judge difficulty or clarity.\nReturn:\n- introduced: concepts this sentence defines or explains here (snake_case ASCII ids).\n- used_as_known: concepts the sentence uses without explaining them. Reuse ids from the state.\n- prerequisites: knowledge the sentence relies on; stated_in_text=true only if the text so far\n  states it.\n- role: the sentence's rhetorical role.\n- questions_opened: questions this sentence raises for a reader (explicit or implied).\n- questions_closed: ids of open questions from the state that this sentence answers.\n- misconceptions: for each watch-list item, whether the sentence contradicts it, addresses it\n  (corrects it explicitly), or neither.\n- claims: the sentence's atomic factual claims, one short clause each, in the text's language.\n"
+        },
+        {
+          "role": "user",
+          "content": "STATE:\n{\"language\": \"ru\", \"known_concepts\": [\"transaction\", \"select_query\"], \"open_questions\": [], \"previous_sentence\": \"Пока транзакция открыта, другой клиент списывает со счёта 100 рублей и делает `COMMIT`.\", \"misconception_watch_list\": [{\"id\": \"transaction_is_snapshot\", \"text\": \"Повторный SELECT внутри одной транзакции всегда возвращает те же данные, что и первый.\"}]}\n\nSENTENCE:\nПовторите тот же `SELECT` в первой транзакции: он вернёт уже уменьшенный баланс."
+        }
+      ],
+      "text": {
+        "format": {
+          "type": "json_schema",
+          "name": "sentence_extraction",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "date": "2026-12-04T11:33:30+00:00",
+    "http_status": 200,
+    "latency_ms": 1823,
+    "usage": {
+      "input_tokens": 581,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 716
+    },
+    "estimated_usd": 0.000126,
+    "response": {
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "openai"
+      },
+      "completed_at": 1796384010,
+      "created_at": 1796384009,
+      "error": null,
+      "frequency_penalty": 0.0,
+      "id": "resp_078f08a078599616006b12a5095d5487d2b832636ccc5e1a62",
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": null,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "object": "response",
+      "output": [
+        {
+          "content": [
+            {
+              "annotations": [],
+              "logprobs": [],
+              "text": "{\"introduced\":[],\"used_as_known\":[{\"id\":\"transaction\",\"surface\":\"транзакции\"},{\"id\":\"select_query\",\"surface\":\"SELECT\"}],\"prerequisites\":[{\"concept\":\"Другой клиент списал 100 рублей со счёта и выполнил COMMIT, пока первая транзакция оставалась открытой\",\"stated_in_text\":true}],\"role\":\"example\",\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"transaction_is_snapshot\",\"relation\":\"contradicts\"}],\"claims\":[\"Повторный SELECT в первой транзакции вернёт уже уменьшенный баланс.\"]}",
+              "type": "output_text"
+            }
+          ],
+          "id": "msg_078f08a078599616006b12a509a76c87d2b8e754ce28d5635d",
+          "phase": "final_answer",
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0.0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "none",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "status": "completed",
+      "store": true,
+      "temperature": 1.0,
+      "text": {
+        "format": {
+          "description": null,
+          "name": "sentence_extraction",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "introduced",
+              "used_as_known",
+              "prerequisites",
+              "role",
+              "questions_opened",
+              "questions_closed",
+              "misconceptions",
+              "claims"
+            ],
+            "properties": {
+              "introduced": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "used_as_known": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/mention"
+                }
+              },
+              "prerequisites": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "concept",
+                    "stated_in_text"
+                  ],
+                  "properties": {
+                    "concept": {
+                      "type": "string"
+                    },
+                    "stated_in_text": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "definition",
+                  "mechanism",
+                  "example",
+                  "analogy",
+                  "recap",
+                  "transition",
+                  "open_question",
+                  "filler",
+                  "instruction",
+                  "claim",
+                  "motivation",
+                  "paraphrase"
+                ]
+              },
+              "questions_opened": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "questions_closed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "relation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "contradicts",
+                        "addresses",
+                        "none"
+                      ]
+                    }
+                  }
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "$defs": {
+              "mention": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "surface"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "surface": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "strict": true,
+          "type": "json_schema"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 0
+        }
+      },
+      "tools": [],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 581,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 135,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 716
+      },
+      "user": null,
+      "metadata": {}
+    }
+  },
+  {
+    "case": "ru-misconception",
+    "sentence_index": 3,
+    "endpoint": "/v1/decisions",
+    "model": "gpt-6-luna",
+    "request": {
+      "model": "gpt-6-luna",
+      "input": "PREVIOUS: Пока транзакция открыта, другой клиент списывает со счёта 100 рублей и делает `COMMIT`.\nCURRENT: Повторите тот же `SELECT` в первой транзакции: он вернёт уже уменьшенный баланс.",
+      "questions": [
+        {
+          "type": "choice",
+          "name": "role",
+          "instructions": "What is the rhetorical role of the CURRENT sentence?",
+          "choices": [
+            {
+              "value": "definition"
+            },
+            {
+              "value": "mechanism"
+            },
+            {
+              "value": "example"
+            },
+            {
+              "value": "analogy"
+            },
+            {
+              "value": "recap"
+            },
+            {
+              "value": "transition"
+            },
+            {
+              "value": "open_question"
+            },
+            {
+              "value": "filler"
+            },
+            {
+              "value": "instruction"
+            },
+            {
+              "value": "claim"
+            },
+            {
+              "value": "motivation"
+            },
+            {
+              "value": "paraphrase"
+            }
+          ]
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "instructions": "Does the CURRENT sentence only restate what the PREVIOUS sentence already said, adding no new fact?"
+        },
+        {
+          "type": "predicate",
+          "name": "contradicts_transaction_is_snapshot",
+          "instructions": "Does the CURRENT sentence state or imply something that contradicts this belief: Повторный SELECT внутри одной транзакции всегда возвращает те же данные, что и первый."
+        }
+      ]
+    },
+    "date": "2026-12-04T11:33:31+00:00",
+    "http_status": 200,
+    "latency_ms": 523,
+    "usage": {
+      "input_tokens": 547,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 547
+    },
+    "estimated_usd": 5.5e-05,
+    "response": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "choice",
+          "name": "role",
+          "choice": "claim",
+          "probabilities": [
+            {
+              "value": "definition",
+              "probability": 0.01
+            },
+            {
+              "value": "mechanism",
+              "probability": 0.09
+            },
+            {
+              "value": "example",
+              "probability": 0.23
+            },
+            {
+              "value": "analogy",
+              "probability": 0.0
+            },
+            {
+              "value": "recap",
+              "probability": 0.01
+            },
+            {
+              "value": "transition",
+              "probability": 0.01
+            },
+            {
+              "value": "open_question",
+              "probability": 0.0
+            },
+            {
+              "value": "filler",
+              "probability": 0.0
+            },
+            {
+              "value": "instruction",
+              "probability": 0.01
+            },
+            {
+              "value": "claim",
+              "probability": 0.63
+            },
+            {
+              "value": "motivation",
+              "probability": 0.01
+            },
+            {
+              "value": "paraphrase",
+              "probability": 0.0
+            }
+          ],
+          "confidence": 0.6
+        },
+        {
+          "type": "predicate",
+          "name": "restates_previous",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "contradicts_transaction_is_snapshot",
+          "probability": 1.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 547,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 547
+      }
+    }
+  }
+]
