@@ -22,6 +22,7 @@ from brainlint.models import (
     Section,
     Sentence,
     Span,
+    TaskMapping,
 )
 from brainlint.reader import advance, prepare, word_count
 from brainlint.terms import TermEvidence
@@ -98,6 +99,48 @@ def _supported_premise(pre, sentence, extraction, context):
         re.I,
     )
     return not (gloss and extraction.role == Role.TRANSITION and not inference)
+
+
+def _task_mapping(extraction, sentence, context, vocabulary):
+    """A prior observation can motivate a question without establishing the operation."""
+    if extraction.role != Role.INSTRUCTION or not extraction.prerequisites:
+        return None
+    # Limit this to instructions asking for an output. Knowledge of a tool named
+    # in an arbitrary instruction does not establish how to carry out the task.
+    if not re.match(
+        r"^(?:record|enter|write|fill|calculate|compute|determine|"
+        r"запишите|введите|заполните|вычислите|определите)\b",
+        sentence.text,
+        re.I,
+    ):
+        return None
+    refs = [r for r in extraction.used if r.named and r.span]
+    if len(refs) != 1:
+        return None
+    result = refs[0]
+    if len(extraction.prerequisites) != 1:
+        return None
+    pre = extraction.prerequisites[0]
+    if (
+        pre.stated_in_text
+        or not pre.given
+        or not pre.target
+        or pre.concept in extraction.concept_ids()
+        or result.surface.casefold() not in pre.target.casefold()
+        or pre.given.casefold() in sentence.text.casefold()
+    ):
+        return None
+    label = vocabulary.get(result.concept)
+    if not label or match_key(result.surface) not in {
+        match_key(name) for name in (label.label, *label.aliases)
+    }:
+        return None
+    question = (
+        f"По какому правилу здесь определить «{result.surface}»?"
+        if context.language == "ru"
+        else f"Which rule determines “{result.surface}” for this task?"
+    )
+    return TaskMapping(**(pre.model_dump() | {"concept": result.concept, "proposition": question}))
 
 
 @dataclass(frozen=True, slots=True)
@@ -413,6 +456,9 @@ def run(
         ]
         if len(supported) != len(extraction.prerequisites):
             extraction = extraction.model_copy(update={"prerequisites": supported})
+        mapping = _task_mapping(extraction, sentence, context, concepts_by_id)
+        if mapping:
+            extraction = extraction.model_copy(update={"prerequisites": [mapping]})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)
         if (

@@ -44,6 +44,10 @@ def message(lang, rule, readers, quote, detail, related, count=0):
     if rule == "QUD002" and detail:
         quote = detail
     template = (RU if ru else EN)[rule]
+    if rule == "LOD002" and detail.endswith("?"):
+        return (
+            f"Вопрос для читателей {audience}: " if ru else f"Question for {audience} readers: "
+        ) + detail
     return (f"Для читателей {audience} " if ru else f"For {audience} readers, ") + template.format(
         q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where, n=count
     )

@@ -83,7 +83,7 @@ class ProcedureHistory:
             if not premise:
                 continue
             key = premise.strip(" .").casefold()
-            known = state.level(pre.concept) >= 2
+            known = pre.prior_level(state) >= 2
             earlier = previous_claims.get(key)
             if pre.stated_in_text or known or earlier:
                 support = earlier
@@ -97,7 +97,7 @@ class ProcedureHistory:
                 connection = event(
                     "connection",
                     premise=premise,
-                    prior_level=int(state.level(pre.concept)),
+                    prior_level=int(pre.prior_level(state)),
                     earlier=earlier.id if earlier else None,
                     stated=pre.stated_in_text,
                     concept=pre.concept,
@@ -117,7 +117,7 @@ class ProcedureHistory:
                 gap = event(
                     "gap",
                     premise=premise,
-                    prior_level=int(state.level(pre.concept)),
+                    prior_level=int(pre.prior_level(state)),
                     earlier=prior.last_seen if prior else None,
                     text=premise,
                     given=list(extraction.claims),

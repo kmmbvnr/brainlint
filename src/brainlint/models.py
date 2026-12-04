@@ -210,6 +210,20 @@ class Prerequisite(_Model):
     proposition: str = ""
     stated_in_text: bool
 
+    def prior_level(self, state: ReaderState) -> Mastery:
+        return state.level(self.concept)
+
+
+class TaskMapping(Prerequisite):
+    """An unverified operation for a named result, derived after extraction."""
+
+    def prior_level(self, state: ReaderState) -> Mastery:
+        item = state.concepts.get(self.concept)
+        if item and item.operational_at:
+            # Example exposure alone does not establish this particular mapping.
+            return Mastery.UNKNOWN
+        return state.level(self.concept)
+
 
 class Question(_Model):
     bibliography_span: Span | None = None
