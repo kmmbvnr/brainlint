@@ -361,6 +361,7 @@ def run(
     rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
     block_starts = [start for start, _ in code_blocks]
     fence_tokens = [_fence_tokens(text[a:b]) for a, b in code_blocks]
+    previous_step = None
     previous_claims = {}
     seconds = 0.0
     for number, sentence in enumerate(sentences, 1):
@@ -487,7 +488,13 @@ def run(
             prepare(state, extraction, seconds, number, memory)
         prepare_predicates = getattr(decider, "prepare_predicates", None)
         if prepare_predicates is not None:
-            prepare_predicates(sentence, extraction, personas.personas, states)
+            prepare_predicates(
+                sentence,
+                extraction,
+                personas.personas,
+                states,
+                previous=None if section_start or code else previous_step,
+            )
         for persona in personas.personas:
             state = states[persona.id]
             load = len(terms.loaded_refs(sentence, extraction, state))
@@ -533,6 +540,7 @@ def run(
             advance(state, persona, sentence, extraction, end_time, number)
         for claim in extraction.claims:
             previous_claims[claim.strip(" .").casefold()] = sentence
+        previous_step = (sentence, extraction)
         seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
