@@ -1,0 +1,30 @@
+from brainlint.lang.base import LanguageProfile
+
+ENGLISH = LanguageProfile(
+    code="en",
+    name="English",
+    no_split_abbreviations=(
+        "e.g.",
+        "i.e.",
+        "cf.",
+        "vs.",
+        "viz.",
+        "a.k.a.",
+        "approx.",
+        "Mr.",
+        "Mrs.",
+        "Ms.",
+        "Dr.",
+        "Prof.",
+        "Sr.",
+        "Jr.",
+        "St.",
+        "Fig.",
+        "Figs.",
+        "Eq.",
+        "Sec.",
+        "Ch.",
+        "Vol.",
+        "pp.",
+    ),
+)

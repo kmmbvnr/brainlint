@@ -1,0 +1,36 @@
+[project]
+name = "brainlint"
+version = "0.1.0.dev0"
+description = "A prose linter for explanatory texts that simulates readers sentence by sentence."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+brainlint = "brainlint.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]
+# Russian text is intentional in a bilingual project: ignore "ambiguous unicode" rules.
+ignore = ["RUF001", "RUF002", "RUF003"]

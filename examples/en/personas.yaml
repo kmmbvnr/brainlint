@@ -1,0 +1,52 @@
+# Reader personas for examples/en/event-loop.md. Format: examples/README.md.
+# load_ceiling and informativeness_floor are placeholders (assumption), not calibrated values.
+language: en
+description: Readers of an introduction to the JavaScript event loop.
+personas:
+  - id: novice
+    stereotype: Learns programming, has written small scripts, never thought about concurrency.
+    overlay:
+      javascript: 1
+      function: 2
+      callback: 0
+      thread: 0
+      asynchronous_operation: 0
+      call_stack: 0
+      promise: 0
+    misconceptions:
+      - setTimeout with 0 ms runs the callback immediately.
+      - JavaScript runs several pieces of code in parallel.
+    load_ceiling: 2
+    informativeness_floor: 0.1
+
+  - id: target
+    stereotype: Junior web developer, uses fetch and promises, has not looked under the hood.
+    overlay:
+      javascript: 2
+      function: 3
+      callback: 2
+      thread: 1
+      asynchronous_operation: 2
+      call_stack: 1
+      promise: 2
+      task_queue: 0
+      microtask_queue: 0
+    misconceptions:
+      - Promise callbacks and setTimeout callbacks share one queue.
+    load_ceiling: 3
+    informativeness_floor: 0.2
+
+  - id: expert
+    stereotype: Senior engineer who has debugged Node.js and browser scheduling issues.
+    overlay:
+      javascript: 3
+      callback: 3
+      thread: 3
+      asynchronous_operation: 3
+      call_stack: 3
+      promise: 3
+      event_loop: 3
+      task_queue: 3
+      microtask_queue: 2
+    load_ceiling: 5
+    informativeness_floor: 0.4

@@ -1,0 +1,31 @@
+# Персоны читателей для examples/ru/hash-table.md. Формат: examples/README.md.
+# load_ceiling и informativeness_floor — заглушки (assumption), не откалиброванные значения.
+language: ru
+description: Читатели вводной статьи о хеш-таблицах.
+personas:
+  - id: novice
+    stereotype: Начинающий, знает списки и циклы в Python, про словари слышал.
+    overlay:
+      array: 2
+      dictionary: 1
+      key_value_pair: 1
+      hash_function: 0
+      bucket: 0
+      collision: 0
+    misconceptions:
+      - Словарь ищет ключ, перебирая все элементы по порядку.
+    load_ceiling: 2
+    informativeness_floor: 0.1
+
+  - id: expert
+    stereotype: Опытный разработчик, писал собственную хеш-таблицу на C.
+    overlay:
+      array: 3
+      dictionary: 3
+      key_value_pair: 3
+      hash_function: 3
+      bucket: 3
+      collision: 3
+      resizing: 3
+    load_ceiling: 5
+    informativeness_floor: 0.4
