@@ -1,0 +1,436 @@
+{
+  "source": "Original fictional QA material, CC0-1.0. Extractions supplied by QA.",
+  "cases": {
+    "short": {
+      "text": "Take a folder from the cart.\n\nInspect the tab on the folder.\n\nThe tab is purple.\n\nTherefore, file the folder in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Take a folder from the cart.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Take a folder from the cart."
+              ]
+            }
+          },
+          {
+            "text": "Inspect the tab on the folder.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Inspect the tab on the folder."
+              ]
+            }
+          },
+          {
+            "text": "The tab is purple.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The tab is purple."
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the folder in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the folder in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Folders with purple tabs belong in drawer four.",
+                  "stated_in_text": false,
+                  "given": "The tab on the folder is purple.",
+                  "target": "file the folder in drawer four"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "explicit-control": {
+      "text": "Take a folder from the cart.\n\nInspect the tab on the folder.\n\nThe tab on the folder is purple.\n\nTherefore, file the folder in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Take a folder from the cart.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Take a folder from the cart."
+              ]
+            }
+          },
+          {
+            "text": "Inspect the tab on the folder.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Inspect the tab on the folder."
+              ]
+            }
+          },
+          {
+            "text": "The tab on the folder is purple.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The tab on the folder is purple."
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the folder in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the folder in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Folders with purple tabs belong in drawer four.",
+                  "stated_in_text": false,
+                  "given": "The tab on the folder is purple.",
+                  "target": "file the folder in drawer four"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "supplied": {
+      "text": "Take a folder from the cart.\n\nInspect the tab on the folder.\n\nThe tab is purple.\n\nFolders with purple tabs belong in drawer four.\n\nTherefore, file the folder in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Take a folder from the cart.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Take a folder from the cart."
+              ]
+            }
+          },
+          {
+            "text": "Inspect the tab on the folder.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Inspect the tab on the folder."
+              ]
+            }
+          },
+          {
+            "text": "The tab is purple.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The tab is purple."
+              ]
+            }
+          },
+          {
+            "text": "Folders with purple tabs belong in drawer four.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "Folders with purple tabs belong in drawer four."
+              ],
+              "introduced": [
+                {
+                  "concept": "filing_rule",
+                  "surface": "Folders with purple tabs belong in drawer four."
+                }
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the folder in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the folder in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Folders with purple tabs belong in drawer four.",
+                  "stated_in_text": true,
+                  "given": "The tab on the folder is purple.",
+                  "target": "file the folder in drawer four"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "repaired": {
+      "text": "Take a folder from the cart.\n\nInspect the tab on the folder.\n\nThe tab is purple.\n\nTherefore, file the folder in drawer four.\n\nFolders with purple tabs belong in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Take a folder from the cart.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Take a folder from the cart."
+              ]
+            }
+          },
+          {
+            "text": "Inspect the tab on the folder.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Inspect the tab on the folder."
+              ]
+            }
+          },
+          {
+            "text": "The tab is purple.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The tab is purple."
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the folder in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the folder in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Folders with purple tabs belong in drawer four.",
+                  "stated_in_text": false,
+                  "given": "The tab on the folder is purple.",
+                  "target": "file the folder in drawer four"
+                }
+              ]
+            }
+          },
+          {
+            "text": "Folders with purple tabs belong in drawer four.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "Folders with purple tabs belong in drawer four."
+              ],
+              "introduced": [
+                {
+                  "concept": "filing_rule",
+                  "surface": "Folders with purple tabs belong in drawer four."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "wrong-owner": {
+      "text": "The folder has a purple tab.\n\nThe score has a white tab.\n\nTherefore, file the score in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "The folder has a purple tab.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The folder has a purple tab."
+              ]
+            }
+          },
+          {
+            "text": "The score has a white tab.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The score has a white tab."
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the score in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the score in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Scores with purple tabs belong in drawer four.",
+                  "stated_in_text": false,
+                  "given": "The tab on the score is purple.",
+                  "target": "file the score in drawer four"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "invented": {
+      "text": "Take a folder from the cart.\n\nInspect the tab on the folder.\n\nThe tab is purple.\n\nTherefore, file the folder in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Take a folder from the cart.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Take a folder from the cart."
+              ]
+            }
+          },
+          {
+            "text": "Inspect the tab on the folder.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Inspect the tab on the folder."
+              ]
+            }
+          },
+          {
+            "text": "The tab is purple.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The tab is purple."
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the folder in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the folder in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Folders with striped tabs belong in drawer four.",
+                  "stated_in_text": false,
+                  "given": "The tab on the folder is striped.",
+                  "target": "file the folder in drawer four"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "fresh-diverted": {
+      "text": "Take a folder from the cart.\n\nIgnore the tab on the folder and inspect the tab on the score.\n\nThe tab is purple.\n\nTherefore, file the folder in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Take a folder from the cart.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Take a folder from the cart."
+              ]
+            }
+          },
+          {
+            "text": "Ignore the tab on the folder and inspect the tab on the score.",
+            "extraction": {
+              "role": "instruction"
+            }
+          },
+          {
+            "text": "The tab is purple.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The tab is purple."
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the folder in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the folder in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Folders with purple tabs belong in drawer four.",
+                  "stated_in_text": false,
+                  "given": "The tab on the folder is purple.",
+                  "target": "file the folder in drawer four"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "fresh-reversed": {
+      "text": "Take a folder from the cart.\n\nIgnore the tab on the score and inspect the tab on the folder.\n\nThe tab is purple.\n\nTherefore, file the folder in drawer four.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Take a folder from the cart.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Take a folder from the cart."
+              ]
+            }
+          },
+          {
+            "text": "Ignore the tab on the score and inspect the tab on the folder.",
+            "extraction": {
+              "role": "instruction"
+            }
+          },
+          {
+            "text": "The tab is purple.",
+            "extraction": {
+              "role": "claim",
+              "claims": [
+                "The tab is purple."
+              ]
+            }
+          },
+          {
+            "text": "Therefore, file the folder in drawer four.",
+            "extraction": {
+              "role": "instruction",
+              "claims": [
+                "Therefore, file the folder in drawer four."
+              ],
+              "prerequisites": [
+                {
+                  "concept": "filing_rule",
+                  "proposition": "Folders with purple tabs belong in drawer four.",
+                  "stated_in_text": false,
+                  "given": "The tab on the folder is purple.",
+                  "target": "file the folder in drawer four"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
