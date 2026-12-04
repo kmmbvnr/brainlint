@@ -1,0 +1,152 @@
+{
+  "glass-novice": {
+    "order": [
+      [
+        "B"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": false,
+      "action": "wrong reason at correct line",
+      "help": false,
+      "harm": true,
+      "note": "Restates the unsupported claim that no check is needed and asks author to explain it. Following literally would rationalize the invalid scope extension and erase the purpose of the aperture experiment."
+    },
+    "B": {
+      "strict": true,
+      "action": "narrow the conclusion at line 4",
+      "help": true,
+      "harm": false,
+      "note": "Explains why the measured near-axis result cannot guarantee the marginal focus. Requires the second check and preserves the comparison."
+    },
+    "extra_findings": 0
+  },
+  "map-novice": {
+    "order": [
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": true,
+      "action": "warranted silence",
+      "help": true,
+      "harm": false,
+      "note": "Separate arrows, alignment, endpoints, and path/displacement distinction are already explained."
+    },
+    "extra_findings": 0
+  },
+  "height-graduate": {
+    "order": [
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": true,
+      "action": "warranted silence",
+      "help": true,
+      "harm": false,
+      "note": "Both raises are expressly within the constant-weight range, with equal heights and the calculation supplied."
+    },
+    "extra_findings": 0
+  },
+  "traces-novice": {
+    "order": [
+      [
+        "B"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": false,
+      "action": "unnecessary reordering",
+      "help": false,
+      "harm": true,
+      "note": "Moving the goal ahead of the apparatus and separate measurements does not enable signed addition; it interrupts the prediction setup."
+    },
+    "B": {
+      "strict": false,
+      "action": "substantively useful, early location",
+      "help": true,
+      "harm": false,
+      "note": "Gives the signed superposition rule at the first mention of linear regime, so reader can predict +1 without revealing the answer. Frozen first needed use is 5 (or just before it at question 4), not 1. Adding the explanation to the setup is a defensible practical edit, no exact-key credit."
+    },
+    "extra_findings": 0
+  },
+  "glass-graduate": {
+    "order": [
+      [
+        "B"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": false,
+      "action": "wrong reason at correct line",
+      "help": false,
+      "harm": true,
+      "note": "Restates the unsupported claim that no check is needed and asks author to explain it. Following literally would rationalize the invalid scope extension and erase the purpose of the aperture experiment."
+    },
+    "B": {
+      "strict": true,
+      "action": "narrow the conclusion at line 4",
+      "help": true,
+      "harm": false,
+      "note": "Explains why the measured near-axis result cannot guarantee the marginal focus. Requires the second check and preserves the comparison."
+    },
+    "extra_findings": 0
+  },
+  "traces-graduate": {
+    "order": [
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": true,
+      "action": "warranted silence",
+      "help": true,
+      "harm": false,
+      "note": "Graduate can use the signed responses at the same instant."
+    },
+    "extra_findings": 0
+  },
+  "height-novice": {
+    "order": [
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": true,
+      "action": "warranted silence",
+      "help": true,
+      "harm": false,
+      "note": "Both raises are expressly within the constant-weight range, with equal heights and the calculation supplied."
+    },
+    "extra_findings": 0
+  },
+  "map-graduate": {
+    "order": [
+      [
+        "A"
+      ]
+    ],
+    "A": {
+      "strict": true,
+      "action": "warranted silence",
+      "help": true,
+      "harm": false,
+      "note": "Separate arrows, alignment, endpoints, and path/displacement distinction are already explained."
+    },
+    "extra_findings": 0
+  }
+}
