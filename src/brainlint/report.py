@@ -8,17 +8,19 @@ import textwrap
 
 from brainlint import __version__
 from brainlint.diagnostics import LineIndex
+from brainlint.divergence import advice_items
 from brainlint.linter import LintResult
+
+RU_SEVERITY = {"info": "справка", "warning": "предупреждение", "error": "ошибка"}
 
 
 def format_text(results: list[LintResult]) -> str:
-    ru = {"info": "справка", "warning": "предупреждение", "error": "ошибка"}
     lines = []
     for result in results:
         for diagnostic in result.diagnostics:
             badge = diagnostic.severity
             if result.summary.get("lang") == "ru":
-                badge = ru[badge]
+                badge = RU_SEVERITY[badge]
             lines.append(
                 f"{diagnostic.path}:{diagnostic.line}:{diagnostic.column}: "
                 f"{diagnostic.rule_id} [{badge}] {diagnostic.message}"
@@ -36,19 +38,24 @@ def format_json(results: list[LintResult]) -> str:
 
 
 def format_explain(results: list[LintResult]) -> str:
-    """Load timeline: one line per sentence, one column per persona.
+    """Load timeline with attributed findings, adapted to terminal width.
 
     A cell is ``load/ceiling`` (distinct concepts the persona knows at level 0-1, against the
     persona's load ceiling) followed by ``!`` and the final rules raised for that persona.
     The primary persona is marked with ``*``.
     """
+    width = shutil.get_terminal_size().columns
     out: list[str] = []
     for r in results:
         analysis = r.analysis
         if analysis is None:
             continue
         personas = analysis.personas
-        out.append(f"== {r.path} (lang: {analysis.lang}, backend: {analysis.backend})")
+        out.extend(
+            textwrap.wrap(
+                f"== {r.path} (lang: {analysis.lang}, backend: {analysis.backend})", width=width
+            )
+        )
         index = LineIndex(r.source_text)
         matrix = r.summary["personas"]["matrix"]
         findings = {row["sentence"]: row["rules"] for row in matrix}
@@ -64,22 +71,70 @@ def format_explain(results: list[LintResult]) -> str:
         headers = [p.id + ("*" if p.id == personas.primary.id else "") for p in personas.personas]
         widths = [max([len(h), *(len(row[1][i]) for row in rows)]) for i, h in enumerate(headers)]
         pos_width = max([4, *(len(row[0]) for row in rows)])
-        out.append(
-            " ".join(
-                [
-                    "line".ljust(pos_width),
-                    *(h.ljust(w) for h, w in zip(headers, widths, strict=True)),
-                ]
-            )
-            + " sentence"
-        )
-        for position, cells, text in rows:
-            columns = (c.ljust(w) for c, w in zip(cells, widths, strict=True))
-            out.append(" ".join([position.ljust(pos_width), *columns, text]))
-        if matrix:
-            out.append("Советы по аудиториям" if analysis.lang == "ru" else "Advice by audience")
-            for row in matrix:
-                out.append(f"{r.path}:{row['line']}:{row['column']}: {row['advice']}")
+        prefix_width = pos_width + sum(widths) + len(headers) + 1
+        if width - prefix_width >= 32:
+            header = " ".join(h.ljust(w) for h, w in zip(headers, widths, strict=True))
+            out.append(f"{'line':<{pos_width}} {header} sentence")
+            for position, cells, sentence in rows:
+                columns = " ".join(c.ljust(w) for c, w in zip(cells, widths, strict=True))
+                out.extend(
+                    textwrap.wrap(
+                        sentence,
+                        width=width,
+                        initial_indent=f"{position:<{pos_width}} {columns} ",
+                        subsequent_indent=" " * prefix_width,
+                    )
+                )
+        else:
+            for position, cells, sentence in rows:
+                out.extend(
+                    textwrap.wrap(f"{position}  {sentence}", width=width, subsequent_indent="  ")
+                )
+                groups = [f"{h} {c}" for h, c in zip(headers, cells, strict=True)]
+                joined = "  ·  ".join(groups)
+                for group in [joined] if len(joined) + 2 <= width else groups:
+                    out.extend(
+                        textwrap.wrap(
+                            group, width=width, initial_indent="  ", subsequent_indent="    "
+                        )
+                    )
+        if r.diagnostics:
+            ru = analysis.lang == "ru"
+            out.append("Советы по аудиториям" if ru else "Advice by audience")
+            for diagnostic in r.diagnostics:
+                severity = RU_SEVERITY[diagnostic.severity] if ru else diagnostic.severity
+                readers = ", ".join(diagnostic.metrics.get("personas", personas.ids))
+                out.extend(
+                    textwrap.wrap(
+                        f"{diagnostic.line}:{diagnostic.column}  {diagnostic.rule_id} "
+                        f"[{severity}]  {readers}",
+                        width=width,
+                        subsequent_indent="  ",
+                    )
+                )
+                # Replay fixtures may contain notes without structured rule evidence.
+                notes = diagnostic.metrics.get("notes", {})
+                for note in dict.fromkeys(notes.values()):
+                    if note:
+                        audience = ", ".join(reader for reader in notes if notes[reader] == note)
+                        out.extend(
+                            textwrap.wrap(
+                                f"{audience}: {note}",
+                                width=width,
+                                initial_indent="  ",
+                                subsequent_indent="  ",
+                            )
+                        )
+                actions = advice_items(diagnostic, personas, analysis.lang)
+                for action in actions or [diagnostic.message]:
+                    out.extend(
+                        textwrap.wrap(
+                            action.removeprefix(f"{diagnostic.rule_id}: "),
+                            width=width,
+                            initial_indent="  ",
+                            subsequent_indent="  ",
+                        )
+                    )
     return "\n".join(out) + ("\n" if out else "")
 
 

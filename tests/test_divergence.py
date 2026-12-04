@@ -6,6 +6,7 @@ import pytest
 
 from brainlint.backends import ReplayDecider, ReplayExtractor, ReplayFixture
 from brainlint.config import load_config
+from brainlint.divergence import advice_items
 from brainlint.linter import lint
 from brainlint.report import format_explain, format_json
 from brainlint.sources import make_source
@@ -70,7 +71,8 @@ def test_action_at_original_anchor_in_both_outputs(rules, en, ru):
         assert ("If confirmed" if lang == "en" else "Если оно подтвердится") in row["advice"]
         assert fragment in row["advice"]
         assert result.source_text[row["start"] : row["end"]] == result.analysis.sentences[0].text
-        assert f"guide.md:3:1: {row['advice']}" in format_explain([result])
+        rendered = " ".join(format_explain([result]).split())
+        assert "guide.md" in rendered and "3:1" in rendered and fragment in rendered
         assert summary["counts"] == {p["id"]: int(p["id"] in rules) for p in READERS}
 
 
@@ -115,14 +117,22 @@ def test_mixed_russian_window_preserves_the_primary_explanation(examples):
     assert "novice и target выражение «корзины»" in row["advice"]
     assert "target выражение «корзины»" in row["advice"]
     assert "Сократите" not in row["advice"]
-    assert row["advice"] in format_explain([result])
+    assert_rendered_advice(result, row)
+
+
+def assert_rendered_advice(result, row):
+    rendered = " ".join(format_explain([result]).split())
+    for d in result.diagnostics:
+        if d.metrics.get("sentence") == row["sentence"]:
+            for action in advice_items(d, result.analysis.personas, result.analysis.lang):
+                assert action.removeprefix(f"{d.rule_id}: ") in rendered
 
 
 def matrix_row(result, sentence):
     payload = json.loads(format_json([result]))
     matrix = payload["texts"][0]["summary"]["personas"]["matrix"]
     row = next(row for row in matrix if row["sentence"] == sentence)
-    assert row["advice"] in format_explain([result])
+    assert_rendered_advice(result, row)
     return row
 
 
