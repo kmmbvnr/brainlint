@@ -1,0 +1,20 @@
+lang: ru
+concepts:
+  oscillation: {label: колебания, aliases: [колебаться, колебаний]}
+  temp: {label: температура, aliases: [нагрелась, нагрев]}
+  internal: {label: внутренняя энергия, aliases: [внутреннюю энергию]}
+  energy: {label: энергия колебаний, aliases: [энергии колебаний]}
+personas:
+  - id: novice
+    audience: primary
+    stereotype: Начинающий, знаком с термометром, физику ещё не изучал.
+    goal: Понять, куда делась энергия колебаний.
+    overlay: {oscillation: 1, temp: 2, internal: 0, energy: 0}
+    load_ceiling: 3
+    informativeness_floor: 0.2
+  - id: graduate
+    stereotype: Давно окончил физфак, помнит основные понятия механики и термодинамики.
+    goal: Понять, куда делась энергия колебаний.
+    overlay: {oscillation: 3, temp: 3, internal: 2, energy: 2}
+    load_ceiling: 3
+    informativeness_floor: 0.2

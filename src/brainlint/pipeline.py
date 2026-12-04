@@ -134,7 +134,8 @@ def _observation_bridge(pre, extraction, previous, context, terms):
         }
 
     cited = bool(stems(given) & stems(pre.proposition))
-    outcomes = set()
+    explicit_outcomes = set()
+    question_outcomes = set()
     for ref in extraction.used:
         if (
             not ref.span
@@ -154,8 +155,11 @@ def _observation_bridge(pre, extraction, previous, context, terms):
             for n in names
             for question in questions
         )
-        if adjacent or asked:
-            outcomes.add(ref.concept)
+        if adjacent:
+            explicit_outcomes.add(ref.concept)
+        elif asked:
+            question_outcomes.add(ref.concept)
+    outcomes = explicit_outcomes or question_outcomes
     if len(outcomes) != 1:
         return pre
     outcome = next(iter(outcomes))
