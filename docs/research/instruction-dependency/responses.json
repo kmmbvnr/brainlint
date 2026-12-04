@@ -1,0 +1,338 @@
+{
+  "007362f60f69876ac4efd1fa2e7c94510147c8108d566db5023ee9c3d8f1adc2": {
+    "cached": 0,
+    "charge": 4.4e-05,
+    "input": 300,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "05f2565571cfc508517a8a5a0a28d05aa7329d085134296e6f43ef8e3ba60b32": {
+    "cached": 1208,
+    "charge": 6.678e-05,
+    "input": 1350,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"role\":\"open_question\",\"introduced\":[],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"клей на корешке\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[{\"text\":\"Как узнать, что клей на корешке высох?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  },
+  "0b254f7e59cba0f04b4a3a1bcec1cfed2f0063701959c29c3f26fd40276910f3": {
+    "cached": 0,
+    "charge": 6.1e-05,
+    "input": 305,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s1\",\"observation\":\"The passage does not say how to tell when indexing has finished, a condition the reader needs to observe to know when the loading step is complete.\",\"repair_id\":\"\"}"
+  },
+  "147b00e99aa850c8e2c510cc190ccb099588bb38fcf3f77d12e9e5a3e11d2345": {
+    "cached": 0,
+    "charge": 4.49e-05,
+    "input": 309,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "1c0b1540577a2290ecd7a7085a7912524e2091cc145442d710eb4c1ccbd0fe39": {
+    "cached": 0,
+    "charge": 6.38e-05,
+    "input": 343,
+    "model": "gpt-6-luna",
+    "output": 59,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s4\",\"observation\":\"В тексте не указано, по какому наблюдаемому признаку определить, что клей на корешке высох.\",\"repair_id\":\"\"}"
+  },
+  "1e3d09765090e7cc709662bae1f0cd1300a0e6806b107bb73e6bfdb410ac66d9": {
+    "cached": 0,
+    "charge": 6.26e-05,
+    "input": 301,
+    "model": "gpt-6-luna",
+    "output": 65,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"The passage does not specify how to tell that indexing has finished; supply an observable criterion for when indexing is complete before instructing the reader to insert the first record.\",\"repair_id\":\"\"}"
+  },
+  "20f8bfe7228bd9e813bd645e4ad1b87878557b38a937d8f8ba0db8f3ad951fc9": {
+    "cached": 1034,
+    "charge": 8.944e-05,
+    "input": 1190,
+    "model": "gpt-6-luna",
+    "output": 127,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:carousel\",\"surface\":\"carousel\",\"named\":true},{\"concept\":\"new:record\",\"surface\":\"record\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:indexing\",\"proposition\":\"Indexing has finished before the first record is inserted.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Indexing has finished before the first record is inserted.\",\"Insert the first record.\"]}"
+  },
+  "256765613b59edf2ec588a931c63981b4ba686fc20161c430591465aa5349626": {
+    "cached": 1034,
+    "charge": 0.00010073999999999999,
+    "input": 1233,
+    "model": "gpt-6-luna",
+    "output": 141,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:carousel\",\"surface\":\"indexing\",\"named\":true},{\"concept\":\"new:carousel\",\"surface\":\"the first record\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:carousel\",\"proposition\":\"The carousel finishes indexing before the first record is inserted.\",\"stated_in_text\":false,\"target\":\"Once indexing has finished, insert the first record.\",\"given\":\"The carousel is loaded with blank dividers.\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Insert the first record after indexing has finished.\"]}"
+  },
+  "3988a6fd54962b06dbd8465856d306bdb59941ecb349ce067349d2c560d34066": {
+    "cached": 0,
+    "charge": 7.36e-05,
+    "input": 346,
+    "model": "gpt-6-luna",
+    "output": 78,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s4\",\"observation\":\"Чтобы выполнить указание, нужно знать, по какому признаку определить, что клей высох; в тексте указано, что синяя полоса у корешка становится бесцветной только после высыхания.\",\"repair_id\":\"\"}"
+  },
+  "3d8d844dc524623fafa777d4d29d62f6b5657368b9a158f3582062ea48135b45": {
+    "cached": 1034,
+    "charge": 6.044e-05,
+    "input": 1165,
+    "model": "gpt-6-luna",
+    "output": 74,
+    "text": "{\"role\":\"open_question\",\"introduced\":[],\"used\":[{\"concept\":\"new:carousel\",\"surface\":\"the carousel\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[{\"text\":\"How can you tell when the carousel has finished indexing?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  },
+  "43aac7152ebff15754d619df173860b8fa400c369069bedb990d7272e8e38d96": {
+    "cached": 1034,
+    "charge": 8.984e-05,
+    "input": 1194,
+    "model": "gpt-6-luna",
+    "output": 127,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:white_square\",\"surface\":\"A white square\",\"named\":true},{\"concept\":\"new:index_window\",\"surface\":\"the index window\",\"named\":true},{\"concept\":\"new:indexing\",\"surface\":\"indexing\",\"named\":true}],\"used\":[{\"concept\":\"new:carousel\",\"surface\":\"indexing\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"A white square appears in the index window only when indexing has finished.\"]}"
+  },
+  "4721aa520258a4b9e81d7fffd1108f2eb48c4295551eb84b70b9e82caee79fb0": {
+    "cached": 0,
+    "charge": 4.1e-05,
+    "input": 270,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "482c20576b21b543f719242b7d422f6ee8c86354a7d4bd7e1383a3fdacf2e044": {
+    "cached": 0,
+    "charge": 4.16e-05,
+    "input": 276,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "50d9b7c4c93070a7e3d2f9b88f7e81ce4d5d2a09502076d5979a769cf666df52": {
+    "cached": 0,
+    "charge": 4.62e-05,
+    "input": 322,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "596be4fc8a128d68696e0123a7dc09545f805897568fadd1d16c7c7bbcea18e3": {
+    "cached": 0,
+    "charge": 4.42e-05,
+    "input": 302,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "65d1deff581e8d0e0171f91935632e7d1eedc98d57bed750708a9d8283bcc0f8": {
+    "cached": 1208,
+    "charge": 0.00011588,
+    "input": 1396,
+    "model": "gpt-6-luna",
+    "output": 170,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"этом клее\",\"named\":false}],\"prerequisites\":[{\"concept\":\"new:trial_cover\",\"proposition\":\"Синяя полоса у корешка становится бесцветной только после высыхания клея.\",\"stated_in_text\":true,\"target\":\"синяя полоса у корешка становится бесцветной только после высыхания\",\"given\":\"синяя полоса у корешка становится бесцветной только после высыхания\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Синяя полоса у корешка становится бесцветной только после высыхания клея.\"]}"
+  },
+  "6b6832d9c1ef8bccaf9b58f04f5fb0895733d230a976f32ff8c2e629041e32b5": {
+    "cached": 0,
+    "charge": 4.38e-05,
+    "input": 298,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "7b84fe0ef8203210bced30a8cf02d603185e4cacd6f129ee205645f74273701f": {
+    "cached": 1034,
+    "charge": 6.934000000000001e-05,
+    "input": 1189,
+    "model": "gpt-6-luna",
+    "output": 87,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:collection_name\",\"surface\":\"collection name\",\"named\":true},{\"concept\":\"new:empty_sleeve\",\"surface\":\"empty sleeve\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Write the collection name on the empty sleeve.\"]}"
+  },
+  "8b721ef4339b5f41716a331d992ec99c1be8960774c42bf08c6be74213464e6d": {
+    "cached": 0,
+    "charge": 4.65e-05,
+    "input": 325,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "8fb52b7a78b191c8f72e4a86a44df9990c8616754987d956547beb3a4fe643da": {
+    "cached": 1208,
+    "charge": 7.468e-05,
+    "input": 1384,
+    "model": "gpt-6-luna",
+    "output": 90,
+    "text": "{\"role\":\"instruction\",\"introduced\":[{\"concept\":\"new:card\",\"surface\":\"отдельной карточке\",\"named\":true}],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"книги\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Запишите название книги на отдельной карточке.\"]}"
+  },
+  "90983786a3bca2c2be95bb078d103d97e362027d5d1299cf3a556643bee6333e": {
+    "cached": 0,
+    "charge": 4.2e-05,
+    "input": 280,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "91f9be663a9bc87c19f45c7106da6ffb61659742412b0c593d8e7ccdbe93b661": {
+    "cached": 0,
+    "charge": 6.539999999999999e-05,
+    "input": 319,
+    "model": "gpt-6-luna",
+    "output": 67,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"В тексте не указан наблюдаемый признак, по которому читатель впервые работающий с этим клеем может определить, что клей на корешке высох.\",\"repair_id\":\"\"}"
+  },
+  "a2f5184ed9efa1d96205f2e9744f2e4274104e0bf1d047a0af18ab0a074a11d2": {
+    "cached": 0,
+    "charge": 4.47e-05,
+    "input": 307,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "a315a02d1873f4048b72a271b651c94e3e619395a27c63666d43720a02a3ad61": {
+    "cached": 0,
+    "charge": 6.08e-05,
+    "input": 373,
+    "model": "gpt-6-luna",
+    "output": 47,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"A white square appears in the index window only when indexing has finished.\",\"repair_id\":\"s3\"}"
+  },
+  "a85580aaa125d8315c6ad95ef3a452ff638dfdefe89ca3fb3c8edd86c2292d5e": {
+    "cached": 0,
+    "charge": 4.32e-05,
+    "input": 292,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "a8e6b8852b2862e64094dbf63ea6119883789756732d177b77653bc322c8db8d": {
+    "cached": 1034,
+    "charge": 7.254000000000001e-05,
+    "input": 1191,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:blue_lamp\",\"surface\":\"The blue lamp\",\"named\":true},{\"concept\":\"new:lid\",\"surface\":\"the lid\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"The blue lamp comes on when the lid is shut.\"]}"
+  },
+  "ac715be1b78cccccf061fd590535095f6379698d15303f7cb64ec94eb3a1b572": {
+    "cached": 1034,
+    "charge": 9.293999999999999e-05,
+    "input": 1245,
+    "model": "gpt-6-luna",
+    "output": 123,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:indexing\",\"surface\":\"indexing\",\"named\":true},{\"concept\":\"new:carousel\",\"surface\":\"the first record\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:indexing\",\"proposition\":\"Indexing has finished before the first record is inserted.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Insert the first record once indexing has finished.\"]}"
+  },
+  "af81bc7b91e6906662080820f9a7a9469993976ae48b59344622e02f1616100e": {
+    "cached": 0,
+    "charge": 4.26e-05,
+    "input": 286,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "b2b53ffaecb8841b56d3fe93fbfe04468d74ed560694d0fa480de63c9f9cbac9": {
+    "cached": 0,
+    "charge": 4.7e-05,
+    "input": 330,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "b3259d55890b9eb7e442b1cc6e1cbd0babf56aad1db0444c658726d706f80f22": {
+    "cached": 1208,
+    "charge": 0.00011378,
+    "input": 1435,
+    "model": "gpt-6-luna",
+    "output": 158,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"клей\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:trial_cover\",\"proposition\":\"Высыхание клея служит сигналом снять зажим с корешка.\",\"stated_in_text\":false,\"target\":\"Когда клей высохнет, снимите зажим с корешка.\",\"given\":\"Синяя полоса у корешка становится бесцветной только после высыхания клея.\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Когда клей высохнет, снимите зажим с корешка.\"]}"
+  },
+  "cb0a20dab8e18420a08c3b6c6322c965010f8875b6306ee4944cb93d82899efe": {
+    "cached": 1208,
+    "charge": 0.00011557999999999999,
+    "input": 1393,
+    "model": "gpt-6-luna",
+    "output": 170,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:clamp\",\"surface\":\"зажиме\",\"named\":true},{\"concept\":\"new:green_dot\",\"surface\":\"Зелёная точка\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:clamp\",\"proposition\":\"Зажим защёлкнут.\",\"stated_in_text\":true,\"target\":\"Зелёная точка на зажиме показывает, что он защёлкнут.\",\"given\":\"Зелёная точка на зажиме показывает, что он защёлкнут.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Зелёная точка на зажиме показывает, что зажим защёлкнут.\"]}"
+  },
+  "cc82bc5c65aa56377fe66d45ddd554a524f48c3445c77f0dfbdce090a29af703": {
+    "cached": 0,
+    "charge": 6.61e-05,
+    "input": 401,
+    "model": "gpt-6-luna",
+    "output": 52,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"Клей на корешке высох, когда синяя полоса становится бесцветной.\",\"repair_id\":\"s3\"}"
+  },
+  "cdd58cb28d14ee5bfce238d086494ee577a8e6717c209a34cb43f26072776972": {
+    "cached": 0,
+    "charge": 6.039999999999999e-05,
+    "input": 369,
+    "model": "gpt-6-luna",
+    "output": 47,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"A white square appears in the index window only when indexing has finished.\",\"repair_id\":\"s4\"}"
+  },
+  "d0b9b858b63000f9ffd5f8c020fe7cc24dfa9175d6bdc829a90a739a0e16739f": {
+    "cached": 1034,
+    "charge": 8.664e-05,
+    "input": 1237,
+    "model": "gpt-6-luna",
+    "output": 112,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:white_square\",\"surface\":\"A white square\",\"named\":true},{\"concept\":\"new:index_window\",\"surface\":\"the index window\",\"named\":true}],\"used\":[{\"concept\":\"new:indexing\",\"surface\":\"indexing\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"A white square appears in the index window only when indexing has finished.\"]}"
+  },
+  "dcfbf0c2bf61f83907609ada3bbf60aaadbb2af2287a03a748219208e9d8b654": {
+    "cached": 0,
+    "charge": 4.31e-05,
+    "input": 291,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "dda5a3072e347422756bd2af19f4035c3de055c8c113248620c3ff2616650348": {
+    "cached": 1208,
+    "charge": 0.00012338,
+    "input": 1441,
+    "model": "gpt-6-luna",
+    "output": 176,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:blue_strip\",\"surface\":\"синяя полоса\",\"named\":true}],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"клее\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:blue_strip\",\"proposition\":\"Бесцветность синей полосы означает, что клей высох.\",\"stated_in_text\":true,\"target\":\"клей на корешке высох\",\"given\":\"Синяя полоса у корешка становится бесцветной только после высыхания.\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"На этом клее синяя полоса у корешка становится бесцветной только после высыхания.\"]}"
+  },
+  "e44e4d6dacfeb0f1d582f480b81a1c5ca5ed24e01235634390598697444a98a8": {
+    "cached": 0,
+    "charge": 5.97e-05,
+    "input": 317,
+    "model": "gpt-6-luna",
+    "output": 56,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s4\",\"observation\":\"The passage does not say how to observe that indexing has finished; the blue lamp indicates only that the lid is shut.\",\"repair_id\":\"\"}"
+  },
+  "e498fc491b6a66a6851d9b2466cc572cd78b643cbd37eb04b4e41d8849e3545b": {
+    "cached": 1208,
+    "charge": 7.108e-05,
+    "input": 1348,
+    "model": "gpt-6-luna",
+    "output": 90,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"пробную обложку\",\"named\":true},{\"concept\":\"new:table\",\"surface\":\"стол\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Положите пробную обложку на стол.\"]}"
+  },
+  "f51a12b228a721fc5b453eb5cc54eb19eeac4a27866bc90b6dd7d6fe7ea81b20": {
+    "cached": 1208,
+    "charge": 0.00010528,
+    "input": 1390,
+    "model": "gpt-6-luna",
+    "output": 150,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"клей\",\"named\":true},{\"concept\":\"new:trial_cover\",\"surface\":\"корешка\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:trial_cover\",\"proposition\":\"клей на корешке высох\",\"stated_in_text\":true,\"target\":\"снимите зажим с корешка\",\"given\":\"Когда клей высохнет\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Когда клей на корешке высохнет, снимите зажим с корешка.\"]}"
+  },
+  "f9ef30ad78451030c019ef32af4f6d7ba247ab1801e3d779bbb15fcde97031af": {
+    "cached": 1208,
+    "charge": 0.00011267999999999999,
+    "input": 1454,
+    "model": "gpt-6-luna",
+    "output": 152,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:trial_cover\",\"surface\":\"клея\",\"named\":true},{\"concept\":\"new:clamp\",\"surface\":\"зажим\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:trial_cover\",\"proposition\":\"Сухой клей позволяет снять зажим с корешка.\",\"stated_in_text\":false,\"target\":\"снимите зажим с корешка\",\"given\":\"Когда клей высохнет\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Когда клей высохнет, снимите зажим с корешка.\"]}"
+  },
+  "fe5d20a36a9b8d6105c4a3e8888e6f5986951e609af36d8b6c8d3bb648768354": {
+    "cached": 1034,
+    "charge": 6.623999999999999e-05,
+    "input": 1168,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:blank_dividers\",\"surface\":\"blank dividers\",\"named\":true},{\"concept\":\"new:carousel\",\"surface\":\"carousel\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Load the blank dividers into the carousel.\"]}"
+  },
+  "feb837e8980aec2aac601fb53a85646c909b49a945fa3394b54ee90508b0f187": {
+    "cached": 0,
+    "charge": 4.53e-05,
+    "input": 313,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  }
+}
