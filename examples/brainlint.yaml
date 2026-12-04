@@ -1,0 +1,105 @@
+# brainlint config for the examples: `brainlint check examples/ --config examples/brainlint.yaml`.
+# The personas and the concept vocabulary cover both example articles (en and ru).
+# load_ceiling and informativeness_floor are placeholders (assumption, D6), not calibrated values.
+
+lang: en
+
+concepts:
+  javascript: JavaScript
+  function: function
+  callback: {label: callback, aliases: [callback function, колбэк]}
+  thread: {label: thread, aliases: [поток]}
+  asynchronous_operation: asynchronous operation
+  call_stack: call stack
+  promise: {label: promise, aliases: [Promise]}
+  event_loop: {label: event loop, aliases: [the loop, цикл событий]}
+  task_queue: {label: task queue, aliases: [the queue, macrotask queue]}
+  microtask_queue: microtask queue
+  array: {label: array, aliases: [массив]}
+  dictionary: {label: dictionary, aliases: [dict, словарь]}
+  key_value_pair: {label: key-value pair, aliases: [пара «ключ — значение»]}
+  hash_table: {label: hash table, aliases: [хеш-таблица, hash map]}
+  hash_function: {label: hash function, aliases: [хеш-функция]}
+  bucket: {label: bucket, aliases: [корзина]}
+  collision: {label: collision, aliases: [коллизия]}
+  resizing: {label: resizing, aliases: [rehashing, рост таблицы]}
+
+personas:
+  - id: novice
+    stereotype: Learns programming; has written small scripts with lists and functions.
+    goal: Understand the idea well enough to explain it to a friend.
+    overlay:
+      javascript: 1
+      function: 2
+      callback: 0
+      thread: 0
+      asynchronous_operation: 0
+      call_stack: 0
+      promise: 0
+      array: 2
+      dictionary: 1
+      key_value_pair: 1
+      hash_function: 0
+      bucket: 0
+      collision: 0
+    misconceptions:
+      - id: timeout_zero_immediate
+        text: setTimeout with 0 ms runs the callback immediately.
+      - id: dict_scans_keys
+        text: A dictionary finds a key by checking every key in order.
+    load_ceiling: 2
+    informativeness_floor: 0.1
+
+  - id: target
+    audience: primary
+    stereotype: Junior web developer; uses fetch, promises and dicts, has not looked under the hood.
+    goal: Predict the order in which their code runs and how fast lookups are.
+    overlay:
+      javascript: 2
+      function: 3
+      callback: 2
+      thread: 1
+      asynchronous_operation: 2
+      call_stack: 1
+      promise: 2
+      task_queue: 0
+      microtask_queue: 0
+      array: 3
+      dictionary: 2
+      key_value_pair: 2
+      hash_function: 1
+      bucket: 0
+      collision: 0
+    misconceptions:
+      - id: one_queue
+        text: Promise callbacks and setTimeout callbacks share one queue.
+    load_ceiling: 3
+    informativeness_floor: 0.2
+
+  - id: expert
+    stereotype: Senior engineer who has debugged scheduling issues and written a hash table in C.
+    goal: Check whether the article is accurate enough to give to juniors.
+    overlay:
+      javascript: 3
+      callback: 3
+      thread: 3
+      asynchronous_operation: 3
+      call_stack: 3
+      promise: 3
+      event_loop: 3
+      task_queue: 3
+      microtask_queue: 2
+      array: 3
+      dictionary: 3
+      key_value_pair: 3
+      hash_table: 3
+      hash_function: 3
+      bucket: 3
+      collision: 3
+      resizing: 3
+    load_ceiling: 5
+    informativeness_floor: 0.4
+
+llm:
+  backend: replay
+  fixtures: fixtures   # hand-written responses, relative to this file

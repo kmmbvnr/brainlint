@@ -1,13 +1,22 @@
 [project]
 name = "brainlint"
 version = "0.1.0.dev0"
-description = "A prose linter for explanatory texts that simulates readers sentence by sentence."
+description = "A prose linter for explanatory texts that simulates readers sentence by sentence"
 readme = "README.md"
-requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mikhail Podgurskiy" }]
+requires-python = ">=3.12"
 dependencies = [
+    "markdown-it-py>=3.0",
+    "mdit-py-plugins>=0.4",
     "pydantic>=2.7",
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/kmmbvnr/brainlint"
+Issues = "https://github.com/kmmbvnr/brainlint/issues"
 
 [project.scripts]
 brainlint = "brainlint.cli:main"
@@ -15,22 +24,23 @@ brainlint = "brainlint.cli:main"
 [dependency-groups]
 dev = [
     "pytest>=8.0",
-    "ruff>=0.6",
+    "ruff>=0.8",
 ]
 
 [build-system]
-requires = ["uv_build>=0.8,<0.12"]
-build-backend = "uv_build"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# Russian test texts and docstrings are full of Cyrillic letters that look like Latin ones.
+# SIM905: word lists read better as "a b c".split() than as list literals.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-
-[tool.ruff]
-line-length = 100
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "RUF"]
-# Russian text is intentional in a bilingual project: ignore "ambiguous unicode" rules.
-ignore = ["RUF001", "RUF002", "RUF003"]

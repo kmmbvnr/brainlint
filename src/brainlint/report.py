@@ -1,88 +1,69 @@
-"""Text and JSON reports."""
+"""Output formats. ``format_text`` and ``format_json`` are Airlint's (D8)."""
 
 from __future__ import annotations
 
-import bisect
 import json
-from collections.abc import Iterable, Sequence
-from typing import TextIO
 
 from brainlint import __version__
-from brainlint.model import Document, Persona
-from brainlint.pipeline import SentenceResult
+from brainlint.diagnostics import LineIndex
+from brainlint.linter import LintResult
 
 
-class LineIndex:
-    """Convert character offsets to 1-based ``line:column``."""
-
-    def __init__(self, text: str) -> None:
-        self._starts = [0]
-        for index, char in enumerate(text):
-            if char == "\n" or (char == "\r" and text[index + 1 : index + 2] != "\n"):
-                self._starts.append(index + 1)
-
-    def position(self, offset: int) -> tuple[int, int]:
-        line = bisect.bisect_right(self._starts, offset) - 1
-        return line + 1, offset - self._starts[line] + 1
+def format_text(results: list[LintResult]) -> str:
+    lines = [
+        f"{d.path}:{d.line}:{d.column}: {d.rule_id} {d.message}"
+        for r in results
+        for d in r.diagnostics
+    ]
+    return "\n".join(lines) + ("\n" if lines else "")
 
 
-def write_text(
-    out: TextIO,
-    document: Document,
-    personas: Sequence[Persona],
-    results: Iterable[SentenceResult],
-    source: str,
-) -> int:
-    """Print sentences and their findings as they are produced. Returns the finding count."""
-    lines = LineIndex(source)
-    ids = ", ".join(p.id for p in personas)
-    out.write(
-        f"{document.path}: {document.language}, {len(document.sentences)} sentences, "
-        f"personas: {ids}\n"
-    )
-    sections = {section.id: section for section in document.sections}
-    current_section = 0
-    total = 0
-    for result in results:
-        sentence = result.sentence
-        if sentence.section != current_section:
-            current_section = sentence.section
-            section = sections[current_section]
-            out.write(f"\n{'#' * section.level} {section.title}\n")
-        line, column = lines.position(sentence.span[0])
-        out.write(f"{sentence.id:>4} {line}:{column}  {sentence.text}\n")
-        for finding in result.findings:
-            out.write(f"       ! {finding.persona_id}: {finding.code} - {finding.message}\n")
-        total += len(result.findings)
-        out.flush()
-    out.write(f"\n{total} finding{'s' if total != 1 else ''}\n")
-    return total
-
-
-def build_json(
-    document: Document, personas: Sequence[Persona], results: Iterable[SentenceResult]
-) -> dict:
-    sentences = []
-    findings = []
-    for result in results:
-        sentences.append(
-            {
-                **result.sentence.model_dump(mode="json"),
-                "extraction": result.extraction.model_dump(mode="json"),
-            }
-        )
-        findings.extend(f.model_dump(mode="json") for f in result.findings)
-    return {
-        "brainlint": __version__,
-        "file": document.path,
-        "language": document.language,
-        "personas": [{"id": p.id, "stereotype": p.stereotype} for p in personas],
-        "sections": [s.model_dump(mode="json") for s in document.sections],
-        "sentences": sentences,
-        "findings": findings,
+def format_json(results: list[LintResult]) -> str:
+    payload = {
+        "version": __version__,
+        "diagnostics": [d.to_dict() for r in results for d in r.diagnostics],
+        "texts": [{"path": r.path, "summary": r.summary} for r in results],
     }
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
-def write_json(out: TextIO, report: dict) -> None:
-    json.dump(report, out, ensure_ascii=False, indent=2)
-    out.write("\n")
+def format_explain(results: list[LintResult]) -> str:
+    """Load timeline: one line per sentence, one column per persona.
+
+    A cell is ``load/ceiling`` (distinct concepts the persona knows at level 0-1, against the
+    persona's load ceiling; ``!`` when over it) followed by the rules raised for that persona.
+    The primary persona is marked with ``*``.
+    """
+    out: list[str] = []
+    for r in results:
+        analysis = r.analysis
+        if analysis is None:
+            continue
+        personas = analysis.personas
+        out.append(f"== {r.path} (lang: {analysis.lang}, backend: {analysis.backend})")
+        index = LineIndex(r.source_text)
+        rows = []
+        for step in analysis.steps:
+            line, column = index.position(step.sentence.span[0])
+            cells = []
+            for p in step.personas:
+                over = "!" if p.load > p.load_ceiling else ""
+                rules = ",".join(p.rule_ids)
+                cells.append(f"{p.load}/{p.load_ceiling}{over} {rules}".rstrip())
+            rows.append((f"{line}:{column}", cells, step.sentence.text))
+        headers = [p.id + ("*" if p.id == personas.primary.id else "") for p in personas.personas]
+        widths = [max([len(h), *(len(row[1][i]) for row in rows)]) for i, h in enumerate(headers)]
+        pos_width = max([4, *(len(row[0]) for row in rows)])
+        out.append(
+            " ".join(
+                [
+                    "line".ljust(pos_width),
+                    *(h.ljust(w) for h, w in zip(headers, widths, strict=True)),
+                ]
+            )
+            + " sentence"
+        )
+        for position, cells, text in rows:
+            columns = (c.ljust(w) for c, w in zip(cells, widths, strict=True))
+            out.append(" ".join([position.ljust(pos_width), *columns, text]))
+    return "\n".join(out) + ("\n" if out else "")

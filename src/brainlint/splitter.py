@@ -1,10 +1,12 @@
-"""Split Markdown and plain text into sections and sentences with stable character offsets.
+"""Split a :class:`~brainlint.sources.SourceText` into sections and sentences.
 
-The Markdown reader is line-based and deliberately small. It recognises what matters for
-reading order: headings (section boundaries), paragraphs, list items, block quotes, and the
-blocks a reader does not read as prose (fenced and indented code, front matter, tables, HTML
-comments, thematic breaks). Inline markup stays in the sentence text; offsets always point into
-the original source.
+Masking is Airlint's (:mod:`brainlint.sources`): the splitter reads ``lint_text``, where code
+blocks, front matter, HTML comments, link destinations, URLs and Markdown markers are blanked.
+Inline code spans are blanked there too, but they are read text here (D18): they stay inside
+sentences and never hide a terminator.
+
+A sentence never crosses a Markdown block boundary. Heading blocks start sections and are not
+sentences. In plain text, a blank line ends a paragraph.
 
 Language-specific knowledge (abbreviations) comes from :mod:`brainlint.lang`.
 """
@@ -14,301 +16,172 @@ from __future__ import annotations
 import itertools
 import re
 from collections.abc import Iterator
-from pathlib import Path
 
-from brainlint.lang import LanguageProfile, detect_language, get_language
-from brainlint.model import Document, Section, Sentence, Span
-
-MARKDOWN_SUFFIXES = {".md", ".markdown"}
-TEXT_SUFFIXES = {".txt"}
-
-# --- Sentence boundaries inside one paragraph -----------------------------------------------
+from brainlint.lang import LanguageProfile, splitting_profile
+from brainlint.models import Section, Sentence, Span
+from brainlint.sources import SourceText
 
 _TERMINATOR = re.compile(r"[.!?…]+")
-_INLINE_CODE = re.compile(r"(`+)(.+?)\1", re.DOTALL)
 _CLOSERS = "\"'”’»)]*_"
-_OPENERS = "\"'“‘«([*_`"
+_OPENERS = "\"'“‘«([*_"
 _INITIAL = re.compile(r"(?<!\w)\w\.\Z")
 _PREVIOUS_INITIAL = re.compile(r"(?<!\w)[^\W\d_]\.\s+\Z")
+_BLANK_LINE = re.compile(r"(?:\r\n|\r|\n)(?:[ \t]*(?:\r\n|\r|\n))+")
+_ATX = re.compile(r"[ \t]{0,3}(#{1,6})")
+_LINE_BREAK = re.compile(r"\r\n|\r|\n")
 
 
-def _mask_inline_code(text: str) -> str:
-    """Hide terminators inside inline code spans, keeping offsets unchanged."""
+class _Reader:
+    """``lint_text`` with inline code counted as visible text."""
 
-    def blank(match: re.Match[str]) -> str:
-        ticks = match.group(1)
-        return ticks + "\x00" * len(match.group(2)) + ticks
+    def __init__(self, source: SourceText) -> None:
+        self.text = source.text
+        self.lint = source.lint_text
+        self.code = bytearray(len(self.text))
+        for start, end in source.code_spans:
+            self.code[start:end] = b"\x01" * (end - start)
 
-    return _INLINE_CODE.sub(blank, text)
+    def visible(self, i: int) -> bool:
+        return bool(self.code[i]) or not self.lint[i].isspace()
+
+    def trim(self, start: int, end: int) -> Span | None:
+        while start < end and not self.visible(start):
+            start += 1
+        while end > start and not self.visible(end - 1):
+            end -= 1
+        return (start, end) if start < end else None
 
 
-def _is_initial(text: str, dot: int) -> bool:
-    """True if ``text[dot]`` is a dot after a single capital letter, as in "А. С. Пушкин"."""
-    if dot < 1 or dot >= len(text) or text[dot] != ".":
+def _is_initial(lint: str, dot: int) -> bool:
+    """True if ``lint[dot]`` is a dot after a single capital letter, as in "А. С. Пушкин"."""
+    if dot < 1 or dot >= len(lint) or lint[dot] != ".":
         return False
-    return bool(_INITIAL.search(text, 0, dot + 1)) and text[dot - 1].isupper()
+    return bool(_INITIAL.search(lint, 0, dot + 1)) and lint[dot - 1].isupper()
 
 
-def _boundaries(text: str, profile: LanguageProfile) -> list[int]:
-    """Return offsets in ``text`` where a new sentence starts (after the gap is skipped)."""
-    masked = _mask_inline_code(text)
-    n = len(text)
-    bounds: list[int] = []
-    for match in _TERMINATOR.finditer(masked):
-        end = match.end()
-        while end < n and text[end] in _CLOSERS:
-            end += 1
-        if end >= n or not text[end].isspace():
+def _cuts(reader: _Reader, start: int, end: int, profile: LanguageProfile) -> Iterator[int]:
+    """Offsets in ``[start, end)`` where the next sentence starts."""
+    lint = reader.lint
+    for match in _TERMINATOR.finditer(lint, start, end):
+        if reader.code[match.start()]:
             continue
-        start_next = end
-        while start_next < n and text[start_next].isspace():
-            start_next += 1
-        if start_next >= n:
+        after = match.end()
+        while after < end and lint[after] in _CLOSERS and not reader.code[after]:
+            after += 1
+        if after >= end or reader.visible(after):
+            continue  # "3.14", "obj.method", "x.`code`": no gap after the terminator
+        nxt = after
+        while nxt < end and not reader.visible(nxt):
+            nxt += 1
+        if nxt >= end:
             continue
-        first = start_next
-        while first < n and text[first] in _OPENERS:
+        first = nxt
+        while first < end and lint[first] in _OPENERS and not reader.code[first]:
             first += 1
-        next_char = text[first] if first < n else ""
-        starts_with_code = "`" in text[start_next : first + 1]
-
-        if next_char.islower() and not starts_with_code:
+        if first >= end:
+            continue
+        starts_with_code = bool(reader.code[first])
+        if not starts_with_code and lint[first].islower():
             continue
         if match.group() == ".":
             dot = match.start()
-            if profile.ends_with_abbreviation(text[: dot + 1]):
+            if profile.ends_with_abbreviation(lint[max(start, dot - 40) : dot + 1]):
                 continue
-            if _is_initial(text, dot) and (
-                _is_initial(text, start_next + 1) or _PREVIOUS_INITIAL.search(text, 0, dot - 1)
+            if _is_initial(lint, dot) and (
+                _is_initial(lint, nxt + 1) or _PREVIOUS_INITIAL.search(lint, start, dot - 1)
             ):
                 # Keep a run of initials together ("А. С. Пушкин"); a lone capital before a
                 # dot still ends a sentence ("written in C. The compiler...").
                 continue
-        bounds.append(end)
-    return bounds
+        yield nxt
 
 
-def sentence_ranges(text: str, profile: LanguageProfile) -> list[Span]:
-    """Split one paragraph into ``[start, end)`` ranges, trimmed of surrounding whitespace."""
-    cuts = [0, *_boundaries(text, profile), len(text)]
-    ranges: list[Span] = []
-    for start, end in itertools.pairwise(cuts):
-        while start < end and text[start].isspace():
-            start += 1
-        while end > start and text[end - 1].isspace():
-            end -= 1
-        if any(ch.isalnum() for ch in text[start:end]):
-            ranges.append((start, end))
-    return ranges
-
-
-# --- Line scanning ---------------------------------------------------------------------------
-
-_LINE = re.compile(r"[^\r\n]*(?:\r\n|\r|\n|\Z)")
-
-
-def _lines(text: str) -> Iterator[tuple[int, int]]:
-    """Yield ``(start, content_end)`` for each line; ``content_end`` excludes the line break."""
-    for match in _LINE.finditer(text):
-        if match.start() == len(text):
-            break
-        start = match.start()
-        end = match.end()
-        while end > start and text[end - 1] in "\r\n":
-            end -= 1
-        yield start, end
-
-
-def _trim(text: str, start: int, end: int) -> Span:
-    while start < end and text[start] in " \t":
-        start += 1
-    while end > start and text[end - 1] in " \t":
-        end -= 1
-    return start, end
+def _sentence_text(reader: _Reader, start: int, end: int) -> str:
+    """The original text, without the ``>`` and indentation that continue a block quote."""
+    out: list[str] = []
+    line_start = False
+    for i in range(start, end):
+        char = reader.text[i]
+        if char in "\r\n":
+            out.append(" ")
+            line_start = True
+            continue
+        if line_start and char in " \t>" and not reader.visible(i):
+            continue
+        line_start = False
+        out.append(char)
+    return " ".join("".join(out).split())
 
 
 class _Builder:
-    def __init__(self, text: str, profile: LanguageProfile) -> None:
-        self.text = text
+    def __init__(self, source: SourceText, profile: LanguageProfile) -> None:
+        self.reader = _Reader(source)
         self.profile = profile
         self.sections = [Section(id=0)]
         self.sentences: list[Sentence] = []
 
-    def heading(self, span: Span, level: int) -> None:
-        start, end = span
-        title = " ".join(self.text[start:end].split())
+    def heading(self, start: int, end: int) -> None:
+        span = self.reader.trim(start, end)
+        if span is None:
+            return
+        text = self.reader.text
+        line_start = max(text.rfind("\n", 0, span[0]), text.rfind("\r", 0, span[0])) + 1
+        if atx := _ATX.match(text, line_start):
+            level = len(atx.group(1))
+        else:  # setext: the underline is on the next line
+            underline = _LINE_BREAK.search(text, span[1])
+            level = 1 if underline and text[underline.end() :].lstrip(" ").startswith("=") else 2
         self.sections.append(
-            Section(id=len(self.sections), title=title, level=level, span=(start, end))
+            Section(
+                id=len(self.sections),
+                title=_sentence_text(self.reader, *span),
+                level=level,
+                span=span,
+            )
         )
 
-    def paragraph(self, segments: list[Span]) -> None:
-        segments = [s for s in segments if s[1] > s[0]]
-        if not segments:
-            return
-        joined: list[str] = []
-        to_source: list[int] = []
-        for index, (start, end) in enumerate(segments):
-            if index:
-                joined.append("\n")
-                to_source.append(segments[index - 1][1] - 1)
-            joined.append(self.text[start:end])
-            to_source.extend(range(start, end))
-        paragraph = "".join(joined)
+    def block(self, start: int, end: int) -> None:
+        reader = self.reader
         section = self.sections[-1].id
-        for start, end in sentence_ranges(paragraph, self.profile):
+        cuts = [start, *_cuts(reader, start, end, self.profile), end]
+        for a, b in itertools.pairwise(cuts):
+            span = reader.trim(a, b)
+            if span is None:
+                continue
+            s, e = span
+            # Keep emphasis closed after the terminator ("**Done.**"), blanked in lint_text.
+            while e < b and reader.text[e] in "*_" and not reader.lint[e].strip():
+                e += 1
+            if not any(reader.lint[i].isalnum() or reader.code[i] for i in range(s, e)):
+                continue
             self.sentences.append(
                 Sentence(
                     id=f"s{len(self.sentences) + 1}",
-                    text=" ".join(paragraph[start:end].split()),
-                    span=(to_source[start], to_source[end - 1] + 1),
+                    text=_sentence_text(reader, s, e),
+                    span=(s, e),
                     section=section,
                 )
             )
 
 
-# --- Plain text ------------------------------------------------------------------------------
-
-
-def _scan_text(text: str, out: _Builder) -> None:
-    paragraph: list[Span] = []
-    for start, end in _lines(text):
-        span = _trim(text, start, end)
-        if span[0] == span[1]:
-            out.paragraph(paragraph)
-            paragraph = []
-        else:
-            paragraph.append(span)
-    out.paragraph(paragraph)
-
-
-# --- Markdown --------------------------------------------------------------------------------
-
-_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-_ATX = re.compile(r"^ {0,3}(#{1,6})(?=[ \t]|$)")
-_ATX_CLOSE = re.compile(r"(?:^|[ \t]+)#+[ \t]*$")
-_SETEXT = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
-_THEMATIC = re.compile(r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")
-_LIST_ITEM = re.compile(r"[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
-_QUOTE = re.compile(r"[ \t]{0,3}>[ \t]?")
-_TABLE_ROW = re.compile(r"^[ \t]*\|")
-_FRONT_MATTER = re.compile(r"\A---[ \t]*\r?\n.*?^(?:---|\.\.\.)[ \t]*$", re.DOTALL | re.MULTILINE)
-
-
-def _scan_markdown(text: str, out: _Builder) -> None:
-    front = _FRONT_MATTER.match(text)
-    skip_until = front.end() if front else 0
-
-    paragraph: list[Span] = []
-    plain = False  # paragraph may become a setext heading
-    in_list = False
-    fence: str | None = None
-    in_comment = False
-
-    def flush() -> None:
-        nonlocal paragraph, plain
-        out.paragraph(paragraph)
-        paragraph = []
-        plain = False
-
-    for start, end in _lines(text):
-        if start < skip_until:
-            continue
-        line = text[start:end]
-
-        if fence is not None:
-            stripped = line.strip()
-            if stripped.startswith(fence) and set(stripped) == {fence[0]}:
-                fence = None
-            continue
-        if in_comment:
-            in_comment = "-->" not in line
-            continue
-
-        if not line.strip():
-            flush()
-            continue
-        if fence_match := _FENCE.match(line):
-            flush()
-            fence = fence_match.group(1)
-            continue
-        if line.lstrip().startswith("<!--"):
-            flush()
-            in_comment = "-->" not in line
-            continue
-        if not paragraph and not in_list and (line.startswith("    ") or line.startswith("\t")):
-            continue  # indented code block
-        if atx := _ATX.match(line):
-            flush()
-            in_list = False
-            title_start = start + atx.end()
-            title = text[title_start:end]
-            if close := _ATX_CLOSE.search(title):
-                title = title[: close.start()]
-            out.heading(_trim(text, title_start, title_start + len(title)), len(atx.group(1)))
-            continue
-        if setext := _SETEXT.match(line):
-            if paragraph and plain:
-                out.heading((paragraph[0][0], paragraph[-1][1]), 1 if "=" in setext.group(1) else 2)
-                paragraph, plain = [], False
-                continue
-        if _THEMATIC.match(line):
-            flush()
-            in_list = False
-            continue
-        if _TABLE_ROW.match(line):
-            flush()
-            continue
-
-        content_start = start
-        in_quote = False
-        while quote := _QUOTE.match(text, content_start, end):
-            content_start = quote.end()
-            in_quote = True
-        if in_quote and not text[content_start:end].strip():
-            flush()
-            continue
-
-        if item := _LIST_ITEM.match(text, content_start, end):
-            flush()
-            in_list = True
-            paragraph = [_trim(text, item.end(), end)]
-            continue
-
-        if in_list and not paragraph and not line[:1].isspace() and not in_quote:
-            in_list = False  # an unindented paragraph after a blank line ends the list
-        if not paragraph:
-            plain = not in_quote and not in_list
-        paragraph.append(_trim(text, content_start, end))
-
-    flush()
-
-
-# --- Public API ------------------------------------------------------------------------------
-
-
-def split_text(text: str, *, language: str, markdown: bool) -> tuple[list[Section], list[Sentence]]:
-    """Split ``text`` into sections and sentences. ``language`` is a code such as ``"en"``."""
-    builder = _Builder(text, get_language(language))
-    if markdown:
-        _scan_markdown(text, builder)
+def split_source(
+    source: SourceText, profile: LanguageProfile | None = None
+) -> tuple[list[Section], list[Sentence]]:
+    """Sections and sentences of ``source``, in reading order."""
+    builder = _Builder(source, profile or splitting_profile())
+    if source.kind == "markdown":
+        previous = 0
+        for boundary in source.boundaries:
+            if boundary.kind == "heading":
+                builder.heading(previous, boundary.offset)
+            else:
+                builder.block(previous, boundary.offset)
+            previous = boundary.offset
+        builder.block(previous, len(source.text))
     else:
-        _scan_text(text, builder)
+        previous = 0
+        for gap in _BLANK_LINE.finditer(source.lint_text):
+            builder.block(previous, gap.start())
+            previous = gap.end()
+        builder.block(previous, len(source.text))
     return builder.sections, builder.sentences
-
-
-def read_source(path: str | Path) -> str:
-    """Read a file so that offsets match its bytes-as-text exactly (no newline translation)."""
-    with open(path, encoding="utf-8", newline="") as handle:
-        return handle.read()
-
-
-def load_document(path: str | Path, language: str = "auto") -> Document:
-    path = Path(path)
-    suffix = path.suffix.lower()
-    if suffix not in MARKDOWN_SUFFIXES | TEXT_SUFFIXES:
-        supported = ", ".join(sorted(MARKDOWN_SUFFIXES | TEXT_SUFFIXES))
-        raise ValueError(f"unsupported file type {suffix or '(none)'!r} (supported: {supported})")
-    text = read_source(path)
-    if language == "auto":
-        language = detect_language(text)
-    sections, sentences = split_text(text, language=language, markdown=suffix in MARKDOWN_SUFFIXES)
-    return Document(path=str(path), language=language, sections=sections, sentences=sentences)

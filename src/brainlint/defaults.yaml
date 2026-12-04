@@ -1,0 +1,52 @@
+# brainlint default configuration.
+#
+# --config FILE is merged over this file, and command line flags over both. Numbers are
+# placeholders until research (#1) and the QA reference cases (#4) calibrate them (D6).
+
+lang: ru          # en | ru: language of the texts (extraction prompts, #5)
+
+# Shared concept vocabulary (D11): concept id -> label, or {label, aliases}. When set, every
+# persona overlay may only use these ids.
+concepts: {}
+
+# Reader personas (see README). Exactly one is `audience: primary`; by default the persona
+# with id `target` (D17). Its findings are warnings; the others' are info.
+personas: []
+
+llm:
+  backend: openai           # openai (#5) | replay (recorded responses, offline)
+  model: null               # extraction model, chosen in #2/#5
+  api_key_env: OPENAI_API_KEY  # environment variable holding the key; never put a key here (D10)
+  fixtures: null            # replay: a fixture file or a directory of *.json, relative to this file
+
+rules:
+  LOD001:   # overload: concepts introduced or used in one step exceed the load ceiling (D14)
+    enabled: true
+    params: {}
+  LOD002:   # missing-bridge
+    enabled: true
+    params: {}
+  LOD003:   # undefined-term: a level 0-1 concept used as known without introduction (D14)
+    enabled: true
+    params: {}
+  MEM001:   # cold-reference (D13)
+    enabled: true
+    params: {}
+  RED001:   # redundant (D16)
+    enabled: true
+    params: {}
+  RED002:   # off-goal: irrelevant to the persona's goal (D9)
+    enabled: true
+    params: {}
+  MIS001:   # misconception-clash (D11)
+    enabled: true
+    params: {}
+  QUD001:   # unmotivated
+    enabled: true
+    params: {}
+  QUD002:   # unanswered-question: raised and not answered by the end of the section (D9)
+    enabled: true
+    params: {}
+  REF001:   # dangling-reference (D9)
+    enabled: true
+    params: {}

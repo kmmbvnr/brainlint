@@ -1,4 +1,4 @@
-"""Run a document through the layers, sentence by sentence."""
+"""Run sentences through the layers, one at a time, in reading order."""
 
 from __future__ import annotations
 
@@ -6,34 +6,52 @@ from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
 from brainlint.backends import Decider, ExtractionContext, Extractor
-from brainlint.model import (
+from brainlint.models import (
     Decision,
-    Document,
     Extraction,
     Finding,
+    Mastery,
     OpenQuestion,
-    Persona,
+    PersonaSet,
     ReaderState,
     Sentence,
-    Verdict,
 )
 
-MESSAGES = {
-    Verdict.REDUNDANT: "Adds nothing new for this reader.",
-    Verdict.TOO_COMPLEX: "Too many new or cold elements in one step for this reader.",
-    Verdict.MISSING_BRIDGE: "Relies on a step this reader has not been given.",
-    Verdict.COLD_REFERENCE: "Refers to a concept this reader has likely forgotten.",
-    Verdict.MISCONCEPTION_CLASH: "Collides with something this reader wrongly believes.",
-    Verdict.UNMOTIVATED_ANSWER: "Answers a question the text has not raised yet.",
-}
+
+@dataclass(frozen=True, slots=True)
+class PersonaStep:
+    """One persona reading one sentence."""
+
+    persona_id: str
+    load: int
+    """Distinct concepts introduced or used in the step that this reader knows at level 0-1
+    (D13; cold concepts join once activation decay exists)."""
+    load_ceiling: int
+    decision: Decision
+
+    @property
+    def rule_ids(self) -> list[str]:
+        return [s.rule_id for s in self.decision.signals]
 
 
-@dataclass
-class SentenceResult:
+@dataclass(frozen=True, slots=True)
+class SentenceStep:
     sentence: Sentence
     extraction: Extraction
-    decisions: dict[str, Decision]
-    findings: list[Finding]
+    personas: tuple[PersonaStep, ...]
+
+    def findings(self) -> list[Finding]:
+        return [
+            Finding(
+                sentence_id=self.sentence.id,
+                span=self.sentence.span,
+                persona_id=step.persona_id,
+                rule_id=signal.rule_id,
+                note=signal.note,
+            )
+            for step in self.personas
+            for signal in step.decision.signals
+        ]
 
 
 @dataclass
@@ -54,8 +72,8 @@ class _TextState:
 
     def advance(self, sentence: Sentence, extraction: Extraction) -> None:
         self.read.append(sentence)
-        for mention in (*extraction.introduced, *extraction.referenced):
-            self.concepts.setdefault(mention.id)
+        for concept_id in extraction.concept_ids():
+            self.concepts.setdefault(concept_id)
         for question_id in extraction.questions_closed:
             self.questions.pop(question_id, None)
         for question in extraction.questions_opened:
@@ -64,39 +82,34 @@ class _TextState:
             )
 
 
-def finding_for(sentence: Sentence, persona: Persona, decision: Decision) -> Finding | None:
-    if decision.verdict is Verdict.OK:
-        return None
-    return Finding(
-        sentence_id=sentence.id,
-        span=sentence.span,
-        persona_id=persona.id,
-        code=decision.verdict,
-        message=decision.note or MESSAGES[decision.verdict],
-    )
-
-
 def run(
-    document: Document,
-    personas: Sequence[Persona],
+    sentences: Sequence[Sentence],
+    personas: PersonaSet,
     extractor: Extractor,
     decider: Decider,
-) -> Iterator[SentenceResult]:
-    """Yield one result per sentence, in reading order.
+    language: str,
+) -> Iterator[SentenceStep]:
+    """Yield one step per sentence.
 
-    Persona states start from the overlay. Updating them (mastery, activation decay) and window
-    aggregation are later layers; until then each decision is turned into a finding directly.
+    Persona states start from the overlay. Updating them (mastery, decay, D13) and window
+    aggregation (D15, D16) are later issues; each signal becomes a finding directly.
     """
     text_state = _TextState()
-    states = {persona.id: ReaderState.from_persona(persona) for persona in personas}
-    for sentence in document.sentences:
-        extraction = extractor.extract(sentence, text_state.context(document.language))
-        decisions: dict[str, Decision] = {}
-        findings: list[Finding] = []
-        for persona in personas:
-            decision = decider.decide(sentence, extraction, persona, states[persona.id])
-            decisions[persona.id] = decision
-            if finding := finding_for(sentence, persona, decision):
-                findings.append(finding)
+    states = {p.id: ReaderState.from_persona(p) for p in personas.personas}
+    for sentence in sentences:
+        extraction = extractor.extract(sentence, text_state.context(language))
+        concept_ids = extraction.concept_ids()
+        steps = []
+        for persona in personas.personas:
+            state = states[persona.id]
+            load = sum(1 for c in concept_ids if state.level(c) <= Mastery.HEARD_OF)
+            steps.append(
+                PersonaStep(
+                    persona_id=persona.id,
+                    load=load,
+                    load_ceiling=persona.load_ceiling,
+                    decision=decider.decide(sentence, extraction, persona, state),
+                )
+            )
         text_state.advance(sentence, extraction)
-        yield SentenceResult(sentence, extraction, decisions, findings)
+        yield SentenceStep(sentence, extraction, tuple(steps))

@@ -1,0 +1,242 @@
+"""Run the reader pipeline and the enabled rules over one text."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from brainlint.backends import Decider, Extractor, build_backends
+from brainlint.config import Config, RuleConfig
+from brainlint.diagnostics import Diagnostic, LineIndex, Severity
+from brainlint.models import PersonaSet, Section, Sentence
+from brainlint.pipeline import SentenceStep, run
+from brainlint.rules import REGISTRY, Rule, all_rules
+from brainlint.sources import SourceText
+from brainlint.splitter import split_source
+
+
+@dataclass(slots=True)
+class Analysis:
+    """The per-sentence, per-persona trace of one text."""
+
+    path: str
+    lang: str
+    backend: str
+    personas: PersonaSet
+    sections: list[Section]
+    steps: list[SentenceStep]
+
+    @property
+    def sentences(self) -> list[Sentence]:
+        return [step.sentence for step in self.steps]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "path": self.path,
+            "lang": self.lang,
+            "backend": self.backend,
+            "personas": self.personas.ids,
+            "primary": self.personas.primary.id,
+            "sections": [s.model_dump(mode="json") for s in self.sections],
+            "sentences": [
+                {
+                    **step.sentence.model_dump(mode="json"),
+                    "extraction": step.extraction.model_dump(mode="json"),
+                    "personas": {
+                        p.persona_id: {
+                            "load": p.load,
+                            "load_ceiling": p.load_ceiling,
+                            "signals": [s.model_dump() for s in p.decision.signals],
+                        }
+                        for p in step.personas
+                    },
+                }
+                for step in self.steps
+            ],
+        }
+
+
+def analyze(
+    source: SourceText,
+    config: Config,
+    extractor: Extractor | None = None,
+    decider: Decider | None = None,
+) -> Analysis:
+    personas = config.require_personas()
+    if extractor is None or decider is None:
+        extractor, decider = build_backends(config)
+    sections, sentences = split_source(source)
+    steps = list(run(sentences, personas, extractor, decider, config.lang))
+    return Analysis(
+        path=source.path,
+        lang=config.lang,
+        backend=config.backend,
+        personas=personas,
+        sections=sections,
+        steps=steps,
+    )
+
+
+@dataclass(slots=True)
+class LintContext:
+    """What a rule sees: the text, its settings, the analysis and a shared summary."""
+
+    source: SourceText
+    config: Config
+    analysis: Analysis
+    index: LineIndex
+    summary: dict[str, Any]
+    rule: Rule | None = None
+    rule_config: RuleConfig | None = None
+
+    @property
+    def text(self) -> str:
+        return self.source.lint_text
+
+    @property
+    def params(self) -> dict[str, Any]:
+        return self.rule_config.params if self.rule_config else {}
+
+    def diagnostic(
+        self,
+        start: int,
+        end: int,
+        message: str,
+        metrics: dict[str, Any] | None = None,
+        personas: list[str] | None = None,
+    ) -> Diagnostic:
+        """Build a diagnostic for the current rule; line/column are computed here.
+
+        Severity is the rule's when the primary persona is affected (or no persona is named),
+        otherwise ``info`` (D17).
+        """
+        if self.rule is None or self.rule_config is None:
+            raise RuntimeError("LintContext.diagnostic() called outside a rule check")
+        severity = self.rule_config.severity or self.rule.default_severity
+        metrics = dict(metrics or {})
+        if personas is not None:
+            metrics["personas"] = personas
+            if self.analysis.personas.primary.id not in personas:
+                severity = Severity.INFO
+        line, column = self.index.position(start)
+        end_line, end_column = self.index.position(end)
+        return Diagnostic(
+            rule_id=self.rule.id,
+            severity=severity,
+            message=message,
+            path=self.source.path,
+            start=start,
+            end=end,
+            line=line,
+            column=column,
+            end_line=end_line,
+            end_column=end_column,
+            metrics=metrics,
+        )
+
+
+def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
+    """One diagnostic per rule and sentence from the decision layer's signals.
+
+    The affected personas are merged into ``metrics.personas`` and named in the message.
+    """
+    order = ctx.analysis.personas.ids
+    diagnostics = []
+    for step in ctx.analysis.steps:
+        by_rule: dict[str, dict[str, str]] = {}
+        for finding in step.findings():
+            if finding.rule_id not in REGISTRY:
+                raise ValueError(f"{finding.sentence_id}: unknown rule id {finding.rule_id}")
+            by_rule.setdefault(finding.rule_id, {})[finding.persona_id] = finding.note
+        for rule_id, notes in by_rule.items():
+            ctx.rule, ctx.rule_config = REGISTRY[rule_id], ctx.config.rule(rule_id)
+            if not ctx.rule_config.enabled:
+                continue
+            personas = sorted(notes, key=order.index)
+            details = list(dict.fromkeys(note for note in notes.values() if note))
+            message = f"{ctx.rule.summary} for {', '.join(personas)}"
+            if details:
+                message += ": " + "; ".join(details)
+            diagnostics.append(
+                ctx.diagnostic(
+                    *step.sentence.span,
+                    message,
+                    {"sentence": step.sentence.id, "notes": notes},
+                    personas=personas,
+                )
+            )
+    ctx.rule = ctx.rule_config = None
+    return diagnostics
+
+
+def divergence(analysis: Analysis, index: LineIndex) -> dict[str, Any]:
+    """The divergence matrix: rule ids per persona for every sentence with a signal."""
+    ids = analysis.personas.ids
+    counts = dict.fromkeys(ids, 0)
+    matrix = []
+    for step in analysis.steps:
+        rules = {p.persona_id: p.rule_ids for p in step.personas}
+        if not any(rules.values()):
+            continue
+        for persona_id, rule_ids in rules.items():
+            counts[persona_id] += len(rule_ids)
+        line, column = index.position(step.sentence.span[0])
+        matrix.append(
+            {
+                "sentence": step.sentence.id,
+                "start": step.sentence.span[0],
+                "end": step.sentence.span[1],
+                "line": line,
+                "column": column,
+                "rules": rules,
+            }
+        )
+    return {
+        "ids": ids,
+        "primary": analysis.personas.primary.id,
+        "counts": counts,
+        "matrix": matrix,
+    }
+
+
+@dataclass(slots=True)
+class LintResult:
+    path: str
+    diagnostics: list[Diagnostic]
+    summary: dict[str, Any] = field(default_factory=dict)
+    analysis: Analysis | None = None
+    source_text: str = ""
+
+
+def lint(
+    source: SourceText,
+    config: Config,
+    extractor: Extractor | None = None,
+    decider: Decider | None = None,
+) -> LintResult:
+    analysis = analyze(source, config, extractor, decider)
+    index = LineIndex(source.text)
+    ctx = LintContext(source=source, config=config, analysis=analysis, index=index, summary={})
+    diagnostics = _signal_diagnostics(ctx)
+    for rule in all_rules():
+        rule_config = config.rule(rule.id)
+        if not rule_config.enabled or rule.check is None:
+            continue
+        ctx.rule, ctx.rule_config = rule, rule_config
+        diagnostics.extend(rule.check(ctx))
+    diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
+    summary = {
+        "lang": config.lang,
+        "backend": config.backend,
+        "sentences": len(analysis.steps),
+        "sections": len(analysis.sections) - 1,
+        "personas": divergence(analysis, index),
+        **ctx.summary,
+    }
+    return LintResult(
+        path=source.path,
+        diagnostics=diagnostics,
+        summary=summary,
+        analysis=analysis,
+        source_text=source.text,
+    )
