@@ -5,7 +5,9 @@ sentence at a time, keeps a knowledge state for 2–3 reader personas, and warns
 too large (overload, missing bridge, forgotten concept) or too small (redundant, boring for an
 expert). English and Russian.
 
-Status: kickoff. See [the concept](docs/CONCEPT.md) and [the team workflow](docs/WORKFLOW.md).
+The CLI can compute findings from live or recorded extractions. Its rules still miss some
+reader difficulties and flag passages that readers understand. The [tutorial evaluation](qa/reports/integrated-extraction-cli.md)
+shows both kinds of error. See also [the concept](docs/CONCEPT.md) and [the team workflow](docs/WORKFLOW.md).
 
 ## Usage
 
@@ -18,6 +20,16 @@ uv sync
 uv run brainlint check examples/en/ --config examples/en/brainlint.yaml
 uv run brainlint check examples/ru/ --config examples/ru/brainlint.yaml --format json
 uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml --explain
+```
+
+The example configs load hand-written findings to demonstrate how to read the report.
+To see what the rules detect in the same article, select its extraction recording directly.
+Both commands below work offline and return exit code 1 when they report findings.
+
+```sh
+uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml
+uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml \
+  --fixtures examples/en/fixtures/event-loop.json
 ```
 
 One language per run (D19, as Airlint): `lang` comes from the config or `--lang` (default `en`),
@@ -53,7 +65,8 @@ brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--e
 ### The OpenAI backend
 
 `--backend openai` (the default) sends one Responses API request per sentence, with a strict JSON
-schema and `store: false`, so the text is not stored at OpenAI (D24). The model
+schema and `store: false` (D24). OpenAI's [data controls](https://developers.openai.com/api/docs/guides/your-data)
+describe separate retention rules for abuse monitoring and prompt caching. The model
 sees only the text read so far: the concept vocabulary, new concepts so far, open questions, the
 misconception watch list, claims so far, the current heading, code shown just before and the last
 three sentences. It returns structure, not judgements (D1, D11): concepts introduced and used,
@@ -189,8 +202,12 @@ rules:
 Responses are matched by sentence text with whitespace collapsed, so editing one sentence leaves
 the other recordings valid. Repeated identical sentences take their recordings in order. The
 extractions in `examples/*/fixtures/` and `tests/fixtures/golden/` were recorded live (see
-`recorded_with`; `scripts/record_golden.py` re-records the golden cases). The `signals.json`
-files are hand-written: rule checks do not exist yet.
+`recorded_with`; `scripts/record_golden.py` re-records the golden cases). The separate
+`signals.json` files supply the illustrated findings. Extraction-only replay computes findings
+from the recorded evidence and the configured reader profiles.
+The [decision-layer comparison](docs/research/decider-comparison.md) measures accuracy by rule.
+The [PM decision](https://github.com/kmmbvnr/brainlint/issues/24#issuecomment-7410897357)
+records which methods to use or evaluate next.
 
 ## Development
 
