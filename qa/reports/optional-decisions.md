@@ -74,3 +74,7 @@ BRAINLINT_OFFLINE=1 uv run --offline --no-sync pytest -q tests/test_goal_predica
   reported the answered heading. The English and Russian file-location controls still
   emitted QUD002 for all three readers at s1, related to s6.
   [Original command and QA verdict](https://github.com/kmmbvnr/brainlint/issues/47#issuecomment-7411083765)
+- **#48, PASS.** PR #63 head `7288853`, integrated main `27a4415`. On en-04 s5
+  “this morning's forecast” no longer emits REF001 for any reader. On en-11 s2 the missing badge
+  still emits REF001 at 4:1 for novice, target and expert. Same original goldens and
+  extraction-only trace command as #44. [QA verdict](https://github.com/kmmbvnr/brainlint/issues/48#issuecomment-7411112369)
