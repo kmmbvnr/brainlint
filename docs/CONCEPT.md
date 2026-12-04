@@ -168,6 +168,7 @@ All 17 findings of [qa/reports/concept-review.md](../qa/reports/concept-review.m
 | D18 | Headings, code, motivation | Headings are read text and can open questions, never anchors (11). Code blocks are read text passed to the next prose sentence's extraction, never sentences or anchors (16). QUD001 per review 14. | #5 |
 | D19 | Language per run | One `lang` per run, default `ru`, as in Airlint; mixed directories need two runs; no `auto` unless both tools add it together. The splitter may use all languages' abbreviation lists. | #3, #5 |
 | D20 | Cataphora and late answers | Reading stays blind to later text, but a post-pass after the whole article withdraws LOD003, REF001 and QUD001 when the term, referent or question is resolved within the next 2 sentences (`assumption`), and QUD002 is computed only in this post-pass. Extraction also returns atomic `claims` (FActScore-style) so RED001 can tell a restated fact from a new fact about a known concept. When the text addresses a misconception, the state update removes it for personas holding it. Source: the last answer of the Gemini design conversation. | #5, dev |
+| D21 | QUD003 | New rule QUD003 open-question-overload, approved by the owner: fires when more than N questions opened by the text (sentences, question-headings) are still open for a persona (`assumption`: N = 3, to be sourced by research). Reported once per run of the overload on the sentence that pushes the stack over N. Window-level, outside the D15 per-sentence priority. | #3, #7, #8 |
 
 ### Interface (D8)
 
@@ -196,3 +197,4 @@ Mirror [Airlint](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md) unl
 | REF001 | dangling-reference | Refers to something the text never introduced: "these things", "the earlier renames" (D9) |
 | QUD002 | unanswered-question | Raises a question the text never answers by the end of the section (D9) |
 | RED002 | off-goal | Content irrelevant to the persona's reading goal (D9) |
+| QUD003 | open-question-overload | More open questions pending than the reader can hold; the reader loses the goal (D21) |
