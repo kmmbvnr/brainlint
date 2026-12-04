@@ -67,6 +67,7 @@ dense paragraph or one dense sentence followed by an example does not fire.
   concepts of the article. Generated as a draft from the article plus the stereotype; the author
   edits it.
 - **Misconceptions**: 2–4 statements the reader wrongly believes at the start.
+- **Goal**: what the reader reads for ("review a PR", "run the example", "decide whether to adopt"). Drives RED002 and the standard of coherence (D9).
 - **Pace**: load ceiling (new + cold + bridged elements per step) and informativeness floor.
 
 ### Output for the author
@@ -148,6 +149,7 @@ For current behaviour, follow the linked GitHub issues and any superseding decis
 | D6 | Ground truth first | Thresholds are calibrated on QA reference cases and annotated real texts, not taken from the concept. Unsourced numbers are marked `assumption`. | research, qa |
 | D7 | Finding codes (superseded by D8) | `overload`, `missing_bridge`, `cold_reference`, `redundant`, `misconception_clash`, `unmotivated`; `ok` in golden files means no finding expected. Proposed by QA, shared by dev and QA. | #3, #4 |
 | D8 | Interface parity with Airlint | brainlint and Airlint are sister tools used side by side, so brainlint copies Airlint's user interface; only the analysis and rule set differ. See "Interface" below. Supersedes the finding codes of D7 with rule ids; the names stay. | #3, #4, all |
+| D9 | AI-written documents | Second use case: documents an LLM wrote for other people (READMEs, reviewer guides, PR descriptions, agent reports), checked for a reader who cannot ask the author's agent. New rules LOD003, REF001, QUD002, RED002 (see the rule table). Personas get a `goal` field (what the reader is reading for), needed by RED002. Pet words and stylistic tics stay out of scope (style linters cover them); factual accuracy is out of scope. Source: owner's review of "Why I Hate AI Documentation (Neon vs Opus 5.5)", Em Dash, 2026-12-01, https://www.youtube.com/watch?v=Uo-lOF8U6hk. | #3, #6, #7 |
 
 ### Interface (D8)
 
@@ -172,3 +174,7 @@ Mirror [Airlint](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md) unl
 | RED001 | redundant | Adds nothing for this persona: filler, repeat, or over-explained for an expert |
 | MIS001 | misconception-clash | Contradicts the persona's misconception without addressing it |
 | QUD001 | unmotivated | Answers a question the reader does not have yet |
+| LOD003 | undefined-term | Uses a term the persona does not know as if it were known (D9) |
+| REF001 | dangling-reference | Refers to something the text never introduced: "these things", "the earlier renames" (D9) |
+| QUD002 | unanswered-question | Raises a question the text never answers by the end of the section (D9) |
+| RED002 | off-goal | Content irrelevant to the persona's reading goal (D9) |
