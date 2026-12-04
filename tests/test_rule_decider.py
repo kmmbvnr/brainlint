@@ -134,3 +134,21 @@ def test_first_location_requires_the_reported_event_and_its_owner():
         ).analysis
         signals = analysis.steps[-1].personas[0].decision.candidates
         assert any(s.rule_id == "QUD001" for s in signals) == expected
+
+
+def test_discrepancy_checks_the_property_on_both_sides():
+    for attribute, expected in (("destination", False), ("temperature", True)):
+        analysis = evaluate(
+            [
+                ("We need to find which cylinder went to the wrong station.", {"role": "claim"}),
+                (
+                    f"The clerk pairs the {attribute} on each cylinder with its assigned station.",
+                    {
+                        "role": "mechanism",
+                        "introduced": [{"concept": "new:clerk", "surface": "clerk"}],
+                    },
+                ),
+            ]
+        ).analysis
+        signals = analysis.steps[-1].personas[0].decision.candidates
+        assert any(s.rule_id == "QUD001" for s in signals) == expected

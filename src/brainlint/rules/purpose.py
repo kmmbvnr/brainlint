@@ -49,7 +49,15 @@ def _comparison(goal, operation):
     ) or re.fullmatch(r"(\w+),?\s+.+?\b(?:неверн\w*|ошибочн\w*)\s+(\w+)", goal)
     if mismatch:
         owner, attribute = (match_key(term) for term in mismatch.groups())
-        return owner in _words(observed) and attribute in _words(standard)
+        # In a movement goal the named endpoint is also the destination.
+        # Merely comparing a property of the right item to the right reference
+        # (such as a colour to an assigned destination) is insufficient.
+        measured = _words(observed)
+        checks_attribute = attribute in measured or (
+            "destination" in measured
+            and re.search(r"\b(?:went|sent|shipped|delivered|routed) to\b", goal)
+        )
+        return bool(owner in measured and checks_attribute and attribute in _words(standard))
 
     # A missing unit can be found by comparing its identifiers with the expected sequence.
     missing = re.match(r"(?:(?:a|an|the) )?(?:missing|пропущенн\w*)\s+(\w+)\b", goal)
