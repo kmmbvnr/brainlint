@@ -46,7 +46,7 @@ All summaries are paraphrases. No paper text is quoted.
 | Chi (2008) | Exists (in Vosniadou, ed., Routledge). The open copy available is the 2013 2nd-edition chapter, which has a different title. |
 | GPTeach, Generative Students show "LLM learners leak knowledge" | Neither paper reports leakage. Generative Students reports that simulated profiles **correlated** with real students. The leakage evidence comes from Liu et al. 2023, Do, Sonkar & Sachan 2026 and Xu et al. 2026 (see B7). |
 | Open questions should close within 2–5 sentences | In DCQA (news), 27% of question–answer links span 5 or more sentences (see Ko et al. 2022). |
-| ACT-R decay `d≈0.5` | The equation is verified (secondary source). The 0.5 default could not be checked in a primary source because the ACT-R site was unreachable. It stays an `assumption`. |
+| ACT-R decay `d≈0.5` | Verified as the ACT-R community default in Taatgen, Lebiere & Anderson (2005), full text. It is a modelling convention, not a value measured for reading. |
 
 No reference in the brief was `not found`.
 
@@ -305,6 +305,22 @@ informativeness floor and ceiling, but gives no number for adult readers of pros
 "Goldilocks zone" in the concept as a metaphor.
 Supports: **redundant** / informativeness floor, as an `assumption`.
 
+**van den Broek, P., Risden, K., & Husebye-Hartmann, E. (1995).** The role of readers' standards
+for coherence in the generation of inferences during reading. In R. F. Lorch & E. J. O'Brien (Eds.),
+*Sources of coherence in reading* (pp. 353–373). Lawrence Erlbaum.
+Book record: <https://openlibrary.org/works/OL19363238W> (ISBN 0-8058-1637-2)
+Status: `verified` (chapter listed in the book's table of contents in a library catalogue; page
+range from a citing reference list; no DOI). Checked: `metadata`.
+The source of the "standards of coherence" idea: readers keep making inferences until the text
+meets their own criterion for adequate understanding, and that criterion varies with reader and
+task *(not checked against the text)*. A later review chapter by the same group (Oudega & van den
+Broek 2018, *Standards of coherence in reading*, in *Deep comprehension*, Routledge,
+<https://doi.org/10.4324/9781315109503-5>, checked: `abstract`) describes standards as a target
+level of comprehension set by task, text and reader factors. For brainlint this argues for a
+persona-level "pace" setting: a skimming expert and a studying novice tolerate different gaps.
+That supports the concept's per-persona thresholds, but it gives no number.
+Supports: **missing bridge** (per-persona tolerance), as an `assumption`.
+
 **Metcalfe, J., & Kornell, N. (2005).** A region of proximal learning model of study time
 allocation. *Journal of Memory and Language, 52*(4), 463–477.
 <https://doi.org/10.1016/j.jml.2004.12.001>
@@ -467,12 +483,12 @@ Supports: **misconception clash**.
 **Anderson, J. R., Bothell, D., Byrne, M. D., Douglass, S., Lebiere, C., & Qin, Y. (2004).** An
 integrated theory of the mind. *Psychological Review, 111*(4), 1036–1060.
 <https://doi.org/10.1037/0033-295X.111.4.1036>
-Status: `verified`. Checked: `abstract` (full text unreachable: act-r.psy.cmu.edu timed out
-on 2026-12-04, CiteSeerX and KiltHub refused automated download).
+Status: `verified`. Checked: `abstract` (full text unreachable on 2026-12-04: act-r.psy.cmu.edu
+did not load in curl or in a browser, CiteSeerX refused the download, and the KiltHub record holds
+metadata only).
 Overview of ACT-R's modules, including declarative memory, where a chunk's activation governs
-retrieval. The base-level equation (activation = log of a sum of power-decayed traces of past
-uses, with time in seconds) was checked only in a secondary source (Whitehill 2013, B4). The
-default decay `d = 0.5` was **not** checked in a primary source and is therefore an `assumption`.
+retrieval. For the base-level equation and the decay default, see Taatgen, Lebiere & Anderson
+(B4), which was read in full.
 Supports: **cold reference**.
 
 **Anderson, J. R., & Schooler, L. J. (1991).** Reflections of the environment in memory.
@@ -640,7 +656,7 @@ Supports: QA baseline.
 **Tetzlaff, L., Simonsmeier, B., Peters, T., & Brod, G. (2025).** A cornerstone of adaptivity: A
 meta-analysis of the expertise reversal effect. *Learning and Instruction, 98*, 102142.
 <https://doi.org/10.1016/j.learninstruc.2025.102142> (open copy:
-<https://www.pedocs.de/volltexte/2026/34113/>). Checked: `full text` (results and discussion).
+<https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf>). Checked: `full text` (results and discussion).
 60 studies, 176 effect sizes, 5,924 participants. Low-prior-knowledge learners gained more from
 high-assistance instruction (d = 0.505, 95% CI 0.26–0.75). High-prior-knowledge learners gained
 more from low assistance (d = −0.428, 95% CI −0.65 to −0.21). The difference between the groups
@@ -652,12 +668,24 @@ Supports: **reverse cohesion**, **missing bridge**.
 
 ### B4. Activation decay: the equation and the time unit
 
+**Taatgen, N. A., Lebiere, C., & Anderson, J. R. (2005).** Modeling paradigms in ACT-R. In R. Sun
+(Ed.), *Cognition and multi-agent interaction: From cognitive modeling to social simulation*
+(pp. 29–52). Cambridge University Press. <https://doi.org/10.1017/CBO9780511610721.003>
+(author copy: <https://www.ai.rug.nl/~niels/publications/taatgenLebiereAnderson.pdf>).
+Checked: `full text` (declarative memory section).
+Gives the base-level learning equation: activation is the log of the sum, over past uses, of the
+time since each use raised to −d. It derives the equation from Anderson & Schooler's (1991)
+rational analysis, where each presentation's effect decays as a power function and presentations
+add up. The authors, one of them ACT-R's originator, state that 0.5 has become the community
+default for `d` across many applications. That is the citation for `decay_d = 0.5`. It is a
+convention, not a value fitted to text reading.
+
 **Whitehill, J. (2013).** Understanding ACT-R: An outsider's perspective. arXiv:1306.0125.
 <https://arxiv.org/abs/1306.0125>. Checked: `full text` (section 4.3).
 A secondary tutorial. It states the base-level equation (log of the sum over past uses of
 elapsed time to the power −d) and notes that the ACT-R literature defines `d` in several ways:
-constant in Anderson 1993, activation-dependent in later work. It does not give 0.5 as a default,
-so it does not verify that value.
+constant in Anderson 1993, activation-dependent in later work. It does not give 0.5 as a default
+(Taatgen et al. above does).
 
 **Brysbaert, M. (2019).** How many words do we read per minute? A review and meta-analysis of
 reading rate. *Journal of Memory and Language, 109*, 104047.
@@ -763,7 +791,7 @@ as far as checked).
 |---|---|---|---|
 | **overload** (too many new elements) | Chen, Kalyuga & Sweller 2015; Cowan 2001 | Guidance helps novices on high-interactivity material, and the advantage fades with expertise (geometry and trigonometry experiments). Pure WM capacity is about 4 chunks when chunking is blocked. | Moderate for the mechanism, weak for a sentence-level threshold. Neither study used prose read sentence by sentence. |
 | **missing bridge** (given info without antecedent) | Haviland & Clark 1974; McNamara et al. 1996; Solnyshkina et al. 2026 (ru) | A missing direct antecedent slows comprehension by about 140–180 ms. Coherent text helps low-knowledge readers. A cohesion revision raised recall by about a third in Russian. | Strong (direct reading experiments, en + ru). |
-| **cold reference** (concept not active) | Clark & Sengul 1979; Anderson & Schooler 1991 | Referents in the last clause are much more available than earlier ones, with little difference between 2 and 3 sentences back. Need-probability and memory both decay with recency. | Strong for the 1-clause hot window. Weak for any longer-range "cold after N" value. |
+| **cold reference** (concept not active) | Clark & Sengul 1979; Anderson & Schooler 1991; Taatgen, Lebiere & Anderson 2005 | Referents in the last clause are much more available than earlier ones, with little difference between 2 and 3 sentences back. Need-probability and memory both decay with recency. | Strong for the 1-clause hot window. Weak for any longer-range "cold after N" value. |
 | **redundant** / filler | Noetel et al. 2021 (coherence principle); Kalyuga et al. 2003 | Removing extraneous material helps learning (meta-meta-analysis, mostly multimedia). Redundant support can hurt experts. | Weak for prose filler. Skulmowski & Xu warn that some "redundant" elements help. Keep it role-gated. |
 | **reverse cohesion** (expert bored) | McNamara et al. 1996; Tetzlaff et al. 2025 | High-knowledge readers learned more (situation model) from less coherent text. Meta-analytic d = −0.43 for assistance given to experts, versus +0.51 for novices. | Moderate. The effect is real but smaller than the novice effect and weaker in language and humanities. Severity should be lower than for missing bridge. |
 | **misconception clash** | Chi 2013 (2008); Brown & Burton 1978 | False beliefs are often fixed by explicit or implicit refutation, and category mistakes resist change. Errors stem from systematic "bugs". | Theory and classroom evidence. No study detects clashes automatically in text. NLI (SummaC) is a later option. |
@@ -774,8 +802,9 @@ as far as checked).
 1. **No sentence-level calibration data for adult explanatory prose.** None of the
    overload-threshold sources measured readers going sentence by sentence through a tutorial.
    Thresholds stay `assumption` until QA annotates real texts (decision D6).
-2. **ACT-R `d = 0.5` is unverified.** Retry act-r.psy.cmu.edu (reference manual, `:bll`) or a
-   library copy of Anderson et al. 2004 / Pavlik & Anderson 2005.
+2. **ACT-R `d = 0.5` is a convention.** It is sourced (Taatgen, Lebiere & Anderson 2005), but it
+   was never fitted to reading. Pavlik & Anderson's (2005) activation-dependent decay values were
+   not read (no open copy).
 3. **No programmer-specific comprehension studies** at the sentence level were found.
 4. **Russian reading rate** has no measured value in Brysbaert 2019. The derived value is an
    `assumption`.

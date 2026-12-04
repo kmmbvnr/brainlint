@@ -1,0 +1,47 @@
+# brainlint reader-model defaults (draft). Issue #1.
+# Same keys and values as docs/research/parameters.md, which gives the derivations.
+# Flat mapping: one key per parameter. Each comment gives the source and confidence:
+#   high | medium | low | assumption  (assumption = no source; calibrate with QA, decision D6)
+
+# --- Working memory and per-sentence load ---------------------------------
+wm_capacity_chunks: 4                 # chunks; range 3-5; Cowan 2001; medium
+load_ceiling_elements: 3              # weighted elements per sentence; Cowan 4 minus 1 given slot; assumption
+cost_level_0_unknown: 1.0             # element; Chen, Paas & Sweller 2023 (ordering only); low
+cost_level_1_heard_of: 0.5            # element; assumption
+cost_level_2_operational: 0.0         # element, when the concept is active; Sweller et al. 2019; low
+cost_level_3_automated: 0.0           # element; Sweller et al. 2019, Chase & Simon 1973; low
+cost_cold_reactivation: 1.0           # element; assumption
+cost_missing_bridge: 1.0              # element; Haviland & Clark 1974 (cost exists, size in elements not measured); assumption
+
+# --- Measured reference values (informational, not thresholds) ------------
+bridge_time_cost_ms_min: 137          # ms; Haviland & Clark 1974 Exp. II; high (lab task)
+bridge_time_cost_ms_max: 181          # ms; Haviland & Clark 1974 Exp. I; high (lab task)
+recent_referent_advantage_ms: 364     # ms, last sentence vs 2-3 back; Clark & Sengul 1979 Exp. 1; high (lab task)
+earlier_referent_difference_ms: 77    # ms, 2 vs 3 sentences back, not reliable; Clark & Sengul 1979 Exp. 1; high (lab task)
+
+cohesion_recall_ru_original: 0.301    # share of propositions recalled, original text; Solnyshkina et al. 2026; medium (children)
+cohesion_recall_ru_revised: 0.406     # share recalled after cohesion revision; Solnyshkina et al. 2026; medium (children)
+
+# --- Activation (ACT-R base level, word clock) ----------------------------
+reading_rate_wpm_en: 238              # words/min, adult silent, non-fiction; Brysbaert 2019; high
+reading_rate_wpm_ru: 190              # words/min; 238 x 0.8 from Brysbaert 2019 word-count ratio; low
+decay_d: 0.5                          # ACT-R community default; Taatgen, Lebiere & Anderson 2005; low (not fitted to reading)
+hot_window_clauses: 1                 # last clause fully active; Clark & Sengul 1979; high (lab task)
+cold_after_seconds_single_mention: 100  # seconds of reading; assumption
+activation_threshold: -2.30           # = -decay_d * ln(cold_after_seconds_single_mention); assumption
+
+# --- Window aggregation ---------------------------------------------------
+window_sentences: 4                   # sentences; concept range 3-5; assumption
+window_min_signals: 2                 # raw signals in window before a warning; assumption
+
+# --- Open questions (QUD) -------------------------------------------------
+open_question_hint_after_sentences: 5 # info hint only; Ko et al. 2022 DCQA Table 2 (73% within 4); medium
+open_question_warn_at: section_end    # warn only if still open at section end; Ko et al. 2022 (27% span 5+); low
+
+# --- Expertise reversal ---------------------------------------------------
+expertise_reversal_d_novice: 0.505    # Cohen's d, 95% CI 0.26-0.75; Tetzlaff et al. 2025; high
+expertise_reversal_d_expert: -0.428   # Cohen's d, 95% CI -0.65 to -0.21; Tetzlaff et al. 2025; high
+reverse_cohesion_severity_ratio: 0.85 # 0.428 / 0.505 relative to missing-bridge severity; low
+
+# --- Informativeness floor ------------------------------------------------
+boring_run_sentences: 3               # consecutive zero-delta filler/paraphrase sentences; assumption
