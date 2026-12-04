@@ -1,0 +1,13 @@
+lang: en
+personas:
+  - id: novice
+    stereotype: A first-time Django tutorial reader.
+    audience: primary
+    goal: Complete and test the voting flow before converting views.
+    load_ceiling: 3
+    informativeness_floor: 0
+rules:
+  RED002:
+    enabled: true
+llm:
+  max_retries: 0

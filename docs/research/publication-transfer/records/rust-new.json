@@ -1,0 +1,880 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "docs/research/publication-transfer/texts/rust-new.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "A *string slice* is a reference to part of a `String`, and it looks like this:",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "new:string_slice",
+            "surface": "string slice",
+            "named": true
+          },
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "a reference to part of a `String`",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string",
+            "surface": "`String`",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A string slice is a reference to part of a `String`."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "new:string_slice",
+            "surface": "string slice",
+            "named": true
+          },
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "a reference to part of a `String`",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string",
+            "surface": "`String`",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A string slice is a reference to part of a `String`."
+        ]
+      }
+    },
+    {
+      "text": "This is similar to taking a reference to the whole `String` but with the extra `[0..5]` bit.",
+      "extraction": {
+        "role": "analogy",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "This",
+            "named": false
+          },
+          {
+            "concept": "new:string",
+            "surface": "String",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Taking a string slice reference is similar to taking a reference to the whole `String`, but it includes an extra `[0..5]` bit."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "analogy",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "This",
+            "named": false
+          },
+          {
+            "concept": "new:string",
+            "surface": "String",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Taking a string slice reference is similar to taking a reference to the whole `String`, but it includes an extra `[0..5]` bit."
+        ]
+      }
+    },
+    {
+      "text": "Rather than a reference to the entire `String`, it’s a reference to a portion of the `String`.",
+      "extraction": {
+        "role": "paraphrase",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "it’s a reference to a portion of the `String`",
+            "named": false
+          },
+          {
+            "concept": "new:string",
+            "surface": "`String`",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A string slice reference refers to a portion of the `String`, rather than the entire `String`."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "paraphrase",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "it’s a reference to a portion of the `String`",
+            "named": false
+          },
+          {
+            "concept": "new:string",
+            "surface": "`String`",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A string slice reference refers to a portion of the `String`, rather than the entire `String`."
+        ]
+      }
+    },
+    {
+      "text": "We can create slices using a range within brackets by specifying `[starting_index..ending_index]`, where `starting_index` is the first position in the slice and `ending_index` is one more than the last position in the slice.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "a range within brackets by specifying `[starting_index..ending_index]`",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "`starting_index`",
+            "named": true
+          },
+          {
+            "concept": "new:ending_index",
+            "surface": "`ending_index`",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "slices",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Slices can be created using a range within brackets specified as `[starting_index..ending_index]`.",
+          "`starting_index` is the first position in the slice.",
+          "`ending_index` is one more than the last position in the slice."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "a range within brackets by specifying `[starting_index..ending_index]`",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "`starting_index`",
+            "named": true
+          },
+          {
+            "concept": "new:ending_index",
+            "surface": "`ending_index`",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "slices",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Slices can be created using a range within brackets specified as `[starting_index..ending_index]`.",
+          "`starting_index` is the first position in the slice.",
+          "`ending_index` is one more than the last position in the slice."
+        ]
+      }
+    },
+    {
+      "text": "Internally, the slice data structure stores the starting position and the length of the slice, which corresponds to `ending_index` minus `starting_index`.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:slice_data_structure",
+            "surface": "the slice data structure",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "the slice",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "the starting position",
+            "named": false
+          },
+          {
+            "concept": "new:ending_index",
+            "surface": "`ending_index`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice_length",
+            "target": "",
+            "given": "",
+            "proposition": "The slice length is the difference between ending_index and starting_index.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Internally, the slice data structure stores the slice's starting position and length.",
+          "The slice length is ending_index minus starting_index."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:slice_data_structure",
+            "surface": "the slice data structure",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "the slice",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "the starting position",
+            "named": false
+          },
+          {
+            "concept": "new:ending_index",
+            "surface": "`ending_index`",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "`starting_index`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice_length",
+            "proposition": "The slice length is the difference between ending_index and starting_index.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Internally, the slice data structure stores the slice's starting position and length.",
+          "The slice length is ending_index minus starting_index."
+        ]
+      }
+    },
+    {
+      "text": "So in the case of `let world = &s[6..11];`, `world` would be a slice that contains a pointer to the 7th byte of `s` with a length value of 5.",
+      "extraction": {
+        "role": "example",
+        "introduced": [
+          {
+            "concept": "new:slice_pointer_and_length",
+            "surface": "a pointer to the 7th byte of `s` with a length value of 5",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "a slice",
+            "named": true
+          },
+          {
+            "concept": "new:string",
+            "surface": "`s`",
+            "named": true
+          },
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "`let world = &s[6..11];`",
+            "named": true
+          },
+          {
+            "concept": "new:slice_length",
+            "surface": "a length value of 5",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice_pointer_and_length",
+            "target": "`world` would be a slice that contains a pointer to the 7th byte of `s` with a length value of 5",
+            "given": "The range syntax uses a starting index and an ending index, where the ending index is one more than the last position, and the slice length is the ending index minus the starting index.",
+            "proposition": "The range `[6..11]` starts at the seventh byte and has length 5.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "In the case of `let world = &s[6..11];`, `world` would be a slice.",
+          "In the case of `let world = &s[6..11];`, `world` contains a pointer to the seventh byte of `s`.",
+          "In the case of `let world = &s[6..11];`, `world` has a length value of 5."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [
+          {
+            "concept": "new:slice_pointer_and_length",
+            "surface": "a pointer to the 7th byte of `s` with a length value of 5",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "a slice",
+            "named": true
+          },
+          {
+            "concept": "new:string",
+            "surface": "`s`",
+            "named": true
+          },
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "`let world = &s[6..11];`",
+            "named": true
+          },
+          {
+            "concept": "new:slice_length",
+            "surface": "a length value of 5",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:slice_pointer_and_length",
+            "proposition": "The range `[6..11]` starts at the seventh byte and has length 5.",
+            "stated_in_text": false,
+            "target": "`world` would be a slice that contains a pointer to the 7th byte of `s` with a length value of 5",
+            "given": "The range syntax uses a starting index and an ending index, where the ending index is one more than the last position, and the slice length is the ending index minus the starting index."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "In the case of `let world = &s[6..11];`, `world` would be a slice.",
+          "In the case of `let world = &s[6..11];`, `world` contains a pointer to the seventh byte of `s`.",
+          "In the case of `let world = &s[6..11];`, `world` has a length value of 5."
+        ]
+      }
+    },
+    {
+      "text": "Figure 4-6 shows this in a diagram.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice_pointer_and_length",
+            "surface": "this",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Figure 4-6 shows the slice pointer and length in a diagram."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice_pointer_and_length",
+            "surface": "this",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Figure 4-6 shows the slice pointer and length in a diagram."
+        ]
+      }
+    },
+    {
+      "text": "Figure 4-6: String slice referring to part of a",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "String slice",
+            "named": true
+          },
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "String slice referring to part of a",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Figure 4-6 is a string slice referring to part of a string."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string_slice",
+            "surface": "String slice",
+            "named": true
+          },
+          {
+            "concept": "new:string_slice_reference",
+            "surface": "String slice referring to part of a",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Figure 4-6 is a string slice referring to part of a string."
+        ]
+      }
+    },
+    {
+      "text": "`String`</span> With Rust’s `..` range syntax, if you want to start at the first index (zero), you can drop the value before the two periods.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string",
+            "surface": "`String`",
+            "named": true
+          },
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "`..` range syntax",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "the first index (zero)",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "With Rust’s `..` range syntax, if you want to start at the first index (zero), you can drop the value before the two periods."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:string",
+            "surface": "`String`",
+            "named": true
+          },
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "`..` range syntax",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "the first index (zero)",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "With Rust’s `..` range syntax, if you want to start at the first index (zero), you can drop the value before the two periods."
+        ]
+      }
+    },
+    {
+      "text": "In other words, these are equal:",
+      "extraction": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "Rust’s `..` range syntax",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "the first index (zero)",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "transition",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:slice_range_syntax",
+            "surface": "Rust’s `..` range syntax",
+            "named": true
+          },
+          {
+            "concept": "new:starting_index",
+            "surface": "the first index (zero)",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    }
+  ],
+  "goal_responses": {
+    "f9997f9ad7305341efd2b089a61a6f2cd25e12817f616257d08633a9b8214249": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 405,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 405
+      }
+    },
+    "a9f47061504d36efba683328924a5dc4bf3b8ad2162f57bcd895d2b19da12401": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 561,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 561
+      }
+    },
+    "be3c2b5f47bdf38fcbc95160741a7ea505d665a7fb69e2c18ad5f37c57e23943": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 603,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 603
+      }
+    },
+    "ad3281f31c831181cd87cce1a48df64f07628714e99a0557630dfddb161e50c7": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 753,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 753
+      }
+    },
+    "cb14eab3b139967e70ebeadcae6ba3f8c16df51ffe05e51bc2d7b4ebcacb5571": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 984,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 984
+      }
+    },
+    "dbcba787f0e78883068b550348931783f804fefa7221cfd3ff6d139ec52e944a": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 1181,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1181
+      }
+    },
+    "ba1f661481eaf13537be79705390f65f1554b69ce4cc7a82ce2ec030d9b0c47a": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.28
+        }
+      ],
+      "usage": {
+        "input_tokens": 1179,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1179
+      }
+    },
+    "f9160696f6ee9135ca0e414a81af548c88d9e6551b3ae8586ef021ee1af8bc91": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.74
+        }
+      ],
+      "usage": {
+        "input_tokens": 1264,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1102,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1102,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1264
+      }
+    },
+    "a39c56cbc0281e8ad1238889a8ce0ed9c71ca9a0d2e45f7a87ca8e86684adcc6": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 1387,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1225,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1225,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1387
+      }
+    },
+    "fb68ca372d9091fe5da737323fb6d4c7ceda420fcac6ff1a090d7f8485938550": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "novice_RED002",
+          "probability": 0.36
+        }
+      ],
+      "usage": {
+        "input_tokens": 1307,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1145,
+          "cache_write_tokens_details": {
+            "ttl_30m_tokens": 1145,
+            "ttl_12h_tokens": 0
+          }
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1307
+      }
+    }
+  },
+  "signals": []
+}
