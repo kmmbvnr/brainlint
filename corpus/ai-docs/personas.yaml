@@ -1,0 +1,86 @@
+# Suggested reader personas for the AI-written documents (issue #7). Starting points for QA
+# (#8); not calibrated. One persona per document, keyed by the document id in manifest.yaml.
+# Shape follows the persona fields in docs/CONCEPT.md: stereotype, goal, misconceptions.
+# Overlays are left to QA, because they depend on the concept vocabulary of each annotated text.
+# The misconceptions are plausible beliefs of the stereotype (assumption); none is sourced.
+
+reviewer_airlint_en: &reviewer_airlint_en
+  stereotype: >-
+    Python developer joining Airlint as a code reviewer; knows linters (ruff, flake8) but not
+    phonetics, prosody or text-to-speech.
+  goal: "Review a pull request to a rule in the next hour without asking the author."
+  misconceptions:
+    - {id: linter_is_regex, text: "A prose linter is a set of regular expressions over words."}
+    - {id: syllables_from_spelling, text: "Syllable and stress counts can be read off the spelling."}
+    - {id: rules_are_independent, text: "Each rule runs alone, so a change to one cannot affect another rule's findings."}
+
+reviewer_airlint_ru: &reviewer_airlint_ru
+  stereotype: >-
+    Русскоязычный бэкенд-разработчик, приглашённый ревьюером в Airlint; пишет на Python,
+    в фонетике и просодии не разбирается.
+  goal: "Отревьюить пул-реквест в правило, не задавая вопросов автору."
+  misconceptions:
+    - {id: stress_is_fixed, text: "Ударение в русском слове всегда можно определить по правилу."}
+    - {id: linter_is_regex, text: "Линтер текста — это набор регулярных выражений."}
+    - {id: rules_are_independent, text: "Правила работают независимо, и правка одного не меняет находки другого."}
+
+reviewer_brainlint_ru: &reviewer_brainlint_ru
+  stereotype: >-
+    Русскоязычный Python-разработчик, ревьюер brainlint; пользовался LLM API, но не знаком
+    с когнитивной психологией и теорией дискурса.
+  goal: "Понять устройство конвейера, чтобы отревьюить изменение в правиле или в извлечении."
+  misconceptions:
+    - {id: llm_judges_difficulty, text: "Модель сама решает, трудно ли предложение для читателя."}
+    - {id: one_call_per_persona, text: "Для каждой персоны делается отдельный вызов модели."}
+    - {id: tests_call_api, text: "Тесты ходят в OpenAI API."}
+
+reviewer_brainlint_en: &reviewer_brainlint_en
+  stereotype: >-
+    Python developer reviewing brainlint pull requests; has used LLM APIs, has no background in
+    reading research.
+  goal: "Understand the pipeline well enough to review a change to extraction or a rule."
+  misconceptions:
+    - {id: llm_judges_difficulty, text: "The model decides whether a sentence is hard for a reader."}
+    - {id: one_call_per_persona, text: "Each persona needs its own model call per sentence."}
+    - {id: tests_call_api, text: "The test suite calls the OpenAI API."}
+
+airlint-reviewer-en-astra: *reviewer_airlint_en
+airlint-reviewer-en-terra: *reviewer_airlint_en
+airlint-reviewer-en-luna: *reviewer_airlint_en
+airlint-reviewer-ru-luna: *reviewer_airlint_ru
+brainlint-reviewer-ru-astra: *reviewer_brainlint_ru
+brainlint-reviewer-ru-terra: *reviewer_brainlint_ru
+brainlint-reviewer-ru-luna: *reviewer_brainlint_ru
+brainlint-reviewer-en-terra: *reviewer_brainlint_en
+
+tutorial-event-loop-en-terra:
+  stereotype: "Python developer who writes synchronous Django code and has never used async."
+  goal: "Decide whether to use asyncio for a service that calls many slow HTTP APIs."
+  misconceptions:
+    - {id: async_is_parallel, text: "async code runs on several CPU cores at once."}
+    - {id: await_blocks_thread, text: "await blocks the thread until the result arrives."}
+    - {id: sleep_is_harmless, text: "time.sleep inside a coroutine only pauses that coroutine."}
+
+tutorial-db-index-en-luna:
+  stereotype: "Front-end developer who has only used a database through an ORM."
+  goal: "Fix a slow list page by understanding what index to ask the backend team for."
+  misconceptions:
+    - {id: index_always_faster, text: "Adding an index can only make the database faster."}
+    - {id: index_per_query, text: "An index works for any query on the table, whatever the column order."}
+    - {id: orm_adds_indexes, text: "The ORM creates the indexes a query needs automatically."}
+
+tutorial-git-rebase-ru-astra:
+  stereotype: "Разработчик, который всегда сливает ветки через merge и ни разу не делал rebase."
+  goal: "Подготовить ветку к ревью так, как просит команда: с линейной историей."
+  misconceptions:
+    - {id: rebase_moves_commits, text: "rebase переносит те же коммиты, не меняя их хеши."}
+    - {id: rebase_safe_shared, text: "rebase безопасно делать в ветке, которую уже забрали коллеги."}
+    - {id: rebase_loses_changes, text: "rebase удаляет изменения, которых нет в основной ветке."}
+
+tutorial-tls-handshake-ru-luna:
+  stereotype: "Веб-разработчик, знает HTTP и cookies, в криптографии не разбирается."
+  goal: "Понять, почему сайт выдаёт ошибку сертификата, и что проверить в настройках."
+  misconceptions:
+    - {id: https_encrypts_with_cert_key, text: "Весь трафик шифруется ключом из сертификата."}
+    - {id: cert_proves_safe_site, text: "Замочек в браузере означает, что сайт безопасен."}
+    - {id: tls_hides_domain, text: "HTTPS скрывает от провайдера, на какой домен идёт запрос."}
