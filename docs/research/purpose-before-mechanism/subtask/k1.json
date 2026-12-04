@@ -1,0 +1,143 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/tmp/brainlint168-ordinary/k1.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "We need to find which crate went to the wrong depot.",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:crate",
+            "surface": "crate",
+            "named": true
+          },
+          {
+            "concept": "new:depot",
+            "surface": "depot",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Which crate went to the wrong depot?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:crate",
+            "surface": "crate",
+            "named": true
+          },
+          {
+            "concept": "new:depot",
+            "surface": "depot",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Which crate went to the wrong depot?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "The scanner pairs the destination on each crate with its assigned depot in the dispatch list.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:scanner_pairing",
+            "surface": "pairs the destination on each crate with its assigned depot in the dispatch list",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:crate",
+            "surface": "each crate",
+            "named": true
+          },
+          {
+            "concept": "new:depot",
+            "surface": "depot",
+            "named": true
+          },
+          {
+            "concept": "new:dispatch_list",
+            "surface": "the dispatch list",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The scanner pairs the destination on each crate with its assigned depot in the dispatch list."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:scanner_pairing",
+            "surface": "pairs the destination on each crate with its assigned depot in the dispatch list",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:crate",
+            "surface": "each crate",
+            "named": true
+          },
+          {
+            "concept": "new:depot",
+            "surface": "depot",
+            "named": true
+          },
+          {
+            "concept": "new:dispatch_list",
+            "surface": "the dispatch list",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The scanner pairs the destination on each crate with its assigned depot in the dispatch list."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

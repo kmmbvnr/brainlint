@@ -1,0 +1,154 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/tmp/brainlint168-ordinary/k4.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Нам нужно найти посылку, отправленную по неверному адресу.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:misaddressed_packet",
+            "surface": "посылку, отправленную по неверному адресу",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Нам нужно найти посылку, отправленную по неверному адресу."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:misaddressed_packet",
+            "surface": "посылку, отправленную по неверному адресу",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Нам нужно найти посылку, отправленную по неверному адресу."
+        ]
+      }
+    },
+    {
+      "text": "Сканер сопоставляет адрес офиса перевозчика с адресом другого офиса в справочнике.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:scanner",
+            "surface": "Сканер",
+            "named": true
+          },
+          {
+            "concept": "new:address_matching",
+            "surface": "сопоставляет",
+            "named": true
+          },
+          {
+            "concept": "new:carrier_office_address",
+            "surface": "адрес офиса перевозчика",
+            "named": true
+          },
+          {
+            "concept": "new:directory",
+            "surface": "справочнике",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:misaddressed_packet",
+            "surface": "адрес другого офиса",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:address_matching",
+            "target": "",
+            "given": "",
+            "proposition": "Сканер сопоставляет адрес офиса перевозчика с адресом другого офиса в справочнике.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Сканер сопоставляет адрес офиса перевозчика с адресом другого офиса в справочнике."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:scanner",
+            "surface": "Сканер",
+            "named": true
+          },
+          {
+            "concept": "new:address_matching",
+            "surface": "сопоставляет",
+            "named": true
+          },
+          {
+            "concept": "new:carrier_office_address",
+            "surface": "адрес офиса перевозчика",
+            "named": true
+          },
+          {
+            "concept": "new:directory",
+            "surface": "справочнике",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:misaddressed_packet",
+            "surface": "адрес другого офиса",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:address_matching",
+            "proposition": "Сканер сопоставляет адрес офиса перевозчика с адресом другого офиса в справочнике.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Сканер сопоставляет адрес офиса перевозчика с адресом другого офиса в справочнике."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

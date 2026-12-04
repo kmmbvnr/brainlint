@@ -1,0 +1,148 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/tmp/brainlint168-ordinary/k5.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "The dispatch desk has a scanner.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:dispatch_desk",
+            "surface": "The dispatch desk",
+            "named": true
+          },
+          {
+            "concept": "new:scanner",
+            "surface": "scanner",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The dispatch desk has a scanner."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:dispatch_desk",
+            "surface": "The dispatch desk",
+            "named": true
+          },
+          {
+            "concept": "new:scanner",
+            "surface": "scanner",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The dispatch desk has a scanner."
+        ]
+      }
+    },
+    {
+      "text": "The scanner pairs the destination on each crate with its assigned depot in the dispatch list.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:dispatch_list",
+            "surface": "dispatch list",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:scanner",
+            "surface": "The scanner",
+            "named": true
+          },
+          {
+            "concept": "new:destination",
+            "surface": "destination",
+            "named": true
+          },
+          {
+            "concept": "new:crate",
+            "surface": "each crate",
+            "named": true
+          },
+          {
+            "concept": "new:depot",
+            "surface": "depot",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The scanner pairs the destination on each crate with its assigned depot in the dispatch list."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:dispatch_list",
+            "surface": "dispatch list",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:scanner",
+            "surface": "The scanner",
+            "named": true
+          },
+          {
+            "concept": "new:destination",
+            "surface": "destination",
+            "named": true
+          },
+          {
+            "concept": "new:crate",
+            "surface": "each crate",
+            "named": true
+          },
+          {
+            "concept": "new:depot",
+            "surface": "depot",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The scanner pairs the destination on each crate with its assigned depot in the dispatch list."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

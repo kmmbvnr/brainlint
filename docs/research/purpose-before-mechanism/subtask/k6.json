@@ -1,0 +1,116 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/tmp/brainlint168-ordinary/k6.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "На столе лежит сканер.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:scanner",
+            "surface": "сканер",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "На столе лежит сканер."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:scanner",
+            "surface": "сканер",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "На столе лежит сканер."
+        ]
+      }
+    },
+    {
+      "text": "Сканер сопоставляет адрес на посылке с адресом в накладной.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:scanner",
+            "surface": "Сканер",
+            "named": true
+          },
+          {
+            "concept": "new:package_address",
+            "surface": "адрес на посылке",
+            "named": true
+          },
+          {
+            "concept": "new:waybill_address",
+            "surface": "адрес в накладной",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Сканер сопоставляет адрес на посылке с адресом в накладной."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:scanner",
+            "surface": "Сканер",
+            "named": true
+          },
+          {
+            "concept": "new:package_address",
+            "surface": "адрес на посылке",
+            "named": true
+          },
+          {
+            "concept": "new:waybill_address",
+            "surface": "адрес в накладной",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Сканер сопоставляет адрес на посылке с адресом в накладной."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

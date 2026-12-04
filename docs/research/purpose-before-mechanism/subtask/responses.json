@@ -1,0 +1,90 @@
+{
+  "17fcc293f6bb4816711e4feb582475bee51e140c890630f621e85d42f6158815": {
+    "cached": 0,
+    "charge": 8.69e-05,
+    "input": 304,
+    "model": "gpt-6-luna",
+    "output": 113,
+    "text": "{\"task\":\"найти посылку, отправленную по неверному адресу\",\"operation\":\"сопоставляет адрес на посылке с адресом в накладной\",\"entity\":\"адрес на посылке\",\"result\":\"Сравнение показывает, совпадает ли адрес на посылке с адресом в накладной.\",\"reason\":\"Это помогает найти посылку, отправленную по неверному адресу: несовпадение адресов может указать на такую посылку.\",\"decision\":\"motivated\"}"
+  },
+  "1e35ea1761879106ddf197431f8c5dd05efe344fb2464630812e505e871dd644": {
+    "cached": 0,
+    "charge": 7.32e-05,
+    "input": 297,
+    "model": "gpt-6-luna",
+    "output": 87,
+    "text": "{\"task\":\"\",\"operation\":\"сопоставляет адрес на посылке с адресом в накладной\",\"entity\":\"адрес на посылке\",\"result\":\"Сканер сравнивает адрес на посылке с адресом в накладной.\",\"reason\":\"В предыдущем тексте нет задачи, которой сопоставление адресов могло бы помочь.\",\"decision\":\"unmotivated\"}"
+  },
+  "361d9cc9ddad10da0454902e3b95545219fdaf01ba6db808fc4e650e97bf5c0b": {
+    "cached": 0,
+    "charge": 7.89e-05,
+    "input": 304,
+    "model": "gpt-6-luna",
+    "output": 97,
+    "text": "{\"task\":\"выбрать цвет для напечатанных номеров страниц\",\"operation\":\"сравнивает напечатанные номера страниц с последовательностью чисел\",\"entity\":\"напечатанные номера страниц\",\"result\":\"Проверяется, соответствуют ли напечатанные номера страниц последовательности чисел.\",\"reason\":\"Эта проверка не объясняет, как промежуточный результат поможет выбрать цвет для номеров страниц.\",\"decision\":\"unmotivated\"}"
+  },
+  "71df96c3cc4a4d59e2ae937f4129d5830883750761c5bc9ae2d169bc4a72658d": {
+    "cached": 0,
+    "charge": 7.63e-05,
+    "input": 298,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"task\":\"find which crate went to the wrong depot\",\"operation\":\"pairs the destination on each crate with its assigned depot in the dispatch list\",\"entity\":\"each crate\",\"result\":\"The scanner produces a comparison of each crate’s destination and its assigned depot.\",\"reason\":\"This comparison can reveal which crate was sent to a depot other than its assigned one, advancing the task of finding the wrongly routed crate.\",\"decision\":\"motivated\"}"
+  },
+  "7eb89ca92841fe8b3575fc1474fa8877c512fd021bf406061741046cb34fea31": {
+    "cached": 0,
+    "charge": 8.08e-05,
+    "input": 303,
+    "model": "gpt-6-luna",
+    "output": 101,
+    "text": "{\"task\":\"найти пропущенную подпись на странице\",\"operation\":\"сравнивает напечатанные номера страниц с последовательностью чисел\",\"entity\":\"напечатанные номера страниц\",\"result\":\"Выявляет, соответствуют ли номера страниц последовательности чисел.\",\"reason\":\"Сверка номеров страниц может помочь найти пропущенную подпись на странице, но связь с этой задачей в тексте не объяснена.\",\"decision\":\"unmotivated\"}"
+  },
+  "c03773d928974f4d62707f8bcabdc117d028c96dd401159d84218d96649f7cc3": {
+    "cached": 0,
+    "charge": 8.97e-05,
+    "input": 307,
+    "model": "gpt-6-luna",
+    "output": 118,
+    "text": "{\"task\":\"найти посылку, отправленную по неверному адресу\",\"operation\":\"сопоставляет\",\"entity\":\"адрес офиса перевозчика\",\"result\":\"Сканер сопоставляет адрес офиса перевозчика с адресом другого офиса в справочнике.\",\"reason\":\"Это сравнение адресов может помочь обнаружить неверный адрес и тем самым продвинуть поиск посылки, но связь между адресами офисов и адресом посылки в отрывке не объяснена.\",\"decision\":\"abstain\"}"
+  },
+  "c70c95dab6db92c16ffc25fee0dbb507b3263f8224b96dbc3d57608005f3db0a": {
+    "cached": 0,
+    "charge": 7.24e-05,
+    "input": 299,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"task\":\"choose the ink color for the printed page numbers\",\"operation\":\"compares the printed page numbers with a list of consecutive numbers\",\"entity\":\"the printed page numbers\",\"result\":\"The comparison can show whether the printed page numbers match a consecutive sequence.\",\"reason\":\"Detecting whether the page numbers are consecutive can help the earlier task of choosing their ink color.\",\"decision\":\"motivated\"}"
+  },
+  "d4ab2f9fb4c3f1d59a16783e9afa590cc510944af08c6a95dad03719c25afd20": {
+    "cached": 0,
+    "charge": 7.52e-05,
+    "input": 297,
+    "model": "gpt-6-luna",
+    "output": 91,
+    "text": "{\"task\":\"find a missing signature on a page\",\"operation\":\"compares the printed page numbers with a list of consecutive numbers\",\"entity\":\"The printed page numbers\",\"result\":\"Whether the printed page numbers match a consecutive sequence.\",\"reason\":\"The earlier task is to find a missing signature. Checking whether page numbers are consecutive does not, on the information given, help identify a missing signature.\",\"decision\":\"unmotivated\"}"
+  },
+  "eeb2d017fafb89d58021b554fa6f8e7d5683141d650c7aa323f218b82a686705": {
+    "cached": 0,
+    "charge": 7.63e-05,
+    "input": 298,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"task\":\"find which crate went to the wrong depot\",\"operation\":\"pairs the paint colour on each crate with a colour in the dispatch list\",\"entity\":\"each crate\",\"result\":\"The scanner matches each crate’s paint colour to a colour in the dispatch list.\",\"reason\":\"This colour match could help identify which crate was sent to the wrong depot, advancing the task of finding the misrouted crate.\",\"decision\":\"motivated\"}"
+  },
+  "f2f70579bcc91783b2e832223acf9189966c507de68d4175ede1a07b8c887a77": {
+    "cached": 0,
+    "charge": 7.92e-05,
+    "input": 307,
+    "model": "gpt-6-luna",
+    "output": 97,
+    "text": "{\"task\":\"find the sentence where a reader may lose the thread of a tutorial\",\"operation\":\"reads English or Russian one sentence at a time and tracks what the text has explained so far\",\"entity\":\"the text\",\"result\":\"It tracks what the text has explained so far, sentence by sentence.\",\"reason\":\"Esto puede ayudar a encontrar dónde el lector pierde el hilo, al seguir qué ha explicado el tutorial hasta cada oración.\",\"decision\":\"motivated\"}"
+  },
+  "ff97903873935b613598ce28445ec465ce80930f6f964cf7b569404138ad76dd": {
+    "cached": 0,
+    "charge": 7.18e-05,
+    "input": 293,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"task\":\"\",\"operation\":\"pairs the destination on each crate with its assigned depot in the dispatch list\",\"entity\":\"the destination on each crate\",\"result\":\"The destination on each crate is paired with its assigned depot in the dispatch list.\",\"reason\":\"Der frühere Satz nennt nur einen Scanner, aber keine Aufgabe, die durch diese Zuordnung vorangebracht würde.\",\"decision\":\"unmotivated\"}"
+  }
+}
