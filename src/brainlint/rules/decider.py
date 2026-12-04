@@ -114,6 +114,7 @@ class RuleDecider:
 
         anchor = next((quote(r) for r in refs if r.span), sentence.text)
         evidence = {}
+        objects = {}
         detail = {}
         related = {}
         concepts = defaultdict(list)
@@ -140,6 +141,8 @@ class RuleDecider:
                 and state.level(ref.concept) < 2
                 and not (prior and prior.taught)
             ):
+                if ref.surface and ref.surface in sentence.text and "LOD003" not in evidence:
+                    objects["LOD003"] = ref.concept
                 evidence.setdefault("LOD003", quote(ref))
                 concepts["LOD003"].append(ref.concept)
             if (
@@ -160,6 +163,8 @@ class RuleDecider:
                 and state.level(pre.concept) < 2
             ):
                 evidence["LOD002"] = anchor
+                if pre.proposition.strip():
+                    objects["LOD002"] = pre.concept
                 detail["LOD002"] = pre.proposition.rstrip(".") or anchor
                 break
 
@@ -227,6 +232,7 @@ class RuleDecider:
                 detail=detail.get(rule, ""),
                 related=related.get(rule, []),
                 concepts=concepts[rule],
+                object_id=objects.get(rule, ""),
             )
             for rule in ranked
         ]

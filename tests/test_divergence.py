@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from brainlint.backends import ReplayDecider, ReplayExtractor, ReplayFixture
 from brainlint.config import load_config
 from brainlint.linter import lint
-from brainlint.report import format_explain
+from brainlint.report import format_explain, format_json
 from brainlint.sources import make_source
 from tests.test_rule_decider import evaluate
 
@@ -44,9 +46,13 @@ def report(rules, lang="en", disabled=None):
 @pytest.mark.parametrize(
     ("rules", "en", "ru"),
     [
-        (dict.fromkeys([p["id"] for p in READERS], "LOD001"), "Rewrite", "Перепишите"),
-        (dict.fromkeys([p["id"] for p in READERS], "RED001"), "Tighten", "Сократите"),
-        ({"student": "LOD003"}, "example for student", "пример для читателей student"),
+        (
+            dict.fromkeys([p["id"] for p in READERS], "LOD001"),
+            "Split the dense step",
+            "Разбейте сложный шаг",
+        ),
+        (dict.fromkeys([p["id"] for p in READERS], "RED001"), "Shorten", "Сократите"),
+        ({"student": "LOD003"}, "first use for student", "термин для student"),
         ({"reviewer": "RED001"}, "explanation for operator", "объяснение для operator"),
         (
             {"reviewer": "MIS001", "operator": "MEM001"},
@@ -61,6 +67,7 @@ def test_action_at_original_anchor_in_both_outputs(rules, en, ru):
         summary = result.summary["personas"]
         assert summary["primary"] == "operator"
         (row,) = summary["matrix"]
+        assert ("If confirmed" if lang == "en" else "Если оно подтвердится") in row["advice"]
         assert fragment in row["advice"]
         assert result.source_text[row["start"] : row["end"]] == result.analysis.sentences[0].text
         assert f"guide.md:3:1: {row['advice']}" in format_explain([result])
@@ -104,6 +111,67 @@ def test_mixed_russian_window_preserves_the_primary_explanation(examples):
     assert window.metrics["personas"] == ["expert"]
     assert "Сохраните объяснение для target" in row["advice"]
     assert "expert сворачиваемую справку" in row["advice"]
-    assert "LOD003: Определите новый термин для novice, target." in row["advice"]
+    assert "novice выражение «ключ»" in row["advice"]
+    assert "target выражение «корзины»" in row["advice"]
     assert "Сократите" not in row["advice"]
     assert row["advice"] in format_explain([result])
+
+
+def matrix_row(result, sentence):
+    payload = json.loads(format_json([result]))
+    matrix = payload["texts"][0]["summary"]["personas"]["matrix"]
+    row = next(row for row in matrix if row["sentence"] == sentence)
+    assert row["advice"] in format_explain([result])
+    return row
+
+
+def test_event_loop_preserves_reader_evidence(examples):
+    from brainlint.sources import read_source
+
+    config = load_config(
+        str(examples / "en/brainlint.yaml"),
+        overrides={"llm": {"fixtures": str(examples / "en/fixtures/event-loop.json")}},
+    )
+    result = lint(read_source(str(examples / "en/event-loop.md")), config)
+    row = matrix_row(result, "s4")
+    assert "For novice readers, “callback”" in row["advice"]
+    assert "“a `fetch()` call” for target, expert" in row["advice"]
+    assert "Check target" in row["advice"]
+    assert "LOD002" not in row["advice"]
+    assert result.source_text[row["start"] : row["end"]] == result.analysis.sentences[3].text
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("distinct", [False, True])
+def test_shared_conclusion_requires_agreement_on_premise(lang, distinct):
+    readers = [p | {"stereotype": "reader"} for p in READERS]
+    premises = [
+        {
+            "concept": "alias",
+            "proposition": "The old name is an alias of the new name.",
+            "stated_in_text": False,
+        }
+    ]
+    if distinct:
+        readers[0]["overlay"] = {"alias": 2}
+        premises.append(
+            {"concept": "path", "proposition": "The path is stable.", "stated_in_text": False}
+        )
+    result = evaluate(
+        [
+            (
+                "Therefore the old name still opens the file.",
+                {"role": "claim", "prerequisites": premises},
+            )
+        ],
+        overrides={"lang": lang, "personas": readers},
+    )
+    advice = matrix_row(result, "s1")["advice"]
+    assert advice.count("LOD002") == (2 if distinct else 1)
+    assert "The old name is an alias of the new name." in advice
+    advice = advice.replace(" недостающую предпосылку", "")
+    if distinct:
+        assert "reviewer: The path is stable." in advice
+        assert "operator, student: The old name" in advice
+    else:
+        assert "reviewer, operator, student: The old name" in advice
