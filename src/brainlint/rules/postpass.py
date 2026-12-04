@@ -200,6 +200,8 @@ def finalize(steps, config, decider):
             for qid in e.questions_closed:
                 opened.pop(qid, None)
             for q in e.questions_opened:
+                if q.bibliography_span:
+                    continue
                 quote = q.text if q.text in step.sentence.text else step.sentence.text
                 open_question(step, q.id, quote, initial_count)
         if config.rule("QUD002").enabled and len(section) >= config.windows.min_section_sentences:

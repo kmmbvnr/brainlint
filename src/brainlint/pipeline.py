@@ -113,7 +113,10 @@ class _TextState:
             self.questions.pop(question_id, None)
         for question in extraction.questions_opened:
             self.questions[question.id] = OpenQuestion(
-                id=question.id, text=question.text, opened_at=sentence.id
+                id=question.id,
+                text=question.text,
+                opened_at=sentence.id,
+                bibliography_span=question.bibliography_span,
             )
 
 
@@ -127,12 +130,39 @@ def locate(text: str, span: Span, surface: str) -> Span | None:
     return (match.start(), match.end()) if match else None
 
 
+def _bibliography_span(text, span, question):
+    # A sentence can cross numbered entries. Match the entire title field
+    # on its own source line; a question in an adjacent note remains prose.
+    left, right = span
+    start = text.find(question, left, right)
+    if start < 0 or text.find(question, start + 1, right) >= 0:
+        return None
+    end = start + len(question)
+    line_start = text.rfind("\n", 0, start) + 1
+    prefix = text[line_start:start]
+    if not re.match(r"^\s*\[\d+\]\s+", prefix):
+        return None
+    suffix = text[end:].split("\n", 1)[0]
+    linked = re.fullmatch(r"\s*\[\d+\]\s+(?:[^\[\]]+\.\s+)?\[", prefix) and re.match(
+        r"^\]\(https?://[^\s)]+\)", suffix
+    )
+    listed = re.fullmatch(r"\s*\[\d+\]\s+", prefix) and re.match(r"^\s+[—–-]\s+https?://", suffix)
+    return (start, end) if linked or listed else None
+
+
 def _with_spans(extraction: Extraction, text: str, span: Span) -> Extraction:
     def place(refs):
         return [r.model_copy(update={"span": locate(text, span, r.surface)}) for r in refs]
 
     return extraction.model_copy(
-        update={"introduced": place(extraction.introduced), "used": place(extraction.used)}
+        update={
+            "introduced": place(extraction.introduced),
+            "used": place(extraction.used),
+            "questions_opened": [
+                q.model_copy(update={"bibliography_span": _bibliography_span(text, span, q.text)})
+                for q in extraction.questions_opened
+            ],
+        }
     )
 
 
@@ -316,7 +346,7 @@ def run(
         steps = []
         for persona in personas.personas:
             state = states[persona.id]
-            state.open_questions = list(context.open_questions)
+            state.open_questions = [q for q in context.open_questions if not q.bibliography_span]
             if section_start:
                 state.previous_role = None
                 state.unmotivated_run = False
@@ -331,6 +361,20 @@ def run(
             if histories:
                 history = histories[persona.id]
                 start = len(history.events)
+                for question in extraction.questions_opened:
+                    if question.bibliography_span:
+                        a, b = question.bibliography_span
+                        history.events.append(
+                            {
+                                "kind": "bibliographic_mention",
+                                "question": question.id,
+                                "source": text[a:b],
+                                "start": a,
+                                "end": b,
+                                "sentence": sentence.id,
+                                "line": index.position(a)[0],
+                            }
+                        )
                 history.observe(sentence, extraction, state, index, text, previous_claims)
                 reading_events = tuple(history.events[start:])
             steps.append(
@@ -371,5 +415,7 @@ def run(
                     history.fence(text[start:end], start, index)
     if final_states is not None:
         for state in states.values():
-            state.open_questions = list(text_state.questions.values())
+            state.open_questions = [
+                q for q in text_state.questions.values() if not q.bibliography_span
+            ]
         final_states.update(states)
