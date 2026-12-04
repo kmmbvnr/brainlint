@@ -1,0 +1,421 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/private/tmp/qa210/en-intact.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "The Moon rotates on its axis in exactly the same time that it takes to revolve about Earth.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "The Moon",
+            "named": true
+          },
+          {
+            "concept": "new:rotation",
+            "surface": "rotates on its axis",
+            "named": true
+          },
+          {
+            "concept": "new:revolution",
+            "surface": "revolve about Earth",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon rotates on its axis in exactly the same time that it takes to revolve about Earth."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "The Moon",
+            "named": true
+          },
+          {
+            "concept": "new:rotation",
+            "surface": "rotates on its axis",
+            "named": true
+          },
+          {
+            "concept": "new:revolution",
+            "surface": "revolve about Earth",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon rotates on its axis in exactly the same time that it takes to revolve about Earth."
+        ]
+      }
+    },
+    {
+      "text": "As a consequence, the Moon always keeps the same face turned toward Earth.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "the Moon",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:rotation",
+            "target": "",
+            "given": "",
+            "proposition": "The Moon rotates on its axis in the same time it takes to revolve about Earth.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:revolution",
+            "target": "",
+            "given": "",
+            "proposition": "The Moon revolves about Earth in the same time it takes to rotate on its axis.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon always keeps the same face turned toward Earth."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "the Moon",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:rotation",
+            "proposition": "The Moon rotates on its axis in the same time it takes to revolve about Earth.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:revolution",
+            "proposition": "The Moon revolves about Earth in the same time it takes to rotate on its axis.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon always keeps the same face turned toward Earth."
+        ]
+      }
+    },
+    {
+      "text": "You can simulate this yourself by “orbiting” your roommate or another volunteer.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:revolution",
+            "surface": "“orbiting”",
+            "named": true
+          },
+          {
+            "concept": "new:moon",
+            "surface": "this",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You can simulate the Moon’s revolution and rotation yourself by “orbiting” your roommate or another volunteer."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:revolution",
+            "surface": "“orbiting”",
+            "named": true
+          },
+          {
+            "concept": "new:moon",
+            "surface": "this",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You can simulate the Moon’s revolution and rotation yourself by “orbiting” your roommate or another volunteer."
+        ]
+      }
+    },
+    {
+      "text": "Start by facing your roommate.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "your roommate",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You should start by facing your roommate."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "your roommate",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You should start by facing your roommate."
+        ]
+      }
+    },
+    {
+      "text": "If you make one rotation (spin) with your shoulders in the exact same time that you revolve around him or her, you will continue to face your roommate during the whole “orbit.”",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:rotation",
+            "surface": "one rotation (spin)",
+            "named": true
+          },
+          {
+            "concept": "new:revolution",
+            "surface": "revolve around him or her",
+            "named": true
+          },
+          {
+            "concept": "new:moon",
+            "surface": "you",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:rotation",
+            "target": "you will continue to face your roommate during the whole “orbit.”",
+            "given": "you make one rotation with your shoulders in the exact same time that you revolve around your roommate",
+            "proposition": "A rotation completed in the same time as one revolution keeps the rotating object facing the central object throughout the orbit.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If you make one rotation with your shoulders in the exact same time that you revolve around your roommate, you will continue to face your roommate during the whole orbit."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:rotation",
+            "surface": "one rotation (spin)",
+            "named": true
+          },
+          {
+            "concept": "new:revolution",
+            "surface": "revolve around him or her",
+            "named": true
+          },
+          {
+            "concept": "new:moon",
+            "surface": "you",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:rotation",
+            "proposition": "A rotation completed in the same time as one revolution keeps the rotating object facing the central object throughout the orbit.",
+            "stated_in_text": false,
+            "target": "you will continue to face your roommate during the whole “orbit.”",
+            "given": "you make one rotation with your shoulders in the exact same time that you revolve around your roommate"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If you make one rotation with your shoulders in the exact same time that you revolve around your roommate, you will continue to face your roommate during the whole orbit."
+        ]
+      }
+    },
+    {
+      "text": "As we will see in coming chapters, our Moon is not the only world that exhibits this behavior, which scientists call synchronous rotation.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:synchronous_rotation",
+            "surface": "synchronous rotation",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "our Moon",
+            "named": true
+          },
+          {
+            "concept": "new:revolution",
+            "surface": "this behavior",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:revolution",
+            "target": "",
+            "given": "",
+            "proposition": "The behavior refers to rotating and revolving in sync, so the same face remains turned toward the orbiting body.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [
+          {
+            "id": "s6.q1",
+            "text": "What other worlds exhibit synchronous rotation?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Scientists call the behavior of rotating and revolving in sync synchronous rotation.",
+          "The Moon is not the only world that exhibits synchronous rotation."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:synchronous_rotation",
+            "surface": "synchronous rotation",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "our Moon",
+            "named": true
+          },
+          {
+            "concept": "new:revolution",
+            "surface": "this behavior",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:revolution",
+            "proposition": "The behavior refers to rotating and revolving in sync, so the same face remains turned toward the orbiting body.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [
+          {
+            "text": "What other worlds exhibit synchronous rotation?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Scientists call the behavior of rotating and revolving in sync synchronous rotation.",
+          "The Moon is not the only world that exhibits synchronous rotation."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

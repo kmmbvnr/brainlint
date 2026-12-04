@@ -1,0 +1,396 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/private/tmp/qa210/en-late.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "As a consequence, the Moon always keeps the same face turned toward Earth.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "Moon",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "target": "the Moon always keeps the same face turned toward Earth",
+            "given": "As a consequence",
+            "proposition": "The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon always keeps the same face turned toward Earth."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "Moon",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "proposition": "The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth.",
+            "stated_in_text": false,
+            "target": "the Moon always keeps the same face turned toward Earth",
+            "given": "As a consequence"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon always keeps the same face turned toward Earth."
+        ]
+      }
+    },
+    {
+      "text": "The Moon rotates on its axis in exactly the same time that it takes to revolve about Earth.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "rotates on its axis in exactly the same time that it takes to revolve about Earth",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "The Moon",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "target": "The Moon rotates on its axis in exactly the same time that it takes to revolve about Earth.",
+            "given": "The Moon always keeps the same face turned toward Earth.",
+            "proposition": "The Moon’s rotation period equals its revolution period around Earth.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon’s rotation period equals its revolution period around Earth."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "rotates on its axis in exactly the same time that it takes to revolve about Earth",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "The Moon",
+            "named": true
+          },
+          {
+            "concept": "new:earth",
+            "surface": "Earth",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "proposition": "The Moon’s rotation period equals its revolution period around Earth.",
+            "stated_in_text": false,
+            "target": "The Moon rotates on its axis in exactly the same time that it takes to revolve about Earth.",
+            "given": "The Moon always keeps the same face turned toward Earth."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon’s rotation period equals its revolution period around Earth."
+        ]
+      }
+    },
+    {
+      "text": "You can simulate this yourself by “orbiting” your roommate or another volunteer.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "this",
+            "named": false
+          },
+          {
+            "concept": "new:moon",
+            "surface": "“orbiting”",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You can simulate the Moon’s rotation and revolution relationship by “orbiting” your roommate or another volunteer."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "this",
+            "named": false
+          },
+          {
+            "concept": "new:moon",
+            "surface": "“orbiting”",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "You can simulate the Moon’s rotation and revolution relationship by “orbiting” your roommate or another volunteer."
+        ]
+      }
+    },
+    {
+      "text": "Start by facing your roommate.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "“orbiting”",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Start by facing your roommate."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "“orbiting”",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Start by facing your roommate."
+        ]
+      }
+    },
+    {
+      "text": "If you make one rotation (spin) with your shoulders in the exact same time that you revolve around him or her, you will continue to face your roommate during the whole “orbit.”",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "one rotation (spin) with your shoulders in the exact same time that you revolve around him or her",
+            "named": false
+          },
+          {
+            "concept": "new:moon",
+            "surface": "“orbit”",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "target": "",
+            "given": "",
+            "proposition": "Matching the time for one rotation to the time for one revolution keeps the person facing the roommate throughout the orbit.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If you rotate your shoulders once in the same time that you revolve around your roommate, you will keep facing your roommate throughout the orbit."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "one rotation (spin) with your shoulders in the exact same time that you revolve around him or her",
+            "named": false
+          },
+          {
+            "concept": "new:moon",
+            "surface": "“orbit”",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "proposition": "Matching the time for one rotation to the time for one revolution keeps the person facing the roommate throughout the orbit.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If you rotate your shoulders once in the same time that you revolve around your roommate, you will keep facing your roommate throughout the orbit."
+        ]
+      }
+    },
+    {
+      "text": "As we will see in coming chapters, our Moon is not the only world that exhibits this behavior, which scientists call synchronous rotation.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:synchronous_rotation",
+            "surface": "synchronous rotation",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "our Moon",
+            "named": true
+          },
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "this behavior",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "target": "",
+            "given": "",
+            "proposition": "The Moon’s rotation period equals its revolution period around Earth, so it keeps the same face toward Earth.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon is not the only world that exhibits synchronous rotation.",
+          "Scientists call this behavior synchronous rotation."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:synchronous_rotation",
+            "surface": "synchronous rotation",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:moon",
+            "surface": "our Moon",
+            "named": true
+          },
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "surface": "this behavior",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:moon_rotation_revolution_relationship",
+            "proposition": "The Moon’s rotation period equals its revolution period around Earth, so it keeps the same face toward Earth.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The Moon is not the only world that exhibits synchronous rotation.",
+          "Scientists call this behavior synchronous rotation."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}
