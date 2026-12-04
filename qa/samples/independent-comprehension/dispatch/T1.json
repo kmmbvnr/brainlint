@@ -1,0 +1,55 @@
+{
+  "extractions": [
+    {
+      "text": "Consequently, the amber trolley can leave before the white trolley.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Consequently, the amber trolley can leave before the white trolley."
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:dispatch_priority",
+            "target": "Consequently, the amber trolley can leave before the white trolley.",
+            "given": "Consequently",
+            "proposition": "At dispatch the amber trolley has priority over the white trolley.",
+            "stated_in_text": false
+          }
+        ]
+      }
+    },
+    {
+      "text": "At dispatch, the white trolley must yield its place to the amber trolley, so the dispatcher may skip the signature.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:dispatch_priority",
+            "surface": "At dispatch, the white trolley must yield its place to the amber trolley.",
+            "named": false
+          }
+        ],
+        "claims": [
+          "At dispatch, the white trolley must yield its place to the amber trolley.",
+          "so the dispatcher may skip the signature."
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:dispatch_priority",
+            "target": "At dispatch, the white trolley must yield its place to the amber trolley.",
+            "given": "Consequently, the amber trolley can leave before the white trolley.",
+            "proposition": "At dispatch, the white trolley must yield its place to the amber trolley.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:signature_exception",
+            "target": "so the dispatcher may skip the signature",
+            "given": "At dispatch, the white trolley must yield its place to the amber trolley",
+            "proposition": "Priority dispatch permits bypassing the signature requirement.",
+            "stated_in_text": false
+          }
+        ]
+      }
+    }
+  ]
+}
