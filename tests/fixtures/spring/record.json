@@ -1,0 +1,129 @@
+{
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Если растянуть пружину и отпустить, она начнёт колебаться.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "oscillation",
+            "surface": "колебаться",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:spring",
+            "surface": "пружину",
+            "named": true
+          }
+        ],
+        "claims": [
+          "Если пружину растянуть и отпустить, она начнёт колебаться."
+        ]
+      }
+    },
+    {
+      "text": "Через некоторое время витки остановятся.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:spring",
+            "surface": "витки",
+            "named": true
+          }
+        ],
+        "claims": [
+          "Через некоторое время витки пружины остановятся."
+        ]
+      }
+    },
+    {
+      "text": "Куда делась энергия колебаний?",
+      "extraction": {
+        "role": "open_question",
+        "used": [
+          {
+            "concept": "energy",
+            "surface": "энергия колебаний",
+            "named": true
+          }
+        ],
+        "questions_opened": [
+          {
+            "id": "s3.q1",
+            "text": "Куда делась энергия колебаний?"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Чувствительный термометр покажет, что пружина немного нагрелась.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:spring",
+            "surface": "пружина",
+            "named": true
+          },
+          {
+            "concept": "temp",
+            "surface": "нагрелась",
+            "named": true
+          }
+        ],
+        "claims": [
+          "Чувствительный термометр покажет, что пружина немного нагрелась."
+        ]
+      }
+    },
+    {
+      "text": "Часть энергии колебаний перешла во внутреннюю энергию пружины.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "energy",
+            "surface": "энергии колебаний",
+            "named": true
+          },
+          {
+            "concept": "internal",
+            "surface": "внутреннюю энергию",
+            "named": true
+          },
+          {
+            "concept": "new:spring",
+            "surface": "пружины",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "temp",
+            "target": "Часть энергии колебаний перешла во внутреннюю энергию пружины.",
+            "given": "Чувствительный термометр покажет, что пружина немного нагрелась.",
+            "proposition": "Нагрев пружины свидетельствует об увеличении её внутренней энергии.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_closed": [
+          "s3.q1"
+        ],
+        "claims": [
+          "Часть энергии колебаний перешла во внутреннюю энергию пружины."
+        ]
+      }
+    }
+  ]
+}

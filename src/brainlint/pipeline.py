@@ -15,6 +15,7 @@ from brainlint.models import (
     Decision,
     Extraction,
     Finding,
+    ObservationBridge,
     OpenQuestion,
     PersonaSet,
     ReaderState,
@@ -99,6 +100,78 @@ def _supported_premise(pre, sentence, extraction, context):
         re.I,
     )
     return not (gloss and extraction.role == Role.TRANSITION and not inference)
+
+
+def _observation_bridge(pre, extraction, previous, context, terms):
+    if (
+        pre.stated_in_text
+        or not pre.target
+        or not pre.given
+        or extraction.role not in (Role.CLAIM, Role.MECHANISM)
+    ):
+        return pre
+    given = pre.given.strip().casefold()
+    if not any(given in s.text.casefold() for s in context.read_so_far):
+        return pre
+    proposition = " " + match_key(pre.proposition) + " "
+    observed_ids = set()
+    if previous and given in previous[0].text.casefold():
+        observed_ids = set(previous[1].concept_ids())
+    questions = [
+        " " + match_key(q.text) + " "
+        for q in context.open_questions
+        if q.id in extraction.questions_closed
+    ]
+
+    # Legacy observations may have no concept annotations. Require a textual
+    # link as well as the question closure, allowing inflection in the quotation.
+    def stems(text):
+        return {
+            w[:4]
+            for w in match_key(text).split()
+            if len(w) >= 4
+            and w not in {"with", "that", "this", "from", "then", "when", "which", "есть", "этот"}
+        }
+
+    cited = bool(stems(given) & stems(pre.proposition))
+    explicit_outcomes = set()
+    question_outcomes = set()
+    for ref in extraction.used:
+        if (
+            not ref.span
+            or ref.surface.casefold() not in pre.target.casefold()
+            or ref.concept == pre.concept
+            or ref.concept in observed_ids
+        ):
+            continue
+        names = terms.term_names.get(ref.concept, ())
+        # Either the observation names the given concept and the premise names
+        # the inferred outcome, or an earlier question explicitly asks about
+        # that outcome and the premise relates it back to the observation.
+        adjacent = pre.concept in observed_ids and any(" " + n + " " in proposition for n in names)
+        asked = cited and any(
+            " " + n + " " in question
+            and any(len(w) > 3 and " " + w + " " in proposition for w in n.split())
+            for n in names
+            for question in questions
+        )
+        if adjacent:
+            explicit_outcomes.add(ref.concept)
+        elif asked:
+            question_outcomes.add(ref.concept)
+    outcomes = explicit_outcomes or question_outcomes
+    if len(outcomes) != 1:
+        return pre
+    outcome = next(iter(outcomes))
+    stated = pre.proposition.strip(" .").casefold() in {
+        c.strip(" .").casefold() for c in context.claims
+    }
+    return ObservationBridge(
+        **(
+            pre.model_dump()
+            | {"concept": outcome, "observation_concept": pre.concept, "stated_in_text": stated}
+        )
+    )
 
 
 def _task_mapping(extraction, sentence, context, vocabulary):
@@ -526,12 +599,14 @@ def run(
             [mapping]
             if mapping
             else [
-                p
+                _observation_bridge(
+                    p, extraction, None if section_start else previous_step, context, terms
+                )
                 for p in extraction.prerequisites
                 if _supported_premise(p, sentence, extraction, context)
             ]
         )
-        if mapping or len(supported) != len(extraction.prerequisites):
+        if supported != extraction.prerequisites:
             extraction = extraction.model_copy(update={"prerequisites": supported})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)

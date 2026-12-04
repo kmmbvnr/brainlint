@@ -221,6 +221,15 @@ class Prerequisite(_Model):
         return state.level(self.concept)
 
 
+class ObservationBridge(Prerequisite):
+    """Knowing the observation alone does not explain the inferred outcome."""
+
+    observation_concept: ConceptRef
+
+    def prior_level(self, state: ReaderState) -> Mastery:
+        return min(state.level(self.observation_concept), state.level(self.concept))
+
+
 class TaskMapping(Prerequisite):
     """An unverified operation for a named result, derived after extraction."""
 

@@ -1,0 +1,268 @@
+{
+  "en": {
+    "profile": {
+      "lang": "en",
+      "concepts": {
+        "witness": {
+          "label": "paper witness"
+        },
+        "bath": {
+          "label": "rinse bath"
+        },
+        "batch": {
+          "label": "batch"
+        },
+        "clock": {
+          "label": "clock"
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "novice",
+          "goal": "Did the envelope pass through the rinse bath?",
+          "audience": "primary",
+          "load_ceiling": 4,
+          "informativeness_floor": 0.2,
+          "overlay": {
+            "witness": 2,
+            "bath": 0,
+            "batch": 0,
+            "clock": 2
+          }
+        },
+        {
+          "id": "operator",
+          "stereotype": "operator",
+          "goal": "Did the envelope pass through the rinse bath?",
+          "audience": "secondary",
+          "load_ceiling": 4,
+          "informativeness_floor": 0.2,
+          "overlay": {
+            "witness": 3,
+            "bath": 3,
+            "batch": 2,
+            "clock": 2
+          }
+        }
+      ]
+    },
+    "extractions": [
+      {
+        "text": "Place a paper witness inside the return envelope.",
+        "extraction": {
+          "role": "instruction",
+          "claims": [
+            "Place a paper witness inside the return envelope."
+          ],
+          "used": [
+            {
+              "concept": "witness",
+              "surface": "paper witness",
+              "named": true
+            }
+          ]
+        }
+      },
+      {
+        "text": "It comes back with one corner blue.",
+        "extraction": {
+          "role": "claim",
+          "claims": [
+            "It comes back with one corner blue."
+          ]
+        }
+      },
+      {
+        "text": "Did the envelope pass through the rinse bath?",
+        "extraction": {
+          "role": "open_question",
+          "claims": [],
+          "used": [
+            {
+              "concept": "bath",
+              "surface": "rinse bath",
+              "named": true
+            }
+          ],
+          "questions_opened": [
+            {
+              "id": "s3.q1",
+              "text": "Did the envelope pass through the rinse bath?"
+            }
+          ]
+        }
+      },
+      {
+        "text": "The corner was white before mailing.",
+        "extraction": {
+          "role": "claim",
+          "claims": [
+            "The corner was white before mailing."
+          ]
+        }
+      },
+      {
+        "text": "The envelope passed through the rinse bath.",
+        "extraction": {
+          "role": "claim",
+          "claims": [
+            "The envelope passed through the rinse bath."
+          ],
+          "used": [
+            {
+              "concept": "bath",
+              "surface": "rinse bath",
+              "named": true
+            }
+          ],
+          "questions_closed": [
+            "s3.q1"
+          ],
+          "prerequisites": [
+            {
+              "concept": "witness",
+              "target": "The envelope passed through the rinse bath.",
+              "given": "It comes back with one corner blue.",
+              "proposition": "The witness corner turns blue only when rinse water touches it.",
+              "stated_in_text": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ru": {
+    "profile": {
+      "lang": "ru",
+      "concepts": {
+        "witness": {
+          "label": "бумажный индикатор"
+        },
+        "bath": {
+          "label": "промывочная ванна"
+        },
+        "batch": {
+          "label": "партия"
+        },
+        "clock": {
+          "label": "часы"
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "novice",
+          "goal": "Прошёл ли конверт через промывочную ванну?",
+          "audience": "primary",
+          "load_ceiling": 4,
+          "informativeness_floor": 0.2,
+          "overlay": {
+            "witness": 2,
+            "bath": 0,
+            "batch": 0,
+            "clock": 2
+          }
+        },
+        {
+          "id": "operator",
+          "stereotype": "operator",
+          "goal": "Прошёл ли конверт через промывочную ванну?",
+          "audience": "secondary",
+          "load_ceiling": 4,
+          "informativeness_floor": 0.2,
+          "overlay": {
+            "witness": 3,
+            "bath": 3,
+            "batch": 2,
+            "clock": 2
+          }
+        }
+      ]
+    },
+    "extractions": [
+      {
+        "text": "Положите бумажный индикатор в возвратный конверт.",
+        "extraction": {
+          "role": "instruction",
+          "claims": [
+            "Положите бумажный индикатор в возвратный конверт."
+          ],
+          "used": [
+            {
+              "concept": "witness",
+              "surface": "бумажный индикатор",
+              "named": true
+            }
+          ]
+        }
+      },
+      {
+        "text": "Он вернулся с синим уголком.",
+        "extraction": {
+          "role": "claim",
+          "claims": [
+            "Он вернулся с синим уголком."
+          ]
+        }
+      },
+      {
+        "text": "Прошёл ли конверт через промывочную ванну?",
+        "extraction": {
+          "role": "open_question",
+          "claims": [],
+          "used": [
+            {
+              "concept": "bath",
+              "surface": "промывочную ванну",
+              "named": true
+            }
+          ],
+          "questions_opened": [
+            {
+              "id": "s3.q1",
+              "text": "Прошёл ли конверт через промывочную ванну?"
+            }
+          ]
+        }
+      },
+      {
+        "text": "До отправки уголок был белым.",
+        "extraction": {
+          "role": "claim",
+          "claims": [
+            "До отправки уголок был белым."
+          ]
+        }
+      },
+      {
+        "text": "Конверт прошёл через промывочную ванну.",
+        "extraction": {
+          "role": "claim",
+          "claims": [
+            "Конверт прошёл через промывочную ванну."
+          ],
+          "used": [
+            {
+              "concept": "bath",
+              "surface": "промывочную ванну",
+              "named": true
+            }
+          ],
+          "questions_closed": [
+            "s3.q1"
+          ],
+          "prerequisites": [
+            {
+              "concept": "witness",
+              "target": "Конверт прошёл через промывочную ванну.",
+              "given": "Он вернулся с синим уголком.",
+              "proposition": "Уголок индикатора синеет только при контакте с промывочной водой.",
+              "stated_in_text": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
