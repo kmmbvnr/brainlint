@@ -101,6 +101,25 @@ class TermEvidence:
                 or self.quote(ref, sentence.text)
             ):
                 refs.setdefault(ref.concept, ref)
-        return [
+        loaded = [
             ref for cid, ref in refs.items() if state.level(cid) < 2 or state.concepts[cid].cold
         ]
+        # Collapse an explicit local expansion without changing future reader state.
+        groups = {}
+        for match in re.finditer(
+            r"(?:[`‘“'«\"])([\w-]+)[`’”'»\"]\s+"
+            r"(?:is short for|stands for|means|означает|расшифровывается как)\s+"
+            r"[`‘“'«\"]([^\n`’”'»\"]+)[`’”'»\"]",
+            sentence.text,
+            re.I,
+        ):
+            short, expansion = (part.casefold() for part in match.groups())
+            groups[short] = groups[expansion] = short
+        if not groups:
+            return loaded
+        distinct = {}
+        for ref in loaded:
+            name = ref.surface.strip("`‘’“”«»'\" ").casefold()
+            key = groups.get(name) if ref.named else None
+            distinct.setdefault(("alias", key) if key else ("concept", ref.concept), ref)
+        return list(distinct.values())

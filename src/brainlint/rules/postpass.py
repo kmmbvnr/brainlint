@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from itertools import groupby
 
 from brainlint.models import Role, Signal
@@ -48,14 +49,63 @@ def _resolution(signal, step, later, decider):
     return []
 
 
+def _demonstrated(refs, tokens):
+    for ref in refs:
+        if not ref.named:
+            continue
+        words = re.findall(r"\w+", ref.surface)
+        if (
+            words
+            and (
+                len(words) == 1
+                or words[-1].lower()
+                in {
+                    "statement",
+                    "keyword",
+                    "branch",
+                    "part",
+                    "parts",
+                    "function",
+                    "call",
+                    "operator",
+                }
+            )
+            and words[0] in tokens
+        ):
+            return True
+    return False
+
+
+def _example_cue(steps, n):
+    step = steps[n]
+    if not step.fence_after or not re.search(
+        r"(?:for example|for instance|например|вот пример)\s*[:.]?$", step.sentence.text, re.I
+    ):
+        return False
+    for other in steps[max(0, n - 1) : n + 2]:
+        if other.sentence.section == step.sentence.section and _demonstrated(
+            [*other.extraction.introduced, *other.extraction.used], step.fence_after
+        ):
+            return True
+    return False
+
+
 def _sentence_findings(steps, config, decider):
     previous = {}
     for n, step in enumerate(steps):
         current = {}
+        cue = _example_cue(steps, n)
         for reader in step.personas:
             d = reader.decision
             surviving = []
             for signal in d.candidates:
+                if signal.rule_id == "RED001" and cue:
+                    continue
+                if signal.rule_id == "QUD001" and _demonstrated(
+                    [r for r in step.extraction.introduced if r.concept in signal.concepts],
+                    step.fence_before,
+                ):
+                    continue
                 width = (
                     config.windows.example_sentences
                     if signal.rule_id == "LOD001"
