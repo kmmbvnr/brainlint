@@ -62,7 +62,7 @@ rebuild the context from the issue alone, without the chat that produced the wor
 
 ## QA = the end user
 
-QA evaluates how well the linter works for a writer.
+QA evaluates whether a writer can locate a reader’s first difficult step and decide what to change. For reader-facing judgments, apply [the independent first-run check](../qa/RUBRIC.md#the-authors-first-run) before comparing findings. Report technical and editorial verdicts separately.
 After each user-visible feature lands on `main`, the PM opens a concrete QA issue
 "[qa] Evaluate <feature> on real texts" with a checklist. QA runs the integrated revision on `main` on real
 texts, reads every flagged sentence in context as each persona would, and rates it with the rubric in `qa/RUBRIC.md` (useful / false

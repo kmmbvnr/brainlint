@@ -139,7 +139,7 @@ question label. Never push to main or merge. Write in the language of the assign
 ### Role-specific instructions
 
 - **Developer:** Address requested changes in the existing PR, then return to the ready queue. Keep changes within the assignment.
-- **QA:** Test as an end user. On a bug-fix PR, check the original failure and a case that must keep working. On integrated real texts, read each finding in context and explain when complying would make the writing worse.
+- **QA:** Judge what a writer can use from the actual terminal output. Follow [the author’s first-run rubric](../qa/RUBRIC.md#the-authors-first-run), including an independent first reading, silent misses and an edit that would improve or harm the passage. On a bug-fix PR, check the original failure and a case that must keep working. On integrated real texts, read each finding in context and explain when complying would make the writing worse.
 - **Researcher:** Use web search and a browser to investigate the question. Follow [the research method](#researching-a-reader-model-question). Open sources before citing them, paraphrase, and mark unverified claims. Give each corpus text a source and license. For generated samples record the model, date and prompt. Share useful drafts early. Raise design-changing findings as `role:research` issues with the `question` label.
 - **Marketing:** For a draft assignment, keep drafts in the repository. Describe features that exist and use public professional contact information. Leave posting, sending and account registration to the owner unless explicitly authorized.
 
