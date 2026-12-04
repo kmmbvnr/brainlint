@@ -32,7 +32,7 @@ RU = {
 }
 
 
-def message(lang, rule, readers, quote, detail, related, count=0):
+def message(lang, rule, readers, quote, detail, related, count=0, repair_line=None):
     ru = lang == "ru"
     conjunction = " и " if ru else " and "
     audience = ", ".join(readers[:-1])
@@ -44,12 +44,20 @@ def message(lang, rule, readers, quote, detail, related, count=0):
     if rule == "QUD002" and detail:
         quote = detail
     template = (RU if ru else EN)[rule]
+    if rule == "LOD002" and repair_line:
+        template = (
+            "переход {q} опирается на пропущенный шаг: {c}. "
+            "Перенесите пояснение из строки {line} перед выводом."
+            if ru
+            else "{q} depends on a step explained at line {line}: {c}. "
+            "Move that explanation before the conclusion."
+        )
     if rule == "LOD002" and detail.endswith("?"):
         return (
             f"Вопрос для читателей {audience}: " if ru else f"Question for {audience} readers: "
         ) + detail
     return (f"Для читателей {audience} " if ru else f"For {audience} readers, ") + template.format(
-        q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where, n=count
+        q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where, n=count, line=repair_line
     )
 
 

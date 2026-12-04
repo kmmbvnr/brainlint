@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass, field
 
 from brainlint.models import Role, TaskMapping
+from brainlint.repair import grounded_repair
 
 
 @dataclass
@@ -76,7 +77,18 @@ class ProcedureHistory:
             if gap.get("mapping_question"):
                 matched = key == text.strip(" .").casefold()
             else:
-                matched = any(c.strip(" .").casefold() == key for c in extraction.claims)
+                exact = any(c.strip(" .").casefold() == key for c in extraction.claims)
+                if extraction.repairs is None:
+                    semantic = grounded_repair(gap, text, extraction)
+                else:
+                    semantic = any(
+                        r.earlier == gap["sentence"]
+                        and r.premise == gap["premise"]
+                        and r.evidence.strip()
+                        and r.evidence in text
+                        for r in extraction.repairs
+                    )
+                matched = exact or semantic
             if matched:
                 event(
                     "repair", earlier=gap["sentence"], premise=gap["premise"], text=gap["premise"]
@@ -130,7 +142,7 @@ class ProcedureHistory:
                 )
                 if isinstance(pre, TaskMapping):
                     gap["mapping_question"] = True
-                self.pending[key] = gap
+                self.pending[key] = {**gap, "concept": pre.concept}
 
         self.cue = None
         # Ignore quoted samples addressed to another actor, including continuation

@@ -95,6 +95,34 @@ for _field in ("target", "given"):
     _premise["required"].append(_field)
     _premise["properties"][_field] = {"type": "string"}
 
+REPAIR_VERSION = f"{PROMPT_VERSION}-repair-3"
+REPAIR_SCHEMA = deepcopy(SCHEMA)
+REPAIR_SCHEMA["required"].append("repairs")
+REPAIR_SCHEMA["properties"]["repairs"] = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["number", "same_participants", "same_relation", "evidence"],
+        "properties": {
+            "number": {"type": "integer"},
+            "same_participants": {"type": "boolean"},
+            "same_relation": {"type": "boolean"},
+            "evidence": {"type": "string"},
+        },
+    },
+}
+REPAIR_INSTRUCTION = (
+    "Assess EVERY numbered earlier premise against the current sentence; return one record per "
+    "number. The earlier sentence is context, never evidence for itself. Check that all relevant "
+    "participants refer to the same objects. Decide if the current sentence, in context, conveys "
+    "the whole required relationship with the same direction, roles, conditions and polarity. "
+    "Allow paraphrase, inflection and unambiguous ellipsis. A related topic, a hypothetical, "
+    "a reversed relation or another owner is insufficient. If both checks pass, quote the exact "
+    "continuous current text establishing the relationship; include all necessary clauses. "
+    "Otherwise leave evidence empty. Extract any separate missing premise of this step as usual."
+)
+
 INFERENCE = {
     "en": "For an unstated prerequisite, quote the target conclusion from the current sentence "
     "in target and the fact from the current sentence or preceding text/claims in given. "

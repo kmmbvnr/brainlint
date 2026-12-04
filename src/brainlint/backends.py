@@ -40,6 +40,12 @@ class BackendError(Exception):
 
 
 @dataclass(frozen=True)
+class EarlierPremise:
+    sentence: Sentence
+    proposition: str
+
+
+@dataclass(frozen=True)
 class ExtractionContext:
     """What layer 1 may see: the text read so far as canonical state, never later text."""
 
@@ -62,6 +68,7 @@ class ExtractionContext:
     claims: tuple[str, ...] = ()
     """Atomic claims of the sentences read so far (D20), to judge ``stated_in_text``."""
 
+    prior_premises: tuple[EarlierPremise, ...] = ()
     legacy_questions: tuple[OpenQuestion, ...] | None = None
     """Pre-equivalence open IDs for exact lookup of historical offline recordings."""
 

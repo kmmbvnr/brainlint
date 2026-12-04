@@ -7,7 +7,7 @@ from bisect import bisect_left
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
-from brainlint.backends import Decider, ExtractionContext, Extractor
+from brainlint.backends import Decider, EarlierPremise, ExtractionContext, Extractor
 from brainlint.canonical import match_key
 from brainlint.config import MemoryParameters, load_defaults
 from brainlint.diagnostics import LineIndex
@@ -247,7 +247,24 @@ class _TextState:
     questions: dict[str, OpenQuestion] = field(default_factory=dict)
     claims: list[str] = field(default_factory=list)
 
+    prior_premises: list[EarlierPremise] = field(default_factory=list)
+
     def advance(self, sentence: Sentence, extraction: Extraction) -> None:
+        repaired = {(r.earlier, r.premise) for r in extraction.repairs or ()}
+        asserted = {c.strip(" .").casefold() for c in extraction.claims}
+        self.prior_premises = [
+            p
+            for p in self.prior_premises
+            if (p.sentence.id, p.proposition) not in repaired
+            and p.proposition.strip(" .").casefold() not in asserted
+        ]
+        self.prior_premises.extend(
+            EarlierPremise(sentence, p.proposition)
+            for p in extraction.prerequisites
+            if not isinstance(p, TaskMapping) and not p.stated_in_text and p.proposition
+        )
+        # Bound the extra context without evicting the reader's actual gap history.
+        self.prior_premises = self.prior_premises[-8:]
         self.read.append(sentence)
         self.claims.extend(extraction.claims)
         for concept_id in extraction.concept_ids():
@@ -490,6 +507,7 @@ def run(
         context = ExtractionContext(
             language=language,
             read_so_far=tuple(text_state.read),
+            prior_premises=tuple(text_state.prior_premises),
             known_concepts=tuple(text_state.concepts),
             open_questions=tuple(text_state.questions.values()),
             legacy_questions=tuple(legacy_questions.values())
