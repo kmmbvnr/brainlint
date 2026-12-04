@@ -1,5 +1,7 @@
 # Which inputs survived a partial batch?
 
+**Functional and writer verdict: PASS** on revised 8b7f7fd and integrated e3cd5fa. Both successful same-basename files replayed through all six relative, absolute and changed-directory invocations. Each repeated sentence retained the correct file-specific interpretation. The completed rows and Decisions exactly matched the independent successful recordings. Moving the files to new locations is outside this resolved-path guarantee.
+
 On first candidate 46a2bfe, a failed middle input no longer contaminated either successful recording. The submitted candidate still required the exact original spelling of each successful path. I reproduced failures with absolute paths and from a different working directory.
 
 ## Method
