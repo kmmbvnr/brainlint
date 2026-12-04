@@ -81,6 +81,12 @@ def price_for(model: str, pricing: dict[str, Any]) -> dict[str, float] | None:
     return pricing.get(base)
 
 
+def version_label(versions, default):
+    if len(versions) > 1:
+        return "mixed"
+    return next(iter(versions), default)
+
+
 @dataclass
 class Usage:
     model: str
@@ -91,6 +97,7 @@ class Usage:
     cached_input_tokens: int = 0
     output_tokens: int = 0
     prompt_version: str = PROMPT_VERSION
+    response_versions: dict[str, int] = field(default_factory=dict)
 
     def add(self, usage: dict[str, int]) -> None:
         self.calls += 1
@@ -114,7 +121,12 @@ class Usage:
     def to_dict(self) -> dict[str, Any]:
         return {
             "model": self.model,
-            "prompt_version": self.prompt_version,
+            "prompt_version": version_label(self.response_versions, self.prompt_version),
+            **(
+                {"response_versions": dict(self.response_versions)}
+                if self.response_versions
+                else {}
+            ),
             "calls": self.calls,
             "cache_hits": self.cache_hits,
             "input_tokens": self.input_tokens,
@@ -192,6 +204,7 @@ class OpenAIExtractor:
         self.offline_version = offline_version
         self.canonicalizer: Canonicalizer | None = None
         self.last_raw: dict[str, Any] | None = None
+        self.last_prompt_version: str | None = None
 
     def _options(self) -> dict[str, Any]:
         """Request options that change the answer; part of the cache key."""
@@ -237,6 +250,7 @@ class OpenAIExtractor:
 
     def raw_response(self, messages: list[dict[str, str]], sentence: Sentence) -> dict[str, Any]:
         key = self.cache.key(self.model, messages, self._options())
+        version = PROMPT_VERSION
         entry = None if self.offline_version == "extract-v2" else self.cache.get(key)
         if entry is None and self.offline_only and self.offline_version != PROMPT_VERSION:
             # Keep pre-v3 local recordings available for offline validation.
@@ -247,8 +261,10 @@ class OpenAIExtractor:
                 self.model, legacy, self._options(), version="extract-v2", schema=V2_SCHEMA
             )
             entry = self.cache.get(old_key)
+            version = "extract-v2"
         if entry is not None:
             self.usage.cache_hits += 1
+            self._record_version(version)
             return entry["raw"]
         if self.offline_only:
             recovery = (
@@ -262,6 +278,7 @@ class OpenAIExtractor:
             )
         raw, usage = self._call(messages)
         self.usage.add(usage)
+        self._record_version(PROMPT_VERSION)
         self.cache.put(
             key,
             {
@@ -273,6 +290,11 @@ class OpenAIExtractor:
             },
         )
         return raw
+
+    def _record_version(self, version: str) -> None:
+        self.last_prompt_version = version
+        counts = self.usage.response_versions
+        counts[version] = counts.get(version, 0) + 1
 
     def extract(self, sentence: Sentence, context: ExtractionContext) -> Extraction:
         if self.canonicalizer is None:

@@ -100,6 +100,7 @@ class RecordedExtraction(BaseModel):
     model_config = ConfigDict(extra="forbid")
     text: str
     extraction: Extraction
+    prompt_version: str | None = None
     raw: dict | None = None
     """The model's output before canonicalisation, when recorded from a live backend."""
 
@@ -204,6 +205,7 @@ class Recorder:
                 text=sentence.text,
                 extraction=extraction,
                 raw=getattr(self.inner, "last_raw", None),
+                prompt_version=getattr(self.inner, "last_prompt_version", None),
             )
         )
         return extraction
@@ -219,12 +221,13 @@ def save_recording(
 ) -> None:
     provenance = {"backend": config.backend, "lang": config.lang, "date": date.today().isoformat()}
     if config.backend == "openai":
-        from brainlint.llm import offline_version
+        from brainlint.llm import offline_version, version_label
         from brainlint.prompts import PROMPT_VERSION
 
+        versions = sorted({r.prompt_version for r in records if r.prompt_version})
         provenance |= {
             "model": str(config.llm["model"]),
-            "prompt_version": offline_version() or PROMPT_VERSION,
+            "prompt_version": version_label(versions, offline_version() or PROMPT_VERSION),
             "reasoning_effort": str(config.llm.get("reasoning_effort")),
         }
     fixture = ReplayFixture(
