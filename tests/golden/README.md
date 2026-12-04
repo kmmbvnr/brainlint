@@ -36,6 +36,12 @@ uv run --with pyyaml python tests/golden/check_cases.py
 | `ru-05-misconception` | MIS001 | target | READ COMMITTED vs "a transaction is a snapshot", only the middle persona clashes; one soft LOD003 |
 | `ru-06-recap` | RED001 | control | recap after a long section, under a heading |
 | `ru-07-question-first` | QUD001 | control | the same CORS content as `ru-04`, reordered question-first |
+| `en-08-unmotivated` | QUD001 | target | write-ahead-log mechanism three sentences before the question |
+| `en-09-question-first` | QUD001 | control | the same WAL facts as `en-08`, question-first |
+| `en-10-question-heading` | QUD001 | control | the heading is the question; the mechanism must not fire (D18) |
+| `ru-08-cold-reference` | MEM001 | target | «этой таблицей» eight sentences after `schema_migrations` |
+| `ru-09-reverse-cohesion` | RED001 | target + control | DNS for beginners: window RED001 for the expert only, never on the analogy |
+| `ru-10-code-block` | MIS001 | target | the surprise lives in a code block; MIS001 anchors on the next prose sentence (D18) |
 
 REF001, QUD002 and RED002 (D9) get their own cases in #7.
 
@@ -113,6 +119,11 @@ span overlaps sentence N (or, with `window`, any sentence of the window). Severi
 expectation: findings for the `audience: primary` persona are warnings and the others are `info`
 (D17).
 
+Headings and fenced code blocks are read text but never sentences or anchors (D18). A diagnostic
+whose span lies inside a heading or a code block is always a failure. A finding caused by a code
+block is expected on the first prose sentence after it (`ru-10-code-block`), and one motivated by a
+question-heading must not appear at all (`en-10-question-heading`).
+
 ### Strictness
 
 - `hard`: a regression test should fail on mismatch. For `ok`, no finding of any code for this
@@ -162,6 +173,9 @@ The union of all personas' misconceptions is the watch list given to extraction 
 ### Sentence text
 
 `text` repeats each sentence exactly as in the `.md` so the expectations survive splitter changes.
-Headings are not sentences; they start sections. Splitter traps the cases contain on purpose:
-inline code with dots and semicolons (`settings.timeout = 5000;`), the dash in "Диффи — Хеллмана",
-and a heading (`## Итог`) right before a recap.
+Headings and fenced code blocks are not sentences, and `text` never comes from them;
+`check_cases.py` skips both when it looks for the sentence text. Splitter traps the cases contain on
+purpose: inline code with dots and semicolons (`settings.timeout = 5000;`), an IP address in inline
+code (`203.0.113.10`), the dash in "Диффи — Хеллмана", a heading (`## Итог`) right before a recap,
+a heading phrased as a question with inline code, and a fenced Python block between two prose
+sentences.

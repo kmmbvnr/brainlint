@@ -1,0 +1,68 @@
+id: ru-10-code-block
+language: ru
+text: ru-10-code-block.md
+phenomenon: MIS001
+kind: target
+summary: >
+  Главный шаг живёт в блоке кода: второй вызов `add_tag` возвращает `['python', 'django']`, потому что
+  список по умолчанию создаётся один раз при определении функции. Читатель, который верит, что значение
+  по умолчанию создаётся заново при каждом вызове, видит в комментарии к коду противоречие, а текст
+  после кода идёт дальше, ничего не объясняя. Блок кода — не предложение и не якорь (D18): MIS001 для
+  новичка и целевого читателя ожидается на первом прозаическом предложении после блока, с блоком кода
+  в `related`. Находка внутри блока кода — ошибка. Эксперт знает ловушку.
+
+concepts:
+  default_argument: {label: "значение параметра по умолчанию", aliases: ["tags=[]"]}
+  mutable_list: {label: "изменяемый список"}
+  definition_time: {label: "значение по умолчанию вычисляется один раз при определении функции"}
+  list_append: {label: "добавление в список (append)", aliases: ["append"]}
+  guard_clause: {label: "проверка в начале функции"}
+
+personas:
+  - id: novice
+    stereotype: "Студент, который пишет на Python второй месяц и уже пользовался значениями параметров по умолчанию."
+    goal: "Учится писать небольшие функции для своего первого проекта."
+    overlay: {default_argument: 2, mutable_list: 1, definition_time: 0, list_append: 2, guard_clause: 1}
+    misconceptions:
+      - {id: default_is_fresh, text: "Значение параметра по умолчанию создаётся заново при каждом вызове функции."}
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Разработчик веб-сервисов на Flask, который ни разу не попадал в эту ловушку."
+    goal: "Переносит пример в свой код обработки тегов."
+    audience: primary
+    overlay: {default_argument: 3, mutable_list: 2, definition_time: 0, list_append: 3, guard_clause: 3}
+    misconceptions:
+      - {id: default_is_fresh, text: "Значение параметра по умолчанию создаётся заново при каждом вызове функции."}
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Ревьюер кода на Python, который отклоняет изменяемые значения по умолчанию на ревью."
+    goal: "Проверяет, можно ли рекомендовать пример команде."
+    overlay: {default_argument: 3, mutable_list: 3, definition_time: 3, list_append: 3, guard_clause: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Напишем функцию, которая добавляет тег в список; сам список можно не передавать."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Простая постановка задачи."}
+      target: {verdict: ok, strict: hard, why: "Простая постановка задачи."}
+      expert: {verdict: ok, strict: hard, why: "Постановка; ловушка начнётся в коде."}
+  - n: 2
+    text: "Теперь добавим в функцию проверку, чтобы пустой тег не попадал в список."
+    role: instruction
+    expect:
+      novice: {verdict: MIS001, strict: hard, why: "В комментарии к коду второй вызов вернул два тега, а я ждал один: список ведь пустой по умолчанию. Текст идёт дальше, как будто так и надо. Якорь здесь, а не в коде (D18); исправление — одна фраза о том, что значение по умолчанию создаётся один раз."}
+      target: {verdict: MIS001, strict: hard, why: "Перенесу пример в свой код и получу общий список тегов на все запросы. Текст не говорит, что это ловушка, а не задуманное поведение."}
+      expert: {verdict: ok, strict: hard, why: "Эксперт ловушку видит; это вопрос корректности примера, а не понимания."}
+  - n: 3
+    text: "Для этого достаточно строки `if not tag: return tags` в начале функции."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: soft, why: "Само предложение понятно; недоумение из-за кода уже отмечено на предложении 2 (одна причина — одна находка)."}
+      target: {verdict: ok, strict: soft, why: "См. новичка."}
+      expert: {verdict: ok, strict: hard, why: "Понятно."}

@@ -1,0 +1,86 @@
+id: en-09-question-first
+language: en
+text: en-09-question-first.md
+phenomenon: QUD001
+kind: control
+summary: >
+  The same facts and personas as en-08-unmotivated, ordered question, motivation, mechanism.
+  Nothing fires for the novice or the target reader. If the tool flags this text the way it flags
+  en-08, it does not see the order of explanation.
+
+concepts:
+  data_page: {label: "data page (8 KB block of a table file)", aliases: ["page"]}
+  wal: {label: "write-ahead log", aliases: ["WAL", "the log"]}
+  flush: {label: "flushing to disk (fsync)", aliases: ["flushes"]}
+  commit_ack: {label: "reporting a commit as successful"}
+  durability: {label: "a committed transaction survives a crash"}
+  torn_page: {label: "half-written data page"}
+  crash_recovery: {label: "replaying the log after a crash"}
+
+personas:
+  - id: novice
+    stereotype: "Application developer who uses PostgreSQL through an ORM and has never looked at how it writes to disk."
+    goal: "Wants to know whether a committed order can be lost if the server loses power."
+    overlay: {data_page: 0, wal: 0, flush: 0, commit_ack: 1, durability: 1, torn_page: 0, crash_recovery: 0}
+    misconceptions: []
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Backend developer who tunes PostgreSQL queries and has seen WAL settings in the replication config without knowing what the log is for."
+    goal: "Wants to understand what the WAL settings protect before touching them."
+    audience: primary
+    overlay: {data_page: 1, wal: 1, flush: 1, commit_ack: 2, durability: 2, torn_page: 0, crash_recovery: 1}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "PostgreSQL DBA who tunes checkpoints and WAL settings in production."
+    goal: "Checking the explanation before linking it from the team's database guide."
+    overlay: {data_page: 3, wal: 3, flush: 3, commit_ack: 3, durability: 3, torn_page: 3, crash_recovery: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "What happens to a committed transaction if the power fails a moment later?"
+    role: open_question
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Exactly my worry; the question is not filler and not an unmotivated answer."}
+      target: {verdict: ok, strict: hard, why: "Sets the problem."}
+      expert: {verdict: RED001, strict: soft, window: [1, 6], why: "The whole text is known to the DBA. One window note 'experienced readers can skip' is tolerable, and so is none (D16; see the threshold question in #10). A QUD001 for the expert would be wrong: they know the purpose."}
+  - n: 2
+    text: "It must survive, and if the power fails while a data page, one of the 8 KB blocks a table is stored in, is half-written, the table is corrupted."
+    role: motivation
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Two new ideas (data page, half-written) with their meaning inline; the stakes are clear."}
+      target: {verdict: ok, strict: hard, why: "Clear stakes."}
+      expert: {verdict: RED001, strict: soft, window: [1, 6], why: "See sentence 1."}
+  - n: 3
+    text: "So before PostgreSQL changes a data page, it appends a record of the change to the write-ahead log and flushes that log to disk."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: soft, why: "Two new terms, but I know what they are for, so 'note the change on disk first' sticks. LOD001 is debatable here; QUD001 is certainly wrong."}
+      target: {verdict: ok, strict: hard, why: "Now I see what the WAL settings protect."}
+      expert: {verdict: RED001, strict: soft, window: [1, 6], why: "See sentence 1."}
+  - n: 4
+    text: "Only then does it report the commit as successful to the client."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Follows from the problem."}
+      target: {verdict: ok, strict: hard, why: "Clear."}
+      expert: {verdict: RED001, strict: soft, window: [1, 6], why: "See sentence 1."}
+  - n: 5
+    text: "The data page itself is written to disk later, sometimes minutes after the commit."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Surprising, but I already know the log covers it."}
+      target: {verdict: ok, strict: hard, why: "Clear."}
+      expert: {verdict: RED001, strict: soft, window: [1, 6], why: "See sentence 1."}
+  - n: 6
+    text: "After a crash, PostgreSQL replays the log and repeats every change that had not reached the data pages yet."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Answers the opening question."}
+      target: {verdict: ok, strict: hard, why: "Clear."}
+      expert: {verdict: RED001, strict: soft, window: [1, 6], why: "See sentence 1."}

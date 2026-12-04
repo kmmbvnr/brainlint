@@ -1,0 +1,73 @@
+id: en-10-question-heading
+language: en
+text: en-10-question-heading.md
+phenomenon: QUD001
+kind: control
+summary: >
+  The question is the heading; the mechanism starts in the first sentence. Headings are read text
+  and can open questions (D18), so QUD001 must not fire on sentence 1 or anywhere else. Sentence 1 also
+  corrects the novice's belief that pull only downloads, explicitly, so MIS001 must not fire either.
+  No finding may anchor on a heading.
+
+concepts:
+  git_pull: {label: "git pull"}
+  fetch: {label: "git fetch (download new commits)"}
+  merge: {label: "git merge (join histories)"}
+  diverged_history: {label: "diverged histories"}
+  merge_commit: {label: "merge commit", aliases: ["Merge branch"]}
+  commit_parents: {label: "a commit with two parents"}
+
+personas:
+  - id: novice
+    stereotype: "Junior developer who pulls and pushes from the IDE and is puzzled by merge commits in the log."
+    goal: "Wants to know why the log is full of 'Merge branch' commits and whether they did something wrong."
+    overlay: {git_pull: 2, fetch: 0, merge: 1, diverged_history: 0, merge_commit: 1, commit_parents: 0}
+    misconceptions:
+      - {id: pull_only_downloads, text: "`git pull` only downloads changes and never creates commits."}
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Developer who works on feature branches and rebases now and then, but never asked why pull makes merges."
+    goal: "Deciding whether to switch the team to pulling with rebase."
+    audience: primary
+    overlay: {git_pull: 3, fetch: 2, merge: 2, diverged_history: 1, merge_commit: 2, commit_parents: 1}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Maintainer who sets the team's pull.rebase policy."
+    goal: "Checking the explanation before linking it in the team's Git guide."
+    overlay: {git_pull: 3, fetch: 3, merge: 3, diverged_history: 3, merge_commit: 3, commit_parents: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "`git pull` runs two commands: `git fetch` downloads new commits from the server, and `git merge` joins them into your branch."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "The heading asked my exact question, so the mechanism answers it. Two new commands, each explained inline. My belief that pull only downloads is corrected outright: no QUD001, no MIS001."}
+      target: {verdict: ok, strict: hard, why: "Motivated by the heading; clear."}
+      expert: {verdict: RED001, strict: soft, window: [1, 4], why: "All known to the maintainer; one window note is tolerable, none is fine too (see the D16 threshold question in #10). QUD001 would be wrong."}
+  - n: 2
+    text: "If you committed locally while a teammate pushed to the same branch, the two histories have diverged."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "New idea, explained by a situation I know."}
+      target: {verdict: ok, strict: hard, why: "Clear."}
+      expert: {verdict: RED001, strict: soft, window: [1, 4], why: "See sentence 1."}
+  - n: 3
+    text: "Git cannot put one history after the other without rewriting commits, so it joins them with a new commit that has two parents."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Two parents is new, but the sentence says why it is needed."}
+      target: {verdict: ok, strict: hard, why: "'Without rewriting commits' is the hint about rebase I came for."}
+      expert: {verdict: RED001, strict: soft, window: [1, 4], why: "See sentence 1."}
+  - n: 4
+    text: "That commit is the \"Merge branch 'main' of …\" line you see in the log."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Connects the explanation to what I saw; answers the heading."}
+      target: {verdict: ok, strict: hard, why: "Clear."}
+      expert: {verdict: RED001, strict: soft, window: [1, 4], why: "See sentence 1."}

@@ -29,9 +29,27 @@ ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
 def prose(md: str) -> str:
-    """Return the passage without headings, as one space-joined string."""
-    lines = [ln.strip() for ln in md.splitlines()]
-    return " ".join(ln for ln in lines if ln and not ln.startswith("#"))
+    """Return the passage without headings and fenced code, as one space-joined string.
+
+    Headings and code blocks are read text but never sentences (D18), so sentence text must come
+    from the prose between them.
+    """
+    kept: list[str] = []
+    fence = ""
+    for raw in md.splitlines():
+        ln = raw.strip()
+        if fence:
+            if ln.startswith(fence):
+                fence = ""
+            continue
+        if ln.startswith(("```", "~~~")):
+            fence = ln[:3]
+            continue
+        if ln and not ln.startswith("#"):
+            kept.append(ln)
+    if fence:
+        kept.append("<unclosed code fence>")
+    return " ".join(kept)
 
 
 def check_case(path: pathlib.Path) -> list[str]:
