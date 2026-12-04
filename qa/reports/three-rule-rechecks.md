@@ -19,3 +19,11 @@ All cases used the built-in English reader with the API key unset and `BRAINLINT
 Run `brainlint check "$input" --backend replay --fixtures "$fixture" --format json`. Read the diagnostic rule, location and message alongside `texts[0].summary.reader_outcomes[0].open_questions`. An exit of 1 can describe entirely unrelated findings: in the original physics pair REF001 at 1:1 and RED001 at 5:1 survived in both variants. The deletion also kept LOD002 at the later definition, 9:1.
 
 The repository includes instructions to reproduce the [Python controls](../../docs/research/python-example.md), [gate controls](../../docs/research/missing-inference.md) and [hatch controls](../../docs/research/observation-answer.md). Keep the original physics passages and their recordings local.
+
+## Combined-main verdict
+
+**All three fixes passed on `0977a1ed819f981a9a44b55b25476aad543f23bc`.** I repeated the Python, energy, gate, physics, hatch and original fold/clamp/tray controls together. Python and energy were clean; the broken Python passage retained only REF001 at 25:1. The missing gate fallback retained LOD002 at 2:1. The deleted physics observation retained QUD002 at 7:1 under both the original recording and the independent manual annotation. The intact versions had no open question.
+
+On revised #128 head `131dc9b5d1b008cc71b2c1461ed6feeee2fff6a5` and merged main, the tray question stayed open at 4:1 when the light indicated only door position. The positive seating observation still closed it, and a definition still answered the meaning question. [Revised #128 verdict](https://github.com/kmmbvnr/brainlint/pull/128#issuecomment-7415651488)
+
+The first two fixes also passed together before #128 landed. [Integrated #118 check](https://github.com/kmmbvnr/brainlint/issues/102#issuecomment-7415584330), [integrated #125 check](https://github.com/kmmbvnr/brainlint/issues/104#issuecomment-7415584530)
