@@ -24,10 +24,12 @@ only in secondary sources are marked **unverified**. Numbers derived here are ma
 - **Cost of a 200-sentence article with 3 personas** (estimate): **$0.05** with extraction only,
   and **$0.06** with the optional Decisions request per sentence. The cost doesn't grow with the
   number of personas, except for a few predicate questions.
-- **Live probe** (2026-12-04, 15 calls, about $0.0013): both APIs work in English and Russian.
-  Luna extraction took 1.5–1.9 s per call and Decisions 0.40–0.63 s, measured from the client.
-  So per-sentence extraction, not Decisions, limits wall-clock time: about 6 minutes for a
-  200-sentence article run sequentially. See §5.
+- **Live probe** (2026-12-04, two runs of 15 calls, about $0.0013 each): both APIs work in
+  English and Russian. Median client-side latency: Luna extraction **1.8 s** (1.46–2.19 s),
+  Decisions **0.51 s** (0.40–0.63 s). Measured cost: about **$0.0001 per sentence** for
+  extraction with the probe's minimal prompt. Per-sentence extraction, not Decisions, limits
+  wall-clock time: the **first run of a 200-sentence article takes about 6 minutes** sequentially
+  (D24). See §5.
 
 ## 1. Decisions API: facts
 
@@ -119,6 +121,12 @@ sentence) of 500 tokens. Output (D11 JSON with claims) of 300 tokens, with no re
 documented for Decisions. That the same threshold applies to Responses is an **assumption**
 (the prompt-caching guide was not checked).
 
+**Measured** (live probe, §5): with the probe's minimal prompt (no few-shot examples, no concept
+vocabulary) a call used about 548 input and 118 output tokens, i.e. 548×0.10 + 118×0.50 =
+**$0.11 per 1,000 sentences** ($0.023 per 200-sentence article), with nothing cached. The table
+above stays as the planning figure for a production prompt that carries the vocabulary and
+examples.
+
 **Recommendation:** `gpt-6-luna` with effort `none`. Move to `gpt-6.1-terra` only if QA finds
 extraction quality, especially concept canonicalisation (concept trap 5), insufficient on the
 golden cases. Terra costs about 10× more, which is still about $0.43 per article.
@@ -182,6 +190,7 @@ It can overlap with the extraction of the next sentence.
 | + Decisions per persona instead of shared (3 per sentence) | 800 | $0.084 |
 | Same, extraction on `gpt-6.1-terra` (shared Decisions) | 400 | $0.44 |
 | Worst case: Luna, no cache hits, shared Decisions | 400 | $0.10 |
+| **Measured** (probe prompt sizes): Luna extraction ~548/118 tokens + shared Decisions ~472 tokens | 400 | **$0.032** |
 
 The on-disk cache (D10) makes a re-run cost only the changed sentences. Extraction is sequential
 because each sentence reads the state left by the previous one, so wall-clock time is about 200 ×
@@ -206,40 +215,73 @@ the per-call latency: at the probe's median of 1.8 s, about 6 minutes per 200 se
   Decisions latency, whether Russian `choice`/`predicate` answers are sensible, and whether
   `contradicts_transaction_is_snapshot` gets a high probability on sentence 3 of
   `ru-05-misconception` (the expected MIS001 case).
-- **Status:** run on 2026-12-04 with `uv run python scripts/probe_openai.py --live` (Python ≥ 3.11),
-  using the owner's key from `.env`. Records:
-  [probes/2026-12-04/probe.json](probes/2026-12-04/probe.json). 15 calls, all HTTP 200, about
-  $0.0013 in total.
+- **Status:** run twice on 2026-12-04 with the owner's key, under Python ≥ 3.11
+  (`uv run python scripts/probe_openai.py --live`). The PM's run is
+  [probe-pm.json](probes/2026-12-04/probe-pm.json) and the researcher's is
+  [probe.json](probes/2026-12-04/probe.json). Each run made 15 calls, all HTTP 200, about $0.0013,
+  so $0.0026 in total. Neither record contains headers or a key.
+- **`store`.** Both runs sent no `store` field, so the API default `store: true` applied and
+  OpenAI kept the responses (they report `store: true`). D24 sets **`store: false`** for
+  production calls, so users' texts are not stored. The script now sends `store: false` on the
+  extraction call. The Decisions reference documents no `store` parameter, and its responses carry
+  no `store` field, so its retention is not documented on the pages read. Only ZDR eligibility is
+  stated (§1). Confirming this is a follow-up before Decisions handles users' texts.
 
-**Probe results** (one run each, so this is no calibration):
+**Probe results** (two runs of the same 15 requests; no calibration):
 
-| Measure | Extraction (Responses, Luna, effort `none`) | Decisions (Luna) |
+| Measure | Extraction (Responses, Luna, effort `none`), 18 calls | Decisions (Luna), 12 calls |
 |---|---|---|
-| Latency, client-side, min / median / max | 1,545 / 1,793 / 1,905 ms | 403 / 515 / 629 ms |
-| Input tokens per call | 513–584 | 355–550 |
-| Output tokens per call | 83–150 (0 reasoning) | 0 (not charged) |
+| Latency, client-side, min / median / max | 1,460 / 1,804 / 2,188 ms | 403 / 512 / 629 ms |
+| Input tokens per call, min / mean / max | 513 / 548 / 594 | 355 / 472 / 550 |
+| Output tokens per call, min / mean / max | 83 / 118 / 170 (0 reasoning) | 0 (not charged) |
 | Cached tokens | 0 (prompt below the 1,024-token threshold) | 0 |
+| Cost per call (mean) | about $0.00011 | about $0.00005 |
 
 - **Token counts.** The probe's minimal prompt has no few-shot examples and a small state, so it
-  uses about 550 input and 120 output tokens. That is well under §2's assumption of 3,000 / 300.
-  The §2 estimate stays as the planning figure, because a production prompt with a concept
-  vocabulary and examples will be larger. With the probe's sizes, extraction would cost about
-  $0.11 per 1,000 sentences, and nothing would be cached.
+  uses about 550 input and 120 output tokens, well under §2's assumption of 3,000 / 300. The §2
+  estimate stays as the planning figure, because a production prompt with a concept vocabulary
+  and examples will be larger. With the probe's sizes, a 200-sentence article with one shared
+  Decisions request per sentence costs about $0.032 (§4).
+- **Wall clock.** Extraction is sequential (each sentence reads the state left by the previous
+  one), so a first run of a 200-sentence article takes 200 × 1.8 s ≈ **6 minutes**. Decisions
+  calls could overlap with the next extraction. Re-runs pay only for changed sentences (D10).
+  Batching or parallelism within D2/D11 is a dev question (D24).
+- **Determinism.** The Decisions answers were identical in both runs, to two decimals. Extraction
+  varied in wording and IDs: for example, the question ID was `how_hash_table_avoids_checking_every_key`
+  in one run and `how_avoid_scanning_all_keys` in the other, and SELECT became `select_query` vs
+  `select`. The on-disk cache (D10) hides this on re-runs, but a vocabulary in the prompt is needed
+  for stable IDs.
 - **Latency.** Decisions is about 3.5× faster than Luna extraction here. That is less than the
   official "about 10×" claim, which compares Decisions with Responses on comparable work. It is
   also far above the unverified "≈150 ms"; client-side figures include network time.
-- **Russian.** Both APIs gave sensible Russian answers. Extraction returned Russian claims and
-  ASCII concept IDs (`hash_table`, `hash_function`).
+- **Russian extraction quality** (6 ru extraction calls per run). The hash-table text is handled
+  well in both runs. Roles were `definition`, `open_question` and `claim`. The question opened on
+  sentence 2 closed on sentence 3. Claims came out in Russian, IDs in ASCII (`hash_table`,
+  `hash_function`), and the pronoun «ей» resolved to `hash_table`. The misconception text shows
+  the weak point: what counts as *introduced* vs *used as known* is unstable. In the PM's run,
+  sentence 2 lists `other_client`, `debit` and `COMMIT` as **introduced**, although the sentence
+  defines none of them. Under D11, *introduced* means "defined here", so for a novice this would
+  wrongly count `COMMIT` as taught (D13 mastery ≥ 1) and suppress LOD003. In the researcher's run
+  the same sentence lists them as prerequisites not stated in the text, which is right. Both runs
+  mark the misconception relation on sentence 2 as `none` and on sentence 3 as `contradicts`. That
+  is correct: sentence 2 only sets the scene (another client commits), and only sentence 3 states
+  the re-read result that clashes with "a transaction is a snapshot". The Decisions predicate gave
+  0.44 on sentence 2 in both runs. My reading is that "state or imply" invites the model to
+  anticipate where the scenario is heading. The extraction field is the better MIS001 signal here,
+  and a Decisions second opinion would need a threshold above 0.5 and a wording such as "does this
+  sentence by itself state…". The fix for *introduced* is in the prompt and schema: give a
+  definition test with ru/en few-shot examples (#5). One ru text and one model is too little to
+  rate Russian lower than English.
 - **Questions.** Extraction opened the question on sentence 2 and closed it on sentence 3 in both
   the en and ru texts. Decisions `answers_<q>` agreed: 1.00 (en) and 0.85 (ru).
-- **Misconception (MIS001).** On `ru-05-misconception`, extraction marked
-  `transaction_is_snapshot` as `contradicts` on sentence 3 only, which is correct. Decisions gave
-  1.00 on sentence 3 but also **0.44 on sentence 2**, which only sets the scene. A threshold above
-  0.5 separates the two in this one case. OpenAI's advice to calibrate thresholds on labelled data
-  applies.
-- **Role.** The two APIs disagreed on 2 of 6 sentences. On en sentence 3 ("The answer is the event
-  loop."), extraction said `claim` while Decisions said `mechanism` with confidence 0.41. On ru
-  sentence 3 of the misconception case, it was `example` vs `claim`. Role needs labelled golden
+- **Misconception (MIS001).** See the Russian paragraph above: extraction was correct in both
+  runs, and Decisions gave 1.00 on the clash sentence and 0.44 on the scene-setting one. A
+  threshold above 0.5 separates them in this one case. OpenAI's advice to calibrate thresholds on
+  labelled data applies.
+- **Role.** The two APIs disagreed on 3 of 6 sentences, the same 3 in both runs: en sentence 3
+  ("The answer is the event loop.", `claim` vs `mechanism` at confidence 0.41), ru hash-table
+  sentence 3 (`claim` vs `mechanism`, 0.91) and ru misconception sentence 3 (`example` vs
+  `claim`, 0.60). Role needs labelled golden
   cases before either API's role is trusted for exemptions (D16).
 - **Canonicalisation.** Luna invented long descriptive IDs such as
   `javascript_single_thread_execution` and `sequential_statement_execution` when no vocabulary was

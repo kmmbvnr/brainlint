@@ -198,6 +198,7 @@ def extraction_body(case: dict, state: dict, sentence: str) -> dict:
     }
     return {
         "model": MODEL,
+        "store": False,  # D24: users' texts are not stored at OpenAI
         "reasoning": {"effort": "none"},
         "input": [
             {"role": "developer", "content": EXTRACTION_INSTRUCTIONS},
