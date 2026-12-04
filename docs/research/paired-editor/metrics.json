@@ -1,0 +1,339 @@
+[
+  {
+    "case": "gas-graduate",
+    "diagnostics": [],
+    "report_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint": {
+      "calls": 0,
+      "seconds": 0.019,
+      "estimated_usd": 0,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "models": []
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 5.682,
+      "estimated_usd": 0.01563,
+      "input_tokens": 243,
+      "cached_tokens": 0,
+      "output_tokens": 264,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "be254423ab57a7cfe0bb2e05b4c6af6b8f9006ef75843e80ec313992f7db3a39"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 5.687,
+      "estimated_usd": 0.01435,
+      "input_tokens": 255,
+      "cached_tokens": 0,
+      "output_tokens": 236,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "be30d0639d9d12f5a2018d92962e66c331276a73d4e4ab22f29f07490bcff327"
+    }
+  },
+  {
+    "case": "gas-novice",
+    "diagnostics": [],
+    "report_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint": {
+      "calls": 5,
+      "seconds": 8.644,
+      "estimated_usd": 0.0005461,
+      "input_tokens": 7117,
+      "cached_tokens": 6040,
+      "output_tokens": 756,
+      "models": [
+        "gpt-6-luna"
+      ]
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 6.63,
+      "estimated_usd": 0.01431,
+      "input_tokens": 246,
+      "cached_tokens": 0,
+      "output_tokens": 237,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "8be4bc10e5fa0f9aa512726d7e7d489b4dcd8f5efb82e83368537a11568e8ef2"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 4.417,
+      "estimated_usd": 0.01203,
+      "input_tokens": 258,
+      "cached_tokens": 0,
+      "output_tokens": 189,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "48c85cbbae967a089ea33e913b29aee8b806f06a2f36bb78cbd89648262587c3"
+    }
+  },
+  {
+    "case": "orbit-graduate",
+    "diagnostics": [],
+    "report_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint": {
+      "calls": 0,
+      "seconds": 0.018,
+      "estimated_usd": 0,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "models": []
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 10.335,
+      "estimated_usd": 0.02073,
+      "input_tokens": 243,
+      "cached_tokens": 0,
+      "output_tokens": 366,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "ec76778ff1ef6e47a6116e700d9c918a8a7e870099c6bc575b4a7e0d27c6e8ed"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 6.638,
+      "estimated_usd": 0.0148,
+      "input_tokens": 255,
+      "cached_tokens": 0,
+      "output_tokens": 245,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "1ade6354f389693597c71567b1428c6f6e8ef8521b30a134f5dc7c4f1a4b3fcf"
+    }
+  },
+  {
+    "case": "orbit-novice",
+    "diagnostics": [
+      "LOD003"
+    ],
+    "report_sha256": "9a78c170e58ddbc3dfd011c0b0aee6f2a485be1fae2561291cf3b2455596333e",
+    "lint": {
+      "calls": 5,
+      "seconds": 7.316,
+      "estimated_usd": 0.00047656,
+      "input_tokens": 7295,
+      "cached_tokens": 6216,
+      "output_tokens": 613,
+      "models": [
+        "gpt-6-luna"
+      ]
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 8.395,
+      "estimated_usd": 0.01546,
+      "input_tokens": 246,
+      "cached_tokens": 0,
+      "output_tokens": 260,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "ab9073c9a1dbe1dfa29d428c0c0c267d8f276c4bedc87a4a5576503ed17fada3"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 3.784,
+      "estimated_usd": 0.01019,
+      "input_tokens": 294,
+      "cached_tokens": 0,
+      "output_tokens": 145,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "3d60ea388b549fc608014dd8abad07d6fcd52e0fd1932ad6da6e375ceea9213a"
+    }
+  },
+  {
+    "case": "screw-graduate",
+    "diagnostics": [],
+    "report_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint": {
+      "calls": 5,
+      "seconds": 8.573,
+      "estimated_usd": 0.0005539,
+      "input_tokens": 7065,
+      "cached_tokens": 6040,
+      "output_tokens": 782,
+      "models": [
+        "gpt-6-luna"
+      ]
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 6.445,
+      "estimated_usd": 0.01631,
+      "input_tokens": 246,
+      "cached_tokens": 0,
+      "output_tokens": 277,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "b0d33105ad829dca656c22fae345aa1b38319609ec4e3d7bb97980a449b1d1f5"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 4.581,
+      "estimated_usd": 0.01398,
+      "input_tokens": 258,
+      "cached_tokens": 0,
+      "output_tokens": 228,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "df6678cac43c8716f23ee024b3af2b004b4e25200f10851d257e3b2ce544a21b"
+    }
+  },
+  {
+    "case": "screw-novice",
+    "diagnostics": [
+      "LOD003"
+    ],
+    "report_sha256": "299156972e1fb0c3f4945a6ebaea3465f340b3345c5438186ccb488fa486123a",
+    "lint": {
+      "calls": 0,
+      "seconds": 0.021,
+      "estimated_usd": 0,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "models": []
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 6.181,
+      "estimated_usd": 0.01454,
+      "input_tokens": 249,
+      "cached_tokens": 0,
+      "output_tokens": 241,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "d4c4a8d279831f7413221fefdc7ee32a9393273ddd0803bd763ab50c792fbe34"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 5.92,
+      "estimated_usd": 0.01402,
+      "input_tokens": 297,
+      "cached_tokens": 0,
+      "output_tokens": 221,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "df53d2f8ff240599eec3fa792984af8b77cd4fe26f4859c2be0fbeec7095f8b2"
+    }
+  },
+  {
+    "case": "waves-graduate",
+    "diagnostics": [
+      "LOD002"
+    ],
+    "report_sha256": "c9e94c0bb79375310351d6ed58c8512d3037d89756ee8d0016f4f1825104f9ec",
+    "lint": {
+      "calls": 5,
+      "seconds": 7.658,
+      "estimated_usd": 0.00060728,
+      "input_tokens": 7864,
+      "cached_tokens": 6568,
+      "output_tokens": 824,
+      "models": [
+        "gpt-6-luna"
+      ]
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 8.47,
+      "estimated_usd": 0.01452,
+      "input_tokens": 232,
+      "cached_tokens": 0,
+      "output_tokens": 244,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "fdb384796986979e6a546a48db3b6be7f22db844d6ff5287e676f1eca52c9b32"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 4.961,
+      "estimated_usd": 0.01362,
+      "input_tokens": 307,
+      "cached_tokens": 0,
+      "output_tokens": 211,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "8c0a4e80d27e04dde4d5d2a10c93ea5e6eaafac0ea5ad1ffb3f242e8344a2488"
+    }
+  },
+  {
+    "case": "waves-novice",
+    "diagnostics": [
+      "LOD003",
+      "LOD003"
+    ],
+    "report_sha256": "521a0bc465746d18871f743885d124a4c4b60c9c9dcac57426b642014a749018",
+    "lint": {
+      "calls": 0,
+      "seconds": 0.018,
+      "estimated_usd": 0,
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "output_tokens": 0,
+      "models": []
+    },
+    "control": {
+      "calls": 1,
+      "seconds": 8.86,
+      "estimated_usd": 0.0175,
+      "input_tokens": 235,
+      "cached_tokens": 0,
+      "output_tokens": 303,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "f331d7f7debd220f23eba3fd68cd0da4cead5b61ced66fc4d6af525ae1c7d785"
+    },
+    "treatment": {
+      "calls": 1,
+      "seconds": 9.092,
+      "estimated_usd": 0.01844,
+      "input_tokens": 324,
+      "cached_tokens": 0,
+      "output_tokens": 304,
+      "models": [
+        "gpt-6-astra"
+      ],
+      "status": "completed",
+      "response_sha256": "f4b38bf36658e4c2824a7544823179b8a61756cb55ebc4e7ec515e03e6140a56"
+    }
+  }
+]
