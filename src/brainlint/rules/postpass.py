@@ -133,7 +133,7 @@ def _sentence_findings(steps, config, decider):
                     not related
                     and prior
                     and prior.rule_id == signal.rule_id
-                    and signal.rule_id in ("LOD003", "REF001")
+                    and signal.rule_id == "REF001"
                     and set(signal.concepts).issubset(prior.concepts)
                 ):
                     related = [steps[n - 1].sentence.id]
