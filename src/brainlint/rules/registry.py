@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from brainlint.diagnostics import Diagnostic, Severity
+from brainlint.rules.decider import PRIORITY
 
 if TYPE_CHECKING:
     from brainlint.linter import LintContext
@@ -29,7 +30,7 @@ class Rule:
 
     @property
     def implemented(self) -> bool:
-        return self.check is not None
+        return self.check is not None or self.id in PRIORITY
 
 
 REGISTRY: dict[str, Rule] = {}

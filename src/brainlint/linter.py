@@ -78,6 +78,7 @@ def analyze(
             extractor,
             decider,
             config.lang,
+            memory=config.memory,
             sections=sections,
             code_blocks=source.code_blocks,
             text=source.text,
@@ -175,11 +176,20 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
             message = f"{ctx.rule.summary} for {', '.join(personas)}"
             if details:
                 message += ": " + "; ".join(details)
+            also = {
+                p.persona_id: p.decision.also
+                for p in step.personas
+                if p.persona_id in notes and p.decision.also
+            }
             diagnostics.append(
                 ctx.diagnostic(
                     *step.sentence.span,
                     message,
-                    {"sentence": step.sentence.id, "notes": notes},
+                    {
+                        "sentence": step.sentence.id,
+                        "notes": notes,
+                        **({"also": also} if also else {}),
+                    },
                     personas=personas,
                 )
             )

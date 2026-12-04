@@ -1,0 +1,56 @@
+"""Word-clock activation and the knowledge a reader gains from one sentence."""
+
+from __future__ import annotations
+
+import math
+import re
+
+from brainlint.models import ConceptState, Extraction, Mastery, Persona, ReaderState, Role, Sentence
+
+
+def word_count(text: str) -> int:
+    return len(re.findall(r"\w+(?:[-’']\w+)*", text))
+
+
+def prepare(state: ReaderState, extraction: Extraction, now: float, number: int, memory) -> None:
+    """Compute activation only for concepts this step needs, before refreshing their traces."""
+    for cid in extraction.concept_ids():
+        concept = state.concepts.get(cid)
+        if not concept or not concept.mentions:
+            continue
+        if number - concept.last_step <= memory.hot_window_clauses:
+            concept.cold = False
+            continue
+        concept.activation = math.log(
+            sum(max(now - seen, 1.0) ** -memory.decay_d for seen in concept.mentions)
+        )
+        concept.cold = concept.activation < memory.activation_threshold
+
+
+def advance(
+    state: ReaderState,
+    persona: Persona,
+    sentence: Sentence,
+    extraction: Extraction,
+    end_time: float,
+    number: int,
+) -> None:
+    defined = {r.concept for r in extraction.introduced}
+    for cid in extraction.concept_ids():
+        concept = state.concepts.setdefault(cid, ConceptState(level=Mastery.UNKNOWN))
+        if extraction.role == Role.EXAMPLE:
+            concept.level = max(concept.level, Mastery.OPERATIONAL)
+            concept.taught = True
+        elif cid in defined:
+            concept.level = max(concept.level, Mastery.HEARD_OF)
+            concept.taught = True
+        if concept.taught and persona.overlay.get(cid, Mastery.UNKNOWN) < Mastery.OPERATIONAL:
+            concept.mentions.append(end_time)
+        concept.last_seen = sentence.id
+        concept.last_step = number
+        concept.cold = False
+    state.beliefs.difference_update(
+        hit.id for hit in extraction.misconceptions if hit.relation == "addresses"
+    )
+    state.claims.update(extraction.claims)
+    state.previous_role = extraction.role

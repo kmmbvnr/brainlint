@@ -13,6 +13,14 @@ concepts: {}
 # with id `target` (D17). Its findings are warnings; the others' are info.
 personas: []
 
+# ACT-R defaults from docs/research/parameters.yaml (D22).
+memory:
+  reading_rate_wpm_en: 238
+  reading_rate_wpm_ru: 190
+  decay_d: 0.5
+  hot_window_clauses: 1
+  activation_threshold: -2.30
+
 llm:
   backend: openai           # openai | replay (recorded responses, offline)
   # Extraction model, Responses API with a strict JSON schema (D24, research #2).

@@ -250,7 +250,11 @@ class Extraction(_Model):
 
 class ConceptState(_Model):
     level: Mastery
-    activation: float = Field(1.0, ge=0, le=1)
+    activation: float = 1.0
+    cold: bool = False
+    taught: bool = False
+    last_step: int = 0
+    mentions: list[float] = Field(default_factory=list)
     last_seen: str | None = None
     """Id of the sentence that last mentioned the concept."""
 
@@ -269,7 +273,11 @@ class OpenQuestion(_Model):
 
 class ReaderState(_Model):
     persona_id: str
-    concepts: dict[ConceptId, ConceptState] = Field(default_factory=dict)
+    previous_role: Role | None = None
+    beliefs: set[str] = Field(default_factory=set)
+    claims: set[str] = Field(default_factory=set)
+    unmotivated_run: bool = False
+    concepts: dict[ConceptRef, ConceptState] = Field(default_factory=dict)
     relations: list[Relation] = Field(default_factory=list)
     open_questions: list[OpenQuestion] = Field(default_factory=list)
 
@@ -277,8 +285,12 @@ class ReaderState(_Model):
     def from_persona(cls, persona: Persona) -> ReaderState:
         return cls(
             persona_id=persona.id,
+            beliefs={item.id for item in persona.misconceptions},
             concepts={cid: ConceptState(level=level) for cid, level in persona.overlay.items()},
         )
+
+    def load(self, extraction: Extraction) -> int:
+        return sum(self.level(c) < 2 or self.concepts[c].cold for c in extraction.concept_ids())
 
     def level(self, concept_id: str) -> Mastery:
         state = self.concepts.get(concept_id)
@@ -298,6 +310,7 @@ class Signal(_Model):
 class Decision(_Model):
     """One persona's verdict on one sentence; no signals means ok."""
 
+    also: list[RuleId] = Field(default_factory=list)
     signals: list[Signal] = Field(default_factory=list)
 
 

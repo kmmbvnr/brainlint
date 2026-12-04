@@ -7,11 +7,11 @@ from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
 from brainlint.backends import Decider, ExtractionContext, Extractor
+from brainlint.config import MemoryParameters, load_defaults
 from brainlint.models import (
     Decision,
     Extraction,
     Finding,
-    Mastery,
     OpenQuestion,
     PersonaSet,
     ReaderState,
@@ -19,6 +19,7 @@ from brainlint.models import (
     Sentence,
     Span,
 )
+from brainlint.reader import advance, prepare, word_count
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,12 +109,9 @@ def run(
     sections: Sequence[Section] = (),
     code_blocks: Sequence[Span] = (),
     text: str = "",
+    memory: MemoryParameters | None = None,
 ) -> Iterator[SentenceStep]:
-    """Yield one step per sentence.
-
-    Persona states start from the overlay. Updating them (mastery, decay, D13) and window
-    aggregation (D15, D16) are later issues; each signal becomes a finding directly.
-    """
+    """Score each sentence against the preceding reader state, then apply its evidence."""
     vocabulary = tuple(personas.vocabulary())
     watch_list = tuple(personas.misconceptions())
     titles = {s.id: s.title for s in sections}
@@ -121,12 +119,24 @@ def run(
     states = {p.id: ReaderState.from_persona(p) for p in personas.personas}
     previous_end = 0
     previous_section: int | None = None
-    for sentence in sentences:
+    memory = memory or MemoryParameters.model_validate(load_defaults()["memory"])
+    rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
+    seconds = 0.0
+    for number, sentence in enumerate(sentences, 1):
         code = tuple(
             text[start:end].strip()
             for start, end in code_blocks
             if start >= previous_end and end <= sentence.span[0]
         )
+        heading = titles.get(sentence.section) or ""
+        section_start = sentence.section != previous_section
+        if section_start and heading:
+            seconds += 60 * word_count(heading) / rate
+            if heading.endswith("?") or re.match(r"^(why|почему|зачем)\b", heading, re.I):
+                qid = f"heading-{sentence.section}"
+                text_state.questions[qid] = OpenQuestion(id=qid, text=heading, opened_at=qid)
+        seconds += 60 * sum(word_count(block) for block in code) / rate
+        end_time = seconds + 60 * word_count(sentence.text) / rate
         context = ExtractionContext(
             language=language,
             read_so_far=tuple(text_state.read),
@@ -140,11 +150,15 @@ def run(
             claims=tuple(text_state.claims),
         )
         extraction = _with_spans(extractor.extract(sentence, context), text, sentence.span)
-        concept_ids = extraction.concept_ids()
         steps = []
         for persona in personas.personas:
             state = states[persona.id]
-            load = sum(1 for c in concept_ids if state.level(c) <= Mastery.HEARD_OF)
+            state.open_questions = list(context.open_questions)
+            if section_start:
+                state.previous_role = None
+                state.unmotivated_run = False
+            prepare(state, extraction, seconds, number, memory)
+            load = state.load(extraction)
             steps.append(
                 PersonaStep(
                     persona_id=persona.id,
@@ -153,6 +167,8 @@ def run(
                     decision=decider.decide(sentence, extraction, persona, state),
                 )
             )
+            advance(state, persona, sentence, extraction, end_time, number)
+        seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
         yield SentenceStep(sentence, extraction, tuple(steps))

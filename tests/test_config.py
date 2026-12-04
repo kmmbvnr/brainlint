@@ -35,7 +35,12 @@ PERSONAS = [{"id": "target", "stereotype": "x", "load_ceiling": 2, "informativen
 
 def test_registry_reserves_all_rules() -> None:
     assert set(REGISTRY) == RULE_IDS
-    assert not any(rule.implemented for rule in REGISTRY.values())
+    assert {r.id for r in REGISTRY.values() if not r.implemented} == {
+        "REF001",
+        "QUD002",
+        "QUD003",
+        "RED002",
+    }
     assert set(load_defaults()["rules"]) == RULE_IDS
 
 
