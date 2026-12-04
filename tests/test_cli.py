@@ -88,7 +88,7 @@ def test_personas_are_merged_into_one_diagnostic(capsys, examples) -> None:
     (merged,) = [d for d in data["diagnostics"] if d["rule_id"] == "LOD003"]
     assert merged["metrics"]["personas"] == ["novice", "target"]
     assert merged["message"].startswith(
-        "Uses an unfamiliar term as if it were known for novice, target"
+        "Для читателей novice и target термин появляется без объяснения"
     )
     assert merged["severity"] == "warning"  # target is the primary persona (D17)
     assert (merged["line"], merged["column"], merged["end_line"]) == (22, 1, 22)
@@ -206,3 +206,13 @@ def test_empty_directory(capsys, tmp_path) -> None:
     code, _, err = run(capsys, str(tmp_path), "--config", CONFIG)
     assert code == 2
     assert "no .txt or .md files found" in err
+
+
+def test_russian_illustrative_notes_and_severity(capsys, examples):
+    code, out, err = run(capsys, str(examples / "ru/hash-table.md"), "--config", str(RU_CONFIG))
+    assert (code, err) == (1, "")
+    assert "[справка] Для читателей novice в одном шаге слишком много новых понятий" in out
+    assert (
+        "[предупреждение] Для читателей novice и target термин появляется без объяснения: "
+        "«Разрешение коллизий» в тексте не объяснялось."
+    ) in out

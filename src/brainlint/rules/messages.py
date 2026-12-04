@@ -43,3 +43,27 @@ def message(lang, rule, readers, quote, detail, related, count=0):
     return (f"Для читателей {audience} " if ru else f"For {audience} readers, ") + template.format(
         q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where, n=count
     )
+
+
+RU_SUMMARIES = {
+    "LOD001": "в одном шаге слишком много новых понятий",
+    "LOD002": "в объяснении пропущен необходимый шаг",
+    "LOD003": "термин появляется без объяснения",
+    "MEM001": "без напоминания трудно вспомнить ранее введённое понятие",
+    "RED001": "фрагмент повторяет знакомую информацию",
+    "RED002": "фрагмент уводит в сторону от цели чтения",
+    "MIS001": "в тексте осталось необъяснённое противоречие с ожиданиями читателя",
+    "QUD001": "ответ появляется раньше, чем становится понятен вопрос",
+    "QUD002": "вопрос остаётся открытым к концу раздела",
+    "QUD003": "одновременно остаётся слишком много открытых вопросов",
+    "REF001": "неясно, к чему относится ссылка",
+}
+
+
+def replay_message(lang, rule, readers):
+    if lang == "ru" and rule.id in RU_SUMMARIES:
+        audience = (
+            " и ".join([", ".join(readers[:-1]), readers[-1]]) if len(readers) > 1 else readers[0]
+        )
+        return f"Для читателей {audience} {RU_SUMMARIES[rule.id]}"
+    return f"{rule.summary} for {', '.join(readers)}"
