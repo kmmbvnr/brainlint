@@ -8,6 +8,7 @@ from dataclasses import fields
 from pathlib import Path
 
 import pytest
+import yaml
 
 from brainlint import cli
 from brainlint.diagnostics import Diagnostic
@@ -65,6 +66,19 @@ def test_json_per_language_dir_is_airlint_shaped(capsys, examples, lang, article
         assert diagnostic["metrics"]["personas"]
         source = Path(diagnostic["path"]).read_text(encoding="utf-8")
         assert source[diagnostic["start"] : diagnostic["end"]]
+
+
+def test_english_article_without_configured_language(capsys, tmp_path, examples) -> None:
+    settings = yaml.safe_load(EN_CONFIG.read_text(encoding="utf-8"))
+    del settings["lang"]
+    settings["llm"]["fixtures"] = str(examples / "en/fixtures")
+    config = tmp_path / "brainlint.yaml"
+    config.write_text(yaml.safe_dump(settings), encoding="utf-8")
+    code, out, err = run(
+        capsys, str(examples / "en/event-loop.md"), "--config", str(config), "--format", "json"
+    )
+    assert (code, err) == (1, "")
+    assert json.loads(out)["texts"][0]["summary"]["lang"] == "en"
 
 
 def test_personas_are_merged_into_one_diagnostic(capsys, examples) -> None:

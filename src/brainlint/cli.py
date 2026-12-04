@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--config", metavar="FILE", help="YAML file merged over the defaults (personas, llm)"
     )
     check.add_argument(
-        "--lang", choices=available_languages(), help="language of the texts (default: ru)"
+        "--lang", choices=available_languages(), help="language of the texts (default: en)"
     )
     check.add_argument(
         "--stdin-format",

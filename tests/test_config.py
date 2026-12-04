@@ -41,7 +41,7 @@ def test_registry_reserves_all_rules() -> None:
 
 def test_defaults() -> None:
     config = load_config()
-    assert config.lang == "ru"
+    assert config.lang == "en"
     assert config.backend == "openai"
     assert config.personas is None
     assert config.llm["api_key_env"] == "OPENAI_API_KEY"
