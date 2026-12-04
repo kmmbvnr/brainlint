@@ -1,0 +1,298 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/var/folders/3c/wvmv6wp919x6fds0cpt4_5lc0000gn/T/tmp12hr0wrq/control.txt",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "The bindery issues tape in whole strips.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bindery",
+            "surface": "The bindery",
+            "named": true
+          },
+          {
+            "concept": "new:tape",
+            "surface": "tape",
+            "named": true
+          },
+          {
+            "concept": "new:whole_strips",
+            "surface": "whole strips",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The bindery issues tape only in whole strips."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bindery",
+            "surface": "The bindery",
+            "named": true
+          },
+          {
+            "concept": "new:tape",
+            "surface": "tape",
+            "named": true
+          },
+          {
+            "concept": "new:whole_strips",
+            "surface": "whole strips",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The bindery issues tape only in whole strips."
+        ]
+      }
+    },
+    {
+      "text": "Each strip covers four booklets.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "Each strip",
+            "named": true
+          },
+          {
+            "concept": "new:bindery",
+            "surface": "booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Each strip covers four booklets."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "Each strip",
+            "named": true
+          },
+          {
+            "concept": "new:bindery",
+            "surface": "booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Each strip covers four booklets."
+        ]
+      }
+    },
+    {
+      "text": "For thirteen booklets, three strips cover twelve and one more covers the last booklet, so the binder orders four strips.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bindery",
+            "surface": "the binder",
+            "named": true
+          },
+          {
+            "concept": "new:whole_strips",
+            "surface": "strips",
+            "named": true
+          },
+          {
+            "concept": "new:tape",
+            "surface": "strips",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:whole_strips",
+            "target": "",
+            "given": "",
+            "proposition": "The binder can order tape only in whole strips.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:whole_strips",
+            "target": "",
+            "given": "",
+            "proposition": "Each strip covers four booklets.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:booklet_count",
+            "target": "",
+            "given": "",
+            "proposition": "There are thirteen booklets to cover.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "For thirteen booklets, three strips cover twelve booklets, and one more strip covers the last booklet.",
+          "The binder orders four strips."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bindery",
+            "surface": "the binder",
+            "named": true
+          },
+          {
+            "concept": "new:whole_strips",
+            "surface": "strips",
+            "named": true
+          },
+          {
+            "concept": "new:tape",
+            "surface": "strips",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:whole_strips",
+            "proposition": "The binder can order tape only in whole strips.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:whole_strips",
+            "proposition": "Each strip covers four booklets.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:booklet_count",
+            "proposition": "There are thirteen booklets to cover.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "For thirteen booklets, three strips cover twelve booklets, and one more strip covers the last booklet.",
+          "The binder orders four strips."
+        ]
+      }
+    },
+    {
+      "text": "Order enough strips for seventeen booklets.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "strips",
+            "named": true
+          },
+          {
+            "concept": "new:booklet_count",
+            "surface": "seventeen booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:whole_strips",
+            "target": "Order enough strips for seventeen booklets.",
+            "given": "Each strip covers four booklets, and the binder orders four strips for thirteen booklets.",
+            "proposition": "The number of strips needed is the number of booklets divided by four, rounded up to a whole strip.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Order enough strips for seventeen booklets."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "strips",
+            "named": true
+          },
+          {
+            "concept": "new:booklet_count",
+            "surface": "seventeen booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:whole_strips",
+            "proposition": "The number of strips needed is the number of booklets divided by four, rounded up to a whole strip.",
+            "stated_in_text": false,
+            "target": "Order enough strips for seventeen booklets.",
+            "given": "Each strip covers four booklets, and the binder orders four strips for thirteen booklets."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Order enough strips for seventeen booklets."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}
