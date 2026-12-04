@@ -1,0 +1,1020 @@
+{
+  "K01": {
+    "current_span": [
+      69,
+      150
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [],
+    "ordinary": [],
+    "proposed": [],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "ungrounded",
+      "raw": {
+        "purpose": "вычислить длительность звуковой дорожки",
+        "prior_entity": "звуковой дорожки",
+        "operation": "делит число звуковых отсчётов дорожки на частоту дискретизации",
+        "current_entity": "дорожки",
+        "advice": "Деление числа отсчётов на частоту дискретизации даёт длительность дорожки, то есть непосредственно вычисляет обещанный результат.",
+        "decision": "serves"
+      },
+      "spans": {
+        "purpose": [
+          27,
+          66
+        ],
+        "prior_entity": [
+          50,
+          66
+        ],
+        "operation": [
+          18,
+          80
+        ]
+      }
+    }
+  },
+  "K02": {
+    "current_span": [
+      66,
+      143
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [],
+    "ordinary": [],
+    "proposed": [],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "ungrounded",
+      "raw": {
+        "purpose": "check the dimensions of the image",
+        "prior_entity": "the display",
+        "operation": "divides the pixel width of the image by its pixel height",
+        "current_entity": "the image",
+        "advice": "Dividing pixel width by pixel height gives the image's aspect ratio, which is useful for checking one dimension relationship, but it does not provide the image's dimensions.",
+        "decision": "insufficient"
+      },
+      "spans": {
+        "purpose": [
+          30,
+          63
+        ],
+        "operation": [
+          20,
+          76
+        ],
+        "current_entity": [
+          47,
+          56
+        ]
+      }
+    }
+  },
+  "K03": {
+    "current_span": [
+      72,
+      149
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [],
+    "ordinary": [],
+    "proposed": [],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "serves",
+      "raw": {
+        "purpose": "calculate the aspect ratio of the image",
+        "prior_entity": "the image",
+        "operation": "divides the pixel width of the image by its pixel height",
+        "current_entity": "the image",
+        "advice": "Dividing the image’s pixel width by its pixel height directly computes its aspect ratio, using values available from the image without requiring calibration.",
+        "decision": "serves"
+      },
+      "spans": {
+        "purpose": [
+          30,
+          69
+        ],
+        "prior_entity": [
+          60,
+          69
+        ],
+        "operation": [
+          20,
+          76
+        ],
+        "current_entity": [
+          47,
+          56
+        ]
+      }
+    }
+  },
+  "K04": {
+    "current_span": [
+      66,
+      147
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [
+      "s1"
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей target фрагмент «Проверщик дорожки» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "K04",
+        "start": 0,
+        "end": 64,
+        "line": 1,
+        "column": 1,
+        "end_line": 1,
+        "end_column": 65,
+        "metrics": {
+          "sentence": "s1",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "Проверщик дорожки",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:track_checker"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "proposed": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей target фрагмент «Проверщик дорожки» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "K04",
+        "start": 0,
+        "end": 64,
+        "line": 1,
+        "column": 1,
+        "end_line": 1,
+        "end_column": 65,
+        "metrics": {
+          "sentence": "s1",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "Проверщик дорожки",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:track_checker"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "ungrounded",
+      "raw": {
+        "purpose": "проверить параметры звуковой дорожки",
+        "prior_entity": "звуковой дорожки",
+        "operation": "делит число звуковых отсчётов дорожки на частоту дискретизации",
+        "current_entity": "звуковой дорожки",
+        "advice": "Деление числа отсчётов на частоту дискретизации даёт длительность дорожки, но не показывает остальные параметры и не выполняет скрытые измерения или калибровку. Для заявленной проверки это лишь частичное свидетельство.",
+        "decision": "serves"
+      },
+      "spans": {
+        "purpose": [
+          27,
+          63
+        ],
+        "prior_entity": [
+          47,
+          63
+        ],
+        "operation": [
+          18,
+          80
+        ]
+      }
+    }
+  },
+  "K05": {
+    "current_span": [
+      61,
+      130
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [
+      "s2"
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “The seal viewer” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "K05",
+        "start": 61,
+        "end": 130,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 70,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "The seal viewer",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:magnified_image",
+                  "new:seal_viewer"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "proposed": [],
+    "current_ordinary": true,
+    "current_proposed": false,
+    "judgment": {
+      "status": "serves",
+      "raw": {
+        "purpose": "assess the lettering on the seal",
+        "prior_entity": "the seal",
+        "operation": "shows a magnified image of the lettering",
+        "current_entity": "the seal",
+        "advice": "La imagen ampliada aporta evidencia visual directa para evaluar las letras del sello.",
+        "decision": "serves"
+      },
+      "spans": {
+        "purpose": [
+          26,
+          58
+        ],
+        "prior_entity": [
+          50,
+          58
+        ],
+        "operation": [
+          16,
+          56
+        ],
+        "current_entity": [
+          60,
+          68
+        ]
+      }
+    }
+  },
+  "K06": {
+    "current_span": [
+      62,
+      123
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "claim",
+    "qud_candidates": [],
+    "ordinary": [],
+    "proposed": [],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "serves",
+      "raw": {
+        "purpose": "узнать натяжение нити на катушке",
+        "prior_entity": "Держатель катушки",
+        "operation": "выводит на экран натяжение нити на катушке",
+        "current_entity": "Держатель катушки",
+        "advice": "Операция непосредственно показывает требуемое новичку натяжение; скрытые измерения ему не нужны.",
+        "decision": "serves"
+      },
+      "spans": {
+        "purpose": [
+          27,
+          59
+        ],
+        "prior_entity": [
+          0,
+          17
+        ],
+        "operation": [
+          18,
+          60
+        ],
+        "current_entity": [
+          0,
+          17
+        ]
+      }
+    }
+  },
+  "K07": {
+    "current_span": [
+      65,
+      126
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [
+      "s1"
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей target фрагмент «Держатель катушки» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "K07",
+        "start": 0,
+        "end": 63,
+        "line": 1,
+        "column": 1,
+        "end_line": 1,
+        "end_column": 64,
+        "metrics": {
+          "sentence": "s1",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "Держатель катушки",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:spool_holder"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "proposed": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей target фрагмент «Держатель катушки» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "K07",
+        "start": 0,
+        "end": 63,
+        "line": 1,
+        "column": 1,
+        "end_line": 1,
+        "end_column": 64,
+        "metrics": {
+          "sentence": "s1",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "Держатель катушки",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:spool_holder"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "serves",
+      "raw": {
+        "purpose": "проверить состояние нити на катушке",
+        "prior_entity": "Держатель катушки",
+        "operation": "выводит на экран натяжение нити на катушке",
+        "current_entity": "Держатель катушки",
+        "advice": "Отображение натяжения — доступное новичку показание, которое помогает проверить состояние нити.",
+        "decision": "serves"
+      },
+      "spans": {
+        "purpose": [
+          27,
+          62
+        ],
+        "prior_entity": [
+          0,
+          17
+        ],
+        "operation": [
+          18,
+          60
+        ],
+        "current_entity": [
+          0,
+          17
+        ]
+      }
+    }
+  },
+  "K08": {
+    "current_span": [
+      62,
+      131
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [
+      "s2"
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “a magnified image” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "K08",
+        "start": 62,
+        "end": 131,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 70,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "a magnified image",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:magnified_image"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "proposed": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “a magnified image” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "K08",
+        "start": 62,
+        "end": 131,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 70,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "a magnified image",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:magnified_image"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "current_ordinary": true,
+    "current_proposed": true,
+    "judgment": {
+      "status": "ungrounded",
+      "raw": {
+        "purpose": "read the tiny letters",
+        "prior_entity": "the display",
+        "operation": "shows a magnified image of the lettering",
+        "current_entity": "the seal",
+        "advice": "The magnified image directly helps the operator read the tiny lettering, without requiring unstated measurements or calibration.",
+        "decision": "serves"
+      },
+      "spans": {
+        "purpose": [
+          26,
+          47
+        ],
+        "operation": [
+          16,
+          56
+        ],
+        "current_entity": [
+          60,
+          68
+        ]
+      }
+    }
+  },
+  "K09": {
+    "current_span": [
+      82,
+      151
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [
+      "s2"
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “a magnified image” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "K09",
+        "start": 82,
+        "end": 151,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 70,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "a magnified image",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:magnified_image"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "proposed": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “a magnified image” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "K09",
+        "start": 82,
+        "end": 151,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 70,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "a magnified image",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:magnified_image"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "current_ordinary": true,
+    "current_proposed": true,
+    "judgment": {
+      "status": "ungrounded",
+      "raw": {
+        "purpose": "determine when the lettering was engraved on the seal",
+        "prior_entity": "the lettering on the seal",
+        "operation": "shows a magnified image of the lettering on the seal",
+        "current_entity": "the lettering on the seal",
+        "advice": "A magnified image shows the lettering but does not establish when it was engraved.",
+        "decision": "insufficient"
+      },
+      "spans": {
+        "purpose": [
+          26,
+          79
+        ],
+        "operation": [
+          16,
+          68
+        ],
+        "current_entity": [
+          43,
+          68
+        ]
+      }
+    }
+  },
+  "K10": {
+    "current_span": [
+      58,
+      119
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "claim",
+    "qud_candidates": [],
+    "ordinary": [],
+    "proposed": [],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "insufficient",
+      "raw": {
+        "purpose": "узнать длину нити на катушке",
+        "prior_entity": "Держатель катушки",
+        "operation": "выводит на экран натяжение нити",
+        "current_entity": "Держатель катушки",
+        "advice": "На экране показывается натяжение, а не длина нити; новичок не знает скрытых измерений, поэтому это не даёт обещанных сведений о длине.",
+        "decision": "insufficient"
+      },
+      "spans": {
+        "purpose": [
+          27,
+          55
+        ],
+        "prior_entity": [
+          0,
+          17
+        ],
+        "operation": [
+          18,
+          49
+        ],
+        "current_entity": [
+          0,
+          17
+        ]
+      }
+    }
+  },
+  "K11": {
+    "current_span": [
+      77,
+      154
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [
+      "s2"
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “pixel width” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "K11",
+        "start": 77,
+        "end": 154,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 78,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "pixel width",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:pixel_height",
+                  "new:pixel_width"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "proposed": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “pixel width” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "K11",
+        "start": 77,
+        "end": 154,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 78,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "pixel width",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:pixel_height",
+                  "new:pixel_width"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "current_ordinary": true,
+    "current_proposed": true,
+    "judgment": {
+      "status": "insufficient",
+      "raw": {
+        "purpose": "calculate the total pixel count of the image",
+        "prior_entity": "the image",
+        "operation": "divides the pixel width of the image by its pixel height",
+        "current_entity": "the image",
+        "advice": "Dividing width by height gives the aspect ratio, not the total pixel count, so this does not provide the promised result.",
+        "decision": "insufficient"
+      },
+      "spans": {
+        "purpose": [
+          30,
+          74
+        ],
+        "prior_entity": [
+          65,
+          74
+        ],
+        "operation": [
+          20,
+          76
+        ],
+        "current_entity": [
+          47,
+          56
+        ]
+      }
+    }
+  },
+  "K12": {
+    "current_span": [
+      71,
+      152
+    ],
+    "current_location": [
+      3,
+      1
+    ],
+    "role": "mechanism",
+    "qud_candidates": [],
+    "ordinary": [],
+    "proposed": [],
+    "current_ordinary": false,
+    "current_proposed": false,
+    "judgment": {
+      "status": "ungrounded",
+      "raw": {
+        "purpose": "вычислить объём звуковой дорожки в байтах",
+        "prior_entity": "звуковой дорожки",
+        "operation": "делит число звуковых отсчётов дорожки на частоту дискретизации",
+        "current_entity": "дорожки",
+        "advice": "Это вычисление даёт длительность дорожки, а не её объём в байтах; заявленная цель не подтверждена.",
+        "decision": "insufficient"
+      },
+      "spans": {
+        "purpose": [
+          27,
+          68
+        ],
+        "prior_entity": [
+          43,
+          59
+        ],
+        "operation": [
+          18,
+          80
+        ]
+      }
+    }
+  },
+  "README": {
+    "current_span": [
+      101,
+      198
+    ],
+    "current_location": [
+      3,
+      89
+    ],
+    "role": "mechanism",
+    "qud_candidates": [
+      "s2"
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “one sentence at a time” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "README",
+        "start": 101,
+        "end": 198,
+        "line": 3,
+        "column": 89,
+        "end_line": 3,
+        "end_column": 186,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "one sentence at a time",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:explained_content_tracking",
+                  "new:sentence_by_sentence_processing"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "proposed": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “one sentence at a time” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "README",
+        "start": 101,
+        "end": 198,
+        "line": 3,
+        "column": 89,
+        "end_line": 3,
+        "end_column": 186,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "one sentence at a time",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:explained_content_tracking",
+                  "new:sentence_by_sentence_processing"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "current_ordinary": true,
+    "current_proposed": true,
+    "judgment": {
+      "status": "ungrounded",
+      "raw": {
+        "purpose": "find the sentence where a reader may lose the thread of a tutorial",
+        "prior_entity": "the sentence",
+        "operation": "tracks what the text has explained so far",
+        "current_entity": "It (Brainlint)",
+        "advice": "Tracking what the text has explained so far may help identify where a reader loses the thread, but this sentence does not say that it detects or identifies such a sentence.",
+        "decision": "insufficient"
+      },
+      "spans": {
+        "purpose": [
+          20,
+          86
+        ],
+        "prior_entity": [
+          25,
+          37
+        ],
+        "operation": [
+          55,
+          96
+        ]
+      }
+    }
+  }
+}
