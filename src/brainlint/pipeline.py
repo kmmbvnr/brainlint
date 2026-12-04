@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
@@ -24,6 +25,32 @@ from brainlint.models import (
 )
 from brainlint.reader import advance, prepare, word_count
 from brainlint.terms import TermEvidence
+
+
+def _supported_premise(pre, sentence, extraction, context):
+    if pre.stated_in_text:
+        return True
+    if pre.target is not None or pre.given is not None:
+        target = (pre.target or "").strip().casefold()
+        given = (pre.given or "").strip().casefold()
+        if not target or not given or given == target or target not in sentence.text.casefold():
+            return False
+        sources = [sentence.text, *context.claims, *(s.text for s in context.read_so_far)]
+        return any(given in source.casefold() for source in sources)
+    # Older recordings lack the two evidence fields. A signpost with a topic gloss
+    # supplies no inferential link. A transition can still draw a conclusion.
+    gloss = re.search(
+        r"\b(?:is (?:an? |the )?(?:field|discipline|branch|name|term)|"
+        r"means|называется|область знаний|раздел науки)\b",
+        pre.proposition,
+        re.I,
+    )
+    inference = re.search(
+        r"\b(?:therefore|because|thus|hence|so|следовательно|поэтому|поскольку)\b",
+        sentence.text,
+        re.I,
+    )
+    return not (gloss and extraction.role == Role.TRANSITION and not inference)
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +78,8 @@ class SentenceStep:
     personas: tuple[PersonaStep, ...]
 
     heading_question: OpenQuestion | None = None
+    fence_before: frozenset[str] = frozenset()
+    fence_after: frozenset[str] = frozenset()
 
     def findings(self) -> list[Finding]:
         return [
@@ -168,6 +197,16 @@ def _answers_why_heading(question, sentence, extraction, vocabulary):
     return False
 
 
+def _fence_tokens(text):
+    lines = text.strip().splitlines()
+    if len(lines) < 2 or not re.match(r"^[`~]{3,}", lines[0]):
+        return frozenset()
+    code = "\n".join(lines[1:])
+    # A keyword mentioned only in a printed string or comment is not demonstrated.
+    code = re.sub(r""" "[^"\n]*" | '[^'\n]*' | \# [^\n]* | // [^\n]* """, " ", code, flags=re.X)
+    return frozenset(re.findall(r"\b\w+\b", code))
+
+
 def run(
     sentences: Sequence[Sentence],
     personas: PersonaSet,
@@ -199,6 +238,8 @@ def run(
     previous_section: int | None = None
     memory = memory or MemoryParameters.model_validate(load_defaults()["memory"])
     rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
+    block_starts = [start for start, _ in code_blocks]
+    fence_tokens = [_fence_tokens(text[a:b]) for a, b in code_blocks]
     previous_claims = {}
     seconds = 0.0
     for number, sentence in enumerate(sentences, 1):
@@ -244,6 +285,13 @@ def run(
             claims=tuple(text_state.claims),
         )
         extraction = _with_spans(extractor.extract(sentence, context), text, sentence.span)
+        supported = [
+            p
+            for p in extraction.prerequisites
+            if _supported_premise(p, sentence, extraction, context)
+        ]
+        if len(supported) != len(extraction.prerequisites):
+            extraction = extraction.model_copy(update={"prerequisites": supported})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)
         if (
@@ -345,7 +393,13 @@ def run(
         seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
-        yield SentenceStep(sentence, extraction, tuple(steps), heading_question)
+        pos = bisect_left(block_starts, sentence.span[1])
+        before = after = frozenset()
+        if pos and not text[code_blocks[pos - 1][1] : sentence.span[0]].strip():
+            before = fence_tokens[pos - 1]
+        if pos < len(code_blocks) and not text[sentence.span[1] : block_starts[pos]].strip():
+            after = fence_tokens[pos]
+        yield SentenceStep(sentence, extraction, tuple(steps), heading_question, before, after)
     if histories:
         for start, end in code_blocks:
             if start >= previous_end and not text[previous_end:start].strip():

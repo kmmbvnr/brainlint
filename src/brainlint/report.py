@@ -157,7 +157,29 @@ def _standalone_label(item, takeaways):
     )
 
 
-def format_reader_summary(results: list[LintResult]) -> str:
+def _detailed_items(reader, key):
+    procedure = {
+        "instructions": "instruction",
+        "purpose": "purpose",
+        "takeaways": "explanation",
+        "connections": "connection",
+        "illustrations": "illustrative_instruction",
+    }
+    if key in procedure:
+        return [e for e in reader["history"] if e["kind"] == procedure[key]]
+    if key in {
+        "evaluation",
+        "method",
+        "observations",
+        "limits",
+        "proposal",
+        "later_method_context",
+    }:
+        return [e for e in reader["experiment_history"] if e["kind"] == key]
+    return reader.get(key, [])
+
+
+def format_reader_summary(results: list[LintResult], *, detailed=False) -> str:
     """A bounded text view of the same outcomes exposed in JSON."""
     width = min(78, shutil.get_terminal_size().columns)
     blocks = []
@@ -191,6 +213,16 @@ def format_reader_summary(results: list[LintResult]) -> str:
             ("reader_links", "Simulated gaps and repairs", "Возможные пробелы и пояснения"),
             ("open_questions", "Still open", "Открытые вопросы"),
         ]
+        spans = {}
+        if detailed and result.analysis:
+            spans.update({step.sentence.id: step.sentence.span for step in result.analysis.steps})
+            spans.update({s.id: s.span for s in result.analysis.sections if s.span})
+            sections += [
+                ("connections", "Connected premises", "Связанные предпосылки"),
+                ("illustrations", "Illustrative instructions", "Инструкции внутри примеров"),
+                ("proposal", "Proposed work", "Предложенная работа"),
+                ("later_method_context", "Later method details", "Последующие уточнения метода"),
+            ]
         for key, en_title, ru_title in sections:
             groups = {}
             for reader in readers:
@@ -204,35 +236,70 @@ def format_reader_summary(results: list[LintResult]) -> str:
                         else:
                             continue
                         items.append(
-                            event | {"text": f"{label}: {event['premise']} — {event['source']}"}
+                            event
+                            | {
+                                "text": f"{label}: {event['premise']}"
+                                + ("" if detailed else " — " + event["source"])
+                            }
                         )
+                elif detailed:
+                    items = _detailed_items(reader, key)
                 else:
                     items = reader.get(key, reader["experiment"].get(key, []))
                 visible = []
                 shown_labels = set()
                 for item in items:
-                    if not item["text"]:
+                    description = item.get("text") or item.get("premise") or item.get("source")
+                    if detailed and not description:
+                        description = item.get("concept")
+                    if not description:
                         continue
                     prefix = ""
                     if key == "learned":
-                        if item.get("example_use_only"):
+                        if not detailed and item.get("example_use_only"):
                             continue
-                        label = item["text"].casefold()
-                        if label in shown_labels or not _standalone_label(
-                            item, reader["takeaways"]
+                        label = description.casefold()
+                        if not detailed and (
+                            label in shown_labels
+                            or not _standalone_label(item, reader["takeaways"])
                         ):
                             continue
                         shown_labels.add(label)
-                        if item["evidence"] == "example":
+                        if detailed and (
+                            not item["text"]
+                            or item.get("example_use_only")
+                            or not _standalone_label(item, reader["takeaways"])
+                        ):
+                            prefix = "Косвенное свидетельство: " if ru else "Incidental evidence: "
+                        elif item["evidence"] == "example":
                             prefix = "На примере: " if ru else "Worked example: "
                         else:
                             prefix = "Введено: " if ru else "Introduced: "
                     where = ("стр." if ru else "line") + f" {item['line']}"
-                    excerpt = textwrap.shorten(item["text"], width=215, placeholder="…")
+                    excerpt = (
+                        description
+                        if detailed
+                        else textwrap.shorten(description, width=215, placeholder="…")
+                    )
+                    if detailed:
+                        span = spans.get(item.get("sentence", item.get("section")))
+                        if "start" in item and "end" in item:
+                            span = item["start"], item["end"]
+                        source = result.source_text[slice(*span)] if span else item.get("source")
+                        if item.get("end_line", item["line"]) != item["line"]:
+                            where += f"–{item['end_line']}"
+                        if item.get("kind") == "repair" and (prior := spans.get(item["earlier"])):
+                            earlier_line = LineIndex(result.source_text).position(prior[0])[0]
+                            where += (", пробел на стр. " if ru else ", gap on line ") + str(
+                                earlier_line
+                            )
+                        if source and source != excerpt:
+                            excerpt += f" — «{source}»" if ru else f" — “{source}”"
+
                     entry = f"{prefix}{excerpt} ({where})"
-                    if entry not in visible:
+                    if detailed or entry not in visible:
                         visible.append(entry)
-                    if len(visible) == 3:
+                    if not detailed and len(visible) == 3:
                         break
                 groups.setdefault((tuple(visible), len(items) - len(visible)), []).append(
                     reader["reader"]
@@ -268,6 +335,15 @@ def format_reader_summary(results: list[LintResult]) -> str:
                         )
                     else:
                         lines.append(f"  Ещё: {omitted}" if ru else f"  {omitted} more")
+        if not detailed:
+            lines.extend(
+                [
+                    "",
+                    "Все свидетельства: добавьте --explain."
+                    if ru
+                    else "For all evidence, add --explain.",
+                ]
+            )
         wrapped = []
         for line in lines:
             indent = "    " if line.startswith("  • ") and width > 4 else ""
