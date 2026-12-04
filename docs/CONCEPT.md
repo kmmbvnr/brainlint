@@ -15,6 +15,20 @@ article one sentence at a time, keeps an explicit knowledge state for 2–3 read
 warns where a step is too large (overload, missing bridge, forgotten concept) or too small
 (redundant, filler, boring for an expert).
 
+The author's first question is “Where might this reader lose the thread, and why here?”
+Point to the first sentence that requires a connection the reader cannot yet make. Name the
+needed premise or referent and show what the reader profile or earlier passage supplies.
+For example, a paragraph says that a gate lost power and concludes that its bolt opened.
+A technician familiar with this gate may know how its bolt responds. A newcomer needs that
+link. If a later sentence explains the mechanism, cite both the original jump and the repair.
+An opening question can build anticipation for several sentences without blocking any step.
+
+Each judgment uses the reader's starting knowledge and the text through that sentence.
+A later clarification can change what the reader understands from then on. The earlier judgment
+must remain traceable to what was available at the time. These predictions can be checked
+against readers' reported experiences. An author's intended takeaway helps explain the writing
+goal, but readers can lose the thread even when they remember that takeaway correctly.
+
 Languages: **English and Russian** from the start. Keep language-specific parts (sentence
 splitting, prompts, examples) behind interfaces.
 
@@ -42,7 +56,9 @@ splitting, prompts, examples) behind interfaces.
 
 ## Architecture
 
-Per sentence `s_t`, three layers:
+The baseline separates three jobs at each sentence `s_t`. The choice of algorithm within
+each layer is open. The requirement is that the next judgment can use what this reader
+understood, missed or questioned at the previous step.
 
 1. **Extraction (one LLM call per sentence, shared by all personas).** The LLM sees only the text
    read so far (as state, not the future) and the current sentence. It returns strict JSON:
@@ -53,12 +69,23 @@ Per sentence `s_t`, three layers:
    Decisions API) and deterministic rules project the extraction onto each persona's state:
    redundant, too complex / missing bridge, cold reference, misconception clash,
    unmotivated answer, OK.
-3. **State update (code).** Add concepts and relations, raise mastery on use in examples, decay
-   activation of concepts not mentioned recently. LLM calls only on triggers (coreference,
-   misconception resolved, chunking at section boundaries).
+3. **State update (baseline and alternatives).** The baseline updates mastery, activation and
+   question state in code from extracted facts. One candidate uses Decisions on ambiguous
+   transitions, such as whether an observation answers an earlier question. Keep the reader,
+   source sentence and supporting evidence attached to each change.
 
-A window aggregator (3–5 sentences) turns raw signals into warnings, so that one breather after a
-dense paragraph or one dense sentence followed by an example does not fire.
+Compare candidate algorithms on the same unseen passages and reader profiles. Before seeing
+the tool's output, a reviewer marks the first sentence where a necessary link is missing, why
+it matters, and where it becomes available. Compare an intact passage, a version with the
+bridge removed and one with the bridge supplied later. Count correctly located gaps, misses,
+false alarms on intact steps, and correctly located repairs. Report human observations,
+reviewer judgments and synthetic controls separately. Compare cost and latency alongside
+accuracy. A final summary can display the reading history. Its coverage of central ideas
+measures a different outcome. [Research comparison](https://github.com/kmmbvnr/brainlint/issues/111)
+· [Independent QA](https://github.com/kmmbvnr/brainlint/issues/114)
+
+A window aggregator can use later context to decide whether a step warrants an author-facing
+warning. Preserve the location of the step and cite the later evidence behind that decision.
 
 ### Reader persona
 
@@ -83,7 +110,7 @@ Per-sentence warnings with spans, and a divergence view across personas:
 
 ## Known traps
 
-1. **The LLM's curse of knowledge.** Never ask the model "is this too hard?". It extracts; code scores.
+1. **The LLM's curse of knowledge.** Require every difficulty judgment to identify the reader and the evidence available at that point.
 2. **Examples and rhythm.** Zero concept delta is filler only for `filler` / redundant paraphrase roles.
 3. **Forgetting.** A concept from paragraph 2 is cold in paragraph 40. Activation decays.
 4. **No difficulty without a reader.** Every judgement is relative to a persona's prior knowledge.
@@ -97,7 +124,7 @@ Per-sentence warnings with spans, and a divergence view across personas:
 
 In: CLI over `.md` / `.txt`, en + ru; personas in a YAML file; extraction via OpenAI structured
 output; decision layer (Decisions API if research confirms it fits, otherwise rules over the
-extraction); code-side state with decay; window aggregation; text and JSON reports with the
+extraction); incremental reader state (code with decay as the baseline); window aggregation; text and JSON reports with the
 divergence view. Tests run offline with recorded LLM responses.
 
 Later: NLI classifier, knowledge tracing / half-life regression, surprisal / UID from logprobs,
