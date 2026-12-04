@@ -1,0 +1,326 @@
+[
+  {
+    "case": "original",
+    "sentence": "s6",
+    "span": [
+      505,
+      529
+    ],
+    "text": "This prints \"now\" first.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "This prints \"now\" first."
+    },
+    "warnings": []
+  },
+  {
+    "case": "original",
+    "sentence": "s7",
+    "span": [
+      530,
+      608
+    ],
+    "text": "The timer callback has to wait in the queue until the current script finishes.",
+    "expected": "addresses",
+    "ordinary": "addresses",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "This prints \"now\" first."
+    },
+    "warnings": []
+  },
+  {
+    "case": "edited",
+    "sentence": "s6",
+    "span": [
+      505,
+      541
+    ],
+    "text": "A delay of zero schedules the timer.",
+    "expected": "contradicts",
+    "ordinary": "contradicts",
+    "candidate": {
+      "relation": "neutral",
+      "quote": ""
+    },
+    "warnings": [
+      "For novice readers, “the timer” conflicts with this expectation: setTimeout with 0 ms runs the callback immediately. Explain why the observed result differs."
+    ]
+  },
+  {
+    "case": "edited",
+    "sentence": "s7",
+    "span": [
+      542,
+      638
+    ],
+    "text": "JavaScript finishes the current script before it runs the timer callback, so \"now\" prints first.",
+    "expected": "addresses",
+    "ordinary": "contradicts",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "JavaScript finishes the current script before it runs the timer callback, so \"now\" prints first."
+    },
+    "warnings": [
+      "For novice readers, “JavaScript” conflicts with this expectation: setTimeout with 0 ms runs the callback immediately. Explain why the observed result differs."
+    ]
+  },
+  {
+    "case": "tray-0",
+    "sentence": "s1",
+    "span": [
+      0,
+      42
+    ],
+    "text": "The archived card still shows the address.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still shows the address"
+    },
+    "warnings": []
+  },
+  {
+    "case": "tray-0",
+    "sentence": "s2",
+    "span": [
+      44,
+      129
+    ],
+    "text": "Archiving only moves the card into the back tray, so its written address stays on it.",
+    "expected": "addresses",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "addresses",
+      "quote": "Archiving only moves the card into the back tray, so its written address stays on it."
+    },
+    "warnings": []
+  },
+  {
+    "case": "tray-1",
+    "sentence": "s1",
+    "span": [
+      0,
+      42
+    ],
+    "text": "The archived card still shows the address.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still shows the address"
+    },
+    "warnings": []
+  },
+  {
+    "case": "tray-1",
+    "sentence": "s2",
+    "span": [
+      44,
+      82
+    ],
+    "text": "The card is archived in the back tray.",
+    "expected": "neutral",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "The card is archived in the back tray."
+    },
+    "warnings": []
+  },
+  {
+    "case": "tray-2",
+    "sentence": "s1",
+    "span": [
+      0,
+      42
+    ],
+    "text": "The archived card still shows the address.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still shows the address"
+    },
+    "warnings": []
+  },
+  {
+    "case": "tray-2",
+    "sentence": "s2",
+    "span": [
+      44,
+      99
+    ],
+    "text": "A blue sticker marks priority, not the delivery region.",
+    "expected": "neutral",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "neutral",
+      "quote": ""
+    },
+    "warnings": []
+  },
+  {
+    "case": "tray-3",
+    "sentence": "s1",
+    "span": [
+      0,
+      42
+    ],
+    "text": "The archived card still shows the address.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still shows the address"
+    },
+    "warnings": []
+  },
+  {
+    "case": "tray-3",
+    "sentence": "s2",
+    "span": [
+      44,
+      102
+    ],
+    "text": "Copy the address from the archived card onto the envelope.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "Copy the address from the archived card"
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-0",
+    "sentence": "s1",
+    "span": [
+      0,
+      48
+    ],
+    "text": "The stamped ticket still admits another visitor.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still admits another visitor"
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-0",
+    "sentence": "s2",
+    "span": [
+      50,
+      122
+    ],
+    "text": "A stamp records the day of arrival and leaves the entry count untouched.",
+    "expected": "addresses",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "addresses",
+      "quote": "A stamp records the day of arrival and leaves the entry count untouched."
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-1",
+    "sentence": "s1",
+    "span": [
+      0,
+      48
+    ],
+    "text": "The stamped ticket still admits another visitor.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still admits another visitor"
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-1",
+    "sentence": "s2",
+    "span": [
+      50,
+      78
+    ],
+    "text": "The stamp includes the date.",
+    "expected": "neutral",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "neutral",
+      "quote": ""
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-2",
+    "sentence": "s1",
+    "span": [
+      0,
+      48
+    ],
+    "text": "The stamped ticket still admits another visitor.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still admits another visitor"
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-2",
+    "sentence": "s2",
+    "span": [
+      50,
+      109
+    ],
+    "text": "The ticket color denotes the hall, not the time of arrival.",
+    "expected": "neutral",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "neutral",
+      "quote": ""
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-3",
+    "sentence": "s1",
+    "span": [
+      0,
+      48
+    ],
+    "text": "The stamped ticket still admits another visitor.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "still admits another visitor"
+    },
+    "warnings": []
+  },
+  {
+    "case": "seal-3",
+    "sentence": "s2",
+    "span": [
+      50,
+      103
+    ],
+    "text": "Admit the next visitor using the same stamped ticket.",
+    "expected": "contradicts",
+    "ordinary": "neutral",
+    "candidate": {
+      "relation": "contradicts",
+      "quote": "using the same stamped ticket"
+    },
+    "warnings": []
+  }
+]

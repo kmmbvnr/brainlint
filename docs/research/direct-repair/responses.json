@@ -1,0 +1,194 @@
+{
+  "094a5c935c4462187dfc6c483fcafa3bf32863fc90c68e4c1156411a0f006528": {
+    "cached": 0,
+    "charge": 4.0900000000000005e-05,
+    "input": 324,
+    "model": "gpt-6-luna",
+    "output": 17,
+    "text": "{\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "1648ee7029ff41edf29306cf94bca9dc95749c92e8785d3ad501688b02945dbe": {
+    "cached": 0,
+    "charge": 2.94e-05,
+    "input": 209,
+    "model": "gpt-6-luna",
+    "output": 17,
+    "text": "{\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "2189258f5c97fd192155136becf2598c8fbd16391ffd65f92e1045d03cd074c1": {
+    "cached": 1034,
+    "charge": 5.944e-05,
+    "input": 1175,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:archived_card\",\"surface\":\"The card\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The card is archived in the back tray.\"]}"
+  },
+  "34260f8e0b70d99a1192dde4022fdf831b555d1e1f7e1d9c0e10c2849e0605cc": {
+    "cached": 0,
+    "charge": 3.9e-05,
+    "input": 215,
+    "model": "gpt-6-luna",
+    "output": 35,
+    "text": "{\"relation\":\"addresses\",\"quote\":\"Archiving only moves the card into the back tray, so its written address stays on it.\"}"
+  },
+  "379322157233dd4952711e8081e6f6d523477e430b700d0699dfa5c16b2d61d5": {
+    "cached": 0,
+    "charge": 4.48e-05,
+    "input": 323,
+    "model": "gpt-6-luna",
+    "output": 25,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"This prints \\\"now\\\" first.\"}"
+  },
+  "3e582909723147dc546fbdfff183cf27d47e29985f45aaaa77c9d009c89f7109": {
+    "cached": 0,
+    "charge": 4.63e-05,
+    "input": 338,
+    "model": "gpt-6-luna",
+    "output": 25,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"This prints \\\"now\\\" first.\"}"
+  },
+  "3f30bc258ebb9a5e02983a485a4f0042806d25202fe86c3d8c19f82f2ef6b038": {
+    "cached": 1034,
+    "charge": 0.00011033999999999999,
+    "input": 1179,
+    "model": "gpt-6-luna",
+    "output": 171,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:stamped_ticket\",\"surface\":\"same stamped ticket\",\"named\":true},{\"concept\":\"new:visitor_admission\",\"surface\":\"Admit the next visitor\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:stamped_ticket\",\"proposition\":\"The stamped ticket is available to admit the next visitor.\",\"stated_in_text\":false,\"target\":\"Admit the next visitor using the same stamped ticket.\",\"given\":\"The stamped ticket still admits another visitor.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"belief: The clerk believes that stamping a ticket uses up its remaining entries.\",\"relation\":\"contradicts\"}],\"claims\":[\"The next visitor is admitted using the same stamped ticket.\"]}"
+  },
+  "4551db800cd05cbb879cce30e260e8ca0dbaf2121dee1112ae6ee0b0e0809405": {
+    "cached": 0,
+    "charge": 3.22e-05,
+    "input": 207,
+    "model": "gpt-6-luna",
+    "output": 23,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"using the same stamped ticket\"}"
+  },
+  "65aa75147f8a6bc4779146536e815715020c78c9e60cbafd50a0fb35b6f317bb": {
+    "cached": 1034,
+    "charge": 7.504e-05,
+    "input": 1146,
+    "model": "gpt-6-luna",
+    "output": 107,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:archived_card\",\"surface\":\"The archived card\",\"named\":true},{\"concept\":\"new:address\",\"surface\":\"the address\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"The apprentice believes that archiving a card erases its text.\",\"relation\":\"contradicts\"}],\"claims\":[\"The archived card still shows the address.\"]}"
+  },
+  "6844f68c43cdcb5aefbab3d2b01b8dcd9778144da40941bba24e5005ce8c092c": {
+    "cached": 0,
+    "charge": 2.9199999999999998e-05,
+    "input": 207,
+    "model": "gpt-6-luna",
+    "output": 17,
+    "text": "{\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "6c13cb821e636b5392d95794b1e13816186b34c64a06644384f7effba90f02c3": {
+    "cached": 1034,
+    "charge": 7.614e-05,
+    "input": 1177,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:priority\",\"surface\":\"priority\",\"named\":true},{\"concept\":\"new:delivery_region\",\"surface\":\"delivery region\",\"named\":true},{\"concept\":\"new:blue_sticker\",\"surface\":\"A blue sticker\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"A blue sticker marks priority, not the delivery region.\"]}"
+  },
+  "72c81f4b0e13fce5992892610f20a376067b7eb19b8808eb7d7a46e5d2ad14e3": {
+    "cached": 0,
+    "charge": 2.87e-05,
+    "input": 202,
+    "model": "gpt-6-luna",
+    "output": 17,
+    "text": "{\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "84dcdc82687fe0a337c5cf9874a75cc4ff193e0bf6da77427eefab09103ab646": {
+    "cached": 1034,
+    "charge": 7.854e-05,
+    "input": 1181,
+    "model": "gpt-6-luna",
+    "output": 107,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:stamped_ticket\",\"surface\":\"The ticket\",\"named\":true},{\"concept\":\"new:hall\",\"surface\":\"the hall\",\"named\":true},{\"concept\":\"new:arrival_time\",\"surface\":\"the time of arrival\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The ticket color denotes the hall, not the time of arrival.\"]}"
+  },
+  "a435121fd66bd5088fe2c4c96014fe8e89953abef7df6d67e04df81bdd2c4a51": {
+    "cached": 0,
+    "charge": 3.3199999999999994e-05,
+    "input": 207,
+    "model": "gpt-6-luna",
+    "output": 25,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"Copy the address from the archived card\"}"
+  },
+  "ae31d941a4eaf3844e2f5962bbe1366baaee54bee7f6dcf2c87e597b2039970d": {
+    "cached": 1034,
+    "charge": 9.664e-05,
+    "input": 1177,
+    "model": "gpt-6-luna",
+    "output": 144,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:address\",\"surface\":\"the address\",\"named\":true},{\"concept\":\"new:archived_card\",\"surface\":\"the archived card\",\"named\":true},{\"concept\":\"new:envelope\",\"surface\":\"the envelope\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:address\",\"proposition\":\"The archived card still shows the address, so it can be copied from the card.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Copy the address from the archived card onto the envelope.\"]}"
+  },
+  "b3b75d2f69a305f52218ac2e7dddfa31417613c62b27bcaa1b7dc6027c7ef721": {
+    "cached": 1034,
+    "charge": 9.413999999999999e-05,
+    "input": 1182,
+    "model": "gpt-6-luna",
+    "output": 138,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:stamp_recording\",\"surface\":\"A stamp records the day of arrival\",\"named\":true},{\"concept\":\"new:entry_count\",\"surface\":\"the entry count\",\"named\":true}],\"used\":[{\"concept\":\"new:stamped_ticket\",\"surface\":\"A stamp\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"The clerk believes that stamping a ticket uses up its remaining entries.\",\"relation\":\"addresses\"}],\"claims\":[\"A stamp records the day of arrival.\",\"A stamp leaves the entry count untouched.\"]}"
+  },
+  "b4a0182fa3fb9ebcbe6acddca90cdd8c0769a4e9858b367c761a7d756c4268bb": {
+    "cached": 1034,
+    "charge": 6.534e-05,
+    "input": 1174,
+    "model": "gpt-6-luna",
+    "output": 82,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:stamped_ticket\",\"surface\":\"The stamp\",\"named\":true},{\"concept\":\"new:date\",\"surface\":\"the date\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The stamp includes the date.\"]}"
+  },
+  "b8bfc205b6a4aebfeb8dd8cfae37ffedfa05d7cacde7236758af4fcf02e1ff8e": {
+    "cached": 0,
+    "charge": 3.04e-05,
+    "input": 194,
+    "model": "gpt-6-luna",
+    "output": 22,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"still admits another visitor\"}"
+  },
+  "bfa5733d021257b27959fefe0f7326b696cd76fc2574a6eb6f1cb586fb455ae4": {
+    "cached": 1034,
+    "charge": 7.654e-05,
+    "input": 1146,
+    "model": "gpt-6-luna",
+    "output": 110,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:stamped_ticket\",\"surface\":\"The stamped ticket\",\"named\":true},{\"concept\":\"new:visitor_admission\",\"surface\":\"admits another visitor\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"The clerk believes that stamping a ticket uses up its remaining entries.\",\"relation\":\"contradicts\"}],\"claims\":[\"The stamped ticket admits another visitor.\"]}"
+  },
+  "c8df29726543b384c56aefc3d181bce680605821760f15db757d13b0e1130b96": {
+    "cached": 0,
+    "charge": 3.04e-05,
+    "input": 194,
+    "model": "gpt-6-luna",
+    "output": 22,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"still shows the address\"}"
+  },
+  "e04a1db06d7cb74cc73ed261084f856cd083898ebff78efbe6c60daeec41df69": {
+    "cached": 1034,
+    "charge": 0.00012194,
+    "input": 1185,
+    "model": "gpt-6-luna",
+    "output": 193,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:archiving\",\"surface\":\"Archiving\",\"named\":true},{\"concept\":\"new:back_tray\",\"surface\":\"the back tray\",\"named\":true}],\"used\":[{\"concept\":\"new:archived_card\",\"surface\":\"the card\",\"named\":true},{\"concept\":\"new:address\",\"surface\":\"its written address\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:archiving\",\"proposition\":\"Archiving moves the card into the back tray rather than erasing its text.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"The apprentice believes that archiving a card erases its text.\",\"relation\":\"addresses\"}],\"claims\":[\"Archiving only moves the card into the back tray.\",\"The card's written address stays on it.\"]}"
+  },
+  "e92f98248cd0aeda5d8550b29339f504a2f4202d6d79f4b7577f485d5486eb9b": {
+    "cached": 0,
+    "charge": 3.5999999999999994e-05,
+    "input": 210,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"relation\":\"addresses\",\"quote\":\"A stamp records the day of arrival and leaves the entry count untouched.\"}"
+  },
+  "f7807239b851c172210646dcbfc6692a07ae6da3481b0af8af03dddac0bf9ce8": {
+    "cached": 0,
+    "charge": 5.34e-05,
+    "input": 344,
+    "model": "gpt-6-luna",
+    "output": 38,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"JavaScript finishes the current script before it runs the timer callback, so \\\"now\\\" prints first.\"}"
+  },
+  "febf767b886601efa8a79567c66dc3476f3b864dcb9549d7b9fcd22c5ad2af82": {
+    "cached": 0,
+    "charge": 3.4e-05,
+    "input": 205,
+    "model": "gpt-6-luna",
+    "output": 27,
+    "text": "{\"relation\":\"contradicts\",\"quote\":\"The card is archived in the back tray.\"}"
+  }
+}
