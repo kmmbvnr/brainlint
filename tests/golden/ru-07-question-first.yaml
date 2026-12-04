@@ -1,7 +1,7 @@
 id: ru-07-question-first
 language: ru
 text: ru-07-question-first.md
-phenomenon: unmotivated
+phenomenon: QUD001
 kind: control
 summary: >
   Те же факты, что в ru-04-unmotivated, в порядке «вопрос — ответ — механизм». Ничего не должно
@@ -10,30 +10,34 @@ summary: >
   он не различает порядок изложения.
 
 concepts:
-  cross_origin_request: запрос на другой домен
-  same_origin_policy: политика одного источника
-  preflight: предварительный запрос OPTIONS
-  origin_header: заголовок Origin
-  request_method_header: заголовок Access-Control-Request-Method
-  allow_methods_header: заголовок Access-Control-Allow-Methods
-  csrf_risk: изменение данных на чужом сайте от имени пользователя
+  cross_origin_request: {label: "запрос на другой домен"}
+  same_origin_policy: {label: "политика одного источника", aliases: ["same-origin policy"]}
+  preflight: {label: "предварительный запрос OPTIONS", aliases: ["preflight", "OPTIONS"]}
+  origin_header: {label: "заголовок Origin"}
+  request_method_header: {label: "заголовок Access-Control-Request-Method"}
+  allow_methods_header: {label: "заголовок Access-Control-Allow-Methods"}
+  csrf_risk: {label: "изменение данных на чужом сайте от имени пользователя"}
 
 personas:
   - id: novice
     stereotype: "Фронтенд-разработчик на первой работе: делает fetch к API и впервые увидел в консоли ошибку CORS."
-    overlay: {cross_origin_request: 1, same_origin_policy: 0, preflight: 0, origin_header: 0, request_method_header: 0, allow_methods_header: 0, csrf_risk: 0}
+    goal: "Хочет понять, откуда ошибка CORS в консоли и как её убрать."
+    overlay: {cross_origin_request: 2, same_origin_policy: 0, preflight: 0, origin_header: 0, request_method_header: 0, allow_methods_header: 0, csrf_risk: 0}
     misconceptions:
-      - "CORS — это защита сервера от чужих запросов."
+      - {id: cors_protects_server, text: "CORS — это защита сервера от чужих запросов."}
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Бэкенд-разработчик, который добавлял CORS-заголовки по ответу со Stack Overflow, не понимая, от чего они защищают."
+    goal: "Хочет понять, от чего защищают CORS-заголовки, которые он ставит."
+    audience: primary
     overlay: {cross_origin_request: 2, same_origin_policy: 1, preflight: 1, origin_header: 1, request_method_header: 0, allow_methods_header: 2, csrf_risk: 1}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Специалист по веб-безопасности, который проводит аудит CORS-политик."
+    goal: "Проверяет, верно ли статья объясняет модель угроз, прежде чем давать её команде."
     overlay: {cross_origin_request: 3, same_origin_policy: 3, preflight: 3, origin_header: 3, request_method_header: 3, allow_methods_header: 3, csrf_risk: 3}
     misconceptions: []
     load_ceiling: 4            # assumption

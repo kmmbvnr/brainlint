@@ -1,7 +1,7 @@
 id: en-05-reverse-cohesion
 language: en
 text: en-05-reverse-cohesion.md
-phenomenon: redundant
+phenomenon: RED001
 kind: target
 summary: >
   A careful novice explanation: every step is bridged and the analogy carries the idea. For the
@@ -11,27 +11,31 @@ summary: >
   the bridges or the analogy.
 
 concepts:
-  table_row: table and rows
-  row_order: rows are unordered
-  full_scan: full table scan
-  index: index
-  sorted_lookup: lookup in a sorted structure
+  table_row: {label: "table and rows"}
+  row_order: {label: "rows are unordered"}
+  full_scan: {label: "full table scan", aliases: ["full table scan"]}
+  index: {label: "index"}
+  sorted_lookup: {label: "lookup in a sorted structure"}
 
 personas:
   - id: novice
     stereotype: "Junior developer who queries the database through an ORM and has never thought about how it finds rows."
+    goal: "Was told 'add an index' in code review and wants to understand why."
     overlay: {table_row: 2, row_order: 0, full_scan: 0, index: 0, sorted_lookup: 1}
     misconceptions: []
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Developer who writes SQL by hand and adds indexes when a reviewer asks, without knowing why they help."
+    goal: "Wants to know when an index helps before adding one."
+    audience: primary
     overlay: {table_row: 3, row_order: 1, full_scan: 1, index: 1, sorted_lookup: 2}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "DBA who reads query plans and tunes B-tree and partial indexes."
+    goal: "Judging whether the article is fit for the juniors on the team."
     overlay: {table_row: 3, row_order: 3, full_scan: 3, index: 3, sorted_lookup: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -44,32 +48,32 @@ sentences:
     expect:
       novice: {verdict: ok, strict: hard, why: "The bridge I need: I never thought rows had no order."}
       target: {verdict: ok, strict: hard, why: "Short reminder that sets up the problem."}
-      expert: {verdict: redundant, strict: hard, window: [1, 5], why: "The whole section is basics for a DBA; one window finding 'experienced readers can skip this section' is expected, anchored anywhere in 1-5."}
+      expert: {verdict: RED001, strict: hard, window: [1, 5], why: "The whole section is basics for a DBA; one window finding 'experienced readers can skip this section' is expected, anchored anywhere in 1-5."}
   - n: 2
     text: "To find the rows where `email = 'ann@example.com'`, the database has to read every row and check it."
     role: mechanism
     expect:
       novice: {verdict: ok, strict: hard, why: "Concrete query, plain consequence of sentence 1."}
       target: {verdict: ok, strict: hard, why: "Concrete."}
-      expert: {verdict: redundant, strict: hard, window: [1, 5], why: "See sentence 1."}
+      expert: {verdict: RED001, strict: hard, window: [1, 5], why: "See sentence 1."}
   - n: 3
     text: "This is called a full table scan, and on a table with ten million rows it can take seconds."
     role: definition
     expect:
       novice: {verdict: ok, strict: hard, why: "Names what I just understood and says why it hurts."}
       target: {verdict: ok, strict: hard, why: "Puts a name to something I had only heard of."}
-      expert: {verdict: redundant, strict: hard, window: [1, 5], why: "See sentence 1."}
+      expert: {verdict: RED001, strict: hard, window: [1, 5], why: "See sentence 1."}
   - n: 4
     text: "An index works like the index at the back of a book: a sorted list of values, each with the page where it appears."
     role: analogy
     expect:
       novice: {verdict: ok, strict: hard, why: "The analogy is the moment it clicks. Must not be flagged as filler or redundant."}
       target: {verdict: ok, strict: hard, why: "The analogy explains why the index I add helps."}
-      expert: {verdict: redundant, strict: hard, window: [1, 5], why: "See sentence 1. A per-sentence 'delete this analogy' would be a bad message."}
+      expert: {verdict: RED001, strict: hard, window: [1, 5], why: "See sentence 1. A per-sentence 'delete this analogy' would be a bad message."}
   - n: 5
     text: "With an index on `email`, the database looks up the value in the sorted list and jumps straight to the matching rows."
     role: mechanism
     expect:
       novice: {verdict: ok, strict: hard, why: "Closes the loop with the query from sentence 2."}
       target: {verdict: ok, strict: hard, why: "The answer I came for."}
-      expert: {verdict: redundant, strict: hard, window: [1, 5], why: "See sentence 1."}
+      expert: {verdict: RED001, strict: hard, window: [1, 5], why: "See sentence 1."}

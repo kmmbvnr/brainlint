@@ -1,7 +1,7 @@
 id: en-07-example-after-dense
 language: en
 text: en-07-example-after-dense.md
-phenomenon: overload
+phenomenon: LOD001
 kind: control
 summary: >
   Sentence 1 is a dense definition for a novice (closure, scope of creation, variable lifetime), but
@@ -10,28 +10,32 @@ summary: >
   fires for anyone; the expert may at most get a soft note.
 
 concepts:
-  function: function
-  closure: closure
-  enclosing_scope: scope where a function was created
-  variable_lifetime: variable outlives the call that created it
-  inner_function: function defined and returned inside another function
+  function: {label: "function"}
+  closure: {label: "closure"}
+  enclosing_scope: {label: "scope where a function was created"}
+  variable_lifetime: {label: "variable outlives the call that created it"}
+  inner_function: {label: "function defined and returned inside another function", aliases: ["inner function"]}
 
 personas:
   - id: novice
     stereotype: "Python learner who knows functions, return values and local variables, and has never returned a function from a function."
+    goal: "Learning closures for a course exam."
     overlay: {function: 2, closure: 0, enclosing_scope: 1, variable_lifetime: 0, inner_function: 0}
     misconceptions:
-      - "Local variables are destroyed as soon as the function returns."
+      - {id: locals_die_on_return, text: "Local variables are destroyed as soon as the function returns."}
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Python developer who uses decorators from libraries but has never named or written a closure."
+    goal: "Wants to understand how the decorators they use work."
+    audience: primary
     overlay: {function: 3, closure: 1, enclosing_scope: 2, variable_lifetime: 1, inner_function: 2}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Python core contributor who knows cell objects and free variables."
+    goal: "Reviewing the explanation for correctness."
     overlay: {function: 3, closure: 3, enclosing_scope: 3, variable_lifetime: 3, inner_function: 3}
     misconceptions: []
     load_ceiling: 4            # assumption

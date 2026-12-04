@@ -1,7 +1,7 @@
 id: en-06-misconception
 language: en
 text: en-06-misconception.md
-phenomenon: misconception_clash
+phenomenon: MIS001
 kind: target
 summary: >
   A reader who believes that `const` freezes the object expects sentence 2 to throw an error.
@@ -10,27 +10,31 @@ summary: >
   (divergence row clash / ok / ok: lower bound lacks a prerequisite, add a footnote).
 
 concepts:
-  const: const declaration
-  object: object literal
-  property_assignment: assigning to an object property
-  binding_vs_value: a const binding vs the mutable object it points to
+  const: {label: "const declaration"}
+  object: {label: "object literal"}
+  property_assignment: {label: "assigning to an object property"}
+  binding_vs_value: {label: "a const binding vs the mutable object it points to"}
 
 personas:
   - id: novice
     stereotype: "Bootcamp graduate who writes JavaScript with const by default because a linter told them to."
-    overlay: {const: 1, object: 2, property_assignment: 2, binding_vs_value: 0}
+    goal: "Following the tutorial to configure an HTTP client."
+    overlay: {const: 2, object: 2, property_assignment: 2, binding_vs_value: 0}
     misconceptions:
-      - "`const` makes the value unchangeable, including the contents of an object."
+      - {id: const_freezes_object, text: "`const` makes the value unchangeable, including the contents of an object."}
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Front-end developer with two years of React who knows const objects can be mutated."
+    goal: "Copying the configuration pattern into a project."
+    audience: primary
     overlay: {const: 2, object: 3, property_assignment: 3, binding_vs_value: 2}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Library author who knows the language specification well."
+    goal: "Checking the snippet for bad practice before recommending it."
     overlay: {const: 3, object: 3, property_assignment: 3, binding_vs_value: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -48,7 +52,7 @@ sentences:
     text: "When the user turns on slow-network mode, set `settings.timeout = 5000;` and every request after that waits longer."
     role: instruction
     expect:
-      novice: {verdict: misconception_clash, strict: hard, why: "I expect a TypeError here: settings is const. The text does not say that const only fixes the name, so I either distrust the tutorial or think it has a bug. Fix: one clause or footnote on const bindings."}
+      novice: {verdict: MIS001, strict: hard, why: "I expect a TypeError here: settings is const. The text does not say that const only fixes the name, so I either distrust the tutorial or think it has a bug. Fix: one clause or footnote on const bindings."}
       target: {verdict: ok, strict: hard, why: "Mutating a const object is normal for me."}
       expert: {verdict: ok, strict: hard, why: "Normal."}
   - n: 3

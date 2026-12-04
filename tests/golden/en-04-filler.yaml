@@ -1,7 +1,7 @@
 id: en-04-filler
 language: en
 text: en-04-filler.md
-phenomenon: redundant
+phenomenon: RED001
 kind: target
 summary: >
   Sentences 1-2 are throat-clearing: the first repeats the heading, the second praises the topic.
@@ -10,26 +10,30 @@ summary: >
   controls: the example adds no new concept but must not be flagged as filler.
 
 concepts:
-  cache: cache
-  latency: slow answer / latency
-  hit: repeated request served from the cache
-  expiry: keeping a cached answer for a limited time
+  cache: {label: "cache"}
+  latency: {label: "slow answer / latency"}
+  hit: {label: "repeated request served from the cache"}
+  expiry: {label: "keeping a cached answer for a limited time"}
 
 personas:
   - id: novice
     stereotype: "Student who builds small web apps from tutorials and has heard the word 'cache' from browser settings."
+    goal: "Wants to know what a cache is and when a small app needs one."
     overlay: {cache: 1, latency: 1, hit: 0, expiry: 0}
     misconceptions: []
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Mobile developer who calls REST APIs and wants to make the app feel faster."
+    goal: "Wants a practical way to make the app's API calls feel faster."
+    audience: primary
     overlay: {cache: 1, latency: 2, hit: 1, expiry: 1}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Backend engineer who runs Redis and CDN caches in production."
+    goal: "Deciding whether to link the article from the team's onboarding page."
     overlay: {cache: 3, latency: 3, hit: 3, expiry: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -40,16 +44,16 @@ sentences:
     text: "In this section, we will talk about caching."
     role: filler
     expect:
-      novice: {verdict: redundant, strict: hard, why: "The heading already said 'Caching'; this sentence tells me nothing. Cut it."}
-      target: {verdict: redundant, strict: hard, why: "Restates the heading."}
-      expert: {verdict: redundant, strict: hard, why: "Restates the heading."}
+      novice: {verdict: RED001, strict: hard, why: "The heading already said 'Caching'; this sentence tells me nothing. Cut it."}
+      target: {verdict: RED001, strict: hard, why: "Restates the heading."}
+      expert: {verdict: RED001, strict: hard, why: "Restates the heading."}
   - n: 2
     text: "Caching is a very important topic that every developer should understand."
     role: filler
     expect:
-      novice: {verdict: redundant, strict: hard, why: "Praise without content; it does not say why caching matters. The fix is to cut it or replace it with a concrete reason."}
-      target: {verdict: redundant, strict: hard, why: "No information."}
-      expert: {verdict: redundant, strict: hard, why: "No information."}
+      novice: {verdict: RED001, strict: hard, why: "Praise without content; it does not say why caching matters. The fix is to cut it or replace it with a concrete reason."}
+      target: {verdict: RED001, strict: hard, why: "No information."}
+      expert: {verdict: RED001, strict: hard, why: "No information."}
   - n: 3
     text: "A cache keeps a copy of a slow answer close to where it is needed, so the next request for the same data is fast."
     role: definition
@@ -61,9 +65,9 @@ sentences:
     text: "In other words, a cache stores answers so that repeated requests are quick."
     role: paraphrase
     expect:
-      novice: {verdict: redundant, strict: soft, why: "A second phrasing can help a beginner, but this one drops 'close to where it is needed' and adds nothing; debatable for a novice."}
-      target: {verdict: redundant, strict: hard, why: "Immediate, weaker restatement of sentence 3."}
-      expert: {verdict: redundant, strict: hard, why: "Immediate, weaker restatement of sentence 3."}
+      novice: {verdict: RED001, strict: soft, why: "A second phrasing can help a beginner, but this one drops 'close to where it is needed' and adds nothing; debatable for a novice."}
+      target: {verdict: RED001, strict: hard, why: "Immediate, weaker restatement of sentence 3."}
+      expert: {verdict: RED001, strict: hard, why: "Immediate, weaker restatement of sentence 3."}
   - n: 5
     text: "For example, a weather app can keep this morning's forecast for ten minutes instead of asking the weather service on every screen refresh."
     role: example

@@ -1,7 +1,7 @@
 id: en-03-cold-reference
 language: en
 text: en-03-cold-reference.md
-phenomenon: cold_reference
+phenomenon: MEM001
 kind: target
 summary: >
   The idempotency key is introduced once in sentence 1 and comes back as "the same key" in
@@ -10,29 +10,33 @@ summary: >
   reference. The expert may get one window-level note that sentences 3-8 are below their floor.
 
 concepts:
-  idempotency_key: idempotency key
-  timeout: timeout
-  lost_response: request succeeded but response lost
-  exponential_backoff: exponential backoff
-  jitter: jitter
-  duplicate_charge: duplicate charge
+  idempotency_key: {label: "idempotency key"}
+  timeout: {label: "timeout"}
+  lost_response: {label: "request succeeded but response lost"}
+  exponential_backoff: {label: "exponential backoff", aliases: ["doubles the wait"]}
+  jitter: {label: "jitter", aliases: ["randomness to the wait"]}
+  duplicate_charge: {label: "duplicate charge"}
 
 personas:
   - id: novice
     stereotype: "Junior web developer who has called a payment API from a tutorial; knows HTTP requests and timeouts by name."
-    overlay: {idempotency_key: 0, timeout: 1, lost_response: 0, exponential_backoff: 0, jitter: 0, duplicate_charge: 1}
+    goal: "Needs to add retries to a payment call without charging customers twice."
+    overlay: {idempotency_key: 0, timeout: 2, lost_response: 0, exponential_backoff: 0, jitter: 0, duplicate_charge: 1}
     misconceptions:
-      - "A timeout means the server did not do anything."
+      - {id: timeout_means_nothing_happened, text: "A timeout means the server did not do anything."}
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Backend developer who writes retry loops but has never designed a payment integration."
+    goal: "Designing the retry policy for a new payment integration."
+    audience: primary
     overlay: {idempotency_key: 1, timeout: 2, lost_response: 1, exponential_backoff: 2, jitter: 1, duplicate_charge: 2}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Engineer on a payments team who designs retry and deduplication policies."
+    goal: "Reviewing the article as onboarding material for the payments team."
     overlay: {idempotency_key: 3, timeout: 3, lost_response: 3, exponential_backoff: 3, jitter: 3, duplicate_charge: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -59,46 +63,46 @@ sentences:
     expect:
       novice: {verdict: ok, strict: hard, why: "Opens a question that the next two sentences answer."}
       target: {verdict: ok, strict: hard, why: "Opens a question."}
-      expert: {verdict: redundant, strict: soft, window: [3, 8], why: "Sentences 3-8 explain the ambiguous timeout and backoff with jitter, all known to the expert; at most one 'experienced readers can skip' note for the window."}
+      expert: {verdict: RED001, strict: soft, window: [3, 8], why: "Sentences 3-8 explain the ambiguous timeout and backoff with jitter, all known to the expert; at most one 'experienced readers can skip' note for the window."}
   - n: 4
     text: "Sometimes the request never reaches the server, and nothing happens."
     role: mechanism
     expect:
       novice: {verdict: ok, strict: hard, why: "Concrete and matches what I already believe."}
       target: {verdict: ok, strict: hard, why: "Concrete."}
-      expert: {verdict: redundant, strict: soft, window: [3, 8], why: "See sentence 3."}
+      expert: {verdict: RED001, strict: soft, window: [3, 8], why: "See sentence 3."}
   - n: 5
     text: "Sometimes the server charges the card, but the response is lost on the way back."
     role: mechanism
     expect:
       novice: {verdict: ok, strict: hard, why: "Contradicts my belief that a timeout means nothing happened, and does so explicitly; this is the text fixing the misconception, not a clash."}
       target: {verdict: ok, strict: hard, why: "The key case, stated plainly."}
-      expert: {verdict: redundant, strict: soft, window: [3, 8], why: "See sentence 3."}
+      expert: {verdict: RED001, strict: soft, window: [3, 8], why: "See sentence 3."}
   - n: 6
     text: "From the client's side, both look the same: a timeout."
     role: claim
     expect:
       novice: {verdict: ok, strict: hard, why: "Short and pulls the two cases together; this is the problem the key will solve."}
       target: {verdict: ok, strict: hard, why: "Useful one-line conclusion."}
-      expert: {verdict: redundant, strict: soft, window: [3, 8], why: "See sentence 3."}
+      expert: {verdict: RED001, strict: soft, window: [3, 8], why: "See sentence 3."}
   - n: 7
     text: "A good client waits before retrying, and doubles the wait after each failure."
     role: instruction
     expect:
       novice: {verdict: ok, strict: hard, why: "Plain words, no jargon; backoff without the name is fine for me."}
       target: {verdict: ok, strict: hard, why: "Known pattern."}
-      expert: {verdict: redundant, strict: soft, window: [3, 8], why: "See sentence 3."}
+      expert: {verdict: RED001, strict: soft, window: [3, 8], why: "See sentence 3."}
   - n: 8
     text: "It also adds a little randomness to the wait, so that thousands of clients do not retry at the same moment."
     role: instruction
     expect:
       novice: {verdict: ok, strict: hard, why: "One new idea with its reason in the same sentence."}
       target: {verdict: ok, strict: hard, why: "Clear."}
-      expert: {verdict: redundant, strict: soft, window: [3, 8], why: "See sentence 3."}
+      expert: {verdict: RED001, strict: soft, window: [3, 8], why: "See sentence 3."}
   - n: 9
     text: "When the retry goes out, the server sees the same key and returns the first result instead of charging the card twice."
     role: mechanism
     expect:
-      novice: {verdict: cold_reference, strict: hard, why: "'The same key' - which key? The idempotency key was mentioned once, seven sentences and two topics ago, and 'idempotency' is not even repeated."}
-      target: {verdict: cold_reference, strict: hard, why: "I had only heard of idempotency keys and the text named it once; after the backoff detour I have to scroll back. Fix: 'the same idempotency key from step 1'."}
+      novice: {verdict: MEM001, strict: hard, why: "'The same key' - which key? The idempotency key was mentioned once, seven sentences and two topics ago, and 'idempotency' is not even repeated."}
+      target: {verdict: MEM001, strict: hard, why: "I had only heard of idempotency keys and the text named it once; after the backoff detour I have to scroll back. Fix: 'the same idempotency key from step 1'."}
       expert: {verdict: ok, strict: hard, why: "Knew idempotency keys before reading; prior level-3 knowledge does not go cold within one page."}

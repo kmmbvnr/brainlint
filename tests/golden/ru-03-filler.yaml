@@ -1,7 +1,7 @@
 id: ru-03-filler
 language: ru
 text: ru-03-filler.md
-phenomenon: redundant
+phenomenon: RED001
 kind: target
 summary: >
   «Вода»: предложение 1 — общее место, предложение 2 — штамп «как известно» с тенью смысла,
@@ -10,26 +10,30 @@ summary: >
   контроль: они не должны срабатывать.
 
 concepts:
-  logging: логирование
-  log_record: запись лога (событие, время, модуль)
-  log_level: уровень важности
-  filtering: фильтрация по уровню
+  logging: {label: "логирование"}
+  log_record: {label: "запись лога (событие, время, модуль)"}
+  log_level: {label: "уровень важности"}
+  filtering: {label: "фильтрация по уровню"}
 
 personas:
   - id: novice
     stereotype: "Студент, который пишет первые приложения и отлаживает их через print."
+    goal: "Хочет перестать отлаживать через print и начать писать логи."
     overlay: {logging: 1, log_record: 0, log_level: 0, filtering: 0}
     misconceptions: []
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Разработчик, который пишет в лог через print-подобные вызовы и не пользуется уровнями."
+    goal: "Хочет навести порядок в логах своего сервиса."
+    audience: primary
     overlay: {logging: 2, log_record: 1, log_level: 1, filtering: 1}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "SRE, который настраивает сбор и поиск логов для десятков сервисов."
+    goal: "Выбирает материал для онбординга разработчиков."
     overlay: {logging: 3, log_record: 3, log_level: 3, filtering: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -40,16 +44,16 @@ sentences:
     text: "В современном мире разработки логирование играет очень важную роль."
     role: filler
     expect:
-      novice: {verdict: redundant, strict: hard, why: "Общее место без содержания; убрать."}
-      target: {verdict: redundant, strict: hard, why: "Ничего не сообщает."}
-      expert: {verdict: redundant, strict: hard, why: "Ничего не сообщает."}
+      novice: {verdict: RED001, strict: hard, why: "Общее место без содержания; убрать."}
+      target: {verdict: RED001, strict: hard, why: "Ничего не сообщает."}
+      expert: {verdict: RED001, strict: hard, why: "Ничего не сообщает."}
   - n: 2
     text: "Как известно, без логов невозможно понять, что происходит с приложением."
     role: filler
     expect:
-      novice: {verdict: redundant, strict: soft, why: "Мне это не «известно», но мысль «логи нужны, чтобы понять, что происходит» — слабая мотивация. Правильный совет — не «удалить», а заменить штамп конкретной ситуацией. Спорно."}
-      target: {verdict: redundant, strict: hard, why: "Я это знаю; штамп «как известно» ничего не добавляет."}
-      expert: {verdict: redundant, strict: hard, why: "Ничего нового."}
+      novice: {verdict: RED001, strict: soft, why: "Мне это не «известно», но мысль «логи нужны, чтобы понять, что происходит» — слабая мотивация. Правильный совет — не «удалить», а заменить штамп конкретной ситуацией. Спорно."}
+      target: {verdict: RED001, strict: hard, why: "Я это знаю; штамп «как известно» ничего не добавляет."}
+      expert: {verdict: RED001, strict: hard, why: "Ничего нового."}
   - n: 3
     text: "Лог — это запись о событии в программе: что случилось, когда и в каком модуле."
     role: definition
@@ -68,6 +72,6 @@ sentences:
     text: "Таким образом, можно с уверенностью сказать, что логирование — это важно."
     role: filler
     expect:
-      novice: {verdict: redundant, strict: hard, why: "Похоже на вывод, но повторяет предложение 1 и не опирается на 3-4; убрать или заменить настоящим итогом."}
-      target: {verdict: redundant, strict: hard, why: "Пустой псевдовывод."}
-      expert: {verdict: redundant, strict: hard, why: "Пустой псевдовывод."}
+      novice: {verdict: RED001, strict: hard, why: "Похоже на вывод, но повторяет предложение 1 и не опирается на 3-4; убрать или заменить настоящим итогом."}
+      target: {verdict: RED001, strict: hard, why: "Пустой псевдовывод."}
+      expert: {verdict: RED001, strict: hard, why: "Пустой псевдовывод."}

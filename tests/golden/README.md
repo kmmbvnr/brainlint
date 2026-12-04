@@ -12,24 +12,32 @@ Each case is a pair:
 
 `<id>` is `<lang>-<NN>-<phenomenon>`, for example `en-03-cold-reference`.
 
+Check the files after editing (structure only; it does not run brainlint):
+
+```sh
+uv run --with pyyaml python tests/golden/check_cases.py
+```
+
 ## Cases
 
-| Case | Kind | What it tests |
-|---|---|---|
-| `en-01-overload` | target | five async concepts in one sentence |
-| `en-02-missing-bridge` | target | "therefore" over an unstated step (Git history is local) |
-| `en-03-cold-reference` | target | "the same key" eight sentences after the only mention |
-| `en-04-filler` | target + control | throat-clearing, an immediate weaker paraphrase; the example must not fire |
-| `en-05-reverse-cohesion` | target + control | novice-friendly bridges that bore a DBA; the analogy must not fire for the novice |
-| `en-06-misconception` | target | `const` object mutated without a word about it |
-| `en-07-example-after-dense` | control | dense definition followed by a worked example |
-| `ru-01-overload` | target | TLS handshake in one sentence |
-| `ru-02-missing-bridge` | target | Dockerfile order without the layer-cache step |
-| `ru-03-filler` | target | «вода»: opening clichés and a pseudo-recap that says nothing |
-| `ru-04-unmotivated` | target + control | CORS mechanism before the question; the late question must not fire |
-| `ru-05-misconception` | target | READ COMMITTED vs "a transaction is a snapshot", only the middle persona clashes |
-| `ru-06-recap` | control | recap after a long section, under a heading |
-| `ru-07-question-first` | control | the same CORS content as `ru-04`, reordered question-first |
+| Case | Rule | Kind | What it tests |
+|---|---|---|---|
+| `en-01-overload` | LOD001 | target | five async concepts in one sentence |
+| `en-02-missing-bridge` | LOD002 | target | "therefore" over an unstated step (Git history is local) |
+| `en-03-cold-reference` | MEM001 | target | "the same key" eight sentences after the only mention |
+| `en-04-filler` | RED001 | target + control | throat-clearing, an immediate weaker paraphrase; the example must not fire |
+| `en-05-reverse-cohesion` | RED001 | target + control | novice-friendly bridges that bore a DBA; the analogy must not fire for the novice |
+| `en-06-misconception` | MIS001 | target | `const` object mutated without a word about it |
+| `en-07-example-after-dense` | LOD001 | control | dense definition followed by a worked example |
+| `ru-01-overload` | LOD001 | target | TLS handshake in one sentence |
+| `ru-02-missing-bridge` | LOD002 | target | Dockerfile order without the layer-cache step |
+| `ru-03-filler` | RED001 | target | «вода»: opening clichés and a pseudo-recap that says nothing |
+| `ru-04-unmotivated` | QUD001 | target + control | CORS mechanism before the question; the late question must not fire |
+| `ru-05-misconception` | MIS001 | target | READ COMMITTED vs "a transaction is a snapshot", only the middle persona clashes; one soft LOD003 |
+| `ru-06-recap` | RED001 | control | recap after a long section, under a heading |
+| `ru-07-question-first` | QUD001 | control | the same CORS content as `ru-04`, reordered question-first |
+
+REF001, QUD002 and RED002 (D9) get their own cases in #7.
 
 `ru-04` and `ru-07` are a pair: same personas, same facts, different order. The tool must flag the
 first and not the second.
@@ -40,23 +48,30 @@ first and not the second.
 id: en-01-overload
 language: en                 # en | ru
 text: en-01-overload.md      # the passage, relative to this file
-phenomenon: overload         # main phenomenon under test
+phenomenon: LOD001           # rule id of the main phenomenon under test
 kind: target                 # target: something must fire | control: something must not fire
 summary: >
   One paragraph: what the case is about and what a correct tool does.
 
-concepts:                    # key concepts of the case: id -> human label
-  event_loop: event loop
+concepts:                    # key concepts of the case (D11)
+  event_loop: {label: "event loop"}
+  await: {label: "await keyword", aliases: ["`await`"]}   # aliases are optional
 
 personas:                    # same fields as the persona file (#3)
   - id: novice               # novice | target | expert in every case
     stereotype: "One line of background."
+    goal: "What the reader is reading for (D9)."
     overlay:                 # concept id -> level before reading
       event_loop: 0          # 0 unknown, 1 heard of, 2 operational, 3 automated chunk
-    misconceptions:          # statements the reader wrongly believes at the start
-      - "..."
+    misconceptions:          # what the reader wrongly believes at the start (D11)
+      - {id: locals_die_on_return, text: "..."}
     load_ceiling: 2          # assumption, see below
     informativeness_floor: 1 # assumption, see below
+  - id: target
+    audience: primary        # exactly one persona, always target here (D17)
+    # ... same fields
+  - id: expert
+    # ... same fields
 
 sentences:
   - n: 1                     # 1-based, reading order, headings excluded
@@ -64,8 +79,8 @@ sentences:
     role: motivation         # expected rhetorical role (see Roles)
     expect:                  # one entry per persona id
       novice: {verdict: ok, strict: hard, why: "One-line reason."}
-      target: {verdict: overload, strict: hard, why: "...", alternatives: [missing_bridge]}
-      expert: {verdict: redundant, strict: soft, window: [1, 5], why: "..."}
+      target: {verdict: LOD001, strict: hard, why: "...", alternatives: [LOD002]}
+      expert: {verdict: RED001, strict: soft, window: [1, 5], why: "..."}
 ```
 
 ### Verdicts
@@ -74,18 +89,29 @@ The verdict is what the **author should see after window aggregation**, not the 
 signal. A dense sentence followed by an example may produce a raw "complex" signal, but the expected
 verdict is `ok` because no warning should reach the author.
 
+A verdict is `ok` or a rule id (D8; the names in brackets are the D7 names):
+
 | Verdict | Meaning for this persona at this sentence |
 |---|---|
 | `ok` | no finding |
-| `overload` | too many new or not-yet-connected elements at once |
-| `missing_bridge` | the sentence depends on a step the text did not give and this reader cannot supply |
-| `cold_reference` | refers to a concept introduced long ago that this reader has likely lost |
-| `redundant` | the reader learns nothing and the sentence does not help them keep their bearings (filler, empty paraphrase, or below this persona's informativeness floor) |
-| `misconception_clash` | contradicts something this reader wrongly believes, and the text does not address it |
-| `unmotivated` | answers a question the reader does not have yet |
+| `LOD001` (overload) | the concepts introduced or used in this step exceed the persona's load ceiling |
+| `LOD002` (missing-bridge) | the sentence depends on a step the text did not give and this reader cannot supply |
+| `LOD003` (undefined-term) | one concept at level 0–1 is used as known without being introduced (D14) |
+| `MEM001` (cold-reference) | refers to a concept the text taught long ago, by a bare or unnamed reference |
+| `RED001` (redundant) | filler, an empty paraphrase, or (window-level only) below the persona's informativeness floor (D16) |
+| `MIS001` (misconception-clash) | contradicts something this reader wrongly believes, and the text does not address it |
+| `QUD001` (unmotivated) | answers a question the reader does not have yet |
 
-The concept groups "too complex / missing bridge" as one decision; the cases keep them apart because
-the fixes differ (see `qa/reports/concept-review.md`, finding 1).
+`REF001`, `QUD002` and `RED002` are valid verdicts too; their cases are in #7.
+
+### Matching brainlint output
+
+brainlint reports one diagnostic per rule and span, with the affected personas in
+`metrics.personas` (D8). An expectation for persona P on sentence N is met by a diagnostic whose
+`rule_id` is the verdict (or one of `alternatives`), whose `metrics.personas` contains P, and whose
+span overlaps sentence N (or, with `window`, any sentence of the window). Severity is not part of the
+expectation: findings for the `audience: primary` persona are warnings and the others are `info`
+(D17).
 
 ### Strictness
 
@@ -106,20 +132,32 @@ bored by a whole section) and for warnings the aggregator may anchor on the caus
 ### Personas
 
 Every case has three personas with the ids `novice`, `target` and `expert`, so results line up with
-the divergence view. The stereotypes and overlays are per case because the topic changes.
-`load_ceiling` and `informativeness_floor` follow the persona fields in #3. Their values are
+the divergence view. `target` is always `audience: primary`. The stereotypes, goals and overlays are
+per case because the topic changes. An overlay level must agree with the stereotype: a concept the
+reader uses every day is at least 2, even if they misunderstand it (the misunderstanding goes into
+`misconceptions`). `load_ceiling` and `informativeness_floor` follow the persona fields in #3. Their values are
 **assumptions** (D6) and the expected verdicts do not depend on them: the verdicts come from reading
 the passage as the persona. When the tool's thresholds and the cases disagree, the cases win unless
 QA and research agree to change the case.
 
 ### Roles
 
-`role` is the rhetorical role QA expects extraction to return. It uses the concept's roles
+`role` is the rhetorical role QA expects extraction to return: the concept's roles
 (`definition`, `mechanism`, `example`, `analogy`, `recap`, `transition`, `open_question`, `filler`)
-plus four roles the cases needed and the concept lacks (proposed in the concept review, finding 9):
-`instruction` (a step the reader performs), `claim` (a consequence or assertion, often after
-"therefore"), `paraphrase` (restates the previous sentence) and `motivation` (sets up why the topic
-matters with concrete content). Treat `role` as a soft expectation for extraction tests.
+plus the four added by D12: `instruction` (a step the reader performs), `claim` (a consequence or
+assertion, often after "therefore"), `paraphrase` (restates the previous sentence) and `motivation`
+(sets up why the topic matters with concrete content). Treat `role` as a soft expectation for
+extraction tests.
+
+### Concepts, aliases and misconceptions
+
+`concepts` is the vocabulary extraction maps references to (D11): the id, a `label` and optional
+`aliases` (other names, inflected forms, header names). An alias makes a reference `named: true`.
+Some names are deliberately **not** aliases: in `en-03` a bare "key" is not an alias of
+`idempotency_key`, because MEM001 there depends on the reference being unnamed.
+
+Misconception ids are shared across personas: the same id in two personas must have the same text.
+The union of all personas' misconceptions is the watch list given to extraction (D11).
 
 ### Sentence text
 

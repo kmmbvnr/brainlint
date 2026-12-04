@@ -1,7 +1,7 @@
 id: ru-01-overload
 language: ru
 text: ru-01-overload.md
-phenomenon: overload
+phenomenon: LOD001
 kind: target
 summary: >
   Предложение 2 укладывает в один шаг набор шифров, обмен ключами Диффи — Хеллмана, сертификат,
@@ -10,30 +10,34 @@ summary: >
   «Диффи — Хеллмана» не должно разбивать предложение.
 
 concepts:
-  tls_handshake: рукопожатие TLS
-  cipher_suite: набор шифров
-  diffie_hellman: обмен ключами Диффи — Хеллмана
-  certificate: сертификат сервера
-  chain_of_trust: цепочка доверия
-  root_ca: корневой центр сертификации
-  session_key: общий (сеансовый) ключ
+  tls_handshake: {label: "рукопожатие TLS", aliases: ["TLS handshake"]}
+  cipher_suite: {label: "набор шифров"}
+  diffie_hellman: {label: "обмен ключами Диффи — Хеллмана", aliases: ["Диффи — Хеллман", "DH"]}
+  certificate: {label: "сертификат сервера"}
+  chain_of_trust: {label: "цепочка доверия"}
+  root_ca: {label: "корневой центр сертификации", aliases: ["корневой ЦС", "root CA"]}
+  session_key: {label: "общий (сеансовый) ключ"}
 
 personas:
   - id: novice
     stereotype: "Начинающий фронтенд-разработчик: знает, что HTTPS «защищённый», о шифровании знает только слово."
+    goal: "Хочет понять, что значит «защищённое соединение»."
     overlay: {tls_handshake: 0, cipher_suite: 0, diffie_hellman: 0, certificate: 1, chain_of_trust: 0, root_ca: 0, session_key: 0}
     misconceptions:
-      - "Сертификат — это и есть ключ, которым шифруется трафик."
+      - {id: certificate_is_the_key, text: "Сертификат — это и есть ключ, которым шифруется трафик."}
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Веб-разработчик, который сам выпускал сертификаты через Let's Encrypt, но не разбирался, что происходит при соединении."
+    goal: "Хочет понять, что происходит при соединении, чтобы разбираться в ошибках TLS."
+    audience: primary
     overlay: {tls_handshake: 1, cipher_suite: 1, diffie_hellman: 1, certificate: 2, chain_of_trust: 1, root_ca: 1, session_key: 1}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Инженер по безопасности, который разбирает дампы TLS в Wireshark."
+    goal: "Проверяет, можно ли дать статью стажёрам."
     overlay: {tls_handshake: 3, cipher_suite: 3, diffie_hellman: 3, certificate: 3, chain_of_trust: 3, root_ca: 3, session_key: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -44,15 +48,15 @@ sentences:
     text: "Прежде чем загрузить страницу, браузер и сервер проводят рукопожатие TLS."
     role: claim
     expect:
-      novice: {verdict: ok, strict: hard, why: "Один новый термин, и понятно, что это какой-то предварительный обмен."}
+      novice: {verdict: ok, strict: hard, why: "Один новый термин, и понятно, что это какой-то предварительный обмен. Термин вводится как событие и раскрывается в предложении 2, поэтому это введение, а не LOD003."}
       target: {verdict: ok, strict: hard, why: "Слышал, понятно."}
       expert: {verdict: ok, strict: hard, why: "Одна вводная фраза."}
   - n: 2
     text: "В нём стороны согласуют набор шифров, вырабатывают общий ключ по протоколу Диффи — Хеллмана и проверяют сертификат сервера по цепочке доверия до корневого центра сертификации."
     role: mechanism
     expect:
-      novice: {verdict: overload, strict: hard, why: "Пять незнакомых понятий в одном предложении; на «Диффи — Хеллмана» я теряю нить и дальше читаю только слова."}
-      target: {verdict: overload, strict: soft, why: "Все термины я слышал, сертификат знаю по Let's Encrypt; часть читателей с таким опытом проследит три шага, часть нет. Спорно."}
+      novice: {verdict: LOD001, strict: hard, why: "Пять незнакомых понятий в одном предложении; на «Диффи — Хеллмана» я теряю нить и дальше читаю только слова."}
+      target: {verdict: LOD001, strict: soft, why: "Все термины я слышал, сертификат знаю по Let's Encrypt; часть читателей с таким опытом проследит три шага, часть нет. Спорно."}
       expert: {verdict: ok, strict: hard, why: "Верное краткое изложение известного."}
   - n: 3
     text: "После этого весь трафик шифруется общим ключом."

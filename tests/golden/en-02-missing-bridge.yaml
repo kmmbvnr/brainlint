@@ -1,7 +1,7 @@
 id: en-02-missing-bridge
 language: en
 text: en-02-missing-bridge.md
-phenomenon: missing_bridge
+phenomenon: LOD002
 kind: target
 summary: >
   "Therefore" in sentence 3 rests on two unstated steps: the whole history is already in the local
@@ -11,32 +11,36 @@ summary: >
   misconception but addresses it explicitly, so it must not be a misconception clash.
 
 concepts:
-  commit: commit
-  branch: branch
-  snapshot: snapshot
-  diff: diff / chain of changes
-  local_repository: local repository holds the full history
-  object_store: content-addressed object store (deduplication)
-  checkout: switching branches (checkout / switch)
+  commit: {label: "commit"}
+  branch: {label: "branch"}
+  snapshot: {label: "snapshot"}
+  diff: {label: "diff / chain of changes"}
+  local_repository: {label: "local repository holds the full history", aliases: [".git directory"]}
+  object_store: {label: "content-addressed object store (deduplication)"}
+  checkout: {label: "switching branches (checkout / switch)", aliases: ["switching to a branch", "git switch"]}
 
 personas:
   - id: novice
     stereotype: "Student who uses git add, commit and push from a cheat sheet and thinks of a commit as a saved diff."
+    goal: "Wants to know whether switching to an old branch is safe and quick enough to do often."
     overlay: {commit: 2, branch: 1, snapshot: 0, diff: 1, local_repository: 0, object_store: 0, checkout: 1}
     misconceptions:
-      - "A commit stores only the changes since the previous commit."
-      - "Old branches live on the server and are fetched when you switch to them."
+      - {id: commit_is_diff, text: "A commit stores only the changes since the previous commit."}
+      - {id: branches_on_server, text: "Old branches live on the server and are fetched when you switch to them."}
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Developer who uses branches and rebase daily but has never looked inside .git."
+    goal: "Wants a mental model of what a commit is and why Git is fast."
+    audience: primary
     overlay: {commit: 3, branch: 3, snapshot: 1, diff: 2, local_repository: 2, object_store: 0, checkout: 3}
     misconceptions:
-      - "A commit stores only the changes since the previous commit."
+      - {id: commit_is_diff, text: "A commit stores only the changes since the previous commit."}
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Git maintainer who knows blobs, trees and packfiles."
+    goal: "Checking the explanation for accuracy before linking it in team docs."
     overlay: {commit: 3, branch: 3, snapshot: 3, diff: 3, local_repository: 3, object_store: 3, checkout: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -61,6 +65,6 @@ sentences:
     text: "Therefore, switching to a branch that is a year old takes about a second, even in a large repository."
     role: claim
     expect:
-      novice: {verdict: missing_bridge, strict: hard, why: "I still think old branches come from the server; nothing says the whole history is local, so 'therefore' does not follow."}
-      target: {verdict: missing_bridge, strict: soft, why: "I can infer 'no replay of changes' from sentence 1 and I know history is local, but 'why fast in a large repo' (only differing files are rewritten) is still a step I have to guess."}
+      novice: {verdict: LOD002, strict: hard, why: "I still think old branches come from the server; nothing says the whole history is local, so 'therefore' does not follow."}
+      target: {verdict: LOD002, strict: soft, why: "I can infer 'no replay of changes' from sentence 1 and I know history is local, but 'why fast in a large repo' (only differing files are rewritten) is still a step I have to guess."}
       expert: {verdict: ok, strict: hard, why: "The expert fills both steps automatically."}

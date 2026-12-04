@@ -1,7 +1,7 @@
 id: ru-04-unmotivated
 language: ru
 text: ru-04-unmotivated.md
-phenomenon: unmotivated
+phenomenon: QUD001
 kind: target
 summary: >
   Механизм preflight-запроса излагается до того, как у читателя появился вопрос «зачем».
@@ -10,30 +10,34 @@ summary: >
   считаться водой. Пара к ru-07-question-first: те же персоны и факты, другой порядок.
 
 concepts:
-  cross_origin_request: запрос на другой домен
-  same_origin_policy: политика одного источника
-  preflight: предварительный запрос OPTIONS
-  origin_header: заголовок Origin
-  request_method_header: заголовок Access-Control-Request-Method
-  allow_methods_header: заголовок Access-Control-Allow-Methods
-  csrf_risk: изменение данных на чужом сайте от имени пользователя
+  cross_origin_request: {label: "запрос на другой домен"}
+  same_origin_policy: {label: "политика одного источника", aliases: ["same-origin policy"]}
+  preflight: {label: "предварительный запрос OPTIONS", aliases: ["preflight", "OPTIONS"]}
+  origin_header: {label: "заголовок Origin"}
+  request_method_header: {label: "заголовок Access-Control-Request-Method"}
+  allow_methods_header: {label: "заголовок Access-Control-Allow-Methods"}
+  csrf_risk: {label: "изменение данных на чужом сайте от имени пользователя"}
 
 personas:
   - id: novice
     stereotype: "Фронтенд-разработчик на первой работе: делает fetch к API и впервые увидел в консоли ошибку CORS."
-    overlay: {cross_origin_request: 1, same_origin_policy: 0, preflight: 0, origin_header: 0, request_method_header: 0, allow_methods_header: 0, csrf_risk: 0}
+    goal: "Хочет понять, откуда ошибка CORS в консоли и как её убрать."
+    overlay: {cross_origin_request: 2, same_origin_policy: 0, preflight: 0, origin_header: 0, request_method_header: 0, allow_methods_header: 0, csrf_risk: 0}
     misconceptions:
-      - "CORS — это защита сервера от чужих запросов."
+      - {id: cors_protects_server, text: "CORS — это защита сервера от чужих запросов."}
     load_ceiling: 2            # assumption
     informativeness_floor: 0   # assumption
   - id: target
     stereotype: "Бэкенд-разработчик, который добавлял CORS-заголовки по ответу со Stack Overflow, не понимая, от чего они защищают."
+    goal: "Хочет понять, от чего защищают CORS-заголовки, которые он ставит."
+    audience: primary
     overlay: {cross_origin_request: 2, same_origin_policy: 1, preflight: 1, origin_header: 1, request_method_header: 0, allow_methods_header: 2, csrf_risk: 1}
     misconceptions: []
     load_ceiling: 3            # assumption
     informativeness_floor: 1   # assumption
   - id: expert
     stereotype: "Специалист по веб-безопасности, который проводит аудит CORS-политик."
+    goal: "Проверяет, верно ли статья объясняет модель угроз, прежде чем давать её команде."
     overlay: {cross_origin_request: 3, same_origin_policy: 3, preflight: 3, origin_header: 3, request_method_header: 3, allow_methods_header: 3, csrf_risk: 3}
     misconceptions: []
     load_ceiling: 4            # assumption
@@ -44,15 +48,15 @@ sentences:
     text: "Перед запросом `PUT` на другой домен браузер сам отправляет запрос `OPTIONS` с заголовками `Origin` и `Access-Control-Request-Method`."
     role: mechanism
     expect:
-      novice: {verdict: unmotivated, strict: hard, window: [1, 2], why: "Зачем браузеру лишний запрос? Я думаю, что CORS защищает сервер, и не понимаю, при чём тут браузер; читаю два предложения механизма, не зная, к чему он. Перегрузка тоже допустима: три новых заголовка.", alternatives: [overload]}
-      target: {verdict: unmotivated, strict: hard, window: [1, 2], why: "Заголовки я ставил, но от чего они защищают, не знаю; механизм до вопроса я запоминаю как ритуал."}
+      novice: {verdict: QUD001, strict: hard, window: [1, 2], why: "Зачем браузеру лишний запрос? Я думаю, что CORS защищает сервер, и не понимаю, при чём тут браузер; читаю два предложения механизма, не зная, к чему он. Перегрузка тоже допустима: три новых заголовка.", alternatives: [LOD001]}
+      target: {verdict: QUD001, strict: hard, window: [1, 2], why: "Заголовки я ставил, но от чего они защищают, не знаю; механизм до вопроса я запоминаю как ритуал."}
       expert: {verdict: ok, strict: hard, why: "Эксперт знает, зачем это нужно."}
   - n: 2
     text: "Сервер отвечает заголовком `Access-Control-Allow-Methods`, и только если `PUT` в нём есть, браузер отправляет настоящий запрос."
     role: mechanism
     expect:
-      novice: {verdict: unmotivated, strict: hard, window: [1, 2], why: "См. предложение 1."}
-      target: {verdict: unmotivated, strict: hard, window: [1, 2], why: "См. предложение 1."}
+      novice: {verdict: QUD001, strict: hard, window: [1, 2], why: "См. предложение 1."}
+      target: {verdict: QUD001, strict: hard, window: [1, 2], why: "См. предложение 1."}
       expert: {verdict: ok, strict: hard, why: "Точное описание."}
   - n: 3
     text: "Зачем такие сложности?"
