@@ -1,0 +1,292 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-14-file-location.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Where does this installation put a restored file?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "restored",
+            "named": false
+          },
+          {
+            "concept": "new:file",
+            "surface": "file",
+            "named": true
+          },
+          {
+            "concept": "new:installation",
+            "surface": "installation",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Where does this installation put a restored file?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "restored",
+            "named": true
+          },
+          {
+            "concept": "new:file",
+            "surface": "file",
+            "named": true
+          },
+          {
+            "concept": "new:installation",
+            "surface": "installation",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Where does this installation put a restored file?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Open the backup panel.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "backup panel",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "backup panel",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Choose the last date on which the file opened correctly.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "the file",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Choose the last date on which the file opened correctly."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "the file",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Choose the last date on which the file opened correctly."
+        ]
+      }
+    },
+    {
+      "text": "Select the file in the list.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "file",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Select the file in the list."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "file",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Select the file in the list."
+        ]
+      }
+    },
+    {
+      "text": "Click Restore to start copying.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "Restore",
+            "named": false
+          },
+          {
+            "concept": "new:file",
+            "surface": "copying",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "Clicking Restore starts copying the selected file from the backup.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Click Restore to start copying the selected file."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "Restore",
+            "named": true
+          },
+          {
+            "concept": "new:file",
+            "surface": "copying",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "Clicking Restore starts copying the selected file from the backup.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Click Restore to start copying the selected file."
+        ]
+      }
+    },
+    {
+      "text": "A green tick marks the end of the copy.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "the copy",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A green tick marks the end of the copy."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "the copy",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A green tick marks the end of the copy."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

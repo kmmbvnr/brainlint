@@ -1,0 +1,154 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-13-retention.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Откройте список сохранённых копий.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "сохранённых копий",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте список сохранённых копий."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "сохранённых копий",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте список сохранённых копий."
+        ]
+      }
+    },
+    {
+      "text": "Перед восстановлением сверьте маркер согласованности.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "восстановлением",
+            "named": false
+          },
+          {
+            "concept": "consistency_marker",
+            "surface": "маркер согласованности",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "consistency_marker",
+            "proposition": "Маркер согласованности можно сверить перед восстановлением.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Перед восстановлением сверьте маркер согласованности."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "восстановлением",
+            "named": true
+          },
+          {
+            "concept": "consistency_marker",
+            "surface": "маркер согласованности",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "consistency_marker",
+            "proposition": "Маркер согласованности можно сверить перед восстановлением.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Перед восстановлением сверьте маркер согласованности."
+        ]
+      }
+    },
+    {
+      "text": "Выберите нужный файл по имени.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "файл",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Выберите нужный файл по имени."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "файл",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Выберите нужный файл по имени."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}
