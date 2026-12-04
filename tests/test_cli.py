@@ -1,0 +1,184 @@
+from __future__ import annotations
+
+import io
+import json
+import re
+import sys
+from dataclasses import fields
+from pathlib import Path
+
+import pytest
+
+from brainlint import cli
+from brainlint.diagnostics import Diagnostic
+from tests.conftest import EN_CONFIG, RU_CONFIG
+
+# Airlint's output contract (D8), from airlint/diagnostics.py and airlint/report.py.
+AIRLINT_DIAGNOSTIC_FIELDS = {
+    "rule_id",
+    "severity",
+    "message",
+    "path",
+    "start",
+    "end",
+    "line",
+    "column",
+    "end_line",
+    "end_column",
+    "metrics",
+}
+AIRLINT_JSON_KEYS = {"version", "diagnostics", "texts"}
+AIRLINT_TEXT_KEYS = {"path", "summary"}
+AIRLINT_TEXT_LINE = re.compile(
+    r"^(?P<path>.+):(?P<line>\d+):(?P<column>\d+): (?P<rule>[A-Z]{3}\d{3}) (?P<message>.+)$"
+)
+
+CONFIG = str(EN_CONFIG)
+
+
+def run(capsys, *argv):
+    code = cli.main(["check", *argv])
+    out, err = capsys.readouterr()
+    return code, out, err
+
+
+def test_diagnostic_fields_match_airlint() -> None:
+    assert {f.name for f in fields(Diagnostic)} == AIRLINT_DIAGNOSTIC_FIELDS
+
+
+@pytest.mark.parametrize(("lang", "article"), [("en", "event-loop.md"), ("ru", "hash-table.md")])
+def test_json_per_language_dir_is_airlint_shaped(capsys, examples, lang, article) -> None:
+    config = str(examples / lang / "brainlint.yaml")
+    code, out, err = run(capsys, str(examples / lang), "--config", config, "--format", "json")
+    assert (code, err) == (1, "")
+    data = json.loads(out)
+    assert set(data) == AIRLINT_JSON_KEYS
+    assert [t["path"] for t in data["texts"]] == [str(examples / lang / article)]
+    for text in data["texts"]:
+        assert text["summary"]["lang"] == lang
+        assert set(text) == AIRLINT_TEXT_KEYS
+        assert text["summary"]["sentences"] == 10
+        assert text["summary"]["personas"]["ids"] == ["novice", "target", "expert"]
+        assert text["summary"]["personas"]["primary"] == "target"
+    for diagnostic in data["diagnostics"]:
+        assert set(diagnostic) == AIRLINT_DIAGNOSTIC_FIELDS
+        assert diagnostic["metrics"]["personas"]
+        source = Path(diagnostic["path"]).read_text(encoding="utf-8")
+        assert source[diagnostic["start"] : diagnostic["end"]]
+
+
+def test_personas_are_merged_into_one_diagnostic(capsys, examples) -> None:
+    path = str(examples / "ru/hash-table.md")
+    _, out, _ = run(capsys, path, "--config", str(RU_CONFIG), "--format", "json")
+    data = json.loads(out)
+    (merged,) = [d for d in data["diagnostics"] if d["rule_id"] == "LOD003"]
+    assert merged["metrics"]["personas"] == ["novice", "target"]
+    assert merged["message"].startswith(
+        "Uses an unfamiliar term as if it were known for novice, target"
+    )
+    assert merged["severity"] == "warning"  # target is the primary persona (D17)
+    (expert,) = [d for d in data["diagnostics"] if d["rule_id"] == "RED001"]
+    assert expert["severity"] == "info"
+    assert (expert["line"], expert["column"], expert["end_line"]) == (22, 1, 22)
+    matrix = data["texts"][0]["summary"]["personas"]["matrix"]
+    last = matrix[-1]
+    assert last["sentence"] == "s10"
+    assert last["rules"] == {"novice": ["LOD003"], "target": ["LOD003"], "expert": ["RED001"]}
+
+
+def test_text_format_is_airlint_shaped(capsys, examples) -> None:
+    code, out, _ = run(capsys, str(examples / "en/event-loop.md"), "--config", CONFIG)
+    assert code == 1
+    lines = out.splitlines()
+    assert lines[0] == (
+        f"{examples / 'en/event-loop.md'}:9:1: LOD001 Too many new or not-yet-integrated "
+        "elements in one step for target: Task queue, asynchronous operation and callback "
+        "in one step."
+    )
+    assert all(AIRLINT_TEXT_LINE.match(line) for line in lines)
+
+
+def test_explain_prints_one_line_per_sentence_with_persona_columns(capsys, examples) -> None:
+    code, out, _ = run(capsys, str(examples / "en/event-loop.md"), "--config", CONFIG, "--explain")
+    assert code == 1
+    lines = out.splitlines()
+    assert lines[0].startswith(f"== {examples / 'en/event-loop.md'} (lang: en")
+    assert re.match(r"line +novice +target\* +expert +sentence$", lines[1])
+    rows = lines[2:12]
+    assert len(rows) == 10
+    assert rows[3].startswith("9:1 ")
+    assert "4/2! LOD003" in rows[3] and "2/3 LOD001" in rows[3]
+    assert rows[3].endswith("puts its callback into the task queue.")
+    assert AIRLINT_TEXT_LINE.match(lines[12])  # the findings follow the timeline
+
+
+def test_explain_is_ignored_for_json(capsys, examples) -> None:
+    _, out, _ = run(
+        capsys, str(examples / "en"), "--config", CONFIG, "--explain", "--format", "json"
+    )
+    json.loads(out)
+
+
+def test_stdin_markdown_and_lang_flag(capsys, monkeypatch, examples) -> None:
+    text = (examples / "en/event-loop.md").read_text(encoding="utf-8")
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(text.encode())))
+    code, out, _ = run(
+        capsys, "-", "--stdin-format", "md", "--lang", "ru", "--config", CONFIG, "--format", "json"
+    )
+    data = json.loads(out)
+    assert code == 1
+    (text_result,) = data["texts"]
+    assert text_result["path"] == "<stdin>"
+    assert text_result["summary"]["lang"] == "ru"
+    assert text_result["summary"]["sections"] == 3
+
+
+def test_clean_text_exits_0(capsys, tmp_path, examples) -> None:
+    fixtures = tmp_path / "fx.json"
+    fixtures.write_text(json.dumps({"extractions": [{"text": "Plain.", "extraction": {}}]}))
+    article = tmp_path / "a.txt"
+    article.write_text("Plain.", encoding="utf-8")
+    code, out, _ = run(capsys, str(article), "--config", CONFIG, "--fixtures", str(fixtures))
+    assert (code, out) == (0, "")
+
+
+@pytest.mark.parametrize(
+    ("argv", "message"),
+    [
+        (["nope.md"], "no personas configured"),
+        (["nope.md", "--config", CONFIG], "nope.md: No such file"),
+        (["--config", CONFIG, "--backend", "openai", "X"], "not implemented yet (#5)"),
+        (["--config", "missing.yaml", "x.md"], "missing.yaml"),
+    ],
+)
+def test_errors_exit_2(capsys, tmp_path, monkeypatch, argv, message) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "X").mkdir()
+    (tmp_path / "X" / "a.md").write_text("Text.", encoding="utf-8")
+    code, _, err = run(capsys, *argv)
+    assert code == 2
+    assert message in err
+
+
+def test_missing_recording_is_an_error_but_other_files_still_run(
+    capsys, tmp_path, examples
+) -> None:
+    article = tmp_path / "a.md"
+    article.write_text("Unrecorded sentence.", encoding="utf-8")
+    code, out, err = run(capsys, str(article), str(examples / "en"), "--config", CONFIG)
+    assert code == 2
+    assert "no recorded extraction for s1" in err
+    assert "LOD001" in out
+
+
+def test_usage_errors(capsys) -> None:
+    assert cli.main(["check", "x.md", "--lang", "de"]) == 2
+    assert cli.main(["check", "x.md", "--backend", "local"]) == 2
+    assert cli.main([]) == 2
+    capsys.readouterr()
+
+
+def test_empty_directory(capsys, tmp_path) -> None:
+    code, _, err = run(capsys, str(tmp_path), "--config", CONFIG)
+    assert code == 2
+    assert "no .txt or .md files found" in err

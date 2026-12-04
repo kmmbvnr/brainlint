@@ -1,0 +1,270 @@
+{
+  "format": "brainlint-replay/1",
+  "source": "examples/en/event-loop.md",
+  "recorded_with": {
+    "model": "hand-written",
+    "date": "2026-12-04",
+    "note": "Illustrative responses for the CLI demo and tests, not model output."
+  },
+  "extractions": [
+    {
+      "text": "JavaScript runs your code on a single thread, i.e. one statement at a time.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "thread",
+            "surface": "a single thread"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "javascript",
+            "surface": "JavaScript"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "definition",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "So how does a page stay responsive while it waits for the network?",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "responsiveness",
+            "surface": "stay responsive"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "network_request",
+            "surface": "waits for the network"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "open_question",
+        "questions_opened": [
+          {
+            "id": "q_responsive",
+            "text": "How does a single-threaded page stay responsive while waiting?"
+          }
+        ],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "The answer is the event loop.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "event_loop",
+            "surface": "the event loop"
+          }
+        ],
+        "referenced": [],
+        "missing_bridges": [],
+        "role": "transition",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "asynchronous_operation",
+            "surface": "asynchronous operation"
+          },
+          {
+            "id": "task_queue",
+            "surface": "the task queue"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "callback",
+            "surface": "its callback"
+          },
+          {
+            "id": "fetch",
+            "surface": "fetch()"
+          }
+        ],
+        "missing_bridges": [
+          {
+            "requires": "callback",
+            "description": "What a callback is and that it runs later."
+          }
+        ],
+        "role": "mechanism",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "The event loop takes the next callback from the queue whenever the call stack is empty.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "call_stack",
+            "surface": "the call stack"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "event_loop",
+            "surface": "The event loop"
+          },
+          {
+            "id": "callback",
+            "surface": "the next callback"
+          },
+          {
+            "id": "task_queue",
+            "surface": "the queue"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "mechanism",
+        "questions_opened": [],
+        "questions_closed": [
+          "q_responsive"
+        ]
+      }
+    },
+    {
+      "text": "This prints \"now\" first.",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "task_queue",
+            "surface": ""
+          }
+        ],
+        "missing_bridges": [],
+        "role": "example",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "The timer callback has to wait in the queue until the current script finishes.",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "task_queue",
+            "surface": "the queue"
+          },
+          {
+            "id": "callback",
+            "surface": "The timer callback"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "example",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Think of a restaurant with one cook and a ticket rail: the cook never cooks two dishes at once.",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "thread",
+            "surface": "one cook"
+          },
+          {
+            "id": "task_queue",
+            "surface": "a ticket rail"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "analogy",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Promise callbacks go to a separate microtask queue, which is drained before the next task.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "microtask_queue",
+            "surface": "a separate microtask queue"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "promise",
+            "surface": "Promise callbacks"
+          },
+          {
+            "id": "task_queue",
+            "surface": "the next task"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "mechanism",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "In short, the loop runs one task, then all microtasks, then renders.",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "event_loop",
+            "surface": "the loop"
+          },
+          {
+            "id": "task_queue",
+            "surface": "one task"
+          },
+          {
+            "id": "microtask_queue",
+            "surface": "all microtasks"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "recap",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    }
+  ],
+  "signals": [
+    {
+      "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
+      "persona_id": "novice",
+      "rule_id": "LOD003",
+      "note": "Uses 'callback' and 'asynchronous operation' as if known."
+    },
+    {
+      "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
+      "persona_id": "target",
+      "rule_id": "LOD001",
+      "note": "Task queue, asynchronous operation and callback in one step."
+    },
+    {
+      "text": "Promise callbacks go to a separate microtask queue, which is drained before the next task.",
+      "persona_id": "target",
+      "rule_id": "MIS001",
+      "note": "Splits the queues without saying they were thought to be one."
+    },
+    {
+      "text": "In short, the loop runs one task, then all microtasks, then renders.",
+      "persona_id": "expert",
+      "rule_id": "RED001",
+      "note": ""
+    }
+  ]
+}

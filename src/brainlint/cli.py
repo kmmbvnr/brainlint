@@ -1,0 +1,115 @@
+"""Command line: ``brainlint check PATH... [options]`` (Airlint's interface, D8).
+
+Exit codes: 0 = no findings, 1 = findings, 2 = error (bad config, unreadable input, ...).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from brainlint import __version__
+from brainlint.backends import BackendError
+from brainlint.config import BACKENDS, ConfigError, load_config
+from brainlint.lang import available_languages
+from brainlint.linter import LintResult, lint
+from brainlint.report import format_explain, format_json, format_text
+from brainlint.rules import REGISTRY
+from brainlint.sources import SourceError, expand_paths, read_source
+
+EXIT_CLEAN, EXIT_FINDINGS, EXIT_ERROR = 0, 1, 2
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="brainlint",
+        description="A prose linter for explanatory texts that simulates readers.",
+    )
+    parser.add_argument("--version", action="version", version=f"brainlint {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+    check = sub.add_parser("check", help="lint .txt/.md files, directories, or stdin (-)")
+    check.add_argument("paths", nargs="+", metavar="PATH")
+    check.add_argument("--format", choices=("text", "json"), default="text")
+    check.add_argument(
+        "--config", metavar="FILE", help="YAML file merged over the defaults (personas, llm)"
+    )
+    check.add_argument(
+        "--lang", choices=available_languages(), help="language of the texts (default: ru)"
+    )
+    check.add_argument(
+        "--stdin-format",
+        choices=("text", "md"),
+        default="text",
+        help="how to read stdin (-): plain text or Markdown",
+    )
+    check.add_argument(
+        "--backend",
+        choices=BACKENDS,
+        help="openai (#5) or replay (recorded responses, offline)",
+    )
+    check.add_argument(
+        "--fixtures", metavar="PATH", help="replay fixture file or directory (llm.fixtures)"
+    )
+    check.add_argument(
+        "--explain",
+        action="store_true",
+        help="print the per-sentence load timeline, one column per persona",
+    )
+    return parser
+
+
+def _error(message: str) -> None:
+    print(f"brainlint: error: {message}", file=sys.stderr)
+
+
+def run_check(args: argparse.Namespace) -> int:
+    try:
+        config = load_config(
+            args.config,
+            known_rules=set(REGISTRY),
+            overrides={
+                "lang": args.lang,
+                "llm": {"backend": args.backend, "fixtures": args.fixtures},
+            },
+        )
+        config.require_personas()
+    except ConfigError as exc:
+        _error(str(exc))
+        return EXIT_ERROR
+
+    paths = expand_paths(args.paths)
+    if not paths:
+        _error("no .txt or .md files found")
+        return EXIT_ERROR
+
+    results: list[LintResult] = []
+    had_error = False
+    for path in paths:
+        try:
+            results.append(lint(read_source(path, args.stdin_format), config))
+        except SourceError as exc:
+            _error(str(exc))
+            had_error = True
+        except BackendError as exc:
+            _error(f"{path}: {exc}")
+            had_error = True
+
+    if args.explain and args.format == "text":
+        sys.stdout.write(format_explain(results))
+    render = {"text": format_text, "json": format_json}
+    sys.stdout.write(render[args.format](results))
+    if had_error:
+        return EXIT_ERROR
+    return EXIT_FINDINGS if any(r.diagnostics for r in results) else EXIT_CLEAN
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:  # argparse exits 2 on usage errors, 0 on --help/--version
+        return int(exc.code or 0)
+    if args.command == "check":
+        return run_check(args)
+    parser.error(f"unknown command {args.command}")  # pragma: no cover
+    return EXIT_ERROR  # pragma: no cover

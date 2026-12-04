@@ -1,0 +1,243 @@
+{
+  "format": "brainlint-replay/1",
+  "source": "examples/ru/hash-table.md",
+  "recorded_with": {
+    "model": "hand-written",
+    "date": "2026-12-04",
+    "note": "Illustrative responses for the CLI demo and tests, not model output."
+  },
+  "extractions": [
+    {
+      "text": "Хеш-таблица хранит пары «ключ — значение» и находит значение по ключу почти мгновенно.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "hash_table",
+            "surface": "Хеш-таблица"
+          },
+          {
+            "id": "key_value_pair",
+            "surface": "пары «ключ — значение»"
+          }
+        ],
+        "referenced": [],
+        "missing_bridges": [],
+        "role": "definition",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Как ей удаётся не перебирать все ключи?",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "key_value_pair",
+            "surface": "ключи"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "open_question",
+        "questions_opened": [
+          {
+            "id": "q_fast",
+            "text": "Как найти значение без перебора ключей?"
+          }
+        ],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Ответ — хеш-функция.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "hash_function",
+            "surface": "хеш-функция"
+          }
+        ],
+        "referenced": [],
+        "missing_bridges": [],
+        "role": "transition",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Хеш-функция превращает ключ в число, т. е. в номер корзины в массиве.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "bucket",
+            "surface": "номер корзины"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "hash_function",
+            "surface": "Хеш-функция"
+          },
+          {
+            "id": "array",
+            "surface": "в массиве"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "mechanism",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Таблица кладёт пару в корзину с этим номером и потом ищет её там же.",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "hash_table",
+            "surface": "Таблица"
+          },
+          {
+            "id": "bucket",
+            "surface": "в корзину"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "mechanism",
+        "questions_opened": [],
+        "questions_closed": [
+          "q_fast"
+        ]
+      }
+    },
+    {
+      "text": "Иногда два ключа попадают в одну корзину.",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "bucket",
+            "surface": "в одну корзину"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "example",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Это называется коллизией.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "collision",
+            "surface": "коллизией"
+          }
+        ],
+        "referenced": [],
+        "missing_bridges": [],
+        "role": "definition",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Представьте гардероб: номерок сразу говорит, на каком крючке висит пальто.",
+      "extraction": {
+        "introduced": [],
+        "referenced": [
+          {
+            "id": "hash_function",
+            "surface": "номерок"
+          },
+          {
+            "id": "bucket",
+            "surface": "на каком крючке"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "analogy",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Когда корзины заполняются, таблица увеличивает массив, напр. вдвое, и раскладывает пары заново.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "resizing",
+            "surface": "увеличивает массив"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "bucket",
+            "surface": "корзины"
+          },
+          {
+            "id": "array",
+            "surface": "массив"
+          }
+        ],
+        "missing_bridges": [],
+        "role": "mechanism",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    },
+    {
+      "text": "Итак, хеш-функция, корзины, разрешение коллизий и т. д. дают быстрый поиск.",
+      "extraction": {
+        "introduced": [
+          {
+            "id": "collision_resolution",
+            "surface": "разрешение коллизий"
+          }
+        ],
+        "referenced": [
+          {
+            "id": "hash_function",
+            "surface": ""
+          },
+          {
+            "id": "bucket",
+            "surface": ""
+          }
+        ],
+        "missing_bridges": [],
+        "role": "recap",
+        "questions_opened": [],
+        "questions_closed": []
+      }
+    }
+  ],
+  "signals": [
+    {
+      "text": "Хеш-функция превращает ключ в число, т. е. в номер корзины в массиве.",
+      "persona_id": "novice",
+      "rule_id": "LOD001",
+      "note": ""
+    },
+    {
+      "text": "Итак, хеш-функция, корзины, разрешение коллизий и т. д. дают быстрый поиск.",
+      "persona_id": "novice",
+      "rule_id": "LOD003",
+      "note": "«Разрешение коллизий» в тексте не объяснялось."
+    },
+    {
+      "text": "Итак, хеш-функция, корзины, разрешение коллизий и т. д. дают быстрый поиск.",
+      "persona_id": "target",
+      "rule_id": "LOD003",
+      "note": "«Разрешение коллизий» в тексте не объяснялось."
+    },
+    {
+      "text": "Итак, хеш-функция, корзины, разрешение коллизий и т. д. дают быстрый поиск.",
+      "persona_id": "expert",
+      "rule_id": "RED001",
+      "note": ""
+    }
+  ]
+}
