@@ -1,0 +1,37 @@
+{
+  "format": "brainlint-replay/2",
+  "extractions": [
+    {
+      "text": "The gate has lost power.",
+      "extraction": {
+        "role": "claim"
+      }
+    },
+    {
+      "text": "Therefore its bolt is down.",
+      "extraction": {
+        "role": "claim",
+        "prerequisites": [
+          {
+            "concept": "new:bolt_fallback",
+            "proposition": "An unpowered gate drops its bolt.",
+            "stated_in_text": false
+          }
+        ]
+      }
+    },
+    {
+      "text": "An unpowered gate drops its bolt, so its bolt is down.",
+      "extraction": {
+        "role": "claim",
+        "prerequisites": [
+          {
+            "concept": "new:bolt_fallback",
+            "proposition": "An unpowered gate drops its bolt.",
+            "stated_in_text": true
+          }
+        ]
+      }
+    }
+  ]
+}
