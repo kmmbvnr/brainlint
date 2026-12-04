@@ -1,0 +1,127 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/var/folders/3c/wvmv6wp919x6fds0cpt4_5lc0000gn/T/tmph9ha_fxr/control.txt",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "For example, the index card lists the gear ratio in blue.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:index_card",
+            "surface": "the index card",
+            "named": true
+          },
+          {
+            "concept": "gear_ratio",
+            "surface": "the gear ratio",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The index card lists the gear ratio in blue."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:index_card",
+            "surface": "the index card",
+            "named": true
+          },
+          {
+            "concept": "gear_ratio",
+            "surface": "the gear ratio",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The index card lists the gear ratio in blue."
+        ]
+      }
+    },
+    {
+      "text": "Use the gear ratio to calculate the output speed.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "gear_ratio",
+            "surface": "gear ratio",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "gear_ratio",
+            "target": "calculate the output speed",
+            "given": "Use the gear ratio",
+            "proposition": "The gear ratio can be used to calculate the output speed.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Use the gear ratio to calculate the output speed."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "gear_ratio",
+            "surface": "gear ratio",
+            "named": true
+          },
+          {
+            "concept": "new:index_card",
+            "surface": "the gear ratio",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "gear_ratio",
+            "proposition": "The gear ratio can be used to calculate the output speed.",
+            "stated_in_text": false,
+            "target": "calculate the output speed",
+            "given": "Use the gear ratio"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Use the gear ratio to calculate the output speed."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

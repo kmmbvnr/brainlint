@@ -1,0 +1,192 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/var/folders/3c/wvmv6wp919x6fds0cpt4_5lc0000gn/T/tmpve8v2llj/control.txt",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "The bindery issues tape in whole strips.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bindery",
+            "surface": "The bindery",
+            "named": true
+          },
+          {
+            "concept": "new:tape",
+            "surface": "tape",
+            "named": true
+          },
+          {
+            "concept": "new:whole_strips",
+            "surface": "whole strips",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The bindery issues tape only in whole strips."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bindery",
+            "surface": "The bindery",
+            "named": true
+          },
+          {
+            "concept": "new:tape",
+            "surface": "tape",
+            "named": true
+          },
+          {
+            "concept": "new:whole_strips",
+            "surface": "whole strips",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The bindery issues tape only in whole strips."
+        ]
+      }
+    },
+    {
+      "text": "Each strip covers four booklets.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "Each strip",
+            "named": true
+          },
+          {
+            "concept": "new:bindery",
+            "surface": "booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Each strip covers four booklets."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "Each strip",
+            "named": true
+          },
+          {
+            "concept": "new:bindery",
+            "surface": "booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Each strip covers four booklets."
+        ]
+      }
+    },
+    {
+      "text": "Order enough strips for seventeen booklets.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "strips",
+            "named": true
+          },
+          {
+            "concept": "new:bindery",
+            "surface": "booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:whole_strips",
+            "target": "",
+            "given": "",
+            "proposition": "The bindery issues tape only in whole strips, each covering four booklets.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Order enough strips for seventeen booklets."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:whole_strips",
+            "surface": "strips",
+            "named": true
+          },
+          {
+            "concept": "new:bindery",
+            "surface": "booklets",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:whole_strips",
+            "proposition": "The bindery issues tape only in whole strips, each covering four booklets.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Order enough strips for seventeen booklets."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}
