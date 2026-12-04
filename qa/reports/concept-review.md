@@ -10,6 +10,11 @@ things, or would give the wrong verdict, it is a finding below. Case references 
 `<case> s<N>` (sentence N).
 
 Each finding has a proposed decision. The PM can accept or reject findings by number in #4.
+
+Status: all 17 findings were accepted as D11–D18 (docs/CONCEPT.md, "QA concept review (#4)"). This
+review uses the D7 code names; D8 replaced them with rule ids (`overload` LOD001, `missing_bridge`
+LOD002, `cold_reference` MEM001, `redundant` RED001, `misconception_clash` MIS001, `unmotivated`
+QUD001).
 Numbers in proposals are marked `assumption` (D6) unless they come from a case.
 
 ## Summary
