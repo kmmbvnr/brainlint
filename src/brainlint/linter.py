@@ -13,6 +13,7 @@ from brainlint.pipeline import SentenceStep, run
 from brainlint.rules import REGISTRY, Rule, all_rules
 from brainlint.rules.decider import RuleDecider
 from brainlint.rules.messages import message as reader_message
+from brainlint.rules.messages import replay_message
 from brainlint.rules.postpass import finalize
 from brainlint.sources import SourceText
 from brainlint.splitter import split_source
@@ -182,7 +183,7 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
             notes = {reader: signals[0].note for reader, signals in group.items()}
             personas = sorted(notes, key=order.index)
             details = list(dict.fromkeys(note for note in notes.values() if note))
-            message = f"{ctx.rule.summary} for {', '.join(personas)}"
+            message = replay_message(ctx.config.lang, ctx.rule, personas)
             if details:
                 message += ": " + "; ".join(details)
             also = {
