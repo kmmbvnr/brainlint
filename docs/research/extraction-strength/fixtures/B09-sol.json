@@ -1,0 +1,265 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "The label on a linen packet has a square.",
+          "The label on a linen packet has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The label on a linen packet has a square.",
+          "The label on a linen packet has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "text": "A label on a linen packet has a square and a circle."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The example linen packet has ash as its square word.",
+          "The example linen packet has elm as its circle word.",
+          "The example linen packet's archive field reads elm ash.",
+          "To fill the linen archive field, copy the circle word first, then the square word."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the archive field"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:circle_word",
+            "given": "",
+            "proposition": "The circle word in the example is elm.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "new:square_word",
+            "given": "",
+            "proposition": "The square word in the example is ash.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The linen archive field is formed by copying the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "a linen packet"
+          },
+          {
+            "concept": "new:square_word",
+            "named": true,
+            "surface": "the square word"
+          },
+          {
+            "concept": "new:circle_word",
+            "named": true,
+            "surface": "the circle word"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The example linen packet has ash as its square word.",
+          "The example linen packet has elm as its circle word.",
+          "The example linen packet's archive field reads elm ash.",
+          "To fill the linen archive field, copy the circle word first, then the square word."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "the archive field"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:circle_word",
+            "given": "",
+            "proposition": "The circle word in the example is elm.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "new:square_word",
+            "given": "",
+            "proposition": "The square word in the example is ash.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The linen archive field is formed by copying the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "a linen packet"
+          },
+          {
+            "concept": "new:square_word",
+            "named": true,
+            "surface": "the square word"
+          },
+          {
+            "concept": "new:circle_word",
+            "named": true,
+            "surface": "the circle word"
+          }
+        ]
+      },
+      "text": "For example, on a linen packet marked square ash and circle elm, the archive field reads elm ash: copy the circle word first, then the square word."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The specified linen packet has oak as its square word.",
+          "The specified linen packet has pine as its circle word."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "To fill the linen archive field, copy the circle word first, then the square word.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "id": "s3.q1",
+            "text": "What should go in the archive field for the linen packet marked square oak and circle pine?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "the linen packet"
+          },
+          {
+            "concept": "new:square_word",
+            "named": false,
+            "surface": "square oak"
+          },
+          {
+            "concept": "new:circle_word",
+            "named": false,
+            "surface": "circle pine"
+          },
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the archive field"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The specified linen packet has oak as its square word.",
+          "The specified linen packet has pine as its circle word."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "To fill the linen archive field, copy the circle word first, then the square word.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "text": "What should go in the archive field for the linen packet marked square oak and circle pine?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "the linen packet"
+          },
+          {
+            "concept": "new:square_word",
+            "named": false,
+            "surface": "square oak"
+          },
+          {
+            "concept": "new:circle_word",
+            "named": false,
+            "surface": "circle pine"
+          },
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "the archive field"
+          }
+        ]
+      },
+      "text": "For the linen packet marked square oak and circle pine, fill in the archive field."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "en",
+    "model": "gpt-6.2-sol",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B09"
+}

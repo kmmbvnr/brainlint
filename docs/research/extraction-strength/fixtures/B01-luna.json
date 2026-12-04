@@ -1,0 +1,228 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "A label on a linen packet has a square and a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:label",
+            "named": true,
+            "surface": "A label"
+          },
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "a linen packet"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "surface": "a square"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "surface": "a circle"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "A label on a linen packet has a square and a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:label",
+            "named": true,
+            "surface": "A label"
+          },
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "a linen packet"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "surface": "a square"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "surface": "a circle"
+          }
+        ]
+      },
+      "text": "A label on a linen packet has a square and a circle."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Fill in the archive field for the linen packet marked square oak and circle pine."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "linen packet"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "surface": "square"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "surface": "circle"
+          },
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "archive field"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Fill in the archive field for the linen packet marked square oak and circle pine."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "linen packet"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "surface": "square"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "surface": "circle"
+          },
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "archive field"
+          }
+        ]
+      },
+      "text": "For the linen packet marked square oak and circle pine, fill in the archive field."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "For linen packets, make the archive entry by copying the circle word followed by the square word."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "archive entry"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "linen packets"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "surface": "circle word"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "surface": "square word"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "For linen packets, make the archive entry by copying the circle word followed by the square word."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "archive entry"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:linen_packet",
+            "named": true,
+            "surface": "linen packets"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "surface": "circle word"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "surface": "square word"
+          }
+        ]
+      },
+      "text": "For linen packets, make the archive entry by copying the circle word followed by the square word."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "en",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B01"
+}

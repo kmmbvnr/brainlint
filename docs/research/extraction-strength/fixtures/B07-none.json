@@ -1,0 +1,87 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "A label on a linen packet has a square and a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:linen_packet_label",
+            "named": true,
+            "span": null,
+            "surface": "A label on a linen packet"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "span": null,
+            "surface": "a square"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "span": null,
+            "surface": "a circle"
+          }
+        ]
+      },
+      "text": "A label on a linen packet has a square and a circle."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Fill in the archive field for the linen packet marked square oak and circle pine."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:linen_packet_label",
+            "given": "",
+            "proposition": "The linen packet is marked with square oak and circle pine.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:linen_packet_label",
+            "named": false,
+            "span": null,
+            "surface": "the linen packet marked square oak and circle pine"
+          },
+          {
+            "concept": "new:square",
+            "named": true,
+            "span": null,
+            "surface": "square"
+          },
+          {
+            "concept": "new:circle",
+            "named": true,
+            "span": null,
+            "surface": "circle"
+          },
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "span": null,
+            "surface": "archive field"
+          }
+        ]
+      },
+      "text": "For the linen packet marked square oak and circle pine, fill in the archive field."
+    }
+  ],
+  "source": "B07"
+}

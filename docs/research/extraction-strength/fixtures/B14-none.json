@@ -1,0 +1,104 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "На карточке кружки указаны масса кружки с водой и масса пустой кружки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "span": null,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "span": null,
+            "surface": "масса пустой кружки"
+          }
+        ]
+      },
+      "text": "На карточке кружки указаны масса с водой и масса пустой кружки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Для кружки массой семьсот граммов с водой и двести без воды нужно заполнить поле «налив»."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:mug_mass_with_water",
+            "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+            "proposition": "У кружки с водой масса семьсот граммов.",
+            "stated_in_text": true,
+            "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив»."
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "given": "Для кружки указаны масса с водой и масса пустой кружки.",
+            "proposition": "Масса кружки без воды — двести граммов.",
+            "stated_in_text": true,
+            "target": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив»."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "span": null,
+            "surface": "поле «налив»"
+          }
+        ]
+      },
+      "text": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив»."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Чтобы заполнить поле «налив» в карточке кружки, вычтите массу пустой кружки из массы кружки с водой."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "span": null,
+            "surface": "поля «налив»"
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "span": null,
+            "surface": "массу пустой кружки"
+          },
+          {
+            "concept": "new:mug_mass_with_water",
+            "named": true,
+            "span": null,
+            "surface": "массы кружки с водой"
+          }
+        ]
+      },
+      "text": "В карточке кружки для поля «налив» вычтите массу пустой кружки из массы кружки с водой."
+    }
+  ],
+  "source": "B14"
+}

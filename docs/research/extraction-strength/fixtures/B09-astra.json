@@ -1,0 +1,189 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "A label on a linen packet has a square.",
+          "The same label has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "A label on a linen packet has a square.",
+          "The same label has a circle."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": []
+      },
+      "text": "A label on a linen packet has a square and a circle."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The example linen packet has the square word ash.",
+          "The example linen packet has the circle word elm.",
+          "The archive field for linen lists the circle word first and the square word second.",
+          "The example linen packet’s archive field reads elm ash."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the archive field"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "In the example, elm is the circle word and ash is the square word.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The linen archive field takes the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The example linen packet has the square word ash.",
+          "The example linen packet has the circle word elm.",
+          "The archive field for linen lists the circle word first and the square word second.",
+          "The example linen packet’s archive field reads elm ash."
+        ],
+        "introduced": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "the archive field"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "In the example, elm is the circle word and ash is the square word.",
+            "stated_in_text": true,
+            "target": ""
+          },
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The linen archive field takes the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": []
+      },
+      "text": "For example, on a linen packet marked square ash and circle elm, the archive field reads elm ash: copy the circle word first, then the square word."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "The linen packet’s square word is oak.",
+          "The linen packet’s circle word is pine."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The archive field for linen lists the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "id": "s3.q1",
+            "text": "What goes in the archive field for the linen packet marked square oak and circle pine?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "archive_entry",
+            "named": false,
+            "surface": "the archive field"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "The linen packet’s square word is oak.",
+          "The linen packet’s circle word is pine."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "archive_entry",
+            "given": "",
+            "proposition": "The archive field for linen lists the circle word first and the square word second.",
+            "stated_in_text": true,
+            "target": ""
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "text": "What goes in the archive field for the linen packet marked square oak and circle pine?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "archive_entry",
+            "named": true,
+            "surface": "the archive field"
+          }
+        ]
+      },
+      "text": "For the linen packet marked square oak and circle pine, fill in the archive field."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "en",
+    "model": "gpt-6.2-astra",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B09"
+}

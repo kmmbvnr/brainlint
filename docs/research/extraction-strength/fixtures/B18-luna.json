@@ -1,0 +1,238 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "На карточке кружки указана масса кружки с водой.",
+          "На карточке кружки указана масса пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "surface": "масса пустой кружки"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "definition",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "На карточке кружки указана масса кружки с водой.",
+          "На карточке кружки указана масса пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "surface": "масса пустой кружки"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "definition",
+        "used": []
+      },
+      "text": "На карточке кружки указаны масса с водой и масса пустой кружки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Поле «налив» пусто.",
+          "Поле «запас» пусто."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "Поле «налив»"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "surface": "«запас»"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Поле «налив» пусто.",
+          "Поле «запас» пусто."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": true,
+            "surface": "Поле «налив»"
+          },
+          {
+            "concept": "reserve_field",
+            "named": true,
+            "surface": "«запас»"
+          }
+        ]
+      },
+      "text": "Поля «налив» и «запас» пусты."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Масса кружки с водой — девятьсот граммов.",
+          "Масса кружки без воды — триста граммов.",
+          "Для поля «налив» из девятисот вычитают триста.",
+          "В поле «налив» записывают шестьсот."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "поле «налив»"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "Масса кружки с водой — девятьсот граммов, а без воды — триста.",
+            "proposition": "Поле «налив» показывает массу воды в кружке.",
+            "stated_in_text": false,
+            "target": "Для поля «налив» из девятисот вычитают триста и записывают шестьсот."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Масса кружки с водой — девятьсот граммов.",
+          "Масса кружки без воды — триста граммов.",
+          "Для поля «налив» из девятисот вычитают триста.",
+          "В поле «налив» записывают шестьсот."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": true,
+            "surface": "поле «налив»"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "Масса кружки с водой — девятьсот граммов, а без воды — триста.",
+            "proposition": "Поле «налив» показывает массу воды в кружке.",
+            "stated_in_text": false,
+            "target": "Для поля «налив» из девятисот вычитают триста и записывают шестьсот."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": []
+      },
+      "text": "Например, у кружки с водой масса девятьсот граммов, без воды — триста, поэтому для поля «налив» из девятисот вычитают триста и записывают шестьсот."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Нужно заполнить поле кружки массой семьсот граммов с водой и двести граммов без воды."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "Для поля «налив» из девятисот вычитают триста.",
+            "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.",
+            "stated_in_text": true,
+            "target": "заполните поле"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "поле"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Нужно заполнить поле кружки массой семьсот граммов с водой и двести граммов без воды."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "Для поля «налив» из девятисот вычитают триста.",
+            "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.",
+            "stated_in_text": true,
+            "target": "заполните поле"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "поле"
+          }
+        ]
+      },
+      "text": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "ru",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B18"
+}

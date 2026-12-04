@@ -1,0 +1,203 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "Нужно осмотреть номера на обоих концах полки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:shelf_end_numbers",
+            "named": true,
+            "surface": "номера на обоих концах полки"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Нужно осмотреть номера на обоих концах полки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:shelf_end_numbers",
+            "named": true,
+            "surface": "номера на обоих концах полки"
+          }
+        ]
+      },
+      "text": "Осмотрите номера на обоих концах полки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "В примере номера на концах полки — четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Хранитель отмечает размах, равный шести."
+        ],
+        "introduced": [
+          {
+            "concept": "shelf_span",
+            "named": false,
+            "surface": "размах"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "given": "у полки с номерами четыре и десять хранитель вычитает четыре из десяти",
+            "proposition": "Размах номеров равен разности между большим и меньшим номерами на концах полки.",
+            "stated_in_text": false,
+            "target": "отмечает размах шесть"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:shelf_end_numbers",
+            "named": true,
+            "surface": "номерами четыре и десять"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "В примере номера на концах полки — четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Хранитель отмечает размах, равный шести."
+        ],
+        "introduced": [
+          {
+            "concept": "shelf_span",
+            "named": true,
+            "surface": "размах"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "given": "у полки с номерами четыре и десять хранитель вычитает четыре из десяти",
+            "proposition": "Размах номеров равен разности между большим и меньшим номерами на концах полки.",
+            "stated_in_text": false,
+            "target": "отмечает размах шесть"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:shelf_end_numbers",
+            "named": true,
+            "surface": "номерами четыре и десять"
+          }
+        ]
+      },
+      "text": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Нужно записать в каталог код полки с номерами шесть и четырнадцать."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "given": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть.",
+            "proposition": "Код полки определяется размахом номеров на её концах.",
+            "stated_in_text": false,
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "id": "s3.q1",
+            "text": "Какой код нужно записать для полки с номерами шесть и четырнадцать?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "surface": "код полки"
+          },
+          {
+            "concept": "new:shelf_end_numbers",
+            "named": true,
+            "surface": "номерами шесть и четырнадцать"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Нужно записать в каталог код полки с номерами шесть и четырнадцать."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "given": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть.",
+            "proposition": "Код полки определяется размахом номеров на её концах.",
+            "stated_in_text": false,
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "text": "Какой код нужно записать для полки с номерами шесть и четырнадцать?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "surface": "код полки"
+          },
+          {
+            "concept": "new:shelf_end_numbers",
+            "named": true,
+            "surface": "номерами шесть и четырнадцать"
+          }
+        ]
+      },
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "ru",
+    "model": "gpt-6.2-sol",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "P01"
+}

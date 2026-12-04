@@ -1,0 +1,243 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "На карточке кружки указана масса кружки с водой.",
+          "На карточке кружки указана масса пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "new:mug_card",
+            "named": true,
+            "surface": "карточке кружки"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:mug_mass_with_water",
+            "named": true,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "масса пустой кружки"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "На карточке кружки указана масса кружки с водой.",
+          "На карточке кружки указана масса пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "new:mug_card",
+            "named": true,
+            "surface": "карточке кружки"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:mug_mass_with_water",
+            "named": true,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "масса пустой кружки"
+          }
+        ]
+      },
+      "text": "На карточке кружки указаны масса с водой и масса пустой кружки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Масса кружки с водой составляет семьсот граммов.",
+          "Масса пустой кружки составляет двести граммов."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "массой семьсот граммов с водой и двести без воды",
+            "proposition": "В поле «налив» кружки записывают массу воды: из массы кружки с водой вычитают массу пустой кружки.",
+            "stated_in_text": false,
+            "target": "заполните поле «налив»"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "id": "s2.q1",
+            "text": "Какое значение записать в поле «налив» кружки?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:mug_mass_with_water",
+            "named": true,
+            "surface": "семьсот граммов с водой"
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "двести без воды"
+          },
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "поле «налив»"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Масса кружки с водой составляет семьсот граммов.",
+          "Масса пустой кружки составляет двести граммов."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "массой семьсот граммов с водой и двести без воды",
+            "proposition": "В поле «налив» кружки записывают массу воды: из массы кружки с водой вычитают массу пустой кружки.",
+            "stated_in_text": false,
+            "target": "заполните поле «налив»"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [
+          {
+            "text": "Какое значение записать в поле «налив» кружки?"
+          }
+        ],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:mug_mass_with_water",
+            "named": true,
+            "surface": "семьсот граммов с водой"
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "двести без воды"
+          },
+          {
+            "concept": "fill_field",
+            "named": true,
+            "surface": "поле «налив»"
+          }
+        ]
+      },
+      "text": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив»."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Значение поля «налив» в карточке кружки равно массе кружки с водой за вычетом массы пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "поля «налив»"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [
+          "s2.q1"
+        ],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:mug_card",
+            "named": true,
+            "surface": "карточке кружки"
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "массу пустой кружки"
+          },
+          {
+            "concept": "new:mug_mass_with_water",
+            "named": true,
+            "surface": "массы кружки с водой"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Значение поля «налив» в карточке кружки равно массе кружки с водой за вычетом массы пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": true,
+            "surface": "поля «налив»"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [
+          "s2.q1"
+        ],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:mug_card",
+            "named": true,
+            "surface": "карточке кружки"
+          },
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "массу пустой кружки"
+          },
+          {
+            "concept": "new:mug_mass_with_water",
+            "named": true,
+            "surface": "массы кружки с водой"
+          }
+        ]
+      },
+      "text": "В карточке кружки для поля «налив» вычтите массу пустой кружки из массы кружки с водой."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "ru",
+    "model": "gpt-6.2-astra",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B14"
+}
