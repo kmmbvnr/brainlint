@@ -64,9 +64,11 @@ class _TextState:
     read: list[Sentence] = field(default_factory=list)
     concepts: dict[str, None] = field(default_factory=dict)
     questions: dict[str, OpenQuestion] = field(default_factory=dict)
+    claims: list[str] = field(default_factory=list)
 
     def advance(self, sentence: Sentence, extraction: Extraction) -> None:
         self.read.append(sentence)
+        self.claims.extend(extraction.claims)
         for concept_id in extraction.concept_ids():
             self.concepts.setdefault(concept_id)
         for question_id in extraction.questions_closed:
@@ -135,6 +137,7 @@ def run(
             heading=titles.get(sentence.section),
             section_start=sentence.section != previous_section and sentence.section != 0,
             code=code,
+            claims=tuple(text_state.claims),
         )
         extraction = _with_spans(extractor.extract(sentence, context), text, sentence.span)
         concept_ids = extraction.concept_ids()

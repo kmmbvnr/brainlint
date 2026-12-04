@@ -1,0 +1,313 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-05-reverse-cohesion.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "low"
+  },
+  "extractions": [
+    {
+      "text": "A table stores rows in no particular order.",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "table_row",
+            "surface": "rows",
+            "named": false
+          },
+          {
+            "concept": "row_order",
+            "surface": "in no particular order",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A table stores rows in no particular order."
+        ]
+      },
+      "raw": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "table_row",
+            "surface": "rows",
+            "named": false
+          },
+          {
+            "concept": "row_order",
+            "surface": "in no particular order",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A table stores rows in no particular order."
+        ]
+      }
+    },
+    {
+      "text": "To find the rows where `email = 'ann@example.com'`, the database has to read every row and check it.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "table_row",
+            "surface": "rows",
+            "named": false
+          },
+          {
+            "concept": "full_scan",
+            "surface": "read every row and check it",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "table_row",
+            "proposition": "A table contains rows.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "row_order",
+            "proposition": "The rows are unordered, so there is no built-in way to jump directly to the matching rows.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "To find the rows where `email = 'ann@example.com'`, the database has to read every row.",
+          "To find the rows where `email = 'ann@example.com'`, the database has to check each row."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "table_row",
+            "surface": "rows",
+            "named": false
+          },
+          {
+            "concept": "full_scan",
+            "surface": "read every row and check it",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "table_row",
+            "proposition": "A table contains rows.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "row_order",
+            "proposition": "The rows are unordered, so there is no built-in way to jump directly to the matching rows.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "To find the rows where `email = 'ann@example.com'`, the database has to read every row.",
+          "To find the rows where `email = 'ann@example.com'`, the database has to check each row."
+        ]
+      }
+    },
+    {
+      "text": "This is called a full table scan, and on a table with ten million rows it can take seconds.",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "full_scan",
+            "surface": "a full table scan",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "table_row",
+            "surface": "a table with ten million rows",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "table_row",
+            "proposition": "A table can contain many rows that must be read one by one.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Reading every row and checking it is called a full table scan.",
+          "On a table with ten million rows, a full table scan can take seconds."
+        ]
+      },
+      "raw": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "full_scan",
+            "surface": "a full table scan",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "table_row",
+            "surface": "a table with ten million rows",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "table_row",
+            "proposition": "A table can contain many rows that must be read one by one.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Reading every row and checking it is called a full table scan.",
+          "On a table with ten million rows, a full table scan can take seconds."
+        ]
+      }
+    },
+    {
+      "text": "An index works like the index at the back of a book: a sorted list of values, each with the page where it appears.",
+      "extraction": {
+        "role": "analogy",
+        "introduced": [
+          {
+            "concept": "index",
+            "surface": "An index",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "An index works like the index at the back of a book.",
+          "An index is a sorted list of values, each with the page where it appears."
+        ]
+      },
+      "raw": {
+        "role": "analogy",
+        "introduced": [
+          {
+            "concept": "index",
+            "surface": "An index",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "An index works like the index at the back of a book.",
+          "An index is a sorted list of values, each with the page where it appears."
+        ]
+      }
+    },
+    {
+      "text": "With an index on `email`, the database looks up the value in the sorted list and jumps straight to the matching rows.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "sorted_lookup",
+            "surface": "looks up the value in the sorted list",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "index",
+            "surface": "an index",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "index",
+            "proposition": "An index is a sorted list of values with the rows or pages where they appear.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "With an index on `email`, the database looks up the value in the sorted list.",
+          "With an index on `email`, the database jumps straight to the matching rows."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "sorted_lookup",
+            "surface": "looks up the value in the sorted list",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "index",
+            "surface": "an index",
+            "named": true
+          },
+          {
+            "concept": "index",
+            "surface": "the sorted list",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "index",
+            "proposition": "An index is a sorted list of values with the rows or pages where they appear.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "With an index on `email`, the database looks up the value in the sorted list.",
+          "With an index on `email`, the database jumps straight to the matching rows."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

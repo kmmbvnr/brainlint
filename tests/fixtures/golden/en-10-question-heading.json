@@ -1,0 +1,299 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-10-question-heading.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "low"
+  },
+  "extractions": [
+    {
+      "text": "`git pull` runs two commands: `git fetch` downloads new commits from the server, and `git merge` joins them into your branch.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "fetch",
+            "surface": "git fetch",
+            "named": true
+          },
+          {
+            "concept": "merge",
+            "surface": "git merge",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "git_pull",
+            "surface": "`git pull`",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "pull_only_downloads",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "`git pull` runs two commands.",
+          "`git fetch` downloads new commits from the server.",
+          "`git merge` joins new commits into your branch."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "fetch",
+            "surface": "git fetch",
+            "named": true
+          },
+          {
+            "concept": "merge",
+            "surface": "git merge",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "git_pull",
+            "surface": "`git pull`",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "pull_only_downloads",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "`git pull` runs two commands.",
+          "`git fetch` downloads new commits from the server.",
+          "`git merge` joins new commits into your branch."
+        ]
+      }
+    },
+    {
+      "text": "If you committed locally while a teammate pushed to the same branch, the two histories have diverged.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:local_commit_and_remote_push_on_same_branch",
+            "surface": "If you committed locally while a teammate pushed to the same branch",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "diverged_history",
+            "surface": "the two histories have diverged",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "diverged_history",
+            "proposition": "Two histories have different commits and no longer line up in a single line of history.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If you committed locally while a teammate pushed to the same branch, the two histories have diverged."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "new:local_commit_and_remote_push_on_same_branch",
+            "surface": "If you committed locally while a teammate pushed to the same branch",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "diverged_history",
+            "surface": "the two histories have diverged",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "diverged_history",
+            "proposition": "Two histories have different commits and no longer line up in a single line of history.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If you committed locally while a teammate pushed to the same branch, the two histories have diverged."
+        ]
+      }
+    },
+    {
+      "text": "Git cannot put one history after the other without rewriting commits, so it joins them with a new commit that has two parents.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "merge_commit",
+            "surface": "a new commit",
+            "named": false
+          },
+          {
+            "concept": "commit_parents",
+            "surface": "that has two parents",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "diverged_history",
+            "surface": "one history after the other",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "diverged_history",
+            "proposition": "The local and remote histories have diverged, so they cannot be arranged as a single linear history without changing existing commits.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "pull_only_downloads",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Git cannot put one history after the other without rewriting commits.",
+          "Git joins the histories with a new commit that has two parents."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "merge_commit",
+            "surface": "a new commit",
+            "named": false
+          },
+          {
+            "concept": "commit_parents",
+            "surface": "that has two parents",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "diverged_history",
+            "surface": "one history after the other",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "diverged_history",
+            "proposition": "The local and remote histories have diverged, so they cannot be arranged as a single linear history without changing existing commits.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "pull_only_downloads",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Git cannot put one history after the other without rewriting commits.",
+          "Git joins the histories with a new commit that has two parents."
+        ]
+      }
+    },
+    {
+      "text": "That commit is the \"Merge branch 'main' of …\" line you see in the log.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "merge_commit",
+            "surface": "That commit",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "merge_commit",
+            "proposition": "A merge commit is the new commit with two parents created when Git joins diverged histories.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "git_pull",
+            "proposition": "`git pull` can create a merge commit.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The merge commit is the \"Merge branch 'main' of …\" line you see in the log."
+        ]
+      },
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "merge_commit",
+            "surface": "That commit",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "merge_commit",
+            "proposition": "A merge commit is the new commit with two parents created when Git joins diverged histories.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "git_pull",
+            "proposition": "`git pull` can create a merge commit.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The merge commit is the \"Merge branch 'main' of …\" line you see in the log."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

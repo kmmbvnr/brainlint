@@ -12,7 +12,7 @@ from brainlint.backends import BackendError, Recorder, ReplayExtractor, ReplayFi
 from brainlint.config import load_config
 from brainlint.linter import lint
 from brainlint.llm import ResponseCache, Usage, make_openai_extractor, price_for
-from brainlint.prompts import SCHEMA, build_messages
+from brainlint.prompts import PROMPT_VERSION, SCHEMA, build_messages
 from brainlint.sources import make_source
 from tests.conftest import EN_CONFIG
 
@@ -102,13 +102,14 @@ def test_prompt_holds_only_text_read_so_far_with_heading_and_code() -> None:
     client = fake_client()
     run_once(client)
     first, second = (r["messages"][1]["content"] for r in client.chat.completions.requests)
-    assert "Why is JavaScript single-threaded?  [the current sentence is the first" in first
+    assert "Why is JavaScript single-threaded?\n[The current sentence is the first" in first
     assert "event loop" not in first.split("VOCABULARY")[0]
     assert "The event loop then" not in first  # never later text
     # D18: the code block between the sentences is read context for the next sentence
     assert "setTimeout(cb, 0);" in second and "setTimeout(cb, 0);" not in first
     assert "- JavaScript runs your code on one thread." in second
-    assert "[the current sentence is the first" not in second
+    assert "[The current sentence is the first" not in second
+    assert "CLAIMS READ SO FAR:\n- JavaScript runs your code on one thread." in second
     assert "- parallel_js:" in first  # the misconception watch list
     assert first.startswith("LANGUAGE: en") and "event_loop: event loop" in first
 
@@ -221,7 +222,7 @@ def test_recording_replays_to_the_same_extractions(tmp_path) -> None:
     save_recording(path, records, source="a.md", config=cfg)
     fixture = ReplayFixture.load(path)
     assert fixture.recorded_with["model"] == "gpt-5.4-mini-2026-03-17"
-    assert fixture.recorded_with["prompt_version"] == "extract-v1"
+    assert fixture.recorded_with["prompt_version"] == PROMPT_VERSION
     assert fixture.extractions[0].raw["claims"] == ["JavaScript runs your code on one thread."]
     replay_cfg = load_config(
         str(EN_CONFIG), overrides={"llm": {"backend": "replay", "fixtures": str(path)}}

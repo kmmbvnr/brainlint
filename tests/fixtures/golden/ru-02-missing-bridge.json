@@ -1,0 +1,211 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-02-missing-bridge.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "low"
+  },
+  "extractions": [
+    {
+      "text": "Каждая инструкция в Dockerfile создаёт отдельный слой образа.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "инструкция в Dockerfile",
+            "named": false
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждая инструкция в Dockerfile создаёт отдельный слой образа."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "инструкция в Dockerfile",
+            "named": false
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждая инструкция в Dockerfile создаёт отдельный слой образа."
+        ]
+      }
+    },
+    {
+      "text": "Поэтому `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "`COPY . .`",
+            "named": false
+          },
+          {
+            "concept": "dependency_install",
+            "surface": "`pip install -r requirements.txt`",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "cache_invalidation",
+            "proposition": "Если раньше стоит инструкция с изменяющимся входом, то пересобираются и она сама, и все последующие слои.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "`COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "`COPY . .`",
+            "named": true
+          },
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "`RUN pip install -r requirements.txt`",
+            "named": true
+          },
+          {
+            "concept": "dependency_install",
+            "surface": "`pip install -r requirements.txt`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "cache_invalidation",
+            "proposition": "Если раньше стоит инструкция с изменяющимся входом, то пересобираются и она сама, и все последующие слои.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "`COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним."
+        ]
+      }
+    },
+    {
+      "text": "Тогда пересборка после правки кода занимает секунды, а не минуты.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "rebuild_time",
+            "surface": "пересборка",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "dependency_install",
+            "proposition": "Установка зависимостей уже выполнена до правки кода и может не пересобираться заново.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "image_layer",
+            "proposition": "Правка кода не должна заставлять пересобирать все предыдущие слои.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "После правки кода пересборка занимает секунды, а не минуты."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "rebuild_time",
+            "surface": "пересборка",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "dependency_install",
+            "proposition": "Установка зависимостей уже выполнена до правки кода и может не пересобираться заново.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "image_layer",
+            "proposition": "Правка кода не должна заставлять пересобирать все предыдущие слои.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "После правки кода пересборка занимает секунды, а не минуты."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

@@ -1,0 +1,220 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-06-misconception.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "low"
+  },
+  "extractions": [
+    {
+      "text": "Create the settings once: `const settings = { retries: 3, timeout: 1000 };`.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "const",
+            "surface": "const settings",
+            "named": true
+          },
+          {
+            "concept": "object",
+            "surface": "{ retries: 3, timeout: 1000 }",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A const declaration creates settings once.",
+          "settings is an object with retries equal to 3 and timeout equal to 1000."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "const",
+            "surface": "const settings",
+            "named": true
+          },
+          {
+            "concept": "object",
+            "surface": "{ retries: 3, timeout: 1000 }",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A const declaration creates settings once.",
+          "settings is an object with retries equal to 3 and timeout equal to 1000."
+        ]
+      }
+    },
+    {
+      "text": "When the user turns on slow-network mode, set `settings.timeout = 5000;` and every request after that waits longer.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "property_assignment",
+            "surface": "set `settings.timeout = 5000;`",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "object",
+            "surface": "`settings`",
+            "named": false
+          },
+          {
+            "concept": "binding_vs_value",
+            "surface": "`settings.timeout = 5000;`",
+            "named": false
+          },
+          {
+            "concept": "const",
+            "surface": "`settings`",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "binding_vs_value",
+            "proposition": "A `const` binding can still point to an object whose properties can be changed.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "property_assignment",
+            "proposition": "Assigning to an object property changes that property’s value.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "const_freezes_object",
+            "relation": "addresses"
+          }
+        ],
+        "claims": [
+          "When the user turns on slow-network mode, `settings.timeout` is set to 5000.",
+          "Every request after that waits longer."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "property_assignment",
+            "surface": "set `settings.timeout = 5000;`",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "object",
+            "surface": "`settings`",
+            "named": false
+          },
+          {
+            "concept": "binding_vs_value",
+            "surface": "`settings.timeout = 5000;`",
+            "named": false
+          },
+          {
+            "concept": "const declaration",
+            "surface": "`settings`",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "binding_vs_value",
+            "proposition": "A `const` binding can still point to an object whose properties can be changed.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "property_assignment",
+            "proposition": "Assigning to an object property changes that property’s value.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "const_freezes_object",
+            "relation": "addresses"
+          }
+        ],
+        "claims": [
+          "When the user turns on slow-network mode, `settings.timeout` is set to 5000.",
+          "Every request after that waits longer."
+        ]
+      }
+    },
+    {
+      "text": "The retry loop reads `settings.retries` before each attempt.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "object",
+            "surface": "settings.retries",
+            "named": false
+          },
+          {
+            "concept": "binding_vs_value",
+            "surface": "settings",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The retry loop reads `settings.retries` before each attempt."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "object",
+            "surface": "settings.retries",
+            "named": true
+          },
+          {
+            "concept": "binding_vs_value",
+            "surface": "settings",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The retry loop reads `settings.retries` before each attempt."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

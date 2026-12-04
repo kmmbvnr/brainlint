@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from brainlint.backends import ExtractionContext
     from brainlint.models import Sentence
 
-PROMPT_VERSION = "extract-v1"
+PROMPT_VERSION = "extract-v2"
 RECENT_SENTENCES = 3
 MAX_CODE_CHARS = 2000
 
@@ -108,10 +108,11 @@ goes in one list only.
 named: true if they contain the concept's name or an alias, false for pronouns and descriptions \
 such as "this mechanism".
 
-Prerequisites: what a reader needs in order to follow this sentence, including inferential steps \
-it takes for granted (a "therefore" resting on an unstated fact). Give the concept id and a short \
-proposition. stated_in_text: true if the text read so far or this sentence states it, false if \
-the text has not said it.
+Prerequisites: the facts and inferential steps a reader needs in order to follow this sentence, \
+above all the step that links a conclusion to its cause after "therefore", "so", "that is why". \
+Give the concept id and a short proposition. stated_in_text: true only if CLAIMS READ SO FAR or \
+this sentence explicitly says the proposition; false if the reader has to know or infer it. A \
+concept being mentioned earlier does not make a step about it stated.
 
 Role, exactly one:
 - definition: says what a concept is
@@ -122,7 +123,8 @@ Role, exactly one:
 - transition: signposts what comes next
 - open_question: raises a question without answering it
 - filler: no content (cliché, throat-clearing)
-- instruction: a step the reader performs
+- instruction: a step of a procedure, what the reader or a program does next ("set ...", "the \
+client then sends ...")
 - claim: a consequence or assertion, often after "therefore"
 - motivation: why the topic matters, with concrete content
 - paraphrase: restates the previous one or two sentences
@@ -162,10 +164,11 @@ language of the text with pronouns resolved. Empty for questions and filler.""",
 дословно. named: true, если в них есть название понятия или синоним, false для местоимений и \
 описаний вроде «этот механизм».
 
-Prerequisites: что нужно читателю, чтобы понять это предложение, включая выводы, которые оно \
-считает очевидными («поэтому», опирающееся на несказанный факт). Укажи id понятия и короткое \
-утверждение. stated_in_text: true, если прочитанный текст или это предложение это говорит, \
-false, если текст этого не говорил.
+Prerequisites: факты и шаги вывода, которые нужны читателю, чтобы понять это предложение, прежде \
+всего шаг, связывающий вывод с причиной после «поэтому», «так что», «вот почему». Укажи id понятия \
+и короткое утверждение. stated_in_text: true, только если CLAIMS READ SO FAR или это предложение \
+прямо это говорит; false, если читатель должен это знать или додумать. Упоминание понятия раньше \
+не делает шаг о нём сказанным.
 
 Role, ровно одна:
 - definition: говорит, что такое понятие
@@ -176,7 +179,8 @@ Role, ровно одна:
 - transition: сообщает, что будет дальше
 - open_question: ставит вопрос, не отвечая на него
 - filler: без содержания (штамп, вода)
-- instruction: шаг, который выполняет читатель
+- instruction: шаг процедуры, что делает читатель или программа дальше («задайте ...», «затем \
+клиент отправляет ...»)
 - claim: следствие или утверждение, часто после «поэтому»
 - motivation: зачем нужна тема, с конкретным содержанием
 - paraphrase: пересказ одного-двух предыдущих предложений
@@ -217,8 +221,13 @@ def build_messages(context: ExtractionContext, sentence: Sentence) -> list[dict[
     watch = [f"- {m.id}: {m.text}" for m in context.misconceptions]
     heading = context.heading or "(none)"
     if context.heading and context.section_start:
-        heading += "  [the current sentence is the first one in this section]"
+        heading += (
+            "\n[The current sentence is the first one under this heading. If the heading asks a "
+            "question, list that question in questions_opened unless the current sentence fully "
+            "answers it.]"
+        )
     recent = [f"- {s.text}" for s in context.read_so_far[-RECENT_SENTENCES:]]
+    claims = [f"- {claim}" for claim in context.claims]
     code = [block[:MAX_CODE_CHARS] for block in context.code]
     user = "\n\n".join(
         [
@@ -228,6 +237,7 @@ def build_messages(context: ExtractionContext, sentence: Sentence) -> list[dict[
             _section("OPEN QUESTIONS", questions),
             _section("MISCONCEPTION WATCH LIST", watch),
             f"CURRENT HEADING: {heading}",
+            _section("CLAIMS READ SO FAR", claims),
             _section(f"TEXT READ SO FAR (last {RECENT_SENTENCES} sentences)", recent),
             _section("CODE SHOWN JUST BEFORE THE CURRENT SENTENCE", code),
             f"CURRENT SENTENCE:\n{sentence.text}",

@@ -1,0 +1,396 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-09-reverse-cohesion.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "low"
+  },
+  "extractions": [
+    {
+      "text": "Компьютеры в сети находят друг друга не по именам, а по числовым адресам, например `203.0.113.10`.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "ip_address",
+            "surface": "числовым адресам",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "domain_name",
+            "surface": "именам",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Как браузер находит сайт?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Компьютеры в сети находят друг друга не по именам, а по числовым адресам.",
+          "Компьютеры в сети находят друг друга, например, по адресу `203.0.113.10`."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "ip_address",
+            "surface": "числовым адресам",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "domain_name",
+            "surface": "именам",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Как браузер находит сайт?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Компьютеры в сети находят друг друга не по именам, а по числовым адресам.",
+          "Компьютеры в сети находят друг друга, например, по адресу `203.0.113.10`."
+        ]
+      }
+    },
+    {
+      "text": "Человеку такие числа запоминать неудобно, поэтому у сайтов есть имена вроде `example.com`.",
+      "extraction": {
+        "role": "motivation",
+        "introduced": [
+          {
+            "concept": "domain_name",
+            "surface": "имена вроде `example.com`",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [
+          {
+            "concept": "ip_address",
+            "proposition": "Компьютеры в сети находят друг друга по числовым адресам.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Человеку неудобно запоминать такие числа.",
+          "У сайтов есть имена вроде `example.com`."
+        ]
+      },
+      "raw": {
+        "role": "motivation",
+        "introduced": [
+          {
+            "concept": "domain_name",
+            "surface": "имена вроде `example.com`",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [
+          {
+            "concept": "ip_address",
+            "proposition": "Компьютеры в сети находят друг друга по числовым адресам.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Человеку неудобно запоминать такие числа.",
+          "У сайтов есть имена вроде `example.com`."
+        ]
+      }
+    },
+    {
+      "text": "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "domain_name",
+            "surface": "имя",
+            "named": true
+          },
+          {
+            "concept": "ip_address",
+            "surface": "адрес",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "name_resolution",
+            "proposition": "Браузер должен узнать адрес по имени сайта, прежде чем открыть сайт.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "domain_name",
+            "surface": "имя",
+            "named": false
+          },
+          {
+            "concept": "ip_address",
+            "surface": "адрес",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "name_resolution",
+            "proposition": "Браузер должен узнать адрес по имени сайта, прежде чем открыть сайт.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем."
+        ]
+      }
+    },
+    {
+      "text": "Для этого он спрашивает DNS-сервер.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dns_server",
+            "surface": "DNS-сервер",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "domain_name",
+            "proposition": "браузеру нужно узнать адрес за именем сайта",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Браузер спрашивает DNS-сервер."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dns_server",
+            "surface": "DNS-сервер",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "domain_name",
+            "proposition": "браузеру нужно узнать адрес за именем сайта",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Браузер спрашивает DNS-сервер."
+        ]
+      }
+    },
+    {
+      "text": "DNS работает как телефонная книга: по имени абонента находишь его номер.",
+      "extraction": {
+        "role": "analogy",
+        "introduced": [
+          {
+            "concept": "new:telephone_book",
+            "surface": "телефонная книга",
+            "named": true
+          },
+          {
+            "concept": "new:subscriber",
+            "surface": "абонента",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "dns_server",
+            "surface": "DNS",
+            "named": true
+          },
+          {
+            "concept": "name_resolution",
+            "surface": "по имени находишь его номер",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "dns_server",
+            "proposition": "DNS-сервер умеет сопоставлять имя с числовым адресом.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "DNS работает как телефонная книга.",
+          "По имени абонента находишь его номер."
+        ]
+      },
+      "raw": {
+        "role": "analogy",
+        "introduced": [
+          {
+            "concept": "new:telephone_book",
+            "surface": "телефонная книга",
+            "named": true
+          },
+          {
+            "concept": "new:subscriber",
+            "surface": "абонента",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "dns_server",
+            "surface": "DNS",
+            "named": true
+          },
+          {
+            "concept": "name_resolution",
+            "surface": "по имени находишь его номер",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "dns_server",
+            "proposition": "DNS-сервер умеет сопоставлять имя с числовым адресом.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "DNS работает как телефонная книга.",
+          "По имени абонента находишь его номер."
+        ]
+      }
+    },
+    {
+      "text": "Получив адрес, браузер подключается к нему и запрашивает страницу.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "ip_address",
+            "surface": "адрес",
+            "named": true
+          },
+          {
+            "concept": "http_request",
+            "surface": "запрашивает страницу",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "ip_address",
+            "proposition": "Браузер уже узнал адрес сайта.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Браузер получает адрес.",
+          "Браузер подключается к этому адресу.",
+          "Браузер запрашивает страницу."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "ip_address",
+            "surface": "адрес",
+            "named": false
+          },
+          {
+            "concept": "http_request",
+            "surface": "запрашивает страницу",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "ip_address",
+            "proposition": "Браузер уже узнал адрес сайта.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Браузер получает адрес.",
+          "Браузер подключается к этому адресу.",
+          "Браузер запрашивает страницу."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

@@ -57,6 +57,8 @@ class ExtractionContext:
     """The sentence is the first one after ``heading``."""
     code: tuple[str, ...] = ()
     """Code blocks shown between the previous sentence and this one (D18)."""
+    claims: tuple[str, ...] = ()
+    """Atomic claims of the sentences read so far (D20), to judge ``stated_in_text``."""
 
     def with_new_concepts(self, concepts: tuple[Concept, ...]) -> ExtractionContext:
         return replace(self, new_concepts=concepts)

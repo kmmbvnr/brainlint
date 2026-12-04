@@ -26,6 +26,7 @@ so a directory with English and Russian texts needs two runs.
 ```text
 brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--explain]
                         [--stdin-format text|md] [--backend openai|replay] [--fixtures PATH]
+                        [--record FILE]
 ```
 
 - `PATH` is a `.txt` or `.md` file, a directory (searched recursively; dot-directories,
@@ -43,9 +44,30 @@ brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--e
   persona. A cell such as `4/2! LOD003` means 4 concepts in the step that this persona knows at
   level 0-1, against a load ceiling of 2, and rule LOD003 raised. `*` marks the primary persona.
 - Exit codes: 0 no findings, 1 findings, 2 error.
-- `--backend openai` is not implemented yet (#5). `--backend replay` replays recorded responses
-  from `llm.fixtures` or `--fixtures`. A sentence without a recording is an error; replay never
-  calls a model.
+- `--backend replay` replays recorded responses from `llm.fixtures` or `--fixtures`. A sentence
+  without a recording is an error; replay never calls a model.
+- `--record FILE` saves this run's extractions as a replay fixture, with model, prompt version
+  and date.
+
+### The OpenAI backend
+
+`--backend openai` (the default) sends one structured-output request per sentence. The model
+sees only the text read so far: the concept vocabulary, new concepts so far, open questions, the
+misconception watch list, claims so far, the current heading, code shown just before and the last
+three sentences. It returns structure, not judgements (D1, D11): concepts introduced and used,
+prerequisites with `stated_in_text`, the role, questions opened and closed, misconception
+relations and atomic claims. Concept ids are canonicalised again in code (ids, labels, aliases,
+Russian word forms, a per-text registry of `new:<id>` concepts).
+
+- The key comes only from `OPENAI_API_KEY`, or the variable named in `llm.api_key_env`, never
+  from the config. `OPENAI_BASE_URL` is honoured. Without a key, `check` exits 2 and says how to
+  set one.
+- Responses are cached in `~/.cache/brainlint` (`BRAINLINT_CACHE` to move it) by model, prompt
+  version and full input; re-running an unchanged file makes no calls. `BRAINLINT_OFFLINE=1`
+  uses the cache only and never needs a key.
+- The JSON summary has `llm: {model, prompt_version, calls, cache_hits, input_tokens,
+  cached_input_tokens, output_tokens, estimated_cost_usd}`, priced from `llm.pricing`.
+- Default model: `gpt-5.4-mini-2026-03-17`, `reasoning_effort: low` (about $0.002 a sentence).
 
 Python API: `brainlint.check_text(text, lang=..., config=...)` returns a list of `Diagnostic`.
 `brainlint.analyze_text(...)` returns the per-sentence, per-persona trace.
@@ -119,13 +141,14 @@ rules:
 
 ```json
 {
-  "format": "brainlint-replay/1",
+  "format": "brainlint-replay/2",
   "source": "examples/en/event-loop.md",
   "recorded_with": {"model": "hand-written", "date": "2026-12-04"},
   "extractions": [
     {"text": "The answer is the event loop.",
-     "extraction": {"introduced": [{"id": "event_loop", "surface": "the event loop"}],
-                    "role": "transition"}}
+     "extraction": {"role": "transition",
+                    "introduced": [{"concept": "event_loop", "surface": "the event loop"}]},
+     "raw": {"...": "the model output before canonicalisation, when recorded live"}}
   ],
   "signals": [
     {"text": "In short, the loop runs one task, then all microtasks, then renders.",
@@ -136,7 +159,9 @@ rules:
 
 Responses are matched by sentence text with whitespace collapsed, so editing one sentence leaves
 the other recordings valid. Repeated identical sentences take their recordings in order. The
-fixtures in `examples/*/fixtures/` are hand-written to show the format; they are not model output.
+extractions in `examples/*/fixtures/` and `tests/fixtures/golden/` were recorded live (see
+`recorded_with`; `scripts/record_golden.py` re-records the golden cases). The `signals.json`
+files are hand-written: rule checks do not exist yet.
 
 ## Development
 

@@ -1,0 +1,263 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-02-missing-bridge.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "low"
+  },
+  "extractions": [
+    {
+      "text": "Git does not store your project as a chain of changes.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "diff",
+            "surface": "a chain of changes",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Why switching branches is fast?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "commit_is_diff",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Git does not store your project as a chain of changes."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "diff",
+            "surface": "a chain of changes",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Why switching branches is fast?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "commit_is_diff",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Git does not store your project as a chain of changes."
+        ]
+      }
+    },
+    {
+      "text": "Each commit records a full snapshot of every file, and identical files are stored only once.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "snapshot",
+            "surface": "a full snapshot of every file",
+            "named": true
+          },
+          {
+            "concept": "object_store",
+            "surface": "identical files are stored only once",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "commit",
+            "surface": "Each commit",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "commit",
+            "proposition": "A commit contains a full snapshot rather than just the changes since the previous commit.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "commit_is_diff",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Each commit records a full snapshot of every file.",
+          "Identical files are stored only once."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "snapshot",
+            "surface": "a full snapshot of every file",
+            "named": false
+          },
+          {
+            "concept": "object_store",
+            "surface": "identical files are stored only once",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "commit",
+            "surface": "Each commit",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "commit",
+            "proposition": "A commit contains a full snapshot rather than just the changes since the previous commit.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "commit_is_diff",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Each commit records a full snapshot of every file.",
+          "Identical files are stored only once."
+        ]
+      }
+    },
+    {
+      "text": "Therefore, switching to a branch that is a year old takes about a second, even in a large repository.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "checkout",
+            "surface": "switching to a branch",
+            "named": true
+          },
+          {
+            "concept": "branch",
+            "surface": "a branch",
+            "named": true
+          },
+          {
+            "concept": "local_repository",
+            "surface": "a year old",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "snapshot",
+            "proposition": "Each commit records a full snapshot of every file.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "object_store",
+            "proposition": "Identical files are stored only once.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "local_repository",
+            "proposition": "The full history is already available locally.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [
+          {
+            "id": "branches_on_server",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Switching to a branch that is a year old takes about a second, even in a large repository."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "checkout",
+            "surface": "switching to a branch",
+            "named": false
+          },
+          {
+            "concept": "branch",
+            "surface": "a branch",
+            "named": false
+          },
+          {
+            "concept": "local_repository",
+            "surface": "a year old",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "snapshot",
+            "proposition": "Each commit records a full snapshot of every file.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "object_store",
+            "proposition": "Identical files are stored only once.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "local_repository",
+            "proposition": "The full history is already available locally.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [
+          {
+            "id": "branches_on_server",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Switching to a branch that is a year old takes about a second, even in a large repository."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}
