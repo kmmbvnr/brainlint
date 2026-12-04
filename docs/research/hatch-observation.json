@@ -1,0 +1,50 @@
+{
+  "format": "brainlint-replay/2",
+  "extractions": [
+    {
+      "text": "A hatch separates the two rooms.",
+      "extraction": {
+        "role": "claim"
+      }
+    },
+    {
+      "text": "The hatch closes before the test.",
+      "extraction": {
+        "role": "claim"
+      }
+    },
+    {
+      "text": "The latch is hidden inside the frame.",
+      "extraction": {
+        "role": "claim"
+      }
+    },
+    {
+      "text": "How can the operator tell that the latch engaged?",
+      "extraction": {
+        "role": "open_question",
+        "questions_opened": [
+          {
+            "id": "s4.q1",
+            "text": "How can the operator tell that the latch engaged?"
+          }
+        ]
+      }
+    },
+    {
+      "text": "A green flag rises in the window only when the latch engages.",
+      "extraction": {
+        "role": "claim",
+        "questions_closed": [
+          "s4.q1"
+        ]
+      }
+    },
+    {
+      "text": "Engagement means that the latch holds the hatch shut.",
+      "extraction": {
+        "role": "definition"
+      }
+    }
+  ]
+}
