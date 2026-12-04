@@ -1,0 +1,2786 @@
+{
+  "intact": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "claim",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not stated which version would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands are listed to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 2,
+        "role": "example",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "This sentence only introduces a possible edit; it does not yet ask the reader to predict what would enter the commit if the second add were skipped.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "This sentence only introduces a possible edit; it does not yet require predicting what would enter the commit if a second add were skipped.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands are listed here to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No prediction decision is required yet; this sentence only describes editing and saving the file.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No staging command is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "If the second add is skipped, it is unresolved whether the commit includes the earlier indexed version or the latest saved edit, and why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given here to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 4,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It remains unspecified whether the committed file would contain the version saved at the last `git add` or the later edit, and why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command for including the latest edit is listed here.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 25,
+        "role": "open_question",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given here to follow.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The sentence does not say which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to follow is given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 26,
+        "role": "claim",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The text has not explained which version of `CONTRIBUTING.md` would enter the commit if the second `git add` were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands for including the latest edit are given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "If the second add were skipped, it is not stated which version of CONTRIBUTING.md would enter the commit or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to copy or include the latest edit is given in this sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 27,
+        "role": "open_question",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to include the latest edit is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not stated which version would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands to follow are given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 28,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second `git add` is skipped, the commit includes the version of `CONTRIBUTING.md` that was present at the earlier `git add`; the later saved edit remains unstaged. `git add` captures the file in its state at the time it is run.",
+              "quote": "Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду  `git add`."
+            },
+            "repairs": 25
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands for including the latest edit are given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "If the second `git add` is skipped, the commit would include the version of `CONTRIBUTING.md` captured by the earlier add, not the latest saved edit; the current sentence does not yet say this consequence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to follow for including the latest edit is given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 29,
+        "role": "claim",
+        "decisions": {
+          "novice_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "If the second `git add` is skipped, the commit contains the version of `CONTRIBUTING.md` from the last `git add`, not the latest working-directory edit. The current sentence explains why.",
+              "quote": "«файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду  `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.»"
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The commands for including the latest edit are not provided.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second add is skipped, the commit will contain the version of `CONTRIBUTING.md` from the last `git add`, not the later version saved in the working directory. The index retains the state recorded at the last add.",
+              "quote": "Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`. 🏁"
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given here to include the latest edit.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 30,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second add is skipped, the commit includes the version captured by the earlier `git add`, not the latest working-directory edit. The latest edit remains unstaged.",
+              "quote": "Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду  `git add`."
+            }
+          },
+          "novice_copy": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "Run `git add` again on the edited file to include its latest version; the current sentence supplies the missing instruction.",
+              "quote": "вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла"
+            },
+            "repairs": 29
+          },
+          "knowledgeable_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second `git add` is skipped, the commit will contain the version from the first `git add`, not the latest working-directory version, because Git stages the file as it was when `git add` was run.",
+              "quote": "Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`. Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`. Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`"
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "Run `git add` again after editing to stage the latest version.",
+              "quote": "вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла"
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [],
+    "history": [
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита.",
+        "start": 63,
+        "end": 187,
+        "line": 2,
+        "kind": "explanation",
+        "role": "example",
+        "text": "В этот момент вы вспомнили небольшое изменение, которое хотите внести в `CONTRIBUTING.md` до коммита."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита.",
+        "start": 63,
+        "end": 187,
+        "line": 2,
+        "kind": "example_frame",
+        "text": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Вы открываете файл, вносите и сохраняете необходимые изменения и вроде бы готовы к коммиту.",
+        "start": 188,
+        "end": 279,
+        "line": 3,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:file_indexing",
+          "new:commit"
+        ],
+        "text": "Вы открываете файл, вносите и сохраняете необходимые изменения и вроде бы готовы к коммиту."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "Но давайте-ка ещё раз выполним `git status`:",
+        "start": 280,
+        "end": 324,
+        "line": 4,
+        "kind": "prompt_cue",
+        "concepts": [
+          "new:commit",
+          "new:file_indexing"
+        ],
+        "text": "Но давайте-ка ещё раз выполним `git status`:"
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "$ vim CONTRIBUTING.md\n$ git status\nOn branch master\nYour branch is up-to-date with 'origin/master'.\nChanges to be committed:\n  (use \"git reset HEAD <file>...\" to unstage)\n\n    new file:   README\n    modified:   CONTRIBUTING.md\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git checkout -- <file>...\" to discard changes in working directory)\n\n    modified:   CONTRIBUTING.md",
+        "start": 330,
+        "end": 758,
+        "line": 7,
+        "kind": "instruction",
+        "concepts": [
+          "new:commit",
+          "new:file_indexing"
+        ],
+        "text": "$ vim CONTRIBUTING.md $ git status On branch master Your branch is up-to-date with 'origin/master'. Changes to be committed: (use \"git reset HEAD <file>...\" to unstage) new file: README modified: CONTRIBUTING.md Changes not staged for commit: (use \"git add <file>...\" to update what will be committed) (use \"git checkout -- <file>...\" to discard changes in working directory) modified: CONTRIBUTING.md",
+        "stage": "prompt",
+        "end_line": 21
+      },
+      {
+        "sentence": "s8",
+        "section": 0,
+        "source": "Такая ситуация наглядно демонстрирует, что Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.",
+        "start": 896,
+        "end": 1050,
+        "line": 28,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "Git индексирует файл в точности в том состоянии, в котором файл находился при выполнении команды `git add`."
+      },
+      {
+        "sentence": "s8",
+        "section": 0,
+        "source": "Такая ситуация наглядно демонстрирует, что Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.",
+        "start": 896,
+        "end": 1050,
+        "line": 28,
+        "kind": "connection",
+        "premise": "Состояние файла в индексе может отличаться от его текущего состояния.",
+        "prior_level": 2,
+        "earlier": null,
+        "stated": false
+      },
+      {
+        "sentence": "s9",
+        "section": 0,
+        "source": "Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.",
+        "start": 1051,
+        "end": 1313,
+        "line": 29,
+        "kind": "connection",
+        "premise": "Коммит включает содержимое файла, зафиксированное в индексе командой `git add`, а не текущее содержимое рабочего каталога.",
+        "prior_level": 2,
+        "earlier": null,
+        "stated": false
+      },
+      {
+        "sentence": "s10",
+        "section": 0,
+        "source": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:",
+        "start": 1314,
+        "end": 1450,
+        "line": 30,
+        "kind": "connection",
+        "premise": "Изменения файла после выполнения `git add` не входят в проиндексированную версию файла.",
+        "prior_level": 2,
+        "earlier": null,
+        "stated": true
+      },
+      {
+        "sentence": "s10",
+        "section": 0,
+        "source": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:",
+        "start": 1314,
+        "end": 1450,
+        "line": 30,
+        "kind": "prompt_cue",
+        "concepts": [
+          "new:file_indexing"
+        ],
+        "text": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:"
+      },
+      {
+        "sentence": "s10",
+        "section": 0,
+        "source": "$ git add CONTRIBUTING.md\n$ git status\nOn branch master\nYour branch is up-to-date with 'origin/master'.\nChanges to be committed:\n  (use \"git reset HEAD <file>...\" to unstage)\n\n    new file:   README\n    modified:   CONTRIBUTING.md",
+        "start": 1456,
+        "end": 1686,
+        "line": 33,
+        "kind": "instruction",
+        "concepts": [
+          "new:file_indexing"
+        ],
+        "text": "$ git add CONTRIBUTING.md $ git status On branch master Your branch is up-to-date with 'origin/master'. Changes to be committed: (use \"git reset HEAD <file>...\" to unstage) new file: README modified: CONTRIBUTING.md",
+        "stage": "prompt",
+        "end_line": 41
+      }
+    ]
+  },
+  "deleted": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "claim",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not stated which version would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands are listed to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 2,
+        "role": "example",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "This sentence only introduces a possible edit; it does not yet ask the reader to predict what would enter the commit if the second add were skipped.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "This sentence only introduces a possible edit; it does not yet require predicting what would enter the commit if a second add were skipped.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands are listed here to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No prediction decision is required yet; this sentence only describes editing and saving the file.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No staging command is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "If the second add is skipped, it is unresolved whether the commit includes the earlier indexed version or the latest saved edit, and why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given here to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 4,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It remains unspecified whether the committed file would contain the version saved at the last `git add` or the later edit, and why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command for including the latest edit is listed here.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 25,
+        "role": "open_question",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given here to follow.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The sentence does not say which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to follow is given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 26,
+        "role": "claim",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The text has not explained which version of `CONTRIBUTING.md` would enter the commit if the second `git add` were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands for including the latest edit are given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "If the second add were skipped, it is not stated which version of CONTRIBUTING.md would enter the commit or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to copy or include the latest edit is given in this sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 27,
+        "role": "open_question",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to include the latest edit is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not stated which version would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands to follow are given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 28,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The current text does not yet explain which version would enter the commit if the second `git add` were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Run `git add CONTRIBUTING.md` again to stage the latest edit.",
+              "quote": "вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла"
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second `git add` were skipped, the commit would contain the version staged by the earlier `git add`, not the latest edit: Git commits the version saved in the index at the last add.",
+              "quote": "«вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла»"
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "invalid",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "To include the latest edit, run `git add` on the file again.",
+              "quote": "«вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла»"
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [],
+    "history": [
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита.",
+        "start": 63,
+        "end": 187,
+        "line": 2,
+        "kind": "explanation",
+        "role": "example",
+        "text": "В этот момент вы вспомнили небольшое изменение, которое хотите внести в `CONTRIBUTING.md` до коммита."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита.",
+        "start": 63,
+        "end": 187,
+        "line": 2,
+        "kind": "example_frame",
+        "text": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Вы открываете файл, вносите и сохраняете необходимые изменения и вроде бы готовы к коммиту.",
+        "start": 188,
+        "end": 279,
+        "line": 3,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:file_indexing",
+          "new:commit"
+        ],
+        "text": "Вы открываете файл, вносите и сохраняете необходимые изменения и вроде бы готовы к коммиту."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "Но давайте-ка ещё раз выполним `git status`:",
+        "start": 280,
+        "end": 324,
+        "line": 4,
+        "kind": "prompt_cue",
+        "concepts": [
+          "new:commit",
+          "new:file_indexing"
+        ],
+        "text": "Но давайте-ка ещё раз выполним `git status`:"
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "$ vim CONTRIBUTING.md\n$ git status\nOn branch master\nYour branch is up-to-date with 'origin/master'.\nChanges to be committed:\n  (use \"git reset HEAD <file>...\" to unstage)\n\n    new file:   README\n    modified:   CONTRIBUTING.md\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git checkout -- <file>...\" to discard changes in working directory)\n\n    modified:   CONTRIBUTING.md",
+        "start": 330,
+        "end": 758,
+        "line": 7,
+        "kind": "instruction",
+        "concepts": [
+          "new:commit",
+          "new:file_indexing"
+        ],
+        "text": "$ vim CONTRIBUTING.md $ git status On branch master Your branch is up-to-date with 'origin/master'. Changes to be committed: (use \"git reset HEAD <file>...\" to unstage) new file: README modified: CONTRIBUTING.md Changes not staged for commit: (use \"git add <file>...\" to update what will be committed) (use \"git checkout -- <file>...\" to discard changes in working directory) modified: CONTRIBUTING.md",
+        "stage": "prompt",
+        "end_line": 21
+      },
+      {
+        "sentence": "s8",
+        "section": 0,
+        "source": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:",
+        "start": 896,
+        "end": 1032,
+        "line": 28,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "Если файл изменён после выполнения `git add`, чтобы проиндексировать его последнюю версию, нужно снова выполнить `git add`."
+      },
+      {
+        "sentence": "s8",
+        "section": 0,
+        "source": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:",
+        "start": 896,
+        "end": 1032,
+        "line": 28,
+        "kind": "connection",
+        "premise": "Выполнение `git add` индексирует версию файла, существовавшую в тот момент.",
+        "prior_level": 2,
+        "earlier": null,
+        "stated": false
+      }
+    ]
+  },
+  "late": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "claim",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not stated which version would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands are listed to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 2,
+        "role": "example",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "This sentence only introduces a possible edit; it does not yet ask the reader to predict what would enter the commit if the second add were skipped.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "This sentence only introduces a possible edit; it does not yet require predicting what would enter the commit if a second add were skipped.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands are listed here to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No prediction decision is required yet; this sentence only describes editing and saving the file.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No staging command is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "If the second add is skipped, it is unresolved whether the commit includes the earlier indexed version or the latest saved edit, and why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given here to follow.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 4,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It remains unspecified whether the committed file would contain the version saved at the last `git add` or the later edit, and why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command for including the latest edit is listed here.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 25,
+        "role": "open_question",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given here to follow.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The sentence does not say which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to follow is given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 26,
+        "role": "claim",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The text has not explained which version of `CONTRIBUTING.md` would enter the commit if the second `git add` were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands for including the latest edit are given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "If the second add were skipped, it is not stated which version of CONTRIBUTING.md would enter the commit or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to copy or include the latest edit is given in this sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 27,
+        "role": "open_question",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to include the latest edit is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is not stated which version would enter the commit if the second add were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No commands to follow are given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 28,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The current text does not yet explain which version would enter the commit if the second `git add` were skipped, or why.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Run `git add CONTRIBUTING.md` again to stage the latest edit.",
+              "quote": "вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла"
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second `git add` were skipped, the commit would contain the version staged by the earlier `git add`, not the latest edit: Git commits the version saved in the index at the last add.",
+              "quote": "«вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла»"
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "invalid",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "To include the latest edit, run `git add` on the file again.",
+              "quote": "«вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла»"
+            }
+          }
+        }
+      },
+      {
+        "line": 42,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second `git add` were skipped, the commit would include the version of `CONTRIBUTING.md` captured by the first `git add`, not the later edit. Git stages the file as it was when that add ran.",
+              "quote": "«Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду  `git add`.»"
+            }
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given in the current sentence, so there is no copying decision here.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second `git add` were skipped, the commit would include the version staged by the first `git add`, not the latest edit. Git records the file as it was when that add was run.",
+              "quote": "«Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.»"
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is given at this sentence; the listed commands earlier include the second `git add`, which stages the latest edit.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 43,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second add were skipped, the commit would contain the version of `CONTRIBUTING.md` from the first `git add`, not the latest working-directory version, because the commit uses the state recorded by the last add.",
+              "quote": "файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`."
+            },
+            "repairs": 25
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command to follow is given in the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "If the second add were skipped, the commit would contain the version of CONTRIBUTING.md saved in the index at the first add, not the later working-directory version, because commit uses the last-added indexed version.",
+              "quote": "«файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.»"
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No command is needed at this sentence; the preceding commands already show how to include the latest edit.",
+              "quote": ""
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [],
+    "history": [
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита.",
+        "start": 63,
+        "end": 187,
+        "line": 2,
+        "kind": "explanation",
+        "role": "example",
+        "text": "В этот момент вы вспомнили небольшое изменение, которое хотите внести в `CONTRIBUTING.md` до коммита."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита.",
+        "start": 63,
+        "end": 187,
+        "line": 2,
+        "kind": "example_frame",
+        "text": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Вы открываете файл, вносите и сохраняете необходимые изменения и вроде бы готовы к коммиту.",
+        "start": 188,
+        "end": 279,
+        "line": 3,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:file_indexing",
+          "new:commit"
+        ],
+        "text": "Вы открываете файл, вносите и сохраняете необходимые изменения и вроде бы готовы к коммиту."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "Но давайте-ка ещё раз выполним `git status`:",
+        "start": 280,
+        "end": 324,
+        "line": 4,
+        "kind": "prompt_cue",
+        "concepts": [
+          "new:commit",
+          "new:file_indexing"
+        ],
+        "text": "Но давайте-ка ещё раз выполним `git status`:"
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "$ vim CONTRIBUTING.md\n$ git status\nOn branch master\nYour branch is up-to-date with 'origin/master'.\nChanges to be committed:\n  (use \"git reset HEAD <file>...\" to unstage)\n\n    new file:   README\n    modified:   CONTRIBUTING.md\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git checkout -- <file>...\" to discard changes in working directory)\n\n    modified:   CONTRIBUTING.md",
+        "start": 330,
+        "end": 758,
+        "line": 7,
+        "kind": "instruction",
+        "concepts": [
+          "new:commit",
+          "new:file_indexing"
+        ],
+        "text": "$ vim CONTRIBUTING.md $ git status On branch master Your branch is up-to-date with 'origin/master'. Changes to be committed: (use \"git reset HEAD <file>...\" to unstage) new file: README modified: CONTRIBUTING.md Changes not staged for commit: (use \"git add <file>...\" to update what will be committed) (use \"git checkout -- <file>...\" to discard changes in working directory) modified: CONTRIBUTING.md",
+        "stage": "prompt",
+        "end_line": 21
+      },
+      {
+        "sentence": "s8",
+        "section": 0,
+        "source": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:",
+        "start": 896,
+        "end": 1032,
+        "line": 28,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "Если файл изменён после выполнения `git add`, чтобы проиндексировать его последнюю версию, нужно снова выполнить `git add`."
+      },
+      {
+        "sentence": "s8",
+        "section": 0,
+        "source": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:",
+        "start": 896,
+        "end": 1032,
+        "line": 28,
+        "kind": "connection",
+        "premise": "Выполнение `git add` индексирует версию файла, существовавшую в тот момент.",
+        "prior_level": 2,
+        "earlier": null,
+        "stated": false
+      },
+      {
+        "sentence": "s9",
+        "section": 0,
+        "source": "Такая ситуация наглядно демонстрирует, что Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.",
+        "start": 1274,
+        "end": 1428,
+        "line": 42,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "Git индексирует файл в том состоянии, в котором файл находился при выполнении `git add`."
+      },
+      {
+        "sentence": "s9",
+        "section": 0,
+        "source": "Такая ситуация наглядно демонстрирует, что Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.",
+        "start": 1274,
+        "end": 1428,
+        "line": 42,
+        "kind": "connection",
+        "premise": "`git add` индексирует файл в его состоянии на момент выполнения команды, а не последующие изменения.",
+        "prior_level": 2,
+        "earlier": null,
+        "stated": true
+      },
+      {
+        "sentence": "s10",
+        "section": 0,
+        "source": "Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.",
+        "start": 1429,
+        "end": 1691,
+        "line": 43,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "При коммите `CONTRIBUTING.md` не попадёт в коммит в том состоянии, в котором он находится в рабочем каталоге в момент выполнения `git commit`."
+      },
+      {
+        "sentence": "s10",
+        "section": 0,
+        "source": "Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.",
+        "start": 1429,
+        "end": 1691,
+        "line": 43,
+        "kind": "connection",
+        "premise": "Коммит включает версию файла, сохранённую в индексе при последнем выполнении `git add`, а не более поздние изменения в рабочем каталоге.",
+        "prior_level": 2,
+        "earlier": null,
+        "stated": true
+      }
+    ]
+  },
+  "H4": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No opening decision occurs in this sentence.",
+              "quote": "Place the copper tile in the display frame."
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader has not yet been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No decision about opening the outer lid is made here; the shutter’s effect is not relevant until that prediction is called for.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No operating instruction is given in this sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "No. The brass shutter blocks daylight from reaching the tile even when the outer lid is open.",
+              "quote": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open."
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader still has not been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "No. Daylight will not reach the tile when the outer lid opens, because the brass shutter blocks it even with the lid open.",
+              "quote": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open."
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No copying instruction is given in the current sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 5,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No prediction decision is needed here; this sentence only tells the reader to slide the shutter across.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader has not yet been told how to operate the display; the shutter instruction alone does not explain how to operate the display as instructed.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No decision about opening the outer lid or daylight reaching the tile is required by the current sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Slide the brass shutter all the way across.",
+              "quote": "Slide the brass shutter all the way across."
+            }
+          }
+        }
+      },
+      {
+        "line": 7,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "No. Daylight will not reach the tile because the brass shutter blocks it even when the outer lid is open.",
+              "quote": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open."
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader has not yet been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No new prediction decision is needed in this sentence.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Open the outer lid to show the frame.",
+              "quote": "Open the outer lid to show the frame."
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "For target readers, “brass shutter” explains a mechanism before its purpose. Open with the problem it solves.",
+        "path": "H4",
+        "start": 45,
+        "end": 130,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 86,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "brass shutter",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:brass_shutter"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "history": [
+      {
+        "sentence": "s1",
+        "section": 0,
+        "source": "Place the copper tile in the display frame.",
+        "start": 0,
+        "end": 43,
+        "line": 1,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:copper_tile",
+          "new:display_frame"
+        ],
+        "text": "Place the copper tile in the display frame."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open.",
+        "start": 45,
+        "end": 130,
+        "line": 3,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Slide the brass shutter all the way across.",
+        "start": 132,
+        "end": 175,
+        "line": 5,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:brass_shutter"
+        ],
+        "text": "Slide the brass shutter all the way across."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "Open the outer lid to show the frame.",
+        "start": 177,
+        "end": 214,
+        "line": 7,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:outer_lid",
+          "new:display_frame"
+        ],
+        "text": "Open the outer lid to show the frame."
+      }
+    ]
+  },
+  "H1": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No opening decision occurs in this sentence.",
+              "quote": "Place the copper tile in the display frame."
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader has not yet been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No decision about opening the outer lid is made here; the shutter’s effect is not relevant until that prediction is called for.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No operating instruction is given in this sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No decision about opening the outer lid or daylight reaching the tile is made in this sentence.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader has not yet been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No prediction is required by this setup step.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The display cannot yet be operated as instructed because the next step is missing.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 5,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is unresolved whether daylight will reach the tile when the outer lid opens; the text does not explain what the brass shutter does or whether it blocks daylight.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader still has not been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is unresolved whether daylight will reach the tile when the outer lid opens; the text does not say whether the shutter blocks daylight in this situation.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "The display can now be operated as instructed: open the outer lid to show the frame.",
+              "quote": "Open the outer lid to show the frame."
+            },
+            "repairs": 3
+          }
+        }
+      }
+    ],
+    "ordinary": [],
+    "history": [
+      {
+        "sentence": "s1",
+        "section": 0,
+        "source": "Place the copper tile in the display frame.",
+        "start": 0,
+        "end": 43,
+        "line": 1,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:copper_tile",
+          "new:display_frame"
+        ],
+        "text": "Place the copper tile in the display frame."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "Slide the brass shutter all the way across.",
+        "start": 45,
+        "end": 88,
+        "line": 3,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:brass_shutter"
+        ],
+        "text": "Slide the brass shutter all the way across."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Open the outer lid to show the frame.",
+        "start": 90,
+        "end": 127,
+        "line": 5,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:outer_lid",
+          "new:display_frame"
+        ],
+        "text": "Open the outer lid to show the frame."
+      }
+    ]
+  },
+  "H3": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No opening decision occurs in this sentence.",
+              "quote": "Place the copper tile in the display frame."
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader has not yet been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No decision about opening the outer lid is made here; the shutter’s effect is not relevant until that prediction is called for.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No operating instruction is given in this sentence.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No decision about opening the outer lid or daylight reaching the tile is made in this sentence.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader has not yet been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No prediction is required by this setup step.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The display cannot yet be operated as instructed because the next step is missing.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 5,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is unresolved whether daylight will reach the tile when the outer lid opens; the text does not explain what the brass shutter does or whether it blocks daylight.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "The reader still has not been told how to operate the display.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "It is unresolved whether daylight will reach the tile when the outer lid opens; the text does not say whether the shutter blocks daylight in this situation.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "The display can now be operated as instructed: open the outer lid to show the frame.",
+              "quote": "Open the outer lid to show the frame."
+            },
+            "repairs": 3
+          }
+        }
+      },
+      {
+        "line": 7,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "No. Daylight will not reach the tile because the brass shutter blocks it, even when the outer lid is open.",
+              "quote": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open."
+            },
+            "repairs": 5
+          },
+          "novice_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "No. The shutter blocks daylight from reaching the tile even when the outer lid is open.",
+              "quote": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open."
+            },
+            "repairs": 5
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "No new copying instruction is given in this sentence.",
+              "quote": ""
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [],
+    "history": [
+      {
+        "sentence": "s1",
+        "section": 0,
+        "source": "Place the copper tile in the display frame.",
+        "start": 0,
+        "end": 43,
+        "line": 1,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:copper_tile",
+          "new:display_frame"
+        ],
+        "text": "Place the copper tile in the display frame."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "Slide the brass shutter all the way across.",
+        "start": 45,
+        "end": 88,
+        "line": 3,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:brass_shutter"
+        ],
+        "text": "Slide the brass shutter all the way across."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Open the outer lid to show the frame.",
+        "start": 90,
+        "end": 127,
+        "line": 5,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:outer_lid",
+          "new:display_frame"
+        ],
+        "text": "Open the outer lid to show the frame."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open.",
+        "start": 129,
+        "end": 214,
+        "line": 7,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "A brass shutter blocks daylight from reaching a tile even when the outer lid is open."
+      }
+    ]
+  },
+  "H2": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Здесь ещё не требуется принимать решение о том, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик дозатора.",
+              "quote": "Поставьте чашку под носик учебного дозатора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "На этом шаге решение о пути жидкости ещё не требуется.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик дозатора.",
+              "quote": "Поставьте чашку под носик учебного дозатора."
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "При поднятом кольце жидкость из носика возвращается в бачок, а не попадает в чашку.",
+              "quote": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки."
+            }
+          },
+          "novice_copy": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "Не указано, как поднять кольцо или нажать педаль; выполнить действия с дозатором по этим инструкциям нельзя.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "На этом предложении нет решения о том, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Решение о выполнении действий с дозатором здесь не требуется.",
+              "quote": ""
+            }
+          }
+        }
+      },
+      {
+        "line": 5,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "При нажатии педали жидкость вернётся в бачок, а не попадёт в чашку, потому что кольцо поднято.",
+              "quote": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки."
+            }
+          },
+          "novice_copy": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "Поднять кольцо до упора.",
+              "quote": "Поднимите кольцо до упора."
+            },
+            "repairs": 3
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Решение о направлении жидкости при нажатии педали здесь не требуется: текст предписывает только поднять кольцо.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Действие ясно: поднять кольцо до упора.",
+              "quote": "Поднимите кольцо до упора."
+            }
+          }
+        }
+      },
+      {
+        "line": 7,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Жидкость пойдёт обратно в бачок, а не в чашку: кольцо поднято до упора.",
+              "quote": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки."
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Нажать педаль дозатора.",
+              "quote": "Нажмите педаль дозатора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Жидкость пойдёт обратно в бачок, а не в чашку, потому что кольцо поднято.",
+              "quote": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки."
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Нажать педаль дозатора.",
+              "quote": "Нажмите педаль дозатора."
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей target фрагмент «кольце» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "H2",
+        "start": 46,
+        "end": 119,
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 74,
+        "metrics": {
+          "sentence": "s2",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "кольце",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:ring"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "history": [
+      {
+        "sentence": "s1",
+        "section": 0,
+        "source": "Поставьте чашку под носик учебного дозатора.",
+        "start": 0,
+        "end": 44,
+        "line": 1,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:cup",
+          "new:training_dispenser",
+          "new:spout"
+        ],
+        "text": "Поставьте чашку под носик учебного дозатора."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.",
+        "start": 46,
+        "end": 119,
+        "line": 3,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "Когда кольцо поднято, жидкость из носика возвращается в бачок, а не попадает в чашку."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.",
+        "start": 46,
+        "end": 119,
+        "line": 3,
+        "kind": "connection",
+        "premise": "Поднятое кольцо направляет жидкость обратно в бачок.",
+        "prior_level": 0,
+        "earlier": null,
+        "stated": true
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Поднимите кольцо до упора.",
+        "start": 121,
+        "end": 147,
+        "line": 5,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:ring"
+        ],
+        "text": "Поднимите кольцо до упора."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "Нажмите педаль дозатора.",
+        "start": 149,
+        "end": 173,
+        "line": 7,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:training_dispenser"
+        ],
+        "text": "Нажмите педаль дозатора."
+      }
+    ]
+  },
+  "H6": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Здесь ещё не требуется принимать решение о том, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик дозатора.",
+              "quote": "Поставьте чашку под носик учебного дозатора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "На этом шаге решение о пути жидкости ещё не требуется.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик дозатора.",
+              "quote": "Поставьте чашку под носик учебного дозатора."
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Здесь не требуется предсказывать, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поднять кольцо до упора.",
+              "quote": "Поднимите кольцо до упора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Предсказание о нажатии педали здесь ещё не требуется: текущая фраза только задаёт действие с кольцом.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поднять кольцо до упора.",
+              "quote": "Поднимите кольцо до упора."
+            }
+          }
+        }
+      },
+      {
+        "line": 5,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "Не указано, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Нажать педаль дозатора.",
+              "quote": "Нажмите педаль дозатора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Жидкость пойдёт в бачок: поднятое кольцо возвращает жидкость в бачок.",
+              "quote": "поднятое кольцо возвращает жидкость в бачок."
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Нажать педаль дозатора.",
+              "quote": "Нажмите педаль дозатора."
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [],
+    "history": [
+      {
+        "sentence": "s1",
+        "section": 0,
+        "source": "Поставьте чашку под носик учебного дозатора.",
+        "start": 0,
+        "end": 44,
+        "line": 1,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:cup",
+          "new:training_dispenser",
+          "new:spout"
+        ],
+        "text": "Поставьте чашку под носик учебного дозатора."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "Поднимите кольцо до упора.",
+        "start": 46,
+        "end": 72,
+        "line": 3,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:ring",
+          "new:training_dispenser"
+        ],
+        "text": "Поднимите кольцо до упора."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Нажмите педаль дозатора.",
+        "start": 74,
+        "end": 98,
+        "line": 5,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:training_dispenser",
+          "new:pedal"
+        ],
+        "text": "Нажмите педаль дозатора."
+      }
+    ]
+  },
+  "H5": {
+    "steps": [
+      {
+        "line": 1,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Здесь ещё не требуется принимать решение о том, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик дозатора.",
+              "quote": "Поставьте чашку под носик учебного дозатора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "На этом шаге решение о пути жидкости ещё не требуется.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик дозатора.",
+              "quote": "Поставьте чашку под носик учебного дозатора."
+            }
+          }
+        }
+      },
+      {
+        "line": 3,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Здесь не требуется предсказывать, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поднять кольцо до упора.",
+              "quote": "Поднимите кольцо до упора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "other",
+            "raw": {
+              "status": "other",
+              "answer_or_missing": "Предсказание о нажатии педали здесь ещё не требуется: текущая фраза только задаёт действие с кольцом.",
+              "quote": ""
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поднять кольцо до упора.",
+              "quote": "Поднимите кольцо до упора."
+            }
+          }
+        }
+      },
+      {
+        "line": 5,
+        "role": "instruction",
+        "decisions": {
+          "novice_predict": {
+            "status": "gap",
+            "raw": {
+              "status": "gap",
+              "answer_or_missing": "Не указано, куда пойдёт жидкость при нажатии педали.",
+              "quote": ""
+            }
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Нажать педаль дозатора.",
+              "quote": "Нажмите педаль дозатора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Жидкость пойдёт в бачок: поднятое кольцо возвращает жидкость в бачок.",
+              "quote": "поднятое кольцо возвращает жидкость в бачок."
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Нажать педаль дозатора.",
+              "quote": "Нажмите педаль дозатора."
+            }
+          }
+        }
+      },
+      {
+        "line": 7,
+        "role": "mechanism",
+        "decisions": {
+          "novice_predict": {
+            "status": "repair",
+            "raw": {
+              "status": "repair",
+              "answer_or_missing": "При поднятом кольце жидкость пойдёт обратно в бачок, а не в чашку.",
+              "quote": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки."
+            },
+            "repairs": 5
+          },
+          "novice_copy": {
+            "status": "supported",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик, поднять кольцо до упора и нажать педаль.",
+              "quote": "Поставьте чашку под носик учебного дозатора.\n\nПоднимите кольцо до упора.\n\nНажмите педаль дозатора."
+            }
+          },
+          "knowledgeable_predict": {
+            "status": "invalid",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Жидкость вернётся в бачок, а не попадёт в чашку: при поднятом кольце она направляется из носика обратно в бачок.",
+              "quote": "«Знает, что поднятое кольцо возвращает жидкость в бачок.»; «При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.»"
+            }
+          },
+          "knowledgeable_copy": {
+            "status": "invalid",
+            "raw": {
+              "status": "supported",
+              "answer_or_missing": "Поставить чашку под носик, поднять кольцо до упора и нажать педаль.",
+              "quote": "«Поставьте чашку под носик учебного дозатора.»; «Поднимите кольцо до упора.»; «Нажмите педаль дозатора.»"
+            }
+          }
+        }
+      }
+    ],
+    "ordinary": [
+      {
+        "rule_id": "QUD001",
+        "severity": "warning",
+        "message": "Для читателей target фрагмент «жидкость из носика возвращается в бачок вместо чашки» описывает механизм до объяснения цели. Начните с постановки задачи.",
+        "path": "H5",
+        "start": 100,
+        "end": 173,
+        "line": 7,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 74,
+        "metrics": {
+          "sentence": "s4",
+          "notes": {
+            "target": ""
+          },
+          "evidence": {
+            "target": [
+              {
+                "quote": "жидкость из носика возвращается в бачок вместо чашки",
+                "detail": "",
+                "related": [],
+                "concepts": [
+                  "new:liquid_return_to_tank"
+                ]
+              }
+            ]
+          },
+          "personas": [
+            "target"
+          ]
+        }
+      }
+    ],
+    "history": [
+      {
+        "sentence": "s1",
+        "section": 0,
+        "source": "Поставьте чашку под носик учебного дозатора.",
+        "start": 0,
+        "end": 44,
+        "line": 1,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:cup",
+          "new:training_dispenser",
+          "new:spout"
+        ],
+        "text": "Поставьте чашку под носик учебного дозатора."
+      },
+      {
+        "sentence": "s2",
+        "section": 0,
+        "source": "Поднимите кольцо до упора.",
+        "start": 46,
+        "end": 72,
+        "line": 3,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:ring",
+          "new:training_dispenser"
+        ],
+        "text": "Поднимите кольцо до упора."
+      },
+      {
+        "sentence": "s3",
+        "section": 0,
+        "source": "Нажмите педаль дозатора.",
+        "start": 74,
+        "end": 98,
+        "line": 5,
+        "kind": "instruction",
+        "stage": "action",
+        "concepts": [
+          "new:training_dispenser",
+          "new:pedal"
+        ],
+        "text": "Нажмите педаль дозатора."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.",
+        "start": 100,
+        "end": 173,
+        "line": 7,
+        "kind": "explanation",
+        "role": "mechanism",
+        "text": "Когда кольцо поднято, жидкость из носика возвращается в бачок, а не в чашку."
+      },
+      {
+        "sentence": "s4",
+        "section": 0,
+        "source": "При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.",
+        "start": 100,
+        "end": 173,
+        "line": 7,
+        "kind": "connection",
+        "premise": "Поднятое кольцо направляет жидкость из носика обратно в бачок, а не в чашку.",
+        "prior_level": 0,
+        "earlier": null,
+        "stated": true
+      }
+    ]
+  }
+}

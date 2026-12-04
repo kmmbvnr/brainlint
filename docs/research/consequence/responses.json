@@ -1,0 +1,546 @@
+{
+  "005f9ad15c9c2d6b2450be7d2b4a7b848ef09635bd4df4c67a9a9b297b4ec579": {
+    "cached": 0,
+    "charge": 0.0001041,
+    "input": 701,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No commands to follow are given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"It is not stated which version would enter the commit if the second add were skipped, or why.\",\"quote\":\"\"}}"
+  },
+  "027e99c8b35fc406d0ae919a4aca4f6ca5f76eeb38c7b6b8c26dbfc0bc48379c": {
+    "cached": 1034,
+    "charge": 8.953999999999999e-05,
+    "input": 1171,
+    "model": "gpt-6-luna",
+    "output": 131,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:brass_shutter\",\"surface\":\"brass shutter\",\"named\":true}],\"used\":[{\"concept\":\"new:daylight\",\"surface\":\"daylight\",\"named\":true},{\"concept\":\"new:tile\",\"surface\":\"a tile\",\"named\":true},{\"concept\":\"new:outer_lid\",\"surface\":\"the outer lid\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"A brass shutter blocks daylight from reaching a tile even when the outer lid is open.\"]}"
+  },
+  "0812f791bbcb16e0202320b49afd48d851b80200e2eea707d006ce680cf926fc": {
+    "cached": 0,
+    "charge": 0.0001519,
+    "input": 854,
+    "model": "gpt-6-luna",
+    "output": 133,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command is given in the current sentence, so there is no copying decision here.\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second `git add` were skipped, the commit would include the version of `CONTRIBUTING.md` captured by the first `git add`, not the later edit. Git stages the file as it was when that add ran.\",\"quote\":\"«Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду  `git add`.»\"}}"
+  },
+  "097f7bd1dd000001ca29cd82ac65c5a666b37ddafc253400c0f0032351dee165": {
+    "cached": 0,
+    "charge": 0.0001993,
+    "input": 843,
+    "model": "gpt-6-luna",
+    "output": 230,
+    "text": "{\"copy\":{\"status\":\"repair\",\"answer_or_missing\":\"Run `git add` again after editing to stage the latest version.\",\"quote\":\"вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second `git add` is skipped, the commit will contain the version from the first `git add`, not the latest working-directory version, because Git stages the file as it was when `git add` was run.\",\"quote\":\"Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`. Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`. Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`\"} }"
+  },
+  "0a9d00d255d65b584a2c90b2cfbbc1136af581c2942d32ef6ec96cd6a76fecf4": {
+    "cached": 0,
+    "charge": 0.0001515,
+    "input": 850,
+    "model": "gpt-6-luna",
+    "output": 133,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command is given at this sentence; the listed commands earlier include the second `git add`, which stages the latest edit.\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second `git add` were skipped, the commit would include the version staged by the first `git add`, not the latest edit. Git records the file as it was when that add was run.\",\"quote\":\"«Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.»\"}}"
+  },
+  "0bf3a9ca9d63bbd7731f67739cb832f0abca12d72d5267217627a74ede335e39": {
+    "cached": 0,
+    "charge": 7.999999999999999e-05,
+    "input": 430,
+    "model": "gpt-6-luna",
+    "output": 74,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Поднять кольцо до упора.\",\"quote\":\"Поднимите кольцо до упора.\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"Здесь не требуется предсказывать, куда пойдёт жидкость при нажатии педали.\",\"quote\":\"\"}}"
+  },
+  "0e0dc544c109a6c7f010193dffa8b28e48f65417b1e811b0da5634da49726f56": {
+    "cached": 0,
+    "charge": 0.0001413,
+    "input": 733,
+    "model": "gpt-6-luna",
+    "output": 136,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"To include the latest edit, run `git add` on the file again.\",\"quote\":\"«вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла»\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second `git add` were skipped, the commit would contain the version staged by the earlier `git add`, not the latest edit: Git commits the version saved in the index at the last add.\",\"quote\":\"«вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла»\"}}"
+  },
+  "0fe73a7e784027b94370719c979103694d4f5ea4f08963c822ca0395fd6b1121": {
+    "cached": 0,
+    "charge": 8.379999999999999e-05,
+    "input": 433,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Поднять кольцо до упора.\",\"quote\":\"Поднимите кольцо до упора.\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"Предсказание о нажатии педали здесь ещё не требуется: текущая фраза только задаёт действие с кольцом.\",\"quote\":\"\"}}"
+  },
+  "12702b5b7f4fca4bea559a81418eec3289a5f953540d0d3fc868205e4017ff83": {
+    "cached": 0,
+    "charge": 9.34e-05,
+    "input": 464,
+    "model": "gpt-6-luna",
+    "output": 94,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Нажать педаль дозатора.\",\"quote\":\"Нажмите педаль дозатора.\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"Жидкость пойдёт обратно в бачок, а не в чашку, потому что кольцо поднято.\",\"quote\":\"При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.\"}}"
+  },
+  "15dd32e81a1dfcfdb8a9601cae8ad4970a31d67007093aadca82befe34ee2fb9": {
+    "cached": 0,
+    "charge": 7.999999999999999e-05,
+    "input": 435,
+    "model": "gpt-6-luna",
+    "output": 73,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Slide the brass shutter all the way across.\",\"quote\":\"Slide the brass shutter all the way across.\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No decision about opening the outer lid or daylight reaching the tile is required by the current sentence.\",\"quote\":\"\"}}"
+  },
+  "1f0a761cebd8dfb46562b5b77a16258e53ae4a555b2af7fb578c18f7258f7c49": {
+    "cached": 0,
+    "charge": 8.83e-05,
+    "input": 443,
+    "model": "gpt-6-luna",
+    "output": 88,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Нажать педаль дозатора.\",\"quote\":\"Нажмите педаль дозатора.\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"Жидкость пойдёт в бачок: поднятое кольцо возвращает жидкость в бачок.\",\"quote\":\"поднятое кольцо возвращает жидкость в бачок.\"}}"
+  },
+  "208dd88b9b7416a3836b2a5b79ba3a40821506a5cc0eca81cf3de2b11f422413": {
+    "cached": 0,
+    "charge": 8.779999999999999e-05,
+    "input": 458,
+    "model": "gpt-6-luna",
+    "output": 84,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The reader has not yet been told how to operate the display; the shutter instruction alone does not explain how to operate the display as instructed.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No prediction decision is needed here; this sentence only tells the reader to slide the shutter across.\",\"quote\":\"\"}}"
+  },
+  "2106f84dd4df1953d27295cf93ef45d8df35c55c56bd298b75fec4011d69e9f2": {
+    "cached": 0,
+    "charge": 8.35e-05,
+    "input": 460,
+    "model": "gpt-6-luna",
+    "output": 75,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command is given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"This sentence only introduces a possible edit; it does not yet ask the reader to predict what would enter the commit if the second add were skipped.\",\"quote\":\"\"}}"
+  },
+  "21920eacae54ebd0ec280dd0a59436ab7785878688640a7e593ef325979cbc42": {
+    "cached": 0,
+    "charge": 0.0001548,
+    "input": 833,
+    "model": "gpt-6-luna",
+    "output": 143,
+    "text": "{\"copy\":{\"status\":\"repair\",\"answer_or_missing\":\"Run `git add` again on the edited file to include its latest version; the current sentence supplies the missing instruction.\",\"quote\":\"вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second add is skipped, the commit includes the version captured by the earlier `git add`, not the latest working-directory edit. The latest edit remains unstaged.\",\"quote\":\"Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду  `git add`.\"} }"
+  },
+  "25f414226234b594e6a57e8aad14fc5593df436c63cfc68a5cb9eb9c3f64f4ff": {
+    "cached": 1208,
+    "charge": 8.438e-05,
+    "input": 1426,
+    "model": "gpt-6-luna",
+    "output": 101,
+    "text": "{\n  \"role\": \"instruction\",\n  \"introduced\": [],\n  \"used\": [\n    {\n      \"concept\": \"new:ring\",\n      \"surface\": \"кольцо\",\n      \"named\": true\n    }\n  ],\n  \"prerequisites\": [],\n  \"questions_opened\": [],\n  \"questions_closed\": [],\n  \"misconceptions\": [],\n  \"claims\": [\n    \"Поднимите кольцо до упора.\"\n  ]\n}"
+  },
+  "27a793f5a39f650484987869a078f8278609c0017cb3c502fa2d6d31e9401158": {
+    "cached": 0,
+    "charge": 0.0001146,
+    "input": 491,
+    "model": "gpt-6-luna",
+    "output": 131,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Поставить чашку под носик, поднять кольцо до упора и нажать педаль.\",\"quote\":\"Поставьте чашку под носик учебного дозатора.\\n\\nПоднимите кольцо до упора.\\n\\nНажмите педаль дозатора.\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"При поднятом кольце жидкость пойдёт обратно в бачок, а не в чашку.\",\"quote\":\"При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.\"}}"
+  },
+  "2cee12cd7212f5c75cb84ca5ebb3567470d27f5a6f489c695b9339a0e6de2c21": {
+    "cached": 0,
+    "charge": 7.46e-05,
+    "input": 426,
+    "model": "gpt-6-luna",
+    "output": 64,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No commands are listed to follow.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"It is not stated which version would enter the commit if the second add were skipped, or why.\",\"quote\":\"\"}}"
+  },
+  "303604aacb29df36e38517f909baa502b0089a8abec028de3d7d815e09aa31ec": {
+    "cached": 1034,
+    "charge": 6.334e-05,
+    "input": 1134,
+    "model": "gpt-6-luna",
+    "output": 86,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:copper_tile\",\"surface\":\"copper tile\",\"named\":true},{\"concept\":\"new:display_frame\",\"surface\":\"display frame\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Place the copper tile in the display frame.\"]}"
+  },
+  "329ed04ae1c32864831c7896101cf60b08e8413d0cd5ef86de1d616ec0a14424": {
+    "cached": 0,
+    "charge": 0.0001115,
+    "input": 700,
+    "model": "gpt-6-luna",
+    "output": 83,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No commands for including the latest edit are given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"The text has not explained which version of `CONTRIBUTING.md` would enter the commit if the second `git add` were skipped, or why.\",\"quote\":\"\"}}"
+  },
+  "33baef792c54e94326b7bbe9dcb6e7f0eddb1816f22fcd5dc3ae462c645db5f9": {
+    "cached": 0,
+    "charge": 8.74e-05,
+    "input": 424,
+    "model": "gpt-6-luna",
+    "output": 90,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No copying instruction is given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"No. Daylight will not reach the tile when the outer lid opens, because the brass shutter blocks it even with the lid open.\",\"quote\":\"A brass shutter blocks daylight from reaching a tile even when the outer lid is open.\"}}"
+  },
+  "3704bceddc95be759aa93aeac131f4ab418e9a01ca5622aae4d8b0c432fcc996": {
+    "cached": 0,
+    "charge": 8.04e-05,
+    "input": 484,
+    "model": "gpt-6-luna",
+    "output": 64,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No staging command is given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No prediction decision is required yet; this sentence only describes editing and saving the file.\",\"quote\":\"\"}}"
+  },
+  "39a263ab699d7fa1fa5c7a35621a13784add401b458913e02a2238dea1678915": {
+    "cached": 1034,
+    "charge": 8.684e-05,
+    "input": 1234,
+    "model": "gpt-6-luna",
+    "output": 113,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:brass_shutter\",\"surface\":\"brass shutter\",\"named\":true},{\"concept\":\"new:outer_lid\",\"surface\":\"outer lid\",\"named\":true},{\"concept\":\"new:copper_tile\",\"surface\":\"tile\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"A brass shutter blocks daylight from reaching a tile even when the outer lid is open.\"]}"
+  },
+  "3a5fb9c5dd60611998d5942732965028b594a26cad730f0ad4860cd9e90dc72a": {
+    "cached": 0,
+    "charge": 0.0001037,
+    "input": 672,
+    "model": "gpt-6-luna",
+    "output": 73,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command to follow is given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"The sentence does not say which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.\",\"quote\":\"\"}}"
+  },
+  "3cbd421cd175c554ca1a521874f7019d2cef335eb2d804a551ca608ffee53160": {
+    "cached": 0,
+    "charge": 0.00016409999999999998,
+    "input": 811,
+    "model": "gpt-6-luna",
+    "output": 166,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command is given here to include the latest edit.\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second add is skipped, the commit will contain the version of `CONTRIBUTING.md` from the last `git add`, not the later version saved in the working directory. The index retains the state recorded at the last add.\",\"quote\":\"Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`. 🏁\"} }"
+  },
+  "3e7e87f45dc23c0e7309b49f76da689f7b71d82b393a1a9e1c1fb064f22974d5": {
+    "cached": 0,
+    "charge": 7.209999999999999e-05,
+    "input": 416,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The display cannot yet be operated as instructed because the next step is missing.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No prediction is required by this setup step.\",\"quote\":\"\"}}"
+  },
+  "4325f572e243b000bba63543f8421233022dc62eeab94647749552c2be49e6f8": {
+    "cached": 0,
+    "charge": 8.74e-05,
+    "input": 454,
+    "model": "gpt-6-luna",
+    "output": 84,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Действие ясно: поднять кольцо до упора.\",\"quote\":\"Поднимите кольцо до упора.\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"Решение о направлении жидкости при нажатии педали здесь не требуется: текст предписывает только поднять кольцо.\",\"quote\":\"\"}}"
+  },
+  "4622c9db3c408057e63b49a7f01d19834e8f556e5c8599cd65ee1d3f7fec30c9": {
+    "cached": 0,
+    "charge": 0.00012989999999999999,
+    "input": 464,
+    "model": "gpt-6-luna",
+    "output": 167,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Поставить чашку под носик, поднять кольцо до упора и нажать педаль.\",\"quote\":\"«Поставьте чашку под носик учебного дозатора.»; «Поднимите кольцо до упора.»; «Нажмите педаль дозатора.»\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"Жидкость вернётся в бачок, а не попадёт в чашку: при поднятом кольце она направляется из носика обратно в бачок.\",\"quote\":\"«Знает, что поднятое кольцо возвращает жидкость в бачок.»; «При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.»\"}}"
+  },
+  "47711fbec6a9f707426a2d16eb20c723b8429e85d0830b9c68ced103a810635f": {
+    "cached": 0,
+    "charge": 0.00012379999999999997,
+    "input": 743,
+    "model": "gpt-6-luna",
+    "output": 99,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command to follow for including the latest edit is given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"If the second `git add` is skipped, the commit would include the version of `CONTRIBUTING.md` captured by the earlier add, not the latest saved edit; the current sentence does not yet say this consequence.\",\"quote\":\"\"}}"
+  },
+  "4dc1ba9fbbf8a681ab2e873c9b5f19e7f3f3c319d91027d18c724da8c2ddd9be": {
+    "cached": 0,
+    "charge": 0.0001437,
+    "input": 747,
+    "model": "gpt-6-luna",
+    "output": 138,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No commands for including the latest edit are given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second `git add` is skipped, the commit includes the version of `CONTRIBUTING.md` that was present at the earlier `git add`; the later saved edit remains unstaged. `git add` captures the file in its state at the time it is run.\",\"quote\":\"Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду  `git add`.\"}}"
+  },
+  "53c03fdcb984fb1a26b1e4ab1e8914046305995fc62940cab4118851620f6f21": {
+    "cached": 1034,
+    "charge": 5.924e-05,
+    "input": 1163,
+    "model": "gpt-6-luna",
+    "output": 72,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:brass_shutter\",\"surface\":\"brass shutter\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Slide the brass shutter all the way across.\"]}"
+  },
+  "57964488c1485650109a952230eb5f5917e435790c80c917fd5cc2bf50b54776": {
+    "cached": 1208,
+    "charge": 7.328e-05,
+    "input": 1385,
+    "model": "gpt-6-luna",
+    "output": 87,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:training_dispenser\",\"surface\":\"дозатора\",\"named\":true},{\"concept\":\"new:pedal\",\"surface\":\"педаль\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Нажмите педаль дозатора.\"]}"
+  },
+  "588db412c73f5b8db9335af1ae71eeefee6e28497aef990717af1a9162083c05": {
+    "cached": 0,
+    "charge": 0.0001222,
+    "input": 737,
+    "model": "gpt-6-luna",
+    "output": 97,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Run `git add CONTRIBUTING.md` again to stage the latest edit.\",\"quote\":\"вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"The current text does not yet explain which version would enter the commit if the second `git add` were skipped, or why.\",\"quote\":\"\"}}"
+  },
+  "5b4cdc264e9b63f3bce0f4abd53a5202646a182c4834f9a8036dbe378e458637": {
+    "cached": 0,
+    "charge": 8.329999999999999e-05,
+    "input": 418,
+    "model": "gpt-6-luna",
+    "output": 83,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Поставить чашку под носик дозатора.\",\"quote\":\"Поставьте чашку под носик учебного дозатора.\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"Здесь ещё не требуется принимать решение о том, куда пойдёт жидкость при нажатии педали.\",\"quote\":\"\"}}"
+  },
+  "60f4823f7f3b1e64f172016dbe23aab5f933d9cf3d668b975e40181882a2b97b": {
+    "cached": 0,
+    "charge": 7.79e-05,
+    "input": 439,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The reader has not yet been told how to operate the display.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No decision about opening the outer lid or daylight reaching the tile is made in this sentence.\",\"quote\":\"\"}}"
+  },
+  "638b74958954744390c2464bf4345c7804a21d9e9d360abbe4161decbc31c346": {
+    "cached": 0,
+    "charge": 7.659999999999999e-05,
+    "input": 446,
+    "model": "gpt-6-luna",
+    "output": 64,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Open the outer lid to show the frame.\",\"quote\":\"Open the outer lid to show the frame.\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No new prediction decision is needed in this sentence.\",\"quote\":\"\"}}"
+  },
+  "6607edeb58ab85664fff9c0f018684283a7f154b24b07b83fd723ade8ed35c3f": {
+    "cached": 1034,
+    "charge": 7.513999999999999e-05,
+    "input": 1257,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:outer_lid\",\"surface\":\"outer lid\",\"named\":true},{\"concept\":\"new:display_frame\",\"surface\":\"frame\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Open the outer lid to show the frame.\"]}"
+  },
+  "664224510e10fc026acd25861f5ee1cc3beae9c3bae7fa66a5a3aaaccadb3ddb": {
+    "cached": 0,
+    "charge": 8.93e-05,
+    "input": 488,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No new copying instruction is given in this sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"No. The shutter blocks daylight from reaching the tile even when the outer lid is open.\",\"quote\":\"A brass shutter blocks daylight from reaching a tile even when the outer lid is open.\"}}"
+  },
+  "68a8bb1d671c17984329725f4f4e7eeb83035ed8aa9c6a996d5287601db27095": {
+    "cached": 0,
+    "charge": 0.00010759999999999999,
+    "input": 696,
+    "model": "gpt-6-luna",
+    "output": 76,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command to copy or include the latest edit is given in this sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"If the second add were skipped, it is not stated which version of CONTRIBUTING.md would enter the commit or why.\",\"quote\":\"\"}}"
+  },
+  "6942d901deb39158407fc511509a765171355bc2b4f3d0a0f0dccabe2e07b9a7": {
+    "cached": 0,
+    "charge": 7.309999999999999e-05,
+    "input": 401,
+    "model": "gpt-6-luna",
+    "output": 66,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The reader has not yet been told how to operate the display.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No opening decision occurs in this sentence.\",\"quote\":\"Place the copper tile in the display frame.\"}}"
+  },
+  "702113462893a1e2558d7267a6cffc6b272869420c85fc5a816d5906897c3d9e": {
+    "cached": 0,
+    "charge": 7.81e-05,
+    "input": 421,
+    "model": "gpt-6-luna",
+    "output": 72,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Поставить чашку под носик дозатора.\",\"quote\":\"Поставьте чашку под носик учебного дозатора.\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"На этом шаге решение о пути жидкости ещё не требуется.\",\"quote\":\"\"}}"
+  },
+  "766f49ab55425ba29430d88b71e122f833aff394646d26b5fdbf32cfd7706253": {
+    "cached": 0,
+    "charge": 8.549999999999999e-05,
+    "input": 450,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The reader still has not been told how to operate the display.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"It is unresolved whether daylight will reach the tile when the outer lid opens; the text does not explain what the brass shutter does or whether it blocks daylight.\",\"quote\":\"\"}}"
+  },
+  "7a097532b5507ca826858b33b71ee3ab2f851b8e8b61519251a132f9a63559fe": {
+    "cached": 1208,
+    "charge": 0.00013308,
+    "input": 1423,
+    "model": "gpt-6-luna",
+    "output": 199,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:liquid_return_to_tank\",\"surface\":\"жидкость из носика возвращается в бачок вместо чашки\",\"named\":false}],\"used\":[{\"concept\":\"new:ring\",\"surface\":\"кольце\",\"named\":true},{\"concept\":\"new:spout\",\"surface\":\"носика\",\"named\":true},{\"concept\":\"new:cup\",\"surface\":\"чашки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:liquid_return_to_tank\",\"proposition\":\"Поднятое кольцо направляет жидкость из носика обратно в бачок, а не в чашку.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Когда кольцо поднято, жидкость из носика возвращается в бачок, а не в чашку.\"]}"
+  },
+  "7c7ba999c2929cbe8f6841c3f27b8d3742d06914d29321d77f20e628df6a7fe1": {
+    "cached": 0,
+    "charge": 8.489999999999999e-05,
+    "input": 494,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No commands are listed here to follow.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"This sentence only introduces a possible edit; it does not yet require predicting what would enter the commit if a second add were skipped.\",\"quote\":\"\"}}"
+  },
+  "8ad3b4ca15d322177fb40f58fb37c254f250fd44772035f06522eb6dc9a79820": {
+    "cached": 1208,
+    "charge": 7.078e-05,
+    "input": 1445,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:training_dispenser\",\"surface\":\"дозатора\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Нажмите педаль дозатора.\"]}"
+  },
+  "8af3a88a7b83374e1ab469fecdc03376a5e2a5fce2127b4e852cd536d4089c91": {
+    "cached": 0,
+    "charge": 0.00016869999999999998,
+    "input": 922,
+    "model": "gpt-6-luna",
+    "output": 153,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command to follow is given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second add were skipped, the commit would contain the version of `CONTRIBUTING.md` from the first `git add`, not the latest working-directory version, because the commit uses the state recorded by the last add.\",\"quote\":\"файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.\"}}"
+  },
+  "8cbf00124572c18c1f3522a0766c5efebc6888f34d0789f51fe85d12682f9eb1": {
+    "cached": 0,
+    "charge": 8.13e-05,
+    "input": 443,
+    "model": "gpt-6-luna",
+    "output": 74,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"Решение о выполнении действий с дозатором здесь не требуется.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"На этом предложении нет решения о том, куда пойдёт жидкость при нажатии педали.\",\"quote\":\"\"}}"
+  },
+  "8f50189b329c7bc9f397e16c363bbeb58547259ccac3fb0211388146fff2eaef": {
+    "cached": 0,
+    "charge": 6.85e-05,
+    "input": 500,
+    "model": "gpt-6-luna",
+    "output": 37,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"\",\"quote\":\"\"}}"
+  },
+  "960f9b004ff3fbdd0263bfb42e7f603eb3f0eb5671ca68c39f75b672f78a13ad": {
+    "cached": 0,
+    "charge": 9.960000000000001e-05,
+    "input": 491,
+    "model": "gpt-6-luna",
+    "output": 101,
+    "text": "{\"copy\":{\"status\":\"repair\",\"answer_or_missing\":\"Поднять кольцо до упора.\",\"quote\":\"Поднимите кольцо до упора.\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"При нажатии педали жидкость вернётся в бачок, а не попадёт в чашку, потому что кольцо поднято.\",\"quote\":\"При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.\"}}"
+  },
+  "96e15a528ebaea668290fcccd4b7a178693394fd4f9be9fcd0d9e30941edb877": {
+    "cached": 0,
+    "charge": 9.7e-05,
+    "input": 440,
+    "model": "gpt-6-luna",
+    "output": 106,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"Не указано, как поднять кольцо или нажать педаль; выполнить действия с дозатором по этим инструкциям нельзя.\",\"quote\":\"\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"При поднятом кольце жидкость из носика возвращается в бачок, а не попадает в чашку.\",\"quote\":\"При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.\"}}"
+  },
+  "a0d38719b242f585ea3fe7f4d9b1e0ade50607577c02778fc0487ba85f8079d5": {
+    "cached": 0,
+    "charge": 0.00015319999999999998,
+    "input": 777,
+    "model": "gpt-6-luna",
+    "output": 151,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The commands for including the latest edit are not provided.\",\"quote\":\"\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"If the second `git add` is skipped, the commit contains the version of `CONTRIBUTING.md` from the last `git add`, not the latest working-directory edit. The current sentence explains why.\",\"quote\":\"«файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду  `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.»\"}}"
+  },
+  "a46f7542c16131b6fd08e7a8cbbfcf72452a47907add45e1cf2d51bd382c45d3": {
+    "cached": 0,
+    "charge": 9.879999999999999e-05,
+    "input": 638,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command is given here to follow.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.\",\"quote\":\"\"}}"
+  },
+  "a77578cdbf022890628357801a8d0e7e98f5e4ae9a1dac90af994063b041f780": {
+    "cached": 1208,
+    "charge": 7.698e-05,
+    "input": 1312,
+    "model": "gpt-6-luna",
+    "output": 109,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:cup\",\"surface\":\"чашку\",\"named\":true},{\"concept\":\"new:training_dispenser\",\"surface\":\"учебного дозатора\",\"named\":true},{\"concept\":\"new:spout\",\"surface\":\"носик\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Поставьте чашку под носик учебного дозатора.\"]}"
+  },
+  "a794c927adb1684cfee1ab820aa2a3b100d3f4ca30fcbee066f73d9d0a790868": {
+    "cached": 0,
+    "charge": 7.85e-05,
+    "input": 440,
+    "model": "gpt-6-luna",
+    "output": 69,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Нажать педаль дозатора.\",\"quote\":\"Нажмите педаль дозатора.\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"Не указано, куда пойдёт жидкость при нажатии педали.\",\"quote\":\"\"}}"
+  },
+  "aa379bf0898aa7e5eb03d96c4fff5edda6e8ecdc600a56789b6a078602bb0479": {
+    "cached": 0,
+    "charge": 9.14e-05,
+    "input": 469,
+    "model": "gpt-6-luna",
+    "output": 89,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The reader has not yet been told how to operate the display.\",\"quote\":\"\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"No. Daylight will not reach the tile because the brass shutter blocks it even when the outer lid is open.\",\"quote\":\"A brass shutter blocks daylight from reaching a tile even when the outer lid is open.\"}}"
+  },
+  "aa64723d2ad5128ea66dec1b022e879a12de67e91c358fb95aa977c0288c1aab": {
+    "cached": 1034,
+    "charge": 6.884e-05,
+    "input": 1194,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:outer_lid\",\"surface\":\"outer lid\",\"named\":true},{\"concept\":\"new:display_frame\",\"surface\":\"frame\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Open the outer lid to show the frame.\"]}"
+  },
+  "b1bd82d68fa0ee24ee9abad8afa8b2d0ffb03a310957cd1145bd2136b350be21": {
+    "cached": 1208,
+    "charge": 0.00012088,
+    "input": 1366,
+    "model": "gpt-6-luna",
+    "output": 186,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:ring\",\"surface\":\"кольце\",\"named\":true}],\"used\":[{\"concept\":\"new:spout\",\"surface\":\"носика\",\"named\":true},{\"concept\":\"new:cup\",\"surface\":\"чашки\",\"named\":true},{\"concept\":\"new:liquid\",\"surface\":\"жидкость\",\"named\":true},{\"concept\":\"new:tank\",\"surface\":\"бачок\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:ring\",\"proposition\":\"Поднятое кольцо направляет жидкость обратно в бачок.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Когда кольцо поднято, жидкость из носика возвращается в бачок, а не попадает в чашку.\"]}"
+  },
+  "b6721f6a159084b4f58e1c47f5312ae7528639194a77a7e21e1bf65af01333e7": {
+    "cached": 0,
+    "charge": 6.099999999999999e-05,
+    "input": 425,
+    "model": "gpt-6-luna",
+    "output": 37,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"\",\"quote\":\"\"}}"
+  },
+  "b7efdc1fce6bf34e07539bbed120a6de3c9b9edf362966d68af633cc16eaf54b": {
+    "cached": 0,
+    "charge": 9.089999999999999e-05,
+    "input": 534,
+    "model": "gpt-6-luna",
+    "output": 75,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command for including the latest edit is listed here.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"It remains unspecified whether the committed file would contain the version saved at the last `git add` or the later edit, and why.\",\"quote\":\"\"}}"
+  },
+  "c33a35dbbbf7fed3ac09cf4b225230b612a3d1dbf7cf81cdb47a4cb3226ec82d": {
+    "cached": 0,
+    "charge": 9.36e-05,
+    "input": 461,
+    "model": "gpt-6-luna",
+    "output": 95,
+    "text": "{\"copy\":{\"status\":\"supported\",\"answer_or_missing\":\"Нажать педаль дозатора.\",\"quote\":\"Нажмите педаль дозатора.\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"Жидкость пойдёт обратно в бачок, а не в чашку: кольцо поднято до упора.\",\"quote\":\"При поднятом кольце жидкость из носика возвращается в бачок вместо чашки.\"}}"
+  },
+  "d697d17cdc0ddfac4a680d7366faef305499aca198567705640aacea8882dd98": {
+    "cached": 0,
+    "charge": 8.989999999999999e-05,
+    "input": 514,
+    "model": "gpt-6-luna",
+    "output": 77,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"No. Daylight will not reach the tile because the brass shutter blocks it, even when the outer lid is open.\",\"quote\":\"A brass shutter blocks daylight from reaching a tile even when the outer lid is open.\"}}"
+  },
+  "e181c08e5cf0a56684dd5b8e483beaca57e49e8fe001a8fb42b704d54166569e": {
+    "cached": 0,
+    "charge": 7.59e-05,
+    "input": 404,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No operating instruction is given in this sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"other\",\"answer_or_missing\":\"No decision about opening the outer lid is made here; the shutter’s effect is not relevant until that prediction is called for.\",\"quote\":\"\"}}"
+  },
+  "e252be4d43bd1787a0689e07d5320e82775901f1bdbe287fd2b54d8cafab7fe9": {
+    "cached": 0,
+    "charge": 0.00010849999999999998,
+    "input": 705,
+    "model": "gpt-6-luna",
+    "output": 76,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command to include the latest edit is given in the current sentence.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"It is not yet explained which version of CONTRIBUTING.md would enter the commit if the second add were skipped, or why.\",\"quote\":\"\"}}"
+  },
+  "e93daf240f027b15b5e86b9efbddab2af08cf4cb0dc6171ae3a1ca46e3cc3800": {
+    "cached": 0,
+    "charge": 9.15e-05,
+    "input": 455,
+    "model": "gpt-6-luna",
+    "output": 92,
+    "text": "{\"copy\":{\"status\":\"repair\",\"answer_or_missing\":\"The display can now be operated as instructed: open the outer lid to show the frame.\",\"quote\":\"Open the outer lid to show the frame.\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"It is unresolved whether daylight will reach the tile when the outer lid opens; the text does not say whether the shutter blocks daylight in this situation.\",\"quote\":\"\"}}"
+  },
+  "ed3a5f88c5dd32113bf9f3ac647f0e504ba43283d8f8b64ca81ce4e74f040032": {
+    "cached": 0,
+    "charge": 8.719999999999999e-05,
+    "input": 447,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"copy\":{\"status\":\"gap\",\"answer_or_missing\":\"The reader still has not been told how to operate the display.\",\"quote\":\"\"},\"predict\":{\"status\":\"supported\",\"answer_or_missing\":\"No. The brass shutter blocks daylight from reaching the tile even when the outer lid is open.\",\"quote\":\"A brass shutter blocks daylight from reaching a tile even when the outer lid is open.\"}}"
+  },
+  "f0a9356ff9c2cd0dc983cf917fb588e14dda83df0915c5382a3d62adcba61ec6": {
+    "cached": 0,
+    "charge": 0.00017079999999999998,
+    "input": 918,
+    "model": "gpt-6-luna",
+    "output": 158,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command is needed at this sentence; the preceding commands already show how to include the latest edit.\",\"quote\":\"\"},\"predict\":{\"status\":\"repair\",\"answer_or_missing\":\"If the second add were skipped, the commit would contain the version of CONTRIBUTING.md saved in the index at the first add, not the later working-directory version, because commit uses the last-added indexed version.\",\"quote\":\"«файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.»\"}}"
+  },
+  "f71b40ba94b73b2f88dc4aaf11efd543da8cc842e52169d34de13bfeae299fe2": {
+    "cached": 1208,
+    "charge": 6.988e-05,
+    "input": 1356,
+    "model": "gpt-6-luna",
+    "output": 86,
+    "text": "{\"role\":\"instruction\",\"introduced\":[{\"concept\":\"new:ring\",\"surface\":\"кольцо\",\"named\":true}],\"used\":[{\"concept\":\"new:training_dispenser\",\"surface\":\"дозатора\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Поднимите кольцо до упора.\"]}"
+  },
+  "fcb6d845e31f1eabefa8c60ef6e3a040437dfa87ab4532029d45ebaa28004447": {
+    "cached": 0,
+    "charge": 8.779999999999999e-05,
+    "input": 518,
+    "model": "gpt-6-luna",
+    "output": 72,
+    "text": "{\"copy\":{\"status\":\"other\",\"answer_or_missing\":\"No command is given here to follow.\",\"quote\":\"\"},\"predict\":{\"status\":\"gap\",\"answer_or_missing\":\"If the second add is skipped, it is unresolved whether the commit includes the earlier indexed version or the latest saved edit, and why.\",\"quote\":\"\"}}"
+  },
+  "ff979500c9bb8fe15b5b8ce2f507faf414ebbb276e9daebee4c14fa769b7c5ce": {
+    "cached": 1034,
+    "charge": 6.664e-05,
+    "input": 1237,
+    "model": "gpt-6-luna",
+    "output": 72,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:brass_shutter\",\"surface\":\"the brass shutter\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Slide the brass shutter all the way across.\"]}"
+  }
+}
