@@ -182,23 +182,29 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 for p in step.personas
                 if p.persona_id in notes and p.decision.also
             }
-            signals = [
-                signal
-                for p in step.personas
-                for signal in p.decision.signals
-                if signal.rule_id == rule_id and signal.quote
-            ]
+            evidence = {}
+            audiences = {}
+            related = []
+            for reader in step.personas:
+                for signal in reader.decision.signals:
+                    if signal.rule_id != rule_id or not signal.quote:
+                        continue
+                    evidence.setdefault(reader.persona_id, []).append(
+                        {"quote": signal.quote, "detail": signal.detail, "related": signal.related}
+                    )
+                    key = signal.quote, signal.detail, tuple(signal.related)
+                    audiences.setdefault(key, []).append(reader.persona_id)
+                    related.extend(signal.related)
             metrics = {"sentence": step.sentence.id, "notes": notes}
             if also:
                 metrics["also"] = also
-            if signals:
-                first = signals[0]
-                reasons = list(dict.fromkeys(s.detail for s in signals if s.detail))
-                related = list(dict.fromkeys(i for s in signals for i in s.related))
-                if related:
-                    metrics["related"] = related
-                message = reader_message(
-                    ctx.config.lang, rule_id, personas, first.quote, ", ".join(reasons), related
+            if related:
+                metrics["related"] = list(dict.fromkeys(related))
+            if evidence:
+                metrics["evidence"] = evidence
+                message = " ".join(
+                    reader_message(ctx.config.lang, rule_id, readers, quote, detail, refs)
+                    for (quote, detail, refs), readers in audiences.items()
                 )
             diagnostics.append(
                 ctx.diagnostic(
