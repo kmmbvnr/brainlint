@@ -5,9 +5,8 @@ D20 (late answers), D21 (QUD003), D22 (open-question parameters). Checked on 202
 
 Check depth follows [literature.md](literature.md#how-each-reference-was-checked): `full text`,
 `abstract` (publisher page or PubMed), or `metadata`. Anything a source does not show directly is
-marked *(assumption)* or *(not checked against the text)*. DOIs were confirmed in Crossref. On
-2026-12-04, doi.org put a CAPTCHA in front of both automated clients and the browser, so the
-publisher page was opened directly where it was reachable.
+marked *(assumption)* or *(not checked against the text)*. Every new DOI is registered in Crossref and
+resolves through doi.org to its publisher (checked in a browser on 2026-12-04).
 
 Sources already verified in literature.md are only cross-referenced here.
 
@@ -176,7 +175,7 @@ about pending **syntactic** predictions and general working memory.
 
 **Gibson, E. (1998).** Linguistic complexity: Locality of syntactic dependencies. *Cognition,
 68*(1), 1–76. <https://doi.org/10.1016/S0010-0277(98)00034-1> (PubMed 9775516)
-Checked: `abstract` (PubMed; the publisher page shows a CAPTCHA).
+Checked: `abstract` (PubMed; the publisher page was not opened).
 The Syntactic Prediction Locality Theory: memory cost is the number of syntactic categories still
 needed to complete the sentence, and it grows the longer each prediction must be kept. This is
 the structural analogue of QUD003: each open question is a pending prediction that the text
