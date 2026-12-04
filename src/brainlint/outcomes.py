@@ -2,11 +2,10 @@
 
 from collections import Counter
 
-from brainlint.experiment import experiment_evidence
 from brainlint.models import Mastery, Role
 
 
-def reader_outcomes(personas, states, steps, sections, index):
+def reader_outcomes(personas, states, steps, sections, index, experiments):
     locations = {}
     sources = {}
     labels = {}
@@ -75,7 +74,9 @@ def reader_outcomes(personas, states, steps, sections, index):
         if len(takeaways) == 2:
             break
 
-    experiment = experiment_evidence(steps, sections, locations)
+    # All readers encounter the same evaluation sentences. Per-reader prior levels
+    # and links come from their individual sequential records.
+    experiment = experiments[personas.primary.id].compact()
     definitions = {
         r.concept
         for step in steps
@@ -169,7 +170,8 @@ def reader_outcomes(personas, states, steps, sections, index):
             {
                 "reader": p.id,
                 "primary": p.id == personas.primary.id,
-                "experiment": experiment,
+                "experiment": experiments[p.id].compact(),
+                "experiment_history": experiments[p.id].events,
                 "takeaways": takeaways if not experiment else [],
                 "prior": prior,
                 "learned": learned,

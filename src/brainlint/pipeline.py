@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from brainlint.backends import Decider, ExtractionContext, Extractor
 from brainlint.canonical import match_key
 from brainlint.config import MemoryParameters, load_defaults
+from brainlint.diagnostics import LineIndex
 from brainlint.models import (
     Decision,
     Extraction,
@@ -145,6 +146,7 @@ def run(
     code_blocks: Sequence[Span] = (),
     text: str = "",
     memory: MemoryParameters | None = None,
+    experiments=None,
     final_states: dict[str, ReaderState] | None = None,
 ) -> Iterator[SentenceStep]:
     """Score each sentence against the preceding reader state, then apply its evidence."""
@@ -159,6 +161,7 @@ def run(
     previous_section: int | None = None
     memory = memory or MemoryParameters.model_validate(load_defaults()["memory"])
     rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
+    index = LineIndex(text)
     seconds = 0.0
     for number, sentence in enumerate(sentences, 1):
         code = tuple(
@@ -227,6 +230,10 @@ def run(
                     decision=decider.decide(sentence, extraction, persona, state),
                 )
             )
+            if experiments:
+                experiments[persona.id].observe(
+                    sentence, extraction, state, index.position(sentence.span[0])[0], heading
+                )
             advance(state, persona, sentence, extraction, end_time, number)
         seconds = end_time
         text_state.advance(sentence, extraction)

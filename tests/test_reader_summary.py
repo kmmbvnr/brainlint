@@ -256,3 +256,23 @@ def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions():
     assert model["experiment"]["limits"][0]["line"] == 5
     assert model["open_questions"][0]["text"] == question
     assert len(model["open_questions"]) == 5 and question in format_reader_summary([report])
+
+
+def test_experiment_retains_prefix_gap_when_method_arrives_later():
+    rows = [
+        (s, {"role": "claim", "claims": [s]})
+        for s in [
+            "Our question was whether a pad reduces vibration.",
+            "We observed less vibration.",
+            "We measured two motors.",
+            "In a future run the sample might be insufficient.",
+        ]
+    ]
+    (prefix,) = evaluate(rows[:2]).analysis.reader_outcomes
+    (full,) = evaluate(rows).analysis.reader_outcomes
+    history = full["experiment_history"]
+    assert prefix["experiment_history"] == history[:2]
+    assert history[1]["methods_read"] == []
+    assert history[1]["source"] == rows[1][0] and history[1]["line"] == 3
+    assert history[3]["kind"] == "later_method_context" and history[3]["earlier"] == ["s2"]
+    assert history[-1]["kind"] == "proposal" and full["experiment"]["limits"] == []

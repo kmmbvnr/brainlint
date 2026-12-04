@@ -9,6 +9,7 @@ from brainlint.backends import Decider, Extractor, build_backends, build_decider
 from brainlint.config import Config, RuleConfig
 from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.divergence import advice
+from brainlint.experiment import ExperimentState
 from brainlint.models import PersonaSet, Section, Sentence
 from brainlint.outcomes import reader_outcomes
 from brainlint.pipeline import SentenceStep, run
@@ -81,6 +82,7 @@ def analyze(
     elif decider is None:
         decider = build_decider(config)
     sections, sentences = split_source(source)
+    experiments = {p.id: ExperimentState() for p in personas.personas}
     final_states = {}
     steps = list(
         run(
@@ -91,6 +93,7 @@ def analyze(
             config.lang,
             memory=config.memory,
             final_states=final_states,
+            experiments=experiments,
             sections=sections,
             code_blocks=source.code_blocks,
             text=source.text,
@@ -118,7 +121,7 @@ def analyze(
         steps=steps,
         usage=summary,
         reader_outcomes=reader_outcomes(
-            personas, final_states, steps, sections, LineIndex(source.text)
+            personas, final_states, steps, sections, LineIndex(source.text), experiments
         ),
     )
 
