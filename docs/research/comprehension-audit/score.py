@@ -40,7 +40,8 @@ for evidence in ("supplied", "ordinary_extraction"):
         print(evidence, policy, f"task-entry agreement {correct}/16", end="")
         if policy != "prior_only":
             print(
-                f", historical gaps {gaps}/6, displayed {warnings}/6, false {false_warnings}/10, repairs {repairs}/2",
+                f", historical gaps {gaps}/6, displayed {warnings}/6"
+                f", false {false_warnings}/10, repairs {repairs}/2",
                 end="",
             )
         print()
