@@ -1,4 +1,4 @@
-"""Experimental per-reader Decisions predicate for RED002 (#24/#32)."""
+"""Transport, recording and accounting for the optional Decisions layouts."""
 
 from __future__ import annotations
 
@@ -13,16 +13,33 @@ MODEL = "gpt-6-luna"
 INSTRUCTION = "Does this step serve no practical purpose for the specified reading goal?"
 
 
-def request_body(sentence, extraction, persona, state):
+# Preserve the measured expanded #24 request (including question order).
+PROMPTS = {
+    "MIS001": "Does the step contradict a belief this reader still holds without addressing it?",
+    "LOD003": "Is a term unknown to this reader used as known, without an introduction?",
+    "LOD002": "Does this inference need a missing premise beyond the reader's knowledge?",
+    "QUD001": "Is this the first unmotivated mechanism in a run, answering no pending question?",
+    "MEM001": "Is a previously taught cold concept referred to without a sufficient reminder?",
+    "LOD001": "Does distinct unknown, level-one or cold concept count exceed the load ceiling?",
+    "RED001": "Is this filler or paraphrase that adds no claim and introduces no concept?",
+    "RED002": INSTRUCTION,
+}
+
+
+def _reader(persona, state):
     reader = state.model_dump(mode="json", exclude_defaults=True)
     # These sets are unordered in ReaderState. Keep the request and its cache key reproducible.
     for field in ("beliefs", "claims"):
         if field in reader:
             reader[field].sort()
+    return {"persona": persona.model_dump(mode="json"), "state": reader}
+
+
+def layout_body(sentence, extraction, readers, rules):
     payload = {
         "sentence": sentence.text,
         "extraction": extraction.model_dump(mode="json", exclude_defaults=True),
-        "readers": {persona.id: {"persona": persona.model_dump(mode="json"), "state": reader}},
+        "readers": {p.id: _reader(p, state) for p, state in readers},
     }
     return {
         "model": MODEL,
@@ -30,9 +47,11 @@ def request_body(sentence, extraction, persona, state):
         "questions": [
             {
                 "type": "predicate",
-                "name": f"{persona.id}_RED002",
-                "instructions": f"For reader {persona.id}: {INSTRUCTION}",
+                "name": f"{p.id}_{rule}",
+                "instructions": f"For reader {p.id}: {PROMPTS[rule]}",
             }
+            for p, _ in readers
+            for rule in rules
         ],
     }
 
@@ -58,7 +77,7 @@ def probability(response, name):
     raise BackendError(f"invalid Decisions response for {name}")
 
 
-class GoalPredicate:
+class DecisionsBackend:
     def __init__(self, pricing, *, client=None, recordings=None):
         self.client = client
         self.recordings = recordings
@@ -70,19 +89,22 @@ class GoalPredicate:
         self.written = 0
 
     def evaluate(self, sentence, extraction, persona, state):
-        body = request_body(sentence, extraction, persona, state)
-        key = request_key(body)
+        body = layout_body(sentence, extraction, [(persona, state)], ["RED002"])
         name = body["questions"][0]["name"]
+        return self.answers(body, [name], f"RED002 decision for {sentence.id}, {persona.id}")[name]
+
+    def answers(self, body, names, description):
+        key = request_key(body)
         if self.recordings is not None:
             if key not in self.recordings:
-                raise BackendError(f"no recorded RED002 decision for {sentence.id}, {persona.id}")
+                raise BackendError(f"no recorded {description}")
             response = self.recordings[key]
             self.replayed += 1
         elif (response := self.cache.get(key)) is not None:
             self.usage.cache_hits += 1
         else:
             if offline() or self.client is None:
-                raise BackendError(f"no cached RED002 decision for {sentence.id}, {persona.id}")
+                raise BackendError(f"no cached {description}")
             try:
                 response = self.client.post("/decisions", cast_to=dict, body=body)
             except Exception as exc:
@@ -93,12 +115,13 @@ class GoalPredicate:
             details = usage.get("input_tokens_details", {})
             self.written += details.get("cache_write_tokens", 0)
             self.usage.add({**usage, "cached_input_tokens": details.get("cached_tokens", 0)})
-            probability(response, name)
+            for name in names:
+                probability(response, name)
             self.cache.put(key, response)
-        p = probability(response, name)
+        answers = {name: probability(response, name) for name in names}
         self.responses[key] = response
-        self.refusals += int(p is None)
-        return p
+        self.refusals += sum(p is None for p in answers.values())
+        return answers
 
     def summary(self):
         data = self.usage.to_dict()

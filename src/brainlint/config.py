@@ -69,6 +69,13 @@ class Config:
     def backend(self) -> str:
         return self.llm["backend"]
 
+    @property
+    def uses_decisions(self):
+        return self.rule("RED002").enabled or any(
+            self.rule(r).enabled and self.rule(r).params["method"] == "decisions"
+            for r in ("LOD003", "MIS001", "RED001")
+        )
+
     def require_personas(self) -> PersonaSet:
         if self.personas is None:
             raise ConfigError(
@@ -169,6 +176,15 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         if not isinstance(params, dict):
             raise ConfigError(f"rules.{rule_id}.params must be a mapping")
         rules[rule_id] = RuleConfig(enabled=enabled, severity=severity, params=params)
+    for rid in ("LOD003", "MIS001", "RED001"):
+        if rid not in rules:
+            continue
+        params = rules[rid].params
+        if params.get("method") not in ("code", "decisions"):
+            raise ConfigError(f"rules.{rid}.params.method must be code or decisions")
+        value = params.get("threshold")
+        if type(value) not in (int, float) or not 0 <= value <= 1:
+            raise ConfigError(f"rules.{rid}.params.threshold must be a number between 0 and 1")
     if "RED002" in rules:
         value = rules["RED002"].params.get("threshold")
         if type(value) not in (int, float) or not 0 <= value <= 1:

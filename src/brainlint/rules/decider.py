@@ -41,8 +41,45 @@ class RuleDecider:
     def __init__(self, config, goal=None):
         self.goal = goal
         self.threshold = config.rule("RED002").params["threshold"]
+        self.off_goal = config.rule("RED002").enabled
+        self.semantic = {
+            rid: config.rule(rid).params["threshold"]
+            for rid in ("LOD003", "RED001", "MIS001")
+            if config.rule(rid).enabled and config.rule(rid).params["method"] == "decisions"
+        }
+        self.scores = {}
         self.vocabulary = config.require_personas().concepts
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
+
+    def prepare_predicates(self, sentence, extraction, personas, states):
+        self.scores = {}
+        if not self.semantic or self.goal is None:
+            return
+        from brainlint.goals import PROMPTS, layout_body
+
+        readers = [(p, states[p.id]) for p in personas]
+        shared = []
+        clash = {h.id for h in extraction.misconceptions if h.relation == "contradicts"}
+        clash -= {h.id for h in extraction.misconceptions if h.relation == "addresses"}
+        for p, state in readers:
+            if "LOD003" in self.semantic:
+                shared.append(f"{p.id}_LOD003")
+            if "MIS001" in self.semantic and state.beliefs.intersection(clash):
+                shared.append(f"{p.id}_MIS001")
+        if shared:
+            body = layout_body(sentence, extraction, readers, PROMPTS)
+            self.scores.update(
+                self.goal.answers(body, shared, f"shared decision for {sentence.id}")
+            )
+        if "RED001" in self.semantic:
+            for p, state in readers:
+                names = [f"{p.id}_RED001"]
+                if self.off_goal and p.goal.strip():
+                    names.append(f"{p.id}_RED002")
+                body = layout_body(sentence, extraction, [(p, state)], PROMPTS)
+                self.scores.update(
+                    self.goal.answers(body, names, f"decision for {sentence.id}, {p.id}")
+                )
 
     def mentions(self, heading, refs):
         words = f" {match_key(heading)} "
@@ -62,11 +99,14 @@ class RuleDecider:
     def decide(
         self, sentence: Sentence, extraction: Extraction, persona: Persona, state: ReaderState
     ) -> Decision:
-        goal_probability = (
-            self.goal.evaluate(sentence, extraction, persona, state)
-            if self.goal is not None and persona.goal.strip()
-            else None
-        )
+        goal_probability = self.scores.get(f"{persona.id}_RED002")
+        if (
+            self.off_goal
+            and self.goal is not None
+            and persona.goal.strip()
+            and "RED001" not in self.semantic
+        ):
+            goal_probability = self.goal.evaluate(sentence, extraction, persona, state)
         refs = [*extraction.introduced, *extraction.used]
 
         def quote(ref):
@@ -156,6 +196,22 @@ class RuleDecider:
             and not set(extraction.claims) - state.claims
         ):
             evidence["RED001"] = sentence.text
+        for rule, threshold in self.semantic.items():
+            p = self.scores.get(f"{persona.id}_{rule}")
+            if p is None or p < threshold:
+                evidence.pop(rule, None)
+            elif rule == "LOD003" and rule not in evidence:
+                # A predicate supplies no token attribution. Quote the full sentence.
+                evidence[rule] = sentence.text
+                concepts[rule] = [r.concept for r in extraction.used if r.concept not in introduced]
+            elif rule == "RED001" and extraction.role not in (
+                Role.EXAMPLE,
+                Role.ANALOGY,
+                Role.RECAP,
+                Role.OPEN_QUESTION,
+                Role.TRANSITION,
+            ):
+                evidence[rule] = sentence.text
         ranked = [rule for rule in PRIORITY if rule in evidence and rule in self.enabled]
         if goal_probability is not None and goal_probability >= self.threshold:
             evidence["RED002"] = sentence.text

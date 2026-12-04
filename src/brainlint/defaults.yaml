@@ -58,20 +58,20 @@ rules:
     params: {}
   LOD003:   # undefined-term: a level 0-1 concept used as known without introduction (D14)
     enabled: true
-    params: {}
+    params: {method: code, threshold: 0.90}
   MEM001:   # cold-reference (D13)
     enabled: true
     params: {}
   RED001:   # redundant (D16)
     enabled: true
-    params: {}
+    params: {method: code, threshold: 0.50}
   RED002:   # experimental per-reader Decisions predicate (#32), explicitly opt in
     enabled: false
     params:
       threshold: 0.5
   MIS001:   # misconception-clash (D11)
     enabled: true
-    params: {}
+    params: {method: code, threshold: 0.99}
   QUD001:   # unmotivated
     enabled: true
     params: {}

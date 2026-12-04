@@ -204,6 +204,11 @@ def run(
                 state.previous_role = None
                 state.unmotivated_run = False
             prepare(state, extraction, seconds, number, memory)
+        prepare_predicates = getattr(decider, "prepare_predicates", None)
+        if prepare_predicates is not None:
+            prepare_predicates(sentence, extraction, personas.personas, states)
+        for persona in personas.personas:
+            state = states[persona.id]
             load = state.load(extraction)
             steps.append(
                 PersonaStep(

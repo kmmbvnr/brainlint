@@ -118,6 +118,35 @@ comparison with the annotated English and Russian cases.
 | QUD003 | open-question-overload | More open questions pending than the reader can hold |
 | REF001 | dangling-reference | Refers to something the text never introduced |
 
+### Experimental per-rule Decisions
+
+The default for these three rules is `method: code`. To use the layouts measured in
+#24, enable the desired rules individually in your config:
+
+```yaml
+rules:
+  LOD003: {params: {method: decisions, threshold: 0.9}}
+  MIS001: {params: {method: decisions, threshold: 0.99}}
+  RED001: {params: {method: decisions, threshold: 0.5}}
+```
+
+LOD003 asks one shared batch about all readers per sentence. MIS001 uses the shared
+batch to confirm contradictions found by code. With only MIS001 selected, a sentence
+without a candidate needs no call. Per-sentence RED001 asks one batch per reader.
+The batches use the full eight-question research prompt. Only the configured answers
+affect decisions. Refusals abstain. RED001 window checks, priority and late resolution
+still run in code. `enabled: false` disables a rule; switching its method back to
+`code` keeps the rule enabled without its model predicate.
+
+A probability carries no quoted words or explanation. The report uses the reader’s
+extracted evidence where available and quotes the sentence when the predicate alone
+flags a term. The predicate score does not identify a particular term in that case.
+Recording, offline replay and usage reporting work as described below.
+
+On the 30-case comparison with three readers and all four optional rules enabled,
+144 shared batches and 432 individual batches had a recorded estimated cost of
+$0.140841. Reproduce the comparison offline with `python -m scripts.compare_joint`.
+
 ### Experimental goal relevance (RED002)
 
 Enable `rules: {RED002: {enabled: true, params: {threshold: 0.5}}}` to ask OpenAI

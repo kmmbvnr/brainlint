@@ -11,7 +11,7 @@ import yaml
 import brainlint
 from brainlint import cli
 from brainlint.backends import BackendError
-from brainlint.goals import GoalPredicate, probability, request_key
+from brainlint.goals import DecisionsBackend, probability, request_key
 from brainlint.models import Extraction, ReaderState, Sentence
 from scripts.record_decisions import OUT, RECORDS, requests
 from tests.test_golden_fixtures import GOLDEN
@@ -120,12 +120,12 @@ def test_refusal_cache_usage_and_offline_miss(monkeypatch, tmp_path):
                 },
             }
 
-    predicate = GoalPredicate(settings.llm["pricing"], client=Client())
+    predicate = DecisionsBackend(settings.llm["pricing"], client=Client())
     assert predicate.evaluate(*inputs) is None
     assert predicate.summary()["calls"] == 1 and predicate.summary()["refusals"] == 1
     assert predicate.summary()["estimated_cost_usd"] == pytest.approx(0.000096)
     monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
-    cached = GoalPredicate(settings.llm["pricing"])
+    cached = DecisionsBackend(settings.llm["pricing"])
     assert cached.evaluate(*inputs) is None
     assert (cached.summary()["cache_hits"], cached.summary()["calls"]) == (1, 0)
     with pytest.raises(BackendError, match="no cached RED002"):
