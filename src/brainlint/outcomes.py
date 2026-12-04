@@ -17,11 +17,36 @@ def reader_outcomes(personas, states, steps, sections, index, histories, experim
     demonstrated = {}
     addressed = {}
     refreshed = {p.id: {} for p in personas.personas}
+    question_topics = {}
+    answers = []
     for step in steps:
         sentence, extraction = step.sentence, step.extraction
         loc = {"sentence": sentence.id, "line": index.position(sentence.span[0])[0]}
         locations[sentence.id] = loc
         sources[sentence.id] = sentence.text
+        # Rank explicit answers using the validated closure and a topic named
+        # at both source locations. An inferred question or an incidental
+        # observation alone does not identify a passage takeaway.
+        topics = {
+            ref.concept
+            for ref in (*extraction.introduced, *extraction.used)
+            if ref.named and ref.span
+        }
+        if (
+            extraction.claims
+            and extraction.role in (Role.CLAIM, Role.DEFINITION, Role.MECHANISM, Role.RECAP)
+            and any(topics & question_topics.get(qid, set()) for qid in extraction.questions_closed)
+        ):
+            answers.append(
+                dict(loc, text=sentence.text, source=sentence.text, section=sentence.section)
+            )
+        for q in extraction.questions_opened:
+            if (
+                not q.bibliography_span
+                and sentence.text.rstrip().endswith("?")
+                and q.text in sentence.text
+            ):
+                question_topics[q.id] = topics
         mentions.update(extraction.concept_ids())
         for ref in (*extraction.introduced, *extraction.used):
             first_seen.setdefault(ref.concept, loc)
@@ -89,10 +114,11 @@ def reader_outcomes(personas, states, steps, sections, index, histories, experim
         takeaways = []
         covered = set()
         ranks = ["mechanism", "definition", "example", "claim"]
-        for e in sorted(
+        explanations_by_rank = sorted(
             (e for e in history.events if e["kind"] == "explanation"),
             key=lambda e: (ranks.index(e["role"]), -e["start"]),
-        ):
+        )
+        for e in [*answers, *explanations_by_rank]:
             if e["section"] in covered or any(t["text"] == e["text"] for t in takeaways):
                 continue
             takeaways.append({k: e[k] for k in ("text", "source", "sentence", "line")})
