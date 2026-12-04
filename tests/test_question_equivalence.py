@@ -19,3 +19,18 @@ def test_equivalence_preserves_scope_and_anchors():
             assert links[1]["line"] == 5
         else:
             assert not links
+
+
+def test_negative_expectation_is_distinct_from_expecting_failure():
+    heading = "Why do we expect the pump not to start?"
+    question = "Why do we not expect the pump to start?"
+    rows = [
+        (question, {"role": "open_question", "questions_opened": [{"id": "q", "text": question}]}),
+        (
+            "We have no information about the power supply.",
+            {"role": "claim", "questions_closed": ["q"]},
+        ),
+    ]
+    model = evaluate(rows, heading=f"# {heading}\n\n").analysis.reader_outcomes[0]
+    assert [q["text"] for q in model["open_questions"]] == [heading]
+    assert not any(e["kind"].startswith("equivalent") for e in model["history"])
