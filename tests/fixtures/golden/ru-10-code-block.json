@@ -1,0 +1,240 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-10-code-block.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Напишем функцию, которая добавляет тег в список; сам список можно не передавать.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "new:function",
+            "surface": "функцию",
+            "named": true
+          },
+          {
+            "concept": "list_append",
+            "surface": "добавляет",
+            "named": false
+          },
+          {
+            "concept": "mutable_list",
+            "surface": "список",
+            "named": false
+          },
+          {
+            "concept": "default_argument",
+            "surface": "список можно не передавать",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Мы напишем функцию, которая добавляет тег в список.",
+          "Список можно не передавать."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "new:function",
+            "surface": "функцию",
+            "named": true
+          },
+          {
+            "concept": "list_append",
+            "surface": "добавляет",
+            "named": true
+          },
+          {
+            "concept": "mutable_list",
+            "surface": "список",
+            "named": true
+          },
+          {
+            "concept": "default_argument",
+            "surface": "список можно не передавать",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Мы напишем функцию, которая добавляет тег в список.",
+          "Список можно не передавать."
+        ]
+      }
+    },
+    {
+      "text": "Теперь добавим в функцию проверку, чтобы пустой тег не попадал в список.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:function",
+            "surface": "функцию",
+            "named": true
+          },
+          {
+            "concept": "guard_clause",
+            "surface": "проверку",
+            "named": false
+          },
+          {
+            "concept": "mutable_list",
+            "surface": "список",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:function",
+            "proposition": "Функция добавляет тег в список.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "guard_clause",
+            "proposition": "Проверка предотвращает добавление пустого тега в список.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Мы добавим в функцию проверку.",
+          "Проверка не позволит пустому тегу попасть в список."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:function",
+            "surface": "функцию",
+            "named": true
+          },
+          {
+            "concept": "guard_clause",
+            "surface": "проверку",
+            "named": true
+          },
+          {
+            "concept": "mutable_list",
+            "surface": "список",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:function",
+            "proposition": "Функция добавляет тег в список.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "guard_clause",
+            "proposition": "Проверка предотвращает добавление пустого тега в список.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Мы добавим в функцию проверку.",
+          "Проверка не позволит пустому тегу попасть в список."
+        ]
+      }
+    },
+    {
+      "text": "Для этого достаточно строки `if not tag: return tags` в начале функции.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "guard_clause",
+            "surface": "строки `if not tag: return tags`",
+            "named": false
+          },
+          {
+            "concept": "new:function",
+            "surface": "функции",
+            "named": true
+          },
+          {
+            "concept": "default_argument",
+            "surface": "tags",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "guard_clause",
+            "proposition": "Проверка в начале функции не позволяет пустому тегу попасть в список.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В начале функции достаточно выполнить `if not tag: return tags`."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "guard_clause",
+            "surface": "строки `if not tag: return tags`",
+            "named": true
+          },
+          {
+            "concept": "new:function",
+            "surface": "функции",
+            "named": true
+          },
+          {
+            "concept": "default_argument",
+            "surface": "tags",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "guard_clause",
+            "proposition": "Проверка в начале функции не позволяет пустому тегу попасть в список.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В начале функции достаточно выполнить `if not tag: return tags`."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

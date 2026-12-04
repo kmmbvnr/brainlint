@@ -79,8 +79,8 @@ def test_load_counts_concepts_at_level_0_or_1() -> None:
         def extract(self, sentence, context):
             return Extraction.model_validate(
                 {
-                    "introduced": [{"id": "new_thing"}],
-                    "referenced": [{"id": "loop"}, {"id": "queue"}, {"id": "new_thing"}],
+                    "introduced": [{"concept": "new:new_thing"}],
+                    "used": [{"concept": "loop"}, {"concept": "queue"}],
                 }
             )
 
@@ -109,7 +109,7 @@ def test_missing_extraction_raises() -> None:
 
 def test_fixture_format_and_rule_ids_are_checked() -> None:
     with pytest.raises(ValueError):
-        fixture(format="something-else/2")
+        fixture(format="brainlint-replay/1")
     with pytest.raises(ValueError):
         fixture(signals=[{"text": "x", "persona_id": "target", "rule_id": "overload"}])
 
@@ -122,7 +122,10 @@ def test_extractor_sees_only_text_read_so_far() -> None:
             seen.append((sentence.id, [s.id for s in context.read_so_far], context.open_questions))
             if sentence.id == "s1":
                 return Extraction.model_validate(
-                    {"introduced": [{"id": "loop"}], "questions_opened": [{"id": "q", "text": "?"}]}
+                    {
+                        "introduced": [{"concept": "loop"}],
+                        "questions_opened": [{"id": "q", "text": "?"}],
+                    }
                 )
             return Extraction(questions_closed=["q"])
 
@@ -152,7 +155,7 @@ def test_fixture_directory_is_merged(tmp_path) -> None:
 
 
 def test_backend_selection(tmp_path) -> None:
-    with pytest.raises(BackendError, match="not implemented yet"):
+    with pytest.raises(BackendError, match="OPENAI_API_KEY"):
         build_backends(load_config())
     with pytest.raises(BackendError, match=r"set llm\.fixtures"):
         build_backends(load_config(overrides={"llm": {"backend": "replay"}}))

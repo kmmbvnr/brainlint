@@ -1,0 +1,258 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-02-missing-bridge.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Каждая инструкция в Dockerfile создаёт отдельный слой образа.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "инструкция в Dockerfile",
+            "named": false
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждая инструкция в Dockerfile создаёт отдельный слой образа."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "инструкция в Dockerfile",
+            "named": true
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждая инструкция в Dockerfile создаёт отдельный слой образа."
+        ]
+      }
+    },
+    {
+      "text": "Поэтому `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "инструкции",
+            "named": false
+          },
+          {
+            "concept": "dependency_install",
+            "surface": "RUN pip install -r requirements.txt",
+            "named": false
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "image_layer",
+            "proposition": "Каждая инструкция в Dockerfile создаёт отдельный слой образа.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "cache_invalidation",
+            "proposition": "Если изменение входа инвалидирует слой, пересобираются этот слой и все следующие слои.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "layer_cache",
+            "proposition": "Кеш слоёв позволяет повторно использовать слои, пока их входы не изменились.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "dependency_install",
+            "proposition": "Код приложения может меняться чаще, чем файл requirements.txt.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "addresses"
+          }
+        ],
+        "claims": [
+          "Инструкцию `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`.",
+          "Инструкцию `COPY . .` не нужно ставить перед `RUN pip install -r requirements.txt`."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "dockerfile_instruction",
+            "surface": "инструкции",
+            "named": true
+          },
+          {
+            "concept": "dependency_install",
+            "surface": "RUN pip install -r requirements.txt",
+            "named": true
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "image_layer",
+            "proposition": "Каждая инструкция в Dockerfile создаёт отдельный слой образа.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "cache_invalidation",
+            "proposition": "Если изменение входа инвалидирует слой, пересобираются этот слой и все следующие слои.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "layer_cache",
+            "proposition": "Кеш слоёв позволяет повторно использовать слои, пока их входы не изменились.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "dependency_install",
+            "proposition": "Код приложения может меняться чаще, чем файл requirements.txt.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "addresses"
+          }
+        ],
+        "claims": [
+          "Инструкцию `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`.",
+          "Инструкцию `COPY . .` не нужно ставить перед `RUN pip install -r requirements.txt`."
+        ]
+      }
+    },
+    {
+      "text": "Тогда пересборка после правки кода занимает секунды, а не минуты.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "rebuild_time",
+            "surface": "пересборка",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "cache_invalidation",
+            "proposition": "Изменение входа слоя приводит к пересборке этого слоя и всех следующих.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "dependency_install",
+            "proposition": "Установка зависимостей расположена до копирования кода, поэтому правка кода не требует повторной установки зависимостей.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "rebuild_time",
+            "proposition": "Пересборка после правки кода занимает секунды, а не минуты.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Пересборка после правки кода занимает секунды, а не минуты."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "rebuild_time",
+            "surface": "пересборка",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "cache_invalidation",
+            "proposition": "Изменение входа слоя приводит к пересборке этого слоя и всех следующих.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "dependency_install",
+            "proposition": "Установка зависимостей расположена до копирования кода, поэтому правка кода не требует повторной установки зависимостей.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "rebuild_time",
+            "proposition": "Пересборка после правки кода занимает секунды, а не минуты.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "build_from_scratch",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Пересборка после правки кода занимает секунды, а не минуты."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

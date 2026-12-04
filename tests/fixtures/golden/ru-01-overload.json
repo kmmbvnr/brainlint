@@ -1,0 +1,255 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-01-overload.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Прежде чем загрузить страницу, браузер и сервер проводят рукопожатие TLS.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "tls_handshake",
+            "surface": "рукопожатие TLS",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Что происходит, когда браузер открывает https://?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Прежде чем загрузить страницу, браузер и сервер проводят рукопожатие TLS."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "tls_handshake",
+            "surface": "рукопожатие TLS",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Что происходит, когда браузер открывает https://?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Прежде чем загрузить страницу, браузер и сервер проводят рукопожатие TLS."
+        ]
+      }
+    },
+    {
+      "text": "В нём стороны согласуют набор шифров, вырабатывают общий ключ по протоколу Диффи — Хеллмана и проверяют сертификат сервера по цепочке доверия до корневого центра сертификации.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "cipher_suite",
+            "surface": "набор шифров",
+            "named": true
+          },
+          {
+            "concept": "session_key",
+            "surface": "общий ключ",
+            "named": false
+          },
+          {
+            "concept": "diffie_hellman",
+            "surface": "протоколу Диффи — Хеллмана",
+            "named": true
+          },
+          {
+            "concept": "certificate",
+            "surface": "сертификат сервера",
+            "named": true
+          },
+          {
+            "concept": "chain_of_trust",
+            "surface": "цепочке доверия",
+            "named": true
+          },
+          {
+            "concept": "root_ca",
+            "surface": "корневого центра сертификации",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "tls_handshake",
+            "surface": "В нём",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "tls_handshake",
+            "proposition": "Рукопожатие TLS — процесс, в котором браузер и сервер согласуют параметры шифрования, вырабатывают общий ключ и проверяют сертификат сервера.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [
+          {
+            "id": "certificate_is_the_key",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Во время рукопожатия TLS стороны согласуют набор шифров.",
+          "Во время рукопожатия TLS стороны вырабатывают общий ключ по протоколу Диффи — Хеллмана.",
+          "Во время рукопожатия TLS стороны проверяют сертификат сервера по цепочке доверия до корневого центра сертификации."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "cipher_suite",
+            "surface": "набор шифров",
+            "named": true
+          },
+          {
+            "concept": "session_key",
+            "surface": "общий ключ",
+            "named": true
+          },
+          {
+            "concept": "diffie_hellman",
+            "surface": "протоколу Диффи — Хеллмана",
+            "named": true
+          },
+          {
+            "concept": "certificate",
+            "surface": "сертификат сервера",
+            "named": true
+          },
+          {
+            "concept": "chain_of_trust",
+            "surface": "цепочке доверия",
+            "named": true
+          },
+          {
+            "concept": "root_ca",
+            "surface": "корневого центра сертификации",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "tls_handshake",
+            "surface": "В нём",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "tls_handshake",
+            "proposition": "Рукопожатие TLS — процесс, в котором браузер и сервер согласуют параметры шифрования, вырабатывают общий ключ и проверяют сертификат сервера.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [
+          {
+            "id": "certificate_is_the_key",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Во время рукопожатия TLS стороны согласуют набор шифров.",
+          "Во время рукопожатия TLS стороны вырабатывают общий ключ по протоколу Диффи — Хеллмана.",
+          "Во время рукопожатия TLS стороны проверяют сертификат сервера по цепочке доверия до корневого центра сертификации."
+        ]
+      }
+    },
+    {
+      "text": "После этого весь трафик шифруется общим ключом.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "session_key",
+            "surface": "общим ключом",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "session_key",
+            "proposition": "Стороны выработали общий ключ во время рукопожатия TLS.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:traffic_encryption",
+            "proposition": "Общий ключ используется для шифрования всего трафика.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Весь трафик шифруется общим ключом."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "session_key",
+            "surface": "общим ключом",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "session_key",
+            "proposition": "Стороны выработали общий ключ во время рукопожатия TLS.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:traffic_encryption",
+            "proposition": "Общий ключ используется для шифрования всего трафика.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Весь трафик шифруется общим ключом."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

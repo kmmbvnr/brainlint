@@ -1,270 +1,769 @@
 {
-  "format": "brainlint-replay/1",
+  "format": "brainlint-replay/2",
   "source": "examples/en/event-loop.md",
   "recorded_with": {
-    "model": "hand-written",
+    "backend": "openai",
+    "lang": "en",
     "date": "2026-12-04",
-    "note": "Illustrative responses for the CLI demo and tests, not model output."
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
       "text": "JavaScript runs your code on a single thread, i.e. one statement at a time.",
       "extraction": {
-        "introduced": [
+        "role": "claim",
+        "introduced": [],
+        "used": [
           {
-            "id": "thread",
-            "surface": "a single thread"
+            "concept": "javascript",
+            "surface": "JavaScript",
+            "named": true
+          },
+          {
+            "concept": "thread",
+            "surface": "thread",
+            "named": true
           }
         ],
-        "referenced": [
+        "prerequisites": [],
+        "questions_opened": [
           {
-            "id": "javascript",
-            "surface": "JavaScript"
+            "id": "s1.q1",
+            "text": "How does the JavaScript event loop work?"
           }
         ],
-        "missing_bridges": [],
-        "role": "definition",
-        "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "parallel_js",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "JavaScript runs code on a single thread, executing one statement at a time."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "javascript",
+            "surface": "JavaScript",
+            "named": true
+          },
+          {
+            "concept": "thread",
+            "surface": "thread",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "How does the JavaScript event loop work?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "parallel_js",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "JavaScript runs code on a single thread, executing one statement at a time."
+        ]
       }
     },
     {
       "text": "So how does a page stay responsive while it waits for the network?",
       "extraction": {
-        "introduced": [
-          {
-            "id": "responsiveness",
-            "surface": "stay responsive"
-          }
-        ],
-        "referenced": [
-          {
-            "id": "network_request",
-            "surface": "waits for the network"
-          }
-        ],
-        "missing_bridges": [],
         "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:page_responsiveness",
+            "surface": "a page stay responsive",
+            "named": true
+          },
+          {
+            "concept": "new:network_waiting",
+            "surface": "waits for the network",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:network_waiting",
+            "proposition": "A page may wait for the network.",
+            "stated_in_text": false
+          }
+        ],
         "questions_opened": [
           {
-            "id": "q_responsive",
-            "text": "How does a single-threaded page stay responsive while waiting?"
+            "id": "s2.q1",
+            "text": "How does a page stay responsive while it waits for the network?"
           }
         ],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:page_responsiveness",
+            "surface": "a page stay responsive",
+            "named": true
+          },
+          {
+            "concept": "new:network_waiting",
+            "surface": "waits for the network",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:network_waiting",
+            "proposition": "A page may wait for the network.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [
+          {
+            "text": "How does a page stay responsive while it waits for the network?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
       }
     },
     {
       "text": "The answer is the event loop.",
       "extraction": {
-        "introduced": [
+        "role": "claim",
+        "introduced": [],
+        "used": [
           {
-            "id": "event_loop",
-            "surface": "the event loop"
+            "concept": "event_loop",
+            "surface": "the event loop",
+            "named": true
           }
         ],
-        "referenced": [],
-        "missing_bridges": [],
-        "role": "transition",
+        "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [
+          "s1.q1",
+          "s2.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The event loop is the answer to how a page stays responsive while it waits for the network."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "event_loop",
+            "surface": "the event loop",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1",
+          "s2.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The event loop is the answer to how a page stays responsive while it waits for the network."
+        ]
       }
     },
     {
       "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
       "extraction": {
+        "role": "mechanism",
         "introduced": [
           {
-            "id": "asynchronous_operation",
-            "surface": "asynchronous operation"
+            "concept": "asynchronous_operation",
+            "surface": "asynchronous operation",
+            "named": true
           },
           {
-            "id": "task_queue",
-            "surface": "the task queue"
+            "concept": "task_queue",
+            "surface": "task queue",
+            "named": true
           }
         ],
-        "referenced": [
+        "used": [
           {
-            "id": "callback",
-            "surface": "its callback"
+            "concept": "callback",
+            "surface": "callback",
+            "named": true
           },
           {
-            "id": "fetch",
-            "surface": "fetch()"
+            "concept": "new:network_waiting",
+            "surface": "a `fetch()` call",
+            "named": true
           }
         ],
-        "missing_bridges": [
+        "prerequisites": [
           {
-            "requires": "callback",
-            "description": "What a callback is and that it runs later."
+            "concept": "asynchronous_operation",
+            "proposition": "An asynchronous operation can finish.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "callback",
+            "proposition": "An asynchronous operation has a callback that can be run when it finishes.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "task_queue",
+            "proposition": "The runtime can put callbacks into a task queue.",
+            "stated_in_text": false
           }
         ],
-        "role": "mechanism",
         "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "When an asynchronous operation finishes, the runtime puts its callback into the task queue.",
+          "A `fetch()` call is an example of an asynchronous operation."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "asynchronous_operation",
+            "surface": "asynchronous operation",
+            "named": true
+          },
+          {
+            "concept": "task_queue",
+            "surface": "task queue",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "callback",
+            "surface": "callback",
+            "named": true
+          },
+          {
+            "concept": "new:network_waiting",
+            "surface": "a `fetch()` call",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "asynchronous_operation",
+            "proposition": "An asynchronous operation can finish.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "callback",
+            "proposition": "An asynchronous operation has a callback that can be run when it finishes.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "task_queue",
+            "proposition": "The runtime can put callbacks into a task queue.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "When an asynchronous operation finishes, the runtime puts its callback into the task queue.",
+          "A `fetch()` call is an example of an asynchronous operation."
+        ]
       }
     },
     {
       "text": "The event loop takes the next callback from the queue whenever the call stack is empty.",
       "extraction": {
+        "role": "mechanism",
         "introduced": [
           {
-            "id": "call_stack",
-            "surface": "the call stack"
+            "concept": "event_loop",
+            "surface": "The event loop",
+            "named": true
           }
         ],
-        "referenced": [
+        "used": [
           {
-            "id": "event_loop",
-            "surface": "The event loop"
+            "concept": "callback",
+            "surface": "callback",
+            "named": true
           },
           {
-            "id": "callback",
-            "surface": "the next callback"
+            "concept": "task_queue",
+            "surface": "the queue",
+            "named": true
           },
           {
-            "id": "task_queue",
-            "surface": "the queue"
+            "concept": "call_stack",
+            "surface": "the call stack",
+            "named": true
           }
         ],
-        "missing_bridges": [],
-        "role": "mechanism",
+        "prerequisites": [
+          {
+            "concept": "call_stack",
+            "proposition": "The call stack can be empty.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "task_queue",
+            "proposition": "The queue contains callbacks that the runtime has put there after asynchronous operations finish.",
+            "stated_in_text": true
+          }
+        ],
         "questions_opened": [],
-        "questions_closed": [
-          "q_responsive"
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The event loop takes the next callback from the task queue whenever the call stack is empty."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "event_loop",
+            "surface": "The event loop",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "callback",
+            "surface": "callback",
+            "named": true
+          },
+          {
+            "concept": "task_queue",
+            "surface": "the queue",
+            "named": true
+          },
+          {
+            "concept": "call_stack",
+            "surface": "the call stack",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "call_stack",
+            "proposition": "The call stack can be empty.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "task_queue",
+            "proposition": "The queue contains callbacks that the runtime has put there after asynchronous operations finish.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The event loop takes the next callback from the task queue whenever the call stack is empty."
         ]
       }
     },
     {
       "text": "This prints \"now\" first.",
       "extraction": {
+        "role": "claim",
         "introduced": [],
-        "referenced": [
+        "used": [
           {
-            "id": "task_queue",
-            "surface": ""
+            "concept": "new:page_responsiveness",
+            "surface": "This",
+            "named": false
           }
         ],
-        "missing_bridges": [],
-        "role": "example",
+        "prerequisites": [
+          {
+            "concept": "javascript",
+            "proposition": "JavaScript executes one statement at a time on a single thread.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:timeout_callback",
+            "proposition": "The callback passed to setTimeout runs after the current synchronous code, even when the delay is 0 ms.",
+            "stated_in_text": false
+          }
+        ],
         "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "timeout_zero_immediate",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "The code prints \"now\" before it prints \"later\"."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:page_responsiveness",
+            "surface": "This",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "javascript",
+            "proposition": "JavaScript executes one statement at a time on a single thread.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:timeout_callback",
+            "proposition": "The callback passed to setTimeout runs after the current synchronous code, even when the delay is 0 ms.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "timeout_zero_immediate",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "The code prints \"now\" before it prints \"later\"."
+        ]
       }
     },
     {
       "text": "The timer callback has to wait in the queue until the current script finishes.",
       "extraction": {
+        "role": "mechanism",
         "introduced": [],
-        "referenced": [
+        "used": [
           {
-            "id": "task_queue",
-            "surface": "the queue"
+            "concept": "new:timeout_callback",
+            "surface": "timer callback",
+            "named": true
           },
           {
-            "id": "callback",
-            "surface": "The timer callback"
+            "concept": "task_queue",
+            "surface": "the queue",
+            "named": true
           }
         ],
-        "missing_bridges": [],
-        "role": "example",
+        "prerequisites": [
+          {
+            "concept": "new:timeout_callback",
+            "proposition": "The timer callback is scheduled to run after the current script finishes.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "task_queue",
+            "proposition": "The queue holds callbacks until they can run.",
+            "stated_in_text": true
+          }
+        ],
         "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "timeout_zero_immediate",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "The timer callback has to wait in the queue until the current script finishes."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:timeout_callback",
+            "surface": "timer callback",
+            "named": true
+          },
+          {
+            "concept": "new:task_queue",
+            "surface": "the queue",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:timeout_callback",
+            "proposition": "The timer callback is scheduled to run after the current script finishes.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:task_queue",
+            "proposition": "The queue holds callbacks until they can run.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "timeout_zero_immediate",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "The timer callback has to wait in the queue until the current script finishes."
+        ]
       }
     },
     {
       "text": "Think of a restaurant with one cook and a ticket rail: the cook never cooks two dishes at once.",
       "extraction": {
+        "role": "analogy",
         "introduced": [],
-        "referenced": [
+        "used": [
           {
-            "id": "thread",
-            "surface": "one cook"
-          },
-          {
-            "id": "task_queue",
-            "surface": "a ticket rail"
+            "concept": "thread",
+            "surface": "one cook",
+            "named": false
           }
         ],
-        "missing_bridges": [],
-        "role": "analogy",
+        "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "parallel_js",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "A restaurant has one cook who never cooks two dishes at once."
+        ]
+      },
+      "raw": {
+        "role": "analogy",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "thread",
+            "surface": "one cook",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "parallel_js",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "A restaurant has one cook who never cooks two dishes at once."
+        ]
       }
     },
     {
       "text": "Promise callbacks go to a separate microtask queue, which is drained before the next task.",
       "extraction": {
+        "role": "mechanism",
         "introduced": [
           {
-            "id": "microtask_queue",
-            "surface": "a separate microtask queue"
+            "concept": "microtask_queue",
+            "surface": "microtask queue",
+            "named": true
           }
         ],
-        "referenced": [
+        "used": [
           {
-            "id": "promise",
-            "surface": "Promise callbacks"
+            "concept": "promise",
+            "surface": "Promise callbacks",
+            "named": true
           },
           {
-            "id": "task_queue",
-            "surface": "the next task"
+            "concept": "task_queue",
+            "surface": "task",
+            "named": false
           }
         ],
-        "missing_bridges": [],
-        "role": "mechanism",
+        "prerequisites": [
+          {
+            "concept": "microtask_queue",
+            "proposition": "Promise callbacks are placed in the microtask queue, which is separate from the task queue.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "task_queue",
+            "proposition": "The next task is taken from the task queue.",
+            "stated_in_text": true
+          }
+        ],
         "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "one_queue",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Promise callbacks go to a separate microtask queue.",
+          "The microtask queue is drained before the next task."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "microtask_queue",
+            "surface": "microtask queue",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "promise",
+            "surface": "Promise callbacks",
+            "named": true
+          },
+          {
+            "concept": "task_queue",
+            "surface": "task",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "microtask_queue",
+            "proposition": "Promise callbacks are placed in the microtask queue, which is separate from the task queue.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "task_queue",
+            "proposition": "The next task is taken from the task queue.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "one_queue",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "Promise callbacks go to a separate microtask queue.",
+          "The microtask queue is drained before the next task."
+        ]
       }
     },
     {
       "text": "In short, the loop runs one task, then all microtasks, then renders.",
       "extraction": {
+        "role": "recap",
         "introduced": [],
-        "referenced": [
+        "used": [
           {
-            "id": "event_loop",
-            "surface": "the loop"
+            "concept": "event_loop",
+            "surface": "the loop",
+            "named": true
           },
           {
-            "id": "task_queue",
-            "surface": "one task"
+            "concept": "task_queue",
+            "surface": "one task",
+            "named": false
           },
           {
-            "id": "microtask_queue",
-            "surface": "all microtasks"
+            "concept": "microtask_queue",
+            "surface": "microtasks",
+            "named": false
           }
         ],
-        "missing_bridges": [],
-        "role": "recap",
+        "prerequisites": [
+          {
+            "concept": "event_loop",
+            "proposition": "The event loop runs one task, then drains all microtasks, then renders.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:rendering",
+            "proposition": "The page renders after tasks and microtasks are processed.",
+            "stated_in_text": false
+          }
+        ],
         "questions_opened": [],
-        "questions_closed": []
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The event loop runs one task, then all microtasks, and then renders."
+        ]
+      },
+      "raw": {
+        "role": "recap",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "event_loop",
+            "surface": "the loop",
+            "named": true
+          },
+          {
+            "concept": "task_queue",
+            "surface": "one task",
+            "named": true
+          },
+          {
+            "concept": "microtask_queue",
+            "surface": "microtasks",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "event_loop",
+            "proposition": "The event loop runs one task, then drains all microtasks, then renders.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:rendering",
+            "proposition": "The page renders after tasks and microtasks are processed.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The event loop runs one task, then all microtasks, and then renders."
+        ]
       }
     }
   ],
-  "signals": [
-    {
-      "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
-      "persona_id": "novice",
-      "rule_id": "LOD003",
-      "note": "Uses 'callback' and 'asynchronous operation' as if known."
-    },
-    {
-      "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
-      "persona_id": "target",
-      "rule_id": "LOD001",
-      "note": "Task queue, asynchronous operation and callback in one step."
-    },
-    {
-      "text": "Promise callbacks go to a separate microtask queue, which is drained before the next task.",
-      "persona_id": "target",
-      "rule_id": "MIS001",
-      "note": "Splits the queues without saying they were thought to be one."
-    },
-    {
-      "text": "In short, the loop runs one task, then all microtasks, then renders.",
-      "persona_id": "expert",
-      "rule_id": "RED001",
-      "note": ""
-    }
-  ]
+  "signals": []
 }

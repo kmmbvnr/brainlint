@@ -1,0 +1,35 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "examples/en/event-loop.md",
+  "recorded_with": {
+    "model": "hand-written",
+    "date": "2026-12-04",
+    "note": "Illustrative rule signals for the output format; not model output. The rule checks come in the rule issues."
+  },
+  "signals": [
+    {
+      "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
+      "persona_id": "novice",
+      "rule_id": "LOD003",
+      "note": "Uses 'callback' and 'asynchronous operation' as if known."
+    },
+    {
+      "text": "When an asynchronous operation finishes, e.g. a `fetch()` call, the runtime puts its callback into the task queue.",
+      "persona_id": "target",
+      "rule_id": "LOD001",
+      "note": "Task queue, asynchronous operation and callback in one step."
+    },
+    {
+      "text": "Promise callbacks go to a separate microtask queue, which is drained before the next task.",
+      "persona_id": "target",
+      "rule_id": "MIS001",
+      "note": "Splits the queues without saying they were thought to be one."
+    },
+    {
+      "text": "In short, the loop runs one task, then all microtasks, then renders.",
+      "persona_id": "expert",
+      "rule_id": "RED001",
+      "note": ""
+    }
+  ]
+}

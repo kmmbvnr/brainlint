@@ -1,0 +1,282 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-03-filler.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "В современном мире разработки логирование играет очень важную роль.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "логирование",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Логирование играет очень важную роль в современном мире разработки."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "логирование",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Логирование играет очень важную роль в современном мире разработки."
+        ]
+      }
+    },
+    {
+      "text": "Как известно, без логов невозможно понять, что происходит с приложением.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "логов",
+            "named": false
+          },
+          {
+            "concept": "new:application",
+            "surface": "приложением",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:application_state",
+            "proposition": "Чтобы понять, что происходит с приложением, нужны логи.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Без логов невозможно понять, что происходит с приложением."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "логов",
+            "named": true
+          },
+          {
+            "concept": "new:application",
+            "surface": "приложением",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:application_state",
+            "proposition": "Чтобы понять, что происходит с приложением, нужны логи.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Без логов невозможно понять, что происходит с приложением."
+        ]
+      }
+    },
+    {
+      "text": "Лог — это запись о событии в программе: что случилось, когда и в каком модуле.",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "log_record",
+            "surface": "запись о событии в программе: что случилось, когда и в каком модуле",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "Лог",
+            "named": false
+          },
+          {
+            "concept": "new:application",
+            "surface": "программе",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Лог — это запись о событии в программе.",
+          "Запись о событии в программе указывает, что случилось, когда это случилось и в каком модуле это произошло."
+        ]
+      },
+      "raw": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "log_record",
+            "surface": "запись о событии в программе: что случилось, когда и в каком модуле",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "Лог",
+            "named": true
+          },
+          {
+            "concept": "new:application",
+            "surface": "программе",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Лог — это запись о событии в программе.",
+          "Запись о событии в программе указывает, что случилось, когда это случилось и в каком модуле это произошло."
+        ]
+      }
+    },
+    {
+      "text": "Записывайте вместе с сообщением уровень важности, чтобы потом отделить ошибки от отладочных сообщений.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "log_level",
+            "surface": "уровень важности",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "Записывайте",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "log_level",
+            "proposition": "Уровень важности записывается вместе с сообщением, чтобы позднее различать ошибки и отладочные сообщения.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Записывайте уровень важности вместе с сообщением.",
+          "Уровень важности позволяет позднее отделить ошибки от отладочных сообщений."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "log_level",
+            "surface": "уровень важности",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "Записывайте",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "log_level",
+            "proposition": "Уровень важности записывается вместе с сообщением, чтобы позднее различать ошибки и отладочные сообщения.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Записывайте уровень важности вместе с сообщением.",
+          "Уровень важности позволяет позднее отделить ошибки от отладочных сообщений."
+        ]
+      }
+    },
+    {
+      "text": "Таким образом, можно с уверенностью сказать, что логирование — это важно.",
+      "extraction": {
+        "role": "recap",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "логирование",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Логирование важно."
+        ]
+      },
+      "raw": {
+        "role": "recap",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "logging",
+            "surface": "логирование",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Логирование важно."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

@@ -1,0 +1,247 @@
+"""Extraction prompts and the structured-output schema (layer 1, #5).
+
+The model extracts structure; it never judges difficulty (D1). It sees the text read so far as
+state (vocabulary, concepts so far, open questions, the misconception watch list, the current
+heading, code shown just before, the last sentences read) and the current sentence; never later
+text. Change ``PROMPT_VERSION`` whenever the prompt or the schema changes: it is part of the
+cache key.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from brainlint.models import Role
+
+if TYPE_CHECKING:
+    from brainlint.backends import ExtractionContext
+    from brainlint.models import Sentence
+
+PROMPT_VERSION = "extract-v2"
+RECENT_SENTENCES = 3
+MAX_CODE_CHARS = 2000
+
+_REFERENCE = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["concept", "surface", "named"],
+    "properties": {
+        "concept": {"type": "string"},
+        "surface": {"type": "string"},
+        "named": {"type": "boolean"},
+    },
+}
+
+SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": [
+        "role",
+        "introduced",
+        "used",
+        "prerequisites",
+        "questions_opened",
+        "questions_closed",
+        "misconceptions",
+        "claims",
+    ],
+    "properties": {
+        "role": {"type": "string", "enum": [r.value for r in Role]},
+        "introduced": {"type": "array", "items": _REFERENCE},
+        "used": {"type": "array", "items": _REFERENCE},
+        "prerequisites": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["concept", "proposition", "stated_in_text"],
+                "properties": {
+                    "concept": {"type": "string"},
+                    "proposition": {"type": "string"},
+                    "stated_in_text": {"type": "boolean"},
+                },
+            },
+        },
+        "questions_opened": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["text"],
+                "properties": {"text": {"type": "string"}},
+            },
+        },
+        "questions_closed": {"type": "array", "items": {"type": "string"}},
+        "misconceptions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "relation"],
+                "properties": {
+                    "id": {"type": "string"},
+                    "relation": {"type": "string", "enum": ["contradicts", "addresses"]},
+                },
+            },
+        },
+        "claims": {"type": "array", "items": {"type": "string"}},
+    },
+}
+
+SYSTEM = {
+    "en": """\
+You annotate one sentence of an explanatory text for a reading simulator. You get the text read \
+so far as state and the CURRENT SENTENCE. You never see later text. Do not judge whether the \
+sentence is easy, hard, good or bad, and do not guess what a reader knows: record its structure \
+only.
+
+Concepts
+- A concept is a term, idea, mechanism or entity the reader must hold in mind ("event loop", \
+"hash function"). Ignore everyday words.
+- When the sentence refers to a VOCABULARY concept, use its id, also for synonyms, translations, \
+inflected forms and anaphora ("this mechanism", "it"). Otherwise use "new:<id>" with a short \
+English snake_case id, and reuse an id from NEW CONCEPTS SO FAR when it is the same concept.
+- introduced: concepts this sentence defines or explains (what they are, how they work).
+- used: concepts the sentence relies on as already known without explaining them. A concept \
+goes in one list only.
+- surface: the exact words of the CURRENT SENTENCE that refer to the concept, copied verbatim. \
+named: true if they contain the concept's name or an alias, false for pronouns and descriptions \
+such as "this mechanism".
+
+Prerequisites: the facts and inferential steps a reader needs in order to follow this sentence, \
+above all the step that links a conclusion to its cause after "therefore", "so", "that is why". \
+Give the concept id and a short proposition. stated_in_text: true only if CLAIMS READ SO FAR or \
+this sentence explicitly says the proposition; false if the reader has to know or infer it. A \
+concept being mentioned earlier does not make a step about it stated.
+
+Role, exactly one:
+- definition: says what a concept is
+- mechanism: explains how something works or why it happens
+- example: a concrete instance of something already introduced
+- analogy: compares with a familiar situation
+- recap: summarises several earlier points
+- transition: signposts what comes next
+- open_question: raises a question without answering it
+- filler: no content (cliché, throat-clearing)
+- instruction: a step of a procedure, what the reader or a program does next ("set ...", "the \
+client then sends ...")
+- claim: a consequence or assertion, often after "therefore"
+- motivation: why the topic matters, with concrete content
+- paraphrase: restates the previous one or two sentences
+
+Questions
+- questions_opened: questions this sentence raises or makes the reader ask (a question, a \
+problem stated without its answer). In the first sentence of a section whose heading asks a \
+question ("Why ...", "How ..."), include the heading's question unless this sentence answers it. \
+Phrase each as a short question.
+- questions_closed: ids from OPEN QUESTIONS that this sentence answers.
+
+Misconceptions, for items of the MISCONCEPTION WATCH LIST only: "contradicts" if the sentence \
+states or shows something incompatible with the belief without saying the belief is wrong; \
+"addresses" if it explicitly corrects the belief or explains the surprise. Leave out items the \
+sentence does not touch.
+
+claims: the atomic propositions the sentence asserts, each a short standalone sentence in the \
+language of the text with pronouns resolved. Empty for questions and filler.""",
+    "ru": """\
+Ты размечаешь одно предложение объясняющего текста для симулятора чтения. Ты получаешь \
+прочитанный текст в виде состояния и ТЕКУЩЕЕ ПРЕДЛОЖЕНИЕ. Последующий текст ты не видишь. Не \
+оценивай, легко ли предложение, трудно, хорошо или плохо, и не гадай, что знает читатель: \
+записывай только его структуру. Идентификаторы, роли и названия полей пиши по-английски, как в \
+схеме.
+
+Понятия
+- Понятие — термин, идея, механизм или сущность, которую читатель должен удерживать в голове \
+(«цикл событий», «хеш-функция»). Обычные слова не учитывай.
+- Если предложение ссылается на понятие из VOCABULARY, используй его id, в том числе для \
+синонимов, переводов, падежных форм и анафоры («этот механизм», «она»). Иначе используй \
+"new:<id>" с коротким английским snake_case id и повторяй id из NEW CONCEPTS SO FAR, если это \
+то же понятие.
+- introduced: понятия, которые предложение определяет или объясняет (что это, как работает).
+- used: понятия, на которые предложение опирается как на известные, не объясняя их. Понятие \
+попадает только в один список.
+- surface: точные слова ТЕКУЩЕГО ПРЕДЛОЖЕНИЯ, которые называют понятие, скопированные \
+дословно. named: true, если в них есть название понятия или синоним, false для местоимений и \
+описаний вроде «этот механизм».
+
+Prerequisites: факты и шаги вывода, которые нужны читателю, чтобы понять это предложение, прежде \
+всего шаг, связывающий вывод с причиной после «поэтому», «так что», «вот почему». Укажи id понятия \
+и короткое утверждение. stated_in_text: true, только если CLAIMS READ SO FAR или это предложение \
+прямо это говорит; false, если читатель должен это знать или додумать. Упоминание понятия раньше \
+не делает шаг о нём сказанным.
+
+Role, ровно одна:
+- definition: говорит, что такое понятие
+- mechanism: объясняет, как что-то работает или почему происходит
+- example: конкретный пример уже введённого
+- analogy: сравнение со знакомой ситуацией
+- recap: подводит итог нескольким прежним пунктам
+- transition: сообщает, что будет дальше
+- open_question: ставит вопрос, не отвечая на него
+- filler: без содержания (штамп, вода)
+- instruction: шаг процедуры, что делает читатель или программа дальше («задайте ...», «затем \
+клиент отправляет ...»)
+- claim: следствие или утверждение, часто после «поэтому»
+- motivation: зачем нужна тема, с конкретным содержанием
+- paraphrase: пересказ одного-двух предыдущих предложений
+
+Вопросы
+- questions_opened: вопросы, которые предложение ставит или заставляет читателя задать (вопрос, \
+задача без ответа). В первом предложении раздела, заголовок которого задаёт вопрос («Почему ...», \
+«Как ...»), включи вопрос заголовка, если предложение на него не отвечает. Формулируй коротким \
+вопросом.
+- questions_closed: id из OPEN QUESTIONS, на которые это предложение отвечает.
+
+Misconceptions, только для пунктов MISCONCEPTION WATCH LIST: "contradicts", если предложение \
+утверждает или показывает что-то несовместимое с убеждением и не говорит, что оно ошибочно; \
+"addresses", если оно прямо исправляет убеждение или объясняет неожиданность. Пункты, которых \
+предложение не касается, не включай.
+
+claims: атомарные утверждения предложения, каждое — короткое самостоятельное предложение на \
+языке текста с раскрытыми местоимениями. Пусто для вопросов и воды.""",
+}
+
+
+def _section(title: str, lines: list[str]) -> str:
+    return f"{title}:\n" + ("\n".join(lines) if lines else "(none)")
+
+
+def build_messages(context: ExtractionContext, sentence: Sentence) -> list[dict[str, str]]:
+    """Chat messages for one sentence. Everything in them was read before the sentence."""
+    vocabulary = []
+    for concept in context.vocabulary:
+        line = f"- {concept.id}: {concept.label or concept.id}"
+        if concept.aliases:
+            line += f" (aliases: {', '.join(concept.aliases)})"
+        vocabulary.append(line)
+    new = [
+        f"- new:{c.id}: {', '.join([c.label, *c.aliases]) or c.id}" for c in context.new_concepts
+    ]
+    questions = [f"- {q.id}: {q.text}" for q in context.open_questions]
+    watch = [f"- {m.id}: {m.text}" for m in context.misconceptions]
+    heading = context.heading or "(none)"
+    if context.heading and context.section_start:
+        heading += (
+            "\n[The current sentence is the first one under this heading. If the heading asks a "
+            "question, list that question in questions_opened unless the current sentence fully "
+            "answers it.]"
+        )
+    recent = [f"- {s.text}" for s in context.read_so_far[-RECENT_SENTENCES:]]
+    claims = [f"- {claim}" for claim in context.claims]
+    code = [block[:MAX_CODE_CHARS] for block in context.code]
+    user = "\n\n".join(
+        [
+            f"LANGUAGE: {context.language}",
+            _section("VOCABULARY", vocabulary),
+            _section("NEW CONCEPTS SO FAR", new),
+            _section("OPEN QUESTIONS", questions),
+            _section("MISCONCEPTION WATCH LIST", watch),
+            f"CURRENT HEADING: {heading}",
+            _section("CLAIMS READ SO FAR", claims),
+            _section(f"TEXT READ SO FAR (last {RECENT_SENTENCES} sentences)", recent),
+            _section("CODE SHOWN JUST BEFORE THE CURRENT SENTENCE", code),
+            f"CURRENT SENTENCE:\n{sentence.text}",
+        ]
+    )
+    system = SYSTEM.get(context.language, SYSTEM["en"])
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]

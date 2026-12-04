@@ -9,15 +9,18 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import date
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from brainlint.models import (
+    Concept,
     Decision,
     Extraction,
+    Misconception,
     OpenQuestion,
     Persona,
     ReaderState,
@@ -41,7 +44,24 @@ class ExtractionContext:
     language: str
     read_so_far: tuple[Sentence, ...]
     known_concepts: tuple[str, ...]
+    """Concept ids the text has introduced or used so far."""
     open_questions: tuple[OpenQuestion, ...]
+    vocabulary: tuple[Concept, ...] = ()
+    """The union of the personas' concepts: ids, labels and aliases (D11)."""
+    new_concepts: tuple[Concept, ...] = ()
+    """Concepts outside the vocabulary that the text has brought in so far (``new:<id>``)."""
+    misconceptions: tuple[Misconception, ...] = ()
+    """The persona-independent misconception watch list (D11)."""
+    heading: str | None = None
+    section_start: bool = False
+    """The sentence is the first one after ``heading``."""
+    code: tuple[str, ...] = ()
+    """Code blocks shown between the previous sentence and this one (D18)."""
+    claims: tuple[str, ...] = ()
+    """Atomic claims of the sentences read so far (D20), to judge ``stated_in_text``."""
+
+    def with_new_concepts(self, concepts: tuple[Concept, ...]) -> ExtractionContext:
+        return replace(self, new_concepts=concepts)
 
 
 class Extractor(Protocol):
@@ -54,9 +74,18 @@ class Decider(Protocol):
     ) -> Decision: ...
 
 
+class OkDecider:
+    """Raises nothing. The decision layer and the rule checks come in the rule issues."""
+
+    def decide(
+        self, sentence: Sentence, extraction: Extraction, persona: Persona, state: ReaderState
+    ) -> Decision:
+        return Decision()
+
+
 # --- Replay fixtures -------------------------------------------------------------------------
 
-REPLAY_FORMAT = "brainlint-replay/1"
+REPLAY_FORMAT = "brainlint-replay/2"
 
 
 class ReplayMiss(BackendError):
@@ -67,6 +96,8 @@ class RecordedExtraction(BaseModel):
     model_config = ConfigDict(extra="forbid")
     text: str
     extraction: Extraction
+    raw: dict | None = None
+    """The model's output before canonicalisation, when recorded from a live backend."""
 
 
 class RecordedSignal(BaseModel):
@@ -149,8 +180,64 @@ class ReplayDecider:
         return Decision(signals=list(self._signals.get((_key(sentence.text), persona.id), [])))
 
 
+class Recorder:
+    """Wraps an extractor and keeps what it returned, to save as a replay fixture."""
+
+    def __init__(self, inner: Extractor, records: list[RecordedExtraction]) -> None:
+        self.inner = inner
+        self.records = records
+
+    @property
+    def usage(self):  # forwarded so the summary still reports calls and cost
+        return getattr(self.inner, "usage", None)
+
+    def extract(self, sentence: Sentence, context: ExtractionContext) -> Extraction:
+        extraction = self.inner.extract(sentence, context)
+        self.records.append(
+            RecordedExtraction(
+                text=sentence.text,
+                extraction=extraction,
+                raw=getattr(self.inner, "last_raw", None),
+            )
+        )
+        return extraction
+
+
+def save_recording(
+    path: str | Path,
+    records: list[RecordedExtraction],
+    *,
+    source: str,
+    config: Config,
+) -> None:
+    provenance = {"backend": config.backend, "lang": config.lang, "date": date.today().isoformat()}
+    if config.backend == "openai":
+        from brainlint.prompts import PROMPT_VERSION
+
+        provenance |= {
+            "model": str(config.llm["model"]),
+            "prompt_version": PROMPT_VERSION,
+            "reasoning_effort": str(config.llm.get("reasoning_effort")),
+        }
+    fixture = ReplayFixture(source=source, recorded_with=provenance, extractions=records)
+    Path(path).write_text(
+        fixture.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8"
+    )
+
+
+def build_decider(config: Config) -> Decider:
+    """The decider alone: replayed signals for the replay backend, else none yet."""
+    if config.backend == "replay":
+        return build_backends(config)[1]
+    return OkDecider()
+
+
 def build_backends(config: Config) -> tuple[Extractor, Decider]:
     """The extractor and decider selected by ``llm.backend``."""
+    if config.backend == "openai":
+        from brainlint.llm import make_openai_extractor
+
+        return make_openai_extractor(config.llm), OkDecider()
     if config.backend == "replay":
         fixtures = config.llm.get("fixtures")
         if not fixtures:
@@ -160,7 +247,4 @@ def build_backends(config: Config) -> tuple[Extractor, Decider]:
             )
         fixture = ReplayFixture.load_all(fixtures)
         return ReplayExtractor(fixture), ReplayDecider(fixture)
-    raise BackendError(
-        f"the {config.backend} backend is not implemented yet (#5); use --backend replay "
-        "with recorded fixtures"
-    )
+    raise BackendError(f"unknown backend {config.backend!r}")

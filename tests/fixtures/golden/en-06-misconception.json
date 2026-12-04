@@ -1,0 +1,240 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-06-misconception.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Create the settings once: `const settings = { retries: 3, timeout: 1000 };`.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "const",
+            "surface": "`const settings = { retries: 3, timeout: 1000 };`",
+            "named": true
+          },
+          {
+            "concept": "object",
+            "surface": "{ retries: 3, timeout: 1000 }",
+            "named": false
+          },
+          {
+            "concept": "property_assignment",
+            "surface": "retries: 3, timeout: 1000",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Create a const declaration named settings whose value is an object literal with retries set to 3 and timeout set to 1000."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "const",
+            "surface": "`const settings = { retries: 3, timeout: 1000 };`",
+            "named": true
+          },
+          {
+            "concept": "object",
+            "surface": "{ retries: 3, timeout: 1000 }",
+            "named": true
+          },
+          {
+            "concept": "property_assignment",
+            "surface": "retries: 3, timeout: 1000",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Create a const declaration named settings whose value is an object literal with retries set to 3 and timeout set to 1000."
+        ]
+      }
+    },
+    {
+      "text": "When the user turns on slow-network mode, set `settings.timeout = 5000;` and every request after that waits longer.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "property_assignment",
+            "surface": "set `settings.timeout = 5000;`",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "const",
+            "surface": "settings",
+            "named": false
+          },
+          {
+            "concept": "object",
+            "surface": "settings",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "property_assignment",
+            "proposition": "A property of an object can be changed after the object is created.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:request_wait_duration",
+            "proposition": "A request waits for the duration specified by the settings timeout.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "const_freezes_object",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "When the user turns on slow-network mode, settings.timeout is set to 5000.",
+          "Every request after settings.timeout is set to 5000 waits longer."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "property_assignment",
+            "surface": "set `settings.timeout = 5000;`",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "const",
+            "surface": "settings",
+            "named": true
+          },
+          {
+            "concept": "object",
+            "surface": "settings",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "property_assignment",
+            "proposition": "A property of an object can be changed after the object is created.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:request_wait_duration",
+            "proposition": "A request waits for the duration specified by the settings timeout.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "const_freezes_object",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "When the user turns on slow-network mode, settings.timeout is set to 5000.",
+          "Every request after settings.timeout is set to 5000 waits longer."
+        ]
+      }
+    },
+    {
+      "text": "The retry loop reads `settings.retries` before each attempt.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:request_wait_duration",
+            "surface": "each attempt",
+            "named": false
+          },
+          {
+            "concept": "object",
+            "surface": "settings",
+            "named": false
+          },
+          {
+            "concept": "property_assignment",
+            "surface": "settings.retries",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "object",
+            "proposition": "settings is an object with a retries property.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The retry loop reads settings.retries before each attempt."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:request_wait_duration",
+            "surface": "each attempt",
+            "named": false
+          },
+          {
+            "concept": "object",
+            "surface": "settings",
+            "named": true
+          },
+          {
+            "concept": "property_assignment",
+            "surface": "settings.retries",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "object",
+            "proposition": "settings is an object with a retries property.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The retry loop reads settings.retries before each attempt."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

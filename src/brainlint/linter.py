@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from brainlint.backends import Decider, Extractor, build_backends
+from brainlint.backends import Decider, Extractor, build_backends, build_decider
 from brainlint.config import Config, RuleConfig
 from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.models import PersonaSet, Section, Sentence
@@ -25,6 +25,8 @@ class Analysis:
     personas: PersonaSet
     sections: list[Section]
     steps: list[SentenceStep]
+    usage: dict[str, Any] | None = None
+    """LLM calls, cache hits, tokens and estimated cost, when a live backend ran."""
 
     @property
     def sentences(self) -> list[Sentence]:
@@ -63,10 +65,25 @@ def analyze(
     decider: Decider | None = None,
 ) -> Analysis:
     personas = config.require_personas()
-    if extractor is None or decider is None:
-        extractor, decider = build_backends(config)
+    if extractor is None:
+        extractor, built = build_backends(config)
+        decider = decider or built
+    elif decider is None:
+        decider = build_decider(config)
     sections, sentences = split_source(source)
-    steps = list(run(sentences, personas, extractor, decider, config.lang))
+    steps = list(
+        run(
+            sentences,
+            personas,
+            extractor,
+            decider,
+            config.lang,
+            sections=sections,
+            code_blocks=source.code_blocks,
+            text=source.text,
+        )
+    )
+    usage = getattr(extractor, "usage", None)
     return Analysis(
         path=source.path,
         lang=config.lang,
@@ -74,6 +91,7 @@ def analyze(
         personas=personas,
         sections=sections,
         steps=steps,
+        usage=usage.to_dict() if usage is not None else None,
     )
 
 
@@ -231,6 +249,7 @@ def lint(
         "sentences": len(analysis.steps),
         "sections": len(analysis.sections) - 1,
         "personas": divergence(analysis, index),
+        **({"llm": analysis.usage} if analysis.usage is not None else {}),
         **ctx.summary,
     }
     return LintResult(

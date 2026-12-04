@@ -1,0 +1,294 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-07-example-after-dense.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "A closure is a function together with the variables from the scope where it was created, and those variables stay alive for as long as the function does.",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "closure",
+            "surface": "A closure",
+            "named": true
+          },
+          {
+            "concept": "function",
+            "surface": "function",
+            "named": true
+          },
+          {
+            "concept": "enclosing_scope",
+            "surface": "the scope where it was created",
+            "named": false
+          },
+          {
+            "concept": "variable_lifetime",
+            "surface": "those variables stay alive for as long as the function does",
+            "named": false
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "locals_die_on_return",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "A closure is a function together with the variables from the scope where it was created.",
+          "The variables from the scope where a closure was created stay alive for as long as the function does."
+        ]
+      },
+      "raw": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "closure",
+            "surface": "A closure",
+            "named": true
+          },
+          {
+            "concept": "function",
+            "surface": "function",
+            "named": true
+          },
+          {
+            "concept": "enclosing_scope",
+            "surface": "the scope where it was created",
+            "named": true
+          },
+          {
+            "concept": "variable_lifetime",
+            "surface": "those variables stay alive for as long as the function does",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "locals_die_on_return",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "A closure is a function together with the variables from the scope where it was created.",
+          "The variables from the scope where a closure was created stay alive for as long as the function does."
+        ]
+      }
+    },
+    {
+      "text": "For example, `make_counter()` sets `count = 0` and returns an inner function `increment` that adds one to `count`.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "function",
+            "surface": "function",
+            "named": true
+          },
+          {
+            "concept": "enclosing_scope",
+            "surface": "scope",
+            "named": false
+          },
+          {
+            "concept": "inner_function",
+            "surface": "inner function",
+            "named": true
+          },
+          {
+            "concept": "variable_lifetime",
+            "surface": "stay alive",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "variable_lifetime",
+            "proposition": "A variable can stay alive after the function call that created it returns.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "locals_die_on_return",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "make_counter() sets count to 0.",
+          "make_counter() returns an inner function named increment.",
+          "increment adds one to count."
+        ]
+      },
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "function",
+            "surface": "function",
+            "named": true
+          },
+          {
+            "concept": "enclosing_scope",
+            "surface": "scope",
+            "named": true
+          },
+          {
+            "concept": "inner_function",
+            "surface": "inner function",
+            "named": true
+          },
+          {
+            "concept": "variable_lifetime",
+            "surface": "stay alive",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "variable_lifetime",
+            "proposition": "A variable can stay alive after the function call that created it returns.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "locals_die_on_return",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "make_counter() sets count to 0.",
+          "make_counter() returns an inner function named increment.",
+          "increment adds one to count."
+        ]
+      }
+    },
+    {
+      "text": "After `make_counter()` has returned, calling `increment()` three times gives 1, 2 and 3, because `count` is still alive inside the closure.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "function",
+            "surface": "`make_counter()`",
+            "named": false
+          },
+          {
+            "concept": "inner_function",
+            "surface": "`increment()`",
+            "named": false
+          },
+          {
+            "concept": "new:count",
+            "surface": "`count`",
+            "named": true
+          },
+          {
+            "concept": "closure",
+            "surface": "the closure",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "variable_lifetime",
+            "proposition": "The variable `count` remains alive after `make_counter()` returns.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "inner_function",
+            "proposition": "Calling `increment()` uses the same `count` value across calls, increasing it by one each time.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "locals_die_on_return",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "After `make_counter()` returns, calling `increment()` three times gives 1, 2, and 3.",
+          "The `count` variable remains alive inside the closure after `make_counter()` returns."
+        ]
+      },
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "function",
+            "surface": "`make_counter()`",
+            "named": true
+          },
+          {
+            "concept": "inner_function",
+            "surface": "`increment()`",
+            "named": true
+          },
+          {
+            "concept": "new:count",
+            "surface": "`count`",
+            "named": true
+          },
+          {
+            "concept": "closure",
+            "surface": "the closure",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "variable_lifetime",
+            "proposition": "The variable `count` remains alive after `make_counter()` returns.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "inner_function",
+            "proposition": "Calling `increment()` uses the same `count` value across calls, increasing it by one each time.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "locals_die_on_return",
+            "relation": "contradicts"
+          }
+        ],
+        "claims": [
+          "After `make_counter()` returns, calling `increment()` three times gives 1, 2, and 3.",
+          "The `count` variable remains alive inside the closure after `make_counter()` returns."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

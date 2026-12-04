@@ -1,0 +1,278 @@
+"""OpenAI extraction backend with an on-disk response cache (D10, D24).
+
+- Responses API with a strict JSON schema and ``store: false``: the user's text is not stored
+  at OpenAI (D24).
+
+- The key comes only from the environment: ``OPENAI_API_KEY``, or the variable named by
+  ``llm.api_key_env``. ``OPENAI_BASE_URL`` is honoured by the SDK. A key is never read from or
+  written to the config.
+- Responses are cached by a hash of model, prompt version and the full input, in
+  ``~/.cache/brainlint`` (``BRAINLINT_CACHE`` overrides). Re-running on an edited article only
+  pays for the sentences whose input changed. ``BRAINLINT_OFFLINE=1`` forbids network calls:
+  only cached responses are used.
+- :class:`Usage` counts calls, cache hits and tokens, and estimates the cost from
+  ``llm.pricing``.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from brainlint.backends import BackendError, ExtractionContext
+from brainlint.canonical import Canonicalizer
+from brainlint.models import Extraction, Sentence
+from brainlint.prompts import PROMPT_VERSION, SCHEMA, build_messages
+
+OFFLINE_ENV = "BRAINLINT_OFFLINE"
+CACHE_ENV = "BRAINLINT_CACHE"
+
+
+def offline() -> bool:
+    return os.environ.get(OFFLINE_ENV, "").strip() not in ("", "0", "false", "no")
+
+
+def cache_dir() -> Path:
+    override = os.environ.get(CACHE_ENV)
+    if override:
+        return Path(override)
+    base = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
+    return Path(base) / "brainlint"
+
+
+def missing_key_message(env: str) -> str:
+    return (
+        f"the openai backend needs an API key in the environment variable {env}, which is not "
+        f"set. Export your own OpenAI key, e.g. `export {env}=sk-...` (or name another variable "
+        "with llm.api_key_env). Never put the key in the config file. To run without a key, use "
+        f"cached responses with {OFFLINE_ENV}=1, or --backend replay with recorded fixtures."
+    )
+
+
+def read_api_key(env: str) -> str:
+    key = os.environ.get(env, "").strip()
+    if not key:
+        raise BackendError(missing_key_message(env))
+    return key
+
+
+def price_for(model: str, pricing: dict[str, Any]) -> dict[str, float] | None:
+    """Per-1M-token prices for a model or its dated snapshot (``gpt-5.4-mini-2026-03-17``)."""
+    if model in pricing:
+        return pricing[model]
+    base = re.sub(r"-\d{4}-\d{2}-\d{2}$", "", model)
+    return pricing.get(base)
+
+
+@dataclass
+class Usage:
+    model: str
+    pricing: dict[str, Any] = field(default_factory=dict)
+    calls: int = 0
+    cache_hits: int = 0
+    input_tokens: int = 0
+    cached_input_tokens: int = 0
+    output_tokens: int = 0
+
+    def add(self, usage: dict[str, int]) -> None:
+        self.calls += 1
+        self.input_tokens += usage.get("input_tokens", 0)
+        self.cached_input_tokens += usage.get("cached_input_tokens", 0)
+        self.output_tokens += usage.get("output_tokens", 0)
+
+    @property
+    def estimated_cost_usd(self) -> float | None:
+        price = price_for(self.model, self.pricing)
+        if price is None:
+            return None
+        uncached = self.input_tokens - self.cached_input_tokens
+        cost = (
+            uncached * price["input"]
+            + self.cached_input_tokens * price.get("cached_input", price["input"])
+            + self.output_tokens * price["output"]
+        ) / 1_000_000
+        return round(cost, 6)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "model": self.model,
+            "prompt_version": PROMPT_VERSION,
+            "calls": self.calls,
+            "cache_hits": self.cache_hits,
+            "input_tokens": self.input_tokens,
+            "cached_input_tokens": self.cached_input_tokens,
+            "output_tokens": self.output_tokens,
+            "estimated_cost_usd": self.estimated_cost_usd,
+        }
+
+
+class ResponseCache:
+    def __init__(self, root: Path | None = None) -> None:
+        self.root = (root or cache_dir()) / "responses"
+
+    @staticmethod
+    def key(model: str, messages: list[dict[str, str]], options: dict[str, Any]) -> str:
+        payload = json.dumps(
+            {
+                "model": model,
+                "prompt_version": PROMPT_VERSION,
+                "schema": SCHEMA,
+                "options": options,
+                "messages": messages,
+            },
+            ensure_ascii=False,
+            sort_keys=True,
+        )
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+    def _path(self, key: str) -> Path:
+        return self.root / key[:2] / f"{key}.json"
+
+    def get(self, key: str) -> dict[str, Any] | None:
+        try:
+            return json.loads(self._path(key).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+
+    def put(self, key: str, entry: dict[str, Any]) -> None:
+        path = self._path(key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(entry, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(path)
+
+
+class OpenAIExtractor:
+    """One structured-output call per sentence, cached; canonicalised in code."""
+
+    def __init__(
+        self,
+        *,
+        model: str,
+        client: Any | None,
+        cache: ResponseCache,
+        usage: Usage,
+        reasoning_effort: str | None = None,
+        store: bool = False,
+        offline_only: bool = False,
+    ) -> None:
+        self.model = model
+        self.client = client
+        self.cache = cache
+        self.usage = usage
+        self.reasoning_effort = reasoning_effort
+        self.store = store
+        self.offline_only = offline_only
+        self.canonicalizer: Canonicalizer | None = None
+        self.last_raw: dict[str, Any] | None = None
+
+    def _options(self) -> dict[str, Any]:
+        """Request options that change the answer; part of the cache key."""
+        return {"reasoning": {"effort": self.reasoning_effort}} if self.reasoning_effort else {}
+
+    def _call(self, messages: list[dict[str, str]]) -> tuple[dict[str, Any], dict[str, int]]:
+        if self.client is None:
+            raise BackendError("no OpenAI client configured")
+        try:
+            response = self.client.responses.create(
+                model=self.model,
+                input=messages,
+                text={
+                    "format": {
+                        "type": "json_schema",
+                        "name": "sentence_extraction",
+                        "strict": True,
+                        "schema": SCHEMA,
+                    }
+                },
+                store=self.store,
+                **self._options(),
+            )
+        except Exception as exc:  # the SDK has already retried transient errors
+            raise BackendError(f"OpenAI request failed: {type(exc).__name__}: {exc}") from None
+        for item in getattr(response, "output", None) or []:
+            for part in getattr(item, "content", None) or []:
+                if getattr(part, "type", None) == "refusal":
+                    raise BackendError(f"the model refused the extraction: {part.refusal}")
+        try:
+            raw = json.loads(response.output_text)
+        except (TypeError, ValueError) as exc:
+            raise BackendError(f"the model returned invalid JSON: {exc}") from None
+        if not isinstance(raw, dict):
+            raise BackendError("the model returned invalid JSON: not an object")
+        usage = response.usage
+        details = getattr(usage, "input_tokens_details", None)
+        return raw, {
+            "input_tokens": getattr(usage, "input_tokens", 0) or 0,
+            "cached_input_tokens": getattr(details, "cached_tokens", 0) or 0,
+            "output_tokens": getattr(usage, "output_tokens", 0) or 0,
+        }
+
+    def raw_response(self, messages: list[dict[str, str]], sentence: Sentence) -> dict[str, Any]:
+        key = self.cache.key(self.model, messages, self._options())
+        entry = self.cache.get(key)
+        if entry is not None:
+            self.usage.cache_hits += 1
+            return entry["raw"]
+        if self.offline_only:
+            raise BackendError(
+                f"{OFFLINE_ENV}=1 and no cached response for {sentence.id}: {sentence.text!r}"
+            )
+        raw, usage = self._call(messages)
+        self.usage.add(usage)
+        self.cache.put(
+            key,
+            {
+                "model": self.model,
+                "prompt_version": PROMPT_VERSION,
+                "created": datetime.now(UTC).isoformat(timespec="seconds"),
+                "usage": usage,
+                "raw": raw,
+            },
+        )
+        return raw
+
+    def extract(self, sentence: Sentence, context: ExtractionContext) -> Extraction:
+        if self.canonicalizer is None:
+            self.canonicalizer = Canonicalizer(context.vocabulary)
+        context = context.with_new_concepts(self.canonicalizer.new_concepts())
+        raw = self.raw_response(build_messages(context, sentence), sentence)
+        self.last_raw = raw
+        return self.canonicalizer.extraction(
+            raw,
+            sentence_id=sentence.id,
+            open_questions={q.id for q in context.open_questions},
+            watch_list={m.id for m in context.misconceptions},
+        )
+
+
+def make_openai_extractor(llm: dict[str, Any], client: Any | None = None) -> OpenAIExtractor:
+    """Build the extractor from the ``llm`` config. Without a key it raises :class:`BackendError`
+    unless ``BRAINLINT_OFFLINE=1`` (cached responses only)."""
+    model = llm.get("model")
+    if not model:
+        raise BackendError("llm.model is not set")
+    offline_only = offline()
+    if client is None and not offline_only:
+        from openai import OpenAI
+
+        client = OpenAI(
+            api_key=read_api_key(llm.get("api_key_env") or "OPENAI_API_KEY"),
+            max_retries=int(llm.get("max_retries", 3)),
+            timeout=float(llm.get("timeout_seconds", 60)),
+        )
+    return OpenAIExtractor(
+        model=model,
+        client=client,
+        cache=ResponseCache(),
+        usage=Usage(model=model, pricing=llm.get("pricing") or {}),
+        reasoning_effort=llm.get("reasoning_effort"),
+        store=bool(llm.get("store", False)),
+        offline_only=offline_only,
+    )

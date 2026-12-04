@@ -14,10 +14,24 @@ concepts: {}
 personas: []
 
 llm:
-  backend: openai           # openai (#5) | replay (recorded responses, offline)
-  model: null               # extraction model, chosen in #2/#5
+  backend: openai           # openai | replay (recorded responses, offline)
+  # Extraction model, Responses API with a strict JSON schema (D24, research #2).
+  model: gpt-6-luna
+  reasoning_effort: none    # reasoning.effort; null to omit
+  store: false              # D24: users' texts are not stored at OpenAI
   api_key_env: OPENAI_API_KEY  # environment variable holding the key; never put a key here (D10)
+  max_retries: 3            # SDK retries on rate limits, timeouts and 5xx
+  timeout_seconds: 60
   fixtures: null            # replay: a fixture file or a directory of *.json, relative to this file
+  # USD per 1M tokens, standard tier, https://developers.openai.com/api/docs/pricing (2026-12-04).
+  # Used for the estimated cost in the summary; a dated snapshot uses its base model's price.
+  pricing:
+    gpt-6-luna: {input: 0.10, cached_input: 0.01, output: 0.50}   # short context, <=272K input
+    gpt-5.4-mini: {input: 0.75, cached_input: 0.075, output: 4.50}
+    gpt-5.4-nano: {input: 0.20, cached_input: 0.02, output: 1.25}
+    gpt-5-mini: {input: 0.25, cached_input: 0.025, output: 2.00}
+    gpt-5-nano: {input: 0.05, cached_input: 0.005, output: 0.40}
+    gpt-4.1-mini: {input: 0.40, cached_input: 0.10, output: 1.60}
 
 rules:
   LOD001:   # overload: concepts introduced or used in one step exceed the load ceiling (D14)
