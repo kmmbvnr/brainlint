@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from brainlint.backends import Decider, ExtractionContext, Extractor
 from brainlint.canonical import match_key
 from brainlint.config import MemoryParameters, load_defaults
+from brainlint.diagnostics import LineIndex
 from brainlint.models import (
     Decision,
     Extraction,
@@ -37,6 +38,7 @@ class PersonaStep:
     load_ceiling: int
     decision: Decision
     reactivated: tuple[str, ...] = ()
+    reading_events: tuple[dict, ...] = ()
 
     @property
     def rule_ids(self) -> list[str]:
@@ -158,6 +160,8 @@ def run(
     code_blocks: Sequence[Span] = (),
     text: str = "",
     memory: MemoryParameters | None = None,
+    histories=None,
+    experiments=None,
     final_states: dict[str, ReaderState] | None = None,
 ) -> Iterator[SentenceStep]:
     """Score each sentence against the preceding reader state, then apply its evidence."""
@@ -174,8 +178,19 @@ def run(
     rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
     block_starts = [start for start, _ in code_blocks]
     fence_tokens = [_fence_tokens(text[a:b]) for a, b in code_blocks]
+    index = LineIndex(text)
+    previous_claims = {}
     seconds = 0.0
     for number, sentence in enumerate(sentences, 1):
+        if histories:
+            for start, end in code_blocks:
+                if (
+                    previous_end <= start
+                    and end <= sentence.span[0]
+                    and not text[previous_end:start].strip()
+                ):
+                    for history in histories.values():
+                        history.fence(text[start:end], start, index)
         code = tuple(
             text[start:end].strip()
             for start, end in code_blocks
@@ -229,10 +244,17 @@ def run(
         for persona in personas.personas:
             state = states[persona.id]
             load = len(terms.loaded_refs(sentence, extraction, state))
+            reading_events = ()
+            if histories:
+                history = histories[persona.id]
+                start = len(history.events)
+                history.observe(sentence, extraction, state, index, text, previous_claims)
+                reading_events = tuple(history.events[start:])
             steps.append(
                 PersonaStep(
                     persona_id=persona.id,
                     load=load,
+                    reading_events=reading_events,
                     load_ceiling=persona.load_ceiling,
                     reactivated=tuple(
                         cid
@@ -242,7 +264,13 @@ def run(
                     decision=decider.decide(sentence, extraction, persona, state),
                 )
             )
+            if experiments:
+                experiments[persona.id].observe(
+                    sentence, extraction, state, index.position(sentence.span[0])[0], heading
+                )
             advance(state, persona, sentence, extraction, end_time, number)
+        for claim in extraction.claims:
+            previous_claims[claim.strip(" .").casefold()] = sentence.id
         seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
@@ -253,6 +281,11 @@ def run(
         if pos < len(code_blocks) and not text[sentence.span[1] : block_starts[pos]].strip():
             after = fence_tokens[pos]
         yield SentenceStep(sentence, extraction, tuple(steps), heading_question, before, after)
+    if histories:
+        for start, end in code_blocks:
+            if start >= previous_end and not text[previous_end:start].strip():
+                for history in histories.values():
+                    history.fence(text[start:end], start, index)
     if final_states is not None:
         for state in states.values():
             state.open_questions = list(text_state.questions.values())

@@ -9,9 +9,11 @@ from brainlint.backends import Decider, Extractor, build_backends, build_decider
 from brainlint.config import Config, RuleConfig
 from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.divergence import advice
+from brainlint.experiment import ExperimentState
 from brainlint.models import PersonaSet, Section, Sentence
 from brainlint.outcomes import reader_outcomes
 from brainlint.pipeline import SentenceStep, run
+from brainlint.procedure import ProcedureHistory
 from brainlint.rules import REGISTRY, Rule, all_rules
 from brainlint.rules.decider import RuleDecider
 from brainlint.rules.messages import message as reader_message
@@ -56,6 +58,7 @@ class Analysis:
                     "personas": {
                         p.persona_id: {
                             "load": p.load,
+                            "reading_events": list(p.reading_events),
                             "load_ceiling": p.load_ceiling,
                             "withdrawn": p.decision.withdrawn,
                             "signals": [s.model_dump() for s in p.decision.signals],
@@ -81,6 +84,8 @@ def analyze(
     elif decider is None:
         decider = build_decider(config)
     sections, sentences = split_source(source)
+    histories = {p.id: ProcedureHistory() for p in personas.personas}
+    experiments = {p.id: ExperimentState() for p in personas.personas}
     final_states = {}
     steps = list(
         run(
@@ -91,6 +96,8 @@ def analyze(
             config.lang,
             memory=config.memory,
             final_states=final_states,
+            histories=histories,
+            experiments=experiments,
             sections=sections,
             code_blocks=source.code_blocks,
             text=source.text,
@@ -118,7 +125,7 @@ def analyze(
         steps=steps,
         usage=summary,
         reader_outcomes=reader_outcomes(
-            personas, final_states, steps, sections, LineIndex(source.text)
+            personas, final_states, steps, sections, LineIndex(source.text), histories, experiments
         ),
     )
 
@@ -212,6 +219,14 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 if p.persona_id in notes and p.decision.also
             }
             metrics = {"sentence": step.sentence.id, "notes": notes}
+            if rule_id == "LOD002":
+                links = {
+                    p.persona_id: [e for e in p.reading_events if e["kind"] == "gap"]
+                    for p in step.personas
+                    if p.persona_id in group
+                }
+                if any(links.values()):
+                    metrics["reader_links"] = links
             if variant:
                 metrics["variant"] = variant
             if also and not variant and rule_id not in ("QUD002", "QUD003"):

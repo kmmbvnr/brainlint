@@ -1,0 +1,219 @@
+[
+  {
+    "id": "en-gauge",
+    "split": "fit",
+    "sections": [
+      {
+        "heading": "Test",
+        "rows": [
+          {
+            "text": "How should the operator check drift?",
+            "role": "open_question",
+            "open": true
+          },
+          {
+            "text": "Use a reference weight before each shift.",
+            "role": "instruction",
+            "close": true,
+            "intro": true
+          }
+        ]
+      },
+      {
+        "heading": "Details",
+        "rows": [
+          {
+            "text": "The reference reading reveals any offset before parts are weighed.",
+            "role": "mechanism",
+            "close": false
+          },
+          {
+            "text": "The display has a blue rim.",
+            "role": "claim",
+            "open": false
+          }
+        ]
+      }
+    ],
+    "expected": [
+      2,
+      3
+    ],
+    "open": [],
+    "concept": "reference weight"
+  },
+  {
+    "id": "ru-tray",
+    "split": "fit",
+    "sections": [
+      {
+        "heading": "Задача",
+        "rows": [
+          {
+            "text": "Поможет ли лоток сохранить рассаду?",
+            "role": "open_question",
+            "open": true
+          },
+          {
+            "text": "В первой теплице в лотке выжили все ростки.",
+            "role": "example",
+            "close": false,
+            "intro": true
+          }
+        ]
+      },
+      {
+        "heading": "Подробности",
+        "rows": [
+          {
+            "text": "В двух холодных теплицах результат не повторился, поэтому вывод относится только к первой теплице.",
+            "role": "claim",
+            "close": true
+          },
+          {
+            "text": "На следующий год мы планируем испытать крышку.",
+            "role": "claim",
+            "open": false
+          }
+        ]
+      }
+    ],
+    "expected": [
+      2,
+      3
+    ],
+    "open": [],
+    "concept": "лотке"
+  },
+  {
+    "id": "en-map",
+    "split": "held",
+    "sections": [
+      {
+        "heading": "Test",
+        "rows": [
+          {
+            "text": "What distinguishes the two map layers?",
+            "role": "open_question",
+            "open": true
+          },
+          {
+            "text": "The upper layer shows the shoreline at high tide.",
+            "role": "definition",
+            "close": true,
+            "intro": true
+          }
+        ]
+      },
+      {
+        "heading": "Details",
+        "rows": [
+          {
+            "text": "The lower layer shows the shoreline at low tide.",
+            "role": "definition",
+            "close": false
+          },
+          {
+            "text": "The frame carries a brass maker’s plate.",
+            "role": "claim",
+            "open": false
+          }
+        ]
+      }
+    ],
+    "expected": [
+      2,
+      3
+    ],
+    "open": [],
+    "concept": "upper layer"
+  },
+  {
+    "id": "ru-filter",
+    "split": "held",
+    "sections": [
+      {
+        "heading": "Задача",
+        "rows": [
+          {
+            "text": "Как проверить фильтр перед запуском?",
+            "role": "open_question",
+            "open": true
+          },
+          {
+            "text": "Пропустите через фильтр чистую воду.",
+            "role": "instruction",
+            "close": true,
+            "intro": true
+          }
+        ]
+      },
+      {
+        "heading": "Подробности",
+        "rows": [
+          {
+            "text": "Мутный сток укажет на повреждение сетки до подачи продукта.",
+            "role": "mechanism",
+            "close": false
+          },
+          {
+            "text": "Сколько смен прослужит сетка?",
+            "role": "open_question",
+            "open": true
+          }
+        ]
+      }
+    ],
+    "expected": [
+      2,
+      3
+    ],
+    "open": [
+      4
+    ],
+    "concept": "фильтр"
+  },
+  {
+    "id": "en-pilot",
+    "split": "held",
+    "sections": [
+      {
+        "heading": "Test",
+        "rows": [
+          {
+            "text": "Does the new clamp prevent slipping?",
+            "role": "open_question",
+            "open": true
+          },
+          {
+            "text": "The first clean coupon stayed fixed during the pull test.",
+            "role": "example",
+            "close": false,
+            "intro": true
+          }
+        ]
+      },
+      {
+        "heading": "Details",
+        "rows": [
+          {
+            "text": "Both oily coupons slipped, limiting the positive result to the clean coupon.",
+            "role": "claim",
+            "close": true
+          },
+          {
+            "text": "We plan to test a textured jaw next month.",
+            "role": "claim",
+            "open": false
+          }
+        ]
+      }
+    ],
+    "expected": [
+      2,
+      3
+    ],
+    "open": [],
+    "concept": "coupon"
+  }
+]

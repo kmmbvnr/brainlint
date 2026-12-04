@@ -1,0 +1,285 @@
+[
+  {
+    "id": "gate-late",
+    "split": "development",
+    "rows": [
+      {
+        "text": "The gate has lost power.",
+        "id": "power",
+        "topic": "gate"
+      },
+      {
+        "text": "The operator therefore marks the gate as bolted.",
+        "needs": "gate-fallback",
+        "premise": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      },
+      {
+        "text": "Without electricity, a spring on this model drives its bolt downward.",
+        "id": "spring-design",
+        "topic": "gate"
+      },
+      {
+        "text": "The night team can count on the bolt staying down during the outage.",
+        "needs": "gate-fallback",
+        "premise": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      }
+    ],
+    "expected": {
+      "novice": [
+        "fact",
+        "gap",
+        "repair",
+        "link"
+      ],
+      "expert": [
+        "fact",
+        "link",
+        "fact",
+        "link"
+      ]
+    },
+    "expert_prior": [
+      {
+        "id": "gate-fallback",
+        "text": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      }
+    ],
+    "expected_evidence": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "gate-distractor",
+    "split": "reserved",
+    "rows": [
+      {
+        "text": "The gate has lost power.",
+        "id": "power",
+        "topic": "gate"
+      },
+      {
+        "text": "The operator therefore marks the gate as bolted.",
+        "needs": "gate-fallback",
+        "premise": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      },
+      {
+        "text": "The gate's power switch is blue.",
+        "id": "switch-color",
+        "topic": "gate"
+      },
+      {
+        "text": "The night team can count on the bolt staying down during the outage.",
+        "needs": "gate-fallback",
+        "premise": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      }
+    ],
+    "expected": {
+      "novice": [
+        "fact",
+        "gap",
+        "fact",
+        "gap"
+      ],
+      "expert": [
+        "fact",
+        "link",
+        "fact",
+        "link"
+      ]
+    },
+    "expert_prior": [
+      {
+        "id": "gate-fallback",
+        "text": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      }
+    ],
+    "expected_evidence": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "gate-before",
+    "split": "reserved",
+    "rows": [
+      {
+        "text": "The gate has lost power.",
+        "id": "power",
+        "topic": "gate"
+      },
+      {
+        "text": "Cutting power makes this gate's bolt drop.",
+        "id": "gate-fallback",
+        "topic": "gate"
+      },
+      {
+        "text": "The operator therefore marks the gate as bolted.",
+        "needs": "gate-fallback",
+        "premise": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      }
+    ],
+    "expected": {
+      "novice": [
+        "fact",
+        "fact",
+        "link"
+      ],
+      "expert": [
+        "fact",
+        "fact",
+        "link"
+      ]
+    },
+    "expert_prior": [
+      {
+        "id": "gate-fallback",
+        "text": "Cutting power makes this gate's bolt drop.",
+        "topic": "gate"
+      }
+    ],
+    "expected_evidence": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "shoreline",
+    "split": "reserved",
+    "rows": [
+      {
+        "text": "The upper layer shows the shoreline at high tide.",
+        "id": "upper-layer",
+        "topic": "map"
+      },
+      {
+        "text": "The lower layer shows the shoreline at low tide.",
+        "id": "lower-layer",
+        "topic": "map"
+      },
+      {
+        "text": "For the high-water boundary, the surveyor selects the upper layer.",
+        "needs": "upper-layer",
+        "premise": "The upper layer shows the shoreline at high tide.",
+        "topic": "map"
+      }
+    ],
+    "expected": {
+      "novice": [
+        "fact",
+        "fact",
+        "link"
+      ],
+      "expert": [
+        "fact",
+        "fact",
+        "link"
+      ]
+    },
+    "expert_prior": [],
+    "expected_evidence": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": "ru-pilot",
+    "split": "development",
+    "rows": [
+      {
+        "text": "На сухом образце новый зажим выдержал проверку.",
+        "id": "dry",
+        "topic": "clamp"
+      },
+      {
+        "text": "На масляных образцах зажим скользил, поэтому вывод об успехе относится только к сухому образцу.",
+        "id": "oil",
+        "topic": "clamp",
+        "assess": "dry"
+      },
+      {
+        "text": "В следующем месяце команда планирует покрасить ручку зажима.",
+        "id": "paint",
+        "topic": "clamp",
+        "assess": "dry"
+      }
+    ],
+    "expected": {
+      "novice": [
+        "fact",
+        "revision",
+        "fact"
+      ],
+      "expert": [
+        "fact",
+        "revision",
+        "fact"
+      ]
+    },
+    "expert_prior": [],
+    "expected_evidence": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "ru-shutter",
+    "split": "reserved",
+    "rows": [
+      {
+        "text": "На лабораторной заслонке погас индикатор.",
+        "id": "lamp",
+        "topic": "shutter"
+      },
+      {
+        "text": "Дежурный записал заслонку как закрытую.",
+        "needs": "dark-closed",
+        "premise": "У этой заслонки погасший индикатор означает закрытое положение.",
+        "topic": "shutter"
+      },
+      {
+        "text": "По схеме именно этой модели лампа гаснет только при полном закрытии.",
+        "id": "wiring",
+        "topic": "shutter"
+      },
+      {
+        "text": "Поэтому сменщик отметил закрытое положение в журнале.",
+        "needs": "dark-closed",
+        "premise": "У этой заслонки погасший индикатор означает закрытое положение.",
+        "topic": "shutter"
+      }
+    ],
+    "expected": {
+      "novice": [
+        "fact",
+        "gap",
+        "repair",
+        "link"
+      ],
+      "expert": [
+        "fact",
+        "link",
+        "fact",
+        "link"
+      ]
+    },
+    "expert_prior": [
+      {
+        "id": "dark-closed",
+        "text": "У этой заслонки погасший индикатор означает закрытое положение.",
+        "topic": "shutter"
+      }
+    ],
+    "expected_evidence": [
+      2,
+      3
+    ]
+  }
+]

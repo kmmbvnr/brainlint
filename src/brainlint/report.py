@@ -177,17 +177,37 @@ def format_reader_summary(results: list[LintResult]) -> str:
         ]
         lines.append(("Читатели: " if ru else "Readers: ") + ", ".join(audience))
         sections = [
+            ("instructions", "What to do", "Что сделать"),
+            ("purpose", "Stated purpose", "Для чего это нужно"),
+            ("evaluation", "What was tested", "Что проверяли"),
+            ("method", "How it was tested", "Как проверяли"),
+            ("observations", "Observed result", "Что получилось"),
+            ("limits", "Limits of the evidence", "Границы вывода"),
             ("takeaways", "What the text explains", "Что объясняет текст"),
             ("learned", "Modeled learning", "Что читатель мог усвоить"),
             ("prior", "Already familiar", "Уже знакомо"),
             ("reactivated", "Recalled after a gap", "Вернулся к понятию после перерыва"),
             ("addressed", "Beliefs the text addresses", "Какие заблуждения разбирает текст"),
+            ("reader_links", "Simulated gaps and repairs", "Возможные пробелы и пояснения"),
             ("open_questions", "Still open", "Открытые вопросы"),
         ]
         for key, en_title, ru_title in sections:
             groups = {}
             for reader in readers:
-                items = reader[key]
+                if key == "reader_links":
+                    items = []
+                    for event in reader["history"]:
+                        if event["kind"] == "gap":
+                            label = "Не хватает предпосылки" if ru else "Needed premise"
+                        elif event["kind"] == "repair":
+                            label = "Позднее пояснение" if ru else "Later clarification"
+                        else:
+                            continue
+                        items.append(
+                            event | {"text": f"{label}: {event['premise']} — {event['source']}"}
+                        )
+                else:
+                    items = reader.get(key, reader["experiment"].get(key, []))
                 visible = []
                 shown_labels = set()
                 for item in items:
@@ -195,6 +215,8 @@ def format_reader_summary(results: list[LintResult]) -> str:
                         continue
                     prefix = ""
                     if key == "learned":
+                        if item.get("example_use_only"):
+                            continue
                         label = item["text"].casefold()
                         if label in shown_labels or not _standalone_label(
                             item, reader["takeaways"]

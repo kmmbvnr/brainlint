@@ -25,13 +25,21 @@ To see what a simulated reader might take away from the article, run:
 uv run --env-file .env brainlint check article.md --reader-summary
 ```
 
-The standalone view shows up to two takeaways drawn from extracted explanations, with
+When the extraction identifies a sequence of instructions, the view shows the steps in source
+order and a stated purpose when supported. As each reader proceeds, the model records
+instructions, links to earlier evidence, unstated premises, and later explicit repairs in
+`reader_outcomes[].history`. A repaired gap retains its original sentence and span. These
+are simulated links; a missing link can also reflect incomplete extraction. The JSON outcome includes their text and locators
+in `instructions` and `purpose`. The standalone view shows up to two takeaways drawn from extracted explanations, with
 source lines. It compares each reader’s starting knowledge with their final modeled
 knowledge, distinguishes introductions from worked examples, and lists questions still
 open after the final sentence. It also shows previously familiar concepts used in the
 article, beliefs the text addresses and concepts recalled after a gap when available.
 Learning bullets show short concept names and line numbers. The JSON learning records
 include the full teaching sentence in `source`, including for items omitted from the terminal.
+For an explicit evaluation with recorded method and outcome evidence, the report shows
+what was tested, how, the observations, and their limits. These source-linked items appear in
+`reader_outcomes[].experiment`. Explicit outstanding questions appear first for experiments.
 Matching reader sections appear once. Each section shows up to three items per group
 and counts the rest. These are simulated outcomes. Generating the summary uses the
 existing extraction and makes no additional model requests.
