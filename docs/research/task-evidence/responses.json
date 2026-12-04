@@ -1,0 +1,634 @@
+{
+  "02bbaae59773ae6026dde85c3cda5147dee747027a78d977c04e3eea2daff4d6": {
+    "cached": 1208,
+    "charge": 0.00015448,
+    "input": 1537,
+    "model": "gpt-6-luna",
+    "output": 219,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"синей формы\",\"named\":true},{\"concept\":\"new:cell_count\",\"surface\":\"восемью ячейками\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"четвёртом ряду\",\"named\":true}],\"prerequisites\":[{\"concept\":\"blue_batch\",\"proposition\":\"Для синей формы в графу «партия» ставят сумму числа ячеек и номера ряда.\",\"stated_in_text\":true,\"target\":\"Заполните графу для синей формы с восемью ячейками в четвёртом ряду.\",\"given\":\"В графу «партия» ставят девять, складывая число ячеек и номер ряда.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Заполните графу для синей формы с восемью ячейками в четвёртом ряду.\"]}"
+  },
+  "0ae6d71da5020c447b28db6be395866836b3a3fcbe8a8641c95d1ada0990038d": {
+    "cached": 0,
+    "charge": 0.00010369999999999999,
+    "input": 682,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"id\":\"blue_batch\",\"owner\":\"синей формы\",\"inputs\":\"восемью ячейками в четвёртом ряду\",\"result\":\"графу «партия»\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "0b4305f3b174253ed8b21883c56ef67a72656257dd221214a5624625b74898a0": {
+    "cached": 0,
+    "charge": 9.35e-05,
+    "input": 620,
+    "model": "gpt-6-luna",
+    "output": 63,
+    "text": "{\"id\":\"\",\"owner\":\"the archive field\",\"inputs\":\"a linen packet marked square ash and circle elm\",\"result\":\"elm ash\",\"transformation\":\"copy the circle word first, then the square word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "1639604305b9caaf4420940d7cd88accbf3cadde5ed28b292bd37ce5ccfda807": {
+    "cached": 1034,
+    "charge": 0.00011244,
+    "input": 1265,
+    "model": "gpt-6-luna",
+    "output": 158,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:puppet\",\"surface\":\"fox puppet\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true},{\"concept\":\"fox_in\",\"surface\":\"entrance cue\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:ribbon\",\"proposition\":\"A fox puppet’s ribbon has a colour that can be used as its entrance cue.\",\"stated_in_text\":false,\"target\":\"use the ribbon colour as its entrance cue\",\"given\":\"Each puppet has a ribbon.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For a fox puppet, use the ribbon colour as its entrance cue.\"]}"
+  },
+  "16cf04fd341981f4327241e0384290b8d50cf9c16f4c3e53e493f2c3744db09d": {
+    "cached": 0,
+    "charge": 8.92e-05,
+    "input": 582,
+    "model": "gpt-6-luna",
+    "output": 62,
+    "text": "{\"id\":\"shelf_span\",\"owner\":\"полки\",\"inputs\":\"номерами четыре и десять\",\"result\":\"размах шесть\",\"transformation\":\"вычитает четыре из десяти\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "1ad56e55813445304e6dd453d27ae3ddb20565aed48d46eec56dd4664d2a324d": {
+    "cached": 0,
+    "charge": 0.0001014,
+    "input": 674,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"id\":\"blue_batch\",\"owner\":\"синей формы\",\"inputs\":\"с восемью ячейками в четвёртом ряду\",\"result\":\"Заполните графу\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "1e913cb50c0fe8dfa8eefb5add1b29aad745ada2481b2956c45ad22c1a6a7441": {
+    "cached": 0,
+    "charge": 8.209999999999999e-05,
+    "input": 576,
+    "model": "gpt-6-luna",
+    "output": 49,
+    "text": "{\"id\":\"\",\"owner\":\"кружки\",\"inputs\":\"масса с водой и масса пустой кружки\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "1edaff4d01de8897b01c2b400761473e48f4ce491e50e51b4a6da6cf379540a7": {
+    "cached": 0,
+    "charge": 7.939999999999999e-05,
+    "input": 564,
+    "model": "gpt-6-luna",
+    "output": 46,
+    "text": "{\"id\":\"\",\"owner\":\"формы\",\"inputs\":\"число ячеек и номер ряда\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "2e45d4972a63b3658daa966240fe54522b2956329f0ce301eb67eb5fc9c28369": {
+    "cached": 0,
+    "charge": 9.14e-05,
+    "input": 634,
+    "model": "gpt-6-luna",
+    "output": 56,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"fox\",\"inputs\":\"a gold bell and a green ribbon\",\"result\":\"Fill the entrance box\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "2f2e492c4e6e8267fe160d1cdfa59969a9f1e84577e620c7d6ccf6951d535493": {
+    "cached": 0,
+    "charge": 8.739999999999998e-05,
+    "input": 649,
+    "model": "gpt-6-luna",
+    "output": 45,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"the fox\",\"inputs\":\"\",\"result\":\"Fill the box\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"ambiguous\",\"availability\":\"unknown\"}"
+  },
+  "3198d8c9ddbaa15583ee4720acc1b8f429d9d64fcf2f058d9e9fe6e45e2cf25d": {
+    "cached": 0,
+    "charge": 0.00010339999999999999,
+    "input": 679,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"id\":\"blue_batch\",\"owner\":\"синей формы\",\"inputs\":\"восемью ячейками в четвёртом ряду\",\"result\":\"графу «партия»\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "31d5a639a7687f6296c7d0ac66e9ced12c13c836d4d7fb8158836d1fbc23f2eb": {
+    "cached": 0,
+    "charge": 9.13e-05,
+    "input": 628,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"id\":\"routing_entry\",\"owner\":\"the linen packet marked square oak and circle pine\",\"inputs\":\"square oak and circle pine\",\"result\":\"the routing field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "36c9621d77e7b4d2b69c3871f92b4bd0c24d707487c6e495ff00ef9026728e56": {
+    "cached": 0,
+    "charge": 9.049999999999999e-05,
+    "input": 600,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packet\",\"inputs\":\"square ash and circle elm\",\"result\":\"elm ash\",\"transformation\":\"copy the circle word first, then the square word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "3a35ebf517a604740469dc92ff18492293064525c32557274f18639a5bc845b7": {
+    "cached": 1034,
+    "charge": 0.00014254,
+    "input": 1281,
+    "model": "gpt-6-luna",
+    "output": 215,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"new:puppet\",\"surface\":\"fox puppet\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true},{\"concept\":\"new:cue_sheet\",\"surface\":\"entrance box\",\"named\":true},{\"concept\":\"fox_in\",\"surface\":\"fox\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:ribbon\",\"proposition\":\"The ribbon colour is white.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:cue_sheet\",\"proposition\":\"Writing white in the entrance box makes the fox enter on the ribbon colour.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The caller writes white in the entrance box for a fox puppet with a copper bell and a white ribbon.\",\"The fox enters on the ribbon colour.\"]}"
+  },
+  "3c7f4a52acf79d002a0b96d89825c5d92979d30933290e29b3b1a032bb71bbca": {
+    "cached": 0,
+    "charge": 8.97e-05,
+    "input": 607,
+    "model": "gpt-6-luna",
+    "output": 58,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"fox puppet\",\"inputs\":\"ribbon colour\",\"result\":\"its entrance cue\",\"transformation\":\"use the ribbon colour as its entrance cue\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "40777365620c664ffcfc950de6513b21aa92b72734acdf377308dbde5c388e49": {
+    "cached": 0,
+    "charge": 0.0001014,
+    "input": 694,
+    "model": "gpt-6-luna",
+    "output": 64,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"Для кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "47b6aed32bd6344011f3e6a5d452135a9851c2fb7a5b4252f19f34fadc2d69d7": {
+    "cached": 1034,
+    "charge": 9.464e-05,
+    "input": 1267,
+    "model": "gpt-6-luna",
+    "output": 122,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:entrance_box\",\"surface\":\"entrance box\",\"named\":true},{\"concept\":\"new:puppet\",\"surface\":\"fox\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Fill the entrance box for the fox with a gold bell and a green ribbon.\"]}"
+  },
+  "4c98657fd3fd2fcd598bab40054f57fd4afdbfad7e146eb0d8edec8bf1770b18": {
+    "cached": 1208,
+    "charge": 0.00018387999999999998,
+    "input": 1461,
+    "model": "gpt-6-luna",
+    "output": 293,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"new:cell_count\",\"surface\":\"шесть ячеек\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"номер ряда три\",\"named\":true},{\"concept\":\"gray_batch\",\"surface\":\"серой формы\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:cell_count\",\"proposition\":\"Число ячеек нужно умножить на номер ряда, чтобы получить значение для графы «партия».\",\"stated_in_text\":false,\"target\":\"в графу «партия» ставят восемнадцать\",\"given\":\"у серой формы шесть ячеек, номер ряда три\"},{\"concept\":\"new:row_number\",\"proposition\":\"Число ячеек нужно умножить на номер ряда, чтобы получить значение для графы «партия».\",\"stated_in_text\":true,\"target\":\"в графу «партия» ставят восемнадцать\",\"given\":\"перемножая оба числа\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"У серой формы шесть ячеек.\",\"Номер ряда серой формы — три.\",\"В графу «партия» ставят восемнадцать.\",\"Восемнадцать получают, перемножая число ячеек и номер ряда.\"]}"
+  },
+  "4cbde9573f5a19c39ef059d17c043f6aa0320f32e9120ea3ade1b5fc43d3b133": {
+    "cached": 0,
+    "charge": 9.69e-05,
+    "input": 614,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"массу пустой кружки\",\"result\":\"поле «налив»\",\"transformation\":\"вычтите массу пустой кружки из массы кружки с водой\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "508e520db18f4d58b737da7acc0fd533766c5ce54f7c0675dcef91a02d050414": {
+    "cached": 0,
+    "charge": 9.03e-05,
+    "input": 628,
+    "model": "gpt-6-luna",
+    "output": 55,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"the linen packet\",\"inputs\":\"square oak and circle pine\",\"result\":\"the archive field\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "5287266c2189883a02bcacc8974091a27ea45a2edb6a2492861ed612b8c3762a": {
+    "cached": 1034,
+    "charge": 7.384e-05,
+    "input": 1164,
+    "model": "gpt-6-luna",
+    "output": 101,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:puppet\",\"surface\":\"puppet\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Each puppet has a bell.\",\"Each puppet has a ribbon.\"]}"
+  },
+  "53f2130951474eeef2a6a0c03ec49a5f9a75ae83d426710458cce97b43bf396a": {
+    "cached": 0,
+    "charge": 0.0001012,
+    "input": 672,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "560bf6f362492936b041971ee8c2dd52a85bc0ddf42fbc96a64a197d2e6a080a": {
+    "cached": 1208,
+    "charge": 8.727999999999999e-05,
+    "input": 1395,
+    "model": "gpt-6-luna",
+    "output": 113,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:form_label\",\"surface\":\"В журнале\",\"named\":true},{\"concept\":\"blue_batch\",\"surface\":\"партия\",\"named\":true},{\"concept\":\"blue_remainder\",\"surface\":\"остаток\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"В журнале есть графа «партия».\",\"В журнале есть графа «остаток».\"]}"
+  },
+  "5ae1f0b394de3c1eb2512e55d5b10a024b511114dbb400f704768a7bf98687c9": {
+    "cached": 0,
+    "charge": 9.35e-05,
+    "input": 600,
+    "model": "gpt-6-luna",
+    "output": 67,
+    "text": "{\"id\":\"silk_entry\",\"owner\":\"a silk packet\",\"inputs\":\"square ash and circle elm\",\"result\":\"the archive field reads ash elm\",\"transformation\":\"copy the square word first, then the circle word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "5ba32eca3acc9d2d35b157168853ad02744388f9184edef4ce2b24bd103331bf": {
+    "cached": 0,
+    "charge": 9.979999999999999e-05,
+    "input": 673,
+    "model": "gpt-6-luna",
+    "output": 65,
+    "text": "{\"id\":\"reserve_field\",\"owner\":\"Для кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «запас»\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "5bb3d2550d57bff5756c116704d6303ea8149e7e025d7ae7e6668037e4b5ad17": {
+    "cached": 0,
+    "charge": 9.75e-05,
+    "input": 620,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"id\":\"blue_batch\",\"owner\":\"синей формы\",\"inputs\":\"числа ячеек и номера ряда\",\"result\":\"партия\",\"transformation\":\"партия равна сумме числа ячеек и номера ряда\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "5df0573a5388abf8153c127229c1042fb69ceedeb71251e122c22758b3338a0c": {
+    "cached": 1208,
+    "charge": 0.00016558,
+    "input": 1458,
+    "model": "gpt-6-luna",
+    "output": 257,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"синей формы\",\"named\":true},{\"concept\":\"new:cell_count\",\"surface\":\"шесть ячеек\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"номер ряда три\",\"named\":true}],\"prerequisites\":[{\"concept\":\"blue_batch\",\"proposition\":\"Число для графы «партия» получают, складывая число ячеек и номер ряда.\",\"stated_in_text\":false,\"target\":\"в графу «партия» ставят девять\",\"given\":\"шесть ячеек, номер ряда три\"},{\"concept\":\"new:cell_count\",\"proposition\":\"Шесть и три складываются в девять.\",\"stated_in_text\":false,\"target\":\"в графу «партия» ставят девять\",\"given\":\"шесть ячеек, номер ряда три\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"У синей формы шесть ячеек.\",\"У синей формы номер ряда три.\",\"В графу «партия» ставят девять, складывая число ячеек и номер ряда.\"]}"
+  },
+  "5f38eb6a7fec3d929b7d9fc8579b8e43dbfc4341d1d9e53f640a0eb9ffee167a": {
+    "cached": 1208,
+    "charge": 0.00013628000000000002,
+    "input": 1440,
+    "model": "gpt-6-luna",
+    "output": 202,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"партия\",\"named\":true},{\"concept\":\"blue_remainder\",\"surface\":\"\",\"named\":false},{\"concept\":\"new:cell_count\",\"surface\":\"числа ячеек\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"номера ряда\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:cell_count\",\"proposition\":\"Число ячеек формы нужно прибавить к номеру ряда, чтобы получить партию синей формы.\",\"stated_in_text\":true,\"target\":\"партия равна сумме числа ячеек и номера ряда\",\"given\":\"На этикетке формы указаны число ячеек и номер ряда.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для синей формы партия равна сумме числа ячеек и номера ряда.\"]}"
+  },
+  "623b81f8860f97561f215f389dbd5fb5e6b772b3eee5efcb691de24d20b1c845": {
+    "cached": 0,
+    "charge": 9.389999999999999e-05,
+    "input": 634,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"fox puppet\",\"inputs\":\"the ribbon colour\",\"result\":\"its entrance cue\",\"transformation\":\"use the ribbon colour as its entrance cue\",\"support\":\"\",\"repairs\":\"s3\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "6baf5e435118c0df5d71ce2aa39981ce05f8cb532702ac928ee51e0ed6931169": {
+    "cached": 0,
+    "charge": 9.15e-05,
+    "input": 650,
+    "model": "gpt-6-luna",
+    "output": 53,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"the fox\",\"inputs\":\"a gold bell and a green ribbon\",\"result\":\"Fill the entrance box\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "6cb8078b9847f3c9ac704029429f6ccd3d8c1d14ea0db58e48a87fee5e51ec78": {
+    "cached": 0,
+    "charge": 8.8e-05,
+    "input": 615,
+    "model": "gpt-6-luna",
+    "output": 53,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packet\",\"inputs\":\"square oak and circle pine\",\"result\":\"archive field\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "6d901c2de161f37ce240c3cb41bc1e9d2a714cba1352c13482a1a33970438757": {
+    "cached": 0,
+    "charge": 7.47e-05,
+    "input": 577,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "6dec35b5e0d27a2ac4f8771dcd052bbfade1f8dc1b0ca661dc16911b91106e92": {
+    "cached": 0,
+    "charge": 0.00010159999999999999,
+    "input": 661,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"id\":\"blue_batch\",\"owner\":\"синей формы\",\"inputs\":\"восемью ячейками в четвёртом ряду\",\"result\":\"графу «партия»\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "7101ce01f6edd08e0d8e1d10fcb7e8979a85586914a141df2af454ab35678fa8": {
+    "cached": 0,
+    "charge": 9.9e-05,
+    "input": 650,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "77f2f7cc5b517a666b501b3ff38b5e466392526abc0e9a99f184fd0a1cb0ea21": {
+    "cached": 1208,
+    "charge": 0.00015668,
+    "input": 1489,
+    "model": "gpt-6-luna",
+    "output": 233,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"графу «партия»\",\"named\":true},{\"concept\":\"new:form_label\",\"surface\":\"формы\",\"named\":true},{\"concept\":\"new:cell_count\",\"surface\":\"ячейками\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"ряду\",\"named\":true}],\"prerequisites\":[{\"concept\":\"blue_batch\",\"proposition\":\"Чтобы заполнить графу «партия», нужно сложить число ячеек и номер ряда.\",\"stated_in_text\":true,\"target\":\"Заполните графу «партия» для синей формы с восемью ячейками в четвёртом ряду.\",\"given\":\"Для синей формы партия равна сумме числа ячеек и номера ряда.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Нужно заполнить графу «партия» для синей формы с восемью ячейками в четвёртом ряду.\"]}"
+  },
+  "799a87f0b8576cb29a3c16fc46bc2008bc0f703e9bcf6638cef5f42d5472b3c4": {
+    "cached": 0,
+    "charge": 8.69e-05,
+    "input": 609,
+    "model": "gpt-6-luna",
+    "output": 52,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"fox\",\"inputs\":\"a gold bell and a green ribbon\",\"result\":\"Fill the entrance box\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "7e257a4bbca32b1d8bc37125210eb48f1a094a73038f32b18da5b2776d4c8f28": {
+    "cached": 0,
+    "charge": 8.23e-05,
+    "input": 583,
+    "model": "gpt-6-luna",
+    "output": 48,
+    "text": "{\"id\":\"\",\"owner\":\"linen packet\",\"inputs\":\"the word in the circle\",\"result\":\"onto a blank slip\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"direct\",\"availability\":\"unknown\"}"
+  },
+  "7e475126f455ab72da50129e511389d92739e17c6d6b9453feb5ddefd48c7bde": {
+    "cached": 0,
+    "charge": 7.76e-05,
+    "input": 541,
+    "model": "gpt-6-luna",
+    "output": 47,
+    "text": "{\"id\":\"\",\"owner\":\"номера\",\"inputs\":\"номера на обоих концах полки\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "84ee38aba05ce5c9d01e2da6a1b18b407cb3f97ca66bb24ef5362cc102645379": {
+    "cached": 0,
+    "charge": 7.92e-05,
+    "input": 592,
+    "model": "gpt-6-luna",
+    "output": 40,
+    "text": "{\"id\":\"\",\"owner\":\"«партия»\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "85d80bf57a3ec1a172be6e6af1786cdc04e688dd5ce8010e7e269eb96f894d44": {
+    "cached": 1208,
+    "charge": 0.00015398,
+    "input": 1557,
+    "model": "gpt-6-luna",
+    "output": 214,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"партия\",\"named\":true},{\"concept\":\"new:cell_count\",\"surface\":\"ячейками\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"ряду\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:cell_count\",\"proposition\":\"Число ячеек синей формы нужно умножить на номер ряда, чтобы определить партию.\",\"stated_in_text\":true,\"target\":\"Заполните графу «партия» для синей формы с восемью ячейками в четвёртом ряду.\",\"given\":\"Восемнадцать получают, перемножая число ячеек и номер ряда.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для синей формы с восемью ячейками в четвёртом ряду нужно заполнить графу «партия».\"]}"
+  },
+  "864eaaa1ac08068080157996fa51f5115beb10ebe80e91fe32441e0efa282b13": {
+    "cached": 1208,
+    "charge": 8.177999999999999e-05,
+    "input": 1340,
+    "model": "gpt-6-luna",
+    "output": 113,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:form_label\",\"surface\":\"этикетке формы\",\"named\":true},{\"concept\":\"new:cell_count\",\"surface\":\"число ячеек\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"номер ряда\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"На этикетке формы указаны число ячеек и номер ряда.\"]}"
+  },
+  "88d916a0307ec779700dfb8d6c1f7b355db27de18206c3b12a245dbfc55050bc": {
+    "cached": 0,
+    "charge": 8.8e-05,
+    "input": 610,
+    "model": "gpt-6-luna",
+    "output": 54,
+    "text": "{\"id\":\"index_code\",\"owner\":\"полки\",\"inputs\":\"с номерами шесть и четырнадцать\",\"result\":\"код полки\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "8ac3ef4725bb01fed3625c38af71c352bb50b1d1a1305ee12e5c15a069fbacdd": {
+    "cached": 1208,
+    "charge": 0.00010658,
+    "input": 1453,
+    "model": "gpt-6-luna",
+    "output": 140,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"графу «партия» для синей формы\",\"named\":true},{\"concept\":\"new:cell_count\",\"surface\":\"восемью ячейками\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"четвёртом ряду\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Заполните графу «партия» для синей формы с восемью ячейками в четвёртом ряду.\"]}"
+  },
+  "8b15f02a71780d0816615368ab611feed180924d61c99a49288acad6dd99c098": {
+    "cached": 0,
+    "charge": 7.52e-05,
+    "input": 582,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "8d70c0cd895090ceecf8397f8c0f07063cb8e56e1accdc41f09f041b15165a37": {
+    "cached": 1034,
+    "charge": 0.00015044,
+    "input": 1335,
+    "model": "gpt-6-luna",
+    "output": 220,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:entrance_box\",\"surface\":\"entrance box\",\"named\":true},{\"concept\":\"new:puppet\",\"surface\":\"fox\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:entrance_box\",\"proposition\":\"The cue sheet has an entrance box.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:puppet\",\"proposition\":\"Each puppet has a bell and a ribbon.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:bell\",\"proposition\":\"The entrance box should be filled with the bell colour.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Fill the entrance box for the fox with a gold bell and a green ribbon.\"]}"
+  },
+  "8e39f94d6bfb276d298d54df6e45ee64d05e7829fb39b56ae81d19339f0c71b2": {
+    "cached": 1208,
+    "charge": 0.00010847999999999999,
+    "input": 1517,
+    "model": "gpt-6-luna",
+    "output": 131,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"партия\",\"named\":true},{\"concept\":\"blue_remainder\",\"surface\":\"синей формы\",\"named\":false},{\"concept\":\"new:cell_count\",\"surface\":\"числа ячеек\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"номера ряда\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Партия синей формы равна сумме числа ячеек и номера ряда.\"]}"
+  },
+  "97520bdb29ab31db47c8f12cab1fc650b36f2e561c992762605d0c74b1c54d52": {
+    "cached": 0,
+    "charge": 7.29e-05,
+    "input": 559,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "98a652b56099edca64c4ca8f0bf6aded25605eb077164eed612cb832372aa3ca": {
+    "cached": 1034,
+    "charge": 9.794e-05,
+    "input": 1300,
+    "model": "gpt-6-luna",
+    "output": 122,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:entrance_box\",\"surface\":\"entrance box\",\"named\":true},{\"concept\":\"new:puppet\",\"surface\":\"fox\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Fill the entrance box for the fox with a gold bell and a green ribbon.\"]}"
+  },
+  "9ac751dba7b8b99cc93118d64d12947213ef7ac7629c6799525a7bcd0be836fb": {
+    "cached": 0,
+    "charge": 9.879999999999999e-05,
+    "input": 668,
+    "model": "gpt-6-luna",
+    "output": 64,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"Для кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "a0fe313ba6e8a4fa6da113b95d08d70312b803aa78a493d01d09a9127ff0a0e4": {
+    "cached": 1034,
+    "charge": 0.00011604,
+    "input": 1301,
+    "model": "gpt-6-luna",
+    "output": 158,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:puppet\",\"surface\":\"fox puppet\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true},{\"concept\":\"fox_in\",\"surface\":\"entrance cue\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:ribbon\",\"proposition\":\"The fox puppet's ribbon has a colour that can be used as its entrance cue.\",\"stated_in_text\":false,\"target\":\"use the ribbon colour as its entrance cue\",\"given\":\"Each puppet has a ribbon.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For a fox puppet, use the ribbon colour as its entrance cue.\"]}"
+  },
+  "a6c3137a86ad2ef5110d501ddaeb1e2778c4e211e18b89bbf5e274a7552dda71": {
+    "cached": 0,
+    "charge": 9.529999999999999e-05,
+    "input": 638,
+    "model": "gpt-6-luna",
+    "output": 63,
+    "text": "{\"id\":\"blue_batch\",\"owner\":\"синей формы\",\"inputs\":\"шесть ячеек, номер ряда три\",\"result\":\"девять\",\"transformation\":\"складывая оба числа\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "a83441c4b74ff21f0b7ed81e377d50d70651685b19b4289168fbb33b892f8bb6": {
+    "cached": 0,
+    "charge": 9.17e-05,
+    "input": 647,
+    "model": "gpt-6-luna",
+    "output": 54,
+    "text": "{\"id\":\"\",\"owner\":\"the linen packet marked square oak and circle pine\",\"inputs\":\"square oak and circle pine\",\"result\":\"the field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"ambiguous\",\"availability\":\"unknown\"}"
+  },
+  "a8a75328f151034b3a6040e1084e5c2ef4282cc4e30d854964d82bba2f2d78c2": {
+    "cached": 0,
+    "charge": 9.19e-05,
+    "input": 629,
+    "model": "gpt-6-luna",
+    "output": 58,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"the linen packet\",\"inputs\":\"circle says pine and whose square says oak\",\"result\":\"the archive entry\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "a90fccbcfe4190b75e479e6b8b3ffae23ee08cd6112f6d1b362fc7dc7b962448": {
+    "cached": 0,
+    "charge": 0.00010319999999999999,
+    "input": 662,
+    "model": "gpt-6-luna",
+    "output": 74,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"масса девятьсот граммов, без воды — триста\",\"result\":\"шестьсот\",\"transformation\":\"из девятисот вычитают триста\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "ac83e63d6e71857d97c0cca7a99c4a6530fc83459f52414cf1c94bf168ec98bd": {
+    "cached": 1034,
+    "charge": 0.00014004,
+    "input": 1281,
+    "model": "gpt-6-luna",
+    "output": 210,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"owl_in\",\"surface\":\"the owl enters on the bell colour\",\"named\":false}],\"used\":[{\"concept\":\"new:puppet\",\"surface\":\"owl puppet\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true},{\"concept\":\"new:cue_sheet\",\"surface\":\"entrance box\",\"named\":false},{\"concept\":\"owl_in\",\"surface\":\"the owl enters on the bell colour\",\"named\":false}],\"prerequisites\":[{\"concept\":\"owl_in\",\"proposition\":\"The owl enters when the bell colour is called.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The caller writes “copper” in the entrance box for an owl puppet with a copper bell and a white ribbon.\",\"The owl enters on the bell colour.\"]}"
+  },
+  "b355e43017a1be83ccefc51f795e3120923b847cafdbe506bf181977de3fecd5": {
+    "cached": 0,
+    "charge": 9.23e-05,
+    "input": 623,
+    "model": "gpt-6-luna",
+    "output": 60,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"a fox puppet\",\"inputs\":\"a copper bell and a white ribbon\",\"result\":\"white\",\"transformation\":\"the fox enters on the ribbon colour\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "b4029a812e5a30b9e51ce370737c72687a66ffa7467be537dab488d5ff5ab515": {
+    "cached": 0,
+    "charge": 9.549999999999999e-05,
+    "input": 615,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packets\",\"inputs\":\"the circle word followed by the square word\",\"result\":\"the archive entry\",\"transformation\":\"copying the circle word followed by the square word\",\"support\":\"\",\"repairs\":\"s2\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "b55e153d66ce6cf25efe763b69d6f0e46ed763bc4c0a4910a54fe0dd995aa9ba": {
+    "cached": 0,
+    "charge": 0.0001057,
+    "input": 682,
+    "model": "gpt-6-luna",
+    "output": 75,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"без воды она весит двести граммов, а с водой семьсот\",\"result\":\"значение вписать в графу «налив»\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "b65ed2c8f07ef0618dce1ee1a12956c2ede1b6938faee28d8e643cb2e49b2fd7": {
+    "cached": 0,
+    "charge": 0.00010269999999999999,
+    "input": 632,
+    "model": "gpt-6-luna",
+    "output": 79,
+    "text": "{\"id\":\"pitcher_field\",\"owner\":\"кувшина\",\"inputs\":\"массы с водой\",\"result\":\"поле «налив»\",\"transformation\":\"из массы с водой вычитают массу пустого кувшина и делят разность на сто\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "b7c08c8bb49350c9f6033208e619b0b112d07651aa116b0891379ad8233f5a26": {
+    "cached": 0,
+    "charge": 9.35e-05,
+    "input": 650,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"id\":\"fox_in\",\"owner\":\"the fox\",\"inputs\":\"a gold bell and a green ribbon\",\"result\":\"Fill the entrance box\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "ba37ba410f9bd18a508df655143b77848e0409d2c6913f2a2caff61827d6a0f9": {
+    "cached": 1034,
+    "charge": 0.00013633999999999999,
+    "input": 1334,
+    "model": "gpt-6-luna",
+    "output": 192,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:entrance_box\",\"surface\":\"box\",\"named\":true},{\"concept\":\"new:puppet\",\"surface\":\"fox\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:cue_sheet\",\"proposition\":\"The box to fill is the entrance box on the cue sheet.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:ribbon\",\"proposition\":\"The caller should fill the entrance box with the ribbon colour.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Fill the entrance box for the fox puppet with a gold bell and a green ribbon.\"]}"
+  },
+  "bbb8ccd748249b04229347d74fa3bfb48a30f365d249a72d798d582c6ef4b0b0": {
+    "cached": 0,
+    "charge": 9.319999999999999e-05,
+    "input": 612,
+    "model": "gpt-6-luna",
+    "output": 64,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "c0054e2d87293dc46ee6964b54cd2cee91ac7d760e00191337698728c2b1dd32": {
+    "cached": 0,
+    "charge": 9.12e-05,
+    "input": 587,
+    "model": "gpt-6-luna",
+    "output": 65,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packets\",\"inputs\":\"the circle word followed by the square word\",\"result\":\"the archive entry\",\"transformation\":\"copying the circle word followed by the square word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "c20e0b8f569370cb58857b1ae148cd00b16e2c92b6d094f9e50c085f24a58c78": {
+    "cached": 0,
+    "charge": 0.0001025,
+    "input": 650,
+    "model": "gpt-6-luna",
+    "output": 75,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"массу пустой кружки\",\"result\":\"поле «налив»\",\"transformation\":\"вычтите массу пустой кружки из массы кружки с водой\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "c672218d2d9edbb170d1c3c582c16bafc7d43f96fe89134df3f8723b23d1af61": {
+    "cached": 0,
+    "charge": 0.0001016,
+    "input": 636,
+    "model": "gpt-6-luna",
+    "output": 76,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"масса с водой девятьсот граммов, без воды — триста\",\"result\":\"шестьсот\",\"transformation\":\"из девятисот вычитают триста\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "c766f66dc27d7a8a69b221f1d3b83b86b01578fb306cab86ebff3510bfaa8378": {
+    "cached": 0,
+    "charge": 8.999999999999999e-05,
+    "input": 615,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"id\":\"index_code\",\"owner\":\"полки\",\"inputs\":\"номерами шесть и четырнадцать\",\"result\":\"код полки\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"supplied\"}"
+  },
+  "ce5ca255b5142a61bd5153f233231ec18d8c91615c092b8e44aeaf94d4134ba3": {
+    "cached": 1034,
+    "charge": 8.234e-05,
+    "input": 1204,
+    "model": "gpt-6-luna",
+    "output": 110,
+    "text": "{\"role\":\"definition\",\"introduced\":[{\"concept\":\"new:cue_sheet\",\"surface\":\"cue sheet\",\"named\":true},{\"concept\":\"new:entrance_box\",\"surface\":\"entrance box\",\"named\":true},{\"concept\":\"new:exit_box\",\"surface\":\"exit box\",\"named\":true}],\"used\":[],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The cue sheet has an entrance box.\",\"The cue sheet has an exit box.\"]}"
+  },
+  "d077348a24e2af5a8c4fdf0569c7fdd8dbad6d3772e889b20ca6865a58af50c2": {
+    "cached": 0,
+    "charge": 8.3e-05,
+    "input": 585,
+    "model": "gpt-6-luna",
+    "output": 49,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packet\",\"inputs\":\"square oak and circle pine\",\"result\":\"archive field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "d626ee3e4c556d5539c004e00e65398529b2d4b74a8ab7fdc81d61e747939133": {
+    "cached": 0,
+    "charge": 7.72e-05,
+    "input": 602,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "d71959bf50e1461a157ab83a7c874d575a1505d7a42f6b99771a1db55025520e": {
+    "cached": 1034,
+    "charge": 0.00011944,
+    "input": 1335,
+    "model": "gpt-6-luna",
+    "output": 158,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:entrance_box\",\"surface\":\"entrance box\",\"named\":true},{\"concept\":\"new:puppet\",\"surface\":\"fox\",\"named\":true},{\"concept\":\"new:bell\",\"surface\":\"bell\",\"named\":true},{\"concept\":\"new:ribbon\",\"surface\":\"ribbon\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:entrance_box\",\"proposition\":\"The caller fills the entrance box with the ribbon colour.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Fill the entrance box for the fox with a gold bell and a green ribbon.\"]}"
+  },
+  "d78a41b84ee10575d8c3b6550e8e7d58e7ec6425d66a0d0d34061773bbb0fe56": {
+    "cached": 0,
+    "charge": 9.68e-05,
+    "input": 633,
+    "model": "gpt-6-luna",
+    "output": 67,
+    "text": "{\"id\":\"blue_batch\",\"owner\":\"синей формы\",\"inputs\":\"с восемью ячейками в четвёртом ряду\",\"result\":\"графу «партия»\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  },
+  "d792386ec97b4c588b98f32bc48b27fe6cd19d413baa68944c230c7dc0a814d9": {
+    "cached": 0,
+    "charge": 9.48e-05,
+    "input": 623,
+    "model": "gpt-6-luna",
+    "output": 65,
+    "text": "{\"id\":\"owl_in\",\"owner\":\"an owl puppet\",\"inputs\":\"a copper bell and a white ribbon\",\"result\":\"copper in the entrance box\",\"transformation\":\"the owl enters on the bell colour\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "d7b911a9f11a165d39c83098936875b8905a46701e86bc7d886662289ae84592": {
+    "cached": 0,
+    "charge": 8.71e-05,
+    "input": 601,
+    "model": "gpt-6-luna",
+    "output": 54,
+    "text": "{\"id\":\"\",\"owner\":\"пустой кружки\",\"inputs\":\"масса пустой кружки\",\"result\":\"массу пустой кружки\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"direct\",\"availability\":\"unknown\"}"
+  },
+  "df505cc9c0a4708689d0fa420995a0e00402fbec8922f809cf77aeb89f67e0f7": {
+    "cached": 0,
+    "charge": 0.00010159999999999999,
+    "input": 661,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"id\":\"\",\"owner\":\"Для синей формы\",\"inputs\":\"числа ячеек и номера ряда\",\"result\":\"партия\",\"transformation\":\"партия равна сумме числа ячеек и номера ряда\",\"support\":\"\",\"repairs\":\"s3\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "e9f59fc0d142cf2b515d6e769de00868fe15bb5a26144b6bfa83581f60bd8075": {
+    "cached": 0,
+    "charge": 9.57e-05,
+    "input": 587,
+    "model": "gpt-6-luna",
+    "output": 74,
+    "text": "{\"id\":\"index_code\",\"owner\":\"для полки с номерами четыре и десять\",\"inputs\":\"номерами четыре и десять\",\"result\":\"код семь\",\"transformation\":\"хранитель складывает оба номера и делит сумму пополам\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "eed8598140a74d1266a08e5610a24cf07d41ae6478f1fcf932cd104707e0217d": {
+    "cached": 0,
+    "charge": 9.659999999999999e-05,
+    "input": 641,
+    "model": "gpt-6-luna",
+    "output": 65,
+    "text": "{\"id\":\"gray_batch\",\"owner\":\"серой формы\",\"inputs\":\"шесть ячеек, номер ряда три\",\"result\":\"восемнадцать\",\"transformation\":\"перемножая оба числа\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\",\"availability\":\"unknown\"}"
+  },
+  "f6822c8bd2809f931b7ec88c691f950c84808b64d5efe3357133710a9ecd5579": {
+    "cached": 0,
+    "charge": 7.27e-05,
+    "input": 557,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\",\"availability\":\"unknown\"}"
+  },
+  "f7fdd74e9622c1268a128f5eef5c20b8dc21464a63cceee699646c210eb915a7": {
+    "cached": 1208,
+    "charge": 0.00013698,
+    "input": 1542,
+    "model": "gpt-6-luna",
+    "output": 183,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"blue_batch\",\"surface\":\"графу «партия»\",\"named\":true},{\"concept\":\"blue_remainder\",\"surface\":\"\",\"named\":false},{\"concept\":\"new:cell_count\",\"surface\":\"ячейками\",\"named\":true},{\"concept\":\"new:row_number\",\"surface\":\"ряду\",\"named\":true}],\"prerequisites\":[{\"concept\":\"blue_batch\",\"proposition\":\"Значение в графе «партия» получают, складывая число ячеек и номер ряда.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для синей формы с восемью ячейками в четвёртом ряду нужно заполнить графу «партия».\"]}"
+  },
+  "fa903c3f667cb7eb2426d2e0f9c5594585e4a0c0b20eac23a071a22befcbf3ca": {
+    "cached": 0,
+    "charge": 8.73e-05,
+    "input": 628,
+    "model": "gpt-6-luna",
+    "output": 49,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packet\",\"inputs\":\"square oak and circle pine\",\"result\":\"archive field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\",\"availability\":\"missing\"}"
+  }
+}

@@ -5,10 +5,14 @@ import json
 from pathlib import Path
 
 from brainlint.diagnostics import LineIndex
+from brainlint.linter import lint
+from brainlint.llm import make_openai_extractor
+from brainlint.report import format_text
+from brainlint.rules.decider import RuleDecider
 from brainlint.sources import make_source
 from brainlint.splitter import split_source
-from scripts.measurement_extraction import Calls
-from scripts.operation_binding import BASE, FIELDS, PROMPT
+from scripts.measurement_extraction import Calls, NoCache
+from scripts.operation_binding import BASE, FIELDS, PROMPT, settings
 
 DATA = BASE / "task-evidence"
 INSTRUCTIONS = """
@@ -165,11 +169,33 @@ def run(cases, calls, historical=False):
     return out
 
 
+def ordinary(cases, calls):
+    """Run the normal analyzer on the same blind controls, with metered transport."""
+    out = {}
+    for name, case in cases.items():
+        cfg = settings(case, list(case["concepts"]))
+        extractor = make_openai_extractor(cfg.llm, client=calls)
+        extractor.cache = NoCache()
+        extractor.offline_only = False  # Calls enforces replay at the transport.
+        result = lint(make_source(name, case["text"], "text"), cfg, extractor, RuleDecider(cfg))
+        out[name] = {
+            "warnings": format_text([result]),
+            "diagnostics": [
+                [d.line, d.rule_id, d.message, d.metrics.get("personas", [])]
+                for d in result.diagnostics
+            ],
+        }
+    return out
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--inputs", type=Path, help="Original public blind controls")
     p.add_argument("--live", action="store_true")
+    p.add_argument("--ordinary", action="store_true", help="Show the blind ordinary baseline")
     args = p.parse_args()
+    if args.ordinary and not args.inputs:
+        p.error("--ordinary requires --inputs")
     if args.inputs:
         cases = json.loads(args.inputs.read_text())
     else:
@@ -177,4 +203,5 @@ if __name__ == "__main__":
         old = json.loads((BASE / "example-ablation/inputs.json").read_text())
         cases.update({k: old[k] for k in ("P01", "P04")})
     calls = Calls(args.live, directory=DATA, budget=0.025, max_calls=140)
-    print(json.dumps(run(cases, calls, not args.inputs), ensure_ascii=False, indent=2))
+    result = ordinary(cases, calls) if args.ordinary else run(cases, calls, not args.inputs)
+    print(json.dumps(result, ensure_ascii=False, indent=2))

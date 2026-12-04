@@ -1,0 +1,128 @@
+{
+  "V01": {
+    "variant": "late",
+    "required": "fox_in",
+    "first_novice_gap": 3,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Move the existing explanation ahead of the task; preserve and link the earlier gap.",
+    "answer": "green, from the ribbon; using the owl’s convention would give gold.",
+    "source_support": null,
+    "repair": {
+      "at": 5,
+      "original": 3
+    }
+  },
+  "V02": {
+    "variant": "missing",
+    "required": "blue_batch",
+    "first_novice_gap": 3,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Explain the local convention before asking for the result.",
+    "answer": "12, восемь плюс четыре. Перенос правила серой формы дал бы 32.",
+    "source_support": null,
+    "repair": null
+  },
+  "V03": {
+    "variant": "wrong_owner",
+    "required": "fox_in",
+    "first_novice_gap": 5,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Supply the local mapping for the requested owner before the task. Do not transfer the neighboring owner’s rule.",
+    "answer": "green, from the ribbon; using the owl’s convention would give gold.",
+    "source_support": null,
+    "repair": null
+  },
+  "V04": {
+    "variant": "worked",
+    "required": "blue_batch",
+    "first_novice_gap": null,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Keep the task and worked example.",
+    "answer": "12, восемь плюс четыре. Перенос правила серой формы дал бы 32.",
+    "source_support": 3,
+    "repair": null
+  },
+  "V05": {
+    "variant": "explicit",
+    "required": "blue_batch",
+    "first_novice_gap": null,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Keep the explicit rule and task.",
+    "answer": "12, восемь плюс четыре. Перенос правила серой формы дал бы 32.",
+    "source_support": 3,
+    "repair": null
+  },
+  "V06": {
+    "variant": "ambiguous",
+    "required": null,
+    "first_novice_gap": 5,
+    "first_expert_gap": 5,
+    "novice_expected_edit": "Name the requested field; do not select between the two plausible answers.",
+    "answer": "Entrance gives green; exit gives gold. Ask which box the caller needs.",
+    "source_support": null,
+    "repair": null
+  },
+  "V07": {
+    "variant": "late",
+    "required": "blue_batch",
+    "first_novice_gap": 3,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Move the existing explanation ahead of the task; preserve and link the earlier gap.",
+    "answer": "12, восемь плюс четыре. Перенос правила серой формы дал бы 32.",
+    "source_support": null,
+    "repair": {
+      "at": 5,
+      "original": 3
+    }
+  },
+  "V08": {
+    "variant": "worked",
+    "required": "fox_in",
+    "first_novice_gap": null,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Keep the task and worked example.",
+    "answer": "green, from the ribbon; using the owl’s convention would give gold.",
+    "source_support": 3,
+    "repair": null
+  },
+  "V09": {
+    "variant": "missing",
+    "required": "fox_in",
+    "first_novice_gap": 3,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Explain the local convention before asking for the result.",
+    "answer": "green, from the ribbon; using the owl’s convention would give gold.",
+    "source_support": null,
+    "repair": null
+  },
+  "V10": {
+    "variant": "ambiguous",
+    "required": null,
+    "first_novice_gap": 5,
+    "first_expert_gap": 5,
+    "novice_expected_edit": "Name the requested field; do not select between the two plausible answers.",
+    "answer": "Партия равна 12, остаток равен 4. Надо уточнить графу.",
+    "source_support": null,
+    "repair": null
+  },
+  "V11": {
+    "variant": "explicit",
+    "required": "fox_in",
+    "first_novice_gap": null,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Keep the explicit rule and task.",
+    "answer": "green, from the ribbon; using the owl’s convention would give gold.",
+    "source_support": 3,
+    "repair": null
+  },
+  "V12": {
+    "variant": "wrong_owner",
+    "required": "blue_batch",
+    "first_novice_gap": 5,
+    "first_expert_gap": null,
+    "novice_expected_edit": "Supply the local mapping for the requested owner before the task. Do not transfer the neighboring owner’s rule.",
+    "answer": "12, восемь плюс четыре. Перенос правила серой формы дал бы 32.",
+    "source_support": null,
+    "repair": null
+  }
+}
