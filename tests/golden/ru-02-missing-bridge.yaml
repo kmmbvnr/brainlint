@@ -1,0 +1,67 @@
+id: ru-02-missing-bridge
+language: ru
+text: ru-02-missing-bridge.md
+phenomenon: LOD002
+kind: target
+summary: >
+  «Поэтому» в предложении 2 опирается на два пропущенных шага: слои кешируются, и при изменении
+  входа слоя пересобираются он и все слои после него; код меняется часто, зависимости редко. Из
+  «каждая инструкция — слой» порядок не следует. Новичок и целевой читатель должны получить
+  пропущенный мост на предложении 2 (или 3, где читатель окончательно понимает, что не понял);
+  эксперт — ничего.
+
+concepts:
+  dockerfile_instruction: {label: "инструкция Dockerfile"}
+  image_layer: {label: "слой образа", aliases: ["слой", "layer"]}
+  layer_cache: {label: "кеш слоёв", aliases: ["кеш сборки", "build cache"]}
+  cache_invalidation: {label: "пересборка слоя и всех следующих при изменении входа"}
+  dependency_install: {label: "установка зависимостей"}
+  rebuild_time: {label: "время пересборки"}
+
+personas:
+  - id: novice
+    stereotype: "Python-разработчик, который скопировал Dockerfile из README и запускает docker build."
+    goal: "Хочет, чтобы образ собирался быстрее, и понять почему."
+    overlay: {dockerfile_instruction: 1, image_layer: 0, layer_cache: 0, cache_invalidation: 0, dependency_install: 2, rebuild_time: 1}
+    misconceptions:
+      - {id: build_from_scratch, text: "docker build каждый раз собирает образ с нуля."}
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Разработчик, который пишет Dockerfile для своих сервисов по образцам и слышал, что у образа есть слои."
+    goal: "Ускоряет сборку своих сервисов в CI."
+    audience: primary
+    overlay: {dockerfile_instruction: 2, image_layer: 1, layer_cache: 1, cache_invalidation: 0, dependency_install: 3, rebuild_time: 2}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "DevOps-инженер, который оптимизирует сборку образов в CI."
+    goal: "Оценивает, подходит ли статья для разработчиков команды."
+    overlay: {dockerfile_instruction: 3, image_layer: 3, layer_cache: 3, cache_invalidation: 3, dependency_install: 3, rebuild_time: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Каждая инструкция в Dockerfile создаёт отдельный слой образа."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Одно новое понятие, утверждение простое."}
+      target: {verdict: ok, strict: hard, why: "Напоминание о том, что я слышал."}
+      expert: {verdict: ok, strict: hard, why: "Одна вводная фраза."}
+  - n: 2
+    text: "Поэтому `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним."
+    role: instruction
+    expect:
+      novice: {verdict: LOD002, strict: hard, window: [2, 3], why: "Почему «поэтому»? Я думаю, что образ всегда собирается с нуля, и о кеше слоёв ничего не сказано. Совет выполню, но не пойму."}
+      target: {verdict: LOD002, strict: hard, window: [2, 3], why: "Про слои я слышал, но не знаю, что изменение одного слоя пересобирает все следующие; без этого шага порядок не выводится."}
+      expert: {verdict: ok, strict: hard, why: "Шаг про кеш эксперт достраивает сам."}
+  - n: 3
+    text: "Тогда пересборка после правки кода занимает секунды, а не минуты."
+    role: claim
+    expect:
+      novice: {verdict: LOD002, strict: hard, window: [2, 3], why: "Обещанный результат без механизма; одного предупреждения на окно 2-3 достаточно."}
+      target: {verdict: LOD002, strict: hard, window: [2, 3], why: "См. предложение 2."}
+      expert: {verdict: ok, strict: hard, why: "Понятный итог."}

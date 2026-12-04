@@ -67,6 +67,7 @@ dense paragraph or one dense sentence followed by an example does not fire.
   concepts of the article. Generated as a draft from the article plus the stereotype; the author
   edits it.
 - **Misconceptions**: 2–4 statements the reader wrongly believes at the start.
+- **Goal**: what the reader reads for ("review a PR", "run the example", "decide whether to adopt"). Drives RED002 and the standard of coherence (D9).
 - **Pace**: load ceiling (new + cold + bridged elements per step) and informativeness floor.
 
 ### Output for the author
@@ -146,3 +147,54 @@ For current behaviour, follow the linked GitHub issues and any superseding decis
 | D4 | Providers | OpenAI for extraction (structured output). OpenAI Decisions API is the candidate for the decision layer, pending the research evaluation. | research, dev |
 | D5 | Keys and cost | The owner holds API keys. Tests run offline with recorded responses. Live calls only where an issue allows them, with a stated budget. | all |
 | D6 | Ground truth first | Thresholds are calibrated on QA reference cases and annotated real texts, not taken from the concept. Unsourced numbers are marked `assumption`. | research, qa |
+| D7 | Finding codes (superseded by D8) | `overload`, `missing_bridge`, `cold_reference`, `redundant`, `misconception_clash`, `unmotivated`; `ok` in golden files means no finding expected. Proposed by QA, shared by dev and QA. | #3, #4 |
+| D8 | Interface parity with Airlint | brainlint and Airlint are sister tools used side by side, so brainlint copies Airlint's user interface; only the analysis and rule set differ. See "Interface" below. Supersedes the finding codes of D7 with rule ids; the names stay. | #3, #4, all |
+| D9 | AI-written documents | Second use case: documents an LLM wrote for other people (READMEs, reviewer guides, PR descriptions, agent reports), checked for a reader who cannot ask the author's agent. New rules LOD003, REF001, QUD002, RED002, all approved by the owner (see the rule table). Personas get a `goal` field (what the reader is reading for), needed by RED002. Pet words and stylistic tics stay out of scope (style linters cover them); factual accuracy is out of scope. Source: owner's review of "Why I Hate AI Documentation (Neon vs Opus 5.5)", Em Dash, 2026-12-01, https://www.youtube.com/watch?v=Uo-lOF8U6hk. | #3, #7, #8 |
+| D10 | API key and cost | Each user brings their own OpenAI key. brainlint reads it from the environment (`OPENAI_API_KEY`; `llm.api_key_env` in config names another variable; `OPENAI_BASE_URL` is honoured). The key is never read from or written to the YAML config, which users commit. Without a key, `--backend openai` exits with code 2 and a message saying how to set it. LLM responses are cached on disk by a hash of model, prompt version and input (`~/.cache/brainlint`, `BRAINLINT_CACHE` overrides, `BRAINLINT_OFFLINE=1` forbids network, like Airlint), so re-running on an edited article only pays for changed sentences. The JSON summary reports calls, cached hits, tokens and estimated cost. An OS keychain login command may come later. | #5 |
+
+### 2026-12-04 — QA concept review (#4)
+
+All 17 findings of [qa/reports/concept-review.md](../qa/reports/concept-review.md) are accepted as proposed there, with the adjustments below. Numbers marked `assumption` in the review stay assumptions until research (#1) calibrates them.
+
+| # | Topic | Decision | Affects |
+|---|---|---|---|
+| D11 | Extraction output | Extraction returns `prerequisites` with `stated_in_text`, not "missing bridges" (review 2). References map to the persona overlay vocabulary (union of overlay IDs, labels, aliases) or `new:<id>`, each with `named: true/false` and a span (15). Misconceptions get IDs; their union is a persona-independent watch list, and extraction returns `contradicts` / `addresses` per item (12). It also separates concepts **introduced** (defined here) from concepts **used as known**. | #5 |
+| D12 | Roles | Add `instruction`, `claim`, `motivation`, `paraphrase` (9). Recap exemption only with the conditions of review 10; otherwise `paraphrase` or `filler`. | #5 |
+| D13 | Load and memory | Load = distinct concepts at level 0–1 or cold; bridges are not load (3). Decay applies only to what the text taught; prior level ≥ 2 never goes cold; MEM001 needs a bare or unnamed reference; `recap` never fires MEM001 (4). Mastery: definition → ≥ 1, worked example → ≥ 2, never 3 within one article (17). | dev, research |
+| D14 | LOD001 vs LOD003 | LOD003 fires when a concept at level 0–1 is **used as known** without being introduced; LOD001 fires when the concepts **introduced or used** in one step exceed the load ceiling. One undefined term is LOD003, not LOD001. | #5 and the rule issues |
+| D15 | Aggregation and priority | One root cause, one warning; example suppression only if it covers every dense concept; findings anchor where the reader fails with `related` sentence ids (5). At most one finding per persona per sentence, priority MIS001 > REF001 > LOD003 > LOD002 > QUD001 > MEM001 > LOD001 > RED002 > RED001; lower ones go to JSON `metrics.also` (6). Section-level QUD002 and window-level RED001 are outside this per-sentence priority. | dev |
+| D16 | Expert redundancy | Role-exempt sentences never get per-sentence RED001; floor-based RED001 is window-level (≥ 3 sentences), message "experienced readers can skip; consider a collapsible note", never "delete". Per-sentence RED001 only for `filler` and `paraphrase` (7). | dev |
+| D17 | Primary audience | Exactly one persona has `audience: primary` (default `target`). Its findings are warnings; other personas' findings are `info` and shown in the divergence view (8). The divergence view is keyed on code patterns with per-code advice as fallback (13). | #3, dev |
+| D18 | Headings, code, motivation | Headings are read text and can open questions, never anchors (11). Code blocks are read text passed to the next prose sentence's extraction, never sentences or anchors (16). QUD001 per review 14. | #5 |
+| D19 | Language per run | One `lang` per run, default `ru`, as in Airlint; mixed directories need two runs; no `auto` unless both tools add it together. The splitter may use all languages' abbreviation lists. | #3, #5 |
+| D20 | Cataphora and late answers | Reading stays blind to later text, but a post-pass after the whole article withdraws LOD003, REF001 and QUD001 when the term, referent or question is resolved within the next 2 sentences (`assumption`), and QUD002 is computed only in this post-pass. Extraction also returns atomic `claims` (FActScore-style) so RED001 can tell a restated fact from a new fact about a known concept. When the text addresses a misconception, the state update removes it for personas holding it. Source: the last answer of the Gemini design conversation. | #5, dev |
+| D21 | QUD003 | New rule QUD003 open-question-overload, approved by the owner: fires when more than N questions opened by the text (sentences, question-headings) are still open for a persona (`assumption`: N = 3, to be sourced by research). Reported once per run of the overload on the sentence that pushes the stack over N. Window-level, outside the D15 per-sentence priority. | #3, #7, #8 |
+
+### Interface (D8)
+
+Mirror [Airlint](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md) unless a line below says otherwise.
+
+- **Package**: Python ≥ 3.12, hatchling, `uv`, same ruff config (line length 100, same rule selection and ignores), pytest. MIT license. Module layout as Airlint: `cli.py`, `config.py`, `defaults.yaml`, `diagnostics.py`, `report.py`, `sources.py`, `linter.py`, `models.py`, `rules/registry.py`. Copy and adapt Airlint's `sources.py`, `diagnostics.py`, `report.py` and the config loader (same owner, MIT); do not depend on the `airlint` package.
+- **CLI**: `brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--explain] [--stdin-format text|md] [--backend openai|replay]`. `PATH` is a file, a directory (recursive `.txt`/`.md`, same skip list) or `-`. Default language `ru`, like Airlint. Exit codes `0` no findings, `1` findings, `2` error.
+- **Markdown handling** as Airlint: skip code blocks, inline code, HTML comments, YAML front matter; offsets, lines and columns refer to the original file.
+- **Text output**: `path:line:col: RULE message`, one finding per line.
+- **JSON output**: `{"version", "diagnostics": [{rule_id, severity, message, path, start, end, line, column, end_line, end_column, metrics}], "texts": [{path, summary}]}`. Offsets are code points, BOM removed, lines and columns 1-based.
+- **Personas in findings**: one diagnostic per rule and span. The affected personas go in `metrics.personas` (list of ids) and are named in the message, e.g. `LOD001 Three new concepts at once for novice, target: …`. The divergence matrix goes in `texts[].summary.personas`.
+- **`--explain`**: prints a per-sentence load timeline before the findings, one column per persona (the analogue of Airlint's breath timeline).
+- **Config**: `src/brainlint/defaults.yaml` holds every threshold; `--config FILE` is merged over it; `rules: {ID: {enabled, severity, params}}`; unknown keys and rule ids are errors; CLI flags override the file. Brainlint adds `personas:` (the persona set) and `llm:` (provider, models) keys.
+- **Python API**: `brainlint.check_text(text, lang=..., config=...) -> list[Diagnostic]`, `brainlint.analyze_text(...)` returning the per-sentence, per-persona state trace, `brainlint.load_config(...)`, `brainlint.rules.REGISTRY` with `implemented` flags.
+- **Rule ids** (family + number, like AIR/RHY/ART):
+
+| Id | Name | What it flags |
+|---|---|---|
+| LOD001 | overload | Too many new or not-yet-integrated elements in one step |
+| LOD002 | missing-bridge | A step that needs an unstated prerequisite or inference |
+| MEM001 | cold-reference | A concept reused after it went cold, without a reminder |
+| RED001 | redundant | Adds nothing for this persona: filler, repeat, or over-explained for an expert |
+| MIS001 | misconception-clash | Contradicts the persona's misconception without addressing it |
+| QUD001 | unmotivated | Answers a question the reader does not have yet |
+| LOD003 | undefined-term | Uses a term the persona does not know as if it were known (D9) |
+| REF001 | dangling-reference | Refers to something the text never introduced: "these things", "the earlier renames" (D9) |
+| QUD002 | unanswered-question | Raises a question the text never answers by the end of the section (D9) |
+| RED002 | off-goal | Content irrelevant to the persona's reading goal (D9) |
+| QUD003 | open-question-overload | More open questions pending than the reader can hold; the reader loses the goal (D21) |
