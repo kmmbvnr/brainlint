@@ -167,6 +167,7 @@ All 17 findings of [qa/reports/concept-review.md](../qa/reports/concept-review.m
 | D17 | Primary audience | Exactly one persona has `audience: primary` (default `target`). Its findings are warnings; other personas' findings are `info` and shown in the divergence view (8). The divergence view is keyed on code patterns with per-code advice as fallback (13). | #3, dev |
 | D18 | Headings, code, motivation | Headings are read text and can open questions, never anchors (11). Code blocks are read text passed to the next prose sentence's extraction, never sentences or anchors (16). QUD001 per review 14. | #5 |
 | D19 | Language per run | One `lang` per run, default `ru`, as in Airlint; mixed directories need two runs; no `auto` unless both tools add it together. The splitter may use all languages' abbreviation lists. | #3, #5 |
+| D20 | Cataphora and late answers | Reading stays blind to later text, but a post-pass after the whole article withdraws LOD003, REF001 and QUD001 when the term, referent or question is resolved within the next 2 sentences (`assumption`), and QUD002 is computed only in this post-pass. Extraction also returns atomic `claims` (FActScore-style) so RED001 can tell a restated fact from a new fact about a known concept. When the text addresses a misconception, the state update removes it for personas holding it. Source: the last answer of the Gemini design conversation. | #5, dev |
 
 ### Interface (D8)
 
