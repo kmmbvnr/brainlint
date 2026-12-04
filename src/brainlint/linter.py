@@ -203,6 +203,8 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 if p.persona_id in notes and p.decision.also
             }
             metrics = {"sentence": step.sentence.id, "notes": notes}
+            if variant:
+                metrics["variant"] = variant
             if also and not variant and rule_id not in ("QUD002", "QUD003"):
                 metrics["also"] = also
             audiences = {}
@@ -255,6 +257,7 @@ def divergence(
     counts = dict.fromkeys(ids, 0)
     matrix = []
     by_sentence = {}
+    window_readers = {}
     for d in diagnostics:
         anchor = d.metrics.get("sentence")
         if anchor is None:
@@ -269,6 +272,8 @@ def divergence(
         if anchor is None:
             continue
         rules = by_sentence.setdefault(anchor, {p: [] for p in ids})
+        if d.rule_id == "RED001" and d.metrics.get("variant") == "window":
+            window_readers.setdefault(anchor, set()).update(d.metrics.get("personas", ids))
         for reader in d.metrics.get("personas", ids):
             counts[reader] += 1
             if d.rule_id not in rules[reader]:
@@ -286,7 +291,13 @@ def divergence(
                 "line": line,
                 "column": column,
                 "rules": rules,
-                "advice": advice(rules, step, analysis.personas, analysis.lang),
+                "advice": advice(
+                    rules,
+                    step,
+                    analysis.personas,
+                    analysis.lang,
+                    window_readers.get(step.sentence.id, set()),
+                ),
             }
         )
     return {

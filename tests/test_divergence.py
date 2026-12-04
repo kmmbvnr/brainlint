@@ -82,3 +82,28 @@ def test_disabled_and_withdrawn_codes_stay_out_of_counts_and_advice():
     assert result.analysis.steps[0].personas[0].decision.withdrawn == {"LOD003": ["s2"]}
     assert result.summary["personas"]["matrix"] == []
     assert result.summary["personas"]["counts"] == {"target": 0}
+
+
+def test_mixed_russian_window_preserves_the_primary_explanation(examples):
+    config = load_config(
+        str(examples / "ru/brainlint.yaml"),
+        overrides={"llm": {"fixtures": str(examples / "ru/fixtures/hash-table.json")}},
+    )
+    from brainlint.sources import read_source
+
+    result = lint(read_source(str(examples / "ru/hash-table.md")), config)
+    (window,) = [
+        d
+        for d in result.diagnostics
+        if d.rule_id == "RED001"
+        and d.metrics.get("variant") == "window"
+        and d.metrics["sentence"] == "s4"
+    ]
+    row = next(row for row in result.summary["personas"]["matrix"] if row["sentence"] == "s4")
+    assert row["start"] == window.start and row["end"] < window.end
+    assert window.metrics["personas"] == ["expert"]
+    assert "Сохраните объяснение для target" in row["advice"]
+    assert "expert сворачиваемую справку" in row["advice"]
+    assert "LOD003: Определите новый термин для novice, target." in row["advice"]
+    assert "Сократите" not in row["advice"]
+    assert row["advice"] in format_explain([result])
