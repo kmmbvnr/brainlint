@@ -1,0 +1,55 @@
+{
+  "extractions": [
+    {
+      "text": "For example, the label prints the winding allowance in red.",
+      "extraction": {
+        "role": "example",
+        "used": [
+          {
+            "concept": "winding"
+          }
+        ],
+        "claims": [
+          "For example, the label prints the winding allowance in red."
+        ]
+      }
+    },
+    {
+      "text": "The margin also mentions the winding allowance.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "winding"
+          }
+        ],
+        "claims": [
+          "The margin also mentions the winding allowance."
+        ]
+      }
+    },
+    {
+      "text": "Reserve the winding allowance before measuring thread.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "winding"
+          }
+        ],
+        "claims": [
+          "Reserve the winding allowance before measuring thread."
+        ],
+        "prerequisites": [
+          {
+            "concept": "winding",
+            "target": "Reserve the winding allowance before measuring thread.",
+            "given": "Reserve",
+            "proposition": "Reserve two turns of thread for winding.",
+            "stated_in_text": false
+          }
+        ]
+      }
+    }
+  ]
+}

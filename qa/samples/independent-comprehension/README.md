@@ -20,3 +20,13 @@ done
 ```
 
 Index 0 is the workshop question. Index 1 is the scanner question. Compare both projections with the original two-question outcome and its expanded history.
+
+The provenance controls compare an earlier example, a later passing mention and an explicit premise for novice and experienced readers. The English and Russian winding examples have supplied extractions. For the published gear finding, use the actual recorded observations from #209:
+
+```sh
+d=docs/research/comprehension-audit
+q=qa/samples/independent-comprehension/provenance
+jq -jr '[.extractions[].text] | join("\n\n")' "$d/gear_ratio-incidental.json" > /tmp/brainlint-215-gear.txt
+BRAINLINT_OFFLINE=1 brainlint check /tmp/brainlint-215-gear.txt --config "$q/gear.yaml" --backend replay --fixtures "$d/gear_ratio-incidental.json" --reader-summary --explain
+BRAINLINT_OFFLINE=1 brainlint check "$q/ru-repeat.txt" --config "$q/ru.yaml" --backend replay --fixtures "$q/ru-repeat.json" --format json
+```

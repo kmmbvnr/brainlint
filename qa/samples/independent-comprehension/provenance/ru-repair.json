@@ -1,0 +1,41 @@
+{
+  "extractions": [
+    {
+      "text": "Перед измерением нити оставьте припуск на намотку.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "winding"
+          }
+        ],
+        "claims": [
+          "Перед измерением нити оставьте припуск на намотку."
+        ],
+        "prerequisites": [
+          {
+            "concept": "winding",
+            "target": "Перед измерением нити оставьте припуск на намотку.",
+            "given": "Перед",
+            "proposition": "Для намотки оставляют два витка нити.",
+            "stated_in_text": false
+          }
+        ]
+      }
+    },
+    {
+      "text": "Для намотки оставляют два витка нити.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "winding"
+          }
+        ],
+        "claims": [
+          "Для намотки оставляют два витка нити."
+        ]
+      }
+    }
+  ]
+}

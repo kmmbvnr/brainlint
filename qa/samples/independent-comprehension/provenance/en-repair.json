@@ -1,0 +1,41 @@
+{
+  "extractions": [
+    {
+      "text": "Reserve the winding allowance before measuring thread.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "winding"
+          }
+        ],
+        "claims": [
+          "Reserve the winding allowance before measuring thread."
+        ],
+        "prerequisites": [
+          {
+            "concept": "winding",
+            "target": "Reserve the winding allowance before measuring thread.",
+            "given": "Reserve",
+            "proposition": "Reserve two turns of thread for winding.",
+            "stated_in_text": false
+          }
+        ]
+      }
+    },
+    {
+      "text": "Reserve two turns of thread for winding.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "winding"
+          }
+        ],
+        "claims": [
+          "Reserve two turns of thread for winding."
+        ]
+      }
+    }
+  ]
+}
