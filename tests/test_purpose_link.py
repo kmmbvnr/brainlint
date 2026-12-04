@@ -90,3 +90,70 @@ def test_purpose_requires_both_subject_and_task(
     assert warns(prior(fact))
     alternate = "The camera" if lang == "en" else "Камера"
     assert warns(prior(purpose.replace(actor, alternate), "camera", alternate))
+
+
+@pytest.mark.parametrize(
+    "actor,object_,pronoun,goal,unrelated,operation,method,lang",
+    [
+        (
+            "The scanner",
+            "card",
+            "It",
+            "helps you find an overweight card",
+            "helps you translate the text on each card",
+            "weighs each card using a load cell",
+            "load cell",
+            "en",
+        ),
+        (
+            "Сканер",
+            "пластину",
+            "Он",
+            "позволяет обнаружить слишком тяжёлую пластину",
+            "помогает перевести надпись на пластину",
+            "взвешивает каждую пластину на весах",
+            "весах",
+            "ru",
+        ),
+    ],
+)
+def test_same_object_distinct_purpose(
+    actor, object_, pronoun, goal, unrelated, operation, method, lang
+):
+    def refs(subject):
+        return [
+            {"concept": "new:device", "surface": subject},
+            {"concept": "new:item", "surface": object_},
+        ]
+
+    step = (
+        f"{pronoun} {operation}.",
+        {
+            "role": "mechanism",
+            "used": refs(pronoun),
+            "introduced": [{"concept": "new:method", "surface": method}],
+        },
+    )
+    for prefix, expected in [(goal, False), (unrelated, True)]:
+        sentence = f"{actor} {prefix}."
+        result = evaluate(
+            [(sentence, {"role": "claim", "used": refs(actor), "claims": [sentence]}), step],
+            overrides={"lang": lang},
+        )
+        assert (
+            any(
+                signal.rule_id == "QUD001"
+                for signal in result.analysis.steps[-1].personas[0].decision.candidates
+            )
+            == expected
+        )
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_page_sequence_supports_missing_page_but_not_ink_color(lang):
+    cases = json.loads((Path(__file__).parent / "fixtures/page-checker-purposes.json").read_text())
+    for case, expected in [("served", False), ("shared-numbers", True)]:
+        rows = cases[f"{lang}-{case}"]
+        result = evaluate([(r["text"], r["extraction"]) for r in rows], overrides={"lang": lang})
+        candidates = result.analysis.steps[-1].personas[0].decision.candidates
+        assert any(s.rule_id == "QUD001" for s in candidates) == expected

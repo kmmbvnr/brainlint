@@ -1,0 +1,198 @@
+{
+  "en-served": [
+    {
+      "text": "The page checker helps you find a missing page in a stack.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "The page checker"
+          },
+          {
+            "concept": "new:page",
+            "surface": "a missing page"
+          },
+          {
+            "concept": "new:stack",
+            "surface": "a stack"
+          }
+        ],
+        "claims": [
+          "The page checker helps you find a missing page in a stack."
+        ]
+      }
+    },
+    {
+      "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:sequence",
+            "surface": "consecutive numbers"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "The page checker"
+          },
+          {
+            "concept": "new:page",
+            "surface": "page numbers"
+          },
+          {
+            "concept": "new:numbers",
+            "surface": "printed page numbers"
+          }
+        ]
+      }
+    }
+  ],
+  "en-shared-numbers": [
+    {
+      "text": "The page checker helps you choose the ink color for the printed page numbers.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "The page checker"
+          },
+          {
+            "concept": "new:numbers",
+            "surface": "printed page numbers"
+          }
+        ],
+        "claims": [
+          "The page checker helps you choose the ink color for the printed page numbers."
+        ]
+      }
+    },
+    {
+      "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:sequence",
+            "surface": "consecutive numbers"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "The page checker"
+          },
+          {
+            "concept": "new:page",
+            "surface": "page numbers"
+          },
+          {
+            "concept": "new:numbers",
+            "surface": "printed page numbers"
+          }
+        ]
+      }
+    }
+  ],
+  "ru-served": [
+    {
+      "text": "Сверщик листов помогает найти пропущенный лист в пачке.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "Сверщик листов"
+          },
+          {
+            "concept": "new:page",
+            "surface": "пропущенный лист"
+          },
+          {
+            "concept": "new:stack",
+            "surface": "пачке"
+          }
+        ],
+        "claims": [
+          "Сверщик листов помогает найти пропущенный лист в пачке."
+        ]
+      }
+    },
+    {
+      "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:sequence",
+            "surface": "последовательностью чисел"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "Сверщик листов"
+          },
+          {
+            "concept": "new:page",
+            "surface": "номера страниц"
+          },
+          {
+            "concept": "new:numbers",
+            "surface": "напечатанные номера страниц"
+          }
+        ]
+      }
+    }
+  ],
+  "ru-shared-numbers": [
+    {
+      "text": "Сверщик листов помогает выбрать цвет для напечатанных номеров страниц.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "Сверщик листов"
+          },
+          {
+            "concept": "new:numbers",
+            "surface": "напечатанных номеров страниц"
+          }
+        ],
+        "claims": [
+          "Сверщик листов помогает выбрать цвет для напечатанных номеров страниц."
+        ]
+      }
+    },
+    {
+      "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:sequence",
+            "surface": "последовательностью чисел"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:tool",
+            "surface": "Сверщик листов"
+          },
+          {
+            "concept": "new:page",
+            "surface": "номера страниц"
+          },
+          {
+            "concept": "new:numbers",
+            "surface": "напечатанные номера страниц"
+          }
+        ]
+      }
+    }
+  ]
+}

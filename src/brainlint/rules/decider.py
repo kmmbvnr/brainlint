@@ -22,6 +22,40 @@ _PURPOSE = re.compile(
 )
 
 
+# Only infer links for operations whose observable result answers the stated task.
+# Unknown purpose/operation pairs leave the normal QUD001 decision in place.
+_FIND = r"(?:find|spot|detect|identify|найти|обнаружить|выявить)"
+_OPERATIONS = (
+    (
+        rf"{_FIND} (?:an? )?(?:overweight|underweight|слишком тяж[её]л\w*|перегруженн\w*)",
+        r"(?:weighs?|взвешивает)\s+(?:(?:each|every|the|a|каждую|каждый|каждое)\s+)?{target}(?!\w)",
+    ),
+    (
+        rf"{_FIND} (?:an? )?(?:missing|пропущенн\w*)",
+        r"(?:compares?\b.+\bwith\b.+\bconsecutive|сравнивает\b.+\bс последовательностью)",
+    ),
+    (
+        rf"{_FIND} (?:the |a )?(?:sentence|passage|предложение|отрывок)\b"
+        r"[^.!?;]*\b(?:lose the thread|lose track|потерять нить)",
+        r"(?:reads?\b[^.!?;]*sentence at a time\b[^.!?;]*\btracks?\b[^.!?;]*\bexplained|"
+        r"читает\b[^.!?;]*по одному предложению\b[^.!?;]*\bотслеживает\b[^.!?;]*объясн)",
+    ),
+)
+
+
+def _serves_task(task, action, target_surface):
+    # A direct observation of the sought object (e.g. spot cracks / measure cracks).
+    target = re.escape(target_surface)
+    goal = re.search(rf"\b{_FIND}\s+{target}[.!?]?$", task, re.I)
+    if goal and re.match(rf"(?:measures?|измеряет)\s+{target}(?!\w)", action, re.I):
+        return True
+    return any(
+        re.search(r"\b" + goal + r"\b", task, re.I)
+        and re.match(operation.format(target=target), action, re.I)
+        for goal, operation in _OPERATIONS
+    )
+
+
 def _purpose_link(previous, sentence, extraction):
     """For an explicit purpose, require the same acting subject and a shared task reference."""
     if previous is None or extraction.role != Role.MECHANISM:
@@ -42,12 +76,17 @@ def _purpose_link(previous, sentence, extraction):
         and r.concept not in actors
         and re.search(r"(?<!\w)" + re.escape(r.surface) + r"(?!\w)", task, re.I)
     }
-    return any(
-        r.concept in actors
-        and r.span
-        and re.match(re.escape(r.surface) + r"(?!\w)", sentence.text, re.I)
-        for r in extraction.used
-    ) and any(r.span and r.concept in targets for r in extraction.used)
+    for actor in extraction.used:
+        if actor.concept not in actors or not actor.span:
+            continue
+        prefix = re.match(re.escape(actor.surface) + r"\s+", sentence.text, re.I)
+        if prefix:
+            action = sentence.text[prefix.end() :]
+            return any(
+                r.span and r.concept in targets and _serves_task(task, action, r.surface)
+                for r in extraction.used
+            )
+    return False
 
 
 def _points_back(text, surface):
