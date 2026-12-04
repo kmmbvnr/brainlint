@@ -52,7 +52,9 @@ brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--e
   end_column, metrics`. The affected personas are in `metrics.personas` and named in the
   message. `texts[].summary.personas` holds the divergence matrix: rule ids per persona for each
   sentence with a final finding. Each matrix row includes localized `advice` on how to edit
-  that step for the affected readers. The same advice appears after the `--explain` timeline.
+  that step for the affected readers. Readers share an edit when their final findings identify
+  the same action and object, such as the same term or missing premise. When the evidence is
+  incomplete, the advice asks the author to check it before editing. The same advice appears after the `--explain` timeline.
 - `--explain` prints a load timeline before the findings: one line per sentence, one column per
   persona. A cell such as `4/2! LOD003` means 4 concepts in the step that this persona knows at
   level 0–1 or needs to reactivate, against a load ceiling of 2, and rule LOD003 raised. `*` marks the primary persona.

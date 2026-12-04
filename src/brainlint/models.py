@@ -307,6 +307,7 @@ class Signal(_Model):
     rule_id: RuleId
     note: str = ""
     concepts: list[str] = Field(default_factory=list)
+    object_id: str = ""
     span: Span | None = None
     variant: str = ""
     count: int = 0
