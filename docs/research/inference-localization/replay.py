@@ -15,7 +15,7 @@ import brainlint.pipeline as pipeline
 from brainlint.backends import ReplayExtractor, ReplayFixture
 from brainlint.config import load_config
 from brainlint.linter import lint
-from brainlint.models import Prerequisite
+from brainlint.models import ConceptState, Mastery, Prerequisite
 from brainlint.report import format_text
 from brainlint.rules.decider import RuleDecider
 from brainlint.sources import read_source
@@ -90,7 +90,6 @@ def sha(data):
 
 def run(key, src, cfg, fixture, arm, observations):
     config = load_config(str(cfg))
-    persona = config.require_personas().primary
     data = ReplayFixture.load(fixture)
     source = read_source(str(src))
     trace = []
@@ -98,6 +97,15 @@ def run(key, src, cfg, fixture, arm, observations):
     hand = {line: (given, cid, prop) for line, given, cid, prop in ORACLE.get(original, [])}
     raw = ReplayExtractor(data)
     advance = pipeline.advance
+
+    prepare = pipeline.prepare
+
+    def prepare_with_oracle_prior(state, extraction, *args):
+        if arm in ("prior", "both") and state.persona_id == "graduate":
+            for p in extraction.prerequisites:
+                if p.concept.startswith("new:relation_"):
+                    state.concepts.setdefault(p.concept, ConceptState(level=Mastery.OPERATIONAL))
+        prepare(state, extraction, *args)
 
     def tracked_advance(state, *args):
         advance(state, *args)
@@ -131,7 +139,11 @@ def run(key, src, cfg, fixture, arm, observations):
                         )
                     )
                 return e.model_copy(update={"prerequisites": pres})
-            if n not in hand or arm == "baseline":
+            # Supplemental ablation for the graduate's actual first false alert:
+            # remove only the unsupported inference at the setup instruction.
+            if arm == "setup_oracle" and key == "waves-graduate" and n == 2:
+                return e.model_copy(update={"prerequisites": []})
+            if n not in hand or arm in ("baseline", "setup_oracle"):
                 return e
             given, cid, prop = hand[n]
             if arm in ("extraction", "both"):
@@ -153,7 +165,6 @@ def run(key, src, cfg, fixture, arm, observations):
                     p.model_copy(
                         update={
                             "concept": "new:relation_" + sentence.id,
-                            "stated_in_text": p.stated_in_text or persona.id == "graduate",
                         }
                     )
                     for p in pres
@@ -174,7 +185,10 @@ def run(key, src, cfg, fixture, arm, observations):
             row["local_decision"] = [s.rule_id for s in decision.signals]
             return decision
 
-    with patch.object(pipeline, "advance", tracked_advance):
+    with (
+        patch.object(pipeline, "advance", tracked_advance),
+        patch.object(pipeline, "prepare", prepare_with_oracle_prior),
+    ):
         result = lint(source, config, Extract(), TracedDecider(config))
     return dict(
         trace=trace,
@@ -202,6 +216,7 @@ def main():
     parser.add_argument("--transfer", type=Path, default=Path("/private/tmp/qa249/public"))
     parser.add_argument("--observations", type=Path)
     parser.add_argument("--baseline-only", action="store_true")
+    parser.add_argument("--setup-oracle", action="store_true")
     args = parser.parse_args()
     assert not os.getenv("OPENAI_API_KEY")
     obs = json.loads(args.observations.read_text()) if args.observations else {}
@@ -210,6 +225,8 @@ def main():
         arms = ["baseline"]
         if not args.baseline_only and key.split("-")[0] in ORACLE:
             arms += ["extraction", "prior", "both"]
+        if args.setup_oracle and key == "waves-graduate":
+            arms.append("setup_oracle")
         if obs:
             arms.append("candidate")
         output[key] = {arm: run(key, src, cfg, fixture, arm, obs) for arm in arms}
