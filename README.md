@@ -80,7 +80,11 @@ the rules with their `implemented` flag.
 The per-sentence decider implements LOD001–003, MEM001, MIS001, QUD001 and RED001.
 It reports the highest-priority enabled finding for each reader. Lower-priority matches
 appear in JSON under `metrics.also`, keyed by persona. Definitions and examples update
-mastery after the sentence is scored. The `memory` settings control reading speed and decay.
+mastery after the sentence is scored. Once the article is complete, the post-pass checks
+late explanations, dangling references (REF001), example coverage, sustained familiar
+passages (RED001), unanswered section questions (QUD002) and open-question overload
+(QUD003). The `windows` settings control lookahead and minimum run lengths. The analysis
+trace records withdrawn rules with their evidence sentence IDs. The `memory` settings control reading speed and decay.
 
 Live and extraction-only replay runs use the same decider. Fixtures containing explicit
 signals replay those decisions. Run `uv run python -m tests.golden_runner` for the offline

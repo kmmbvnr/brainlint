@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 EN = {
+    "window": "the passage beginning {q} covers familiar material. Offer it as a collapsible note.",
+    "REF001": "{q} points to something the text has not identified. Introduce the referent.",
+    "QUD002": "the section leaves {q} unanswered. Give the answer before the section ends.",
+    "QUD003": "{q} brings the open count to {n}. Answer “{c}” first.",
     "MIS001": "{q} conflicts with this expectation: {c}. Explain why the observed result differs.",
     "LOD003": "{q} appears without an explanation. Define the term at its first use.",
     "LOD002": "{q} depends on an unstated step: {c}. Supply the missing inference.",
@@ -12,6 +16,10 @@ EN = {
     "RED001": "{q} adds no new information. Cut the redundant sentence.",
 }
 RU = {
+    "window": "отрывок со слов {q} повторяет знакомое. Оформите его как сворачиваемую справку.",
+    "REF001": "по словам {q} нельзя определить предмет. Назовите его при первом упоминании.",
+    "QUD002": "к концу раздела вопрос {q} остаётся открытым. Ответьте на него в этом разделе.",
+    "QUD003": "вопрос {q} увеличивает число открытых вопросов до {n}. Сначала ответьте на «{c}».",
     "MIS001": "результат {q} расходится с ожиданием «{c}». Объясните причину расхождения.",
     "LOD003": "выражение {q} появляется без объяснения. Определите термин при первом упоминании.",
     "LOD002": "переход {q} опирается на пропущенный шаг: {c}. Поясните связь с выводом.",
@@ -22,7 +30,7 @@ RU = {
 }
 
 
-def message(lang, rule, readers, quote, detail, related):
+def message(lang, rule, readers, quote, detail, related, count=0):
     ru = lang == "ru"
     conjunction = " и " if ru else " and "
     audience = ", ".join(readers[:-1])
@@ -33,5 +41,5 @@ def message(lang, rule, readers, quote, detail, related):
     where = (f" (предложение {ref})" if ru else f" (sentence {ref})") if ref else ""
     template = (RU if ru else EN)[rule]
     return (f"Для читателей {audience} " if ru else f"For {audience} readers, ") + template.format(
-        q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where
+        q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where, n=count
     )

@@ -1,0 +1,142 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+import yaml
+
+from brainlint import analyze_text, check_text, cli, load_config
+from tests.test_rule_decider import evaluate
+
+
+def ref(concept, surface=None):
+    return {"concept": concept, "surface": surface or concept}
+
+
+def rules(result, n=0):
+    return result.analysis.steps[n].personas[0].rule_ids
+
+
+@pytest.mark.parametrize("late, expected", [("ключ", []), ("порт", ["REF001"])])
+def test_russian_reference_resolution_requires_matching_evidence(late, expected):
+    cid = {"ключ": "key", "порт": "port"}[late]
+    rows = [
+        ("Введите этот ключ.", {"used": [ref("key", "этот ключ")]}),
+        ("Продолжайте.", {}),
+        (f"Вот {late}.", {"introduced": [ref(cid, late)]}),
+    ]
+    result = evaluate(rows, overrides={"lang": "ru"})
+    assert rules(result) == expected
+    if expected:
+        assert "Для читателей target" in result.diagnostics[0].message
+    else:
+        assert result.analysis.steps[0].personas[0].decision.withdrawn["REF001"] == ["s3"]
+
+
+def test_term_withdrawal_and_priority_after_example():
+    rows = [
+        ("Use a key and port.", {"used": [ref("key"), ref("port")]}),
+        ("A key identifies a record.", {"introduced": [ref("key")]}),
+        ("A port is an endpoint.", {"introduced": [ref("port")]}),
+    ]
+    assert rules(evaluate(rows)) == ["LOD001"]
+    assert rules(evaluate(rows, overrides={"windows": {"late_resolution_sentences": 1}})) == [
+        "LOD003"
+    ]
+    for _, e in rows[1:]:
+        e["role"] = "example"
+    assert rules(evaluate(rows)) == []
+    rows[2] = ("We continue.", {})
+    assert rules(evaluate(rows)) == ["LOD003"]
+    rows[0] = (rows[0][0], {"introduced": [ref("key"), ref("port")]})
+    assert rules(evaluate(rows)) == ["LOD001"]
+
+
+def test_only_related_late_question_withdraws_unmotivated_mechanism():
+    first = ("The queue orders work.", {"role": "mechanism", "introduced": [ref("queue")]})
+
+    def question(text):
+        return text, {"role": "open_question", "questions_opened": [{"id": "q", "text": text}]}
+
+    assert rules(evaluate([first, question("Why use a queue?")])) == []
+    assert rules(evaluate([first, question("Why use a lock?")])) == ["QUD001"]
+    assert rules(
+        evaluate([first, ("Continue.", {}), ("Continue.", {}), question("Why use a queue?")])
+    ) == ["QUD001"]
+
+
+def test_redundancy_window_preserves_examples_and_uses_original_offsets():
+    rows = [
+        (t, {"role": role, "used": [ref("known", t.split()[0])]})
+        for t, role in zip(
+            ["Первое.", "Второе.", "Третье.", "Четвёртое.", "Пятое."],
+            ["definition", "claim", "example", "analogy", "recap"],
+            strict=True,
+        )
+    ]
+    overrides = {
+        "lang": "ru",
+        "personas": [
+            {
+                "id": "target",
+                "stereotype": "expert",
+                "overlay": {"known": 3},
+                "load_ceiling": 2,
+                "informativeness_floor": 1,
+            }
+        ],
+    }
+    assert not evaluate(rows[:4], overrides=overrides).diagnostics
+    result = evaluate(rows, heading="# Раздел\n\n", overrides=overrides)
+    (d,) = result.diagnostics
+    assert d.rule_id == "RED001" and "сворачиваемую" in d.message
+    assert result.source_text[d.start : d.end] == "\n\n".join(t for t, _ in rows)
+    assert d.metrics["related"] == ["s2", "s3", "s4", "s5"]
+
+
+def test_question_heading_at_section_end_and_repeated_stack_crossings():
+    rows = [(f"Шаг {i}.", {}) for i in range(5)]
+    for n in (0, 1, 3):
+        rows[n][1]["questions_opened"] = [{"id": f"q{n}", "text": f"Вопрос {n}?"}]
+    rows[2][1]["questions_closed"] = ["q1"]
+    overrides = {"lang": "ru", "rules": {"QUD003": {"params": {"max_open_questions": 2}}}}
+    result = evaluate(rows, heading="## Куда идти?\n\n", overrides=overrides)
+    crossings = [d for d in result.diagnostics if d.rule_id == "QUD003"]
+    assert [d.metrics["sentence"] for d in crossings] == ["s2", "s4"]
+    unresolved = [d for d in result.diagnostics if d.rule_id == "QUD002"]
+    assert all(d.line >= 3 for d in unresolved)
+    assert any("Куда идти?" in d.message for d in unresolved)
+    assert all("s5" in d.metrics["related"] for d in unresolved)
+    assert not any(
+        d.rule_id == "QUD002" for d in evaluate(rows[:4], overrides=overrides).diagnostics
+    )
+
+
+def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path):
+    from tests.test_golden_fixtures import FIXTURES, GOLDEN
+
+    case = yaml.safe_load((GOLDEN / "en-15-open-stack.yaml").read_text())
+    settings = {
+        "lang": "en",
+        "personas": case["personas"],
+        "concepts": case["concepts"],
+        "llm": {"backend": "replay", "fixtures": str(FIXTURES / (case["id"] + ".json"))},
+    }
+    path = tmp_path / "config.yaml"
+    path.write_text(yaml.safe_dump(settings))
+    article = GOLDEN / case["text"]
+    assert cli.main(["check", str(article), "--format", "json", "--config", str(path)]) == 1
+    cli_ds = json.loads(capsys.readouterr().out)["diagnostics"]
+    config = load_config(str(path))
+    text = article.read_text()
+    analysis = analyze_text(text, config=config, kind="markdown")
+    assert "QUD003" in analysis.steps[3].personas[0].rule_ids
+    ds = check_text(text, config=config, kind="markdown")
+    assert [(d.rule_id, d.start, d.end) for d in ds] == [
+        (d["rule_id"], d["start"], d["end"]) for d in cli_ds
+    ]
+    assert next(d for d in ds if d.rule_id == "QUD003").metrics["personas"] == [
+        "novice",
+        "target",
+        "expert",
+    ]

@@ -11,7 +11,9 @@ from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.models import PersonaSet, Section, Sentence
 from brainlint.pipeline import SentenceStep, run
 from brainlint.rules import REGISTRY, Rule, all_rules
+from brainlint.rules.decider import RuleDecider
 from brainlint.rules.messages import message as reader_message
+from brainlint.rules.postpass import finalize
 from brainlint.sources import SourceText
 from brainlint.splitter import split_source
 
@@ -49,6 +51,7 @@ class Analysis:
                         p.persona_id: {
                             "load": p.load,
                             "load_ceiling": p.load_ceiling,
+                            "withdrawn": p.decision.withdrawn,
                             "signals": [s.model_dump() for s in p.decision.signals],
                         }
                         for p in step.personas
@@ -85,6 +88,8 @@ def analyze(
             text=source.text,
         )
     )
+    if isinstance(decider, RuleDecider):
+        finalize(steps, config, decider)
     usage = getattr(extractor, "usage", None)
     return Analysis(
         path=source.path,
@@ -163,15 +168,18 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
     order = ctx.analysis.personas.ids
     diagnostics = []
     for step in ctx.analysis.steps:
-        by_rule: dict[str, dict[str, str]] = {}
-        for finding in step.findings():
-            if finding.rule_id not in REGISTRY:
-                raise ValueError(f"{finding.sentence_id}: unknown rule id {finding.rule_id}")
-            by_rule.setdefault(finding.rule_id, {})[finding.persona_id] = finding.note
-        for rule_id, notes in by_rule.items():
+        groups = {}
+        for reader in step.personas:
+            for signal in reader.decision.signals:
+                key = signal.rule_id, signal.span or step.sentence.span, signal.variant
+                groups.setdefault(key, {}).setdefault(reader.persona_id, []).append(signal)
+        for (rule_id, span, variant), group in groups.items():
+            if rule_id not in REGISTRY:
+                raise ValueError(f"{step.sentence.id}: unknown rule id {rule_id}")
             ctx.rule, ctx.rule_config = REGISTRY[rule_id], ctx.config.rule(rule_id)
             if not ctx.rule_config.enabled:
                 continue
+            notes = {reader: signals[0].note for reader, signals in group.items()}
             personas = sorted(notes, key=order.index)
             details = list(dict.fromkeys(note for note in notes.values() if note))
             message = f"{ctx.rule.summary} for {', '.join(personas)}"
@@ -182,14 +190,9 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 for p in step.personas
                 if p.persona_id in notes and p.decision.also
             }
-            signals = [
-                signal
-                for p in step.personas
-                for signal in p.decision.signals
-                if signal.rule_id == rule_id and signal.quote
-            ]
+            signals = [s for items in group.values() for s in items if s.quote]
             metrics = {"sentence": step.sentence.id, "notes": notes}
-            if also:
+            if also and not variant and rule_id not in ("QUD002", "QUD003"):
                 metrics["also"] = also
             if signals:
                 first = signals[0]
@@ -198,11 +201,17 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 if related:
                     metrics["related"] = related
                 message = reader_message(
-                    ctx.config.lang, rule_id, personas, first.quote, ", ".join(reasons), related
+                    ctx.config.lang,
+                    variant or rule_id,
+                    personas,
+                    " / ".join(dict.fromkeys(s.quote for s in signals)),
+                    ", ".join(reasons),
+                    related,
+                    first.count,
                 )
             diagnostics.append(
                 ctx.diagnostic(
-                    *step.sentence.span,
+                    *span,
                     message,
                     metrics,
                     personas=personas,
