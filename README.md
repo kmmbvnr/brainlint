@@ -20,7 +20,7 @@ uv run brainlint check examples/ru/ --config examples/ru/brainlint.yaml --format
 uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml --explain
 ```
 
-One language per run (D19, as Airlint): `lang` comes from the config or `--lang` (default `ru`),
+One language per run (D19, as Airlint): `lang` comes from the config or `--lang` (default `en`),
 so a directory with English and Russian texts needs two runs.
 
 ```text
@@ -102,7 +102,7 @@ See [examples/en/brainlint.yaml](examples/en/brainlint.yaml) and
 [examples/ru/brainlint.yaml](examples/ru/brainlint.yaml).
 
 ```yaml
-lang: en                          # en | ru (default ru)
+lang: en                          # en | ru (default en)
 
 concepts:                         # shared vocabulary: id -> label, or {label, aliases}
   callback: callback
@@ -133,8 +133,8 @@ rules:
 
 - When `concepts` is set, every overlay concept must be in it. Concept ids are ASCII snake_case
   in every language, so English and Russian texts share them.
-- Severity (D17): a diagnostic has the rule's severity when the primary persona is affected,
-  and `info` otherwise.
+- Set `rules.<ID>.severity` to change the severity of findings that include the primary
+  persona. Findings affecting only other personas always have severity `info` (D17).
 - The same loader reads QA's golden cases (`tests/golden/*.yaml`): their `concepts`
   (`id: label`) and `personas` (plain-string misconceptions).
 
@@ -152,8 +152,8 @@ rules:
      "raw": {"...": "the model output before canonicalisation, when recorded live"}}
   ],
   "signals": [
-    {"text": "In short, the loop runs one task, then all microtasks, then renders.",
-     "persona_id": "expert", "rule_id": "RED001", "note": ""}
+    {"text": "Promise callbacks go to a separate microtask queue, which is drained before the next task.",
+     "persona_id": "target", "rule_id": "MIS001", "note": ""}
   ]
 }
 ```

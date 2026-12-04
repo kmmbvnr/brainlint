@@ -423,7 +423,11 @@ def read_source(path: str, stdin_format: str = "text") -> SourceText:
     """
     if path == STDIN:
         kind = SUPPORTED_SUFFIXES.get("." + stdin_format, "text")
-        return make_source(STDIN_NAME, _decode(sys.stdin.buffer.read(), STDIN_NAME), kind)
+        try:
+            data = sys.stdin.buffer.read()
+        except OSError as exc:
+            raise SourceError(f"{STDIN_NAME}: {exc.strerror or exc}") from exc
+        return make_source(STDIN_NAME, _decode(data, STDIN_NAME), kind)
     p = Path(path)
     kind = SUPPORTED_SUFFIXES.get(p.suffix.lower())
     if kind is None:

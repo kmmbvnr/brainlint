@@ -3,7 +3,7 @@
 # --config FILE is merged over this file, and command line flags over both. Numbers are
 # placeholders until research (#1) and the QA reference cases (#4) calibrate them (D6).
 
-lang: ru          # en | ru: one language per run (D19)
+lang: en          # en | ru: one language per run (D19)
 
 # Shared concept vocabulary (D11): concept id -> label, or {label, aliases}. When set, every
 # persona overlay may only use these ids.
@@ -41,6 +41,7 @@ llm:
     gpt-5-nano: {input: 0.05, cached_input: 0.005, output: 0.40}
     gpt-4.1-mini: {input: 0.40, cached_input: 0.10, output: 1.60}
 
+# Rule severity applies when the primary persona is affected. Other findings use info (D17).
 rules:
   LOD001:   # overload: concepts introduced or used in one step exceed the load ceiling (D14)
     enabled: true

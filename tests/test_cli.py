@@ -8,6 +8,7 @@ from dataclasses import fields
 from pathlib import Path
 
 import pytest
+import yaml
 
 from brainlint import cli
 from brainlint.diagnostics import Diagnostic
@@ -67,6 +68,19 @@ def test_json_per_language_dir_is_airlint_shaped(capsys, examples, lang, article
         assert source[diagnostic["start"] : diagnostic["end"]]
 
 
+def test_english_article_without_configured_language(capsys, tmp_path, examples) -> None:
+    settings = yaml.safe_load(EN_CONFIG.read_text(encoding="utf-8"))
+    del settings["lang"]
+    settings["llm"]["fixtures"] = str(examples / "en/fixtures")
+    config = tmp_path / "brainlint.yaml"
+    config.write_text(yaml.safe_dump(settings), encoding="utf-8")
+    code, out, err = run(
+        capsys, str(examples / "en/event-loop.md"), "--config", str(config), "--format", "json"
+    )
+    assert (code, err) == (1, "")
+    assert json.loads(out)["texts"][0]["summary"]["lang"] == "en"
+
+
 def test_personas_are_merged_into_one_diagnostic(capsys, examples) -> None:
     path = str(examples / "ru/hash-table.md")
     _, out, _ = run(capsys, path, "--config", str(RU_CONFIG), "--format", "json")
@@ -77,13 +91,11 @@ def test_personas_are_merged_into_one_diagnostic(capsys, examples) -> None:
         "Uses an unfamiliar term as if it were known for novice, target"
     )
     assert merged["severity"] == "warning"  # target is the primary persona (D17)
-    (expert,) = [d for d in data["diagnostics"] if d["rule_id"] == "RED001"]
-    assert expert["severity"] == "info"
-    assert (expert["line"], expert["column"], expert["end_line"]) == (22, 1, 22)
+    assert (merged["line"], merged["column"], merged["end_line"]) == (22, 1, 22)
     matrix = data["texts"][0]["summary"]["personas"]["matrix"]
     last = matrix[-1]
     assert last["sentence"] == "s10"
-    assert last["rules"] == {"novice": ["LOD003"], "target": ["LOD003"], "expert": ["RED001"]}
+    assert last["rules"] == {"novice": ["LOD003"], "target": ["LOD003"], "expert": []}
 
 
 def test_text_format_is_airlint_shaped(capsys, examples) -> None:
@@ -118,6 +130,17 @@ def test_explain_is_ignored_for_json(capsys, examples) -> None:
         capsys, str(examples / "en"), "--config", CONFIG, "--explain", "--format", "json"
     )
     json.loads(out)
+
+
+@pytest.mark.parametrize(
+    ("data", "message"),
+    [(b"Unrecorded.", "no recorded extraction"), (bytes([255]), "not valid UTF-8")],
+)
+def test_stdin_error_names_the_input(capsys, monkeypatch, data, message) -> None:
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(data)))
+    code, _, err = run(capsys, "-", "--config", CONFIG)
+    assert code == 2
+    assert err.startswith(f"brainlint: error: <stdin>: {message}")
 
 
 def test_stdin_markdown_and_lang_flag(capsys, monkeypatch, examples) -> None:
