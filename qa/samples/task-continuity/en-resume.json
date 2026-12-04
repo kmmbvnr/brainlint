@@ -1,0 +1,67 @@
+{
+  "extractions": [
+    {
+      "text": "Enter the first print in the packet register.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Enter the first print in the packet register."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Keep the blue divider beside the packet while you work.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Keep the blue divider beside the packet while you work."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Enter the remaining prints in the packet register.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Enter the remaining prints in the packet register."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "File the blue divider with the completed packet.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "File the blue divider with the completed packet."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    }
+  ],
+  "signals": [
+    {
+      "text": "Keep the blue divider beside the packet while you work.",
+      "rule_id": "RED002",
+      "persona_id": "target"
+    }
+  ]
+}

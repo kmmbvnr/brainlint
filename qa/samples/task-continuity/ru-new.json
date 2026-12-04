@@ -1,0 +1,67 @@
+{
+  "extractions": [
+    {
+      "text": "Внесите первый образец в журнал партии.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Внесите первый образец в журнал партии."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Оформите накладную на партию на жёлтой карточке.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Оформите накладную на партию на жёлтой карточке."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Укажите в накладной адрес получателя.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Укажите в накладной адрес получателя."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Передайте жёлтую карточку курьеру.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Передайте жёлтую карточку курьеру."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    }
+  ],
+  "signals": [
+    {
+      "text": "Оформите накладную на партию на жёлтой карточке.",
+      "rule_id": "RED002",
+      "persona_id": "target"
+    }
+  ]
+}
