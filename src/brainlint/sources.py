@@ -10,7 +10,7 @@ underlines, thematic breaks) are blanked the same way, and every block that ends
 :class:`Boundary` at the end of its text. The splitter never lets a sentence cross a boundary,
 and a heading boundary starts a new section.
 
-Differences from Airlint: no reStructuredText, and the ranges of inline code spans are kept in
+Adapted from Airlint, with inline code ranges kept in
 ``code_spans``. Code spans are blanked in ``lint_text`` like in Airlint, but for brainlint they
 are read text (D18), so the splitter keeps them inside sentences.
 """
@@ -32,7 +32,7 @@ from mdit_py_plugins.front_matter import front_matter_plugin
 
 STDIN = "-"
 STDIN_NAME = "<stdin>"
-SUPPORTED_SUFFIXES = {".txt": "text", ".md": "markdown", ".markdown": "markdown"}
+SUPPORTED_SUFFIXES = {".txt": "text", ".md": "markdown", ".markdown": "markdown", ".rst": "rst"}
 
 _SKIPPED_MARKDOWN_TOKENS = {"fence", "code_block", "front_matter"}
 
@@ -401,9 +401,14 @@ def mask_identifiers(text: str) -> str:
 
 
 def make_source(path: str, text: str, kind: str) -> SourceText:
-    if kind != "markdown":
+    if kind not in {"markdown", "rst"}:
         return SourceText(path=path, text=text, lint_text=mask_identifiers(text), kind=kind)
-    layout = markdown_layout(text)
+    if kind == "rst":
+        from brainlint.rst import rst_layout
+
+        layout = rst_layout(text)
+    else:
+        layout = markdown_layout(text)
     return SourceText(
         path=path,
         text=text,
@@ -417,7 +422,7 @@ def make_source(path: str, text: str, kind: str) -> SourceText:
 
 
 def read_source(path: str, stdin_format: str = "text") -> SourceText:
-    """Read one file, or stdin for ``-`` (``stdin_format``: "text" or "md").
+    """Read one file, or stdin for ``-`` (``stdin_format``: "text", "md" or "rst").
 
     Line endings are kept as they are in the input.
     """
@@ -431,7 +436,7 @@ def read_source(path: str, stdin_format: str = "text") -> SourceText:
     p = Path(path)
     kind = SUPPORTED_SUFFIXES.get(p.suffix.lower())
     if kind is None:
-        raise SourceError(f"{path}: unsupported file type (expected .txt or .md)")
+        raise SourceError(f"{path}: unsupported file type (expected .txt, .md, .markdown or .rst)")
     try:
         data = p.read_bytes()
     except OSError as exc:
