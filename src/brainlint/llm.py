@@ -266,7 +266,10 @@ class OpenAIExtractor:
         original = messages
         if premises and self.offline_version is None:
             version, schema = REPAIR_VERSION, REPAIR_SCHEMA
-            options = [f"{i}. {premise}" for i, (_, premise) in enumerate(premises, 1)]
+            options = [
+                f"{i}. Earlier sentence: {p.sentence.text}\n   Required premise: {p.proposition}"
+                for i, p in enumerate(premises, 1)
+            ]
             messages = [dict(m) for m in messages]
             messages[0]["content"] += "\n\n" + REPAIR_INSTRUCTION
             messages[1]["content"] += "\n\nEARLIER MISSING PREMISES:\n" + "\n".join(options)
@@ -352,13 +355,17 @@ class OpenAIExtractor:
                 if (
                     type(number) is int
                     and 1 <= number <= len(context.prior_premises)
+                    and item.get("same_participants") is True
+                    and item.get("same_relation") is True
                     and isinstance(evidence, str)
                     and evidence.strip()
                     and evidence in sentence.text
                 ):
-                    earlier, premise = context.prior_premises[number - 1]
+                    p = context.prior_premises[number - 1]
                     repairs.append(
-                        PremiseRepair(earlier=earlier, premise=premise, evidence=evidence)
+                        PremiseRepair(
+                            earlier=p.sentence.id, premise=p.proposition, evidence=evidence
+                        )
                     )
             extraction.repairs = repairs
         return extraction

@@ -7,7 +7,7 @@ from bisect import bisect_left
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
-from brainlint.backends import Decider, ExtractionContext, Extractor
+from brainlint.backends import Decider, EarlierPremise, ExtractionContext, Extractor
 from brainlint.canonical import match_key
 from brainlint.config import MemoryParameters, load_defaults
 from brainlint.diagnostics import LineIndex
@@ -151,13 +151,19 @@ class _TextState:
     questions: dict[str, OpenQuestion] = field(default_factory=dict)
     claims: list[str] = field(default_factory=list)
 
-    prior_premises: list[tuple[str, str]] = field(default_factory=list)
+    prior_premises: list[EarlierPremise] = field(default_factory=list)
 
     def advance(self, sentence: Sentence, extraction: Extraction) -> None:
         repaired = {(r.earlier, r.premise) for r in extraction.repairs or ()}
-        self.prior_premises = [p for p in self.prior_premises if p not in repaired]
+        asserted = {c.strip(" .").casefold() for c in extraction.claims}
+        self.prior_premises = [
+            p
+            for p in self.prior_premises
+            if (p.sentence.id, p.proposition) not in repaired
+            and p.proposition.strip(" .").casefold() not in asserted
+        ]
         self.prior_premises.extend(
-            (sentence.id, p.proposition)
+            EarlierPremise(sentence, p.proposition)
             for p in extraction.prerequisites
             if not p.stated_in_text and p.proposition
         )

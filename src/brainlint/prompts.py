@@ -95,7 +95,7 @@ for _field in ("target", "given"):
     _premise["required"].append(_field)
     _premise["properties"][_field] = {"type": "string"}
 
-REPAIR_VERSION = "extract-v3-repair-1"
+REPAIR_VERSION = "extract-v3-repair-2"
 REPAIR_SCHEMA = deepcopy(SCHEMA)
 REPAIR_SCHEMA["required"].append("repairs")
 REPAIR_SCHEMA["properties"]["repairs"] = {
@@ -103,17 +103,24 @@ REPAIR_SCHEMA["properties"]["repairs"] = {
     "items": {
         "type": "object",
         "additionalProperties": False,
-        "required": ["number", "evidence"],
-        "properties": {"number": {"type": "integer"}, "evidence": {"type": "string"}},
+        "required": ["number", "same_participants", "same_relation", "evidence"],
+        "properties": {
+            "number": {"type": "integer"},
+            "same_participants": {"type": "boolean"},
+            "same_relation": {"type": "boolean"},
+            "evidence": {"type": "string"},
+        },
     },
 }
 REPAIR_INSTRUCTION = (
-    "For each numbered earlier missing premise, decide whether the CURRENT sentence "
-    "actually asserts that relation, including by paraphrase. Check participants, direction, "
-    "owner, scope, conditions and negation. Reversed roles, an unrelated participant or shared "
-    "topic alone cannot repair it. For each established premise return its number and an exact "
-    "current-sentence quote establishing the relation. Otherwise return an empty repairs list. "
-    "Preserve any distinct prerequisite the current sentence itself needs."
+    "Assess EVERY numbered earlier premise against the current sentence; return one record per "
+    "number. The earlier sentence is context, never evidence for itself. Check that all relevant "
+    "participants refer to the same objects. Decide if the current sentence, in context, conveys "
+    "the whole required relationship with the same direction, roles, conditions and polarity. "
+    "Allow paraphrase, inflection and unambiguous ellipsis. A related topic, a hypothetical, "
+    "a reversed relation or another owner is insufficient. If both checks pass, quote the exact "
+    "continuous current text establishing the relationship; include all necessary clauses. "
+    "Otherwise leave evidence empty. Extract any separate missing premise of this step as usual."
 )
 
 INFERENCE = {
