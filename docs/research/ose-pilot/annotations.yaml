@@ -1,0 +1,131 @@
+# Research annotations on six complete stories. Keys underneath terms are concept IDs.
+# The first spelling is the label. Other spellings are alternate observed surfaces.
+WNL Planet:
+  terms:
+    warming: [global warming, climate change]
+    emission: [emissions, carbon emissions]
+    greenhouse: [greenhouse gases]
+    ice_sheet: [ice sheet, ice sheets]
+    uncertainty: [uncertainty, estimates]
+    feedback: [cloud changes]
+    sensitivity: [sensitivity]
+    baseline: [pre-industrial levels, pre-industrial age]
+    climate_model: [climate models]
+    hiatus: [hiatus, pause]
+    oscillation: [El Niño]
+  familiar: [warming, uncertainty]
+  adv:
+    definitions: {11: [sensitivity], 14: [climate_model]}
+    bridges: {20: [oscillation, "A change in ocean conditions can affect measured air temperature."]}
+    repeat: {}
+  ele:
+    definitions: {18: [climate_model]}
+    bridges: {25: [oscillation, "A change in ocean conditions can affect measured air temperature."]}
+    repeat: {14: 1}
+WNL Morocco:
+  terms:
+    hydro: [hydro]
+    renewable: [renewables, renewable energy]
+    concentrated: [concentrated solar power]
+    photovoltaic: [photovoltaic panels, solar panels]
+    capacity: [mega-watts, 160MW]
+    fossil: [fossil fuels]
+    fluid: [heat transfer solution, HTF]
+    turbine: [turbines]
+    storage: [store heat energy, store energy]
+    grid: [interconnectors, interconnections, transportation lines]
+    desalination: [desalination, remove salt from sea water]
+    subsidy: [subsidies, subsidize]
+  familiar: [fossil]
+  adv:
+    definitions: {23: [turbine], 24: [fluid, storage], 36: [grid]}
+    bridges: {6: [storage, "Stored heat can drive the plant after sunlight is gone."]}
+    repeat: {}
+  ele:
+    definitions: {21: [grid], 27: [desalination]}
+    bridges: {7: [storage, "Stored heat can drive the plant after sunlight is gone."]}
+    repeat: {}
+WNL Goodbye fish and chips:
+  terms:
+    survey: [National Food Survey, survey]
+    consumption: [consumption]
+    open_data: [open data, opening up this data]
+    calories: [low-calorie]
+    skim: [skimmed milk]
+    processed: [processed]
+    portions: [five-a-day recommendation]
+    questionnaire: [questionnaire]
+  familiar: [survey, consumption]
+  adv:
+    definitions: {}
+    bridges: {}
+    repeat: {}
+  ele:
+    definitions: {}
+    bridges: {4: [portion_mass, "Converting tea mass to cups requires the amount brewed per cup."]}
+    repeat: {}
+Hillsborough:
+  terms:
+    inquiry: [inquiry]
+    inquest: [inquest]
+    coroner: [coroner]
+    attorney: [Attorney General]
+    verdict: [verdict]
+    quash: [quashed]
+    prosecution: [prosecutions]
+    police_federation: [police federation]
+    certification: [safety certificate]
+    propaganda: [propaganda]
+    chief: [Chief Constable]
+  familiar: [verdict, inquiry]
+  adv:
+    definitions: {}
+    bridges: {31: [quash, "Overturning the prior finding allows another inquiry into the deaths."]}
+    repeat: {22: 19}
+  ele:
+    definitions: {}
+    bridges: {35: [quash, "The earlier legal finding may be reopened."]}
+    repeat: {23: 20}
+False memory:
+  terms:
+    memory: [false memory, false memories]
+    witness: [eyewitness testimony, eyewitness statements]
+    dna: [DNA]
+    neuron: [neurons, brain cells, neuronal]
+    trace: [engrams, memory engrams, memory traces]
+    opto: [optogenetics]
+    hippocampus: [hippocampus]
+    light_protein: [channelrhodopsin]
+    fear_response: [fear response]
+    reconstruct: [reconstructive process]
+  familiar: [witness, dna]
+  adv:
+    definitions: {1: [memory], 6: [trace], 8: [opto], 9: [hippocampus], 10: [light_protein], 18: [fear_response], 31: [reconstruct]}
+    bridges: {}
+    repeat: {24: 23, 25: 7}
+  ele:
+    definitions: {2: [memory]}
+    bridges: {11: [opto, "Targeted light can reactivate cells associated with a particular memory."]}
+    repeat: {19: 18}
+WNL Switched Babies:
+  terms:
+    parent: [biological child, biological daughters, biological father]
+    order: [court order]
+    maintenance: [maintenance]
+    dna: [DNA test]
+    custody: [custody]
+    counsel: [joint counselling, counselling]
+    pro_bono: [pro bono]
+    best_interests: [best interests of the children, best for the children]
+    custom: [customary law]
+    damages: [damages, compensation]
+    assessment: [clinical assessments]
+  familiar: [parent, dna, counsel]
+  adv:
+    definitions: {22: [best_interests]}
+    bridges: {}
+    repeat: {20: 2, 25: 3}
+  ele:
+    definitions: {}
+    bridges: {}
+    repeat: {16: 3, 17: 2}
