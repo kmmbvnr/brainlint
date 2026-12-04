@@ -15,10 +15,10 @@ personas: []
 
 llm:
   backend: openai           # openai | replay (recorded responses, offline)
-  # Extraction model (#5). A pinned snapshot keeps cached and recorded responses reproducible.
-  # gpt-5.4-mini: the newest small model listed by /v1/models on 2026-12-04; #2 may change it.
-  model: gpt-5.4-mini-2026-03-17
-  reasoning_effort: low     # passed to the model; null to omit
+  # Extraction model, Responses API with a strict JSON schema (D24, research #2).
+  model: gpt-6-luna
+  reasoning_effort: none    # reasoning.effort; null to omit
+  store: false              # D24: users' texts are not stored at OpenAI
   api_key_env: OPENAI_API_KEY  # environment variable holding the key; never put a key here (D10)
   max_retries: 3            # SDK retries on rate limits, timeouts and 5xx
   timeout_seconds: 60
@@ -26,6 +26,7 @@ llm:
   # USD per 1M tokens, standard tier, https://developers.openai.com/api/docs/pricing (2026-12-04).
   # Used for the estimated cost in the summary; a dated snapshot uses its base model's price.
   pricing:
+    gpt-6-luna: {input: 0.10, cached_input: 0.01, output: 0.50}   # short context, <=272K input
     gpt-5.4-mini: {input: 0.75, cached_input: 0.075, output: 4.50}
     gpt-5.4-nano: {input: 0.20, cached_input: 0.02, output: 1.25}
     gpt-5-mini: {input: 0.25, cached_input: 0.025, output: 2.00}

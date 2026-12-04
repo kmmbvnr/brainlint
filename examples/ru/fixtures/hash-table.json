@@ -5,32 +5,27 @@
     "backend": "openai",
     "lang": "ru",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
       "text": "Хеш-таблица хранит пары «ключ — значение» и находит значение по ключу почти мгновенно.",
       "extraction": {
-        "role": "definition",
+        "role": "claim",
         "introduced": [
           {
             "concept": "hash_table",
             "surface": "Хеш-таблица",
             "named": true
-          },
-          {
-            "concept": "key_value_pair",
-            "surface": "пары «ключ — значение»",
-            "named": true
           }
         ],
         "used": [
           {
-            "concept": "hash_function",
-            "surface": "ключу",
-            "named": false
+            "concept": "key_value_pair",
+            "surface": "пары «ключ — значение»",
+            "named": true
           }
         ],
         "prerequisites": [],
@@ -48,24 +43,19 @@
         ]
       },
       "raw": {
-        "role": "definition",
+        "role": "claim",
         "introduced": [
           {
             "concept": "hash_table",
             "surface": "Хеш-таблица",
             "named": true
-          },
-          {
-            "concept": "key_value_pair",
-            "surface": "пары «ключ — значение»",
-            "named": true
           }
         ],
         "used": [
           {
-            "concept": "hash_function",
-            "surface": "ключу",
-            "named": false
+            "concept": "key_value_pair",
+            "surface": "пары «ключ — значение»",
+            "named": true
           }
         ],
         "prerequisites": [],
@@ -98,18 +88,23 @@
         "prerequisites": [
           {
             "concept": "hash_table",
-            "proposition": "Речь идет о хеш-таблице.",
-            "stated_in_text": true
+            "proposition": "Хеш-таблица находит значение по ключу почти мгновенно, не перебирая все ключи.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [
           {
             "id": "s2.q1",
-            "text": "Как хеш-таблица не перебирает все ключи?"
+            "text": "Как хеш-таблице удаётся не перебирать все ключи?"
           }
         ],
         "questions_closed": [],
-        "misconceptions": [],
+        "misconceptions": [
+          {
+            "id": "dict_scans_keys",
+            "relation": "addresses"
+          }
+        ],
         "claims": []
       },
       "raw": {
@@ -125,17 +120,22 @@
         "prerequisites": [
           {
             "concept": "hash_table",
-            "proposition": "Речь идет о хеш-таблице.",
-            "stated_in_text": true
+            "proposition": "Хеш-таблица находит значение по ключу почти мгновенно, не перебирая все ключи.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [
           {
-            "text": "Как хеш-таблица не перебирает все ключи?"
+            "text": "Как хеш-таблице удаётся не перебирать все ключи?"
           }
         ],
         "questions_closed": [],
-        "misconceptions": [],
+        "misconceptions": [
+          {
+            "id": "dict_scans_keys",
+            "relation": "addresses"
+          }
+        ],
         "claims": []
       }
     },
@@ -143,61 +143,49 @@
       "text": "Ответ — хеш-функция.",
       "extraction": {
         "role": "claim",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "hash_function",
             "surface": "хеш-функция",
             "named": true
           }
         ],
-        "used": [],
-        "prerequisites": [
-          {
-            "concept": "hash_table",
-            "proposition": "Хеш-таблица должна находить значение по ключу, не перебирая все ключи по порядку.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s2.q1"
         ],
         "misconceptions": [],
         "claims": [
-          "Ответ — хеш-функция."
+          "Ответ на вопрос о том, как хеш-таблица не перебирает все ключи, — хеш-функция."
         ]
       },
       "raw": {
         "role": "claim",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "hash_function",
             "surface": "хеш-функция",
             "named": true
           }
         ],
-        "used": [],
-        "prerequisites": [
-          {
-            "concept": "hash_table",
-            "proposition": "Хеш-таблица должна находить значение по ключу, не перебирая все ключи по порядку.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s2.q1"
         ],
         "misconceptions": [],
         "claims": [
-          "Ответ — хеш-функция."
+          "Ответ на вопрос о том, как хеш-таблица не перебирает все ключи, — хеш-функция."
         ]
       }
     },
     {
       "text": "Хеш-функция превращает ключ в число, т. е. в номер корзины в массиве.",
       "extraction": {
-        "role": "definition",
+        "role": "mechanism",
         "introduced": [
           {
             "concept": "hash_function",
@@ -206,6 +194,11 @@
           }
         ],
         "used": [
+          {
+            "concept": "key_value_pair",
+            "surface": "ключ",
+            "named": false
+          },
           {
             "concept": "bucket",
             "surface": "корзины",
@@ -223,11 +216,11 @@
         "misconceptions": [],
         "claims": [
           "Хеш-функция превращает ключ в число.",
-          "Это число является номером корзины в массиве."
+          "Число, в которое хеш-функция превращает ключ, является номером корзины в массиве."
         ]
       },
       "raw": {
-        "role": "definition",
+        "role": "mechanism",
         "introduced": [
           {
             "concept": "hash_function",
@@ -236,6 +229,11 @@
           }
         ],
         "used": [
+          {
+            "concept": "key_value_pair",
+            "surface": "ключ",
+            "named": true
+          },
           {
             "concept": "bucket",
             "surface": "корзины",
@@ -253,7 +251,7 @@
         "misconceptions": [],
         "claims": [
           "Хеш-функция превращает ключ в число.",
-          "Это число является номером корзины в массиве."
+          "Число, в которое хеш-функция превращает ключ, является номером корзины в массиве."
         ]
       }
     },
@@ -269,26 +267,31 @@
             "named": true
           },
           {
-            "concept": "bucket",
-            "surface": "корзину",
-            "named": true
-          },
-          {
             "concept": "key_value_pair",
             "surface": "пару",
             "named": false
           },
           {
-            "concept": "hash_function",
-            "surface": "этим номером",
-            "named": false
+            "concept": "bucket",
+            "surface": "корзину",
+            "named": true
+          },
+          {
+            "concept": "array",
+            "surface": "массиве",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "hash_function",
-            "proposition": "Хеш-функция превращает ключ в число, и это число используется как номер корзины.",
+            "proposition": "Хеш-функция превращает ключ в номер корзины в массиве.",
             "stated_in_text": true
+          },
+          {
+            "concept": "bucket",
+            "proposition": "Номер корзины указывает на корзину, куда помещают пару и где затем её ищут.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -296,12 +299,12 @@
         "misconceptions": [
           {
             "id": "dict_scans_keys",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
-          "Хеш-таблица кладёт пару в корзину с этим номером.",
-          "Хеш-таблица потом ищет пару в этой же корзине."
+          "Хеш-таблица кладёт пару «ключ — значение» в корзину с номером, полученным для ключа.",
+          "Хеш-таблица затем ищет пару в той же корзине."
         ]
       },
       "raw": {
@@ -311,29 +314,34 @@
           {
             "concept": "hash_table",
             "surface": "Таблица",
-            "named": false
-          },
-          {
-            "concept": "bucket",
-            "surface": "корзину",
-            "named": false
+            "named": true
           },
           {
             "concept": "key_value_pair",
             "surface": "пару",
-            "named": false
+            "named": true
           },
           {
-            "concept": "hash_function",
-            "surface": "этим номером",
-            "named": false
+            "concept": "bucket",
+            "surface": "корзину",
+            "named": true
+          },
+          {
+            "concept": "array",
+            "surface": "массиве",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "hash_function",
-            "proposition": "Хеш-функция превращает ключ в число, и это число используется как номер корзины.",
+            "proposition": "Хеш-функция превращает ключ в номер корзины в массиве.",
             "stated_in_text": true
+          },
+          {
+            "concept": "bucket",
+            "proposition": "Номер корзины указывает на корзину, куда помещают пару и где затем её ищут.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -341,12 +349,12 @@
         "misconceptions": [
           {
             "id": "dict_scans_keys",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
-          "Хеш-таблица кладёт пару в корзину с этим номером.",
-          "Хеш-таблица потом ищет пару в этой же корзине."
+          "Хеш-таблица кладёт пару «ключ — значение» в корзину с номером, полученным для ключа.",
+          "Хеш-таблица затем ищет пару в той же корзине."
         ]
       }
     },
@@ -354,14 +362,13 @@
       "text": "Иногда два ключа попадают в одну корзину.",
       "extraction": {
         "role": "claim",
-        "introduced": [
-          {
-            "concept": "collision",
-            "surface": "два ключа попадают в одну корзину",
-            "named": false
-          }
-        ],
+        "introduced": [],
         "used": [
+          {
+            "concept": "key_value_pair",
+            "surface": "ключа",
+            "named": false
+          },
           {
             "concept": "bucket",
             "surface": "корзину",
@@ -370,56 +377,45 @@
         ],
         "prerequisites": [
           {
-            "concept": "hash_function",
-            "proposition": "Хеш-функция может дать одинаковый номер корзины для разных ключей.",
-            "stated_in_text": false
+            "concept": "hash_table",
+            "proposition": "Хеш-таблица помещает пары «ключ — значение» в корзины на основе ключей.",
+            "stated_in_text": true
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "dict_scans_keys",
-            "relation": "addresses"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
-          "Иногда два ключа попадают в одну корзину."
+          "Иногда два разных ключа попадают в одну корзину."
         ]
       },
       "raw": {
         "role": "claim",
-        "introduced": [
-          {
-            "concept": "collision",
-            "surface": "два ключа попадают в одну корзину",
-            "named": false
-          }
-        ],
+        "introduced": [],
         "used": [
+          {
+            "concept": "key_value_pair",
+            "surface": "ключа",
+            "named": true
+          },
           {
             "concept": "bucket",
             "surface": "корзину",
-            "named": false
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "hash_function",
-            "proposition": "Хеш-функция может дать одинаковый номер корзины для разных ключей.",
-            "stated_in_text": false
+            "concept": "hash_table",
+            "proposition": "Хеш-таблица помещает пары «ключ — значение» в корзины на основе ключей.",
+            "stated_in_text": true
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "dict_scans_keys",
-            "relation": "addresses"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
-          "Иногда два ключа попадают в одну корзину."
+          "Иногда два разных ключа попадают в одну корзину."
         ]
       }
     },
@@ -434,24 +430,30 @@
             "named": true
           }
         ],
-        "used": [],
-        "prerequisites": [
+        "used": [
+          {
+            "concept": "hash_table",
+            "surface": "Это",
+            "named": false
+          },
           {
             "concept": "bucket",
-            "proposition": "Два ключа попадают в одну корзину.",
+            "surface": "корзину",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "collision",
+            "proposition": "Два разных ключа попадают в одну корзину.",
             "stated_in_text": true
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "dict_scans_keys",
-            "relation": "contradicts"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
-          "Это называется коллизией."
+          "Ситуация, когда два разных ключа попадают в одну корзину, называется коллизией."
         ]
       },
       "raw": {
@@ -463,12 +465,219 @@
             "named": true
           }
         ],
-        "used": [],
+        "used": [
+          {
+            "concept": "hash_table",
+            "surface": "Это",
+            "named": false
+          },
+          {
+            "concept": "bucket",
+            "surface": "корзину",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "collision",
+            "proposition": "Два разных ключа попадают в одну корзину.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Ситуация, когда два разных ключа попадают в одну корзину, называется коллизией."
+        ]
+      }
+    },
+    {
+      "text": "Представьте гардероб: номерок сразу говорит, на каком крючке висит пальто.",
+      "extraction": {
+        "role": "analogy",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "hash_table",
+            "surface": "Представьте гардероб",
+            "named": false
+          },
+          {
+            "concept": "bucket",
+            "surface": "крючке",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Номерок сразу указывает, на каком крючке висит пальто."
+        ]
+      },
+      "raw": {
+        "role": "analogy",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "hash_table",
+            "surface": "Представьте гардероб",
+            "named": false
+          },
+          {
+            "concept": "bucket",
+            "surface": "крючке",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Номерок сразу указывает, на каком крючке висит пальто."
+        ]
+      }
+    },
+    {
+      "text": "Когда корзины заполняются, таблица увеличивает массив, напр. вдвое, и раскладывает пары заново.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "resizing",
+            "surface": "таблица увеличивает массив, напр. вдвое, и раскладывает пары заново",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "bucket",
+            "surface": "корзины",
+            "named": true
+          },
+          {
+            "concept": "hash_table",
+            "surface": "таблица",
+            "named": true
+          },
+          {
+            "concept": "array",
+            "surface": "массив",
+            "named": true
+          },
+          {
+            "concept": "key_value_pair",
+            "surface": "пары",
+            "named": false
+          }
+        ],
         "prerequisites": [
           {
             "concept": "bucket",
-            "proposition": "Два ключа попадают в одну корзину.",
+            "proposition": "Корзины заполняются.",
             "stated_in_text": true
+          },
+          {
+            "concept": "hash_table",
+            "proposition": "Хеш-таблица хранит пары «ключ — значение».",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Когда корзины заполняются, таблица увеличивает массив, например, вдвое.",
+          "После увеличения массива таблица раскладывает пары заново."
+        ]
+      },
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "resizing",
+            "surface": "таблица увеличивает массив, напр. вдвое, и раскладывает пары заново",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "bucket",
+            "surface": "корзины",
+            "named": true
+          },
+          {
+            "concept": "hash_table",
+            "surface": "таблица",
+            "named": true
+          },
+          {
+            "concept": "array",
+            "surface": "массив",
+            "named": true
+          },
+          {
+            "concept": "key_value_pair",
+            "surface": "пары",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "bucket",
+            "proposition": "Корзины заполняются.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "hash_table",
+            "proposition": "Хеш-таблица хранит пары «ключ — значение».",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Когда корзины заполняются, таблица увеличивает массив, например, вдвое.",
+          "После увеличения массива таблица раскладывает пары заново."
+        ]
+      }
+    },
+    {
+      "text": "Итак, хеш-функция, корзины, разрешение коллизий и т. д. дают быстрый поиск.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "hash_function",
+            "surface": "хеш-функция",
+            "named": true
+          },
+          {
+            "concept": "bucket",
+            "surface": "корзины",
+            "named": true
+          },
+          {
+            "concept": "collision",
+            "surface": "коллизий",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "hash_table",
+            "proposition": "Хеш-таблица использует хеш-функцию и корзины, а при совпадении корзин разрешает коллизии.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "hash_table",
+            "proposition": "Эти механизмы обеспечивают быстрый поиск в хеш-таблице.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -480,176 +689,11 @@
           }
         ],
         "claims": [
-          "Это называется коллизией."
-        ]
-      }
-    },
-    {
-      "text": "Представьте гардероб: номерок сразу говорит, на каком крючке висит пальто.",
-      "extraction": {
-        "role": "analogy",
-        "introduced": [],
-        "used": [],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [],
-        "claims": [
-          "Номерок сразу говорит, на каком крючке висит пальто."
-        ]
-      },
-      "raw": {
-        "role": "analogy",
-        "introduced": [],
-        "used": [],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [],
-        "claims": [
-          "Номерок сразу говорит, на каком крючке висит пальто."
-        ]
-      }
-    },
-    {
-      "text": "Когда корзины заполняются, таблица увеличивает массив, напр. вдвое, и раскладывает пары заново.",
-      "extraction": {
-        "role": "mechanism",
-        "introduced": [
-          {
-            "concept": "resizing",
-            "surface": "увеличивает массив, напр. вдвое, и раскладывает пары заново",
-            "named": false
-          }
-        ],
-        "used": [
-          {
-            "concept": "bucket",
-            "surface": "корзины",
-            "named": true
-          },
-          {
-            "concept": "hash_table",
-            "surface": "таблица",
-            "named": true
-          },
-          {
-            "concept": "array",
-            "surface": "массив",
-            "named": true
-          },
-          {
-            "concept": "key_value_pair",
-            "surface": "пары",
-            "named": false
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "bucket",
-            "proposition": "корзины могут заполняться",
-            "stated_in_text": true
-          }
-        ],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "dict_scans_keys",
-            "relation": "addresses"
-          }
-        ],
-        "claims": [
-          "Когда корзины заполняются, таблица увеличивает массив.",
-          "Таблица может увеличить массив, например вдвое.",
-          "Таблица раскладывает пары заново."
-        ]
-      },
-      "raw": {
-        "role": "mechanism",
-        "introduced": [
-          {
-            "concept": "resizing",
-            "surface": "увеличивает массив, напр. вдвое, и раскладывает пары заново",
-            "named": false
-          }
-        ],
-        "used": [
-          {
-            "concept": "bucket",
-            "surface": "корзины",
-            "named": false
-          },
-          {
-            "concept": "hash_table",
-            "surface": "таблица",
-            "named": false
-          },
-          {
-            "concept": "array",
-            "surface": "массив",
-            "named": false
-          },
-          {
-            "concept": "key_value_pair",
-            "surface": "пары",
-            "named": false
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "bucket",
-            "proposition": "корзины могут заполняться",
-            "stated_in_text": true
-          }
-        ],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "dict_scans_keys",
-            "relation": "addresses"
-          }
-        ],
-        "claims": [
-          "Когда корзины заполняются, таблица увеличивает массив.",
-          "Таблица может увеличить массив, например вдвое.",
-          "Таблица раскладывает пары заново."
-        ]
-      }
-    },
-    {
-      "text": "Итак, хеш-функция, корзины, разрешение коллизий и т. д. дают быстрый поиск.",
-      "extraction": {
-        "role": "recap",
-        "introduced": [],
-        "used": [
-          {
-            "concept": "hash_function",
-            "surface": "хеш-функция",
-            "named": true
-          },
-          {
-            "concept": "bucket",
-            "surface": "корзины",
-            "named": true
-          },
-          {
-            "concept": "collision",
-            "surface": "коллизий",
-            "named": true
-          }
-        ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [],
-        "claims": [
           "Хеш-функция, корзины и разрешение коллизий дают быстрый поиск."
         ]
       },
       "raw": {
-        "role": "recap",
+        "role": "claim",
         "introduced": [],
         "used": [
           {
@@ -668,10 +712,26 @@
             "named": true
           }
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          {
+            "concept": "hash_table",
+            "proposition": "Хеш-таблица использует хеш-функцию и корзины, а при совпадении корзин разрешает коллизии.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "hash_table",
+            "proposition": "Эти механизмы обеспечивают быстрый поиск в хеш-таблице.",
+            "stated_in_text": false
+          }
+        ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [],
+        "misconceptions": [
+          {
+            "id": "dict_scans_keys",
+            "relation": "contradicts"
+          }
+        ],
         "claims": [
           "Хеш-функция, корзины и разрешение коллизий дают быстрый поиск."
         ]

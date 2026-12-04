@@ -5,9 +5,9 @@
     "backend": "openai",
     "lang": "en",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
@@ -23,23 +23,29 @@
         ],
         "used": [
           {
-            "concept": "new:client",
-            "surface": "the client",
+            "concept": "new:payment_request",
+            "surface": "payment request",
             "named": true
           },
           {
-            "concept": "new:payment_request",
-            "surface": "a payment request",
+            "concept": "new:client",
+            "surface": "the client",
             "named": true
           }
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          {
+            "concept": "new:payment_request",
+            "proposition": "A payment request is sent by a client.",
+            "stated_in_text": true
+          }
+        ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "The client generates an idempotency key before sending a payment request.",
-          "An idempotency key is a random ID that names one attempt to pay."
+          "Before sending a payment request, the client generates an idempotency key.",
+          "An idempotency key is a random ID that names this one attempt to pay."
         ]
       },
       "raw": {
@@ -53,23 +59,29 @@
         ],
         "used": [
           {
-            "concept": "new:client",
-            "surface": "the client",
-            "named": false
+            "concept": "new:payment_request",
+            "surface": "payment request",
+            "named": true
           },
           {
-            "concept": "new:payment_request",
-            "surface": "a payment request",
-            "named": false
+            "concept": "new:client",
+            "surface": "the client",
+            "named": true
           }
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          {
+            "concept": "new:payment_request",
+            "proposition": "A payment request is sent by a client.",
+            "stated_in_text": true
+          }
+        ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "The client generates an idempotency key before sending a payment request.",
-          "An idempotency key is a random ID that names one attempt to pay."
+          "Before sending a payment request, the client generates an idempotency key.",
+          "An idempotency key is a random ID that names this one attempt to pay."
         ]
       }
     },
@@ -77,7 +89,13 @@
       "text": "The client then sends the request with a timeout of ten seconds.",
       "extraction": {
         "role": "instruction",
-        "introduced": [],
+        "introduced": [
+          {
+            "concept": "timeout",
+            "surface": "timeout",
+            "named": true
+          }
+        ],
         "used": [
           {
             "concept": "new:client",
@@ -88,11 +106,6 @@
             "concept": "new:payment_request",
             "surface": "the request",
             "named": false
-          },
-          {
-            "concept": "timeout",
-            "surface": "timeout",
-            "named": true
           }
         ],
         "prerequisites": [],
@@ -105,7 +118,13 @@
       },
       "raw": {
         "role": "instruction",
-        "introduced": [],
+        "introduced": [
+          {
+            "concept": "timeout",
+            "surface": "timeout",
+            "named": true
+          }
+        ],
         "used": [
           {
             "concept": "new:client",
@@ -116,11 +135,6 @@
             "concept": "new:payment_request",
             "surface": "the request",
             "named": false
-          },
-          {
-            "concept": "timeout",
-            "surface": "timeout",
-            "named": true
           }
         ],
         "prerequisites": [],
@@ -135,16 +149,17 @@
     {
       "text": "Networks fail in two different ways here.",
       "extraction": {
-        "role": "transition",
+        "role": "claim",
         "introduced": [],
-        "used": [],
-        "prerequisites": [],
-        "questions_opened": [
+        "used": [
           {
-            "id": "s3.q1",
-            "text": "What are the two ways?"
+            "concept": "new:client",
+            "surface": "here",
+            "named": false
           }
         ],
+        "prerequisites": [],
+        "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
@@ -152,15 +167,17 @@
         ]
       },
       "raw": {
-        "role": "transition",
+        "role": "claim",
         "introduced": [],
-        "used": [],
-        "prerequisites": [],
-        "questions_opened": [
+        "used": [
           {
-            "text": "What are the two ways?"
+            "concept": "new:client",
+            "surface": "here",
+            "named": false
           }
         ],
+        "prerequisites": [],
+        "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
@@ -172,68 +189,70 @@
       "text": "Sometimes the request never reaches the server, and nothing happens.",
       "extraction": {
         "role": "claim",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
-            "concept": "new:server",
+            "concept": "new:payment_request",
+            "surface": "the request",
+            "named": false
+          },
+          {
+            "concept": "new:client",
             "surface": "the server",
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "new:payment_request",
-            "surface": "The request",
-            "named": false
-          }
-        ],
         "prerequisites": [
           {
-            "concept": "new:payment_request",
-            "proposition": "The client sends a payment request.",
-            "stated_in_text": true
+            "concept": "timeout",
+            "proposition": "A timeout can occur even when the request never reaches the server.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [
-          "s3.q1"
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "timeout_means_nothing_happened",
+            "relation": "contradicts"
+          }
         ],
-        "misconceptions": [],
         "claims": [
-          "Sometimes the payment request never reaches the server.",
-          "Nothing happens when the payment request never reaches the server."
+          "Sometimes the payment request never reaches the server, and nothing happens."
         ]
       },
       "raw": {
         "role": "claim",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
-            "concept": "new:server",
+            "concept": "new:payment_request",
+            "surface": "the request",
+            "named": false
+          },
+          {
+            "concept": "new:client",
             "surface": "the server",
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "new:payment_request",
-            "surface": "The request",
-            "named": false
-          }
-        ],
         "prerequisites": [
           {
-            "concept": "new:payment_request",
-            "proposition": "The client sends a payment request.",
-            "stated_in_text": true
+            "concept": "timeout",
+            "proposition": "A timeout can occur even when the request never reaches the server.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [
-          "s3.q1"
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "timeout_means_nothing_happened",
+            "relation": "contradicts"
+          }
         ],
-        "misconceptions": [],
         "claims": [
-          "Sometimes the payment request never reaches the server.",
-          "Nothing happens when the payment request never reaches the server."
+          "Sometimes the payment request never reaches the server, and nothing happens."
         ]
       }
     },
@@ -244,13 +263,18 @@
         "introduced": [
           {
             "concept": "lost_response",
-            "surface": "the response is lost on the way back",
+            "surface": "the server charges the card, but the response is lost on the way back",
             "named": false
           }
         ],
         "used": [
           {
-            "concept": "new:server",
+            "concept": "new:payment_request",
+            "surface": "the response",
+            "named": false
+          },
+          {
+            "concept": "new:client",
             "surface": "the server",
             "named": true
           }
@@ -258,13 +282,13 @@
         "prerequisites": [
           {
             "concept": "new:payment_request",
-            "proposition": "A request has been sent to the server.",
+            "proposition": "A request is sent to the server and can receive a response.",
             "stated_in_text": true
           },
           {
-            "concept": "lost_response",
-            "proposition": "The server can charge the card even when the response does not make it back to the client.",
-            "stated_in_text": true
+            "concept": "new:client",
+            "proposition": "The server can charge the card.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -276,8 +300,7 @@
           }
         ],
         "claims": [
-          "Sometimes the server charges the card.",
-          "The response is lost on the way back."
+          "Sometimes the server charges the card, but the response is lost on the way back."
         ]
       },
       "raw": {
@@ -285,13 +308,18 @@
         "introduced": [
           {
             "concept": "lost_response",
-            "surface": "the response is lost on the way back",
+            "surface": "the server charges the card, but the response is lost on the way back",
             "named": false
           }
         ],
         "used": [
           {
-            "concept": "new:server",
+            "concept": "new:payment_request",
+            "surface": "the response",
+            "named": false
+          },
+          {
+            "concept": "new:client",
             "surface": "the server",
             "named": true
           }
@@ -299,13 +327,13 @@
         "prerequisites": [
           {
             "concept": "new:payment_request",
-            "proposition": "A request has been sent to the server.",
+            "proposition": "A request is sent to the server and can receive a response.",
             "stated_in_text": true
           },
           {
-            "concept": "lost_response",
-            "proposition": "The server can charge the card even when the response does not make it back to the client.",
-            "stated_in_text": true
+            "concept": "new:client",
+            "proposition": "The server can charge the card.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -317,37 +345,36 @@
           }
         ],
         "claims": [
-          "Sometimes the server charges the card.",
-          "The response is lost on the way back."
+          "Sometimes the server charges the card, but the response is lost on the way back."
         ]
       }
     },
     {
       "text": "From the client's side, both look the same: a timeout.",
       "extraction": {
-        "role": "mechanism",
+        "role": "claim",
         "introduced": [],
         "used": [
           {
             "concept": "new:client",
-            "surface": "From the client's side",
+            "surface": "client's",
             "named": true
           },
           {
             "concept": "timeout",
-            "surface": "a timeout",
+            "surface": "timeout",
             "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "new:client",
-            "proposition": "The client can observe that a payment request has timed out.",
+            "concept": "new:payment_request",
+            "proposition": "The payment request may fail to reach the server, or the server may charge the card while the response is lost.",
             "stated_in_text": true
           },
           {
-            "concept": "lost_response",
-            "proposition": "A payment request can succeed on the server while the response is lost on the way back.",
+            "concept": "timeout",
+            "proposition": "A timeout does not reveal which of the two network failures occurred.",
             "stated_in_text": true
           }
         ],
@@ -360,34 +387,33 @@
           }
         ],
         "claims": [
-          "From the client's side, the two failure modes look the same.",
-          "From the client's side, both failure modes appear as a timeout."
+          "From the client's perspective, both kinds of network failure look the same: a timeout."
         ]
       },
       "raw": {
-        "role": "mechanism",
+        "role": "claim",
         "introduced": [],
         "used": [
           {
             "concept": "new:client",
-            "surface": "From the client's side",
+            "surface": "client's",
             "named": true
           },
           {
             "concept": "timeout",
-            "surface": "a timeout",
+            "surface": "timeout",
             "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "new:client",
-            "proposition": "The client can observe that a payment request has timed out.",
+            "concept": "new:payment_request",
+            "proposition": "The payment request may fail to reach the server, or the server may charge the card while the response is lost.",
             "stated_in_text": true
           },
           {
-            "concept": "lost_response",
-            "proposition": "A payment request can succeed on the server while the response is lost on the way back.",
+            "concept": "timeout",
+            "proposition": "A timeout does not reveal which of the two network failures occurred.",
             "stated_in_text": true
           }
         ],
@@ -400,60 +426,101 @@
           }
         ],
         "claims": [
-          "From the client's side, the two failure modes look the same.",
-          "From the client's side, both failure modes appear as a timeout."
+          "From the client's perspective, both kinds of network failure look the same: a timeout."
         ]
       }
     },
     {
       "text": "A good client waits before retrying, and doubles the wait after each failure.",
       "extraction": {
-        "role": "mechanism",
+        "role": "instruction",
         "introduced": [
           {
             "concept": "exponential_backoff",
-            "surface": "waits before retrying, and doubles the wait after each failure",
+            "surface": "doubles the wait after each failure",
             "named": true
           }
         ],
         "used": [
           {
             "concept": "new:client",
-            "surface": "A good client",
+            "surface": "client",
             "named": true
+          },
+          {
+            "concept": "timeout",
+            "surface": "failure",
+            "named": false
           }
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          {
+            "concept": "new:client",
+            "proposition": "The client can retry a payment request after a failure.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "timeout",
+            "proposition": "A timeout can occur even when the server has charged the card.",
+            "stated_in_text": true
+          }
+        ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [],
+        "misconceptions": [
+          {
+            "id": "timeout_means_nothing_happened",
+            "relation": "contradicts"
+          }
+        ],
         "claims": [
-          "The client waits before retrying.",
+          "A good client waits before retrying.",
           "The client doubles the wait after each failure."
         ]
       },
       "raw": {
-        "role": "mechanism",
+        "role": "instruction",
         "introduced": [
           {
-            "concept": "new:exponential_backoff",
-            "surface": "waits before retrying, and doubles the wait after each failure",
-            "named": false
+            "concept": "exponential_backoff",
+            "surface": "doubles the wait after each failure",
+            "named": true
           }
         ],
         "used": [
           {
             "concept": "new:client",
-            "surface": "A good client",
+            "surface": "client",
+            "named": true
+          },
+          {
+            "concept": "timeout",
+            "surface": "failure",
             "named": false
           }
         ],
-        "prerequisites": [],
+        "prerequisites": [
+          {
+            "concept": "new:client",
+            "proposition": "The client can retry a payment request after a failure.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "timeout",
+            "proposition": "A timeout can occur even when the server has charged the card.",
+            "stated_in_text": true
+          }
+        ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [],
+        "misconceptions": [
+          {
+            "id": "timeout_means_nothing_happened",
+            "relation": "contradicts"
+          }
+        ],
         "claims": [
-          "The client waits before retrying.",
+          "A good client waits before retrying.",
           "The client doubles the wait after each failure."
         ]
       }
@@ -472,14 +539,24 @@
         "used": [
           {
             "concept": "new:client",
-            "surface": "It",
+            "surface": "clients",
+            "named": true
+          },
+          {
+            "concept": "exponential_backoff",
+            "surface": "the wait",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "exponential_backoff",
-            "proposition": "The client waits before retrying and doubles the wait after each failure.",
+            "concept": "new:client",
+            "proposition": "Many clients may retry after a failure.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:client",
+            "proposition": "If clients retry at the same moment, their retries can synchronize.",
             "stated_in_text": true
           }
         ],
@@ -487,8 +564,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "It adds a little randomness to the wait.",
-          "Thousands of clients do not retry at the same moment."
+          "The client adds randomness to the wait so that thousands of clients do not retry at the same moment."
         ]
       },
       "raw": {
@@ -497,25 +573,30 @@
           {
             "concept": "jitter",
             "surface": "a little randomness to the wait",
-            "named": true
+            "named": false
           }
         ],
         "used": [
           {
             "concept": "new:client",
-            "surface": "It",
-            "named": false
+            "surface": "clients",
+            "named": true
           },
           {
-            "concept": "new:client",
-            "surface": "thousands of clients",
+            "concept": "exponential_backoff",
+            "surface": "the wait",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "exponential_backoff",
-            "proposition": "The client waits before retrying and doubles the wait after each failure.",
+            "concept": "new:client",
+            "proposition": "Many clients may retry after a failure.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:client",
+            "proposition": "If clients retry at the same moment, their retries can synchronize.",
             "stated_in_text": true
           }
         ],
@@ -523,8 +604,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "It adds a little randomness to the wait.",
-          "Thousands of clients do not retry at the same moment."
+          "The client adds randomness to the wait so that thousands of clients do not retry at the same moment."
         ]
       }
     },
@@ -534,6 +614,11 @@
         "role": "mechanism",
         "introduced": [
           {
+            "concept": "idempotency_key",
+            "surface": "the same key",
+            "named": false
+          },
+          {
             "concept": "duplicate_charge",
             "surface": "charging the card twice",
             "named": false
@@ -541,20 +626,25 @@
         ],
         "used": [
           {
-            "concept": "new:server",
-            "surface": "the server",
-            "named": true
+            "concept": "new:payment_request",
+            "surface": "the retry",
+            "named": false
           },
           {
-            "concept": "idempotency_key",
-            "surface": "the same key",
-            "named": false
+            "concept": "new:client",
+            "surface": "the server",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "idempotency_key",
-            "proposition": "The retry uses the same idempotency key as the original payment attempt.",
+            "proposition": "A retry uses the same idempotency key as the original payment request.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "idempotency_key",
+            "proposition": "The server uses the idempotency key to recognize a retry and return the first result rather than process another charge.",
             "stated_in_text": true
           }
         ],
@@ -562,15 +652,18 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "When the retry goes out, the server sees the same key.",
-          "When the retry goes out, the server returns the first result.",
-          "The server does not charge the card twice."
+          "When the retry is sent, the server sees the same idempotency key and returns the first result instead of charging the card twice."
         ]
       },
       "raw": {
         "role": "mechanism",
         "introduced": [
           {
+            "concept": "idempotency_key",
+            "surface": "the same key",
+            "named": false
+          },
+          {
             "concept": "duplicate_charge",
             "surface": "charging the card twice",
             "named": false
@@ -578,20 +671,25 @@
         ],
         "used": [
           {
-            "concept": "new:server",
-            "surface": "the server",
-            "named": true
+            "concept": "new:payment_request",
+            "surface": "the retry",
+            "named": false
           },
           {
-            "concept": "idempotency_key",
-            "surface": "the same key",
-            "named": false
+            "concept": "new:client",
+            "surface": "the server",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "idempotency_key",
-            "proposition": "The retry uses the same idempotency key as the original payment attempt.",
+            "proposition": "A retry uses the same idempotency key as the original payment request.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "idempotency_key",
+            "proposition": "The server uses the idempotency key to recognize a retry and return the first result rather than process another charge.",
             "stated_in_text": true
           }
         ],
@@ -599,9 +697,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "When the retry goes out, the server sees the same key.",
-          "When the retry goes out, the server returns the first result.",
-          "The server does not charge the card twice."
+          "When the retry is sent, the server sees the same idempotency key and returns the first result instead of charging the card twice."
         ]
       }
     }

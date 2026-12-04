@@ -5,9 +5,9 @@
     "backend": "openai",
     "lang": "en",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
@@ -18,7 +18,7 @@
         "used": [
           {
             "concept": "diff",
-            "surface": "a chain of changes",
+            "surface": "chain of changes",
             "named": false
           }
         ],
@@ -26,7 +26,7 @@
         "questions_opened": [
           {
             "id": "s1.q1",
-            "text": "Why switching branches is fast?"
+            "text": "Why is switching branches fast?"
           }
         ],
         "questions_closed": [],
@@ -46,14 +46,14 @@
         "used": [
           {
             "concept": "diff",
-            "surface": "a chain of changes",
-            "named": false
+            "surface": "chain of changes",
+            "named": true
           }
         ],
         "prerequisites": [],
         "questions_opened": [
           {
-            "text": "Why switching branches is fast?"
+            "text": "Why is switching branches fast?"
           }
         ],
         "questions_closed": [],
@@ -74,32 +74,32 @@
         "role": "mechanism",
         "introduced": [
           {
-            "concept": "snapshot",
-            "surface": "a full snapshot of every file",
+            "concept": "commit",
+            "surface": "commit",
             "named": true
           },
           {
-            "concept": "object_store",
+            "concept": "snapshot",
+            "surface": "full snapshot",
+            "named": true
+          },
+          {
+            "concept": "new:file",
+            "surface": "every file",
+            "named": true
+          },
+          {
+            "concept": "new:deduplication",
             "surface": "identical files are stored only once",
             "named": false
           }
         ],
-        "used": [
-          {
-            "concept": "commit",
-            "surface": "Each commit",
-            "named": true
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "commit",
-            "proposition": "A commit contains a full snapshot rather than just the changes since the previous commit.",
-            "stated_in_text": false
-          }
-        ],
+        "used": [],
+        "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
         "misconceptions": [
           {
             "id": "commit_is_diff",
@@ -115,32 +115,32 @@
         "role": "mechanism",
         "introduced": [
           {
-            "concept": "snapshot",
-            "surface": "a full snapshot of every file",
-            "named": false
+            "concept": "commit",
+            "surface": "commit",
+            "named": true
           },
           {
-            "concept": "object_store",
+            "concept": "snapshot",
+            "surface": "full snapshot",
+            "named": true
+          },
+          {
+            "concept": "new:file",
+            "surface": "every file",
+            "named": true
+          },
+          {
+            "concept": "new:deduplication",
             "surface": "identical files are stored only once",
             "named": false
           }
         ],
-        "used": [
-          {
-            "concept": "commit",
-            "surface": "Each commit",
-            "named": true
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "commit",
-            "proposition": "A commit contains a full snapshot rather than just the changes since the previous commit.",
-            "stated_in_text": false
-          }
-        ],
+        "used": [],
+        "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
         "misconceptions": [
           {
             "id": "commit_is_diff",
@@ -166,13 +166,13 @@
           },
           {
             "concept": "branch",
-            "surface": "a branch",
+            "surface": "branch",
             "named": true
           },
           {
-            "concept": "local_repository",
-            "surface": "a year old",
-            "named": false
+            "concept": "new:file",
+            "surface": "files",
+            "named": true
           }
         ],
         "prerequisites": [
@@ -182,20 +182,18 @@
             "stated_in_text": true
           },
           {
-            "concept": "object_store",
+            "concept": "new:deduplication",
             "proposition": "Identical files are stored only once.",
             "stated_in_text": true
           },
           {
-            "concept": "local_repository",
-            "proposition": "The full history is already available locally.",
+            "concept": "checkout",
+            "proposition": "Switching to an old branch can use the repository's locally stored history and files rather than fetching them from a server.",
             "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [
-          "s1.q1"
-        ],
+        "questions_closed": [],
         "misconceptions": [
           {
             "id": "branches_on_server",
@@ -213,17 +211,17 @@
           {
             "concept": "checkout",
             "surface": "switching to a branch",
-            "named": false
+            "named": true
           },
           {
             "concept": "branch",
-            "surface": "a branch",
-            "named": false
+            "surface": "branch",
+            "named": true
           },
           {
-            "concept": "local_repository",
-            "surface": "a year old",
-            "named": false
+            "concept": "new:file",
+            "surface": "files",
+            "named": true
           }
         ],
         "prerequisites": [
@@ -233,20 +231,18 @@
             "stated_in_text": true
           },
           {
-            "concept": "object_store",
+            "concept": "new:deduplication",
             "proposition": "Identical files are stored only once.",
             "stated_in_text": true
           },
           {
-            "concept": "local_repository",
-            "proposition": "The full history is already available locally.",
+            "concept": "checkout",
+            "proposition": "Switching to an old branch can use the repository's locally stored history and files rather than fetching them from a server.",
             "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [
-          "s1.q1"
-        ],
+        "questions_closed": [],
         "misconceptions": [
           {
             "id": "branches_on_server",

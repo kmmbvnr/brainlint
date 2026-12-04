@@ -51,7 +51,8 @@ brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--e
 
 ### The OpenAI backend
 
-`--backend openai` (the default) sends one structured-output request per sentence. The model
+`--backend openai` (the default) sends one Responses API request per sentence, with a strict JSON
+schema and `store: false`, so the text is not stored at OpenAI (D24). The model
 sees only the text read so far: the concept vocabulary, new concepts so far, open questions, the
 misconception watch list, claims so far, the current heading, code shown just before and the last
 three sentences. It returns structure, not judgements (D1, D11): concepts introduced and used,
@@ -67,7 +68,7 @@ Russian word forms, a per-text registry of `new:<id>` concepts).
   uses the cache only and never needs a key.
 - The JSON summary has `llm: {model, prompt_version, calls, cache_hits, input_tokens,
   cached_input_tokens, output_tokens, estimated_cost_usd}`, priced from `llm.pricing`.
-- Default model: `gpt-5.4-mini-2026-03-17`, `reasoning_effort: low` (about $0.002 a sentence).
+- Default model (D24): `gpt-6-luna` with `reasoning_effort: none`.
 
 Python API: `brainlint.check_text(text, lang=..., config=...)` returns a list of `Diagnostic`.
 `brainlint.analyze_text(...)` returns the per-sentence, per-persona trace.

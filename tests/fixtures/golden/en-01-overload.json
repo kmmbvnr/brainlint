@@ -5,28 +5,28 @@
     "backend": "openai",
     "lang": "en",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
       "text": "A web scraper spends most of its time waiting for servers to answer.",
       "extraction": {
-        "role": "motivation",
-        "introduced": [
+        "role": "claim",
+        "introduced": [],
+        "used": [
           {
             "concept": "new:web_scraper",
             "surface": "A web scraper",
             "named": true
           },
           {
-            "concept": "new:server_response",
-            "surface": "servers to answer",
-            "named": false
+            "concept": "new:server",
+            "surface": "servers",
+            "named": true
           }
         ],
-        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
@@ -36,20 +36,20 @@
         ]
       },
       "raw": {
-        "role": "motivation",
-        "introduced": [
+        "role": "claim",
+        "introduced": [],
+        "used": [
           {
             "concept": "new:web_scraper",
             "surface": "A web scraper",
-            "named": false
+            "named": true
           },
           {
-            "concept": "new:server_response",
-            "surface": "servers to answer",
-            "named": false
+            "concept": "new:server",
+            "surface": "servers",
+            "named": true
           }
         ],
-        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
@@ -65,33 +65,28 @@
         "role": "mechanism",
         "introduced": [
           {
-            "concept": "new:asyncio",
-            "surface": "With asyncio",
-            "named": true
-          },
-          {
             "concept": "coroutine",
-            "surface": "each download is a coroutine",
+            "surface": "coroutine",
             "named": true
           },
           {
             "concept": "await",
-            "surface": "every `await`",
+            "surface": "`await`",
             "named": true
           },
           {
             "concept": "event_loop",
-            "surface": "the event loop",
+            "surface": "event loop",
             "named": true
           },
           {
             "concept": "selector",
-            "surface": "a selector",
+            "surface": "selector",
             "named": true
           },
           {
             "concept": "socket",
-            "surface": "the sockets",
+            "surface": "sockets",
             "named": true
           },
           {
@@ -100,16 +95,22 @@
             "named": true
           }
         ],
-        "used": [],
+        "used": [
+          {
+            "concept": "new:web_scraper",
+            "surface": "each download",
+            "named": false
+          }
+        ],
         "prerequisites": [
           {
-            "concept": "future",
-            "proposition": "A coroutine resumes when its future has completed.",
+            "concept": "coroutine",
+            "proposition": "A coroutine can suspend while waiting and later resume.",
             "stated_in_text": true
           },
           {
-            "concept": "selector",
-            "proposition": "The event loop can use a selector to watch sockets for readiness.",
+            "concept": "event_loop",
+            "proposition": "The event loop can use a selector to monitor sockets and resume coroutines when their futures complete.",
             "stated_in_text": true
           }
         ],
@@ -117,9 +118,8 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Each download is a coroutine.",
-          "A coroutine suspends at every `await`.",
-          "A coroutine hands control back to the event loop when it suspends at `await`.",
+          "With asyncio, each download is a coroutine.",
+          "Each download coroutine suspends at every `await` and hands control back to the event loop.",
           "The event loop uses a selector to watch the sockets.",
           "The event loop resumes whichever coroutine's future has completed."
         ]
@@ -128,51 +128,52 @@
         "role": "mechanism",
         "introduced": [
           {
-            "concept": "new:asyncio",
-            "surface": "With asyncio",
+            "concept": "coroutine",
+            "surface": "coroutine",
             "named": true
           },
           {
-            "concept": "coroutine",
-            "surface": "each download is a coroutine",
-            "named": false
-          },
-          {
             "concept": "await",
-            "surface": "every `await`",
+            "surface": "`await`",
             "named": true
           },
           {
             "concept": "event_loop",
-            "surface": "the event loop",
+            "surface": "event loop",
             "named": true
           },
           {
             "concept": "selector",
-            "surface": "a selector",
-            "named": false
+            "surface": "selector",
+            "named": true
           },
           {
             "concept": "socket",
-            "surface": "the sockets",
-            "named": false
+            "surface": "sockets",
+            "named": true
           },
           {
             "concept": "future",
             "surface": "future",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:web_scraper",
+            "surface": "each download",
             "named": false
           }
         ],
-        "used": [],
         "prerequisites": [
           {
-            "concept": "future",
-            "proposition": "A coroutine resumes when its future has completed.",
+            "concept": "coroutine",
+            "proposition": "A coroutine can suspend while waiting and later resume.",
             "stated_in_text": true
           },
           {
-            "concept": "selector",
-            "proposition": "The event loop can use a selector to watch sockets for readiness.",
+            "concept": "event_loop",
+            "proposition": "The event loop can use a selector to monitor sockets and resume coroutines when their futures complete.",
             "stated_in_text": true
           }
         ],
@@ -180,9 +181,8 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Each download is a coroutine.",
-          "A coroutine suspends at every `await`.",
-          "A coroutine hands control back to the event loop when it suspends at `await`.",
+          "With asyncio, each download is a coroutine.",
+          "Each download coroutine suspends at every `await` and hands control back to the event loop.",
           "The event loop uses a selector to watch the sockets.",
           "The event loop resumes whichever coroutine's future has completed."
         ]
@@ -195,20 +195,25 @@
         "introduced": [],
         "used": [
           {
+            "concept": "new:web_scraper",
+            "surface": "downloads",
+            "named": true
+          },
+          {
             "concept": "thread",
-            "surface": "one thread",
+            "surface": "thread",
             "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "event_loop",
-            "proposition": "The event loop can pause one coroutine and resume another when its future completes.",
-            "stated_in_text": true
+            "concept": "thread",
+            "proposition": "A single thread can manage many downloads concurrently without waiting for each one to finish.",
+            "stated_in_text": false
           },
           {
-            "concept": "coroutine",
-            "proposition": "Downloads can be represented as coroutines that suspend at await points.",
+            "concept": "event_loop",
+            "proposition": "The event loop can switch among suspended download coroutines and resume those whose futures have completed.",
             "stated_in_text": true
           }
         ],
@@ -224,20 +229,25 @@
         "introduced": [],
         "used": [
           {
+            "concept": "new:web_scraper",
+            "surface": "downloads",
+            "named": true
+          },
+          {
             "concept": "thread",
-            "surface": "one thread",
-            "named": false
+            "surface": "thread",
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "event_loop",
-            "proposition": "The event loop can pause one coroutine and resume another when its future completes.",
-            "stated_in_text": true
+            "concept": "thread",
+            "proposition": "A single thread can manage many downloads concurrently without waiting for each one to finish.",
+            "stated_in_text": false
           },
           {
-            "concept": "coroutine",
-            "proposition": "Downloads can be represented as coroutines that suspend at await points.",
+            "concept": "event_loop",
+            "proposition": "The event loop can switch among suspended download coroutines and resume those whose futures have completed.",
             "stated_in_text": true
           }
         ],
@@ -266,7 +276,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "The rest of this article builds a web scraper step by step."
+          "The rest of the article builds such a scraper step by step."
         ]
       },
       "raw": {
@@ -284,7 +294,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "The rest of this article builds a web scraper step by step."
+          "The rest of the article builds such a scraper step by step."
         ]
       }
     }

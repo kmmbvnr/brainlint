@@ -5,9 +5,9 @@
     "backend": "openai",
     "lang": "ru",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
@@ -27,8 +27,8 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Откройте транзакцию командой `BEGIN`.",
-          "Выполните `SELECT balance FROM accounts WHERE id = 1`."
+          "Откройте транзакцию командой BEGIN.",
+          "Выполните SELECT balance FROM accounts WHERE id = 1."
         ]
       },
       "raw": {
@@ -38,7 +38,7 @@
           {
             "concept": "transaction",
             "surface": "транзакцию",
-            "named": false
+            "named": true
           }
         ],
         "prerequisites": [],
@@ -46,8 +46,8 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Откройте транзакцию командой `BEGIN`.",
-          "Выполните `SELECT balance FROM accounts WHERE id = 1`."
+          "Откройте транзакцию командой BEGIN.",
+          "Выполните SELECT balance FROM accounts WHERE id = 1."
         ]
       }
     },
@@ -55,7 +55,13 @@
       "text": "Пока транзакция открыта, другой клиент списывает со счёта 100 рублей и делает `COMMIT`.",
       "extraction": {
         "role": "example",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "transaction",
+            "surface": "транзакция",
+            "named": true
+          },
           {
             "concept": "concurrent_client",
             "surface": "другой клиент",
@@ -67,40 +73,39 @@
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "transaction",
-            "surface": "транзакция",
-            "named": true
-          }
-        ],
         "prerequisites": [
           {
             "concept": "transaction",
-            "proposition": "Транзакция уже открыта.",
+            "proposition": "Транзакция остаётся открытой, пока выполняется действие другого клиента.",
             "stated_in_text": true
+          },
+          {
+            "concept": "new:account_balance",
+            "proposition": "На счёте есть как минимум 100 рублей, чтобы другой клиент мог списать эту сумму.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "transaction_is_snapshot",
-            "relation": "contradicts"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
-          "Другой клиент списывает со счёта 100 рублей.",
-          "Другой клиент делает COMMIT."
+          "Пока транзакция открыта, другой клиент списывает со счёта 100 рублей.",
+          "Другой клиент фиксирует списание командой COMMIT."
         ]
       },
       "raw": {
         "role": "example",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "transaction",
+            "surface": "транзакция",
+            "named": true
+          },
           {
             "concept": "concurrent_client",
             "surface": "другой клиент",
-            "named": false
+            "named": true
           },
           {
             "concept": "commit",
@@ -108,51 +113,54 @@
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "transaction",
-            "surface": "транзакция",
-            "named": false
-          }
-        ],
         "prerequisites": [
           {
             "concept": "transaction",
-            "proposition": "Транзакция уже открыта.",
+            "proposition": "Транзакция остаётся открытой, пока выполняется действие другого клиента.",
             "stated_in_text": true
+          },
+          {
+            "concept": "new:account_balance",
+            "proposition": "На счёте есть как минимум 100 рублей, чтобы другой клиент мог списать эту сумму.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "transaction_is_snapshot",
-            "relation": "contradicts"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
-          "Другой клиент списывает со счёта 100 рублей.",
-          "Другой клиент делает COMMIT."
+          "Пока транзакция открыта, другой клиент списывает со счёта 100 рублей.",
+          "Другой клиент фиксирует списание командой COMMIT."
         ]
       }
     },
     {
       "text": "Повторите тот же `SELECT` в первой транзакции: он вернёт уже уменьшенный баланс.",
       "extraction": {
-        "role": "mechanism",
+        "role": "claim",
         "introduced": [],
         "used": [
           {
             "concept": "transaction",
-            "surface": "первой транзакции",
+            "surface": "транзакции",
+            "named": true
+          },
+          {
+            "concept": "new:account_balance",
+            "surface": "баланс",
             "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "concurrent_client",
-            "proposition": "другой клиент уже списал деньги и сделал COMMIT",
+            "proposition": "Параллельный клиент списал со счёта 100 рублей и зафиксировал списание.",
             "stated_in_text": true
+          },
+          {
+            "concept": "commit",
+            "proposition": "Зафиксированное списание уменьшило баланс счёта на 100 рублей.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -160,28 +168,39 @@
         "misconceptions": [
           {
             "id": "transaction_is_snapshot",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
-          "Повторный SELECT в первой транзакции возвращает уже уменьшенный баланс."
+          "Повторите тот же SELECT в первой транзакции.",
+          "Повторный SELECT в первой транзакции вернёт уже уменьшенный баланс."
         ]
       },
       "raw": {
-        "role": "mechanism",
+        "role": "claim",
         "introduced": [],
         "used": [
           {
             "concept": "transaction",
-            "surface": "первой транзакции",
-            "named": false
+            "surface": "транзакции",
+            "named": true
+          },
+          {
+            "concept": "new:account_balance",
+            "surface": "баланс",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "concurrent_client",
-            "proposition": "другой клиент уже списал деньги и сделал COMMIT",
+            "proposition": "Параллельный клиент списал со счёта 100 рублей и зафиксировал списание.",
             "stated_in_text": true
+          },
+          {
+            "concept": "commit",
+            "proposition": "Зафиксированное списание уменьшило баланс счёта на 100 рублей.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -189,18 +208,19 @@
         "misconceptions": [
           {
             "id": "transaction_is_snapshot",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
-          "Повторный SELECT в первой транзакции возвращает уже уменьшенный баланс."
+          "Повторите тот же SELECT в первой транзакции.",
+          "Повторный SELECT в первой транзакции вернёт уже уменьшенный баланс."
         ]
       }
     },
     {
       "text": "Так работает уровень изоляции по умолчанию.",
       "extraction": {
-        "role": "claim",
+        "role": "mechanism",
         "introduced": [],
         "used": [
           {
@@ -211,8 +231,8 @@
         ],
         "prerequisites": [
           {
-            "concept": "transaction",
-            "proposition": "Речь идёт о повторном чтении внутри уже открытой транзакции.",
+            "concept": "isolation_level",
+            "proposition": "Уровень изоляции по умолчанию позволяет повторному SELECT внутри транзакции вернуть уменьшенный баланс после фиксации списания другим клиентом.",
             "stated_in_text": true
           }
         ],
@@ -225,23 +245,23 @@
           }
         ],
         "claims": [
-          "Так работает уровень изоляции по умолчанию."
+          "Уровень изоляции по умолчанию работает так, что повторный SELECT в первой транзакции возвращает уже уменьшенный баланс."
         ]
       },
       "raw": {
-        "role": "claim",
+        "role": "mechanism",
         "introduced": [],
         "used": [
           {
             "concept": "isolation_level",
             "surface": "уровень изоляции",
-            "named": false
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "transaction",
-            "proposition": "Речь идёт о повторном чтении внутри уже открытой транзакции.",
+            "concept": "isolation_level",
+            "proposition": "Уровень изоляции по умолчанию позволяет повторному SELECT внутри транзакции вернуть уменьшенный баланс после фиксации списания другим клиентом.",
             "stated_in_text": true
           }
         ],
@@ -254,7 +274,7 @@
           }
         ],
         "claims": [
-          "Так работает уровень изоляции по умолчанию."
+          "Уровень изоляции по умолчанию работает так, что повторный SELECT в первой транзакции возвращает уже уменьшенный баланс."
         ]
       }
     }

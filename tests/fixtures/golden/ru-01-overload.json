@@ -5,47 +5,56 @@
     "backend": "openai",
     "lang": "ru",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
       "text": "Прежде чем загрузить страницу, браузер и сервер проводят рукопожатие TLS.",
       "extraction": {
-        "role": "definition",
-        "introduced": [
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
           {
             "concept": "tls_handshake",
             "surface": "рукопожатие TLS",
             "named": true
           }
         ],
-        "used": [],
         "prerequisites": [],
-        "questions_opened": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Что происходит, когда браузер открывает https://?"
+          }
+        ],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Браузер и сервер проводят рукопожатие TLS прежде чем загрузить страницу."
+          "Прежде чем загрузить страницу, браузер и сервер проводят рукопожатие TLS."
         ]
       },
       "raw": {
-        "role": "definition",
-        "introduced": [
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
           {
             "concept": "tls_handshake",
             "surface": "рукопожатие TLS",
             "named": true
           }
         ],
-        "used": [],
         "prerequisites": [],
-        "questions_opened": [],
+        "questions_opened": [
+          {
+            "text": "Что происходит, когда браузер открывает https://?"
+          }
+        ],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Браузер и сервер проводят рукопожатие TLS прежде чем загрузить страницу."
+          "Прежде чем загрузить страницу, браузер и сервер проводят рукопожатие TLS."
         ]
       }
     },
@@ -53,8 +62,7 @@
       "text": "В нём стороны согласуют набор шифров, вырабатывают общий ключ по протоколу Диффи — Хеллмана и проверяют сертификат сервера по цепочке доверия до корневого центра сертификации.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "cipher_suite",
             "surface": "набор шифров",
@@ -67,7 +75,7 @@
           },
           {
             "concept": "diffie_hellman",
-            "surface": "Диффи — Хеллмана",
+            "surface": "протоколу Диффи — Хеллмана",
             "named": true
           },
           {
@@ -86,15 +94,24 @@
             "named": true
           }
         ],
+        "used": [
+          {
+            "concept": "tls_handshake",
+            "surface": "В нём",
+            "named": false
+          }
+        ],
         "prerequisites": [
           {
             "concept": "tls_handshake",
-            "proposition": "Стороны уже проводят рукопожатие TLS.",
-            "stated_in_text": true
+            "proposition": "Рукопожатие TLS — процесс, в котором браузер и сервер согласуют параметры шифрования, вырабатывают общий ключ и проверяют сертификат сервера.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
         "misconceptions": [
           {
             "id": "certificate_is_the_key",
@@ -102,15 +119,14 @@
           }
         ],
         "claims": [
-          "Стороны согласуют набор шифров.",
-          "Стороны вырабатывают общий ключ по протоколу Диффи — Хеллмана.",
-          "Стороны проверяют сертификат сервера по цепочке доверия до корневого центра сертификации."
+          "Во время рукопожатия TLS стороны согласуют набор шифров.",
+          "Во время рукопожатия TLS стороны вырабатывают общий ключ по протоколу Диффи — Хеллмана.",
+          "Во время рукопожатия TLS стороны проверяют сертификат сервера по цепочке доверия до корневого центра сертификации."
         ]
       },
       "raw": {
         "role": "mechanism",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "cipher_suite",
             "surface": "набор шифров",
@@ -123,7 +139,7 @@
           },
           {
             "concept": "diffie_hellman",
-            "surface": "Диффи — Хеллмана",
+            "surface": "протоколу Диффи — Хеллмана",
             "named": true
           },
           {
@@ -142,15 +158,24 @@
             "named": true
           }
         ],
+        "used": [
+          {
+            "concept": "tls_handshake",
+            "surface": "В нём",
+            "named": false
+          }
+        ],
         "prerequisites": [
           {
             "concept": "tls_handshake",
-            "proposition": "Стороны уже проводят рукопожатие TLS.",
-            "stated_in_text": true
+            "proposition": "Рукопожатие TLS — процесс, в котором браузер и сервер согласуют параметры шифрования, вырабатывают общий ключ и проверяют сертификат сервера.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
         "misconceptions": [
           {
             "id": "certificate_is_the_key",
@@ -158,9 +183,9 @@
           }
         ],
         "claims": [
-          "Стороны согласуют набор шифров.",
-          "Стороны вырабатывают общий ключ по протоколу Диффи — Хеллмана.",
-          "Стороны проверяют сертификат сервера по цепочке доверия до корневого центра сертификации."
+          "Во время рукопожатия TLS стороны согласуют набор шифров.",
+          "Во время рукопожатия TLS стороны вырабатывают общий ключ по протоколу Диффи — Хеллмана.",
+          "Во время рукопожатия TLS стороны проверяют сертификат сервера по цепочке доверия до корневого центра сертификации."
         ]
       }
     },
@@ -178,26 +203,21 @@
         ],
         "prerequisites": [
           {
-            "concept": "tls_handshake",
-            "proposition": "Рукопожатие TLS уже завершено.",
+            "concept": "session_key",
+            "proposition": "Стороны выработали общий ключ во время рукопожатия TLS.",
             "stated_in_text": true
           },
           {
-            "concept": "session_key",
-            "proposition": "Общий ключ уже выработан.",
+            "concept": "new:traffic_encryption",
+            "proposition": "Общий ключ используется для шифрования всего трафика.",
             "stated_in_text": true
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "certificate_is_the_key",
-            "relation": "contradicts"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
-          "После этого весь трафик шифруется общим ключом."
+          "Весь трафик шифруется общим ключом."
         ]
       },
       "raw": {
@@ -207,31 +227,26 @@
           {
             "concept": "session_key",
             "surface": "общим ключом",
-            "named": false
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "tls_handshake",
-            "proposition": "Рукопожатие TLS уже завершено.",
+            "concept": "session_key",
+            "proposition": "Стороны выработали общий ключ во время рукопожатия TLS.",
             "stated_in_text": true
           },
           {
-            "concept": "session_key",
-            "proposition": "Общий ключ уже выработан.",
+            "concept": "new:traffic_encryption",
+            "proposition": "Общий ключ используется для шифрования всего трафика.",
             "stated_in_text": true
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "certificate_is_the_key",
-            "relation": "contradicts"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
-          "После этого весь трафик шифруется общим ключом."
+          "Весь трафик шифруется общим ключом."
         ]
       }
     }

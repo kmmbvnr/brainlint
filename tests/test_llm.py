@@ -29,27 +29,30 @@ The event loop then picks the callback from the queue.
 """
 
 
-class FakeCompletions:
+class FakeResponses:
+    """Stands in for ``client.responses`` of the OpenAI SDK (Responses API)."""
+
     def __init__(self, answer) -> None:
         self.answer = answer
         self.requests: list[dict] = []
 
     def create(self, **request):
         self.requests.append(request)
-        content = json.dumps(self.answer(request))
+        text = json.dumps(self.answer(request))
         return SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(content=content, refusal=None))],
+            output=[SimpleNamespace(content=[SimpleNamespace(type="output_text", text=text)])],
+            output_text=text,
             usage=SimpleNamespace(
-                prompt_tokens=1000,
-                completion_tokens=100,
-                prompt_tokens_details=SimpleNamespace(cached_tokens=200),
+                input_tokens=1000,
+                output_tokens=100,
+                input_tokens_details=SimpleNamespace(cached_tokens=200),
             ),
         )
 
 
 def fake_client(answer=None) -> SimpleNamespace:
     def default(request):
-        sentence = request["messages"][1]["content"].rsplit("CURRENT SENTENCE:\n", 1)[1]
+        sentence = request["input"][1]["content"].rsplit("CURRENT SENTENCE:\n", 1)[1]
         used = [{"concept": "event_loop", "surface": "The event loop", "named": True}]
         return {
             "role": "mechanism",
@@ -62,7 +65,7 @@ def fake_client(answer=None) -> SimpleNamespace:
             "claims": [sentence],
         }
 
-    return SimpleNamespace(chat=SimpleNamespace(completions=FakeCompletions(answer or default)))
+    return SimpleNamespace(responses=FakeResponses(answer or default))
 
 
 def config(**llm):
@@ -92,16 +95,18 @@ def test_schema_is_strict_everywhere() -> None:
 def test_request_uses_structured_output_and_the_configured_model() -> None:
     client = fake_client()
     run_once(client)
-    request = client.chat.completions.requests[0]
-    assert request["model"] == "gpt-5.4-mini-2026-03-17"
-    assert request["reasoning_effort"] == "low"
-    assert request["response_format"]["json_schema"]["strict"] is True
+    request = client.responses.requests[0]
+    assert request["model"] == "gpt-6-luna"
+    assert request["reasoning"] == {"effort": "none"}
+    assert request["store"] is False  # D24: the user's text is not stored at OpenAI
+    assert request["text"]["format"]["type"] == "json_schema"
+    assert request["text"]["format"]["strict"] is True
 
 
 def test_prompt_holds_only_text_read_so_far_with_heading_and_code() -> None:
     client = fake_client()
     run_once(client)
-    first, second = (r["messages"][1]["content"] for r in client.chat.completions.requests)
+    first, second = (r["input"][1]["content"] for r in client.responses.requests)
     assert "Why is JavaScript single-threaded?\n[The current sentence is the first" in first
     assert "event loop" not in first.split("VOCABULARY")[0]
     assert "The event loop then" not in first  # never later text
@@ -118,7 +123,7 @@ def test_second_run_is_served_from_cache() -> None:
     client = fake_client()
     first, _ = run_once(client)
     second, _ = run_once(client)
-    assert len(client.chat.completions.requests) == 2  # two sentences, called once each
+    assert len(client.responses.requests) == 2  # two sentences, called once each
     assert first.summary["llm"]["calls"] == 2
     assert second.summary["llm"] | {} == {
         **second.summary["llm"],
@@ -141,14 +146,14 @@ def test_edited_sentence_misses_the_cache_only_where_input_changed() -> None:
     assert extractor.usage.calls == 2
     again = make_openai_extractor(cfg.llm, client=client)
     lint(make_source("b.md", ARTICLE, "markdown"), cfg, again)
-    assert len(client.chat.completions.requests) == 4
+    assert len(client.responses.requests) == 4
 
 
 def test_model_or_prompt_change_invalidates_the_cache() -> None:
     messages = [{"role": "user", "content": "x"}]
     assert ResponseCache.key("a", messages, {}) != ResponseCache.key("b", messages, {})
     assert ResponseCache.key("a", messages, {}) != ResponseCache.key(
-        "a", messages, {"reasoning_effort": "low"}
+        "a", messages, {"reasoning": {"effort": "none"}}
     )
 
 
@@ -160,8 +165,8 @@ def test_usage_and_cost_estimate() -> None:
         400,
         200,
     )
-    # gpt-5.4-mini: 1600 * 0.75 + 400 * 0.075 + 200 * 4.50 per 1M tokens
-    assert usage["estimated_cost_usd"] == pytest.approx(0.00213)
+    # gpt-6-luna: 1600 * 0.10 + 400 * 0.01 + 200 * 0.50 per 1M tokens
+    assert usage["estimated_cost_usd"] == pytest.approx(0.000264)
     assert Usage(model="unpriced").estimated_cost_usd is None
     assert price_for("gpt-5-nano-2025-08-07", {"gpt-5-nano": {"input": 1}}) == {"input": 1}
 
@@ -193,20 +198,22 @@ def test_key_env_name_is_configurable(capsys, tmp_path) -> None:
 
 def test_refusal_and_bad_json_are_backend_errors() -> None:
     client = fake_client()
-    client.chat.completions.answer = lambda request: "not an object"
-    message = SimpleNamespace(content="{", refusal=None)
-    response = SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None)
-    client.chat.completions.create = lambda **request: response
+    response = SimpleNamespace(output=[], output_text="{", usage=None)
+    client.responses.create = lambda **request: response
     with pytest.raises(BackendError, match="invalid JSON"):
         run_once(client)
-    message.refusal = "no"
-    with pytest.raises(BackendError, match="refused"):
+    response.output_text = '"a string"'
+    with pytest.raises(BackendError, match="not an object"):
+        run_once(client)
+    refusal = SimpleNamespace(type="refusal", refusal="no")
+    response.output = [SimpleNamespace(content=[refusal])]
+    with pytest.raises(BackendError, match="refused the extraction: no"):
         run_once(client)
 
     def boom(**request):
         raise TimeoutError("slow")
 
-    client.chat.completions.create = boom
+    client.responses.create = boom
     with pytest.raises(BackendError, match="OpenAI request failed: TimeoutError"):
         run_once(client)
 
@@ -221,7 +228,7 @@ def test_recording_replays_to_the_same_extractions(tmp_path) -> None:
     path = tmp_path / "fx.json"
     save_recording(path, records, source="a.md", config=cfg)
     fixture = ReplayFixture.load(path)
-    assert fixture.recorded_with["model"] == "gpt-5.4-mini-2026-03-17"
+    assert fixture.recorded_with["model"] == "gpt-6-luna"
     assert fixture.recorded_with["prompt_version"] == PROMPT_VERSION
     assert fixture.extractions[0].raw["claims"] == ["JavaScript runs your code on one thread."]
     replay_cfg = load_config(

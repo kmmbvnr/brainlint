@@ -5,17 +5,16 @@
     "backend": "openai",
     "lang": "ru",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
       "text": "Каждая инструкция в Dockerfile создаёт отдельный слой образа.",
       "extraction": {
         "role": "claim",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "dockerfile_instruction",
             "surface": "инструкция в Dockerfile",
@@ -27,6 +26,7 @@
             "named": true
           }
         ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
@@ -37,19 +37,19 @@
       },
       "raw": {
         "role": "claim",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "dockerfile_instruction",
             "surface": "инструкция в Dockerfile",
-            "named": false
+            "named": true
           },
           {
             "concept": "image_layer",
             "surface": "слой образа",
-            "named": false
+            "named": true
           }
         ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
@@ -62,24 +62,44 @@
     {
       "text": "Поэтому `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним.",
       "extraction": {
-        "role": "claim",
+        "role": "instruction",
         "introduced": [],
         "used": [
           {
             "concept": "dockerfile_instruction",
-            "surface": "`COPY . .`",
+            "surface": "инструкции",
             "named": false
           },
           {
             "concept": "dependency_install",
-            "surface": "`pip install -r requirements.txt`",
+            "surface": "RUN pip install -r requirements.txt",
             "named": false
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
+            "named": true
           }
         ],
         "prerequisites": [
           {
+            "concept": "image_layer",
+            "proposition": "Каждая инструкция в Dockerfile создаёт отдельный слой образа.",
+            "stated_in_text": true
+          },
+          {
             "concept": "cache_invalidation",
-            "proposition": "Если раньше стоит инструкция с изменяющимся входом, то пересобираются и она сама, и все последующие слои.",
+            "proposition": "Если изменение входа инвалидирует слой, пересобираются этот слой и все следующие слои.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "layer_cache",
+            "proposition": "Кеш слоёв позволяет повторно использовать слои, пока их входы не изменились.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "dependency_install",
+            "proposition": "Код приложения может меняться чаще, чем файл requirements.txt.",
             "stated_in_text": false
           }
         ],
@@ -88,37 +108,53 @@
         "misconceptions": [
           {
             "id": "build_from_scratch",
-            "relation": "contradicts"
+            "relation": "addresses"
           }
         ],
         "claims": [
-          "`COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним."
+          "Инструкцию `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`.",
+          "Инструкцию `COPY . .` не нужно ставить перед `RUN pip install -r requirements.txt`."
         ]
       },
       "raw": {
-        "role": "claim",
+        "role": "instruction",
         "introduced": [],
         "used": [
           {
             "concept": "dockerfile_instruction",
-            "surface": "`COPY . .`",
-            "named": true
-          },
-          {
-            "concept": "dockerfile_instruction",
-            "surface": "`RUN pip install -r requirements.txt`",
+            "surface": "инструкции",
             "named": true
           },
           {
             "concept": "dependency_install",
-            "surface": "`pip install -r requirements.txt`",
+            "surface": "RUN pip install -r requirements.txt",
+            "named": true
+          },
+          {
+            "concept": "image_layer",
+            "surface": "слой образа",
             "named": true
           }
         ],
         "prerequisites": [
           {
+            "concept": "image_layer",
+            "proposition": "Каждая инструкция в Dockerfile создаёт отдельный слой образа.",
+            "stated_in_text": true
+          },
+          {
             "concept": "cache_invalidation",
-            "proposition": "Если раньше стоит инструкция с изменяющимся входом, то пересобираются и она сама, и все последующие слои.",
+            "proposition": "Если изменение входа инвалидирует слой, пересобираются этот слой и все следующие слои.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "layer_cache",
+            "proposition": "Кеш слоёв позволяет повторно использовать слои, пока их входы не изменились.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "dependency_install",
+            "proposition": "Код приложения может меняться чаще, чем файл requirements.txt.",
             "stated_in_text": false
           }
         ],
@@ -127,11 +163,12 @@
         "misconceptions": [
           {
             "id": "build_from_scratch",
-            "relation": "contradicts"
+            "relation": "addresses"
           }
         ],
         "claims": [
-          "`COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним."
+          "Инструкцию `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`.",
+          "Инструкцию `COPY . .` не нужно ставить перед `RUN pip install -r requirements.txt`."
         ]
       }
     },
@@ -149,14 +186,19 @@
         ],
         "prerequisites": [
           {
-            "concept": "dependency_install",
-            "proposition": "Установка зависимостей уже выполнена до правки кода и может не пересобираться заново.",
+            "concept": "cache_invalidation",
+            "proposition": "Изменение входа слоя приводит к пересборке этого слоя и всех следующих.",
             "stated_in_text": false
           },
           {
-            "concept": "image_layer",
-            "proposition": "Правка кода не должна заставлять пересобирать все предыдущие слои.",
+            "concept": "dependency_install",
+            "proposition": "Установка зависимостей расположена до копирования кода, поэтому правка кода не требует повторной установки зависимостей.",
             "stated_in_text": false
+          },
+          {
+            "concept": "rebuild_time",
+            "proposition": "Пересборка после правки кода занимает секунды, а не минуты.",
+            "stated_in_text": true
           }
         ],
         "questions_opened": [],
@@ -168,7 +210,7 @@
           }
         ],
         "claims": [
-          "После правки кода пересборка занимает секунды, а не минуты."
+          "Пересборка после правки кода занимает секунды, а не минуты."
         ]
       },
       "raw": {
@@ -178,19 +220,24 @@
           {
             "concept": "rebuild_time",
             "surface": "пересборка",
-            "named": false
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "dependency_install",
-            "proposition": "Установка зависимостей уже выполнена до правки кода и может не пересобираться заново.",
+            "concept": "cache_invalidation",
+            "proposition": "Изменение входа слоя приводит к пересборке этого слоя и всех следующих.",
             "stated_in_text": false
           },
           {
-            "concept": "image_layer",
-            "proposition": "Правка кода не должна заставлять пересобирать все предыдущие слои.",
+            "concept": "dependency_install",
+            "proposition": "Установка зависимостей расположена до копирования кода, поэтому правка кода не требует повторной установки зависимостей.",
             "stated_in_text": false
+          },
+          {
+            "concept": "rebuild_time",
+            "proposition": "Пересборка после правки кода занимает секунды, а не минуты.",
+            "stated_in_text": true
           }
         ],
         "questions_opened": [],
@@ -202,7 +249,7 @@
           }
         ],
         "claims": [
-          "После правки кода пересборка занимает секунды, а не минуты."
+          "Пересборка после правки кода занимает секунды, а не минуты."
         ]
       }
     }

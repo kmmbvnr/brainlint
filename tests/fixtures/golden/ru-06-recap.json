@@ -5,19 +5,19 @@
     "backend": "openai",
     "lang": "ru",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
       "text": "Когда сервер отдаёт файл, он может добавить заголовок `Cache-Control`.",
       "extraction": {
-        "role": "definition",
+        "role": "mechanism",
         "introduced": [
           {
             "concept": "cache_control",
-            "surface": "Cache-Control",
+            "surface": "заголовок `Cache-Control`",
             "named": true
           }
         ],
@@ -31,11 +31,11 @@
         ]
       },
       "raw": {
-        "role": "definition",
+        "role": "mechanism",
         "introduced": [
           {
             "concept": "cache_control",
-            "surface": "Cache-Control",
+            "surface": "заголовок `Cache-Control`",
             "named": true
           }
         ],
@@ -62,29 +62,39 @@
         ],
         "used": [
           {
-            "concept": "stale_copy",
-            "surface": "сохранённой копией",
+            "concept": "cache_control",
+            "surface": "Значение",
             "named": false
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузеру",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "сохранённой копией",
+            "named": true
+          },
+          {
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "cache_control",
-            "proposition": "Сервер может добавить заголовок Cache-Control, когда отдаёт файл.",
+            "concept": "max_age",
+            "proposition": "Значение max-age задаёт срок, в течение которого браузер может пользоваться сохранённой копией без запроса к серверу.",
             "stated_in_text": true
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "expired_cache_redownloads",
-            "relation": "addresses"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
           "Значение max-age=3600 разрешает браузеру час пользоваться сохранённой копией.",
-          "Значение max-age=3600 разрешает браузеру час не спрашивать сервер."
+          "В течение этого часа браузер может не спрашивать сервер."
         ]
       },
       "raw": {
@@ -98,29 +108,39 @@
         ],
         "used": [
           {
-            "concept": "stale_copy",
-            "surface": "сохранённой копией",
+            "concept": "cache_control",
+            "surface": "Значение",
             "named": false
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузеру",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "сохранённой копией",
+            "named": true
+          },
+          {
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "cache_control",
-            "proposition": "Сервер может добавить заголовок Cache-Control, когда отдаёт файл.",
+            "concept": "max_age",
+            "proposition": "Значение max-age задаёт срок, в течение которого браузер может пользоваться сохранённой копией без запроса к серверу.",
             "stated_in_text": true
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "expired_cache_redownloads",
-            "relation": "addresses"
-          }
-        ],
+        "misconceptions": [],
         "claims": [
           "Значение max-age=3600 разрешает браузеру час пользоваться сохранённой копией.",
-          "Значение max-age=3600 разрешает браузеру час не спрашивать сервер."
+          "В течение этого часа браузер может не спрашивать сервер."
         ]
       }
     },
@@ -128,24 +148,28 @@
       "text": "Через час копия считается устаревшей, но браузер не выбрасывает её сразу.",
       "extraction": {
         "role": "claim",
-        "introduced": [
-          {
-            "concept": "stale_copy",
-            "surface": "устаревшей",
-            "named": false
-          }
-        ],
+        "introduced": [],
         "used": [
           {
             "concept": "max_age",
             "surface": "Через час",
             "named": false
+          },
+          {
+            "concept": "stale_copy",
+            "surface": "копия",
+            "named": false
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "max_age",
-            "proposition": "Срок хранения истекает через час.",
+            "proposition": "Срок использования сохранённой копии по значению max-age=3600 составляет час.",
             "stated_in_text": true
           }
         ],
@@ -159,29 +183,33 @@
         ],
         "claims": [
           "Через час копия считается устаревшей.",
-          "Браузер не выбрасывает копию сразу."
+          "Браузер не выбрасывает устаревшую копию сразу."
         ]
       },
       "raw": {
         "role": "claim",
-        "introduced": [
-          {
-            "concept": "stale_copy",
-            "surface": "устаревшей",
-            "named": false
-          }
-        ],
+        "introduced": [],
         "used": [
           {
             "concept": "max_age",
             "surface": "Через час",
             "named": false
+          },
+          {
+            "concept": "stale_copy",
+            "surface": "копия",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "max_age",
-            "proposition": "Срок хранения истекает через час.",
+            "proposition": "Срок использования сохранённой копии по значению max-age=3600 составляет час.",
             "stated_in_text": true
           }
         ],
@@ -195,7 +223,7 @@
         ],
         "claims": [
           "Через час копия считается устаревшей.",
-          "Браузер не выбрасывает копию сразу."
+          "Браузер не выбрасывает устаревшую копию сразу."
         ]
       }
     },
@@ -206,18 +234,24 @@
         "introduced": [
           {
             "concept": "etag",
-            "surface": "ETag",
+            "surface": "`ETag` — короткий отпечаток содержимого",
             "named": true
           }
         ],
-        "used": [],
+        "used": [
+          {
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "Сервер мог прислать заголовок ETag вместе с файлом.",
-          "ETag — это короткий отпечаток содержимого."
+          "ETag — короткий отпечаток содержимого."
         ]
       },
       "raw": {
@@ -225,18 +259,24 @@
         "introduced": [
           {
             "concept": "etag",
-            "surface": "ETag",
+            "surface": "`ETag` — короткий отпечаток содержимого",
             "named": true
           }
         ],
-        "used": [],
+        "used": [
+          {
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "Сервер мог прислать заголовок ETag вместе с файлом.",
-          "ETag — это короткий отпечаток содержимого."
+          "ETag — короткий отпечаток содержимого."
         ]
       }
     },
@@ -244,17 +284,21 @@
       "text": "Устаревшую копию браузер проверяет: отправляет запрос с заголовком `If-None-Match`, в котором повторяет этот отпечаток.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [
-          {
-            "concept": "conditional_request",
-            "surface": "запрос с заголовком `If-None-Match`",
-            "named": true
-          }
-        ],
+        "introduced": [],
         "used": [
           {
             "concept": "stale_copy",
             "surface": "Устаревшую копию",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
+          },
+          {
+            "concept": "conditional_request",
+            "surface": "запрос с заголовком `If-None-Match`",
             "named": true
           },
           {
@@ -266,12 +310,12 @@
         "prerequisites": [
           {
             "concept": "stale_copy",
-            "proposition": "Копия уже считается устаревшей.",
+            "proposition": "Устаревшая копия сохраняется в браузере и может быть проверена.",
             "stated_in_text": true
           },
           {
             "concept": "etag",
-            "proposition": "У сервера есть отпечаток содержимого, который можно повторить в запросе.",
+            "proposition": "Сервер мог прислать вместе с файлом ETag — короткий отпечаток содержимого.",
             "stated_in_text": true
           }
         ],
@@ -285,24 +329,28 @@
         ],
         "claims": [
           "Браузер проверяет устаревшую копию.",
-          "Браузер отправляет запрос с заголовком `If-None-Match`.",
-          "В этом заголовке браузер повторяет отпечаток содержимого."
+          "Браузер отправляет запрос с заголовком If-None-Match.",
+          "Браузер повторяет в запросе отпечаток содержимого."
         ]
       },
       "raw": {
         "role": "mechanism",
-        "introduced": [
-          {
-            "concept": "conditional_request",
-            "surface": "запрос с заголовком `If-None-Match`",
-            "named": true
-          }
-        ],
+        "introduced": [],
         "used": [
           {
             "concept": "stale_copy",
             "surface": "Устаревшую копию",
-            "named": false
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
+          },
+          {
+            "concept": "conditional_request",
+            "surface": "запрос с заголовком `If-None-Match`",
+            "named": true
           },
           {
             "concept": "etag",
@@ -313,12 +361,12 @@
         "prerequisites": [
           {
             "concept": "stale_copy",
-            "proposition": "Копия уже считается устаревшей.",
+            "proposition": "Устаревшая копия сохраняется в браузере и может быть проверена.",
             "stated_in_text": true
           },
           {
             "concept": "etag",
-            "proposition": "У сервера есть отпечаток содержимого, который можно повторить в запросе.",
+            "proposition": "Сервер мог прислать вместе с файлом ETag — короткий отпечаток содержимого.",
             "stated_in_text": true
           }
         ],
@@ -332,8 +380,8 @@
         ],
         "claims": [
           "Браузер проверяет устаревшую копию.",
-          "Браузер отправляет запрос с заголовком `If-None-Match`.",
-          "В этом заголовке браузер повторяет отпечаток содержимого."
+          "Браузер отправляет запрос с заголовком If-None-Match.",
+          "Браузер повторяет в запросе отпечаток содержимого."
         ]
       }
     },
@@ -341,44 +389,50 @@
       "text": "Если файл на сервере не менялся, сервер отвечает кодом `304` без тела, и браузер снова пользуется своей копией.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [],
+        "introduced": [
+          {
+            "concept": "not_modified",
+            "surface": "`304`",
+            "named": true
+          }
+        ],
         "used": [
           {
-            "concept": "etag",
-            "surface": "этот отпечаток",
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "копией",
             "named": true
           },
           {
             "concept": "conditional_request",
-            "surface": "If-None-Match",
-            "named": true
-          },
-          {
-            "concept": "not_modified",
-            "surface": "304",
-            "named": true
-          },
-          {
-            "concept": "stale_copy",
-            "surface": "своей копией",
+            "surface": "`304`",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "conditional_request",
-            "proposition": "Браузер уже отправил условный запрос с отпечатком содержимого.",
-            "stated_in_text": true
-          },
-          {
             "concept": "etag",
-            "proposition": "Отпечаток содержимого позволяет серверу сравнить текущий файл с копией браузера.",
-            "stated_in_text": true
+            "proposition": "Сервер сопоставляет отпечаток из запроса с текущим содержимым файла.",
+            "stated_in_text": false
           },
           {
             "concept": "not_modified",
-            "proposition": "Если файл не менялся, сервер может ответить без тела.",
-            "stated_in_text": false
+            "proposition": "Код 304 означает, что файл не изменился и тело ответа не передаётся.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "proposition": "У браузера есть сохранённая копия файла.",
+            "stated_in_text": true
           }
         ],
         "questions_opened": [],
@@ -386,54 +440,60 @@
         "misconceptions": [
           {
             "id": "expired_cache_redownloads",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
           "Если файл на сервере не менялся, сервер отвечает кодом 304 без тела.",
-          "Браузер снова пользуется своей копией."
+          "После ответа 304 браузер снова пользуется своей копией."
         ]
       },
       "raw": {
         "role": "mechanism",
-        "introduced": [],
+        "introduced": [
+          {
+            "concept": "not_modified",
+            "surface": "`304`",
+            "named": true
+          }
+        ],
         "used": [
           {
-            "concept": "etag",
-            "surface": "этот отпечаток",
-            "named": false
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "копией",
+            "named": true
           },
           {
             "concept": "conditional_request",
-            "surface": "If-None-Match",
+            "surface": "`304`",
             "named": true
-          },
-          {
-            "concept": "not_modified",
-            "surface": "304",
-            "named": true
-          },
-          {
-            "concept": "stale_copy",
-            "surface": "своей копией",
-            "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "conditional_request",
-            "proposition": "Браузер уже отправил условный запрос с отпечатком содержимого.",
-            "stated_in_text": true
-          },
-          {
             "concept": "etag",
-            "proposition": "Отпечаток содержимого позволяет серверу сравнить текущий файл с копией браузера.",
-            "stated_in_text": true
+            "proposition": "Сервер сопоставляет отпечаток из запроса с текущим содержимым файла.",
+            "stated_in_text": false
           },
           {
             "concept": "not_modified",
-            "proposition": "Если файл не менялся, сервер может ответить без тела.",
-            "stated_in_text": false
+            "proposition": "Код 304 означает, что файл не изменился и тело ответа не передаётся.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "proposition": "У браузера есть сохранённая копия файла.",
+            "stated_in_text": true
           }
         ],
         "questions_opened": [],
@@ -441,31 +501,42 @@
         "misconceptions": [
           {
             "id": "expired_cache_redownloads",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
           "Если файл на сервере не менялся, сервер отвечает кодом 304 без тела.",
-          "Браузер снова пользуется своей копией."
+          "После ответа 304 браузер снова пользуется своей копией."
         ]
       }
     },
     {
       "text": "Если файл изменился, сервер присылает новую версию с новым `ETag`.",
       "extraction": {
-        "role": "claim",
-        "introduced": [],
-        "used": [
+        "role": "mechanism",
+        "introduced": [
           {
             "concept": "etag",
             "surface": "`ETag`",
             "named": true
           }
         ],
+        "used": [
+          {
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "файл",
+            "named": true
+          }
+        ],
         "prerequisites": [
           {
-            "concept": "conditional_request",
-            "proposition": "Браузер уже отправил условный запрос с отпечатком содержимого.",
+            "concept": "etag",
+            "proposition": "Если файл на сервере не менялся, сервер отвечает кодом 304 без тела, и браузер снова пользуется своей копией.",
             "stated_in_text": true
           }
         ],
@@ -474,28 +545,39 @@
         "misconceptions": [
           {
             "id": "expired_cache_redownloads",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
-          "Если файл изменился, сервер присылает новую версию.",
-          "Сервер присылает новую версию с новым `ETag`."
+          "Если файл изменился, сервер присылает новую версию файла.",
+          "Новая версия файла имеет новый ETag."
         ]
       },
       "raw": {
-        "role": "claim",
-        "introduced": [],
-        "used": [
+        "role": "mechanism",
+        "introduced": [
           {
             "concept": "etag",
             "surface": "`ETag`",
             "named": true
           }
         ],
+        "used": [
+          {
+            "concept": "new:server",
+            "surface": "сервер",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "файл",
+            "named": true
+          }
+        ],
         "prerequisites": [
           {
-            "concept": "conditional_request",
-            "proposition": "Браузер уже отправил условный запрос с отпечатком содержимого.",
+            "concept": "etag",
+            "proposition": "Если файл на сервере не менялся, сервер отвечает кодом 304 без тела, и браузер снова пользуется своей копией.",
             "stated_in_text": true
           }
         ],
@@ -504,12 +586,12 @@
         "misconceptions": [
           {
             "id": "expired_cache_redownloads",
-            "relation": "addresses"
+            "relation": "contradicts"
           }
         ],
         "claims": [
-          "Если файл изменился, сервер присылает новую версию.",
-          "Сервер присылает новую версию с новым `ETag`."
+          "Если файл изменился, сервер присылает новую версию файла.",
+          "Новая версия файла имеет новый ETag."
         ]
       }
     },
@@ -520,20 +602,35 @@
         "introduced": [],
         "used": [
           {
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
+          },
+          {
             "concept": "max_age",
             "surface": "срок хранения",
             "named": false
           },
           {
-            "concept": "stale_copy",
-            "surface": "устаревшую копию",
+            "concept": "new:saved_copy",
+            "surface": "копией",
             "named": true
           }
         ],
         "prerequisites": [
           {
+            "concept": "max_age",
+            "proposition": "Срок хранения истёк.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "conditional_request",
+            "proposition": "Браузер проверяет устаревшую копию условным запросом, не скачивая файл заново целиком, если файл не изменился.",
+            "stated_in_text": true
+          },
+          {
             "concept": "not_modified",
-            "proposition": "Если сервер отвечает 304, браузер не скачивает файл целиком заново, а продолжает использовать свою копию.",
+            "proposition": "При неизменившемся файле сервер отвечает 304 без тела, после чего браузер снова использует свою копию.",
             "stated_in_text": true
           }
         ],
@@ -546,7 +643,7 @@
           }
         ],
         "claims": [
-          "Так браузер экономит трафик даже после того, как срок хранения истёк."
+          "Браузер экономит трафик после истечения срока хранения, проверяя копию и получая ответ без тела, если файл не изменился."
         ]
       },
       "raw": {
@@ -554,20 +651,35 @@
         "introduced": [],
         "used": [
           {
-            "concept": "max_age",
-            "surface": "срок хранения",
-            "named": false
+            "concept": "new:browser",
+            "surface": "браузер",
+            "named": true
           },
           {
-            "concept": "stale_copy",
-            "surface": "устаревшую копию",
-            "named": false
+            "concept": "max_age",
+            "surface": "срок хранения",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "копией",
+            "named": true
           }
         ],
         "prerequisites": [
           {
+            "concept": "max_age",
+            "proposition": "Срок хранения истёк.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "conditional_request",
+            "proposition": "Браузер проверяет устаревшую копию условным запросом, не скачивая файл заново целиком, если файл не изменился.",
+            "stated_in_text": true
+          },
+          {
             "concept": "not_modified",
-            "proposition": "Если сервер отвечает 304, браузер не скачивает файл целиком заново, а продолжает использовать свою копию.",
+            "proposition": "При неизменившемся файле сервер отвечает 304 без тела, после чего браузер снова использует свою копию.",
             "stated_in_text": true
           }
         ],
@@ -580,7 +692,7 @@
           }
         ],
         "claims": [
-          "Так браузер экономит трафик даже после того, как срок хранения истёк."
+          "Браузер экономит трафик после истечения срока хранения, проверяя копию и получая ответ без тела, если файл не изменился."
         ]
       }
     },
@@ -592,27 +704,48 @@
         "used": [
           {
             "concept": "cache_control",
-            "surface": "Cache-Control",
+            "surface": "`Cache-Control`",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузеру",
+            "named": true
+          },
+          {
+            "concept": "new:server",
+            "surface": "сервер",
             "named": true
           },
           {
             "concept": "etag",
-            "surface": "ETag",
+            "surface": "`ETag`",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "файл",
             "named": true
           }
         ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [
+        "prerequisites": [
           {
-            "id": "expired_cache_redownloads",
-            "relation": "addresses"
+            "concept": "cache_control",
+            "proposition": "Заголовок Cache-Control сообщает, как долго браузер может пользоваться сохранённой копией, не спрашивая сервер.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "etag",
+            "proposition": "ETag позволяет браузеру проверить, изменился ли файл, не загружая его заново целиком.",
+            "stated_in_text": true
           }
         ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
         "claims": [
-          "Cache-Control говорит браузеру, сколько можно не спрашивать сервер.",
-          "ETag позволяет дёшево проверить, не изменился ли файл."
+          "Cache-Control говорит браузеру, сколько времени можно не спрашивать сервер.",
+          "ETag позволяет дёшево проверить, изменился ли файл."
         ]
       },
       "raw": {
@@ -621,27 +754,48 @@
         "used": [
           {
             "concept": "cache_control",
-            "surface": "Cache-Control",
+            "surface": "`Cache-Control`",
+            "named": true
+          },
+          {
+            "concept": "new:browser",
+            "surface": "браузеру",
+            "named": true
+          },
+          {
+            "concept": "new:server",
+            "surface": "сервер",
             "named": true
           },
           {
             "concept": "etag",
-            "surface": "ETag",
+            "surface": "`ETag`",
+            "named": true
+          },
+          {
+            "concept": "new:saved_copy",
+            "surface": "файл",
             "named": true
           }
         ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [
+        "prerequisites": [
           {
-            "id": "expired_cache_redownloads",
-            "relation": "addresses"
+            "concept": "cache_control",
+            "proposition": "Заголовок Cache-Control сообщает, как долго браузер может пользоваться сохранённой копией, не спрашивая сервер.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "etag",
+            "proposition": "ETag позволяет браузеру проверить, изменился ли файл, не загружая его заново целиком.",
+            "stated_in_text": true
           }
         ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
         "claims": [
-          "Cache-Control говорит браузеру, сколько можно не спрашивать сервер.",
-          "ETag позволяет дёшево проверить, не изменился ли файл."
+          "Cache-Control говорит браузеру, сколько времени можно не спрашивать сервер.",
+          "ETag позволяет дёшево проверить, изменился ли файл."
         ]
       }
     }

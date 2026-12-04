@@ -5,88 +5,82 @@
     "backend": "openai",
     "lang": "en",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
       "text": "In this section, we will talk about caching.",
       "extraction": {
         "role": "transition",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "cache",
             "surface": "caching",
             "named": false
           }
         ],
-        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": [
-          "This section will talk about caching."
-        ]
+        "claims": []
       },
       "raw": {
         "role": "transition",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "cache",
             "surface": "caching",
             "named": true
           }
         ],
-        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": [
-          "This section will talk about caching."
-        ]
+        "claims": []
       }
     },
     {
       "text": "Caching is a very important topic that every developer should understand.",
       "extraction": {
         "role": "motivation",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "cache",
             "surface": "Caching",
             "named": false
           }
         ],
-        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Caching is a very important topic.",
-          "Every developer should understand caching."
+          "Caching is a very important topic that every developer should understand."
         ]
       },
       "raw": {
         "role": "motivation",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "cache",
             "surface": "Caching",
             "named": true
           }
         ],
-        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Caching is a very important topic.",
-          "Every developer should understand caching."
+          "Caching is a very important topic that every developer should understand."
         ]
       }
     },
@@ -99,32 +93,27 @@
             "concept": "cache",
             "surface": "A cache",
             "named": true
-          },
+          }
+        ],
+        "used": [
           {
             "concept": "latency",
             "surface": "slow answer",
             "named": false
-          }
-        ],
-        "used": [],
-        "prerequisites": [
-          {
-            "concept": "cache",
-            "proposition": "A cache can store a copy of data for later reuse.",
-            "stated_in_text": true
           },
           {
-            "concept": "latency",
-            "proposition": "A slow answer takes a long time to get back.",
-            "stated_in_text": true
+            "concept": "new:data_request",
+            "surface": "request for the same data",
+            "named": true
           }
         ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "A cache keeps a copy of a slow answer close to where it is needed.",
-          "The next request for the same data is fast."
+          "The next request for the same data is fast because the cache keeps a copy nearby."
         ]
       },
       "raw": {
@@ -134,32 +123,27 @@
             "concept": "cache",
             "surface": "A cache",
             "named": true
-          },
+          }
+        ],
+        "used": [
           {
             "concept": "latency",
             "surface": "slow answer",
-            "named": false
-          }
-        ],
-        "used": [],
-        "prerequisites": [
-          {
-            "concept": "cache",
-            "proposition": "A cache can store a copy of data for later reuse.",
-            "stated_in_text": true
+            "named": true
           },
           {
-            "concept": "latency",
-            "proposition": "A slow answer takes a long time to get back.",
-            "stated_in_text": true
+            "concept": "new_data_request",
+            "surface": "request for the same data",
+            "named": true
           }
         ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "A cache keeps a copy of a slow answer close to where it is needed.",
-          "The next request for the same data is fast."
+          "The next request for the same data is fast because the cache keeps a copy nearby."
         ]
       }
     },
@@ -173,12 +157,22 @@
             "concept": "cache",
             "surface": "a cache",
             "named": true
+          },
+          {
+            "concept": "new:data_request",
+            "surface": "repeated requests",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "cache",
-            "proposition": "A cache keeps a copy of a slow answer close to where it is needed, so the next request for the same data is fast.",
+            "proposition": "A cache stores answers.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:data_request",
+            "proposition": "A cache makes later requests for the same data quick by keeping a copy nearby.",
             "stated_in_text": true
           }
         ],
@@ -187,7 +181,7 @@
         "misconceptions": [],
         "claims": [
           "A cache stores answers.",
-          "Repeated requests are quick."
+          "Repeated requests are quick because the cache stores answers."
         ]
       },
       "raw": {
@@ -198,12 +192,22 @@
             "concept": "cache",
             "surface": "a cache",
             "named": true
+          },
+          {
+            "concept": "new:data_request",
+            "surface": "repeated requests",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "cache",
-            "proposition": "A cache keeps a copy of a slow answer close to where it is needed, so the next request for the same data is fast.",
+            "proposition": "A cache stores answers.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:data_request",
+            "proposition": "A cache makes later requests for the same data quick by keeping a copy nearby.",
             "stated_in_text": true
           }
         ],
@@ -212,7 +216,7 @@
         "misconceptions": [],
         "claims": [
           "A cache stores answers.",
-          "Repeated requests are quick."
+          "Repeated requests are quick because the cache stores answers."
         ]
       }
     },
@@ -220,14 +224,20 @@
       "text": "For example, a weather app can keep this morning's forecast for ten minutes instead of asking the weather service on every screen refresh.",
       "extraction": {
         "role": "example",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "cache",
+            "surface": "keep",
+            "named": false
+          },
           {
             "concept": "new:weather_app",
             "surface": "a weather app",
             "named": true
           },
           {
-            "concept": "new:forecast",
+            "concept": "new:weather_forecast",
             "surface": "this morning's forecast",
             "named": true
           },
@@ -240,24 +250,22 @@
             "concept": "expiry",
             "surface": "for ten minutes",
             "named": false
-          }
-        ],
-        "used": [
+          },
           {
-            "concept": "cache",
-            "surface": "this morning's forecast",
-            "named": false
+            "concept": "new:screen_refresh",
+            "surface": "every screen refresh",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "cache",
-            "proposition": "A cache can keep a stored answer instead of asking again on every refresh.",
+            "proposition": "A cache keeps a copy of an answer so repeated requests can be quick.",
             "stated_in_text": true
           },
           {
-            "concept": "expiry",
-            "proposition": "A cached answer can be kept only for a limited time.",
+            "concept": "new:data_request",
+            "proposition": "A screen refresh can trigger a request for data from a service.",
             "stated_in_text": false
           }
         ],
@@ -265,50 +273,53 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "A weather app can keep this morning's forecast for ten minutes.",
-          "A weather app can do this instead of asking the weather service on every screen refresh."
+          "A weather app can keep this morning's forecast for ten minutes instead of asking the weather service on every screen refresh."
         ]
       },
       "raw": {
         "role": "example",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
-            "concept": "new:weather_app",
-            "surface": "a weather app",
+            "concept": "cache",
+            "surface": "keep",
             "named": false
           },
           {
-            "concept": "new:forecast",
+            "concept": "new:weather_app",
+            "surface": "a weather app",
+            "named": true
+          },
+          {
+            "concept": "new:weather_forecast",
             "surface": "this morning's forecast",
-            "named": false
+            "named": true
           },
           {
             "concept": "new:weather_service",
             "surface": "the weather service",
+            "named": true
+          },
+          {
+            "concept": "new:expiry",
+            "surface": "for ten minutes",
             "named": false
           },
           {
-            "concept": "expiry",
-            "surface": "for ten minutes",
-            "named": false
-          }
-        ],
-        "used": [
-          {
-            "concept": "cache",
-            "surface": "this morning's forecast",
-            "named": false
+            "concept": "new:screen_refresh",
+            "surface": "every screen refresh",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "cache",
-            "proposition": "A cache can keep a stored answer instead of asking again on every refresh.",
+            "proposition": "A cache keeps a copy of an answer so repeated requests can be quick.",
             "stated_in_text": true
           },
           {
-            "concept": "expiry",
-            "proposition": "A cached answer can be kept only for a limited time.",
+            "concept": "new:data_request",
+            "proposition": "A screen refresh can trigger a request for data from a service.",
             "stated_in_text": false
           }
         ],
@@ -316,8 +327,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "A weather app can keep this morning's forecast for ten minutes.",
-          "A weather app can do this instead of asking the weather service on every screen refresh."
+          "A weather app can keep this morning's forecast for ten minutes instead of asking the weather service on every screen refresh."
         ]
       }
     }

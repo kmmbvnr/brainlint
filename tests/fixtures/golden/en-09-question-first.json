@@ -5,9 +5,9 @@
     "backend": "openai",
     "lang": "en",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
@@ -15,7 +15,13 @@
       "extraction": {
         "role": "open_question",
         "introduced": [],
-        "used": [],
+        "used": [
+          {
+            "concept": "new:committed_transaction",
+            "surface": "a committed transaction",
+            "named": true
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [
           {
@@ -30,7 +36,13 @@
       "raw": {
         "role": "open_question",
         "introduced": [],
-        "used": [],
+        "used": [
+          {
+            "concept": "new:committed_transaction",
+            "surface": "a committed transaction",
+            "named": true
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [
           {
@@ -46,34 +58,48 @@
       "text": "It must survive, and if the power fails while a data page, one of the 8 KB blocks a table is stored in, is half-written, the table is corrupted.",
       "extraction": {
         "role": "claim",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:committed_transaction",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "durability",
+            "surface": "survive",
+            "named": false
+          },
+          {
+            "concept": "data_page",
+            "surface": "data page, one of the 8 KB blocks a table is stored in",
+            "named": true
+          },
           {
             "concept": "torn_page",
             "surface": "half-written",
             "named": false
           }
         ],
-        "used": [
-          {
-            "concept": "durability",
-            "surface": "It must survive",
-            "named": false
-          },
-          {
-            "concept": "data_page",
-            "surface": "a data page, one of the 8 KB blocks a table is stored in",
-            "named": true
-          }
-        ],
         "prerequisites": [
           {
-            "concept": "durability",
-            "proposition": "A committed transaction must survive a crash.",
+            "concept": "new:committed_transaction",
+            "proposition": "The transaction referred to by “It” is committed.",
             "stated_in_text": true
           },
           {
+            "concept": "durability",
+            "proposition": "A committed transaction should survive a crash.",
+            "stated_in_text": false
+          },
+          {
             "concept": "data_page",
-            "proposition": "A data page is an 8 KB block of a table file.",
+            "proposition": "A data page is an 8 KB block in which a table is stored.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "torn_page",
+            "proposition": "A page that is half-written can leave the table corrupted if power fails.",
             "stated_in_text": true
           }
         ],
@@ -83,40 +109,54 @@
         ],
         "misconceptions": [],
         "claims": [
-          "A committed transaction must survive a power failure.",
-          "If a data page is half-written when the power fails, the table is corrupted."
+          "A committed transaction must survive.",
+          "If power fails while a data page is half-written, the table is corrupted."
         ]
       },
       "raw": {
         "role": "claim",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:committed_transaction",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "durability",
+            "surface": "survive",
+            "named": false
+          },
+          {
+            "concept": "data_page",
+            "surface": "data page, one of the 8 KB blocks a table is stored in",
+            "named": true
+          },
           {
             "concept": "torn_page",
             "surface": "half-written",
             "named": false
           }
         ],
-        "used": [
-          {
-            "concept": "durability",
-            "surface": "It must survive",
-            "named": false
-          },
-          {
-            "concept": "data_page",
-            "surface": "a data page, one of the 8 KB blocks a table is stored in",
-            "named": true
-          }
-        ],
         "prerequisites": [
           {
-            "concept": "durability",
-            "proposition": "A committed transaction must survive a crash.",
+            "concept": "new:committed_transaction",
+            "proposition": "The transaction referred to by “It” is committed.",
             "stated_in_text": true
           },
           {
+            "concept": "durability",
+            "proposition": "A committed transaction should survive a crash.",
+            "stated_in_text": false
+          },
+          {
             "concept": "data_page",
-            "proposition": "A data page is an 8 KB block of a table file.",
+            "proposition": "A data page is an 8 KB block in which a table is stored.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "torn_page",
+            "proposition": "A page that is half-written can leave the table corrupted if power fails.",
             "stated_in_text": true
           }
         ],
@@ -126,8 +166,8 @@
         ],
         "misconceptions": [],
         "claims": [
-          "A committed transaction must survive a power failure.",
-          "If a data page is half-written when the power fails, the table is corrupted."
+          "A committed transaction must survive.",
+          "If power fails while a data page is half-written, the table is corrupted."
         ]
       }
     },
@@ -138,7 +178,7 @@
         "introduced": [
           {
             "concept": "wal",
-            "surface": "the write-ahead log",
+            "surface": "write-ahead log",
             "named": true
           },
           {
@@ -150,29 +190,24 @@
         "used": [
           {
             "concept": "data_page",
-            "surface": "a data page",
+            "surface": "data page",
             "named": true
+          },
+          {
+            "concept": "new:committed_transaction",
+            "surface": "the change",
+            "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "durability",
-            "proposition": "A committed transaction must survive a crash.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "torn_page",
-            "proposition": "A half-written data page can corrupt the table.",
-            "stated_in_text": true
-          },
-          {
             "concept": "wal",
-            "proposition": "The log records changes before the corresponding data page is changed.",
-            "stated_in_text": true
+            "proposition": "Recording a change in the log before modifying a data page helps protect against a half-written page after a power failure.",
+            "stated_in_text": false
           },
           {
             "concept": "flush",
-            "proposition": "Flushing makes the log durable on disk before the page change is at risk.",
+            "proposition": "Flushing the log to disk makes the log record persist through a power failure.",
             "stated_in_text": false
           }
         ],
@@ -189,41 +224,36 @@
         "introduced": [
           {
             "concept": "wal",
-            "surface": "the write-ahead log",
+            "surface": "write-ahead log",
             "named": true
           },
           {
             "concept": "flush",
             "surface": "flushes that log to disk",
-            "named": false
+            "named": true
           }
         ],
         "used": [
           {
             "concept": "data_page",
-            "surface": "a data page",
+            "surface": "data page",
             "named": true
+          },
+          {
+            "concept": "new:committed_transaction",
+            "surface": "the change",
+            "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "durability",
-            "proposition": "A committed transaction must survive a crash.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "torn_page",
-            "proposition": "A half-written data page can corrupt the table.",
-            "stated_in_text": true
-          },
-          {
             "concept": "wal",
-            "proposition": "The log records changes before the corresponding data page is changed.",
-            "stated_in_text": true
+            "proposition": "Recording a change in the log before modifying a data page helps protect against a half-written page after a power failure.",
+            "stated_in_text": false
           },
           {
             "concept": "flush",
-            "proposition": "Flushing makes the log durable on disk before the page change is at risk.",
+            "proposition": "Flushing the log to disk makes the log record persist through a power failure.",
             "stated_in_text": false
           }
         ],
@@ -239,29 +269,29 @@
     {
       "text": "Only then does it report the commit as successful to the client.",
       "extraction": {
-        "role": "instruction",
+        "role": "mechanism",
         "introduced": [],
         "used": [
           {
-            "concept": "commit_ack",
-            "surface": "report the commit as successful to the client",
-            "named": false
-          },
-          {
-            "concept": "wal",
-            "surface": "it",
-            "named": false
-          },
-          {
             "concept": "flush",
-            "surface": "Only then",
+            "surface": "flushes",
+            "named": true
+          },
+          {
+            "concept": "commit_ack",
+            "surface": "report the commit as successful",
             "named": false
+          },
+          {
+            "concept": "new:committed_transaction",
+            "surface": "the commit",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "wal",
-            "proposition": "The write-ahead log has already been flushed to disk before the commit is acknowledged.",
+            "proposition": "The write-ahead log is flushed to disk before the commit is reported as successful.",
             "stated_in_text": true
           }
         ],
@@ -273,29 +303,29 @@
         ]
       },
       "raw": {
-        "role": "instruction",
+        "role": "mechanism",
         "introduced": [],
         "used": [
           {
-            "concept": "commit_ack",
-            "surface": "report the commit as successful to the client",
-            "named": false
-          },
-          {
-            "concept": "wal",
-            "surface": "it",
-            "named": false
-          },
-          {
             "concept": "flush",
-            "surface": "Only then",
-            "named": false
+            "surface": "flushes",
+            "named": true
+          },
+          {
+            "concept": "commit_ack",
+            "surface": "report the commit as successful",
+            "named": true
+          },
+          {
+            "concept": "new:committed_transaction",
+            "surface": "the commit",
+            "named": true
           }
         ],
         "prerequisites": [
           {
             "concept": "wal",
-            "proposition": "The write-ahead log has already been flushed to disk before the commit is acknowledged.",
+            "proposition": "The write-ahead log is flushed to disk before the commit is reported as successful.",
             "stated_in_text": true
           }
         ],
@@ -315,24 +345,19 @@
         "used": [
           {
             "concept": "data_page",
-            "surface": "The data page itself",
+            "surface": "The data page",
             "named": true
           },
           {
-            "concept": "commit_ack",
+            "concept": "new:committed_transaction",
             "surface": "the commit",
-            "named": false
-          },
-          {
-            "concept": "flush",
-            "surface": "written to disk",
-            "named": false
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "commit_ack",
-            "proposition": "The commit has already been reported as successful before the data page is written to disk.",
+            "concept": "data_page",
+            "proposition": "The data page is eventually written to disk after the commit.",
             "stated_in_text": true
           }
         ],
@@ -340,8 +365,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "The data page itself is written to disk later.",
-          "The data page itself is written to disk sometimes minutes after the commit."
+          "The data page itself is written to disk later, sometimes minutes after the commit."
         ]
       },
       "raw": {
@@ -350,24 +374,19 @@
         "used": [
           {
             "concept": "data_page",
-            "surface": "The data page itself",
-            "named": false
+            "surface": "The data page",
+            "named": true
           },
           {
-            "concept": "commit_ack",
+            "concept": "new:committed_transaction",
             "surface": "the commit",
-            "named": false
-          },
-          {
-            "concept": "flush",
-            "surface": "written to disk",
-            "named": false
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "commit_ack",
-            "proposition": "The commit has already been reported as successful before the data page is written to disk.",
+            "concept": "data_page",
+            "proposition": "The data page is eventually written to disk after the commit.",
             "stated_in_text": true
           }
         ],
@@ -375,8 +394,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "The data page itself is written to disk later.",
-          "The data page itself is written to disk sometimes minutes after the commit."
+          "The data page itself is written to disk later, sometimes minutes after the commit."
         ]
       }
     },
@@ -384,13 +402,14 @@
       "text": "After a crash, PostgreSQL replays the log and repeats every change that had not reached the data pages yet.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "crash_recovery",
-            "surface": "After a crash, PostgreSQL replays the log",
+            "surface": "replays the log and repeats every change that had not reached the data pages yet",
             "named": false
-          },
+          }
+        ],
+        "used": [
           {
             "concept": "wal",
             "surface": "the log",
@@ -398,19 +417,19 @@
           },
           {
             "concept": "data_page",
-            "surface": "the data pages",
+            "surface": "data pages",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "crash_recovery",
-            "proposition": "After a crash, PostgreSQL can replay the write-ahead log.",
+            "concept": "wal",
+            "proposition": "The log contains records of changes made to data pages.",
             "stated_in_text": true
           },
           {
-            "concept": "wal",
-            "proposition": "Some changes were recorded in the write-ahead log before they reached the data pages.",
+            "concept": "data_page",
+            "proposition": "Changes may not yet have reached the data pages when a crash occurs.",
             "stated_in_text": true
           }
         ],
@@ -418,39 +437,39 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "After a crash, PostgreSQL replays the log.",
-          "PostgreSQL repeats every change that had not reached the data pages yet."
+          "After a crash, PostgreSQL replays the log and repeats every change that had not reached the data pages yet."
         ]
       },
       "raw": {
         "role": "mechanism",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "crash_recovery",
-            "surface": "After a crash, PostgreSQL replays the log",
-            "named": false
-          },
+            "surface": "replays the log and repeats every change that had not reached the data pages yet",
+            "named": true
+          }
+        ],
+        "used": [
           {
             "concept": "wal",
             "surface": "the log",
-            "named": false
+            "named": true
           },
           {
             "concept": "data_page",
-            "surface": "the data pages",
-            "named": false
+            "surface": "data pages",
+            "named": true
           }
         ],
         "prerequisites": [
           {
-            "concept": "crash_recovery",
-            "proposition": "After a crash, PostgreSQL can replay the write-ahead log.",
+            "concept": "wal",
+            "proposition": "The log contains records of changes made to data pages.",
             "stated_in_text": true
           },
           {
-            "concept": "wal",
-            "proposition": "Some changes were recorded in the write-ahead log before they reached the data pages.",
+            "concept": "data_page",
+            "proposition": "Changes may not yet have reached the data pages when a crash occurs.",
             "stated_in_text": true
           }
         ],
@@ -458,8 +477,7 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "After a crash, PostgreSQL replays the log.",
-          "PostgreSQL repeats every change that had not reached the data pages yet."
+          "After a crash, PostgreSQL replays the log and repeats every change that had not reached the data pages yet."
         ]
       }
     }

@@ -5,9 +5,9 @@
     "backend": "openai",
     "lang": "ru",
     "date": "2026-12-04",
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6-luna",
     "prompt_version": "extract-v2",
-    "reasoning_effort": "low"
+    "reasoning_effort": "none"
   },
   "extractions": [
     {
@@ -15,7 +15,13 @@
       "extraction": {
         "role": "open_question",
         "introduced": [],
-        "used": [],
+        "used": [
+          {
+            "concept": "cross_origin_request",
+            "surface": "запрос `PUT` на другой домен",
+            "named": false
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [
           {
@@ -30,7 +36,13 @@
       "raw": {
         "role": "open_question",
         "introduced": [],
-        "used": [],
+        "used": [
+          {
+            "concept": "cross_origin_request",
+            "surface": "запрос `PUT` на другой домен",
+            "named": true
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [
           {
@@ -50,16 +62,25 @@
         "used": [
           {
             "concept": "csrf_risk",
-            "surface": "скрипт с одного сайта мог бы незаметно менять данные на другом сайте от имени пользователя",
+            "surface": "менять данные на другом сайте от имени пользователя",
             "named": false
           }
         ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [
-          "s1.q1"
+        "prerequisites": [
+          {
+            "concept": "cross_origin_request",
+            "proposition": "Скрипт с одного сайта может отправить запрос на другой сайт.",
+            "stated_in_text": false
+          }
         ],
-        "misconceptions": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "cors_protects_server",
+            "relation": "contradicts"
+          }
+        ],
         "claims": [
           "Скрипт с одного сайта мог бы незаметно менять данные на другом сайте от имени пользователя."
         ]
@@ -70,16 +91,25 @@
         "used": [
           {
             "concept": "csrf_risk",
-            "surface": "скрипт с одного сайта мог бы незаметно менять данные на другом сайте от имени пользователя",
-            "named": false
+            "surface": "менять данные на другом сайте от имени пользователя",
+            "named": true
           }
         ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [
-          "s1.q1"
+        "prerequisites": [
+          {
+            "concept": "cross_origin_request",
+            "proposition": "Скрипт с одного сайта может отправить запрос на другой сайт.",
+            "stated_in_text": false
+          }
         ],
-        "misconceptions": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [
+          {
+            "id": "cors_protects_server",
+            "relation": "contradicts"
+          }
+        ],
         "claims": [
           "Скрипт с одного сайта мог бы незаметно менять данные на другом сайте от имени пользователя."
         ]
@@ -89,8 +119,7 @@
       "text": "Поэтому браузер сначала спрашивает разрешения: отправляет запрос `OPTIONS` с заголовками `Origin` и `Access-Control-Request-Method`.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "preflight",
             "surface": "запрос `OPTIONS`",
@@ -98,7 +127,7 @@
           },
           {
             "concept": "origin_header",
-            "surface": "`Origin`",
+            "surface": "заголовками `Origin`",
             "named": false
           },
           {
@@ -107,25 +136,44 @@
             "named": false
           }
         ],
-        "prerequisites": [
+        "used": [
           {
             "concept": "cross_origin_request",
-            "proposition": "это запрос на другой домен",
+            "surface": "на другой домен",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "csrf_risk",
+            "proposition": "Скрипт с одного сайта мог бы незаметно менять данные на другом сайте от имени пользователя.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:preflight_permission_check",
+            "proposition": "Браузер сначала запрашивает разрешение перед отправкой запроса на другой домен.",
             "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [
+          {
+            "id": "cors_protects_server",
+            "relation": "contradicts"
+          }
+        ],
         "claims": [
-          "Браузер сначала спрашивает разрешения.",
-          "Браузер отправляет запрос `OPTIONS` с заголовками `Origin` и `Access-Control-Request-Method`."
+          "Браузер сначала спрашивает разрешения, отправляя запрос OPTIONS.",
+          "Запрос OPTIONS содержит заголовок Origin.",
+          "Запрос OPTIONS содержит заголовок Access-Control-Request-Method."
         ]
       },
       "raw": {
         "role": "mechanism",
-        "introduced": [],
-        "used": [
+        "introduced": [
           {
             "concept": "preflight",
             "surface": "запрос `OPTIONS`",
@@ -133,7 +181,7 @@
           },
           {
             "concept": "origin_header",
-            "surface": "`Origin`",
+            "surface": "заголовками `Origin`",
             "named": true
           },
           {
@@ -142,19 +190,39 @@
             "named": true
           }
         ],
-        "prerequisites": [
+        "used": [
           {
             "concept": "cross_origin_request",
-            "proposition": "это запрос на другой домен",
+            "surface": "на другой домен",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "csrf_risk",
+            "proposition": "Скрипт с одного сайта мог бы незаметно менять данные на другом сайте от имени пользователя.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:preflight_permission_check",
+            "proposition": "Браузер сначала запрашивает разрешение перед отправкой запроса на другой домен.",
             "stated_in_text": false
           }
         ],
         "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [
+          {
+            "id": "cors_protects_server",
+            "relation": "contradicts"
+          }
+        ],
         "claims": [
-          "Браузер сначала спрашивает разрешения.",
-          "Браузер отправляет запрос `OPTIONS` с заголовками `Origin` и `Access-Control-Request-Method`."
+          "Браузер сначала спрашивает разрешения, отправляя запрос OPTIONS.",
+          "Запрос OPTIONS содержит заголовок Origin.",
+          "Запрос OPTIONS содержит заголовок Access-Control-Request-Method."
         ]
       }
     },
@@ -162,34 +230,28 @@
       "text": "Сервер отвечает заголовком `Access-Control-Allow-Methods`, и только если `PUT` в нём есть, браузер отправляет настоящий запрос.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [
-          {
-            "concept": "allow_methods_header",
-            "surface": "Access-Control-Allow-Methods",
-            "named": false
-          }
-        ],
+        "introduced": [],
         "used": [
           {
-            "concept": "preflight",
-            "surface": "настоящий запрос",
+            "concept": "allow_methods_header",
+            "surface": "заголовком `Access-Control-Allow-Methods`",
             "named": false
           },
           {
-            "concept": "request_method_header",
-            "surface": "PUT",
-            "named": false
-          },
-          {
-            "concept": "origin_header",
-            "surface": "`Access-Control-Allow-Methods`",
+            "concept": "new:preflight_permission_check",
+            "surface": "только если `PUT` в нём есть",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "cross_origin_request",
-            "proposition": "Сначала браузер уже отправил предварительный запрос с заголовками `Origin` и `Access-Control-Request-Method`.",
+            "concept": "allow_methods_header",
+            "proposition": "Сервер указывает в заголовке Access-Control-Allow-Methods, какие методы разрешены.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:preflight_permission_check",
+            "proposition": "Браузер отправляет настоящий запрос PUT только при наличии PUT в ответе сервера.",
             "stated_in_text": true
           }
         ],
@@ -202,40 +264,34 @@
           }
         ],
         "claims": [
-          "Сервер отвечает заголовком `Access-Control-Allow-Methods`.",
-          "Если `PUT` есть в `Access-Control-Allow-Methods`, браузер отправляет настоящий запрос."
+          "Сервер отвечает заголовком Access-Control-Allow-Methods.",
+          "Браузер отправляет настоящий запрос только если PUT указан в заголовке Access-Control-Allow-Methods."
         ]
       },
       "raw": {
         "role": "mechanism",
-        "introduced": [
-          {
-            "concept": "allow_methods_header",
-            "surface": "Access-Control-Allow-Methods",
-            "named": true
-          }
-        ],
+        "introduced": [],
         "used": [
           {
-            "concept": "preflight",
-            "surface": "настоящий запрос",
-            "named": false
+            "concept": "allow_methods_header",
+            "surface": "заголовком `Access-Control-Allow-Methods`",
+            "named": true
           },
           {
-            "concept": "request_method_header",
-            "surface": "PUT",
-            "named": false
-          },
-          {
-            "concept": "origin_header",
-            "surface": "`Access-Control-Allow-Methods`",
+            "concept": "new:preflight_permission_check",
+            "surface": "только если `PUT` в нём есть",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "cross_origin_request",
-            "proposition": "Сначала браузер уже отправил предварительный запрос с заголовками `Origin` и `Access-Control-Request-Method`.",
+            "concept": "allow_methods_header",
+            "proposition": "Сервер указывает в заголовке Access-Control-Allow-Methods, какие методы разрешены.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:preflight_permission_check",
+            "proposition": "Браузер отправляет настоящий запрос PUT только при наличии PUT в ответе сервера.",
             "stated_in_text": true
           }
         ],
@@ -248,8 +304,8 @@
           }
         ],
         "claims": [
-          "Сервер отвечает заголовком `Access-Control-Allow-Methods`.",
-          "Если `PUT` есть в `Access-Control-Allow-Methods`, браузер отправляет настоящий запрос."
+          "Сервер отвечает заголовком Access-Control-Allow-Methods.",
+          "Браузер отправляет настоящий запрос только если PUT указан в заголовке Access-Control-Allow-Methods."
         ]
       }
     }

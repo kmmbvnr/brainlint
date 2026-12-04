@@ -1,4 +1,7 @@
-"""OpenAI extraction backend with an on-disk response cache (D10).
+"""OpenAI extraction backend with an on-disk response cache (D10, D24).
+
+- Responses API with a strict JSON schema and ``store: false``: the user's text is not stored
+  at OpenAI (D24).
 
 - The key comes only from the environment: ``OPENAI_API_KEY``, or the variable named by
   ``llm.api_key_env``. ``OPENAI_BASE_URL`` is honoured by the SDK. A key is never read from or
@@ -156,6 +159,7 @@ class OpenAIExtractor:
         cache: ResponseCache,
         usage: Usage,
         reasoning_effort: str | None = None,
+        store: bool = False,
         offline_only: bool = False,
     ) -> None:
         self.model = model
@@ -163,45 +167,51 @@ class OpenAIExtractor:
         self.cache = cache
         self.usage = usage
         self.reasoning_effort = reasoning_effort
+        self.store = store
         self.offline_only = offline_only
         self.canonicalizer: Canonicalizer | None = None
         self.last_raw: dict[str, Any] | None = None
 
     def _options(self) -> dict[str, Any]:
-        return {"reasoning_effort": self.reasoning_effort} if self.reasoning_effort else {}
+        """Request options that change the answer; part of the cache key."""
+        return {"reasoning": {"effort": self.reasoning_effort}} if self.reasoning_effort else {}
 
     def _call(self, messages: list[dict[str, str]]) -> tuple[dict[str, Any], dict[str, int]]:
         if self.client is None:
             raise BackendError("no OpenAI client configured")
         try:
-            response = self.client.chat.completions.create(
+            response = self.client.responses.create(
                 model=self.model,
-                messages=messages,
-                response_format={
-                    "type": "json_schema",
-                    "json_schema": {
+                input=messages,
+                text={
+                    "format": {
+                        "type": "json_schema",
                         "name": "sentence_extraction",
                         "strict": True,
                         "schema": SCHEMA,
-                    },
+                    }
                 },
+                store=self.store,
                 **self._options(),
             )
         except Exception as exc:  # the SDK has already retried transient errors
             raise BackendError(f"OpenAI request failed: {type(exc).__name__}: {exc}") from None
-        message = response.choices[0].message
-        if getattr(message, "refusal", None):
-            raise BackendError(f"the model refused the extraction: {message.refusal}")
+        for item in getattr(response, "output", None) or []:
+            for part in getattr(item, "content", None) or []:
+                if getattr(part, "type", None) == "refusal":
+                    raise BackendError(f"the model refused the extraction: {part.refusal}")
         try:
-            raw = json.loads(message.content)
+            raw = json.loads(response.output_text)
         except (TypeError, ValueError) as exc:
             raise BackendError(f"the model returned invalid JSON: {exc}") from None
+        if not isinstance(raw, dict):
+            raise BackendError("the model returned invalid JSON: not an object")
         usage = response.usage
-        details = getattr(usage, "prompt_tokens_details", None)
+        details = getattr(usage, "input_tokens_details", None)
         return raw, {
-            "input_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+            "input_tokens": getattr(usage, "input_tokens", 0) or 0,
             "cached_input_tokens": getattr(details, "cached_tokens", 0) or 0,
-            "output_tokens": getattr(usage, "completion_tokens", 0) or 0,
+            "output_tokens": getattr(usage, "output_tokens", 0) or 0,
         }
 
     def raw_response(self, messages: list[dict[str, str]], sentence: Sentence) -> dict[str, Any]:
@@ -263,5 +273,6 @@ def make_openai_extractor(llm: dict[str, Any], client: Any | None = None) -> Ope
         cache=ResponseCache(),
         usage=Usage(model=model, pricing=llm.get("pricing") or {}),
         reasoning_effort=llm.get("reasoning_effort"),
+        store=bool(llm.get("store", False)),
         offline_only=offline_only,
     )
