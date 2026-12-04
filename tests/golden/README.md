@@ -1,7 +1,7 @@
 # Golden reference cases
 
 Short original passages that define what brainlint must flag and must leave alone, for which
-reader. All texts were written for this repository by QA (issue #4) and are original; no
+reader. All texts were written for this repository by QA (issues #4 and #8) and are original; no
 third-party text is included.
 
 Each case is a pair:
@@ -43,7 +43,13 @@ uv run --with pyyaml python tests/golden/check_cases.py
 | `ru-09-reverse-cohesion` | RED001 | target + control | DNS for beginners: window RED001 for the expert only, never on the analogy |
 | `ru-10-code-block` | MIS001 | target | the surprise lives in a code block; MIS001 anchors on the next prose sentence (D18) |
 
-REF001, QUD002 and RED002 (D9) get their own cases in #7.
+Issue #8 adds ten original cases about recovering a file. English and Russian cases 11 test
+an unidentified badge and a card introduced two sentences earlier (REF001). Cases 12 compare
+a branding detour with a useful preview aside (RED002). Cases 13 test unfamiliar recovery
+terms (LOD003). Cases 14 leave the destination question open at section end (QUD002).
+Cases 15 compare four simultaneously open questions with four opened and closed in turn
+(QUD003). For these short passages the informativeness floor is zero to isolate the target
+rule. The open-question limit of three is the D21 assumption.
 
 `ru-04` and `ru-07` are a pair: same personas, same facts, different order. The tool must flag the
 first and not the second.
@@ -107,8 +113,10 @@ A verdict is `ok` or a rule id (D8; the names in brackets are the D7 names):
 | `RED001` (redundant) | filler, an empty paraphrase, or (window-level only) below the persona's informativeness floor (D16) |
 | `MIS001` (misconception-clash) | contradicts something this reader wrongly believes, and the text does not address it |
 | `QUD001` (unmotivated) | answers a question the reader does not have yet |
-
-`REF001`, `QUD002` and `RED002` are valid verdicts too; their cases are in #7.
+| `REF001` | definite reference without an identifiable antecedent |
+| `RED002` | material outside this reader’s goal |
+| `QUD002` | question still unanswered at the end of an eligible section |
+| `QUD003` | first sentence pushing the open-question count over the limit |
 
 ### Matching brainlint output
 

@@ -1,0 +1,89 @@
+id: en-11-unknown-copy
+language: en
+text: en-11-unknown-copy.md
+phenomenon: REF001
+kind: target
+summary: The instruction points to a particular badge never identified by the guide, even for an administrator.
+concepts:
+  backup:
+    label: backup
+  restore:
+    label: restore
+personas:
+- id: novice
+  stereotype: First-time user of the backup panel who can navigate files.
+  goal: Recover my lost file.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Daily user of the panel who has restored files from a dated copy.
+  goal: Recover a file and verify the restored copy.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Backup administrator who also trains support staff.
+  goal: Write support instructions for recovery and maintaining this panel.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Open the backup panel.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The named panel gives me a starting point.
+    target:
+      verdict: ok
+      strict: hard
+      why: The named panel gives me a starting point.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The named panel gives me a starting point.
+- n: 2
+  text: Look for the badge we mentioned earlier.
+  role: instruction
+  expect:
+    novice:
+      verdict: REF001
+      strict: hard
+      why: No badge has been mentioned, so even knowing the panel cannot tell me which badge the author meant.
+    target:
+      verdict: REF001
+      strict: hard
+      why: No badge has been mentioned, so even knowing the panel cannot tell me which badge the author meant.
+    expert:
+      verdict: REF001
+      strict: hard
+      why: No badge has been mentioned, so even knowing the panel cannot tell me which badge the author meant.
+- n: 3
+  text: Choose the date when the file was still present.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: I can identify a date without knowing the badge.
+    target:
+      verdict: ok
+      strict: hard
+      why: I can identify a date without knowing the badge.
+    expert:
+      verdict: ok
+      strict: hard
+      why: I can identify a date without knowing the badge.

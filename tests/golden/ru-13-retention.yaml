@@ -1,0 +1,94 @@
+id: ru-13-retention
+language: ru
+text: ru-13-retention.md
+phenomenon: LOD003
+kind: target
+summary: Оператору предлагают сверить маркер без определения; администратор умеет его читать.
+concepts:
+  backup:
+    label: резервная копия
+  restore:
+    label: восстановление
+  consistency_marker:
+    label: маркер согласованности
+personas:
+- id: novice
+  stereotype: Впервые открывает панель копирования, умеет работать с файлами.
+  goal: Вернуть потерянный файл.
+  overlay:
+    backup: 1
+    restore: 1
+    consistency_marker: 0
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Пользуется панелью ежедневно, восстанавливал файлы по дате.
+  goal: Восстановить файл и проверить результат.
+  overlay:
+    backup: 2
+    restore: 2
+    consistency_marker: 1
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Администратор резервного копирования, обучает службу поддержки.
+  goal: Подготовить инструкцию по восстановлению и обслуживанию панели.
+  overlay:
+    backup: 3
+    restore: 3
+    consistency_marker: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Откройте список сохранённых копий.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Я могу найти список.
+    target:
+      verdict: ok
+      strict: hard
+      why: Я могу найти список.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Я могу найти список.
+- n: 2
+  text: Перед восстановлением сверьте маркер согласованности.
+  role: instruction
+  expect:
+    novice:
+      verdict: LOD003
+      strict: hard
+      why: Как прочитать маркер и понять, что файл можно возвращать?
+    target:
+      verdict: LOD003
+      strict: hard
+      why: Как прочитать маркер и понять, что файл можно возвращать?
+    expert:
+      verdict: ok
+      strict: hard
+      why: Я обслуживаю систему и умею проверять этот маркер.
+- n: 3
+  text: Выберите нужный файл по имени.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Имя позволяет найти файл.
+    target:
+      verdict: ok
+      strict: hard
+      why: Имя позволяет найти файл.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Имя позволяет найти файл.

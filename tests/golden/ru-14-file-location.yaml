@@ -1,0 +1,137 @@
+id: ru-14-file-location
+language: ru
+text: ru-14-file-location.md
+phenomenon: QUD002
+kind: target
+summary: Вопрос о каталоге остаётся открытым после пяти предложений; место зависит от настроек этой установки.
+concepts:
+  backup:
+    label: резервная копия
+  restore:
+    label: восстановление
+personas:
+- id: novice
+  stereotype: Впервые открывает панель копирования, умеет работать с файлами.
+  goal: Вернуть потерянный файл.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Пользуется панелью ежедневно, восстанавливал файлы по дате.
+  goal: Восстановить файл и проверить результат.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Администратор резервного копирования, обучает службу поддержки.
+  goal: Подготовить инструкцию по восстановлению и обслуживанию панели.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: В какой каталог эта установка возвращает файл?
+  role: open_question
+  expect:
+    novice:
+      verdict: QUD002
+      strict: hard
+      why: К концу раздела нет ни пути, ни способа определить каталог.
+    target:
+      verdict: QUD002
+      strict: hard
+      why: К концу раздела нет ни пути, ни способа определить каталог.
+    expert:
+      verdict: QUD002
+      strict: hard
+      why: К концу раздела нет ни пути, ни способа определить каталог.
+- n: 2
+  text: Откройте панель копирования.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Панель названа.
+    target:
+      verdict: ok
+      strict: hard
+      why: Панель названа.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Панель названа.
+- n: 3
+  text: Укажите дату последней рабочей версии.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Дата определяет нужную копию.
+    target:
+      verdict: ok
+      strict: hard
+      why: Дата определяет нужную копию.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Дата определяет нужную копию.
+- n: 4
+  text: Выберите имя файла в списке.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Я могу найти строку по имени.
+    target:
+      verdict: ok
+      strict: hard
+      why: Я могу найти строку по имени.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Я могу найти строку по имени.
+- n: 5
+  text: Нажмите кнопку восстановления.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Кнопка запускает процесс.
+    target:
+      verdict: ok
+      strict: hard
+      why: Кнопка запускает процесс.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Кнопка запускает процесс.
+- n: 6
+  text: Зелёная галочка означает, что копирование завершено.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Галочка объясняет, когда операция закончилась.
+    target:
+      verdict: ok
+      strict: hard
+      why: Галочка объясняет, когда операция закончилась.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Галочка объясняет, когда операция закончилась.

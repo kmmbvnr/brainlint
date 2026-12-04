@@ -1,0 +1,89 @@
+id: ru-12-helpful-aside
+language: ru
+text: ru-12-helpful-aside.md
+phenomenon: RED002
+kind: control
+summary: Короткое отступление о просмотре файла предотвращает восстановление неправильной версии.
+concepts:
+  backup:
+    label: резервная копия
+  restore:
+    label: восстановление
+personas:
+- id: novice
+  stereotype: Впервые открывает панель копирования, умеет работать с файлами.
+  goal: Вернуть потерянный файл.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Пользуется панелью ежедневно, восстанавливал файлы по дате.
+  goal: Восстановить файл и проверить результат.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Администратор резервного копирования, обучает службу поддержки.
+  goal: Подготовить инструкцию по восстановлению и обслуживанию панели.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Выберите копию за вчера.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Дата определяет версию.
+    target:
+      verdict: ok
+      strict: hard
+      why: Дата определяет версию.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Дата определяет версию.
+- n: 2
+  text: Кстати, в окне просмотра можно проверить содержимое файла до восстановления.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Предварительный просмотр помогает вернуть именно нужный файл.
+    target:
+      verdict: ok
+      strict: hard
+      why: Предварительный просмотр помогает вернуть именно нужный файл.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Предварительный просмотр помогает вернуть именно нужный файл.
+- n: 3
+  text: Убедившись, что это нужная версия, нажмите «Вернуть».
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Теперь понятно, какую версию верну.
+    target:
+      verdict: ok
+      strict: hard
+      why: Теперь понятно, какую версию верну.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Теперь понятно, какую версию верну.
