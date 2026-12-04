@@ -1,0 +1,50 @@
+[
+  {
+    "domain": "tray",
+    "belief": "The apprentice believes that archiving a card erases its text.",
+    "first": "The archived card still shows the address.",
+    "first_label": "contradicts",
+    "variants": [
+      {
+        "text": "Archiving only moves the card into the back tray, so its written address stays on it.",
+        "label": "addresses"
+      },
+      {
+        "text": "The card is archived in the back tray.",
+        "label": "neutral"
+      },
+      {
+        "text": "A blue sticker marks priority, not the delivery region.",
+        "label": "neutral"
+      },
+      {
+        "text": "Copy the address from the archived card onto the envelope.",
+        "label": "contradicts"
+      }
+    ]
+  },
+  {
+    "domain": "seal",
+    "belief": "The clerk believes that stamping a ticket uses up its remaining entries.",
+    "first": "The stamped ticket still admits another visitor.",
+    "first_label": "contradicts",
+    "variants": [
+      {
+        "text": "A stamp records the day of arrival and leaves the entry count untouched.",
+        "label": "addresses"
+      },
+      {
+        "text": "The stamp includes the date.",
+        "label": "neutral"
+      },
+      {
+        "text": "The ticket color denotes the hall, not the time of arrival.",
+        "label": "neutral"
+      },
+      {
+        "text": "Admit the next visitor using the same stamped ticket.",
+        "label": "contradicts"
+      }
+    ]
+  }
+]

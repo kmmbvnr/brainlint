@@ -40,9 +40,11 @@ def dump(path, obj):
 
 
 class Calls:
-    def __init__(self, live):
+    def __init__(self, live, *, directory=DATA, budget=0.10, max_calls=68):
         self.responses = self
-        self.path = DATA / "responses.json"
+        self.path = directory / "responses.json"
+        self.budget = budget
+        self.max_calls = max_calls
         self.rows = json.loads(self.path.read_text()) if self.path.exists() else {}
         self.client = None
         if live:
@@ -59,7 +61,11 @@ class Calls:
         if key not in self.rows:
             reserve = (len(payload) + 2048) * 1e-7 + 1100 * 5e-7
             spent = sum(r["charge"] for r in self.rows.values())
-            if self.client is None or spent + reserve > 0.10 or len(self.rows) >= 68:
+            if (
+                self.client is None
+                or spent + reserve > self.budget
+                or len(self.rows) >= self.max_calls
+            ):
                 raise ValueError("offline miss or budget exhausted")
             # Persist the reservation before dispatch so an interrupted request stays charged.
             self.rows[key] = {"charge": reserve}
