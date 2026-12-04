@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 EN = {
+    "window": "the passage beginning {q} covers familiar material. Offer it as a collapsible note.",
+    "REF001": "{q} points to something the text has not identified. Introduce the referent.",
+    "QUD002": "the section leaves {q} unanswered. Give the answer before the section ends.",
+    "QUD003": "{q} brings the open count to {n}. Answer “{c}” first.",
     "MIS001": "{q} conflicts with this expectation: {c}. Explain why the observed result differs.",
     "LOD003": "{q} appears without an explanation. Define the term at its first use.",
     "LOD002": "{q} depends on an unstated step: {c}. Supply the missing inference.",
@@ -12,6 +16,10 @@ EN = {
     "RED001": "{q} adds no new information. Cut the redundant sentence.",
 }
 RU = {
+    "window": "отрывок со слов {q} повторяет знакомое. Оформите его как сворачиваемую справку.",
+    "REF001": "по словам {q} нельзя определить предмет. Назовите его при первом упоминании.",
+    "QUD002": "к концу раздела вопрос {q} остаётся открытым. Ответьте на него в этом разделе.",
+    "QUD003": "вопрос {q} увеличивает число открытых вопросов до {n}. Сначала ответьте на «{c}».",
     "MIS001": "результат {q} расходится с ожиданием «{c}». Объясните причину расхождения.",
     "LOD003": "выражение {q} появляется без объяснения. Определите термин при первом упоминании.",
     "LOD002": "переход {q} опирается на пропущенный шаг: {c}. Поясните связь с выводом.",
@@ -22,7 +30,7 @@ RU = {
 }
 
 
-def message(lang, rule, readers, quote, detail, related):
+def message(lang, rule, readers, quote, detail, related, count=0):
     ru = lang == "ru"
     conjunction = " и " if ru else " and "
     audience = ", ".join(readers[:-1])
@@ -33,5 +41,29 @@ def message(lang, rule, readers, quote, detail, related):
     where = (f" (предложение {ref})" if ru else f" (sentence {ref})") if ref else ""
     template = (RU if ru else EN)[rule]
     return (f"Для читателей {audience} " if ru else f"For {audience} readers, ") + template.format(
-        q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where
+        q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where, n=count
     )
+
+
+RU_SUMMARIES = {
+    "LOD001": "в одном шаге слишком много новых понятий",
+    "LOD002": "в объяснении пропущен необходимый шаг",
+    "LOD003": "термин появляется без объяснения",
+    "MEM001": "без напоминания трудно вспомнить ранее введённое понятие",
+    "RED001": "фрагмент повторяет знакомую информацию",
+    "RED002": "фрагмент уводит в сторону от цели чтения",
+    "MIS001": "в тексте осталось необъяснённое противоречие с ожиданиями читателя",
+    "QUD001": "ответ появляется раньше, чем становится понятен вопрос",
+    "QUD002": "вопрос остаётся открытым к концу раздела",
+    "QUD003": "одновременно остаётся слишком много открытых вопросов",
+    "REF001": "неясно, к чему относится ссылка",
+}
+
+
+def replay_message(lang, rule, readers):
+    if lang == "ru" and rule.id in RU_SUMMARIES:
+        audience = (
+            " и ".join([", ".join(readers[:-1]), readers[-1]]) if len(readers) > 1 else readers[0]
+        )
+        return f"Для читателей {audience} {RU_SUMMARIES[rule.id]}"
+    return f"{rule.summary} for {', '.join(readers)}"
