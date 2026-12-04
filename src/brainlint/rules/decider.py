@@ -16,7 +16,9 @@ def _points_back(text, surface):
         return False
     # A demonstrative, or a relative clause explicitly claiming an earlier mention.
     if re.match(
-        r"^(?:this|that|these|those|the same|эт(?:от|а|о|у|и|ой|им|их|ого)|тот же)\b", surface, re.I
+        r"^(?:this|that|these|those|it|they|them|the same|эт(?:от|а|о|у|и|ой|им|их|ого)|тот же)\b",
+        surface,
+        re.I,
     ):
         return True
     return bool(
@@ -122,7 +124,7 @@ class RuleDecider:
         )
         if unmotivated and not state.unmotivated_run:
             evidence["QUD001"] = anchor
-            concepts["QUD001"] = sorted(introduced)
+            concepts["QUD001"] = sorted(c for c in introduced if state.level(c) < 2)
         state.unmotivated_run = unmotivated
 
         if state.load(extraction) > persona.load_ceiling:

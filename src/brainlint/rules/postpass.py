@@ -21,7 +21,11 @@ def _resolution(signal, step, later, decider):
             explained = {ref.concept for ref in e.introduced}
         elif signal.rule_id == "QUD001":
             refs = [r for r in step.extraction.introduced if r.concept in pending]
-            if any(decider.mentions(q.text, refs) for q in e.questions_opened):
+            if (
+                (other.heading_question and decider.mentions(other.heading_question.text, refs))
+                or any(decider.mentions(q.text, refs) for q in e.questions_opened)
+                or (e.role == Role.OPEN_QUESTION and decider.mentions(other.sentence.text, refs))
+            ):
                 return [other.sentence.id]
             if e.role == Role.MOTIVATION and pending.intersection(e.concept_ids()):
                 return [other.sentence.id]
@@ -36,9 +40,9 @@ def _resolution(signal, step, later, decider):
     return []
 
 
-def _sentence_findings(section, config, decider):
+def _sentence_findings(steps, config, decider):
     previous = {}
-    for n, step in enumerate(section):
+    for n, step in enumerate(steps):
         current = {}
         for reader in step.personas:
             d = reader.decision
@@ -49,7 +53,7 @@ def _sentence_findings(section, config, decider):
                     if signal.rule_id == "LOD001"
                     else config.windows.late_resolution_sentences
                 )
-                related = _resolution(signal, step, section[n + 1 : n + 1 + width], decider)
+                related = _resolution(signal, step, steps[n + 1 : n + 1 + width], decider)
                 prior = previous.get(reader.persona_id)
                 if (
                     not related
@@ -58,7 +62,7 @@ def _sentence_findings(section, config, decider):
                     and signal.rule_id in ("LOD003", "REF001")
                     and set(signal.concepts).issubset(prior.concepts)
                 ):
-                    related = [section[n - 1].sentence.id]
+                    related = [steps[n - 1].sentence.id]
                     current[reader.persona_id] = prior
                 if related:
                     d.withdrawn[signal.rule_id] = related
@@ -77,7 +81,10 @@ def _redundancy(section, config):
     for index, persona in enumerate(config.require_personas().personas):
 
         def below_floor(step, i=index, floor=persona.informativeness_floor):
-            return step.personas[i].load < floor
+            reader = step.personas[i]
+            return reader.load < floor and not any(
+                s.rule_id != "RED001" for s in reader.decision.signals
+            )
 
         for low, group in groupby(section, key=below_floor):
             run = list(group)
@@ -104,10 +111,10 @@ def finalize(steps, config, decider):
     opened = {}  # question ID -> (text, first prose anchor, section)
     threshold = config.rule("QUD003").params["max_open_questions"]
 
-    def open_question(step, qid, text):
+    def open_question(step, qid, text, initial_count):
         before = len(opened)
         opened[qid] = (text, step, step.sentence.section)
-        if config.rule("QUD003").enabled and before <= threshold < len(opened):
+        if config.rule("QUD003").enabled and max(initial_count, before) <= threshold < len(opened):
             earlier, anchor, _ = next(iter(opened.values()))
             _emit(
                 step,
@@ -120,19 +127,23 @@ def finalize(steps, config, decider):
                 ),
             )
 
+    _sentence_findings(steps, config, decider)
     for _, group in groupby(steps, key=lambda s: s.sentence.section):
         section = list(group)
-        _sentence_findings(section, config, decider)
         _redundancy(section, config)
         for step in section:
             e = step.extraction
 
             if step.heading_question:
-                open_question(step, step.heading_question.id, step.heading_question.text)
+                open_question(
+                    step, step.heading_question.id, step.heading_question.text, len(opened)
+                )
+            initial_count = len(opened)
             for qid in e.questions_closed:
                 opened.pop(qid, None)
             for q in e.questions_opened:
-                open_question(step, q.id, q.text)
+                quote = q.text if q.text in step.sentence.text else step.sentence.text
+                open_question(step, q.id, quote, initial_count)
         if config.rule("QUD002").enabled and len(section) >= config.windows.min_section_sentences:
             for text, anchor, origin in opened.values():
                 if origin == section[0].sentence.section:

@@ -172,14 +172,14 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
         for reader in step.personas:
             for signal in reader.decision.signals:
                 key = signal.rule_id, signal.span or step.sentence.span, signal.variant
-                groups.setdefault(key, {})[reader.persona_id] = signal
+                groups.setdefault(key, {}).setdefault(reader.persona_id, []).append(signal)
         for (rule_id, span, variant), group in groups.items():
             if rule_id not in REGISTRY:
                 raise ValueError(f"{step.sentence.id}: unknown rule id {rule_id}")
             ctx.rule, ctx.rule_config = REGISTRY[rule_id], ctx.config.rule(rule_id)
             if not ctx.rule_config.enabled:
                 continue
-            notes = {reader: signal.note for reader, signal in group.items()}
+            notes = {reader: signals[0].note for reader, signals in group.items()}
             personas = sorted(notes, key=order.index)
             details = list(dict.fromkeys(note for note in notes.values() if note))
             message = f"{ctx.rule.summary} for {', '.join(personas)}"
@@ -190,7 +190,7 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 for p in step.personas
                 if p.persona_id in notes and p.decision.also
             }
-            signals = [s for s in group.values() if s.quote]
+            signals = [s for items in group.values() for s in items if s.quote]
             metrics = {"sentence": step.sentence.id, "notes": notes}
             if also and not variant and rule_id not in ("QUD002", "QUD003"):
                 metrics["also"] = also
@@ -204,7 +204,7 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     ctx.config.lang,
                     variant or rule_id,
                     personas,
-                    first.quote,
+                    " / ".join(dict.fromkeys(s.quote for s in signals)),
                     ", ".join(reasons),
                     related,
                     first.count,
