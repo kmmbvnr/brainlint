@@ -24,10 +24,18 @@ readers = [
     {"id": p, "stereotype": "reader", "load_ceiling": 3, "informativeness_floor": 0}
     for p in ("novice", "target", "expert")
 ]
-premise = {"concept": "alias", "proposition": "The old name is an alias of the new name.",
-           "stated_in_text": False}
+premise = {
+    "concept": "alias",
+    "proposition": "The old name is an alias of the new name.",
+    "stated_in_text": False,
+}
 result = evaluate(
-    [("Therefore the old name still opens the file.", {"role": "claim", "prerequisites": [premise]})],
+    [
+        (
+            "Therefore the old name still opens the file.",
+            {"role": "claim", "prerequisites": [premise]},
+        )
+    ],
     overrides={"personas": readers},
 )
 print(result.diagnostics[0].metrics["evidence"])
