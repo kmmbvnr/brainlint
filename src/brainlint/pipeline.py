@@ -148,6 +148,7 @@ def run(
     text: str = "",
     memory: MemoryParameters | None = None,
     histories=None,
+    experiments=None,
     final_states: dict[str, ReaderState] | None = None,
 ) -> Iterator[SentenceStep]:
     """Score each sentence against the preceding reader state, then apply its evidence."""
@@ -248,6 +249,10 @@ def run(
                     decision=decider.decide(sentence, extraction, persona, state),
                 )
             )
+            if experiments:
+                experiments[persona.id].observe(
+                    sentence, extraction, state, index.position(sentence.span[0])[0], heading
+                )
             advance(state, persona, sentence, extraction, end_time, number)
         for claim in extraction.claims:
             previous_claims[claim.strip(" .").casefold()] = sentence.id

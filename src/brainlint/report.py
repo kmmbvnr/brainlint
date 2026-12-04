@@ -179,6 +179,10 @@ def format_reader_summary(results: list[LintResult]) -> str:
         sections = [
             ("instructions", "What to do", "Что сделать"),
             ("purpose", "Stated purpose", "Для чего это нужно"),
+            ("evaluation", "What was tested", "Что проверяли"),
+            ("method", "How it was tested", "Как проверяли"),
+            ("observations", "Observed result", "Что получилось"),
+            ("limits", "Limits of the evidence", "Границы вывода"),
             ("takeaways", "What the text explains", "Что объясняет текст"),
             ("learned", "Modeled learning", "Что читатель мог усвоить"),
             ("prior", "Already familiar", "Уже знакомо"),
@@ -203,7 +207,7 @@ def format_reader_summary(results: list[LintResult]) -> str:
                             event | {"text": f"{label}: {event['premise']} — {event['source']}"}
                         )
                 else:
-                    items = reader[key]
+                    items = reader.get(key, reader["experiment"].get(key, []))
                 visible = []
                 shown_labels = set()
                 for item in items:

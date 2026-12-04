@@ -37,6 +37,9 @@ open after the final sentence. It also shows previously familiar concepts used i
 article, beliefs the text addresses and concepts recalled after a gap when available.
 Learning bullets show short concept names and line numbers. The JSON learning records
 include the full teaching sentence in `source`, including for items omitted from the terminal.
+For an explicit evaluation with recorded method and outcome evidence, the report shows
+what was tested, how, the observations, and their limits. These source-linked items appear in
+`reader_outcomes[].experiment`. Explicit outstanding questions appear first for experiments.
 Matching reader sections appear once. Each section shows up to three items per group
 and counts the rest. These are simulated outcomes. Generating the summary uses the
 existing extraction and makes no additional model requests.
