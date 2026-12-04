@@ -1,6 +1,8 @@
 # Trying passage edits before a writer acts on them
 
-At candidate 796933e the view located both genuine tangents, but one proposed deletion removed a first-time reader’s only explanation of the next action. I returned the candidate for rework. This trial measures editorial choices after a candidate reaches passage review. The eight new passages use supplied extraction roles and RED002 signals. They do not measure the production selector's recall.
+**Release verdict.** Allow the revised opt-in prototype and keep the default unchanged. At d871e72, four of 16 reader/passage decisions proposed a cut. All four removed an irrelevant historical tangent. The other 12 kept the passage, including the novice’s sleeve-opening convention. There were zero harmful cuts and zero missed tangents among the four supplied tangent candidates. The production selector’s recall on these unseen texts remains unmeasured.
+
+At first candidate 796933e the view located both genuine tangents, but one proposed deletion removed a first-time reader’s only explanation of the next action. I returned the candidate for rework. This trial measures editorial choices after a candidate reaches passage review. The eight new passages use supplied extraction roles and RED002 signals. They do not measure the production selector's recall.
 
 ## Source-first trial
 
@@ -17,6 +19,12 @@ Before inspecting #154, QA froze eight original passages in two languages, the t
 Of 16 reader/passage judgments with supplied candidates, six suggested cuts: four useful tangent edits, one permissible omission for an experienced archivist and one harmful novice cut. All ten keep decisions preserved the action. Neither genuine tangent was missed after a candidate was supplied (0/4 reader opportunities). The same eight passages without supplied candidates produced no recommendations: zero of four tangent opportunities reached the view. That is a conditional input control, not measured upstream recall. With both harmless clear passages left unflagged, abstention was appropriate for 4/4 reader judgments.
 
 Every emitted thought and return sliced to the frozen source span, and every supplied before/after/later-use anchor sliced to its displayed source text. JSON without the optional retrospective fields was identical to ordinary output.
+
+## Retests and separate transfer control
+
+At b49bfc8 both readers kept the notch detail, with its later use at line 7. The frozen set passed, but the PM’s additional crescent wording still drew two cuts. At d871e72 I repeated all frozen checks and separately changed line 5 to “A crescent marks the open edge of the sleeve.” and line 7 to “Slide the print in at the crescent.” Both readers got keep and the correct line-7 later use, even without a shared introduced concept ID. Retaining the convention lets the novice identify the opening. This extra case is outside the 16 frozen reader judgments.
+
+The revised view identified the default Seedkit run as disabled, and the configured recorded clear example as evaluated. Missing decision evidence on the enabled private article produced an error before scoring. Normal and opt-in JSON on each successful replay differed only in the retrospective fields.
 
 ## Recorded selection and a complete article
 
