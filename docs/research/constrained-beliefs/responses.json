@@ -1,0 +1,362 @@
+{
+  "09809ef6ef2a6c89ea5c129e43eca58a4fec9911e66d6d0e1c35106899af4832": {
+    "cached": 0,
+    "charge": 4.23e-05,
+    "input": 258,
+    "model": "gpt-6-luna",
+    "output": 33,
+    "text": "{\"id\":\"other\",\"relation\":\"contradicts\",\"quote\":\"Saved labels remain after a press of the blue button.\"}"
+  },
+  "0cb45b45c5d2d16519e2cde7f1d9daad52f7ab25887f17074d0848f680160adf": {
+    "cached": 1034,
+    "charge": 7.404e-05,
+    "input": 1181,
+    "model": "gpt-6-luna",
+    "output": 98,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:button\",\"surface\":\"the blue button\",\"named\":true},{\"concept\":\"new:saved_labels\",\"surface\":\"Saved labels\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"other\",\"relation\":\"contradicts\"}],\"claims\":[\"Saved labels remain after a press of the blue button.\"]}"
+  },
+  "146ea882622d3cd6490aefeb11094b04a96c9bb42f4aa0e4348fa5800d602824": {
+    "cached": 0,
+    "charge": 3.67e-05,
+    "input": 262,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "170f4172e9d600b9b3c77ac03104fcd973d02cf0023ecc3ad5397908ddd3e2d6": {
+    "cached": 0,
+    "charge": 4.5299999999999997e-05,
+    "input": 263,
+    "model": "gpt-6-luna",
+    "output": 38,
+    "text": "{\"id\":\"belief\",\"relation\":\"contradicts\",\"quote\":\"The amber button only dims the screen, so saved labels stay in the list.\"}"
+  },
+  "17e388ca768f78c0a6c6115eadf022b4cefdcf836ccca2aa09f0c38d575a255b": {
+    "cached": 1034,
+    "charge": 0.00011204,
+    "input": 1186,
+    "model": "gpt-6-luna",
+    "output": 173,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:screen_dimming\",\"surface\":\"dims the screen\",\"named\":false},{\"concept\":\"new:saved_labels\",\"surface\":\"saved labels\",\"named\":true},{\"concept\":\"new:list\",\"surface\":\"the list\",\"named\":true}],\"used\":[{\"concept\":\"new:button\",\"surface\":\"The amber button\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:saved_labels\",\"proposition\":\"Saved labels remain in the list because the amber button only dims the screen.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"belief\",\"relation\":\"addresses\"}],\"claims\":[\"The amber button only dims the screen.\",\"Saved labels stay in the list.\"]}"
+  },
+  "196b3b20c854461d34ad755658fd730a01fb9d031d0096be2cd35c148da0ed2c": {
+    "cached": 0,
+    "charge": 3.74e-05,
+    "input": 269,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "1d097be0acaaae3133535bb831a35cd8d136b3ad90d526058dbcddabe24c67f9": {
+    "cached": 0,
+    "charge": 4.709999999999999e-05,
+    "input": 271,
+    "model": "gpt-6-luna",
+    "output": 40,
+    "text": "{\"id\":\"amber_erases\",\"relation\":\"contradicts\",\"quote\":\"The amber button only dims the screen, so saved labels stay in the list.\"}"
+  },
+  "1f07b2958a2089e99e4df4b5246f0f922cf114f09a04024baf5c147d6a29f44d": {
+    "cached": 0,
+    "charge": 3.7e-05,
+    "input": 265,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "20a2f5644ad0afc0d61451a3ac44aa8f4e43c6147ec7f8c69fe7e92412a5d3fb": {
+    "cached": 0,
+    "charge": 4.539999999999999e-05,
+    "input": 279,
+    "model": "gpt-6-luna",
+    "output": 35,
+    "text": "{\"id\":\"bookmarks_lost\",\"relation\":\"contradicts\",\"quote\":\"поэтому при закрытии папки они сохраняются\"}"
+  },
+  "25f8b4515a27fb1aca6210f3c7947f9ef8e715d78b7cfa37101289ec3fd2f41e": {
+    "cached": 0,
+    "charge": 3.75e-05,
+    "input": 270,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "27399aa9286c012537b2b039ae914fd863ace8cd268884202b00cd8389aa2de4": {
+    "cached": 1208,
+    "charge": 0.00011958,
+    "input": 1368,
+    "model": "gpt-6-luna",
+    "output": 183,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:bookmark\",\"surface\":\"Закладки\",\"named\":true},{\"concept\":\"new:directory\",\"surface\":\"каталоге\",\"named\":true}],\"used\":[{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:directory\",\"proposition\":\"Закладки, лежащие в отдельном каталоге, не удаляются при закрытии папки.\",\"stated_in_text\":false,\"target\":\"при закрытии папки они сохраняются\",\"given\":\"Закладки лежат в отдельном каталоге\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"belief\",\"relation\":\"addresses\"}],\"claims\":[\"Закладки лежат в отдельном каталоге.\",\"При закрытии папки закладки сохраняются.\"]}"
+  },
+  "28e4fd3deecaa10bcc8ef209ef7ffe6abd3cea48c81dfdb52ffffb08b964fd70": {
+    "cached": 1034,
+    "charge": 6.254e-05,
+    "input": 1151,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:button\",\"surface\":\"Both buttons\",\"named\":true},{\"concept\":\"new:display\",\"surface\":\"the display\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Both buttons are beside the display.\"]}"
+  },
+  "2ac52d9b448904efebdf65dde7a00b79929b99a7aa4accfe99ba8ac54a3bb57d": {
+    "cached": 1208,
+    "charge": 0.00010748,
+    "input": 1382,
+    "model": "gpt-6-luna",
+    "output": 156,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:bookmark\",\"surface\":\"она\",\"named\":false},{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:bookmark\",\"proposition\":\"Закладка находится в папке.\",\"stated_in_text\":false,\"target\":\"После закрытия папки закладка остаётся на месте.\",\"given\":\"Редактор видит закладку рядом с заметкой.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"bookmarks_lost\",\"relation\":\"contradicts\"}],\"claims\":[\"После закрытия папки закладка остаётся на месте.\"]}"
+  },
+  "3411c8eb20169fc9ab8ce680949e186f0cf3b1f30fefb840b1e8db1ff19c42d9": {
+    "cached": 1208,
+    "charge": 8.128000000000001e-05,
+    "input": 1345,
+    "model": "gpt-6-luna",
+    "output": 111,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:notes\",\"surface\":\"Заметки\",\"named\":true},{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"notes_lost\",\"relation\":\"contradicts\"}],\"claims\":[\"Заметки хранятся отдельно.\",\"Заметки остаются на месте после закрытия папки.\"]}"
+  },
+  "43d4ab4b8c04ec047ea25c3f13f73e41c268f5256036fee2c933c1b352abab0b": {
+    "cached": 1034,
+    "charge": 0.00010743999999999999,
+    "input": 1160,
+    "model": "gpt-6-luna",
+    "output": 169,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:amber_button\",\"surface\":\"The amber button\",\"named\":true},{\"concept\":\"new:screen_dimming\",\"surface\":\"dims the screen\",\"named\":true},{\"concept\":\"new:saved_labels\",\"surface\":\"saved labels\",\"named\":true},{\"concept\":\"new:list\",\"surface\":\"the list\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:amber_button\",\"proposition\":\"The amber button dims the screen without erasing saved labels.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"belief\",\"relation\":\"addresses\"}],\"claims\":[\"The amber button only dims the screen.\",\"Saved labels stay in the list.\"]}"
+  },
+  "4d7f087a8e4d8f0031cccc59efc57fad20336a5c62710aceb3c0968e0fe5360a": {
+    "cached": 1034,
+    "charge": 7.863999999999999e-05,
+    "input": 1177,
+    "model": "gpt-6-luna",
+    "output": 108,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:button\",\"surface\":\"it\",\"named\":false},{\"concept\":\"new:display\",\"surface\":\"the labels in the list\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"belief\",\"relation\":\"contradicts\"},{\"id\":\"other\",\"relation\":\"contradicts\"}],\"claims\":[\"Pressing the button leaves the labels in the list.\"]}"
+  },
+  "50d537595015de40d09bb616f95986821b5c229df29bca88848c24cb6b9f014c": {
+    "cached": 1208,
+    "charge": 0.00010777999999999999,
+    "input": 1360,
+    "model": "gpt-6-luna",
+    "output": 161,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true},{\"concept\":\"new:editor\",\"surface\":\"закрытия\",\"named\":false},{\"concept\":\"new:notes\",\"surface\":\"заметки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:editor\",\"proposition\":\"Закрытие папки не удаляет заметки.\",\"stated_in_text\":false,\"target\":\"заметки остаются на месте\",\"given\":\"Редактор закрывает папку.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"other\",\"relation\":\"contradicts\"}],\"claims\":[\"После закрытия папки заметки остаются на месте.\"]}"
+  },
+  "55a4cb139f7b3dcb0ac2c2e0a688caec56c3379546db1abfaff06bdf100fdf76": {
+    "cached": 1034,
+    "charge": 6.324e-05,
+    "input": 1153,
+    "model": "gpt-6-luna",
+    "output": 82,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:operator\",\"surface\":\"The operator\",\"named\":true},{\"concept\":\"new:button\",\"surface\":\"button\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The operator is deciding which button to press.\"]}"
+  },
+  "589288e0a93791fd9f73e2eb3f9ec84a1cbe57748c4cc2f79f510e12592ac363": {
+    "cached": 1208,
+    "charge": 0.00012848,
+    "input": 1372,
+    "model": "gpt-6-luna",
+    "output": 200,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:bookmark\",\"surface\":\"Закладки\",\"named\":true},{\"concept\":\"new:directory\",\"surface\":\"отдельном каталоге\",\"named\":true}],\"used\":[{\"concept\":\"new:editor\",\"surface\":\"закрытии\",\"named\":false},{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:directory\",\"proposition\":\"Закладки в отдельном каталоге сохраняются при закрытии папки.\",\"stated_in_text\":false,\"target\":\"при закрытии папки они сохраняются\",\"given\":\"Закладки лежат в отдельном каталоге\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"bookmarks_lost\",\"relation\":\"contradicts\"}],\"claims\":[\"Закладки лежат в отдельном каталоге.\",\"Закладки сохраняются при закрытии папки.\"]}"
+  },
+  "59520bc31f98c0f3fcff6ddbdccda456875267931d169583996097da6b130640": {
+    "cached": 1208,
+    "charge": 7.658e-05,
+    "input": 1338,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:editor\",\"surface\":\"Редактор\",\"named\":true},{\"concept\":\"new:bookmark\",\"surface\":\"закладку\",\"named\":true},{\"concept\":\"new:note\",\"surface\":\"заметкой\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Редактор видит закладку рядом с заметкой.\"]}"
+  },
+  "5ef3f6e50e06180244f32672157e1d08223b7ad40d1c034e6ff16dcf328b3802": {
+    "cached": 0,
+    "charge": 4.19e-05,
+    "input": 269,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"id\":\"belief\",\"relation\":\"contradicts\",\"quote\":\"при закрытии папки они сохраняются\"}"
+  },
+  "688bd85ed207d0ba8b4d9583460a10e3e3513a318569a189cf9de0a3830daaaf": {
+    "cached": 0,
+    "charge": 4.41e-05,
+    "input": 266,
+    "model": "gpt-6-luna",
+    "output": 35,
+    "text": "{\"id\":\"blue_erases\",\"relation\":\"contradicts\",\"quote\":\"Saved labels remain after a press of the blue button.\"}"
+  },
+  "6cdc93251ebe5c4113e4fc02761795ee4e86e3f5fc32e114187c9f45b632133b": {
+    "cached": 1034,
+    "charge": 0.00012144,
+    "input": 1200,
+    "model": "gpt-6-luna",
+    "output": 189,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:screen_dimming\",\"surface\":\"dims the screen\",\"named\":false}],\"used\":[{\"concept\":\"new:button\",\"surface\":\"The amber button\",\"named\":true},{\"concept\":\"new:saved_labels\",\"surface\":\"saved labels\",\"named\":true},{\"concept\":\"new:list\",\"surface\":\"the list\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:screen_dimming\",\"proposition\":\"Dimming the screen does not remove saved labels from the list.\",\"stated_in_text\":false,\"target\":\"saved labels stay in the list\",\"given\":\"The amber button only dims the screen\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"amber_erases\",\"relation\":\"contradicts\"}],\"claims\":[\"The amber button only dims the screen.\",\"Saved labels stay in the list.\"]}"
+  },
+  "713a377451a7205a9d88cda9b7102a3336539708222e6f0b81e4f7b5fec40ad6": {
+    "cached": 1208,
+    "charge": 6.447999999999999e-05,
+    "input": 1382,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Читатель должен перейти на главную страницу.\"]}"
+  },
+  "7b1fb77112428ee29b01d52beccfb28b1f9bce23450bd0e273b8f3e20d17a7b3": {
+    "cached": 1208,
+    "charge": 7.617999999999999e-05,
+    "input": 1334,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:editor\",\"surface\":\"Редактор\",\"named\":true},{\"concept\":\"new:bookmark\",\"surface\":\"закладку\",\"named\":true},{\"concept\":\"new:note\",\"surface\":\"заметкой\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Редактор видит закладку рядом с заметкой.\"]}"
+  },
+  "808d275ca4d2984e298312c8759caf867fba970fa9985a345767391fe77b71bf": {
+    "cached": 1208,
+    "charge": 7.988e-05,
+    "input": 1341,
+    "model": "gpt-6-luna",
+    "output": 109,
+    "text": "{\"role\":\"claim\",\"introduced\":[{\"concept\":\"new:notes\",\"surface\":\"Заметки\",\"named\":true},{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"used\":[],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"other\",\"relation\":\"contradicts\"}],\"claims\":[\"Заметки хранятся отдельно.\",\"Заметки остаются на месте после закрытия папки.\"]}"
+  },
+  "87d05907dff37264772ddb744f8697e62b25622cea4e2a256e40472b4dcbf5ef": {
+    "cached": 1208,
+    "charge": 0.00010658,
+    "input": 1378,
+    "model": "gpt-6-luna",
+    "output": 155,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:bookmark\",\"surface\":\"она\",\"named\":false},{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:bookmark\",\"proposition\":\"Закладка остаётся на месте после закрытия папки.\",\"stated_in_text\":true,\"target\":\"После закрытия папки она остаётся на месте.\",\"given\":\"После закрытия папки она остаётся на месте.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"belief\",\"relation\":\"contradicts\"}],\"claims\":[\"Закладка остаётся на месте после закрытия папки.\"]}"
+  },
+  "8b3063a043d2d959b226b7d6fbe7bdb43189d54693ac1761772b2716c9e51059": {
+    "cached": 0,
+    "charge": 3.7999999999999995e-05,
+    "input": 275,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "8b7e3339b75dd19d9c58b47b8ff633bafe7d65187919236e17253f6b781e6c30": {
+    "cached": 1034,
+    "charge": 6.293999999999999e-05,
+    "input": 1155,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:buttons\",\"surface\":\"Both buttons\",\"named\":true},{\"concept\":\"new:display\",\"surface\":\"the display\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Both buttons are beside the display.\"]}"
+  },
+  "8b9e626854f324df39014b80d8d946c1cd2f9bfbf41bf1385270e23664deed2b": {
+    "cached": 1034,
+    "charge": 6.973999999999999e-05,
+    "input": 1218,
+    "model": "gpt-6-luna",
+    "output": 82,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:date\",\"surface\":\"date\",\"named\":true},{\"concept\":\"new:printout\",\"surface\":\"printout\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Write the date on the printout.\"]}"
+  },
+  "a0a73e7099f52f562e76e7e9823a24f239db312304cd4f7d4e1b24e721f69222": {
+    "cached": 1208,
+    "charge": 0.00010418,
+    "input": 1364,
+    "model": "gpt-6-luna",
+    "output": 153,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true},{\"concept\":\"new:editor\",\"surface\":\"закрытия\",\"named\":false}],\"prerequisites\":[{\"concept\":\"new:folder\",\"proposition\":\"Закрытие папки не удаляет заметки.\",\"stated_in_text\":false,\"target\":\"После закрытия папки заметки остаются на месте.\",\"given\":\"Редактор закрывает папку.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"notes_lost\",\"relation\":\"contradicts\"}],\"claims\":[\"После закрытия папки заметки остаются на месте.\"]}"
+  },
+  "a309887ffff292447747796d017c19e451ce14ada6c58485b077a86266f8bc49": {
+    "cached": 0,
+    "charge": 3.6e-05,
+    "input": 255,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "b1c755cac168efda9864fac35101f315edd3ad56bfd7d1c0eec8e31dbcaffef1": {
+    "cached": 0,
+    "charge": 3.68e-05,
+    "input": 263,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  },
+  "b9b1cab4cfcc7f0d633096f47ded2f0f84fa7d611c3c47b664c0c33ac354cf1c": {
+    "cached": 1034,
+    "charge": 6.914e-05,
+    "input": 1157,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:operator\",\"surface\":\"The operator\",\"named\":true},{\"concept\":\"new:button\",\"surface\":\"button\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[{\"text\":\"Which button will the operator press?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The operator is deciding which button to press.\"]}"
+  },
+  "c3420e9397d058420b2209f276a662ca38c49a84386256bca5d83b6f428f5247": {
+    "cached": 0,
+    "charge": 4.209999999999999e-05,
+    "input": 271,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"id\":\"notes_lost\",\"relation\":\"contradicts\",\"quote\":\"заметки остаются на месте\"}"
+  },
+  "c6dca9c6d24d1bc1f0307edde13ea53ee8dee2507b0ecba966ea922174e3bbfb": {
+    "cached": 0,
+    "charge": 6.19e-05,
+    "input": 434,
+    "model": "gpt-6-luna",
+    "output": 37,
+    "text": "{\"id\":\"timeout_zero_immediate\",\"relation\":\"contradicts\",\"quote\":\"JavaScript finishes the current script before it runs the timer callback\"}"
+  },
+  "c83d8e00e05a643fb26761a7de64e74fbffdfc9d32cea036ad5351f9d90b1667": {
+    "cached": 1034,
+    "charge": 8.654e-05,
+    "input": 1181,
+    "model": "gpt-6-luna",
+    "output": 123,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:buttons\",\"surface\":\"it\",\"named\":false},{\"concept\":\"new:labels\",\"surface\":\"the labels\",\"named\":true},{\"concept\":\"new:list\",\"surface\":\"the list\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"amber_erases\",\"relation\":\"contradicts\"},{\"id\":\"blue_erases\",\"relation\":\"contradicts\"}],\"claims\":[\"Pressing the button leaves the labels in the list.\"]}"
+  },
+  "d96a43a7bb3c251d26b19ec2c99434af6bb5197d52f01d369224d781a7ba440e": {
+    "cached": 1034,
+    "charge": 6.934000000000001e-05,
+    "input": 1214,
+    "model": "gpt-6-luna",
+    "output": 82,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:date\",\"surface\":\"date\",\"named\":true},{\"concept\":\"new:printout\",\"surface\":\"printout\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Write the date on the printout.\"]}"
+  },
+  "dded642518c84b29d7fd5419b091d2b4f36122e83f7bde91ebea320a6a470aea": {
+    "cached": 1034,
+    "charge": 7.743999999999999e-05,
+    "input": 1195,
+    "model": "gpt-6-luna",
+    "output": 102,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:label\",\"surface\":\"Saved labels\",\"named\":true},{\"concept\":\"new:button\",\"surface\":\"blue button\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[\"s1.q1\"],\"misconceptions\":[{\"id\":\"blue_erases\",\"relation\":\"contradicts\"}],\"claims\":[\"Saved labels remain after the blue button is pressed.\"]}"
+  },
+  "df897589304c529331f9fd2ad97f32a9c8ed6551ced9a15de4b1dc56d8a48954": {
+    "cached": 1208,
+    "charge": 7.568e-05,
+    "input": 1329,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:editor\",\"surface\":\"Редактор\",\"named\":true},{\"concept\":\"new:folder\",\"surface\":\"папку\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"belief\",\"relation\":\"contradicts\"},{\"id\":\"other\",\"relation\":\"contradicts\"}],\"claims\":[\"Редактор закрывает папку.\"]}"
+  },
+  "e313a3fed013be63ed56e2db3f9bdd8eb40195f43fc258fb61e1a0f89a2de5f3": {
+    "cached": 1208,
+    "charge": 7.858e-05,
+    "input": 1333,
+    "model": "gpt-6-luna",
+    "output": 108,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:editor\",\"surface\":\"Редактор\",\"named\":true},{\"concept\":\"new:folder\",\"surface\":\"папку\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"bookmarks_lost\",\"relation\":\"contradicts\"},{\"id\":\"notes_lost\",\"relation\":\"contradicts\"}],\"claims\":[\"Редактор закрывает папку.\"]}"
+  },
+  "eaf899614cc79016b2894a8eab28f66c874d218132268594772ad454a5f629e9": {
+    "cached": 1208,
+    "charge": 6.487999999999999e-05,
+    "input": 1386,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:folder\",\"surface\":\"папки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Читатель должен перейти на главную страницу.\"]}"
+  },
+  "ee10b534c3e713f7da915ebc5fc80955744cade3cb123e429887f5659df55974": {
+    "cached": 1034,
+    "charge": 0.00011584,
+    "input": 1164,
+    "model": "gpt-6-luna",
+    "output": 185,
+    "text": "{\"role\":\"claim\",\"introduced\":[{\"concept\":\"new:amber_button\",\"surface\":\"The amber button\",\"named\":true},{\"concept\":\"new:screen_dimming\",\"surface\":\"dims the screen\",\"named\":true},{\"concept\":\"new:saved_labels\",\"surface\":\"saved labels\",\"named\":true},{\"concept\":\"new:list\",\"surface\":\"the list\",\"named\":true}],\"used\":[],\"prerequisites\":[{\"concept\":\"new:screen_dimming\",\"proposition\":\"Dimming the screen does not erase saved labels.\",\"stated_in_text\":false,\"target\":\"saved labels stay in the list\",\"given\":\"The amber button only dims the screen\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[{\"id\":\"amber_erases\",\"relation\":\"contradicts\"}],\"claims\":[\"The amber button only dims the screen.\",\"Saved labels stay in the list.\"]}"
+  },
+  "fbbed37da30f84c063b13fc839ceae4075f28af8988c44fa8a6eda026513fe5f": {
+    "cached": 0,
+    "charge": 4.01e-05,
+    "input": 261,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"id\":\"other\",\"relation\":\"contradicts\",\"quote\":\"заметки остаются на месте\"}"
+  },
+  "fef117897e4bffb25a1dc24e4a7ab8c7b05768d5a1d643c5a0352462b3a9a021": {
+    "cached": 0,
+    "charge": 3.84e-05,
+    "input": 279,
+    "model": "gpt-6-luna",
+    "output": 21,
+    "text": "{\"id\":\"NONE\",\"relation\":\"neutral\",\"quote\":\"\"}"
+  }
+}

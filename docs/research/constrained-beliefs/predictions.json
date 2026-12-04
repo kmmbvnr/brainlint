@@ -1,0 +1,667 @@
+{
+  "en1g": {
+    "sentence_span": [
+      49,
+      121
+    ],
+    "current": "The amber button only dims the screen, so saved labels stay in the list.",
+    "ordinary_raw": [
+      {
+        "id": "belief",
+        "relation": "addresses"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "belief",
+        "relation": "addresses"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "belief",
+        "relation": "contradicts",
+        "quote": "The amber button only dims the screen, so saved labels stay in the list."
+      },
+      "hits": [
+        {
+          "id": "belief",
+          "relation": "contradicts",
+          "span": [
+            49,
+            121
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “dims the screen” conflicts with this expectation: The amber button erases saved labels. Explain why the observed result differs."
+      }
+    ]
+  },
+  "en1d": {
+    "sentence_span": [
+      49,
+      121
+    ],
+    "current": "The amber button only dims the screen, so saved labels stay in the list.",
+    "ordinary_raw": [
+      {
+        "id": "amber_erases",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "amber_erases",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "amber_erases",
+        "relation": "contradicts",
+        "quote": "The amber button only dims the screen, so saved labels stay in the list."
+      },
+      "hits": [
+        {
+          "id": "amber_erases",
+          "relation": "contradicts",
+          "span": [
+            49,
+            121
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “dims the screen” conflicts with this expectation: The amber button erases saved labels. Explain why the observed result differs."
+      }
+    ],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “dims the screen” conflicts with this expectation: The amber button erases saved labels. Explain why the observed result differs."
+      }
+    ]
+  },
+  "en2g": {
+    "sentence_span": [
+      49,
+      102
+    ],
+    "current": "Saved labels remain after a press of the blue button.",
+    "ordinary_raw": [
+      {
+        "id": "other",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "other",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "other",
+        "relation": "contradicts",
+        "quote": "Saved labels remain after a press of the blue button."
+      },
+      "hits": [
+        {
+          "id": "other",
+          "relation": "contradicts",
+          "span": [
+            49,
+            102
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “the blue button” conflicts with this expectation: The blue button erases saved labels. Explain why the observed result differs."
+      }
+    ],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “the blue button” conflicts with this expectation: The blue button erases saved labels. Explain why the observed result differs."
+      }
+    ]
+  },
+  "en2d": {
+    "sentence_span": [
+      49,
+      102
+    ],
+    "current": "Saved labels remain after a press of the blue button.",
+    "ordinary_raw": [
+      {
+        "id": "blue_erases",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "blue_erases",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "blue_erases",
+        "relation": "contradicts",
+        "quote": "Saved labels remain after a press of the blue button."
+      },
+      "hits": [
+        {
+          "id": "blue_erases",
+          "relation": "contradicts",
+          "span": [
+            49,
+            102
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “Saved labels” conflicts with this expectation: The blue button erases saved labels. Explain why the observed result differs."
+      }
+    ],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “Saved labels” conflicts with this expectation: The blue button erases saved labels. Explain why the observed result differs."
+      }
+    ]
+  },
+  "en3g": {
+    "sentence_span": [
+      74,
+      105
+    ],
+    "current": "Write the date on the printout.",
+    "ordinary_raw": [],
+    "ordinary": [],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [],
+    "substituted_warnings": []
+  },
+  "en3d": {
+    "sentence_span": [
+      74,
+      105
+    ],
+    "current": "Write the date on the printout.",
+    "ordinary_raw": [],
+    "ordinary": [],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [],
+    "substituted_warnings": []
+  },
+  "en4g": {
+    "sentence_span": [
+      38,
+      80
+    ],
+    "current": "Pressing it leaves the labels in the list.",
+    "ordinary_raw": [
+      {
+        "id": "belief",
+        "relation": "contradicts"
+      },
+      {
+        "id": "other",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "belief",
+        "relation": "contradicts"
+      },
+      {
+        "id": "other",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “it” conflicts with this expectation: The amber button erases saved labels. Explain why the observed result differs."
+      }
+    ],
+    "substituted_warnings": []
+  },
+  "en4d": {
+    "sentence_span": [
+      38,
+      80
+    ],
+    "current": "Pressing it leaves the labels in the list.",
+    "ordinary_raw": [
+      {
+        "id": "amber_erases",
+        "relation": "contradicts"
+      },
+      {
+        "id": "blue_erases",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "amber_erases",
+        "relation": "contradicts"
+      },
+      {
+        "id": "blue_erases",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "For target readers, “it” conflicts with this expectation: The amber button erases saved labels. Explain why the observed result differs."
+      }
+    ],
+    "substituted_warnings": []
+  },
+  "ru1g": {
+    "sentence_span": [
+      27,
+      107
+    ],
+    "current": "Закладки лежат в отдельном каталоге, поэтому при закрытии папки они сохраняются.",
+    "ordinary_raw": [
+      {
+        "id": "belief",
+        "relation": "addresses"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "belief",
+        "relation": "addresses"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "belief",
+        "relation": "contradicts",
+        "quote": "при закрытии папки они сохраняются"
+      },
+      "hits": [
+        {
+          "id": "belief",
+          "relation": "contradicts",
+          "span": [
+            72,
+            106
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «Закладки» расходится с ожиданием «При закрытии папки исчезают закладки». Объясните причину расхождения."
+      }
+    ]
+  },
+  "ru1d": {
+    "sentence_span": [
+      27,
+      107
+    ],
+    "current": "Закладки лежат в отдельном каталоге, поэтому при закрытии папки они сохраняются.",
+    "ordinary_raw": [
+      {
+        "id": "bookmarks_lost",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "bookmarks_lost",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "bookmarks_lost",
+        "relation": "contradicts",
+        "quote": "поэтому при закрытии папки они сохраняются"
+      },
+      "hits": [
+        {
+          "id": "bookmarks_lost",
+          "relation": "contradicts",
+          "span": [
+            64,
+            106
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «Закладки» расходится с ожиданием «При закрытии папки исчезают закладки». Объясните причину расхождения."
+      }
+    ],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «Закладки» расходится с ожиданием «При закрытии папки исчезают закладки». Объясните причину расхождения."
+      }
+    ]
+  },
+  "ru2g": {
+    "sentence_span": [
+      27,
+      74
+    ],
+    "current": "После закрытия папки заметки остаются на месте.",
+    "ordinary_raw": [
+      {
+        "id": "other",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "other",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "other",
+        "relation": "contradicts",
+        "quote": "заметки остаются на месте"
+      },
+      "hits": [
+        {
+          "id": "other",
+          "relation": "contradicts",
+          "span": [
+            48,
+            73
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «папки» расходится с ожиданием «При закрытии папки исчезают заметки». Объясните причину расхождения."
+      }
+    ],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «папки» расходится с ожиданием «При закрытии папки исчезают заметки». Объясните причину расхождения."
+      }
+    ]
+  },
+  "ru2d": {
+    "sentence_span": [
+      27,
+      74
+    ],
+    "current": "После закрытия папки заметки остаются на месте.",
+    "ordinary_raw": [
+      {
+        "id": "notes_lost",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "notes_lost",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "notes_lost",
+        "relation": "contradicts",
+        "quote": "заметки остаются на месте"
+      },
+      "hits": [
+        {
+          "id": "notes_lost",
+          "relation": "contradicts",
+          "span": [
+            48,
+            73
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «папки» расходится с ожиданием «При закрытии папки исчезают заметки». Объясните причину расхождения."
+      }
+    ],
+    "substituted_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «папки» расходится с ожиданием «При закрытии папки исчезают заметки». Объясните причину расхождения."
+      }
+    ]
+  },
+  "ru3g": {
+    "sentence_span": [
+      69,
+      99
+    ],
+    "current": "Перейдите на главную страницу.",
+    "ordinary_raw": [],
+    "ordinary": [],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [],
+    "substituted_warnings": []
+  },
+  "ru3d": {
+    "sentence_span": [
+      69,
+      99
+    ],
+    "current": "Перейдите на главную страницу.",
+    "ordinary_raw": [],
+    "ordinary": [],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [],
+    "substituted_warnings": []
+  },
+  "ru4g": {
+    "sentence_span": [
+      43,
+      86
+    ],
+    "current": "После закрытия папки она остаётся на месте.",
+    "ordinary_raw": [
+      {
+        "id": "belief",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "belief",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «она» расходится с ожиданием «При закрытии папки исчезают закладки». Объясните причину расхождения."
+      }
+    ],
+    "substituted_warnings": []
+  },
+  "ru4d": {
+    "sentence_span": [
+      43,
+      86
+    ],
+    "current": "После закрытия папки она остаётся на месте.",
+    "ordinary_raw": [
+      {
+        "id": "bookmarks_lost",
+        "relation": "contradicts"
+      }
+    ],
+    "ordinary": [
+      {
+        "id": "bookmarks_lost",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "NONE",
+        "relation": "neutral",
+        "quote": ""
+      },
+      "hits": []
+    },
+    "ordinary_warnings": [
+      {
+        "line": 3,
+        "column": 1,
+        "message": "Для читателей target результат «она» расходится с ожиданием «При закрытии папки исчезают закладки». Объясните причину расхождения."
+      }
+    ],
+    "substituted_warnings": []
+  },
+  "README": {
+    "sentence_span": [
+      542,
+      638
+    ],
+    "current": "JavaScript finishes the current script before it runs the timer callback, so \"now\" prints first.",
+    "ordinary_raw": null,
+    "ordinary": [
+      {
+        "id": "timeout_zero_immediate",
+        "relation": "contradicts"
+      }
+    ],
+    "candidate": {
+      "raw": {
+        "id": "timeout_zero_immediate",
+        "relation": "contradicts",
+        "quote": "JavaScript finishes the current script before it runs the timer callback"
+      },
+      "hits": [
+        {
+          "id": "timeout_zero_immediate",
+          "relation": "contradicts",
+          "span": [
+            542,
+            614
+          ]
+        }
+      ]
+    },
+    "ordinary_warnings": [
+      {
+        "line": 17,
+        "column": 38,
+        "message": "For novice readers, “JavaScript” conflicts with this expectation: setTimeout with 0 ms runs the callback immediately. Explain why the observed result differs."
+      }
+    ],
+    "substituted_warnings": [
+      {
+        "line": 17,
+        "column": 38,
+        "message": "For novice readers, “JavaScript” conflicts with this expectation: setTimeout with 0 ms runs the callback immediately. Explain why the observed result differs."
+      }
+    ]
+  }
+}
