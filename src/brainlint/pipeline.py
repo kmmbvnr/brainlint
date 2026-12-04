@@ -47,11 +47,13 @@ def _grounded_observation(given, target, context):
     if observation.text.casefold().strip(" .!") != f"the {feature} {predicate}":
         return False
     attachment = rf"\bthe {feature} {prep} the (?:\w+ of the )?{owner}\b"
-    if re.search(attachment, introduction.text, re.I):
+    instruction = introduction.text.strip(" .!")
+    attention = r"(?:look at|inspect|examine|check|observe|locate|find) "
+    if re.fullmatch(attention + attachment, instruction, re.I):
         return True
     # A local claim can resolve "the front" to "the front of the envelope".
     # Require the short source relation and an independently mentioned owner.
-    relation = re.search(rf"\bthe {feature} {prep} the (\w+)[.!]?$", introduction.text, re.I)
+    relation = re.fullmatch(attention + rf"the {feature} {prep} the (\w+)", instruction, re.I)
     if not relation or not any(
         re.search(rf"\b{owner}\b", sentence.text, re.I) for sentence in context.read_so_far[-3:-2]
     ):

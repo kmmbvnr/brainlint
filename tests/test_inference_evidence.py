@@ -46,3 +46,29 @@ def test_observed_property_stays_bound_to_its_local_object():
         "the gauge is blue.",
     ):
         assert not _grounded_observation(invented, "store this gauge", context)
+
+
+@pytest.mark.parametrize(
+    ("intro", "grounded"),
+    [
+        ("Inspect the mark on the gauge.", True),
+        ("Inspect the mark on the box.", False),
+        ("Ignore the mark on the gauge and inspect the mark on the box.", False),
+        ("Ignore the mark on the box and inspect the mark on the gauge.", False),
+        ("Do not inspect the mark on the gauge.", False),
+    ],
+)
+def test_attention_to_a_single_owner(intro, grounded):
+    from brainlint.pipeline import _grounded_observation
+
+    sentences = tuple(
+        Sentence(id=f"s{i}", text=t, span=(0, len(t)), section=0)
+        for i, t in enumerate([intro, "The mark is blue."], 1)
+    )
+    context = ExtractionContext(
+        language="en", read_so_far=sentences, known_concepts=(), open_questions=()
+    )
+    assert (
+        _grounded_observation("the mark on the gauge is blue.", "place this gauge here", context)
+        is grounded
+    )
