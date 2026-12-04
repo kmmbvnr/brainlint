@@ -7,6 +7,7 @@ from collections import defaultdict
 
 from brainlint.canonical import match_key
 from brainlint.models import Decision, Extraction, Persona, ReaderState, Role, Sentence, Signal
+from brainlint.terms import TermEvidence
 
 PRIORITY = ("MIS001", "REF001", "LOD003", "LOD002", "QUD001", "MEM001", "LOD001", "RED001")
 
@@ -49,6 +50,7 @@ class RuleDecider:
         }
         self.scores = {}
         self.vocabulary = config.require_personas().concepts
+        self.terms = TermEvidence(config.require_personas().vocabulary())
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
 
     def prepare_predicates(self, sentence, extraction, personas, states):
@@ -140,10 +142,11 @@ class RuleDecider:
                 ref.concept not in introduced
                 and state.level(ref.concept) < 2
                 and not (prior and prior.taught)
+                and (term := self.terms.quote(ref, sentence.text))
             ):
-                if ref.surface and ref.surface in sentence.text and "LOD003" not in evidence:
+                if "LOD003" not in evidence:
                     objects["LOD003"] = ref.concept
-                evidence.setdefault("LOD003", quote(ref))
+                evidence.setdefault("LOD003", term)
                 concepts["LOD003"].append(ref.concept)
             if (
                 prior
@@ -184,15 +187,10 @@ class RuleDecider:
             concepts["QUD001"] = sorted(c for c in introduced if state.level(c) < 2)
         state.unmotivated_run = unmotivated
 
-        if state.load(extraction) > persona.load_ceiling:
-            dense = [
-                quote(r)
-                for r in refs
-                if state.level(r.concept) < 2 or state.concepts[r.concept].cold
-            ]
-            concepts["LOD001"] = [
-                c for c in extraction.concept_ids() if state.level(c) < 2 or state.concepts[c].cold
-            ]
+        loaded = self.terms.loaded_refs(sentence, extraction, state)
+        if len(loaded) > persona.load_ceiling:
+            dense = [quote(r) for r in loaded]
+            concepts["LOD001"] = [r.concept for r in loaded]
             evidence["LOD001"] = dense[0]
             detail["LOD001"] = ", ".join(dict.fromkeys(dense))
         if (
@@ -205,10 +203,6 @@ class RuleDecider:
             p = self.scores.get(f"{persona.id}_{rule}")
             if p is None or p < threshold:
                 evidence.pop(rule, None)
-            elif rule == "LOD003" and rule not in evidence:
-                # A predicate supplies no token attribution. Quote the full sentence.
-                evidence[rule] = sentence.text
-                concepts[rule] = [r.concept for r in extraction.used if r.concept not in introduced]
         ranked = [rule for rule in PRIORITY if rule in evidence and rule in self.enabled]
         if goal_probability is not None and goal_probability >= self.threshold:
             evidence["RED002"] = sentence.text

@@ -37,6 +37,14 @@ def _resolution(signal, step, later, decider):
             evidence.append(other.sentence.id)
             if not pending:
                 return evidence
+    # A partial explanation leaves a LOD003 finding, but its quote must
+    # identify one of the terms that still needs a definition.
+    if signal.rule_id == "LOD003" and evidence and pending:
+        signal.concepts = [c for c in signal.concepts if c in pending]
+        if signal.object_id not in pending:
+            ref = next(r for r in step.extraction.used if r.concept in pending)
+            signal.object_id = ref.concept
+            signal.quote = decider.terms.quote(ref, step.sentence.text)
     return []
 
 
