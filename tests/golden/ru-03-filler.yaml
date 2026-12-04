@@ -45,7 +45,7 @@ sentences:
       expert: {verdict: redundant, strict: hard, why: "Ничего не сообщает."}
   - n: 2
     text: "Как известно, без логов невозможно понять, что происходит с приложением."
-    role: motivation
+    role: filler
     expect:
       novice: {verdict: redundant, strict: soft, why: "Мне это не «известно», но мысль «логи нужны, чтобы понять, что происходит» — слабая мотивация. Правильный совет — не «удалить», а заменить штамп конкретной ситуацией. Спорно."}
       target: {verdict: redundant, strict: hard, why: "Я это знаю; штамп «как известно» ничего не добавляет."}
