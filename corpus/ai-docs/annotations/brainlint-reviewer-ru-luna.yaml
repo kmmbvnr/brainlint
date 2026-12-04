@@ -1,0 +1,30 @@
+document: brainlint-reviewer-ru-luna.md
+persona: brainlint-reviewer-ru-luna
+persona_changes: []
+keep: Keep the explanation that a recorded signal for a reserved rule still exercises reporting. It explains why
+  the example can produce a diagnostic offline.
+marks:
+- line: 1
+  quote: Буду ориентироваться на указанный commit и доступные в запросе README/дерево; подготовлю обзор архитектуры,
+    потока выполнения, границ текущей реализации и ключевых мест ревью.
+  rule: REF001
+  question: Which commit was specified, and where is the request whose tree I am supposed to know?
+- line: 65
+  quote: Концепты добавляются или повышают уровень освоения; часть знаний со временем может стать «холодной».
+  rule: LOD003
+  question: What observable change in the reader makes knowledge cold?
+- line: 78
+  quote: '`load_ceiling` и `informativeness_floor` — пороги анализа.'
+  rule: LOD003
+  question: What does the informativeness floor measure for a particular sentence?
+- line: 84
+  quote: Ниже приведена навигация по основным компонентам, восстановленная по структуре проекта, docstring и описанию
+    интерфейса в README.
+  rule: RED002
+  question: Why do I need the process used to compile the navigation list?
+- line: 190
+  quote: 'Дополнительные точки входа и настройки: `src/brainlint/__main__.py` для запуска пакета, `pyproject.toml`
+    для метаданных и инструментов, `uv.lock` для фиксации зависимостей, `AGENTS.md` и `CLAUDE.md` для локальных
+    инструкций.'
+  rule: RED002
+  question: Which packaging or agent-instructions file helps me review the extraction change?

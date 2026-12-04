@@ -1,0 +1,19 @@
+document: brainlint-reviewer-ru-terra.md
+persona: brainlint-reviewer-ru-terra
+persona_changes: []
+keep: Keep the source-mask explanation for Cyrillic and inline code. A reviewer needs it to judge offsets.
+marks:
+- line: 25
+  quote: код обновляет знания, активность понятий, вопросы и другие элементы модели читателя.
+  rule: LOD003
+  question: What is the activity of a concept, and how could it change independently of knowledge?
+- line: 27
+  quote: В концепции также предусмотрены агрегация сигналов по окну предложений и последующий проход для разрешения
+    некоторых ссылок и вопросов.
+  rule: LOD002
+  question: When can a later sentence clear a signal if extraction cannot see future text?
+- line: 31
+  quote: Персона задаёт фон читателя, цель чтения, начальные уровни знаний понятий от 0 до 3, возможные заблуждения
+    и пороги нагрузки и информативности.
+  rule: LOD003
+  question: What counts toward the informativeness threshold when reviewing a rule?

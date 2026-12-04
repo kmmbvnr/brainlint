@@ -1,0 +1,16 @@
+document: tutorial-db-index-en-luna.md
+persona: tutorial-db-index-en-luna
+persona_changes: []
+keep: Keep the write-cost aside. A front-end developer requesting an index needs the trade-off before asking the
+  backend team.
+marks:
+- line: 74
+  quote: It usually won’t help as much with a query filtering only by `status`.
+  rule: LOD002
+  question: Why does looking up status alone lose the benefit when the index contains status?
+- line: 76
+  quote: 'A useful rule of thumb: put the columns your queries use first, and check the database’s documentation
+    and query plans for details.'
+  rule: none
+  question: When my list filters on both columns, which one should I ask to put first? The advice applies equally
+    to both.

@@ -1,0 +1,10 @@
+document: tutorial-git-rebase-ru-astra.md
+persona: tutorial-git-rebase-ru-astra
+persona_changes: []
+keep: Keep the two commit diagrams and the short shared-branch warning. Together they explain why preserving changes
+  still produces new hashes.
+marks:
+- line: 31
+  quote: Исправь конфликт, отметь исправленные файлы через `git add` и выполни `git rebase --continue`.
+  rule: LOD002
+  question: When replay stops at one commit, which changes should I keep in the file before staging it?

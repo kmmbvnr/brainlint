@@ -1,0 +1,21 @@
+document: airlint-reviewer-en-astra.md
+persona: airlint-reviewer-en-astra
+persona_changes: []
+keep: Keep the sixth strict demonstration. Separating the words changes the warning and gives the reviewer a control
+  to try.
+marks:
+- line: 25
+  quote: Both language backends produce paragraphs, sentences, tokens, pauses, syllables, and phonemes.
+  rule: LOD003
+  question: What is a phoneme in this representation and how does it differ from a syllable?
+- line: 45
+  quote: The base syntax checks recognize delimited modifiers; an explicitly installed spaCy model adds dependency-based
+    checks.
+  rule: LOD003
+  question: What counts as a delimited modifier in a draft?
+- line: 47
+  quote: 'Pronunciation at a word boundary matters: a vowelless preposition can belong to the following phonological
+    word. The default dependency parser is spaCy, with Stanza available as an alternative. Russian stress and parser
+    resources may require first-use downloads; consult the [setup guide](docs/guide.md) before an offline review.'
+  rule: LOD003
+  question: Does a phonological word occupy one token or two when a preposition joins its neighbour?

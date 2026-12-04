@@ -1,0 +1,28 @@
+document: airlint-reviewer-ru-luna.md
+persona: airlint-reviewer-ru-luna
+persona_changes: []
+keep: Keep the normalization and source-position example. It gives the reviewer a reason to run a coordinate test
+  after a language change.
+marks:
+- line: 1
+  quote: 'Составлю обзор как карту для ревьюера: назначение, путь обработки текста, модули, правила, проверочные
+    данные и практический порядок чтения.'
+  rule: RED001
+  question: What does this promise add once the guide itself is in front of me?
+- line: 1
+  quote: Уточню выводы по предоставленному дереву и описаниям, не буду приписывать репозиторию непроверенные детали.
+  rule: RED002
+  question: How does the generation process help me evaluate the rule?
+- line: 50
+  quote: '**Базовый уровень** оценивает длительности по правилам произношения и моделирует «бак воздуха»: фонемы
+    расходуют воздух, паузы частично или полностью его восполняют.'
+  rule: LOD003
+  question: What unit is a phoneme here, and how does it spend air?
+- line: 85
+  quote: '`pronunciation.py` использует включённый CMUdict.'
+  rule: LOD003
+  question: What does CMUdict supply to a pronunciation check?
+- line: 98
+  quote: Однообразие интонационных контуров; для этой проверки требуется backend с данными о pitch.
+  rule: LOD003
+  question: What quantity is pitch and what would vary in that contour?

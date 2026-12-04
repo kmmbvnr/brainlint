@@ -1,0 +1,18 @@
+document: airlint-reviewer-en-terra.md
+persona: airlint-reviewer-en-terra
+persona_changes: []
+keep: Keep the note about different UTF-16 editor columns. It explains how a correct source span can look wrong
+  in a review.
+marks:
+- line: 27
+  quote: '`docs/marketing/` contains outreach and marketing drafts, rather than the runtime implementation.'
+  rule: RED002
+  question: Why do I need outreach drafts to review a rule?
+- line: 87
+  quote: Its G2P output is an approximation for timing and articulation, not a dictionary transcription.
+  rule: LOD003
+  question: What is G2P output actually made of, and which part can a rule trust?
+- line: 110
+  quote: Telegraphic rhythm, excessive pauses, repeated falls, and near-equal breath groups
+  rule: LOD003
+  question: What is falling in “repeated falls”, and what would it sound like?
