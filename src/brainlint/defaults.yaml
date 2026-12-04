@@ -3,7 +3,7 @@
 # --config FILE is merged over this file, and command line flags over both. Numbers are
 # placeholders until research (#1) and the QA reference cases (#4) calibrate them (D6).
 
-lang: ru          # en | ru: language of the texts (extraction prompts, #5)
+lang: ru          # en | ru: one language per run (D19)
 
 # Shared concept vocabulary (D11): concept id -> label, or {label, aliases}. When set, every
 # persona overlay may only use these ids.
@@ -47,6 +47,10 @@ rules:
   QUD002:   # unanswered-question: raised and not answered by the end of the section (D9)
     enabled: true
     params: {}
+  QUD003:   # open-question-overload: too many open questions for a persona (D21)
+    enabled: true
+    params:
+      max_open_questions: 3      # assumption (D21), to be sourced by research
   REF001:   # dangling-reference (D9)
     enabled: true
     params: {}

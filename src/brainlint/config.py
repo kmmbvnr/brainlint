@@ -53,7 +53,7 @@ class Config:
         if self.personas is None:
             raise ConfigError(
                 "no personas configured: add a 'personas:' list to the config file "
-                "(see examples/brainlint.yaml)"
+                "(see examples/en/brainlint.yaml)"
             )
         return self.personas
 

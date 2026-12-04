@@ -67,12 +67,16 @@ def test_golden_case_loads_with_the_same_loader(tmp_path) -> None:
     assert novice.goal == ""
 
 
-def test_example_config_personas(examples) -> None:
-    personas = load_persona_set(examples / "brainlint.yaml")
+@pytest.mark.parametrize(
+    ("lang", "alias"), [("en", ("task_queue", "the queue")), ("ru", ("bucket", "bucket"))]
+)
+def test_example_config_personas(examples, lang: str, alias: tuple[str, str]) -> None:
+    personas = load_persona_set(examples / lang / "brainlint.yaml")
     assert personas.ids == ["novice", "target", "expert"]
     assert personas.primary.id == "target"
     assert all(p.goal for p in personas.personas)
-    assert personas.concepts["bucket"].aliases == ["корзина"]
+    concept_id, name = alias
+    assert name in personas.concepts[concept_id].aliases
     assert [p.audience for p in personas.personas] == [
         Audience.SECONDARY,
         Audience.PRIMARY,

@@ -15,10 +15,13 @@ exit codes; only the analysis and the rules differ.
 
 ```sh
 uv sync
-uv run brainlint check examples/ --config examples/brainlint.yaml
-uv run brainlint check examples/ --config examples/brainlint.yaml --format json
-uv run brainlint check examples/en/event-loop.md --config examples/brainlint.yaml --explain
+uv run brainlint check examples/en/ --config examples/en/brainlint.yaml
+uv run brainlint check examples/ru/ --config examples/ru/brainlint.yaml --format json
+uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml --explain
 ```
+
+One language per run (D19, as Airlint): `lang` comes from the config or `--lang` (default `ru`),
+so a directory with English and Russian texts needs two runs.
 
 ```text
 brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--explain]
@@ -65,13 +68,15 @@ fixtures become diagnostics, so the output format can be exercised end to end.
 | MIS001 | misconception-clash | Contradicts the persona's misconception without addressing it |
 | QUD001 | unmotivated | Answers a question the reader does not have yet |
 | QUD002 | unanswered-question | Raises a question the section never answers |
+| QUD003 | open-question-overload | More open questions pending than the reader can hold |
 | REF001 | dangling-reference | Refers to something the text never introduced |
 
 ## Configuration
 
 `src/brainlint/defaults.yaml` holds every setting. `--config FILE` is merged over it, and
 command-line flags are merged over both. Unknown keys and rule ids are errors.
-See [examples/brainlint.yaml](examples/brainlint.yaml).
+See [examples/en/brainlint.yaml](examples/en/brainlint.yaml) and
+[examples/ru/brainlint.yaml](examples/ru/brainlint.yaml).
 
 ```yaml
 lang: en                          # en | ru (default ru)
@@ -131,7 +136,7 @@ rules:
 
 Responses are matched by sentence text with whitespace collapsed, so editing one sentence leaves
 the other recordings valid. Repeated identical sentences take their recordings in order. The
-fixtures in `examples/fixtures/` are hand-written to show the format; they are not model output.
+fixtures in `examples/*/fixtures/` are hand-written to show the format; they are not model output.
 
 ## Development
 

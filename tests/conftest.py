@@ -7,7 +7,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = ROOT / "examples"
-EXAMPLE_CONFIG = EXAMPLES / "brainlint.yaml"
+EN_CONFIG = EXAMPLES / "en" / "brainlint.yaml"
+RU_CONFIG = EXAMPLES / "ru" / "brainlint.yaml"
 
 
 class NetworkBlocked(RuntimeError):

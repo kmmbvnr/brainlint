@@ -30,10 +30,12 @@ jobs:
         run: uv run pytest
       - name: Smoke test (valid JSON; exit 0 = clean, 1 = findings, 2 = error fails the step)
         run: |
-          set +e
-          uv run brainlint check examples/ --config examples/brainlint.yaml --format json > brainlint.json
-          code=$?
-          set -e
-          test "$code" -le 1
-          python -m json.tool brainlint.json > /dev/null
-          uv run brainlint check examples/ --config examples/brainlint.yaml --explain || test "$?" = 1
+          for lang in en ru; do
+            set +e
+            uv run brainlint check examples/$lang/ --config examples/$lang/brainlint.yaml --format json > brainlint.json
+            code=$?
+            set -e
+            test "$code" -le 1
+            python -m json.tool brainlint.json > /dev/null
+            uv run brainlint check examples/$lang/ --config examples/$lang/brainlint.yaml --explain || test "$?" = 1
+          done

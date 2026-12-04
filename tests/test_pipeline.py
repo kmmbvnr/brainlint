@@ -159,8 +159,9 @@ def test_backend_selection(tmp_path) -> None:
 
 
 def test_example_fixtures_cover_every_sentence(examples) -> None:
-    config = load_config(str(examples / "brainlint.yaml"))
-    for path in ["en/event-loop.md", "ru/hash-table.md"]:
+    for lang, path in [("en", "en/event-loop.md"), ("ru", "ru/hash-table.md")]:
+        config = load_config(str(examples / lang / "brainlint.yaml"))
+        assert config.lang == lang
         text = (examples / path).read_text(encoding="utf-8")
         analysis = analyze(make_source(path, text, "markdown"), config)
         assert len(analysis.steps) == 10

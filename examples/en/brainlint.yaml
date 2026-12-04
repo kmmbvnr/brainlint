@@ -1,0 +1,78 @@
+# brainlint config for the English example:
+#   brainlint check examples/en/ --config examples/en/brainlint.yaml
+# One language per run (D19). load_ceiling and informativeness_floor are placeholders
+# (assumption, D6), not calibrated values.
+
+lang: en
+
+concepts:
+  javascript: JavaScript
+  function: function
+  callback: {label: callback, aliases: [callback function]}
+  thread: thread
+  asynchronous_operation: asynchronous operation
+  call_stack: call stack
+  promise: {label: promise, aliases: [Promise]}
+  event_loop: {label: event loop, aliases: [the loop]}
+  task_queue: {label: task queue, aliases: [the queue, macrotask queue]}
+  microtask_queue: microtask queue
+
+personas:
+  - id: novice
+    stereotype: Learns programming; has written small scripts, never thought about concurrency.
+    goal: Understand the idea well enough to explain it to a friend.
+    overlay:
+      javascript: 1
+      function: 2
+      callback: 0
+      thread: 0
+      asynchronous_operation: 0
+      call_stack: 0
+      promise: 0
+    misconceptions:
+      - id: timeout_zero_immediate
+        text: setTimeout with 0 ms runs the callback immediately.
+      - id: parallel_js
+        text: JavaScript runs several pieces of code in parallel.
+    load_ceiling: 2
+    informativeness_floor: 0.1
+
+  - id: target
+    audience: primary
+    stereotype: Junior web developer; uses fetch and promises, has not looked under the hood.
+    goal: Predict the order in which their asynchronous code runs.
+    overlay:
+      javascript: 2
+      function: 3
+      callback: 2
+      thread: 1
+      asynchronous_operation: 2
+      call_stack: 1
+      promise: 2
+      task_queue: 0
+      microtask_queue: 0
+    misconceptions:
+      - id: one_queue
+        text: Promise callbacks and setTimeout callbacks share one queue.
+    load_ceiling: 3
+    informativeness_floor: 0.2
+
+  - id: expert
+    stereotype: Senior engineer who has debugged Node.js and browser scheduling issues.
+    goal: Check whether the article is accurate enough to give to juniors.
+    overlay:
+      javascript: 3
+      callback: 3
+      thread: 3
+      asynchronous_operation: 3
+      call_stack: 3
+      promise: 3
+      event_loop: 3
+      task_queue: 3
+      microtask_queue: 2
+    load_ceiling: 5
+    informativeness_floor: 0.4
+
+llm:
+  backend: replay
+  fixtures: fixtures   # hand-written responses, relative to this file

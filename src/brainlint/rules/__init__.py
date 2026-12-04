@@ -7,7 +7,7 @@ from brainlint.rules.registry import REGISTRY, Rule, all_rules, register
 
 WARN = Severity.WARNING
 
-# Reserved ids (docs/CONCEPT.md, Interface D8 and D9); each issue that implements a rule
+# Reserved ids (docs/CONCEPT.md, Interface D8, D9 and D21); each issue that implements a rule
 # replaces its entry with a real check.
 for _rule in (
     Rule("LOD001", "overload", WARN, "Too many new or not-yet-integrated elements in one step"),
@@ -19,6 +19,7 @@ for _rule in (
     Rule("MIS001", "misconception-clash", WARN, "Contradicts a belief without addressing it"),
     Rule("QUD001", "unmotivated", WARN, "Answers a question not raised yet"),
     Rule("QUD002", "unanswered-question", WARN, "Raises a question the section never answers"),
+    Rule("QUD003", "open-question-overload", WARN, "More open questions than a reader can hold"),
     Rule("REF001", "dangling-reference", WARN, "Refers to something the text never introduced"),
 ):
     register(_rule)

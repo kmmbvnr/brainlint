@@ -11,7 +11,7 @@ import pytest
 
 from brainlint import cli
 from brainlint.diagnostics import Diagnostic
-from tests.conftest import EXAMPLE_CONFIG
+from tests.conftest import EN_CONFIG, RU_CONFIG
 
 # Airlint's output contract (D8), from airlint/diagnostics.py and airlint/report.py.
 AIRLINT_DIAGNOSTIC_FIELDS = {
@@ -33,7 +33,7 @@ AIRLINT_TEXT_LINE = re.compile(
     r"^(?P<path>.+):(?P<line>\d+):(?P<column>\d+): (?P<rule>[A-Z]{3}\d{3}) (?P<message>.+)$"
 )
 
-CONFIG = str(EXAMPLE_CONFIG)
+CONFIG = str(EN_CONFIG)
 
 
 def run(capsys, *argv):
@@ -46,16 +46,16 @@ def test_diagnostic_fields_match_airlint() -> None:
     assert {f.name for f in fields(Diagnostic)} == AIRLINT_DIAGNOSTIC_FIELDS
 
 
-def test_json_over_examples_dir_is_airlint_shaped(capsys, examples) -> None:
-    code, out, err = run(capsys, str(examples), "--config", CONFIG, "--format", "json")
+@pytest.mark.parametrize(("lang", "article"), [("en", "event-loop.md"), ("ru", "hash-table.md")])
+def test_json_per_language_dir_is_airlint_shaped(capsys, examples, lang, article) -> None:
+    config = str(examples / lang / "brainlint.yaml")
+    code, out, err = run(capsys, str(examples / lang), "--config", config, "--format", "json")
     assert (code, err) == (1, "")
     data = json.loads(out)
     assert set(data) == AIRLINT_JSON_KEYS
-    assert [t["path"] for t in data["texts"]] == [
-        str(examples / "en/event-loop.md"),
-        str(examples / "ru/hash-table.md"),
-    ]
+    assert [t["path"] for t in data["texts"]] == [str(examples / lang / article)]
     for text in data["texts"]:
+        assert text["summary"]["lang"] == lang
         assert set(text) == AIRLINT_TEXT_KEYS
         assert text["summary"]["sentences"] == 10
         assert text["summary"]["personas"]["ids"] == ["novice", "target", "expert"]
@@ -69,7 +69,7 @@ def test_json_over_examples_dir_is_airlint_shaped(capsys, examples) -> None:
 
 def test_personas_are_merged_into_one_diagnostic(capsys, examples) -> None:
     path = str(examples / "ru/hash-table.md")
-    _, out, _ = run(capsys, path, "--config", CONFIG, "--format", "json")
+    _, out, _ = run(capsys, path, "--config", str(RU_CONFIG), "--format", "json")
     data = json.loads(out)
     (merged,) = [d for d in data["diagnostics"] if d["rule_id"] == "LOD003"]
     assert merged["metrics"]["personas"] == ["novice", "target"]

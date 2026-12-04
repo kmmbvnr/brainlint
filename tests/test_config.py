@@ -19,6 +19,7 @@ RULE_IDS = {
     "MIS001",
     "QUD001",
     "QUD002",
+    "QUD003",
     "REF001",
 }
 

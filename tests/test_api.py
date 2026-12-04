@@ -4,7 +4,7 @@ import pytest
 
 import brainlint
 from brainlint.rules import REGISTRY
-from tests.conftest import EXAMPLE_CONFIG
+from tests.conftest import EN_CONFIG, RU_CONFIG
 
 
 def test_public_api_names() -> None:
@@ -15,7 +15,7 @@ def test_public_api_names() -> None:
 
 
 def test_check_text_with_replay_config(examples) -> None:
-    config = brainlint.load_config(str(EXAMPLE_CONFIG))
+    config = brainlint.load_config(str(RU_CONFIG))
     text = (examples / "ru/hash-table.md").read_text(encoding="utf-8")
     diagnostics = brainlint.check_text(text, config=config, kind="markdown")
     assert [d.rule_id for d in diagnostics] == ["LOD001", "LOD003", "RED001"]
@@ -25,7 +25,7 @@ def test_check_text_with_replay_config(examples) -> None:
 
 
 def test_analyze_text_returns_the_trace(examples) -> None:
-    config = brainlint.load_config(str(EXAMPLE_CONFIG))
+    config = brainlint.load_config(str(EN_CONFIG))
     text = (examples / "en/event-loop.md").read_text(encoding="utf-8")
     analysis = brainlint.analyze_text(text, lang="en", config=config, kind="markdown")
     assert analysis.lang == "en"
@@ -39,6 +39,6 @@ def test_errors() -> None:
         brainlint.check_text("Text.")
     with pytest.raises(brainlint.ConfigError, match="lang"):
         brainlint.check_text("Text.", lang="de")
-    config = brainlint.load_config(str(EXAMPLE_CONFIG), overrides={"llm": {"backend": "openai"}})
+    config = brainlint.load_config(str(EN_CONFIG), overrides={"llm": {"backend": "openai"}})
     with pytest.raises(brainlint.BackendError, match="#5"):
         brainlint.check_text("Text.", config=config)

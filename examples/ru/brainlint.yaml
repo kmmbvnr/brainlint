@@ -1,0 +1,65 @@
+# brainlint config for the Russian example:
+#   brainlint check examples/ru/ --config examples/ru/brainlint.yaml
+# One language per run (D19). load_ceiling and informativeness_floor are placeholders
+# (assumption, D6), not calibrated values.
+
+lang: ru
+
+concepts:
+  array: {label: массив, aliases: [array]}
+  dictionary: {label: словарь, aliases: [dict]}
+  key_value_pair: {label: пара «ключ — значение»}
+  hash_table: {label: хеш-таблица, aliases: [таблица]}
+  hash_function: {label: хеш-функция}
+  bucket: {label: корзина, aliases: [bucket]}
+  collision: {label: коллизия}
+  resizing: {label: рост таблицы, aliases: [rehashing]}
+
+personas:
+  - id: novice
+    stereotype: Начинающий, знает списки и циклы в Python, про словари слышал.
+    goal: Понять, почему словарь находит значение быстро.
+    overlay:
+      array: 2
+      dictionary: 1
+      key_value_pair: 1
+      hash_function: 0
+      bucket: 0
+      collision: 0
+    misconceptions:
+      - id: dict_scans_keys
+        text: Словарь ищет ключ, перебирая все элементы по порядку.
+    load_ceiling: 2
+    informativeness_floor: 0.1
+
+  - id: target
+    stereotype: Разработчик с опытом пары лет, пользуется словарями каждый день, но не знает, как они устроены.
+    goal: Понять, от чего зависит скорость поиска и когда она падает.
+    overlay:
+      array: 3
+      dictionary: 2
+      key_value_pair: 2
+      hash_function: 1
+      bucket: 0
+      collision: 0
+    load_ceiling: 3
+    informativeness_floor: 0.2
+
+  - id: expert
+    stereotype: Опытный разработчик, писал собственную хеш-таблицу на C.
+    goal: Проверить, можно ли дать статью стажёрам.
+    overlay:
+      array: 3
+      dictionary: 3
+      key_value_pair: 3
+      hash_table: 3
+      hash_function: 3
+      bucket: 3
+      collision: 3
+      resizing: 3
+    load_ceiling: 5
+    informativeness_floor: 0.4
+
+llm:
+  backend: replay
+  fixtures: fixtures   # hand-written responses, relative to this file
