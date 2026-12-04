@@ -1,0 +1,29 @@
+[
+  {
+    "id": "gear_ratio",
+    "label": "gear ratio",
+    "task": "Use the gear ratio to calculate the output speed.",
+    "incidental": "For example, the index card lists the gear ratio in blue.",
+    "worked": "For example, with a 2:1 gear ratio the input makes two turns per output turn, so 60 input turns per minute give 30 output turns per minute.",
+    "premise": "A gear ratio compares the rotations of two gears."
+  },
+  {
+    "id": "round_up",
+    "label": "rounding up",
+    "common": [
+      "opening",
+      "capacity"
+    ],
+    "no_target": [
+      "opening",
+      "capacity",
+      "incidental"
+    ],
+    "opening": "The bindery issues tape in whole strips.",
+    "capacity": "Each strip covers four booklets.",
+    "incidental": "The order sheet for the last job was number thirteen.",
+    "worked": "For thirteen booklets, three strips cover twelve and one more covers the last booklet, so the binder orders four strips.",
+    "task": "Order enough strips for seventeen booklets.",
+    "premise": "Divide the booklet count by four and round any remainder up to one additional whole strip."
+  }
+]
