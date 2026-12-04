@@ -21,7 +21,7 @@ from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
 from brainlint.report import format_explain, format_json, format_text
 from brainlint.rules import REGISTRY
-from brainlint.sources import SourceError, expand_paths, read_source
+from brainlint.sources import STDIN, STDIN_NAME, SourceError, expand_paths, read_source
 
 EXIT_CLEAN, EXIT_FINDINGS, EXIT_ERROR = 0, 1, 2
 
@@ -107,7 +107,7 @@ def run_check(args: argparse.Namespace) -> int:
             _error(str(exc))
             had_error = True
         except BackendError as exc:
-            _error(f"{path}: {exc}")
+            _error(f"{STDIN_NAME if path == STDIN else path}: {exc}")
             had_error = True
 
     if args.record:

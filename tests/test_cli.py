@@ -120,6 +120,17 @@ def test_explain_is_ignored_for_json(capsys, examples) -> None:
     json.loads(out)
 
 
+@pytest.mark.parametrize(
+    ("data", "message"),
+    [(b"Unrecorded.", "no recorded extraction"), (bytes([255]), "not valid UTF-8")],
+)
+def test_stdin_error_names_the_input(capsys, monkeypatch, data, message) -> None:
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(data)))
+    code, _, err = run(capsys, "-", "--config", CONFIG)
+    assert code == 2
+    assert err.startswith(f"brainlint: error: <stdin>: {message}")
+
+
 def test_stdin_markdown_and_lang_flag(capsys, monkeypatch, examples) -> None:
     text = (examples / "en/event-loop.md").read_text(encoding="utf-8")
     monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(text.encode())))
