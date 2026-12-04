@@ -191,24 +191,38 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 for p in step.personas
                 if p.persona_id in notes and p.decision.also
             }
-            signals = [s for items in group.values() for s in items if s.quote]
             metrics = {"sentence": step.sentence.id, "notes": notes}
             if also and not variant and rule_id not in ("QUD002", "QUD003"):
                 metrics["also"] = also
-            if signals:
-                first = signals[0]
-                reasons = list(dict.fromkeys(s.detail for s in signals if s.detail))
-                related = list(dict.fromkeys(i for s in signals for i in s.related))
-                if related:
-                    metrics["related"] = related
-                message = reader_message(
-                    ctx.config.lang,
-                    variant or rule_id,
-                    personas,
-                    " / ".join(dict.fromkeys(s.quote for s in signals)),
-                    ", ".join(reasons),
-                    related,
-                    first.count,
+            audiences = {}
+            evidence = {}
+            related = []
+            for reader, signals in group.items():
+                for signal in signals:
+                    if not signal.quote:
+                        continue
+                    item = {
+                        "quote": signal.quote,
+                        "detail": signal.detail,
+                        "related": signal.related,
+                    }
+                    if signal.count:
+                        item["count"] = signal.count
+                    evidence.setdefault(reader, []).append(item)
+                    key = signal.quote, signal.detail, tuple(signal.related), signal.count
+                    audience = audiences.setdefault(key, [])
+                    if reader not in audience:
+                        audience.append(reader)
+                    related.extend(signal.related)
+            if related:
+                metrics["related"] = list(dict.fromkeys(related))
+            if evidence:
+                metrics["evidence"] = evidence
+                message = " ".join(
+                    reader_message(
+                        ctx.config.lang, variant or rule_id, readers, quote, detail, refs, count
+                    )
+                    for (quote, detail, refs, count), readers in audiences.items()
                 )
             diagnostics.append(
                 ctx.diagnostic(
