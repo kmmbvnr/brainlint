@@ -20,7 +20,7 @@ import hashlib
 import json
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -242,12 +242,19 @@ class OpenAIExtractor:
         if self.canonicalizer is None:
             self.canonicalizer = Canonicalizer(context.vocabulary)
         context = context.with_new_concepts(self.canonicalizer.new_concepts())
-        raw = self.raw_response(build_messages(context, sentence), sentence)
+        recorded_context = context
+        try:
+            raw = self.raw_response(build_messages(context, sentence), sentence)
+        except BackendError:
+            if not self.offline_only or context.legacy_questions is None:
+                raise
+            recorded_context = replace(context, open_questions=context.legacy_questions)
+            raw = self.raw_response(build_messages(recorded_context, sentence), sentence)
         self.last_raw = raw
         return self.canonicalizer.extraction(
             raw,
             sentence_id=sentence.id,
-            open_questions={q.id for q in context.open_questions},
+            open_questions={q.id for q in recorded_context.open_questions},
             watch_list={m.id for m in context.misconceptions},
         )
 

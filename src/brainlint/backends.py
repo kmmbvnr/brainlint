@@ -61,6 +61,9 @@ class ExtractionContext:
     claims: tuple[str, ...] = ()
     """Atomic claims of the sentences read so far (D20), to judge ``stated_in_text``."""
 
+    legacy_questions: tuple[OpenQuestion, ...] | None = None
+    """Pre-equivalence open IDs for exact lookup of historical offline recordings."""
+
     def with_new_concepts(self, concepts: tuple[Concept, ...]) -> ExtractionContext:
         return replace(self, new_concepts=concepts)
 

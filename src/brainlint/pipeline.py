@@ -107,6 +107,38 @@ def _with_spans(extraction: Extraction, text: str, span: Span) -> Extraction:
     )
 
 
+def _question_key(text):
+    # Normalize interrogative word order while preserving participants, predicate
+    # order, negation and qualifiers. Topic overlap alone cannot establish identity.
+    phrase = text.casefold().strip().rstrip("?").replace("’", "'")
+    causal = re.match(r"^(?:why|what (?:makes|causes)|почему|отчего)\s+", phrase)
+    if not causal:
+        return ("literal", phrase)
+    body = phrase[causal.end() :]
+    body = re.sub(r"\b(?:do|does|did)(?:n't| not)\b", " not ", body)
+    negative = bool(re.search(r"\bnot\b", body))
+    body = re.sub(r"\b(?:do|does|did|not)\b", " ", body)
+    body = re.sub(r"\b(?:jam|stick)s?\b", "jam", body)
+    return ("cause", negative, match_key(body))
+
+
+def _wrong_named_entity(question, answer):
+    asks_fault = re.search(
+        r"\b(?:name of (?:the |this )?(?:problem|fault)|"
+        r"(?:fault|problem) (?:called|named))\b",
+        question,
+        re.I,
+    )
+    names_remedy = re.search(r"\b(?:procedure|remedy|method|approach|technique)\b", answer, re.I)
+    names_fault = re.search(
+        r"\b(?:calls? (?:the |this )?(?:fault|problem)|"
+        r"(?:fault|problem) (?:is |was )?(?:called|named))\b",
+        answer,
+        re.I,
+    )
+    return asks_fault and names_remedy and not names_fault
+
+
 def _answers_why_heading(question, sentence, extraction, vocabulary):
     """Recover an unrecorded closure from a stated cause and its explained outcome."""
     if not re.match(r"^(why|почему)\b", question.text, re.I) or extraction.role != Role.MECHANISM:
@@ -156,14 +188,17 @@ def run(
     terms = TermEvidence(vocabulary)
     concepts_by_id = {c.id: c for c in vocabulary}
     watch_list = tuple(personas.misconceptions())
+    index = LineIndex(text)
+    heading_lines = {s.id: index.position(s.span[0])[0] for s in sections if s.span}
     titles = {s.id: s.title for s in sections}
     text_state = _TextState()
+    legacy_questions = {}
+    equivalents = {}
     states = {p.id: ReaderState.from_persona(p) for p in personas.personas}
     previous_end = 0
     previous_section: int | None = None
     memory = memory or MemoryParameters.model_validate(load_defaults()["memory"])
     rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
-    index = LineIndex(text)
     previous_claims = {}
     seconds = 0.0
     for number, sentence in enumerate(sentences, 1):
@@ -190,6 +225,7 @@ def run(
                 qid = f"heading-{sentence.section}"
                 heading_question = OpenQuestion(id=qid, text=heading, opened_at=qid)
                 text_state.questions[qid] = heading_question
+                legacy_questions[qid] = heading_question
         seconds += 60 * sum(word_count(block) for block in code) / rate
         end_time = seconds + 60 * word_count(sentence.text) / rate
         context = ExtractionContext(
@@ -197,6 +233,9 @@ def run(
             read_so_far=tuple(text_state.read),
             known_concepts=tuple(text_state.concepts),
             open_questions=tuple(text_state.questions.values()),
+            legacy_questions=tuple(legacy_questions.values())
+            if legacy_questions != text_state.questions
+            else None,
             vocabulary=vocabulary,
             misconceptions=watch_list,
             heading=titles.get(sentence.section),
@@ -214,6 +253,52 @@ def run(
         ):
             extraction = extraction.model_copy(
                 update={"questions_closed": [*extraction.questions_closed, heading_id]}
+            )
+        for qid in extraction.questions_closed:
+            legacy_questions.pop(qid, None)
+        links = []
+        for question in extraction.questions_opened:
+            legacy_questions[question.id] = OpenQuestion(
+                id=question.id, text=question.text, opened_at=sentence.id
+            )
+            if pending and _question_key(pending.text) == _question_key(question.text):
+                group = equivalents.setdefault(heading_id, {heading_id})
+                group.add(question.id)
+                equivalents[question.id] = group
+                links.append(
+                    {
+                        "kind": "equivalent_question",
+                        "heading": heading_id,
+                        "heading_line": heading_lines.get(sentence.section),
+                        "heading_text": pending.text,
+                        "question": question.id,
+                        "source": question.text,
+                        "sentence": sentence.id,
+                        "line": index.position(sentence.span[0])[0],
+                    }
+                )
+        closed = []
+        for qid in extraction.questions_closed:
+            question = text_state.questions.get(qid)
+            if not question or _wrong_named_entity(question.text, sentence.text):
+                continue
+            closed.append(qid)
+            for other in sorted(equivalents.get(qid, ())):
+                if other != qid and other in text_state.questions and other not in closed:
+                    closed.append(other)
+                    links.append(
+                        {
+                            "kind": "equivalent_answer",
+                            "question": qid,
+                            "equivalent": other,
+                            "sentence": sentence.id,
+                            "source": sentence.text,
+                            "line": index.position(sentence.span[0])[0],
+                        }
+                    )
+        if closed != extraction.questions_closed:
+            extraction = extraction.model_copy(
+                update={"questions_closed": list(dict.fromkeys(closed))}
             )
         steps = []
         for persona in personas.personas:
@@ -233,6 +318,7 @@ def run(
             if histories:
                 history = histories[persona.id]
                 start = len(history.events)
+                history.events.extend(links)
                 history.observe(sentence, extraction, state, index, text, previous_claims)
                 reading_events = tuple(history.events[start:])
             steps.append(
