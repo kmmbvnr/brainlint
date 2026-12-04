@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
@@ -49,6 +50,8 @@ class SentenceStep:
     personas: tuple[PersonaStep, ...]
 
     heading_question: OpenQuestion | None = None
+    fence_before: frozenset[str] = frozenset()
+    fence_after: frozenset[str] = frozenset()
 
     def findings(self) -> list[Finding]:
         return [
@@ -134,6 +137,16 @@ def _answers_why_heading(question, sentence, extraction, vocabulary):
     return False
 
 
+def _fence_tokens(text):
+    lines = text.strip().splitlines()
+    if len(lines) < 2 or not re.match(r"^[`~]{3,}", lines[0]):
+        return frozenset()
+    code = "\n".join(lines[1:])
+    # A keyword mentioned only in a printed string or comment is not demonstrated.
+    code = re.sub(r""" "[^"\n]*" | '[^'\n]*' | \# [^\n]* | // [^\n]* """, " ", code, flags=re.X)
+    return frozenset(re.findall(r"\b\w+\b", code))
+
+
 def run(
     sentences: Sequence[Sentence],
     personas: PersonaSet,
@@ -159,6 +172,8 @@ def run(
     previous_section: int | None = None
     memory = memory or MemoryParameters.model_validate(load_defaults()["memory"])
     rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
+    block_starts = [start for start, _ in code_blocks]
+    fence_tokens = [_fence_tokens(text[a:b]) for a, b in code_blocks]
     seconds = 0.0
     for number, sentence in enumerate(sentences, 1):
         code = tuple(
@@ -231,7 +246,13 @@ def run(
         seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
-        yield SentenceStep(sentence, extraction, tuple(steps), heading_question)
+        pos = bisect_left(block_starts, sentence.span[1])
+        before = after = frozenset()
+        if pos and not text[code_blocks[pos - 1][1] : sentence.span[0]].strip():
+            before = fence_tokens[pos - 1]
+        if pos < len(code_blocks) and not text[sentence.span[1] : block_starts[pos]].strip():
+            after = fence_tokens[pos]
+        yield SentenceStep(sentence, extraction, tuple(steps), heading_question, before, after)
     if final_states is not None:
         for state in states.values():
             state.open_questions = list(text_state.questions.values())
