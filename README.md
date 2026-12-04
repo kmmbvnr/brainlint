@@ -23,6 +23,8 @@ To see what a simulated reader might take away from the article, run:
 
 ```sh
 uv run --env-file .env brainlint check article.md --reader-summary
+# Show all evidence, open questions and gaps with their sources.
+uv run --env-file .env brainlint check article.md --reader-summary --explain
 ```
 
 When the extraction identifies a sequence of instructions, the view shows the steps in source

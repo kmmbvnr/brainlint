@@ -428,3 +428,27 @@ def test_experiment_retains_prefix_gap_when_method_arrives_later():
     assert history[1]["source"] == rows[1][0] and history[1]["line"] == 3
     assert history[3]["kind"] == "later_method_context" and history[3]["earlier"] == ["s2"]
     assert history[-1]["kind"] == "proposal" and full["experiment"]["limits"] == []
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_detailed_evidence_is_complete_and_groups_by_all_entries(lang, monkeypatch):
+    from copy import deepcopy
+
+    monkeypatch.setenv("COLUMNS", "48")
+    source = " ".join(["long source quotation"] * 15) + " finalword."
+    result = evaluate([(source, {"role": "claim"})])
+    result.summary["lang"] = lang
+    first = result.summary["reader_outcomes"][0]
+    first["open_questions"] = [
+        {"text": f"Question {n}?", "sentence": "s1", "line": 1} for n in range(4)
+    ]
+    second = deepcopy(first)
+    second.update(reader="other", primary=False)
+    second["open_questions"][-1]["text"] = "Different fourth?"
+    result.summary["reader_outcomes"] = [first, second]
+    expanded = format_reader_summary([result], detailed=True)
+    assert expanded.count("Question 0?") == 2
+    assert "Question 3?" in expanded and "Different fourth?" in expanded
+    assert "finalword." in expanded and "…" not in expanded
+    assert max(map(len, expanded.splitlines())) <= 48
+    assert "--explain" in format_reader_summary([result])
