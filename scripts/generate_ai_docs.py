@@ -9,8 +9,8 @@ cost. Recorded text is scanned for key-like strings before anything is written.
 
 Usage::
 
-    python3 scripts/generate_ai_docs.py            # dry run: plan, prompt sizes, worst-case cost
-    python3 scripts/generate_ai_docs.py --live     # needs OPENAI_API_KEY in the environment
+    uv run python scripts/generate_ai_docs.py         # dry run: plan, sizes, worst-case cost
+    uv run python scripts/generate_ai_docs.py --live  # needs OPENAI_API_KEY in the environment
 
 The budget guard stops before any call whose worst case would push the total over $2.00.
 Standard-tier prices come from the official model pages on 2026-12-04 (see
@@ -227,6 +227,9 @@ def yaml_str(value: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--live", action="store_true", help="call the API (needs OPENAI_API_KEY)")
+    ap.add_argument(
+        "--spent", type=float, default=0.0, help="USD already spent in earlier runs (budget guard)"
+    )
     args = ap.parse_args()
     key = os.environ.get("OPENAI_API_KEY", "")
     if args.live and not key:
@@ -242,7 +245,7 @@ def main() -> int:
             return 1
 
     cache: dict = {}
-    spent, calls, tokens_in, tokens_out = 0.0, 0, 0, 0
+    spent, calls, tokens_in, tokens_out = args.spent, 0, 0, 0
     entries = []
     for doc in DOCS:
         plan = build(doc, cache)

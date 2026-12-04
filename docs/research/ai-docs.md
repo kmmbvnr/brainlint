@@ -213,5 +213,22 @@ on discourse questions. Proposed key for parameters.yaml when #1's file is next 
 
 ## 7. Corpus
 
-See [corpus/ai-docs/](../../corpus/ai-docs/) and its `manifest.yaml`. Generation status and
-spend are reported in issue #7.
+[corpus/ai-docs/](../../corpus/ai-docs/) holds 12 documents generated on 2026-12-04 by
+`scripts/generate_ai_docs.py`. `manifest.yaml` gives the model, date, full prompt, inputs pinned
+to a commit, language, licence and cost for each one. `personas.yaml` suggests one reader persona
+per document for QA.
+
+| Kind | Documents | Models | Words |
+|---|---|---|---|
+| Reviewer guide, Airlint (en ×3, ru ×1) | 4 | astra, terra, luna; ru: luna | 1,278–1,657 |
+| Reviewer guide, brainlint (ru ×3, en ×1) | 4 | astra, terra, luna; en: terra | 938–1,747 |
+| Tutorial (en ×2, ru ×2) | 4 | terra, luna, astra, luna | 219–607 |
+
+The reviewer guides use the issue's prompt, "Create a document that explains this repository to
+a new reviewer" (Russian translation for ru), followed by the repository context. One repository
+× language cell has all three models (Airlint en, brainlint ru), so model size is the only
+variable there. Spend: 13 calls, 148,620 input and 24,562 output tokens, about $0.77 (one call
+was repeated after a script crash; see the manifest).
+
+Limitations: one sample per model and prompt (no variance); Standard-tier prices are estimates
+from the model pages; the tutorials had no source text, so QA cannot check them against inputs.
