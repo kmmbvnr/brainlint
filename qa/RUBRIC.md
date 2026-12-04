@@ -4,6 +4,43 @@ QA rates brainlint output the way an author of a tutorial would use it. The unit
 **one finding**: a sentence (or window), the persona it is reported for, its rule id and its message.
 A sentence the tool left silent can also get a rating (`missed`).
 
+## The author's first run
+
+For changes to reader judgments or editorial advice, test whether a writer can use the
+ordinary CLI to make a sound edit. Use the original failure and a fresh passage outside
+the developer's examples. For input or display changes, test the affected author task,
+such as opening a diagnostic at the correct source span or expanding all its evidence.
+
+1. Read the fresh passage in order, as the intended reader, before opening the findings.
+   Record the reading goal and relevant prior knowledge. Mark the first sentence where
+   a needed connection is missing, or record that the passage is clear. Note what was
+   available just before that sentence and where any later explanation arrives. Freeze
+   these notes so silent misses can be counted. Disclose any prior exposure to the output.
+2. Run the command a writer would use. From the terminal output alone, locate the passage,
+   identify who might stall and why, and decide what to do. Record the wording the writer
+   actually saw. Use JSON or internal state afterward to investigate a discrepancy.
+3. Judge location, explanation and proposed edit separately. For a consequential warning,
+   try the suggested edit on a local copy or an independently written equivalent. Read the
+   revised passage with the same reader assumptions. Record whether it supplies the missing
+   step, preserves the claim and helps the intended audience. Keeping a clear passage is
+   a valid editorial decision. A lower warning count alone gives no evidence that an edit helped.
+4. For changes to gap detection, compare an intact passage with the bridge removed and,
+   where timing matters, restored later. Keep a valid example, caveat or deliberately delayed
+   answer in the controls. Check readers with different priors when the distinction affects
+   the advice. For summaries, verify the central action or result and its source separately
+   from any claim that a reader lost the thread.
+
+Lead the report with two verdicts: whether the feature behaves as specified, and which
+editorial decisions a writer can trust on the tested material. Give counts of useful edits,
+false alarms and silent misses with the sample size. Identify the most consequential
+unresolved error, its source location and its issue. Distinguish a QA agent's editorial
+judgment, an author's intention and observations from human readers.
+
+For example, the Seedkit check at 48:155 found a real jump from successful startup to
+functional readiness. Splitting the sentence would leave that jump in place. Narrowing the
+claim to startup or giving a feature-level success check would address it. The location
+passes and the advice fails. [Three-article QA report](reports/author-reading-chains.md)
+
 ## The test
 
 Read the article from the top as the named persona and stop at the flagged sentence. Do not read
