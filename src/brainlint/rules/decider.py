@@ -17,6 +17,7 @@ from brainlint.models import (
     Signal,
 )
 from brainlint.rules.purpose import serves_purpose
+from brainlint.rules.scope import scope_extension
 from brainlint.terms import TermEvidence
 
 PRIORITY = ("MIS001", "REF001", "LOD003", "LOD002", "QUD001", "MEM001", "LOD001", "RED001")
@@ -58,6 +59,8 @@ class RuleDecider:
             for rid in ("LOD003", "RED001", "MIS001")
             if config.rule(rid).enabled and config.rule(rid).params["method"] == "decisions"
         }
+        self.scope = None
+        self.scope_history = []
         self.purpose_link = False
         self.scores = {}
         self.vocabulary = config.require_personas().concepts
@@ -65,6 +68,12 @@ class RuleDecider:
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
 
     def prepare_predicates(self, sentence, extraction, personas, states, previous=None):
+        if previous is None:
+            self.scope_history.clear()
+        else:
+            self.scope_history.append(previous)
+            self.scope_history = self.scope_history[-4:]
+        self.scope = scope_extension(sentence, extraction, self.scope_history)
         self.purpose_link = serves_purpose(previous, sentence, extraction)
         self.scores = {}
         if not self.semantic or self.goal is None:
@@ -186,6 +195,11 @@ class RuleDecider:
                 detail["LOD002"] = pre.proposition.rstrip(".") or anchor
                 break
 
+        if self.scope:
+            evidence["LOD002"] = self.scope.quote
+            detail["LOD002"] = self.scope.detail
+            related["LOD002"] = self.scope.related
+            objects.pop("LOD002", None)
         linked = any(
             q.id in extraction.questions_closed
             or (q.id == f"heading-{sentence.section}" and self.mentions(q.text, refs))
@@ -235,6 +249,7 @@ class RuleDecider:
                 rule_id=rule,
                 quote=evidence[rule],
                 detail=detail.get(rule, ""),
+                variant="scope_extension" if rule == "LOD002" and self.scope else "",
                 related=related.get(rule, []),
                 concepts=concepts[rule],
                 object_id=objects.get(rule, ""),

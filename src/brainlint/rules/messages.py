@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 EN = {
+    "scope_extension": (
+        "{q} extends the earlier condition “{c}”{r}. Limit the prediction "
+        "to that range or explain what supports extending it."
+    ),
     "RED002": "{q} does not help with the goal “{c}”. Move this detail to a separate note.",
     "window": "the passage beginning {q} covers familiar material. Offer it as a collapsible note.",
     "REF001": "{q} points to something the text has not identified. Introduce the referent.",
@@ -17,6 +21,10 @@ EN = {
     "RED001": "{q} adds no new information. Cut the redundant sentence.",
 }
 RU = {
+    "scope_extension": (
+        "вывод {q} выходит за условие «{c}»{r}. Ограничьте прогноз указанным "
+        "диапазоном или поясните, почему зависимость сохраняется за его пределами."
+    ),
     "RED002": "фрагмент {q} уводит от цели «{c}». Вынесите эту деталь в отдельное примечание.",
     "window": "отрывок со слов {q} повторяет знакомое. Оформите его как сворачиваемую справку.",
     "REF001": "по словам {q} нельзя определить предмет. Назовите его при первом упоминании.",
