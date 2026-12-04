@@ -82,9 +82,10 @@ def test_disabled_and_withdrawn_codes_stay_out_of_counts_and_advice():
     assert "reviewer" not in summary["matrix"][0]["advice"]
     result = evaluate(
         [
-            ("Use the queue.", {"used": [{"concept": "queue"}]}),
+            ("Use the queue.", {"used": [{"concept": "queue", "surface": "queue"}]}),
             ("A queue orders work.", {"introduced": [{"concept": "queue"}]}),
-        ]
+        ],
+        overrides={"concepts": {"known": "known", "queue": "queue"}},
     )
     assert result.analysis.steps[0].personas[0].decision.withdrawn == {"LOD003": ["s2"]}
     assert result.summary["personas"]["matrix"] == []
@@ -111,7 +112,7 @@ def test_mixed_russian_window_preserves_the_primary_explanation(examples):
     assert window.metrics["personas"] == ["expert"]
     assert "Сохраните объяснение для target" in row["advice"]
     assert "expert сворачиваемую справку" in row["advice"]
-    assert "novice выражение «ключ»" in row["advice"]
+    assert "novice и target выражение «корзины»" in row["advice"]
     assert "target выражение «корзины»" in row["advice"]
     assert "Сократите" not in row["advice"]
     assert row["advice"] in format_explain([result])

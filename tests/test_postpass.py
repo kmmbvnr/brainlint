@@ -39,17 +39,19 @@ def test_term_withdrawal_and_priority_after_example():
         ("A key identifies a record.", {"introduced": [ref("key")]}),
         ("A port is an endpoint.", {"introduced": [ref("port")]}),
     ]
-    assert rules(evaluate(rows)) == ["LOD001"]
-    assert rules(evaluate(rows, overrides={"windows": {"late_resolution_sentences": 1}})) == [
-        "LOD003"
-    ]
+    config = {"concepts": {"known": "known", "key": "key", "port": "port"}}
+    assert rules(evaluate(rows, overrides=config)) == ["LOD001"]
+    partial = evaluate(rows, overrides={**config, "windows": {"late_resolution_sentences": 1}})
+    assert rules(partial) == ["LOD003"]
+    item = partial.diagnostics[0].metrics["evidence"]["target"][0]
+    assert (item["object_id"], item["quote"]) == ("port", "port")
     for _, e in rows[1:]:
         e["role"] = "example"
-    assert rules(evaluate(rows)) == []
+    assert rules(evaluate(rows, overrides=config)) == []
     rows[2] = ("We continue.", {})
-    assert rules(evaluate(rows)) == ["LOD003"]
+    assert rules(evaluate(rows, overrides=config)) == ["LOD003"]
     rows[0] = (rows[0][0], {"introduced": [ref("key"), ref("port")]})
-    assert rules(evaluate(rows)) == ["LOD001"]
+    assert rules(evaluate(rows, overrides=config)) == ["LOD001"]
 
 
 def test_only_related_late_question_withdraws_unmotivated_mechanism():

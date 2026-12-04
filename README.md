@@ -140,9 +140,14 @@ affect decisions. Refusals abstain. RED001 window checks, priority and late reso
 still run in code. `enabled: false` disables a rule; switching its method back to
 `code` keeps the rule enabled without its model predicate.
 
-A probability carries no quoted words or explanation. The report uses the reader’s
-extracted evidence where available and quotes the sentence when the predicate alone
-flags a term. The predicate score does not identify a particular term in that case.
+Both LOD003 methods require a named term used as known and a matching quote from the
+sentence. The term can match the configured vocabulary or have independent textual evidence,
+such as code notation or a quoted protocol name. A high sentence-level score can confirm
+a candidate. An ordinary word extracted as a new concept, an absent overlay entry or an
+unattributed score is insufficient. Older recordings can miss genuine unmarked terminology
+outside the configured vocabulary. Load counts introduced concepts and supported uses,
+including references to configured or previously taught concepts. LOD001 lists the concepts
+that contributed to that reader’s load.
 Recording, offline replay and usage reporting work as described below.
 
 On the 30-case comparison with three readers and all four optional rules enabled,

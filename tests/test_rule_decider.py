@@ -37,11 +37,19 @@ def test_priority_and_addressed_belief():
         ("Keys expire.", {"misconceptions": [{"id": "bug", "relation": "addresses"}]}),
         ("The key expired.", e),
     ]
-    ds = evaluate(rows).diagnostics
+    ds = evaluate(rows, overrides={"concepts": {"known": "known", "key": "key"}}).diagnostics
     assert [d.rule_id for d in ds] == ["MIS001", "LOD003"]
     assert ds[0].metrics["also"] == {"target": ["LOD003", "LOD002"]}
     assert (
-        evaluate(rows, overrides={"rules": {"MIS001": {"enabled": False}}}).diagnostics[0].rule_id
+        evaluate(
+            rows,
+            overrides={
+                "concepts": {"known": "known", "key": "key"},
+                "rules": {"MIS001": {"enabled": False}},
+            },
+        )
+        .diagnostics[0]
+        .rule_id
         == "LOD003"
     )
 
@@ -83,10 +91,11 @@ def test_window_alternative_and_strictness():
 
     result = evaluate(
         [
-            ("Use a queue.", {"used": [{"concept": "queue"}]}),
-            ("Use another queue.", {"used": [{"concept": "queue"}]}),
+            ("Use a queue.", {"used": [{"concept": "queue", "surface": "queue"}]}),
+            ("Use another queue.", {"used": [{"concept": "queue", "surface": "queue"}]}),
             ("We are done.", {}),
-        ]
+        ],
+        overrides={"concepts": {"known": "known", "queue": "queue"}},
     )
     window = {"verdict": "LOD001", "window": [1, 2], "strict": "hard"}
     case = {

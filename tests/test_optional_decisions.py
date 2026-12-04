@@ -92,6 +92,7 @@ def test_confirmation_and_refusal_controls():
     settings = {
         "lang": "en",
         "rules": METHODS,
+        "concepts": {"token": "token"},
         "personas": [
             {
                 "id": "target",
@@ -141,8 +142,7 @@ def test_confirmation_and_refusal_controls():
     first, second, motivation, claim, filler = result.analysis.steps
     assert first.personas[0].decision.withdrawn == {"LOD003": ["s2"]}
     assert first.personas[0].rule_ids == []
-    assert second.personas[0].rule_ids == ["LOD003"]  # no per-sentence RED001 on worked examples
-    assert second.personas[0].decision.signals[0].quote == second.sentence.text
+    assert second.personas[0].rule_ids == []  # introduced term; a score cannot supply evidence
     for useful in (motivation, claim):
         assert "RED001" not in useful.personas[0].decision.also
         assert "RED001" not in useful.personas[0].rule_ids

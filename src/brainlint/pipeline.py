@@ -22,6 +22,7 @@ from brainlint.models import (
     Span,
 )
 from brainlint.reader import advance, prepare, word_count
+from brainlint.terms import TermEvidence
 
 
 @dataclass(frozen=True, slots=True)
@@ -146,6 +147,7 @@ def run(
 ) -> Iterator[SentenceStep]:
     """Score each sentence against the preceding reader state, then apply its evidence."""
     vocabulary = tuple(personas.vocabulary())
+    terms = TermEvidence(vocabulary)
     concepts_by_id = {c.id: c for c in vocabulary}
     watch_list = tuple(personas.misconceptions())
     titles = {s.id: s.title for s in sections}
@@ -209,7 +211,7 @@ def run(
             prepare_predicates(sentence, extraction, personas.personas, states)
         for persona in personas.personas:
             state = states[persona.id]
-            load = state.load(extraction)
+            load = len(terms.loaded_refs(sentence, extraction, state))
             steps.append(
                 PersonaStep(
                     persona_id=persona.id,
