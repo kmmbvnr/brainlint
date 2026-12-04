@@ -1,0 +1,153 @@
+{
+  "source": "Original brainlint QA material for #199, CC0-1.0.",
+  "cases": {
+    "en-resume.rst": {
+      "goal": "Finish cataloguing a packet of prints and perform any required handoff.",
+      "earlier": {
+        "line": 4,
+        "span": [
+          39,
+          84
+        ]
+      },
+      "thought": {
+        "line": 8,
+        "span": [
+          100,
+          155
+        ]
+      },
+      "return_anchor": {
+        "line": 10,
+        "span": [
+          157,
+          207
+        ]
+      },
+      "next": {
+        "line": 10,
+        "span": [
+          157,
+          207
+        ]
+      },
+      "later_use": {
+        "line": 12,
+        "span": [
+          209,
+          257
+        ]
+      },
+      "judgment": "Keep the note and its required color/detail; line 10 resumes register entry.",
+      "abstention": "No proposed rewrite or return when continuity is uncertain. Silence cannot establish that the note was evaluated."
+    },
+    "en-new.rst": {
+      "goal": "Finish cataloguing a packet of prints and perform any required handoff.",
+      "earlier": {
+        "line": 4,
+        "span": [
+          39,
+          84
+        ]
+      },
+      "thought": {
+        "line": 8,
+        "span": [
+          100,
+          157
+        ]
+      },
+      "return_anchor": null,
+      "next": {
+        "line": 10,
+        "span": [
+          159,
+          202
+        ]
+      },
+      "later_use": {
+        "line": 12,
+        "span": [
+          204,
+          248
+        ]
+      },
+      "judgment": "Required new handoff begins inside note; promote it into the main flow or keep inline. Line 10 continues handoff, not register entry.",
+      "abstention": "No proposed rewrite or return when continuity is uncertain. Silence cannot establish that the note was evaluated."
+    },
+    "ru-resume.rst": {
+      "goal": "Зарегистрировать образцы и выполнить требуемую передачу.",
+      "earlier": {
+        "line": 4,
+        "span": [
+          29,
+          68
+        ]
+      },
+      "thought": {
+        "line": 8,
+        "span": [
+          84,
+          142
+        ]
+      },
+      "return_anchor": {
+        "line": 10,
+        "span": [
+          144,
+          186
+        ]
+      },
+      "next": {
+        "line": 10,
+        "span": [
+          144,
+          186
+        ]
+      },
+      "later_use": {
+        "line": 12,
+        "span": [
+          188,
+          231
+        ]
+      },
+      "judgment": "Keep the note and its required color/detail; line 10 resumes register entry.",
+      "abstention": "No proposed rewrite or return when continuity is uncertain. Silence cannot establish that the note was evaluated."
+    },
+    "ru-new.rst": {
+      "goal": "Зарегистрировать образцы и выполнить требуемую передачу.",
+      "earlier": {
+        "line": 4,
+        "span": [
+          29,
+          68
+        ]
+      },
+      "thought": {
+        "line": 8,
+        "span": [
+          84,
+          132
+        ]
+      },
+      "return_anchor": null,
+      "next": {
+        "line": 10,
+        "span": [
+          134,
+          171
+        ]
+      },
+      "later_use": {
+        "line": 12,
+        "span": [
+          173,
+          207
+        ]
+      },
+      "judgment": "Required new handoff begins inside note; promote it into the main flow or keep inline. Line 10 continues handoff, not register entry.",
+      "abstention": "No proposed rewrite or return when continuity is uncertain. Silence cannot establish that the note was evaluated."
+    }
+  }
+}

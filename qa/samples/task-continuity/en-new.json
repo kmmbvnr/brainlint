@@ -1,0 +1,67 @@
+{
+  "extractions": [
+    {
+      "text": "Enter the first print in the packet register.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Enter the first print in the packet register."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Start a transfer slip for the packet on the blue divider.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Start a transfer slip for the packet on the blue divider."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Enter the destination in the transfer slip.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Enter the destination in the transfer slip."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Send the blue divider to the receiving desk.",
+      "extraction": {
+        "role": "instruction",
+        "claims": [
+          "Send the blue divider to the receiving desk."
+        ],
+        "used": [
+          {
+            "concept": "task_object"
+          }
+        ]
+      }
+    }
+  ],
+  "signals": [
+    {
+      "text": "Start a transfer slip for the packet on the blue divider.",
+      "rule_id": "RED002",
+      "persona_id": "target"
+    }
+  ]
+}
