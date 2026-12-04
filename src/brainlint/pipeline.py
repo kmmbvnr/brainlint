@@ -37,6 +37,7 @@ class PersonaStep:
     load_ceiling: int
     decision: Decision
     reactivated: tuple[str, ...] = ()
+    reading_events: tuple[dict, ...] = ()
 
     @property
     def rule_ids(self) -> list[str]:
@@ -146,6 +147,7 @@ def run(
     code_blocks: Sequence[Span] = (),
     text: str = "",
     memory: MemoryParameters | None = None,
+    histories=None,
     experiments=None,
     final_states: dict[str, ReaderState] | None = None,
 ) -> Iterator[SentenceStep]:
@@ -162,8 +164,18 @@ def run(
     memory = memory or MemoryParameters.model_validate(load_defaults()["memory"])
     rate = memory.reading_rate_wpm_en if language == "en" else memory.reading_rate_wpm_ru
     index = LineIndex(text)
+    previous_claims = {}
     seconds = 0.0
     for number, sentence in enumerate(sentences, 1):
+        if histories:
+            for start, end in code_blocks:
+                if (
+                    previous_end <= start
+                    and end <= sentence.span[0]
+                    and not text[previous_end:start].strip()
+                ):
+                    for history in histories.values():
+                        history.fence(text[start:end], start, index)
         code = tuple(
             text[start:end].strip()
             for start, end in code_blocks
@@ -217,10 +229,17 @@ def run(
         for persona in personas.personas:
             state = states[persona.id]
             load = len(terms.loaded_refs(sentence, extraction, state))
+            reading_events = ()
+            if histories:
+                history = histories[persona.id]
+                start = len(history.events)
+                history.observe(sentence, extraction, state, index, text, previous_claims)
+                reading_events = tuple(history.events[start:])
             steps.append(
                 PersonaStep(
                     persona_id=persona.id,
                     load=load,
+                    reading_events=reading_events,
                     load_ceiling=persona.load_ceiling,
                     reactivated=tuple(
                         cid
@@ -235,10 +254,17 @@ def run(
                     sentence, extraction, state, index.position(sentence.span[0])[0], heading
                 )
             advance(state, persona, sentence, extraction, end_time, number)
+        for claim in extraction.claims:
+            previous_claims[claim.strip(" .").casefold()] = sentence.id
         seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
         yield SentenceStep(sentence, extraction, tuple(steps), heading_question)
+    if histories:
+        for start, end in code_blocks:
+            if start >= previous_end and not text[previous_end:start].strip():
+                for history in histories.values():
+                    history.fence(text[start:end], start, index)
     if final_states is not None:
         for state in states.values():
             state.open_questions = list(text_state.questions.values())

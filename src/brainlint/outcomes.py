@@ -5,7 +5,7 @@ from collections import Counter
 from brainlint.models import Mastery, Role
 
 
-def reader_outcomes(personas, states, steps, sections, index, experiments):
+def reader_outcomes(personas, states, steps, sections, index, histories, experiments):
     locations = {}
     sources = {}
     labels = {}
@@ -17,7 +17,6 @@ def reader_outcomes(personas, states, steps, sections, index, experiments):
     demonstrated = {}
     addressed = {}
     refreshed = {p.id: {} for p in personas.personas}
-    explanatory = []
     for step in steps:
         sentence, extraction = step.sentence, step.extraction
         loc = {"sentence": sentence.id, "line": index.position(sentence.span[0])[0]}
@@ -48,31 +47,6 @@ def reader_outcomes(personas, states, steps, sections, index, experiments):
         for reader in step.personas:
             for cid in reader.reactivated:
                 refreshed[reader.persona_id][cid] = loc
-        if extraction.role in (Role.MECHANISM, Role.DEFINITION, Role.EXAMPLE, Role.CLAIM):
-            claims = [c.strip() for c in extraction.claims if c.strip()]
-            if claims and (extraction.role != Role.CLAIM or extraction.introduced):
-                # Prefer a concluding explanation. Use a definition or demonstration
-                # when the extraction has no mechanism. Keep the stated claim intact.
-                rank = (Role.MECHANISM, Role.DEFINITION, Role.EXAMPLE, Role.CLAIM).index(
-                    extraction.role
-                )
-                explanatory.append(
-                    (
-                        rank,
-                        -len(locations),
-                        sentence.section,
-                        {"text": claims[-1], "source": sentence.text, **loc},
-                    )
-                )
-
-    takeaways = []
-    covered = set()
-    for _, _, section, item in sorted(explanatory):
-        if section not in covered and all(t["text"] != item["text"] for t in takeaways):
-            takeaways.append(item)
-            covered.add(section)
-        if len(takeaways) == 2:
-            break
 
     # All readers encounter the same evaluation sentences. Per-reader prior levels
     # and links come from their individual sequential records.
@@ -110,6 +84,22 @@ def reader_outcomes(personas, states, steps, sections, index, experiments):
     headings = {f"heading-{s.id}": s for s in sections if s.span}
     outcomes = []
     for p in sorted(personas.personas, key=lambda p: p.id != personas.primary.id):
+        history = histories[p.id]
+        instructions, purpose = history.compact()
+        takeaways = []
+        covered = set()
+        ranks = ["mechanism", "definition", "example", "claim"]
+        for e in sorted(
+            (e for e in history.events if e["kind"] == "explanation"),
+            key=lambda e: (ranks.index(e["role"]), -e["start"]),
+        ):
+            if e["section"] in covered or any(t["text"] == e["text"] for t in takeaways):
+                continue
+            takeaways.append({k: e[k] for k in ("text", "source", "sentence", "line")})
+            covered.add(e["section"])
+            if len(takeaways) == 2:
+                break
+        procedure_concepts = {cid for item in instructions for cid in item["concepts"]}
         state = states[p.id]
         prior = []
         learned = []
@@ -127,6 +117,15 @@ def reader_outcomes(personas, states, steps, sections, index, experiments):
                         **(
                             {"explanation": explanations[cid]}
                             if not example and cid in explanations
+                            else {}
+                        ),
+                        **(
+                            {"example_use_only": True}
+                            if instructions
+                            and example
+                            and cid not in introduced
+                            and cid not in procedure_concepts
+                            and cid not in personas.concepts
                             else {}
                         ),
                         "source": sources[where["sentence"]],
@@ -170,9 +169,14 @@ def reader_outcomes(personas, states, steps, sections, index, experiments):
             {
                 "reader": p.id,
                 "primary": p.id == personas.primary.id,
+                "history": history.events,
+                "instructions": instructions,
+                "purpose": purpose,
+                "takeaways": ([] if len(purpose) > 1 else takeaways[:1])
+                if instructions
+                else ([] if experiment else takeaways),
                 "experiment": experiments[p.id].compact(),
                 "experiment_history": experiments[p.id].events,
-                "takeaways": takeaways if not experiment else [],
                 "prior": prior,
                 "learned": learned,
                 "addressed": [
