@@ -14,14 +14,22 @@ class ProcedureHistory:
     pending: dict = field(default_factory=dict)
     cue: dict | None = None
 
+    example_frame: dict | None = None
+
     def fence(self, source, start, index):
         if not self.cue or not source.strip().startswith(("```", "~~~")):
             return
         lines = source.splitlines(keepends=True)
-        if len(lines) <= 2:
+        if len(lines) <= 2 or not re.fullmatch(
+            r"(?:`{3,}|~{3,})(?:text|plaintext|markdown|md)?", lines[0].strip(), re.I
+        ):
             return
         content = "".join(lines[1:-1]).rstrip()
-        if not content:
+        if not content or all(
+            line.lstrip().startswith(("/", "$", ">"))
+            for line in content.splitlines()
+            if line.strip()
+        ):
             return
         offset = start + len(lines[0])
         event = self.cue | {
@@ -104,10 +112,27 @@ class ProcedureHistory:
         prefix = source[start_of_line : sentence.span[0]] + text
         quoted = re.match(r'^\s*(?:[-*+]\s+)?["“«]', prefix)
         attributed = re.search(r"\b(?:says?|reads?|гласит|говорит)\s*:", text, re.I)
-        if extraction.role == Role.INSTRUCTION and not quoted and not attributed:
+        list_item = re.match(r"^\s*(?:[-*+]|\d+[.)])\s+", prefix)
+        if not list_item or (
+            self.example_frame and self.example_frame["section"] != sentence.section
+        ):
+            self.example_frame = None
+        if extraction.role != Role.INSTRUCTION and (
+            extraction.role == Role.EXAMPLE
+            or re.search(
+                r"\b(?:sample|illustrat\w*|for example|пример\w*|иллюстр\w*)\b", text, re.I
+            )
+        ):
+            self.example_frame = event("example_frame", text=text)
+        if extraction.role == Role.INSTRUCTION and (quoted or attributed or self.example_frame):
+            event(
+                "illustrative_instruction",
+                earlier=self.example_frame["sentence"] if self.example_frame else None,
+            )
+            return
+        if extraction.role == Role.INSTRUCTION:
             if text.endswith(":"):
-                if re.search(r"\b(?:ask|prompt|paste|спросите|вставьте)\b", text, re.I):
-                    self.cue = event("prompt_cue", concepts=ids, text=text)
+                self.cue = event("prompt_cue", concepts=ids, text=text)
                 return
             stage = "action"
             if re.match(r"^(?:when|if|every time|whenever|если|когда|каждый раз)\b", text, re.I):
