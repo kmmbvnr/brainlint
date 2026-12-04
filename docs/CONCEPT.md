@@ -146,4 +146,29 @@ For current behaviour, follow the linked GitHub issues and any superseding decis
 | D4 | Providers | OpenAI for extraction (structured output). OpenAI Decisions API is the candidate for the decision layer, pending the research evaluation. | research, dev |
 | D5 | Keys and cost | The owner holds API keys. Tests run offline with recorded responses. Live calls only where an issue allows them, with a stated budget. | all |
 | D6 | Ground truth first | Thresholds are calibrated on QA reference cases and annotated real texts, not taken from the concept. Unsourced numbers are marked `assumption`. | research, qa |
-| D7 | Finding codes | `overload`, `missing_bridge`, `cold_reference`, `redundant`, `misconception_clash`, `unmotivated`; `ok` in golden files means no finding expected. Proposed by QA, shared by dev and QA. | #3, #4 |
+| D7 | Finding codes (superseded by D8) | `overload`, `missing_bridge`, `cold_reference`, `redundant`, `misconception_clash`, `unmotivated`; `ok` in golden files means no finding expected. Proposed by QA, shared by dev and QA. | #3, #4 |
+| D8 | Interface parity with Airlint | brainlint and Airlint are sister tools used side by side, so brainlint copies Airlint's user interface; only the analysis and rule set differ. See "Interface" below. Supersedes the finding codes of D7 with rule ids; the names stay. | #3, #4, all |
+
+### Interface (D8)
+
+Mirror [Airlint](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md) unless a line below says otherwise.
+
+- **Package**: Python ≥ 3.12, hatchling, `uv`, same ruff config (line length 100, same rule selection and ignores), pytest. MIT license. Module layout as Airlint: `cli.py`, `config.py`, `defaults.yaml`, `diagnostics.py`, `report.py`, `sources.py`, `linter.py`, `models.py`, `rules/registry.py`. Copy and adapt Airlint's `sources.py`, `diagnostics.py`, `report.py` and the config loader (same owner, MIT); do not depend on the `airlint` package.
+- **CLI**: `brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--explain] [--stdin-format text|md] [--backend openai|replay]`. `PATH` is a file, a directory (recursive `.txt`/`.md`, same skip list) or `-`. Default language `ru`, like Airlint. Exit codes `0` no findings, `1` findings, `2` error.
+- **Markdown handling** as Airlint: skip code blocks, inline code, HTML comments, YAML front matter; offsets, lines and columns refer to the original file.
+- **Text output**: `path:line:col: RULE message`, one finding per line.
+- **JSON output**: `{"version", "diagnostics": [{rule_id, severity, message, path, start, end, line, column, end_line, end_column, metrics}], "texts": [{path, summary}]}`. Offsets are code points, BOM removed, lines and columns 1-based.
+- **Personas in findings**: one diagnostic per rule and span. The affected personas go in `metrics.personas` (list of ids) and are named in the message, e.g. `LOD001 Three new concepts at once for novice, target: …`. The divergence matrix goes in `texts[].summary.personas`.
+- **`--explain`**: prints a per-sentence load timeline before the findings, one column per persona (the analogue of Airlint's breath timeline).
+- **Config**: `src/brainlint/defaults.yaml` holds every threshold; `--config FILE` is merged over it; `rules: {ID: {enabled, severity, params}}`; unknown keys and rule ids are errors; CLI flags override the file. Brainlint adds `personas:` (the persona set) and `llm:` (provider, models) keys.
+- **Python API**: `brainlint.check_text(text, lang=..., config=...) -> list[Diagnostic]`, `brainlint.analyze_text(...)` returning the per-sentence, per-persona state trace, `brainlint.load_config(...)`, `brainlint.rules.REGISTRY` with `implemented` flags.
+- **Rule ids** (family + number, like AIR/RHY/ART):
+
+| Id | Name | What it flags |
+|---|---|---|
+| LOD001 | overload | Too many new or not-yet-integrated elements in one step |
+| LOD002 | missing-bridge | A step that needs an unstated prerequisite or inference |
+| MEM001 | cold-reference | A concept reused after it went cold, without a reminder |
+| RED001 | redundant | Adds nothing for this persona: filler, repeat, or over-explained for an expert |
+| MIS001 | misconception-clash | Contradicts the persona's misconception without addressing it |
+| QUD001 | unmotivated | Answers a question the reader does not have yet |
