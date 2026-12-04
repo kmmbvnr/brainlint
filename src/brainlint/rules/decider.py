@@ -163,7 +163,7 @@ class RuleDecider:
             if (
                 not pre.stated_in_text
                 and pre.concept not in introduced
-                and state.level(pre.concept) < 2
+                and pre.prior_level(state) < 2
             ):
                 evidence["LOD002"] = anchor
                 if pre.proposition.strip():
