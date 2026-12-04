@@ -61,6 +61,7 @@ def test_retrospective_evidence_uses_later_detail(
     cli.main([*args, "--passage-review", "--format", "json"])
     expanded = json.loads(capsys.readouterr().out)["texts"][0]["summary"]
     (item,) = expanded.pop("passage_review")
+    assert expanded.pop("passage_review_status") == "supplied_signals"
     assert expanded == original
     assert item["action"] == "keep"
     assert [item[k]["line"] for k in ("before", "thought", "return", "later_use")] == [1, 3, 5, 7]
@@ -68,3 +69,23 @@ def test_retrospective_evidence_uses_later_detail(
     cli.main([*args, "--passage-review"])
     rendered = capsys.readouterr().out
     assert ("Дальнейшее применение" if lang == "ru" else "Later use") in rendered
+
+
+def test_disabled_status_is_actionable(examples, capsys):
+    base = examples / "en"
+    args = [
+        "check",
+        str(base / "event-loop.md"),
+        "--backend",
+        "replay",
+        "--fixtures",
+        str(base / "fixtures/event-loop.json"),
+        "--passage-review",
+    ]
+    cli.main(args)
+    assert "--config FILE" in capsys.readouterr().out
+    cli.main([*args, "--format", "json"])
+    assert (
+        json.loads(capsys.readouterr().out)["texts"][0]["summary"]["passage_review_status"]
+        == "disabled"
+    )

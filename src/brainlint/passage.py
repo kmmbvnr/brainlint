@@ -23,7 +23,8 @@ _COMMON = set(
 
 
 def _terms(step):
-    return set(_WORDS.findall(match_key(step.sentence.text))) - _COMMON
+    words = set(_WORDS.findall(match_key(step.sentence.text))) - _COMMON
+    return {w.removesuffix("ed") if len(w) > 5 else w for w in words}
 
 
 def passage_review(result):
@@ -65,12 +66,12 @@ def passage_review(result):
         concepts = set(step.extraction.concept_ids())
         introduced = {r.concept for r in step.extraction.introduced}
         # Only new terms discriminate this detail from the surrounding task.
-        distinctive = _terms(step) - _terms(before) - _terms(resume)
+        distinctive = _terms(step) - _terms(before)
         dependency = next(
             (
                 s
                 for s in later
-                if introduced.intersection(s.extraction.concept_ids()) or (distinctive & _terms(s))
+                if introduced.intersection(s.extraction.concept_ids()) or len(distinctive & _terms(s)) >= (2 if s is resume else 1)
             ),
             None,
         )
@@ -144,6 +145,51 @@ _ACTIONS = {
 }
 
 
+def review_status(result, config, decider):
+    if not config.rule("RED002").enabled:
+        if any("RED002" in p.rule_ids for s in result.analysis.steps for p in s.personas):
+            return "supplied_signals"
+        return "disabled"
+    backend = getattr(decider, "goal", None)
+    answers = [
+        answer
+        for response in (backend.responses.values() if backend else ())
+        for answer in response.get("answers", [])
+        if answer.get("name", "").endswith("_RED002")
+    ]
+    if not answers:
+        return "no_evidence"
+    if any(a.get("type") == "refusal" for a in answers):
+        return "partial"
+    return "evaluated"
+
+
+_STATUS = {
+    "disabled": (
+        "Relevance was not evaluated. Enable rules.RED002.enabled in a reader config and "
+        "pass --config FILE. Use recorded decisions for an offline check; a live check "
+        "can add paid requests.",
+        "Релевантность не проверялась. Включите rules.RED002.enabled в настройках "
+        "читателя и укажите --config FILE. Для проверки без сети нужны записанные "
+        "решения. Онлайн-проверка может потребовать платных запросов.",
+    ),
+    "no_evidence": (
+        "No relevance decisions were available. Set a reader goal and use a recording "
+        "that includes RED002 decisions.",
+        "Нет решений о релевантности. Задайте цель читателя и используйте запись с "
+        "решениями RED002.",
+    ),
+    "partial": (
+        "Some relevance decisions were unavailable.",
+        "Часть решений о релевантности недоступна.",
+    ),
+    "supplied_signals": (
+        "Using supplied RED002 findings.",
+        "Используются заданные замечания RED002.",
+    ),
+}
+
+
 def format_passage_review(results):
     width = min(92, shutil.get_terminal_size().columns)
     lines = []
@@ -151,7 +197,10 @@ def format_passage_review(results):
         ru = result.summary["lang"] == "ru"
         lines.append(("Редакторский разбор" if ru else "Passage review") + " — " + result.path)
         items = result.summary["passage_review"]
-        if not items:
+        status = result.summary["passage_review_status"]
+        if status in _STATUS:
+            lines.append(_STATUS[status][ru])
+        if not items and status == "evaluated":
             lines.append("Нет предложений по правке." if ru else "No passage edits suggested.")
         for item in items:
             lines.extend(

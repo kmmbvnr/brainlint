@@ -21,7 +21,7 @@ from brainlint.config import BACKENDS, ConfigError, load_config
 from brainlint.init import CONFIG_NAME, initialize
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
-from brainlint.passage import format_passage_review, passage_review
+from brainlint.passage import format_passage_review, passage_review, review_status
 from brainlint.report import format_explain, format_json, format_reader_summary, format_text
 from brainlint.rules import REGISTRY
 from brainlint.sources import STDIN, STDIN_NAME, SourceError, expand_paths, read_source
@@ -123,6 +123,10 @@ def run_check(args: argparse.Namespace) -> int:
             if args.record:
                 extractor = Recorder(extractor, records)
             results.append(lint(read_source(path, args.stdin_format), config, extractor, decider))
+            if args.passage_review:
+                result = results[-1]
+                result.summary["passage_review"] = passage_review(result)
+                result.summary["passage_review_status"] = review_status(result, config, decider)
             if args.record and getattr(decider, "goal", None) is not None:
                 goal_responses.update(decider.goal.responses)
         except SourceError as exc:
@@ -140,9 +144,6 @@ def run_check(args: argparse.Namespace) -> int:
             config=config,
             goal_responses=goal_responses,
         )
-    if args.passage_review:
-        for result in results:
-            result.summary["passage_review"] = passage_review(result)
     if args.format == "json":
         sys.stdout.write(format_json(results))
     elif args.passage_review:
