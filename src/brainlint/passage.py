@@ -12,7 +12,9 @@ _SERVICE = re.compile(
     r"\b(?:maint(?:ain|enance)\w*|servic(?:e|ing)\w*|repair\w*|обслуж\w*|ремонт\w*)\b", re.I
 )
 _CONDITION = re.compile(
-    r"\b(?:if|unless|except|only when|provided|however|если|кроме|только когда|однако)\b", re.I
+    r"\b(?:if|unless|except|only when|provided|however|indicates?|identifies|denotes?|"
+    r"если|кроме|только когда|однако|обозначает|указывает)\b",
+    re.I,
 )
 _PROTECTED = {Role.ANALOGY, Role.EXAMPLE, Role.MECHANISM, Role.DEFINITION, Role.INSTRUCTION}
 _WORDS = re.compile(r"[^\W\d_]{4,}", re.UNICODE)
@@ -71,7 +73,8 @@ def passage_review(result):
             (
                 s
                 for s in later
-                if introduced.intersection(s.extraction.concept_ids()) or len(distinctive & _terms(s)) >= (2 if s is resume else 1)
+                if introduced.intersection(s.extraction.concept_ids())
+                or len(distinctive & _terms(s)) >= (2 if s is resume else 1)
             ),
             None,
         )
