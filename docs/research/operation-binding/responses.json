@@ -1,0 +1,538 @@
+{
+  "048628790b566c61f84bdc32c846d30d60d90bc151beaf529443b623e530a93e": {
+    "cached": 1034,
+    "charge": 0.00015014,
+    "input": 1217,
+    "model": "gpt-6-luna",
+    "output": 243,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"linen packets\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"the circle\",\"named\":true},{\"concept\":\"new:square\",\"surface\":\"the square\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"archive entry\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:circle\",\"proposition\":\"The circle has a word that can be copied.\",\"stated_in_text\":false,\"target\":\"make the archive entry by copying the circle word followed by the square word\",\"given\":\"A label on a linen packet has a square and a circle.\"},{\"concept\":\"new:square\",\"proposition\":\"The square has a word that can be copied.\",\"stated_in_text\":false,\"target\":\"make the archive entry by copying the circle word followed by the square word\",\"given\":\"A label on a linen packet has a square and a circle.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For linen packets, make the archive entry by copying the circle word followed by the square word.\"]}"
+  },
+  "0cab8e2f9b35160482ce6fe66a86a2ed75421d24c2da2ae9cd27ae559f037305": {
+    "cached": 0,
+    "charge": 7.219999999999999e-05,
+    "input": 462,
+    "model": "gpt-6-luna",
+    "output": 52,
+    "text": "{\"id\":\"routing_entry\",\"owner\":\"the linen packet marked square oak and circle pine\",\"inputs\":\"square oak and circle pine\",\"result\":\"the routing field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"ambiguous\"}"
+  },
+  "11a1bc49107dd8d95df1bdb083e7a78b5e872f3f22721fe4afc9d42ce8158517": {
+    "cached": 0,
+    "charge": 7.89e-05,
+    "input": 484,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"id\":\"fill_field\",\"owner\":\"кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "1272528fb35d16e8e1d85227bafb773150f6fcbe38542823feaa37b2febed33a": {
+    "cached": 0,
+    "charge": 6.33e-05,
+    "input": 423,
+    "model": "gpt-6-luna",
+    "output": 42,
+    "text": "{\"id\":\"\",\"owner\":\"linen packet\",\"inputs\":\"the word in the circle\",\"result\":\"onto a blank slip\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"direct\"}"
+  },
+  "157c20919d184779e898cb7504d478112d4b0d8ea045d146f0b0357525c9f91c": {
+    "cached": 1034,
+    "charge": 0.00015274,
+    "input": 1258,
+    "model": "gpt-6-luna",
+    "output": 240,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"the linen packet marked square oak and circle pine\",\"named\":false},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"the archive field\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:square\",\"proposition\":\"The square word for the packet is oak.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:circle\",\"proposition\":\"The circle word for the packet is pine.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"archive_entry\",\"proposition\":\"The archive entry is made by copying the circle word followed by the square word.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The linen packet is marked with the square word oak and the circle word pine.\",\"The archive field for the linen packet is to be filled in.\"]}"
+  },
+  "193113e3921df32f6fe212aed77a06c647cd85f4c9fb1fa5cf161a37bb2d8043": {
+    "cached": 0,
+    "charge": 7.08e-05,
+    "input": 463,
+    "model": "gpt-6-luna",
+    "output": 49,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packet\",\"inputs\":\"circle says pine and whose square says oak\",\"result\":\"archive entry\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "1ad987268495cfe7595fa610726ef4a6fad39fa1cd480a5602049ee058b1a647": {
+    "cached": 0,
+    "charge": 7.299999999999999e-05,
+    "input": 430,
+    "model": "gpt-6-luna",
+    "output": 60,
+    "text": "{\"id\":\"s2\",\"owner\":\"полки\",\"inputs\":\"номерами четыре и десять\",\"result\":\"код семь\",\"transformation\":\"хранитель складывает оба номера и делит сумму пополам\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "1b62989c09b02c3a86489c07e669b87b0178856e42191cd8b45f53f9c8c9593f": {
+    "cached": 1208,
+    "charge": 0.00014358,
+    "input": 1448,
+    "model": "gpt-6-luna",
+    "output": 215,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поля «налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:mass_difference_gives_water_mass\",\"proposition\":\"Разность массы кружки с водой и массы пустой кружки равна массе воды в кружке.\",\"stated_in_text\":false,\"target\":\"для поля «налив» из девятисот вычитают триста и записывают шестьсот\",\"given\":\"у кружки с водой масса девятьсот граммов, без воды — триста\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Масса кружки с водой составляет девятьсот граммов.\",\"Масса кружки без воды составляет триста граммов.\",\"Для поля «налив» из девятисот вычитают триста.\",\"В поле «налив» записывают шестьсот.\"]}"
+  },
+  "1ea9e0ad4081569de842fd79a1a2ac9d9b981be68ec27f7d33598af72a88e682": {
+    "cached": 0,
+    "charge": 6.659999999999999e-05,
+    "input": 441,
+    "model": "gpt-6-luna",
+    "output": 45,
+    "text": "{\"id\":\"\",\"owner\":\"кружки\",\"inputs\":\"массу пустой кружки\",\"result\":\"в соседнюю клетку\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"direct\"}"
+  },
+  "24363bc7dc0889b49ce3e8ee27c6c2f2b9f82431721ea9dce1914a0e3fd0ebfc": {
+    "cached": 0,
+    "charge": 5.57e-05,
+    "input": 417,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\"}"
+  },
+  "2d8a5a8d33c5621132cd0f1beab900d7ecd2ea104c3412a7b710ae946477bcce": {
+    "cached": 1208,
+    "charge": 0.00016138,
+    "input": 1416,
+    "model": "gpt-6-luna",
+    "output": 257,
+    "text": "{\"role\":\"example\",\"introduced\":[{\"concept\":\"fill_field\",\"surface\":\"поля «налив»\",\"named\":true}],\"used\":[{\"concept\":\"new:mug_mass_with_water\",\"surface\":\"масса девятьсот граммов\",\"named\":true},{\"concept\":\"new:empty_mug_mass\",\"surface\":\"без воды — триста\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:fill_equals_difference\",\"proposition\":\"Чтобы определить массу воды в кружке, нужно вычесть массу пустой кружки из массы кружки с водой.\",\"stated_in_text\":false,\"target\":\"для поля «налив» из девятисот вычитают триста и записывают шестьсот\",\"given\":\"Кружка с водой весит девятьсот граммов, а без воды — триста граммов.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Кружка с водой весит девятьсот граммов.\",\"Кружка без воды весит триста граммов.\",\"Для поля «налив» из девятисот вычитают триста и записывают шестьсот.\"]}"
+  },
+  "30969de3a25a57ea28a31b8244036db5742c3dee06aa80f71daed3fcf8a28287": {
+    "cached": 0,
+    "charge": 7.29e-05,
+    "input": 454,
+    "model": "gpt-6-luna",
+    "output": 55,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"linen packet\",\"inputs\":\"square ash and circle elm\",\"result\":\"elm ash\",\"transformation\":\"copy the circle word first, then the square word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "360781d45f93ccc7aa673bb03f8398709cc331154a8622de803b70f5533e0961": {
+    "cached": 1208,
+    "charge": 6.738e-05,
+    "input": 1381,
+    "model": "gpt-6-luna",
+    "output": 76,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"reserve_field\",\"surface\":\"соседнюю клетку\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Перепишите массу пустой кружки в соседнюю клетку.\"]}"
+  },
+  "38069d4a183a9d28e96c5422eddd510665d3ad5e29bc8b6c6648d2497826bd3b": {
+    "cached": 1208,
+    "charge": 7.497999999999999e-05,
+    "input": 1352,
+    "model": "gpt-6-luna",
+    "output": 97,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"масса с водой\",\"named\":true},{\"concept\":\"reserve_field\",\"surface\":\"масса пустой кружки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"На карточке кружки указаны масса кружки с водой и масса пустой кружки.\"]}"
+  },
+  "3a4668898664d1d4b92009c70512693e9a94f0062d8f69a1b676d297248d1e71": {
+    "cached": 1034,
+    "charge": 6.814e-05,
+    "input": 1207,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"archive_entry\",\"surface\":\"archive\",\"named\":true},{\"concept\":\"routing_entry\",\"surface\":\"routing fields\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The archive field and the routing field are blank.\"]}"
+  },
+  "3aaf0836fa323f22ee20c7c5631d8dfe2378e1c3c20991d514af7362960e94c7": {
+    "cached": 1034,
+    "charge": 0.00011653999999999999,
+    "input": 1286,
+    "model": "gpt-6-luna",
+    "output": 162,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"linen packet\",\"named\":false},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"archive entry\",\"named\":true}],\"prerequisites\":[{\"concept\":\"archive_entry\",\"proposition\":\"The archive entry is formed by copying the circle word first, then the square word.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The archive entry for the linen packet whose circle says pine and whose square says oak should be entered.\"]}"
+  },
+  "3d1f149907b12c135222de8d918c45466f5185db4c53532e72996e5f66672aa0": {
+    "cached": 0,
+    "charge": 7.59e-05,
+    "input": 449,
+    "model": "gpt-6-luna",
+    "output": 62,
+    "text": "{\"id\":\"s3\",\"owner\":\"linen packets\",\"inputs\":\"the circle word followed by the square word\",\"result\":\"the archive entry\",\"transformation\":\"copying the circle word followed by the square word\",\"support\":\"\",\"repairs\":\"s2\",\"kind\":\"teaches\"}"
+  },
+  "3e6fd06514bb4b0d713a8802258bc1d9395e1b212fa00625330ff5f00d4dde85": {
+    "cached": 0,
+    "charge": 8.109999999999999e-05,
+    "input": 506,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"id\":\"s3\",\"owner\":\"кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "43e3c36cc88975c0141d5d0cb9339b6a042506688556dccd142e38844147da3b": {
+    "cached": 1034,
+    "charge": 9.414e-05,
+    "input": 1252,
+    "model": "gpt-6-luna",
+    "output": 124,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"linen packets\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"archive entry\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle word\",\"named\":true},{\"concept\":\"new:square\",\"surface\":\"square word\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For linen packets, make the archive entry by copying the circle word followed by the square word.\"]}"
+  },
+  "47a41eb2520fb3fc452fa5a925b6917e78955809167b0f6c144098fca5270a42": {
+    "cached": 1208,
+    "charge": 7.548e-05,
+    "input": 1382,
+    "model": "gpt-6-luna",
+    "output": 92,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"«налив»\",\"named\":true},{\"concept\":\"reserve_field\",\"surface\":\"«запас»\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Поля «налив» и «запас» пусты.\"]}"
+  },
+  "505dba9d1173d571ea39e243fd288008b22e4f8a8db920b629d78858dd86ee3a": {
+    "cached": 0,
+    "charge": 7.969999999999999e-05,
+    "input": 522,
+    "model": "gpt-6-luna",
+    "output": 55,
+    "text": "{\"id\":\"s4\",\"owner\":\"кружки\",\"inputs\":\"семьсот граммов с водой и двести без воды\",\"result\":\"поле\",\"transformation\":\"\",\"support\":\"s3\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "52337215b19bc95fbe2249d0b3a23bd4911e50497174c4405d32bce2c79c01f6": {
+    "cached": 0,
+    "charge": 7.25e-05,
+    "input": 440,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"id\":\"\",\"owner\":\"the archive field\",\"inputs\":\"the square word first, then the circle word\",\"result\":\"ash elm\",\"transformation\":\"copy the square word first, then the circle word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "5497cfaed24f7865f411b8e627086fa69459f6362a8b4a50afa2e958489f2835": {
+    "cached": 0,
+    "charge": 7.42e-05,
+    "input": 452,
+    "model": "gpt-6-luna",
+    "output": 58,
+    "text": "{\"id\":\"s2\",\"owner\":\"Для кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "59f5eb527eb47cdcfc9fd7d4bd30f1c174fd9e7fc0b815bd7deac4974e7f9070": {
+    "cached": 0,
+    "charge": 8.61e-05,
+    "input": 516,
+    "model": "gpt-6-luna",
+    "output": 69,
+    "text": "{\"id\":\"s3\",\"owner\":\"у кружки\",\"inputs\":\"без воды она весит двести граммов, а с водой семьсот\",\"result\":\"Какое значение вписать в графу «налив»\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "5d6be1f70a5a026154193dedafa5b3c08aebb755e61a4c5f803620c5c2ed76e7": {
+    "cached": 0,
+    "charge": 6.09e-05,
+    "input": 399,
+    "model": "gpt-6-luna",
+    "output": 42,
+    "text": "{\"id\":\"loom_order\",\"owner\":\"reeds\",\"inputs\":\"one through six\",\"result\":\"sampler order\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "5fe8b854f5f785292eac81a60b22cf63d0d867db6b3bfbf59541c0e83c58e689": {
+    "cached": 1034,
+    "charge": 7.714e-05,
+    "input": 1162,
+    "model": "gpt-6-luna",
+    "output": 108,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"A label on a linen packet\",\"named\":true},{\"concept\":\"new:square\",\"surface\":\"a square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"a circle\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"A label on a linen packet has a square and a circle.\"]}"
+  },
+  "633dc4e6c5dd1abab6170add8a6759fca4839ae450028b7c57df9fb40b1941c7": {
+    "cached": 1034,
+    "charge": 0.00011894,
+    "input": 1285,
+    "model": "gpt-6-luna",
+    "output": 167,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"the linen packet marked square oak and circle pine\",\"named\":false},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"the archive field\",\"named\":true}],\"prerequisites\":[{\"concept\":\"archive_entry\",\"proposition\":\"The archive field is formed by copying the circle word first, then the square word.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For the linen packet marked square oak and circle pine, fill in the archive field.\"]}"
+  },
+  "6df4f22c43605b0e20a62a2c04cfa3d29845995b5f1f0637dfa67b39be91df23": {
+    "cached": 0,
+    "charge": 5.43e-05,
+    "input": 403,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\"}"
+  },
+  "742d0dcb60f3f1fd7575e1fce2e52c470264b1ed84f4a6966774f434a4683995": {
+    "cached": 1034,
+    "charge": 0.00012584,
+    "input": 1279,
+    "model": "gpt-6-luna",
+    "output": 182,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"the linen packet marked square oak and circle pine\",\"named\":true},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"the archive field\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:linen_packet_label\",\"proposition\":\"The archive field is filled by copying the square word first and then the circle word.\",\"stated_in_text\":true,\"target\":\"fill in the archive field\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The linen packet is marked square oak and circle pine.\",\"The archive field for the linen packet should be filled in.\"]}"
+  },
+  "75395433ddb14ab76098a876c148b7d06039e1ad7b496dfd00847089e2edc7cf": {
+    "cached": 0,
+    "charge": 5.4499999999999997e-05,
+    "input": 390,
+    "model": "gpt-6-luna",
+    "output": 31,
+    "text": "{\"id\":\"s1\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\"}"
+  },
+  "762b0d067aa5128b645a9e307ac56be2892ef1062fb8b93a872992154f6187a8": {
+    "cached": 1034,
+    "charge": 0.00011994,
+    "input": 1230,
+    "model": "gpt-6-luna",
+    "output": 180,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"a linen packet marked square ash and circle elm\",\"named\":false},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"the archive field\",\"named\":true}],\"prerequisites\":[{\"concept\":\"archive_entry\",\"proposition\":\"The archive field lists the circle word before the square word.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"On a linen packet marked square ash and circle elm, the archive field reads elm ash.\",\"To form the archive field, copy the circle word first, then the square word.\"]}"
+  },
+  "76e23968895e5afc9958759ad905dfe04305b119958ea7435e459ed7220ff263": {
+    "cached": 0,
+    "charge": 5.24e-05,
+    "input": 384,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\"}"
+  },
+  "7f54c92816c952c3b92fd448f3513ac75cfdfe261d643f0714f44e82d84a9104": {
+    "cached": 1208,
+    "charge": 0.00015017999999999997,
+    "input": 1544,
+    "model": "gpt-6-luna",
+    "output": 209,
+    "text": "{\"role\":\"open_question\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"«налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:fill_equals_difference\",\"proposition\":\"Чтобы найти значение поля «налив», нужно вычесть массу пустой кружки из массы кружки с водой.\",\"stated_in_text\":true,\"target\":\"Какое значение вписать в графу «налив» у кружки, если без воды она весит двести граммов, а с водой семьсот?\",\"given\":\"Для поля «налив» из девятисот вычитают триста и записывают шестьсот.\"}],\"questions_opened\":[{\"text\":\"Какое значение вписать в графу «налив» у кружки, если без воды она весит двести граммов, а с водой семьсот?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  },
+  "822ec229f902172b041aef58ce31f6f983b4eed09a4c149bc413b603af85bcad": {
+    "cached": 0,
+    "charge": 8.16e-05,
+    "input": 476,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"id\":\"s2\",\"owner\":\"кружки\",\"inputs\":\"масса с водой\",\"result\":\"поле «налив»\",\"transformation\":\"из девятисот вычитают триста и записывают шестьсот\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "8b97fc22b99a114ca93e3fd17ce5fba11b6b55fc158a33e5ac4ff01ab4f879c1": {
+    "cached": 0,
+    "charge": 6.9e-05,
+    "input": 475,
+    "model": "gpt-6-luna",
+    "output": 43,
+    "text": "{\"id\":\"\",\"owner\":\"the field\",\"inputs\":\"square oak and circle pine\",\"result\":\"fill in the field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"ambiguous\"}"
+  },
+  "8dbd3e3f6c9a8e9fe432750c606721d3b64188ec1dc2715f60a8825a46b68c43": {
+    "cached": 0,
+    "charge": 5.62e-05,
+    "input": 422,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\"}"
+  },
+  "8fc4bf02d7456afbe04ab8f5f82b40bf2d92e24440b3ced53efd7480a977f7da": {
+    "cached": 1208,
+    "charge": 0.00014357999999999998,
+    "input": 1533,
+    "model": "gpt-6-luna",
+    "output": 198,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поле «налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:fill_equals_difference\",\"proposition\":\"Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.\",\"stated_in_text\":true,\"target\":\"заполните поле «налив»\",\"given\":\"Для поля «налив» из девятисот вычитают триста и записывают шестьсот.\"}],\"questions_opened\":[{\"text\":\"Какое значение записать в поле «налив»?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Масса кружки с водой составляет семьсот граммов.\",\"Масса пустой кружки составляет двести граммов.\",\"Нужно заполнить поле «налив».\"]}"
+  },
+  "948a1ca1728d6a54a3b4616f355604a92dab3d654b4e6527963ecdc5d399126c": {
+    "cached": 0,
+    "charge": 8.36e-05,
+    "input": 496,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"id\":\"s3\",\"owner\":\"кружки\",\"inputs\":\"масса девятьсот граммов, без воды — триста\",\"result\":\"шестьсот\",\"transformation\":\"из девятисот вычитают триста\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "94e7cb2a0db31a7bb9f4995c7ec77f2e052ac5f5e1a953c40495e591e9394ab3": {
+    "cached": 1208,
+    "charge": 0.00010608,
+    "input": 1468,
+    "model": "gpt-6-luna",
+    "output": 136,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поля «налив»\",\"named\":true},{\"concept\":\"new:empty_mug_mass\",\"surface\":\"массу пустой кружки\",\"named\":true},{\"concept\":\"new:mug_mass_with_water\",\"surface\":\"массы кружки с водой\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Чтобы заполнить поле «налив» в карточке кружки, вычтите массу пустой кружки из массы кружки с водой.\"]}"
+  },
+  "960e53336f342911b0b28fcec3cf28278a0d83f044571593632d673a02d384d8": {
+    "cached": 1034,
+    "charge": 0.00010873999999999999,
+    "input": 1213,
+    "model": "gpt-6-luna",
+    "output": 161,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:circle\",\"surface\":\"the circle\",\"named\":true},{\"concept\":\"new:linen_packet_label\",\"surface\":\"the linen packet\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:linen_packet_label\",\"proposition\":\"The linen packet has a circle containing a word that can be copied.\",\"stated_in_text\":false,\"target\":\"Copy the word in the circle of the linen packet onto a blank slip.\",\"given\":\"A label on a linen packet has a square and a circle.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The reader should copy the word in the circle of the linen packet onto a blank slip.\"]}"
+  },
+  "976c3ef53bfc1184bcab5888c76b4b50521010dbcaab7f3bcdbcd427d9154607": {
+    "cached": 1034,
+    "charge": 9.544e-05,
+    "input": 1285,
+    "model": "gpt-6-luna",
+    "output": 120,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"linen packet\",\"named\":false},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"routing_entry\",\"surface\":\"routing field\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For the linen packet marked square oak and circle pine, fill in the routing field.\"]}"
+  },
+  "9b2899438faaabdfc92e1253508a81762f91c10b7129ac997ea859874907a014": {
+    "cached": 1034,
+    "charge": 0.00013354,
+    "input": 1251,
+    "model": "gpt-6-luna",
+    "output": 203,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"a linen packet marked square ash and circle elm\",\"named\":false},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"the archive field\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:circle\",\"proposition\":\"The circle word is elm.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:square\",\"proposition\":\"The square word is ash.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"On a linen packet marked square ash and circle elm, the archive field reads elm ash.\",\"To form the archive field, copy the circle word first, then the square word.\"]}"
+  },
+  "9f80ab6076a0f9fbdc79f92210deba738fc0f56ab8f09cd06a2715f01b26f79f": {
+    "cached": 0,
+    "charge": 8.47e-05,
+    "input": 472,
+    "model": "gpt-6-luna",
+    "output": 75,
+    "text": "{\"id\":\"s2\",\"owner\":\"карточке кувшина\",\"inputs\":\"массы с водой\",\"result\":\"поле «налив»\",\"transformation\":\"из массы с водой вычитают массу пустого кувшина и делят разность на сто\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "a2df26663337955157cc80345737978e23c7245a4d677f89487224f5686b002f": {
+    "cached": 1034,
+    "charge": 0.00011944000000000001,
+    "input": 1305,
+    "model": "gpt-6-luna",
+    "output": 164,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"the linen packet\",\"named\":true},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"the field\",\"named\":false}],\"prerequisites\":[{\"concept\":\"archive_entry\",\"proposition\":\"The archive field is formed by copying the circle word first, then the square word.\",\"stated_in_text\":true,\"target\":\"fill in the field\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For the linen packet marked square oak and circle pine, fill in the field.\"]}"
+  },
+  "a742f65bad8ededbead2970bb58a0fdf38d1db7697c235d9cdded48d9e10f206": {
+    "cached": 0,
+    "charge": 7.92e-05,
+    "input": 507,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"id\":\"s3\",\"owner\":\"кружки\",\"inputs\":\"семьсот граммов с водой и двести без воды\",\"result\":\"поле «запас»\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "a7c4871b099b563d3cf0e69d2a86266da926becb01996e4f9f104d3032b8fcd7": {
+    "cached": 1208,
+    "charge": 0.00014178,
+    "input": 1545,
+    "model": "gpt-6-luna",
+    "output": 192,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поле\",\"named\":true},{\"concept\":\"new:mass_difference_gives_water_mass\",\"surface\":\"с водой и двести без воды\",\"named\":false}],\"prerequisites\":[{\"concept\":\"new:mass_difference_gives_water_mass\",\"proposition\":\"Чтобы заполнить поле «налив», нужно вычесть массу кружки без воды из массы кружки с водой.\",\"stated_in_text\":true,\"target\":\"заполните поле\",\"given\":\"для поля «налив» из девятисот вычитают триста и записывают шестьсот\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для кружки массой семьсот граммов с водой и двести граммов без воды нужно заполнить поле «налив».\"]}"
+  },
+  "ae74431e28f85717a1dea0db5d1e488186a760e3818e338272671c329dec9296": {
+    "cached": 0,
+    "charge": 7.92e-05,
+    "input": 502,
+    "model": "gpt-6-luna",
+    "output": 58,
+    "text": "{\"id\":\"s3\",\"owner\":\"кружки\",\"inputs\":\"массой семьсот граммов с водой и двести без воды\",\"result\":\"поле «налив»\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "b369903b0e213db8391064323160a40ffef25fc5bea0faa622daeff8cd51bc8f": {
+    "cached": 0,
+    "charge": 6.85e-05,
+    "input": 425,
+    "model": "gpt-6-luna",
+    "output": 52,
+    "text": "{\"id\":\"\",\"owner\":\"полки\",\"inputs\":\"номерами четыре и десять\",\"result\":\"размах шесть\",\"transformation\":\"вычитает четыре из десяти\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "b95403186f44ea50e74b08f3792b39d929ac3a88a8a413bbdbb50d95949e18f9": {
+    "cached": 0,
+    "charge": 7.12e-05,
+    "input": 462,
+    "model": "gpt-6-luna",
+    "output": 50,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"the linen packet marked square oak and circle pine\",\"inputs\":\"square oak and circle pine\",\"result\":\"archive field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "be38c87b1dc60fcba9003c3544573d57eea68bf22722f80cee0ee9f39dbece8d": {
+    "cached": 0,
+    "charge": 7.219999999999999e-05,
+    "input": 462,
+    "model": "gpt-6-luna",
+    "output": 52,
+    "text": "{\"id\":\"s3\",\"owner\":\"\\\"the linen packet\\\"\",\"inputs\":\"\\\"marked square oak and circle pine\\\"\",\"result\":\"\\\"the archive field\\\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "be8c0d470c85d2e67c912962a42ed16a1c048836d721344bb90484585c838be8": {
+    "cached": 1208,
+    "charge": 0.00011467999999999999,
+    "input": 1394,
+    "model": "gpt-6-luna",
+    "output": 168,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поля «налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"fill_field\",\"proposition\":\"Масса кружки с водой минус масса пустой кружки даёт значение поля «налив».\",\"stated_in_text\":false,\"target\":\"Вычтите массу пустой кружки из массы кружки с водой.\",\"given\":\"На карточке кружки указаны масса кружки с водой и масса пустой кружки.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для поля «налив» в карточке кружки нужно вычесть массу пустой кружки из массы кружки с водой.\"]}"
+  },
+  "c0f4dfbfadab81630ddc7ba6240a76004fbd586e5e6eaf8e3bc09d63338435bc": {
+    "cached": 0,
+    "charge": 5.82e-05,
+    "input": 442,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"id\":\"\",\"owner\":\"\",\"inputs\":\"\",\"result\":\"\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"other\"}"
+  },
+  "c406af0b3434bfe830235bec8bec8f03cf39d21412d9c8463226f050291e8784": {
+    "cached": 1034,
+    "charge": 0.00010044,
+    "input": 1230,
+    "model": "gpt-6-luna",
+    "output": 141,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"a silk packet marked square ash and circle elm\",\"named\":false},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"silk_entry\",\"surface\":\"the archive field\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"On a silk packet marked square ash and circle elm, the archive field reads ash elm.\",\"Copy the square word first, then the circle word.\"]}"
+  },
+  "c50659265b861b62da49ecd85d6725b2f2dd744f0c39fc97898f231cd2ed17f5": {
+    "cached": 1208,
+    "charge": 0.00015088,
+    "input": 1391,
+    "model": "gpt-6-luna",
+    "output": 241,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поле «налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:mug_mass_with_water\",\"proposition\":\"У кружки с водой масса семьсот граммов.\",\"stated_in_text\":true,\"target\":\"Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».\",\"given\":\"Для кружки указаны масса с водой и масса пустой кружки.\"},{\"concept\":\"new:empty_mug_mass\",\"proposition\":\"Масса кружки без воды — двести граммов.\",\"stated_in_text\":true,\"target\":\"Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».\",\"given\":\"Для кружки указаны масса с водой и масса пустой кружки.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для кружки массой семьсот граммов с водой и двести без воды нужно заполнить поле «налив».\"]}"
+  },
+  "ca95faea5801860dbf5249c3c6274fa5e2cd6fb5f46d3e3d2a92c954e08c86eb": {
+    "cached": 0,
+    "charge": 7.07e-05,
+    "input": 452,
+    "model": "gpt-6-luna",
+    "output": 51,
+    "text": "{\"id\":\"s3\",\"owner\":\"полки\",\"inputs\":\"с номерами шесть и четырнадцать\",\"result\":\"код полки\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "cb307fbc6467bbeee2e4d7c3432ab7960091cbd6f5b006507b3a4a0b2c15b058": {
+    "cached": 1208,
+    "charge": 0.00014617999999999999,
+    "input": 1534,
+    "model": "gpt-6-luna",
+    "output": 203,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"reserve_field\",\"surface\":\"поле «запас»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:mug_mass_with_water\",\"proposition\":\"Масса кружки с водой составляет семьсот граммов.\",\"stated_in_text\":true,\"target\":\"заполните поле «запас»\",\"given\":\"Для кружки массой семьсот граммов с водой\"},{\"concept\":\"new:empty_mug_mass\",\"proposition\":\"Масса кружки без воды составляет двести граммов.\",\"stated_in_text\":true,\"target\":\"заполните поле «запас»\",\"given\":\"двести без воды\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для кружки массой семьсот граммов с водой и двести без воды нужно заполнить поле «запас».\"]}"
+  },
+  "d9182e5890c5b8a1c36f56b45e8b0d09e6c58840083a362d2e3b1fd352ac8093": {
+    "cached": 0,
+    "charge": 7.2e-05,
+    "input": 440,
+    "model": "gpt-6-luna",
+    "output": 56,
+    "text": "{\"id\":\"s2\",\"owner\":\"a linen packet\",\"inputs\":\"square ash and circle elm\",\"result\":\"elm ash\",\"transformation\":\"copy the circle word first, then the square word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "d9de69b3ba06b34b87369fe4b724da1a89347a19bb82da4aa6e90d759a297519": {
+    "cached": 0,
+    "charge": 6.869999999999999e-05,
+    "input": 447,
+    "model": "gpt-6-luna",
+    "output": 48,
+    "text": "{\"id\":\"index_code\",\"owner\":\"полки\",\"inputs\":\"с номерами шесть и четырнадцать\",\"result\":\"код полки\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "db040db46b01903ffe17d083aa6d28dc583060307a01c15a0c266cd255bf1ce3": {
+    "cached": 0,
+    "charge": 8.59e-05,
+    "input": 484,
+    "model": "gpt-6-luna",
+    "output": 75,
+    "text": "{\"id\":\"s3\",\"owner\":\"кружки\",\"inputs\":\"массу пустой кружки из массы кружки с водой\",\"result\":\"поля «налив»\",\"transformation\":\"вычтите массу пустой кружки из массы кружки с водой\",\"support\":\"\",\"repairs\":\"s2\",\"kind\":\"teaches\"}"
+  },
+  "db27690df82f79adb5f74ba6cdc76a45aebbce34e1c7dd40066a73485453a282": {
+    "cached": 0,
+    "charge": 6.4e-05,
+    "input": 425,
+    "model": "gpt-6-luna",
+    "output": 43,
+    "text": "{\"id\":\"s2\",\"owner\":\"linen packet\",\"inputs\":\"square oak and circle pine\",\"result\":\"archive field\",\"transformation\":\"\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "e104c51b8d4e87cb3f2f787132997b26f1e647145a22159a1da84dcb36f23bc2": {
+    "cached": 0,
+    "charge": 7.170000000000001e-05,
+    "input": 427,
+    "model": "gpt-6-luna",
+    "output": 58,
+    "text": "{\"id\":\"s2\",\"owner\":\"linen packets\",\"inputs\":\"the circle word followed by the square word\",\"result\":\"the archive entry\",\"transformation\":\"copying the circle word followed by the square word\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"task\"}"
+  },
+  "e79d6155e8208949c253a891ac61f3979a79c49b9b8aeb60bbeab3da3ecf88e4": {
+    "cached": 0,
+    "charge": 7.84e-05,
+    "input": 454,
+    "model": "gpt-6-luna",
+    "output": 66,
+    "text": "{\"id\":\"s2\",\"owner\":\"кружки\",\"inputs\":\"массу пустой кружки\",\"result\":\"поля «налив»\",\"transformation\":\"вычтите массу пустой кружки из массы кружки с водой\",\"support\":\"\",\"repairs\":\"\",\"kind\":\"teaches\"}"
+  },
+  "e9004d2dc09f0662260fb57df126c7f0b8fa72430a12ac9fb92f2a8d64e16920": {
+    "cached": 1034,
+    "charge": 0.00010994,
+    "input": 1215,
+    "model": "gpt-6-luna",
+    "output": 163,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:linen_packet_label\",\"surface\":\"the linen packet marked square oak and circle pine\",\"named\":false},{\"concept\":\"new:square\",\"surface\":\"square\",\"named\":true},{\"concept\":\"new:circle\",\"surface\":\"circle\",\"named\":true},{\"concept\":\"archive_entry\",\"surface\":\"archive field\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:linen_packet_label\",\"proposition\":\"The linen packet is marked with square oak and circle pine.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Fill in the archive field for the linen packet marked square oak and circle pine.\"]}"
+  },
+  "f09208e905e1e92c1440a7cf0dfb6244f2558236fb1869994b69e087c0d44d89": {
+    "cached": 1208,
+    "charge": 0.00013448,
+    "input": 1412,
+    "model": "gpt-6-luna",
+    "output": 204,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"pitcher_field\",\"surface\":\"поле «налив»\",\"named\":true}],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поле «налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"pitcher_field\",\"proposition\":\"Из массы кувшина с водой вычитают массу пустого кувшина, а разность делят на сто, чтобы получить значение поля «налив» в порциях.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Поле «налив» кувшина указывают в порциях.\",\"Чтобы вычислить значение поля «налив» кувшина, из массы кувшина с водой вычитают массу пустого кувшина и делят разность на сто.\"]}"
+  },
+  "f0e08555aa83fd98b94a19beb92f3b59ecd039ffd46ef3f324a15bc46b489acc": {
+    "cached": 1208,
+    "charge": 0.00013788,
+    "input": 1496,
+    "model": "gpt-6-luna",
+    "output": 194,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поле «налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"fill_field\",\"proposition\":\"Чтобы определить значение поля «налив» кружки, из массы кружки с водой нужно вычесть массу пустой кружки и разделить разность на сто.\",\"stated_in_text\":false,\"target\":\"заполните поле «налив»\",\"given\":\"Для кувшина значение поля «налив» вычисляют, вычитая массу пустого кувшина из массы кувшина с водой и деля разность на сто.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для кружки массой семьсот граммов с водой и двести граммов без воды нужно заполнить поле «налив».\"]}"
+  },
+  "f15f329a51735bbe5d2d93fb0a595253bb1b10e1e959d266e89c482f72244979": {
+    "cached": 1208,
+    "charge": 0.00012047999999999998,
+    "input": 1447,
+    "model": "gpt-6-luna",
+    "output": 169,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"fill_field\",\"surface\":\"поле «налив»\",\"named\":true}],\"prerequisites\":[{\"concept\":\"fill_field\",\"proposition\":\"Чтобы заполнить поле «налив», нужно вычесть массу пустой кружки из массы кружки с водой.\",\"stated_in_text\":true,\"target\":\"заполните поле «налив»\",\"given\":\"В карточке кружки для поля «налив» вычтите массу пустой кружки из массы кружки с водой.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Для кружки массой семьсот граммов с водой и двести без воды нужно заполнить поле «налив».\"]}"
+  },
+  "f94bb6cb05e07279a38603b0ca7cce85b04554adabfc42c3ccfdd45fd7fbcd9e": {
+    "cached": 0,
+    "charge": 7.19e-05,
+    "input": 449,
+    "model": "gpt-6-luna",
+    "output": 54,
+    "text": "{\"id\":\"archive_entry\",\"owner\":\"the linen packet marked square oak and circle pine\",\"inputs\":\"square oak and circle pine\",\"result\":\"the archive field\",\"transformation\":\"\",\"support\":\"s2\",\"repairs\":\"\",\"kind\":\"task\"}"
+  }
+}
