@@ -67,6 +67,8 @@ def test_before_and_after_question_heading_and_repeated_claim():
     rows = [("The queue orders work.", mechanism), ("It stores jobs.", mechanism)]
     assert [d.rule_id for d in evaluate(rows).diagnostics] == ["QUD001"]
     assert not evaluate(rows, heading="## Why use a queue?\n\n").diagnostics
+    unrelated = evaluate(rows, heading="## Why is the sky blue?\n\n")
+    assert [d.rule_id for d in unrelated.diagnostics] == ["QUD001"]
     rows = [
         ("Work can wait.", {"role": "claim", "claims": ["work waits"]}),
         ("Jobs can wait.", {"role": "paraphrase", "claims": ["work waits"]}),

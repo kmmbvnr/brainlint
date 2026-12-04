@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from brainlint.canonical import match_key
 from brainlint.models import Decision, Extraction, Persona, ReaderState, Role, Sentence, Signal
 
 PRIORITY = ("MIS001", "LOD003", "LOD002", "QUD001", "MEM001", "LOD001", "RED001")
@@ -11,6 +12,21 @@ class RuleDecider:
     def __init__(self, config):
         self.vocabulary = config.require_personas().concepts
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
+
+    def _heading_mentions(self, heading, refs):
+        words = f" {match_key(heading)} "
+        for ref in refs:
+            names = [ref.concept.removeprefix("new:")]
+            if ref.named:
+                names.append(ref.surface)
+            concept = self.vocabulary.get(ref.concept)
+            if concept:
+                names.extend([concept.label, *concept.aliases])
+            for name in names:
+                key = match_key(name)
+                if key and f" {key} " in words:
+                    return True
+        return False
 
     def decide(
         self, sentence: Sentence, extraction: Extraction, persona: Persona, state: ReaderState
@@ -63,7 +79,8 @@ class RuleDecider:
                 break
 
         linked = any(
-            q.id in extraction.questions_closed or q.id == f"heading-{sentence.section}"
+            q.id in extraction.questions_closed
+            or (q.id == f"heading-{sentence.section}" and self._heading_mentions(q.text, refs))
             for q in state.open_questions
         )
         unmotivated = (
