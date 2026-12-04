@@ -1,0 +1,8 @@
+# Published bridge controls, source and license manifest
+
+The three article variants and their quotation-bearing replay fixtures in each directory are distributed under that source's license.
+
+- **en/** — Andrew Fraknoi, David Morrison, Sidney C. Wolff and OpenStax, Rice University, *Astronomy 2e*, §4.5, “Phases and Motions of the Moon,” section “The Moon’s Revolution and Rotation.” Adapted paragraph fs-id1168047388092 with its section heading. Removed figure pointer and typographic emphasis, put each sentence on a line, and removed or delayed the first sentence in two variants. [Edition](https://openstax.org/details/books/astronomy-2e) · [Pinned source](https://github.com/openstax/osbooks-astronomy/blob/dff6acf8df597ceda73985308f838ed38417a606/modules/m59788/index.cnxml) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- **ru/** — Scott Chacon and Ben Straub and the Pro Git Russian translation contributors, *Pro Git*, second edition, chapter 2, “Запись изменений в репозиторий.” Adapted lines 142–185 with both status transcripts. Converted fences to Markdown and removed or delayed the two staging-snapshot sentences in two variants. [Edition and contributors](https://github.com/progit/progit2-ru) · [Pinned source](https://github.com/progit/progit2-ru/blob/6dd7ab684be635046f4a04aef5cdd87c0da32fac/book/02-git-basics/sections/recording-changes.asc#L142-L185) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+
+QA prepared the variants and recorded gpt-6-luna extract-v3 responses on 2026-12-04. The absolute source names in the recordings identify the original run. Replay uses the matching Markdown file in this folder.

@@ -1,0 +1,612 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "/private/tmp/qa210/ru-late.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Теперь оба файла проиндексированы и войдут в следующий коммит.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексированы",
+            "named": true
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммит",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Оба файла теперь проиндексированы.",
+          "Оба файла войдут в следующий коммит."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексированы",
+            "named": true
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммит",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Оба файла теперь проиндексированы.",
+          "Оба файла войдут в следующий коммит."
+        ]
+      }
+    },
+    {
+      "text": "В этот момент вы, предположим, вспомнили одно небольшое изменение, которое вы хотите сделать в `CONTRIBUTING.md` до коммита.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "изменение",
+            "named": false
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммита",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В этот момент вы вспомнили небольшое изменение, которое хотите внести в `CONTRIBUTING.md` до коммита."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "изменение",
+            "named": false
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммита",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В этот момент вы вспомнили небольшое изменение, которое хотите внести в `CONTRIBUTING.md` до коммита."
+        ]
+      }
+    },
+    {
+      "text": "Вы открываете файл, вносите и сохраняете необходимые изменения и вроде бы готовы к коммиту.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "файл",
+            "named": true
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммиту",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:commit",
+            "target": "вроде бы готовы к коммиту",
+            "given": "Вы вносите и сохраняете необходимые изменения.",
+            "proposition": "Чтобы быть готовым к коммиту, изменения в файле должны быть проиндексированы.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Вы открываете файл.",
+          "Вы вносите необходимые изменения в файл.",
+          "Вы сохраняете необходимые изменения.",
+          "Вы вроде бы готовы к коммиту."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "файл",
+            "named": true
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммиту",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:commit",
+            "proposition": "Чтобы быть готовым к коммиту, изменения в файле должны быть проиндексированы.",
+            "stated_in_text": false,
+            "target": "вроде бы готовы к коммиту",
+            "given": "Вы вносите и сохраняете необходимые изменения."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Вы открываете файл.",
+          "Вы вносите необходимые изменения в файл.",
+          "Вы сохраняете необходимые изменения.",
+          "Вы вроде бы готовы к коммиту."
+        ]
+      }
+    },
+    {
+      "text": "Но давайте-ка ещё раз выполним `git status`:",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:commit",
+            "surface": "коммиту",
+            "named": true
+          },
+          {
+            "concept": "new:file_indexing",
+            "surface": "git status",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Предлагается ещё раз выполнить `git status`."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:commit",
+            "surface": "коммиту",
+            "named": true
+          },
+          {
+            "concept": "new:file_indexing",
+            "surface": "git status",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Предлагается ещё раз выполнить `git status`."
+        ]
+      }
+    },
+    {
+      "text": "Что за чёрт?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "Что",
+            "named": false
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммиту",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s5.q1",
+            "text": "Почему `CONTRIBUTING.md` указан и среди изменений для коммита, и среди изменений, не подготовленных к коммиту?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "Что",
+            "named": false
+          },
+          {
+            "concept": "new:commit",
+            "surface": "коммиту",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Почему `CONTRIBUTING.md` указан и среди изменений для коммита, и среди изменений, не подготовленных к коммиту?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Теперь `CONTRIBUTING.md` отображается как проиндексированный и непроиндексированный одновременно.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексированный и непроиндексированный",
+            "named": true
+          },
+          {
+            "concept": "new:commit",
+            "surface": "проиндексированный и непроиндексированный",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "target": "`CONTRIBUTING.md` отображается как проиндексированный и непроиндексированный одновременно.",
+            "given": "Файл был проиндексирован до того, как в него внесли и сохранили новые изменения.",
+            "proposition": "Изменения одного файла могут одновременно относиться к проиндексированным и непроиндексированным изменениям.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s5.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "`CONTRIBUTING.md` отображается одновременно как проиндексированный и непроиндексированный."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексированный и непроиндексированный",
+            "named": true
+          },
+          {
+            "concept": "new:commit",
+            "surface": "проиндексированный и непроиндексированный",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "proposition": "Изменения одного файла могут одновременно относиться к проиндексированным и непроиндексированным изменениям.",
+            "stated_in_text": false,
+            "target": "`CONTRIBUTING.md` отображается как проиндексированный и непроиндексированный одновременно.",
+            "given": "Файл был проиндексирован до того, как в него внесли и сохранили новые изменения."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s5.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "`CONTRIBUTING.md` отображается одновременно как проиндексированный и непроиндексированный."
+        ]
+      }
+    },
+    {
+      "text": "Как такое возможно?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексированный и непроиндексированный",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s7.q1",
+            "text": "Как файл может одновременно отображаться как проиндексированный и непроиндексированный?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексированный и непроиндексированный",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Как файл может одновременно отображаться как проиндексированный и непроиндексированный?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Если вы изменили файл после выполнения `git add`, вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла:",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексировать последнюю версию файла",
+            "named": true
+          }
+        ],
+        "used": [],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "target": "вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла",
+            "given": "Если вы изменили файл после выполнения `git add`",
+            "proposition": "Выполнение `git add` индексирует версию файла, существовавшую в тот момент.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s7.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Если файл изменён после выполнения `git add`, чтобы проиндексировать его последнюю версию, нужно снова выполнить `git add`."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "проиндексировать последнюю версию файла",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "`git add`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "proposition": "Выполнение `git add` индексирует версию файла, существовавшую в тот момент.",
+            "stated_in_text": false,
+            "target": "вам придётся снова выполнить `git add`, чтобы проиндексировать последнюю версию файла",
+            "given": "Если вы изменили файл после выполнения `git add`"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s7.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Если файл изменён после выполнения `git add`, чтобы проиндексировать его последнюю версию, нужно снова выполнить `git add`."
+        ]
+      }
+    },
+    {
+      "text": "Такая ситуация наглядно демонстрирует, что Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:commit",
+            "surface": "команду `git add`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "target": "",
+            "given": "",
+            "proposition": "`git add` индексирует файл в его состоянии на момент выполнения команды, а не последующие изменения.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Git индексирует файл в том состоянии, в котором файл находился при выполнении `git add`."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:file_indexing",
+            "surface": "Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:commit",
+            "surface": "команду `git add`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "proposition": "`git add` индексирует файл в его состоянии на момент выполнения команды, а не последующие изменения.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Git индексирует файл в том состоянии, в котором файл находился при выполнении `git add`."
+        ]
+      }
+    },
+    {
+      "text": "Если вы выполните коммит сейчас, то файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`, а не в том, в котором он находится в вашем рабочем каталоге в момент выполнения `git commit`.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:commit",
+            "surface": "коммит",
+            "named": true
+          },
+          {
+            "concept": "new:file_indexing",
+            "surface": "последний раз выполняли команду `git add`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "target": "файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`",
+            "given": "Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`.",
+            "proposition": "Коммит включает версию файла, сохранённую в индексе при последнем выполнении `git add`, а не более поздние изменения в рабочем каталоге.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Если выполнить коммит сейчас, `CONTRIBUTING.md` попадёт в коммит в состоянии на момент последнего выполнения `git add`.",
+          "При коммите `CONTRIBUTING.md` не попадёт в коммит в том состоянии, в котором он находится в рабочем каталоге в момент выполнения `git commit`."
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:commit",
+            "surface": "коммит",
+            "named": true
+          },
+          {
+            "concept": "new:file_indexing",
+            "surface": "последний раз выполняли команду `git add`",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:file_indexing",
+            "proposition": "Коммит включает версию файла, сохранённую в индексе при последнем выполнении `git add`, а не более поздние изменения в рабочем каталоге.",
+            "stated_in_text": true,
+            "target": "файл `CONTRIBUTING.md` попадёт в коммит в том состоянии, в котором он находился, когда вы последний раз выполняли команду `git add`",
+            "given": "Git индексирует файл в точности в том состоянии, в котором он находился, когда вы выполнили команду `git add`."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Если выполнить коммит сейчас, `CONTRIBUTING.md` попадёт в коммит в состоянии на момент последнего выполнения `git add`.",
+          "При коммите `CONTRIBUTING.md` не попадёт в коммит в том состоянии, в котором он находится в рабочем каталоге в момент выполнения `git commit`."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}
