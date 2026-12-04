@@ -70,6 +70,16 @@ def _supported_premise(pre, sentence, extraction, context):
         given = (pre.given or "").strip().casefold()
         if not target or not given or given == target or target not in sentence.text.casefold():
             return False
+        # An explanation can introduce a relation and assert it in other words.
+        # Requiring that same assertion as a premise would create a circular gap.
+        if (
+            extraction.role in (Role.MECHANISM, Role.DEFINITION, Role.CLAIM)
+            and target.rstrip(" .") == sentence.text.casefold().strip(" .")
+            and any(r.concept == pre.concept and r.span for r in extraction.introduced)
+            and pre.proposition.strip(" .").casefold()
+            in {claim.strip(" .").casefold() for claim in extraction.claims}
+        ):
+            return False
         sources = [sentence.text, *context.claims, *(s.text for s in context.read_so_far)]
         return any(given in source.casefold() for source in sources) or _grounded_observation(
             given, target, context

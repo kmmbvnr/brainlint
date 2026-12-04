@@ -72,3 +72,50 @@ def test_attention_to_a_single_owner(intro, grounded):
         _grounded_observation("the mark on the gauge is blue.", "place this gauge here", context)
         is grounded
     )
+
+
+def test_recorded_explanation_does_not_require_its_own_assertion():
+    from pathlib import Path
+
+    from brainlint.backends import ReplayExtractor, ReplayFixture
+    from brainlint.config import load_config
+    from brainlint.linter import lint
+    from brainlint.rules.decider import RuleDecider
+    from brainlint.sources import read_source
+
+    folder = Path(__file__).resolve().parents[1] / "qa/samples/published-bridges/en"
+    config = load_config(overrides={"lang": "en"})
+    fixture = ReplayFixture.load(folder / "late.json")
+    result = lint(
+        read_source(str(folder / "late.md")), config, ReplayExtractor(fixture), RuleDecider(config)
+    )
+    gaps = [e for e in result.analysis.reader_outcomes[0]["history"] if e["kind"] == "gap"]
+    assert [g["line"] for g in gaps] == [3]
+    assert [(d.rule_id, d.line) for d in result.diagnostics if d.rule_id == "LOD002"] == [
+        ("LOD002", 3)
+    ]
+
+
+@pytest.mark.parametrize(
+    "lang,text,condition",
+    [
+        ("en", "The orange vane turns before the blue vane.", "Both vanes share a shaft."),
+        ("ru", "Левая стрелка движется раньше правой.", "Обе стрелки закреплены на одной оси."),
+    ],
+)
+def test_guard_retains_a_distinct_prerequisite(lang, text, condition):
+    sentence = Sentence(id="s2", text=text, span=(0, len(text)), section=0)
+    prev = Sentence(id="s1", text="A.", span=(0, 2), section=0)
+    ctx = ExtractionContext(
+        language=lang, read_so_far=(prev,), known_concepts=(), open_questions=()
+    )
+    ext = Extraction(
+        role="mechanism",
+        introduced=[{"concept": "new:ordering", "surface": text, "span": sentence.span}],
+        claims=[text],
+    )
+    pre = Prerequisite(
+        concept="new:ordering", target=text, given="A.", proposition=text, stated_in_text=False
+    )
+    assert not _supported_premise(pre, sentence, ext, ctx)
+    assert _supported_premise(pre.model_copy(update={"proposition": condition}), sentence, ext, ctx)
