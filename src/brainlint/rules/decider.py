@@ -17,78 +17,6 @@ _CALENDAR_PERIOD = re.compile(
 )
 
 
-_PURPOSE = re.compile(
-    r"^([\w -]+?)\s+(?:helps?|lets?|allows?|enables?|помогает|позволяет)\s+(.+)", re.I
-)
-
-
-# Only infer links for operations whose observable result answers the stated task.
-# Unknown purpose/operation pairs leave the normal QUD001 decision in place.
-_FIND = r"(?:find|spot|detect|identify|найти|обнаружить|выявить)"
-_OPERATIONS = (
-    (
-        rf"{_FIND} (?:an? )?(?:overweight|underweight|слишком тяж[её]л\w*|перегруженн\w*)",
-        r"(?:weighs?|взвешивает)\s+(?:(?:each|every|the|a|каждую|каждый|каждое)\s+)?{target}(?!\w)",
-    ),
-    (
-        rf"{_FIND} (?:an? )?(?:missing|пропущенн\w*)",
-        r"(?:compares?\b.+\bwith\b.+\bconsecutive|сравнивает\b.+\bс последовательностью)",
-    ),
-    (
-        rf"{_FIND} (?:the |a )?(?:sentence|passage|предложение|отрывок)\b"
-        r"[^.!?;]*\b(?:lose the thread|lose track|потерять нить)",
-        r"(?:reads?\b[^.!?;]*sentence at a time\b[^.!?;]*\btracks?\b[^.!?;]*\bexplained|"
-        r"читает\b[^.!?;]*по одному предложению\b[^.!?;]*\bотслеживает\b[^.!?;]*объясн)",
-    ),
-)
-
-
-def _serves_task(task, action, target_surface):
-    # A direct observation of the sought object (e.g. spot cracks / measure cracks).
-    target = re.escape(target_surface)
-    goal = re.search(rf"\b{_FIND}\s+{target}[.!?]?$", task, re.I)
-    if goal and re.match(rf"(?:measures?|измеряет)\s+{target}(?!\w)", action, re.I):
-        return True
-    return any(
-        re.search(r"\b" + goal + r"\b", task, re.I)
-        and re.match(operation.format(target=target), action, re.I)
-        for goal, operation in _OPERATIONS
-    )
-
-
-def _purpose_link(previous, sentence, extraction):
-    """For an explicit purpose, require the same acting subject and a shared task reference."""
-    if previous is None or extraction.role != Role.MECHANISM:
-        return None
-    prior, facts = previous
-    if facts.role not in (Role.CLAIM, Role.MOTIVATION):
-        return None
-    purpose = _PURPOSE.match(prior.text)
-    if not purpose:
-        return None
-    subject, task = purpose.groups()
-    refs = [*facts.introduced, *facts.used]
-    actors = {r.concept for r in refs if r.span and match_key(r.surface) == match_key(subject)}
-    targets = {
-        r.concept
-        for r in refs
-        if r.span
-        and r.concept not in actors
-        and re.search(r"(?<!\w)" + re.escape(r.surface) + r"(?!\w)", task, re.I)
-    }
-    for actor in extraction.used:
-        if actor.concept not in actors or not actor.span:
-            continue
-        prefix = re.match(re.escape(actor.surface) + r"\s+", sentence.text, re.I)
-        if prefix:
-            action = sentence.text[prefix.end() :]
-            return any(
-                r.span and r.concept in targets and _serves_task(task, action, r.surface)
-                for r in extraction.used
-            )
-    return False
-
-
 def _points_back(text, surface):
     if not surface:
         return False
@@ -121,13 +49,11 @@ class RuleDecider:
             if config.rule(rid).enabled and config.rule(rid).params["method"] == "decisions"
         }
         self.scores = {}
-        self.purpose_link = None
         self.vocabulary = config.require_personas().concepts
         self.terms = TermEvidence(config.require_personas().vocabulary())
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
 
-    def prepare_predicates(self, sentence, extraction, personas, states, previous=None):
-        self.purpose_link = _purpose_link(previous, sentence, extraction)
+    def prepare_predicates(self, sentence, extraction, personas, states):
         self.scores = {}
         if not self.semantic or self.goal is None:
             return
@@ -254,11 +180,7 @@ class RuleDecider:
             extraction.role == Role.MECHANISM
             and any(state.level(c) < 2 for c in introduced)
             and not linked
-            and not (
-                self.purpose_link
-                if self.purpose_link is not None
-                else state.previous_role == Role.MOTIVATION
-            )
+            and state.previous_role != Role.MOTIVATION
         )
         if unmotivated and not state.unmotivated_run:
             evidence["QUD001"] = anchor
