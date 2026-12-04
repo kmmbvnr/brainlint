@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
-from brainlint.models import Role
+from brainlint.models import Role, TaskMapping
 from brainlint.repair import grounded_repair
 
 
@@ -74,18 +74,22 @@ class ProcedureHistory:
         # Only prior evidence can support a link. Retain the original gap when a
         # later sentence explicitly states its premise.
         for key, gap in list(self.pending.items()):
-            exact = any(c.strip(" .").casefold() == key for c in extraction.claims)
-            if extraction.repairs is None:
-                semantic = grounded_repair(gap, text, extraction)
+            if gap.get("mapping_question"):
+                matched = key == text.strip(" .").casefold()
             else:
-                semantic = any(
-                    r.earlier == gap["sentence"]
-                    and r.premise == gap["premise"]
-                    and r.evidence.strip()
-                    and r.evidence in text
-                    for r in extraction.repairs
-                )
-            if exact or semantic:
+                exact = any(c.strip(" .").casefold() == key for c in extraction.claims)
+                if extraction.repairs is None:
+                    semantic = grounded_repair(gap, text, extraction)
+                else:
+                    semantic = any(
+                        r.earlier == gap["sentence"]
+                        and r.premise == gap["premise"]
+                        and r.evidence.strip()
+                        and r.evidence in text
+                        for r in extraction.repairs
+                    )
+                matched = exact or semantic
+            if matched:
                 event(
                     "repair", earlier=gap["sentence"], premise=gap["premise"], text=gap["premise"]
                 )
@@ -95,8 +99,10 @@ class ProcedureHistory:
             if not premise:
                 continue
             key = premise.strip(" .").casefold()
-            known = state.level(pre.concept) >= 2
-            earlier = previous_claims.get(key)
+            if isinstance(pre, TaskMapping) and pre.candidate_claim:
+                key = pre.candidate_claim
+            known = pre.prior_level(state) >= 2
+            earlier = None if isinstance(pre, TaskMapping) else previous_claims.get(key)
             if pre.stated_in_text or known or earlier:
                 support = earlier
                 if earlier:
@@ -134,6 +140,8 @@ class ProcedureHistory:
                     text=premise,
                     given=list(extraction.claims),
                 )
+                if isinstance(pre, TaskMapping):
+                    gap["mapping_question"] = True
                 self.pending[key] = {**gap, "concept": pre.concept}
 
         self.cue = None

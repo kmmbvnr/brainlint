@@ -194,6 +194,13 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
     The affected personas are merged into ``metrics.personas`` and named in the message.
     """
     order = ctx.analysis.personas.ids
+    repair_lines = {
+        (reader.persona_id, event["earlier"], event["premise"].rstrip(".")): event["line"]
+        for step in ctx.analysis.steps
+        for reader in step.personas
+        for event in reader.reading_events
+        if event["kind"] == "repair"
+    }
     diagnostics = []
     for step in ctx.analysis.steps:
         groups = {}
@@ -250,7 +257,18 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     if signal.count:
                         item["count"] = signal.count
                     evidence.setdefault(reader, []).append(item)
-                    key = signal.quote, signal.detail, tuple(signal.related), signal.count
+                    repaired_at = None
+                    if rule_id == "LOD002" and not variant:
+                        repaired_at = repair_lines.get((reader, step.sentence.id, signal.detail))
+                        if repaired_at:
+                            item["repair_line"] = repaired_at
+                    key = (
+                        signal.quote,
+                        signal.detail,
+                        tuple(signal.related),
+                        signal.count,
+                        repaired_at,
+                    )
                     audience = audiences.setdefault(key, [])
                     if reader not in audience:
                         audience.append(reader)
@@ -261,9 +279,16 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 metrics["evidence"] = evidence
                 message = " ".join(
                     reader_message(
-                        ctx.config.lang, variant or rule_id, readers, quote, detail, refs, count
+                        ctx.config.lang,
+                        variant or rule_id,
+                        readers,
+                        quote,
+                        detail,
+                        refs,
+                        count,
+                        repair_line,
                     )
-                    for (quote, detail, refs, count), readers in audiences.items()
+                    for (quote, detail, refs, count, repair_line), readers in audiences.items()
                 )
             diagnostics.append(
                 ctx.diagnostic(

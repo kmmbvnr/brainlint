@@ -272,7 +272,15 @@ class OpenAIExtractor:
             ]
             messages = [dict(m) for m in messages]
             messages[0]["content"] += "\n\n" + REPAIR_INSTRUCTION
-            messages[1]["content"] += "\n\nEARLIER MISSING PREMISES:\n" + "\n".join(options)
+            prefix, marker, current = messages[1]["content"].rpartition("CURRENT SENTENCE:\n")
+            messages[1]["content"] = (
+                prefix
+                + "EARLIER MISSING PREMISES:\n"
+                + "\n".join(options)
+                + "\n\n"
+                + marker
+                + current
+            )
         key = self.cache.key(self.model, messages, self._options(), version=version, schema=schema)
         entry = None if self.offline_version == "extract-v2" else self.cache.get(key)
         if entry is None and self.offline_only and version == REPAIR_VERSION:

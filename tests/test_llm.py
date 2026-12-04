@@ -292,3 +292,38 @@ def test_offline_version_pins_every_lookup(monkeypatch):
     monkeypatch.delenv("BRAINLINT_OFFLINE")
     with pytest.raises(BackendError, match="requires BRAINLINT_OFFLINE=1"):
         make_openai_extractor(config().llm)
+
+
+def test_repair_observations_validate_reference_and_quote_in_current_prefix(monkeypatch):
+    from brainlint.backends import EarlierPremise, ExtractionContext
+    from brainlint.models import Sentence
+    from brainlint.prompts import REPAIR_VERSION
+
+    previous = Sentence(id="s1", text="It stays open.", span=(0, 14), section=0)
+    current = Sentence(id="s2", text="The latch is engaged.", span=(15, 36), section=0)
+    premise = EarlierPremise(previous, "The latch holds the door open.")
+    context = ExtractionContext("en", (previous,), (), (), prior_premises=(premise,))
+    yes = dict(number=1, same_participants=True, same_relation=True, evidence=current.text)
+    raw = fake_client().responses.answer(
+        {"input": [{}, {"content": "CURRENT SENTENCE:\n" + current.text}]}
+    )
+    raw["repairs"] = [
+        yes,
+        yes | {"number": 2},
+        yes | {"evidence": previous.text},
+        yes | {"same_relation": False},
+        yes | {"same_participants": False},
+    ]
+    client = fake_client(lambda request: raw)
+    extractor = make_openai_extractor(config().llm, client=client)
+    result = extractor.extract(current, context)
+    assert [(r.earlier, r.premise, r.evidence) for r in result.repairs] == [
+        ("s1", premise.proposition, current.text)
+    ]
+    (request,) = client.responses.requests
+    assert request["input"][1]["content"].endswith("CURRENT SENTENCE:\n" + current.text)
+    assert extractor.usage.calls == 1 and extractor.last_prompt_version == REPAIR_VERSION
+    monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
+    offline = make_openai_extractor(config().llm)
+    assert offline.extract(current, context) == result
+    assert offline.usage.calls == 0

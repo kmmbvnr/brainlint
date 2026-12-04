@@ -95,7 +95,7 @@ for _field in ("target", "given"):
     _premise["required"].append(_field)
     _premise["properties"][_field] = {"type": "string"}
 
-REPAIR_VERSION = "extract-v3-repair-2"
+REPAIR_VERSION = f"{PROMPT_VERSION}-repair-3"
 REPAIR_SCHEMA = deepcopy(SCHEMA)
 REPAIR_SCHEMA["required"].append("repairs")
 REPAIR_SCHEMA["properties"]["repairs"] = {
