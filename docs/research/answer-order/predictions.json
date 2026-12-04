@@ -1,0 +1,1822 @@
+{
+  "C01": [
+    {
+      "id": "s1",
+      "text": "Положите шаблон на страницу.",
+      "span": [
+        21,
+        49
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "text": "Как понять, что шаблон совмещён с полями страницы?",
+      "span": [
+        51,
+        101
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "text": "Когда шаблон совмещён с полями, обведите первое окошко.",
+      "span": [
+        103,
+        158
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Когда шаблон совмещён с полями, обведите первое окошко.",
+          "start": 103,
+          "end": 158,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Шаблон совмещён с полями страницы.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "В тексте не указано, по каким наблюдаемым признакам определить, что шаблон совмещён с полями страницы.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "Укажите, по какому видимому признаку определить, что шаблон совмещён с полями страницы.",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    }
+  ],
+  "C02": [
+    {
+      "id": "s1",
+      "text": "Place the slide in the carrier.",
+      "span": [
+        20,
+        51
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "how to recognize that the carrier is in the required state for placing the slide",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s2",
+      "text": "How can you tell that the carrier has aligned with the window?",
+      "span": [
+        53,
+        115
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "la señal de que el carrier está alineado con la ventana",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s3",
+      "text": "When the carrier is aligned, copy the number from the slide.",
+      "span": [
+        117,
+        177
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "When the carrier is aligned, copy the number from the slide.",
+          "start": 117,
+          "end": 177,
+          "line": 7,
+          "kind": "gap",
+          "premise": "The carrier has aligned with the window.",
+          "prior_level": 0,
+          "earlier": "s2",
+          "text": "The carrier has aligned with the window.",
+          "given": [
+            "When the carrier is aligned with the window, copy the number from the slide."
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "For target readers, “the carrier” depends on an unstated step: The carrier has aligned with the window. Supply the missing inference.",
+          "path": "C02",
+          "start": 117,
+          "end": 177,
+          "line": 7,
+          "column": 1,
+          "end_line": 7,
+          "end_column": 61,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s3",
+                  "section": 1,
+                  "source": "When the carrier is aligned, copy the number from the slide.",
+                  "start": 117,
+                  "end": 177,
+                  "line": 7,
+                  "kind": "gap",
+                  "premise": "The carrier has aligned with the window.",
+                  "prior_level": 0,
+                  "earlier": "s2",
+                  "text": "The carrier has aligned with the window.",
+                  "given": [
+                    "When the carrier is aligned with the window, copy the number from the slide."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "the carrier",
+                  "detail": "The carrier has aligned with the window",
+                  "related": [],
+                  "object_id": "new:carrier"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "The passage needs to state an observable criterion for when the carrier is aligned with the window; copying the number does not establish alignment.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "El escritor debe explicar qué señal observable indica que el portador está alineado con la ventana.",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    }
+  ],
+  "C03": [
+    {
+      "id": "s1",
+      "text": "Place the slide in the carrier.",
+      "span": [
+        20,
+        51
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "how to recognize that the carrier is in the required state for placing the slide",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s2",
+      "text": "How can you tell that the carrier has aligned with the window?",
+      "span": [
+        53,
+        115
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "la señal de que el carrier está alineado con la ventana",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s3",
+      "text": "The two triangles on the lid meet tip to tip when the lid is closed.",
+      "span": [
+        117,
+        185
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s4",
+      "text": "When the carrier is aligned, copy the number from the slide.",
+      "span": [
+        187,
+        247
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s4",
+        "observation": "The passage does not state how to observe that the carrier is aligned with the window. The triangle criterion in s3 concerns whether the lid is closed, not whether the carrier is aligned.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "",
+        "instruction_id": "s4",
+        "observation": "The two triangles on the lid meet tip to tip when the lid is closed.",
+        "repair_id": "",
+        "evidence_id": "s3",
+        "quote": "The two triangles on the lid meet tip to tip when the lid is closed."
+      },
+      "accepted": false
+    }
+  ],
+  "C04": [
+    {
+      "id": "s1",
+      "text": "Положите шаблон на страницу.",
+      "span": [
+        21,
+        49
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "error": "invalid JSON response"
+      },
+      "accepted": false
+    },
+    {
+      "id": "s2",
+      "text": "Как понять, что шаблон совмещён с полями страницы?",
+      "span": [
+        51,
+        101
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "error": "invalid JSON response"
+      },
+      "accepted": false
+    },
+    {
+      "id": "s3",
+      "text": "Когда шаблон совмещён с полями, обведите первое окошко.",
+      "span": [
+        103,
+        158
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Когда шаблон совмещён с полями, обведите первое окошко.",
+          "start": 103,
+          "end": 158,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Шаблон совмещён с полями страницы.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "Автор должен указать наблюдаемый признак того, что шаблон совмещён с полями страницы; критерий не задан.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "края рамки видны через обе прорези шаблона",
+        "repair_id": "",
+        "evidence_id": "PRIOR",
+        "quote": "края рамки видны через обе прорези шаблона при совмещении с полями"
+      },
+      "accepted": true
+    }
+  ],
+  "C05": [
+    {
+      "id": "s1",
+      "text": "Положите шаблон на страницу.",
+      "span": [
+        21,
+        49
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "text": "Как понять, что шаблон совмещён с полями страницы?",
+      "span": [
+        51,
+        101
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "text": "Через обе прорези обложки видны края этикетки, когда обложка закрыта.",
+      "span": [
+        103,
+        172
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Через обе прорези обложки видны края этикетки, когда обложка закрыта.",
+          "start": 103,
+          "end": 172,
+          "line": 7,
+          "kind": "gap",
+          "premise": "Обложка закрыта поверх этикетки.",
+          "prior_level": 0,
+          "earlier": "s2",
+          "text": "Обложка закрыта поверх этикетки.",
+          "given": [
+            "Когда обложка закрыта, через обе её прорези видны края этикетки."
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «этикетки» опирается на пропущенный шаг: Обложка закрыта поверх этикетки. Поясните связь с выводом.",
+          "path": "C05",
+          "start": 103,
+          "end": 172,
+          "line": 7,
+          "column": 1,
+          "end_line": 7,
+          "end_column": 70,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s3",
+                  "section": 1,
+                  "source": "Через обе прорези обложки видны края этикетки, когда обложка закрыта.",
+                  "start": 103,
+                  "end": 172,
+                  "line": 7,
+                  "kind": "gap",
+                  "premise": "Обложка закрыта поверх этикетки.",
+                  "prior_level": 0,
+                  "earlier": "s2",
+                  "text": "Обложка закрыта поверх этикетки.",
+                  "given": [
+                    "Когда обложка закрыта, через обе её прорези видны края этикетки."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "этикетки",
+                  "detail": "Обложка закрыта поверх этикетки",
+                  "related": [],
+                  "object_id": "new:page"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s4",
+      "text": "Когда шаблон совмещён с полями, обведите первое окошко.",
+      "span": [
+        174,
+        229
+      ],
+      "events": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "Когда шаблон совмещён с полями, обведите первое окошко.",
+          "start": 174,
+          "end": 229,
+          "line": 9,
+          "kind": "connection",
+          "premise": "Шаблон совмещён с полями страницы.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s4",
+        "observation": "Критерий совмещения шаблона с полями страницы не дан: видимость краёв этикетки через прорези обложки не показывает, что шаблон совмещён с полями.",
+        "repair_id": "s3"
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "",
+        "instruction_id": "s4",
+        "observation": "Через обе прорези обложки видны края этикетки, когда обложка закрыта.",
+        "repair_id": "",
+        "evidence_id": "s3",
+        "quote": "Через обе прорези обложки видны края этикетки, когда обложка закрыта."
+      },
+      "accepted": false
+    }
+  ],
+  "C06": [
+    {
+      "id": "s1",
+      "text": "Place the slide in the carrier.",
+      "span": [
+        20,
+        51
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "how to recognize that the carrier is in the required state for placing the slide",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s2",
+      "text": "How can you tell that the carrier has aligned with the window?",
+      "span": [
+        53,
+        115
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "la señal de que el carrier está alineado con la ventana",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s3",
+      "text": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+      "span": [
+        117,
+        206
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+          "start": 117,
+          "end": 206,
+          "line": 7,
+          "kind": "connection",
+          "premise": "The two triangles on the carrier meet tip to tip.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+          "start": 117,
+          "end": 206,
+          "line": 7,
+          "kind": "connection",
+          "premise": "The carrier is aligned with the window if and only if the two triangles meet tip to tip.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "rule_id": "REF001",
+          "severity": "warning",
+          "message": "For target readers, “it is aligned” points to something the text has not identified. Introduce the referent.",
+          "path": "C06",
+          "start": 117,
+          "end": 206,
+          "line": 7,
+          "column": 1,
+          "end_line": 7,
+          "end_column": 90,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "it is aligned",
+                  "detail": "",
+                  "related": [],
+                  "concepts": [
+                    "new:alignment"
+                  ]
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "error": "invalid JSON response"
+      },
+      "accepted": false
+    },
+    {
+      "id": "s4",
+      "text": "When the carrier is aligned, copy the number from the slide.",
+      "span": [
+        208,
+        268
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s1",
+        "observation": "The passage says alignment is observable when the two triangles on the carrier meet tip to tip.",
+        "repair_id": "s3"
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "s2",
+        "instruction_id": "s4",
+        "observation": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+        "repair_id": "",
+        "evidence_id": "s3",
+        "quote": "The two triangles on the carrier meet tip to tip only when it is aligned with the window."
+      },
+      "accepted": true
+    }
+  ],
+  "C07": [
+    {
+      "id": "s1",
+      "text": "Положите шаблон на страницу.",
+      "span": [
+        21,
+        49
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "text": "Как понять, что шаблон совмещён с полями страницы?",
+      "span": [
+        51,
+        101
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "text": "Когда шаблон совмещён с полями, обведите первое окошко.",
+      "span": [
+        103,
+        158
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Когда шаблон совмещён с полями, обведите первое окошко.",
+          "start": 103,
+          "end": 158,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Шаблон совмещён с полями страницы.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "В тексте не указано, по каким наблюдаемым признакам определить, что шаблон совмещён с полями страницы.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "Укажите, по какому видимому признаку определить, что шаблон совмещён с полями страницы.",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s4",
+      "text": "При совмещении с полями через обе прорези шаблона видны края рамки страницы.",
+      "span": [
+        160,
+        236
+      ],
+      "events": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "При совмещении с полями через обе прорези шаблона видны края рамки страницы.",
+          "start": 160,
+          "end": 236,
+          "line": 9,
+          "kind": "connection",
+          "premise": "Края рамки страницы, видимые через обе прорези шаблона, показывают, что шаблон совмещён с полями страницы.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "Считать шаблон совмещённым с полями, когда через обе прорези видны края рамки страницы.",
+        "repair_id": "s4"
+      },
+      "revised": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "Через обе прорези шаблона видны края рамки страницы.",
+        "repair_id": "s3",
+        "evidence_id": "s4",
+        "quote": "При совмещении с полями через обе прорези шаблона видны края рамки страницы."
+      },
+      "accepted": true
+    }
+  ],
+  "C08": [
+    {
+      "id": "s1",
+      "text": "Place the slide in the carrier.",
+      "span": [
+        20,
+        51
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "how to recognize that the carrier is in the required state for placing the slide",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s2",
+      "text": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+      "span": [
+        53,
+        142
+      ],
+      "events": [],
+      "diagnostics": [
+        {
+          "rule_id": "QUD001",
+          "severity": "warning",
+          "message": "For target readers, “The two triangles on the carrier meet tip to tip only when it is aligned with the window” explains a mechanism before its purpose. Open with the problem it solves.",
+          "path": "C08",
+          "start": 53,
+          "end": 142,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 90,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "The two triangles on the carrier meet tip to tip only when it is aligned with the window",
+                  "detail": "",
+                  "related": [],
+                  "concepts": [
+                    "new:triangle_alignment"
+                  ]
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "text": "How can you tell that the carrier has aligned with the window?",
+      "span": [
+        144,
+        206
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s4",
+      "text": "When the carrier is aligned, copy the number from the slide.",
+      "span": [
+        208,
+        268
+      ],
+      "events": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "When the carrier is aligned, copy the number from the slide.",
+          "start": 208,
+          "end": 268,
+          "line": 9,
+          "kind": "connection",
+          "premise": "The triangles meeting tip to tip indicates that the carrier is aligned with the window.",
+          "prior_level": 1,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "gap",
+        "question_id": "s3",
+        "instruction_id": "s4",
+        "observation": "The passage needs to state an observable criterion for when the carrier is aligned with the window. The triangle detail in s2 does not establish this condition, since it says the tips meet only when aligned, not that they meet whenever it is aligned.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "",
+        "instruction_id": "s4",
+        "observation": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+        "repair_id": "",
+        "evidence_id": "s2",
+        "quote": "The two triangles on the carrier meet tip to tip only when it is aligned with the window."
+      },
+      "accepted": false
+    }
+  ],
+  "C09": [
+    {
+      "id": "s1",
+      "text": "Положите шаблон на страницу.",
+      "span": [
+        21,
+        49
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "text": "При совмещении с полями через обе прорези шаблона видны края рамки страницы.",
+      "span": [
+        51,
+        127
+      ],
+      "events": [],
+      "diagnostics": [
+        {
+          "rule_id": "LOD001",
+          "severity": "warning",
+          "message": "Для читателей target фрагмент «шаблона» соединяет несколько понятий (шаблона, страницы, края рамки, обе прорези). Введите их по очереди.",
+          "path": "C09",
+          "start": 51,
+          "end": 127,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 77,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "шаблона",
+                  "detail": "шаблона, страницы, края рамки, обе прорези",
+                  "related": [],
+                  "concepts": [
+                    "new:template",
+                    "new:page",
+                    "new:frame_edges",
+                    "new:slots"
+                  ]
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "text": "Как понять, что шаблон совмещён с полями страницы?",
+      "span": [
+        129,
+        179
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s4",
+      "text": "Когда шаблон совмещён с полями, обведите первое окошко.",
+      "span": [
+        181,
+        236
+      ],
+      "events": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "Когда шаблон совмещён с полями, обведите первое окошко.",
+          "start": 181,
+          "end": 236,
+          "line": 9,
+          "kind": "connection",
+          "premise": "Шаблон совмещён с полями страницы.",
+          "prior_level": 1,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "gap",
+        "question_id": "s3",
+        "instruction_id": "s4",
+        "observation": "В проходе через обе прорези шаблона должны быть видны края рамки страницы.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "",
+        "instruction_id": "s4",
+        "observation": "Через обе прорези шаблона видны края рамки страницы.",
+        "repair_id": "",
+        "evidence_id": "s2",
+        "quote": "При совмещении с полями через обе прорези шаблона видны края рамки страницы."
+      },
+      "accepted": false
+    }
+  ],
+  "C10": [
+    {
+      "id": "s1",
+      "text": "Place the slide in the carrier.",
+      "span": [
+        20,
+        51
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "text": "How can you tell that the carrier has aligned with the window?",
+      "span": [
+        53,
+        115
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "text": "When the carrier is aligned, copy the number from the slide.",
+      "span": [
+        117,
+        177
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "When the carrier is aligned, copy the number from the slide.",
+          "start": 117,
+          "end": 177,
+          "line": 7,
+          "kind": "gap",
+          "premise": "The carrier has aligned with the window.",
+          "prior_level": 0,
+          "earlier": "s2",
+          "text": "The carrier has aligned with the window.",
+          "given": [
+            "When the carrier is aligned with the window, copy the number from the slide."
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "For target readers, “the carrier” depends on an unstated step: The carrier has aligned with the window. Supply the missing inference.",
+          "path": "C10",
+          "start": 117,
+          "end": 177,
+          "line": 7,
+          "column": 1,
+          "end_line": 7,
+          "end_column": 61,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s3",
+                  "section": 1,
+                  "source": "When the carrier is aligned, copy the number from the slide.",
+                  "start": 117,
+                  "end": 177,
+                  "line": 7,
+                  "kind": "gap",
+                  "premise": "The carrier has aligned with the window.",
+                  "prior_level": 0,
+                  "earlier": "s2",
+                  "text": "The carrier has aligned with the window.",
+                  "given": [
+                    "When the carrier is aligned with the window, copy the number from the slide."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "the carrier",
+                  "detail": "The carrier has aligned with the window",
+                  "related": [],
+                  "object_id": "new:carrier"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "The passage needs to state the observable criterion for the carrier being aligned with the window. The reader prior supplies that the carrier triangles meet tip to tip, but the passage does not.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "The carrier triangles meet tip to tip only when the carrier is aligned with the window.",
+        "repair_id": "",
+        "evidence_id": "PRIOR",
+        "quote": "the carrier triangles meet tip to tip only when it is aligned with the window."
+      },
+      "accepted": true
+    }
+  ],
+  "C11": [
+    {
+      "id": "s1",
+      "text": "Положите шаблон на страницу.",
+      "span": [
+        21,
+        49
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "text": "Как понять, что шаблон совмещён с полями страницы?",
+      "span": [
+        51,
+        101
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "text": "При совмещении с полями через обе прорези шаблона видны края рамки страницы.",
+      "span": [
+        103,
+        179
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "При совмещении с полями через обе прорези шаблона видны края рамки страницы.",
+          "start": 103,
+          "end": 179,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Через обе прорези шаблона видны края рамки страницы, если шаблон совмещён с полями страницы.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s4",
+      "text": "Когда шаблон совмещён с полями, обведите первое окошко.",
+      "span": [
+        181,
+        236
+      ],
+      "events": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "Когда шаблон совмещён с полями, обведите первое окошко.",
+          "start": 181,
+          "end": 236,
+          "line": 9,
+          "kind": "gap",
+          "premise": "Обведите первое окошко шаблона.",
+          "prior_level": 0,
+          "earlier": "s3",
+          "text": "Обведите первое окошко шаблона.",
+          "given": [
+            "Когда шаблон совмещён с полями, обведите первое окошко."
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «шаблон» опирается на пропущенный шаг: Обведите первое окошко шаблона. Поясните связь с выводом.",
+          "path": "C11",
+          "start": 181,
+          "end": 236,
+          "line": 9,
+          "column": 1,
+          "end_line": 9,
+          "end_column": 56,
+          "metrics": {
+            "sentence": "s4",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s4",
+                  "section": 1,
+                  "source": "Когда шаблон совмещён с полями, обведите первое окошко.",
+                  "start": 181,
+                  "end": 236,
+                  "line": 9,
+                  "kind": "gap",
+                  "premise": "Обведите первое окошко шаблона.",
+                  "prior_level": 0,
+                  "earlier": "s3",
+                  "text": "Обведите первое окошко шаблона.",
+                  "given": [
+                    "Когда шаблон совмещён с полями, обведите первое окошко."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "шаблон",
+                  "detail": "Обведите первое окошко шаблона",
+                  "related": [],
+                  "object_id": "new:template"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s4",
+        "observation": "Совмещение с полями установлено, когда через обе прорези шаблона видны края рамки страницы.",
+        "repair_id": "s4"
+      },
+      "revised": {
+        "kind": "supported",
+        "question_id": "",
+        "instruction_id": "s4",
+        "observation": "Через обе прорези шаблона видны края рамки страницы.",
+        "repair_id": "",
+        "evidence_id": "s3",
+        "quote": "При совмещении с полями через обе прорези шаблона видны края рамки страницы."
+      },
+      "accepted": false
+    }
+  ],
+  "C12": [
+    {
+      "id": "s1",
+      "text": "Place the slide in the carrier.",
+      "span": [
+        20,
+        51
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "how to recognize that the carrier is in the required state for placing the slide",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s2",
+      "text": "How can you tell that the carrier has aligned with the window?",
+      "span": [
+        53,
+        115
+      ],
+      "events": [],
+      "diagnostics": [],
+      "old": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "",
+        "instruction_id": "s1",
+        "observation": "la señal de que el carrier está alineado con la ventana",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": false
+    },
+    {
+      "id": "s3",
+      "text": "When the carrier is aligned, copy the number from the slide.",
+      "span": [
+        117,
+        177
+      ],
+      "events": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "When the carrier is aligned, copy the number from the slide.",
+          "start": 117,
+          "end": 177,
+          "line": 7,
+          "kind": "gap",
+          "premise": "The carrier has aligned with the window.",
+          "prior_level": 0,
+          "earlier": "s2",
+          "text": "The carrier has aligned with the window.",
+          "given": [
+            "When the carrier is aligned with the window, copy the number from the slide."
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "For target readers, “the carrier” depends on an unstated step: The carrier has aligned with the window. Supply the missing inference.",
+          "path": "C12",
+          "start": 117,
+          "end": 177,
+          "line": 7,
+          "column": 1,
+          "end_line": 7,
+          "end_column": 61,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s3",
+                  "section": 1,
+                  "source": "When the carrier is aligned, copy the number from the slide.",
+                  "start": 117,
+                  "end": 177,
+                  "line": 7,
+                  "kind": "gap",
+                  "premise": "The carrier has aligned with the window.",
+                  "prior_level": 0,
+                  "earlier": "s2",
+                  "text": "The carrier has aligned with the window.",
+                  "given": [
+                    "When the carrier is aligned with the window, copy the number from the slide."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "the carrier",
+                  "detail": "The carrier has aligned with the window",
+                  "related": [],
+                  "object_id": "new:carrier"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "The passage needs to state an observable criterion for when the carrier is aligned with the window; copying the number does not establish alignment.",
+        "repair_id": ""
+      },
+      "revised": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "El escritor debe explicar qué señal observable indica que el portador está alineado con la ventana.",
+        "repair_id": "",
+        "evidence_id": "",
+        "quote": ""
+      },
+      "accepted": true
+    },
+    {
+      "id": "s4",
+      "text": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+      "span": [
+        179,
+        268
+      ],
+      "events": [],
+      "diagnostics": [
+        {
+          "rule_id": "QUD001",
+          "severity": "warning",
+          "message": "For target readers, “The two triangles on the carrier meet tip to tip only when it is aligned with the window” explains a mechanism before its purpose. Open with the problem it solves.",
+          "path": "C12",
+          "start": 179,
+          "end": 268,
+          "line": 9,
+          "column": 1,
+          "end_line": 9,
+          "end_column": 90,
+          "metrics": {
+            "sentence": "s4",
+            "notes": {
+              "target": ""
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "The two triangles on the carrier meet tip to tip only when it is aligned with the window",
+                  "detail": "",
+                  "related": [],
+                  "concepts": [
+                    "new:alignment_indicator"
+                  ]
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ],
+      "old": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "The two triangles on the carrier meet tip to tip only when it is aligned with the window.",
+        "repair_id": "s3"
+      },
+      "revised": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "Los dos triángulos del portador se unen punta con punta solo cuando está alineado con la ventana.",
+        "repair_id": "s3",
+        "evidence_id": "s4",
+        "quote": "The two triangles on the carrier meet tip to tip only when it is aligned with the window."
+      },
+      "accepted": true
+    }
+  ]
+}
