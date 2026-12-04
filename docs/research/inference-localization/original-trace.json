@@ -1,0 +1,1839 @@
+{
+  "gas-graduate": {
+    "recording_sha256": "34762e360380e6828b3394aebe275ceb82be1cde40c98d97335cb71ae42a3a34",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "15d38db9102f19597d609cecf20db84dcd819b664ab029b6fa72138d6594039a"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3
+        },
+        "state_after": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "015f521c527fec44da7fd021f242b1cdf6780af9654a4e39a4c17c853f7b59dc"
+        },
+        "role": "instruction",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "a0f8216334423709a149f7639ebfa644dee8cb59c5177cc2b3ef82d176981b90"
+        },
+        "role": "open_question",
+        "recorded": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "32f00354cfc6db12"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "32f00354cfc6db12",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "prior"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "73e314ca3b05e9d07064cf964743bced05b9a9e2ae7f0e63ea33bf0113431d14"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "b327b561cfcf36b7"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "b327b561cfcf36b7",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "20cbf5500b371dd3d916a6d695790780046ffdd46b9c22cb025231251781c679"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "pressure",
+            "stated": false,
+            "proposition_sha256": "e12e8948880e0ec0"
+          }
+        ],
+        "validated": [
+          {
+            "id": "pressure",
+            "stated": false,
+            "proposition_sha256": "e12e8948880e0ec0",
+            "level": 3,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 3,
+          "pressure": 3,
+          "temperature": 3,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [],
+      "extraction": [
+        [
+          4,
+          "LOD002",
+          "94852b8dbdc61abf"
+        ]
+      ],
+      "prior": [],
+      "both": [],
+      "candidate": [
+        [
+          4,
+          "LOD002",
+          "cb0a709317a2f50e"
+        ],
+        [
+          5,
+          "LOD002",
+          "0c24d36ecb150bdc"
+        ]
+      ]
+    }
+  },
+  "gas-novice": {
+    "recording_sha256": "34762e360380e6828b3394aebe275ceb82be1cde40c98d97335cb71ae42a3a34",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "15d38db9102f19597d609cecf20db84dcd819b664ab029b6fa72138d6594039a"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2
+        },
+        "state_after": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "015f521c527fec44da7fd021f242b1cdf6780af9654a4e39a4c17c853f7b59dc"
+        },
+        "role": "instruction",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "a0f8216334423709a149f7639ebfa644dee8cb59c5177cc2b3ef82d176981b90"
+        },
+        "role": "open_question",
+        "recorded": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "32f00354cfc6db12"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "32f00354cfc6db12",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "73e314ca3b05e9d07064cf964743bced05b9a9e2ae7f0e63ea33bf0113431d14"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "b327b561cfcf36b7"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:gravity",
+            "stated": true,
+            "proposition_sha256": "b327b561cfcf36b7",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "20cbf5500b371dd3d916a6d695790780046ffdd46b9c22cb025231251781c679"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "pressure",
+            "stated": false,
+            "proposition_sha256": "e12e8948880e0ec0"
+          }
+        ],
+        "validated": [
+          {
+            "id": "pressure",
+            "stated": false,
+            "proposition_sha256": "e12e8948880e0ec0",
+            "level": 2,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "state_after": {
+          "density": 0,
+          "pressure": 2,
+          "temperature": 2,
+          "new:ideal_gas": 1,
+          "new:closed_tube": 0,
+          "new:gravity": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [],
+      "extraction": [
+        [
+          4,
+          "LOD002",
+          "94852b8dbdc61abf"
+        ]
+      ],
+      "prior": [
+        [
+          5,
+          "LOD002",
+          "2a365445aa8f8ed0"
+        ]
+      ],
+      "both": [
+        [
+          4,
+          "LOD002",
+          "94852b8dbdc61abf"
+        ],
+        [
+          5,
+          "LOD002",
+          "43e409419eb57df8"
+        ]
+      ],
+      "candidate": [
+        [
+          5,
+          "LOD002",
+          "45abf2758e938e8a"
+        ]
+      ]
+    }
+  },
+  "orbit-graduate": {
+    "recording_sha256": "f39cb3f92c1b70b1f8812aeec7acf8c6e6f3ffa8c291fcec3d4a819e1989a3e6",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "2c99585c772d9cdda1aa3101d8e6137405f19d2b62b51b391cb7be64a097fc20"
+        },
+        "role": "example",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3
+        },
+        "state_after": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "166fa9e4ab36eb49abf67c3e7cebffb1c1733dcc5285187639cdfb7c2e86b8cd"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2
+        },
+        "state_after": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "c27b08f4177f27f1f0bba1bc1a2169d721056252aa66c2aa0ca2372cfaf0e92d"
+        },
+        "role": "open_question",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2
+        },
+        "state_after": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "prior"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "f3b6198174a0cf6ed88fb1b25ca88bc18b58b494bf1ad855807e9b7d47242d2b"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "area",
+            "stated": false,
+            "proposition_sha256": "52bc4a9cc1bfb0ab"
+          }
+        ],
+        "validated": [
+          {
+            "id": "area",
+            "stated": false,
+            "proposition_sha256": "52bc4a9cc1bfb0ab",
+            "level": 3,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2
+        },
+        "state_after": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2,
+          "new:sector": 1
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "unavailable"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "afdd279dfa3209c35647dd64dbb9319c70d6a497f17b1697c5bdddce348eedd9"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "orbit",
+            "stated": false,
+            "proposition_sha256": "c11e3c110a880eb3"
+          }
+        ],
+        "validated": [
+          {
+            "id": "orbit",
+            "stated": false,
+            "proposition_sha256": "c11e3c110a880eb3",
+            "level": 3,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2,
+          "new:sector": 1
+        },
+        "state_after": {
+          "area": 3,
+          "orbit": 3,
+          "radius": 3,
+          "new:star": 2,
+          "new:sector": 1
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "supplied"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [],
+      "extraction": [],
+      "prior": [],
+      "both": [],
+      "candidate": []
+    }
+  },
+  "orbit-novice": {
+    "recording_sha256": "f39cb3f92c1b70b1f8812aeec7acf8c6e6f3ffa8c291fcec3d4a819e1989a3e6",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "2c99585c772d9cdda1aa3101d8e6137405f19d2b62b51b391cb7be64a097fc20"
+        },
+        "role": "example",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "area": 0,
+          "orbit": 0,
+          "radius": 2
+        },
+        "state_after": {
+          "area": 0,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2
+        },
+        "ranked": [
+          "LOD003"
+        ],
+        "local": [
+          "LOD003"
+        ],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "166fa9e4ab36eb49abf67c3e7cebffb1c1733dcc5285187639cdfb7c2e86b8cd"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "area": 0,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2
+        },
+        "state_after": {
+          "area": 0,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "c27b08f4177f27f1f0bba1bc1a2169d721056252aa66c2aa0ca2372cfaf0e92d"
+        },
+        "role": "open_question",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "area": 0,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2
+        },
+        "state_after": {
+          "area": 0,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "f3b6198174a0cf6ed88fb1b25ca88bc18b58b494bf1ad855807e9b7d47242d2b"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "area",
+            "stated": false,
+            "proposition_sha256": "52bc4a9cc1bfb0ab"
+          }
+        ],
+        "validated": [
+          {
+            "id": "area",
+            "stated": false,
+            "proposition_sha256": "52bc4a9cc1bfb0ab",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "area": 0,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2
+        },
+        "state_after": {
+          "area": 1,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2,
+          "new:sector": 1
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "afdd279dfa3209c35647dd64dbb9319c70d6a497f17b1697c5bdddce348eedd9"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "orbit",
+            "stated": false,
+            "proposition_sha256": "c11e3c110a880eb3"
+          }
+        ],
+        "validated": [
+          {
+            "id": "orbit",
+            "stated": false,
+            "proposition_sha256": "c11e3c110a880eb3",
+            "level": 2,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "area": 1,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2,
+          "new:sector": 1
+        },
+        "state_after": {
+          "area": 1,
+          "orbit": 2,
+          "radius": 2,
+          "new:star": 2,
+          "new:sector": 1
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [
+        [
+          1,
+          "LOD003",
+          null
+        ]
+      ],
+      "extraction": [
+        [
+          1,
+          "LOD003",
+          null
+        ]
+      ],
+      "prior": [
+        [
+          1,
+          "LOD003",
+          null
+        ],
+        [
+          4,
+          "LOD002",
+          "d948d927e349b2aa"
+        ],
+        [
+          5,
+          "LOD002",
+          "b889b1bf9a61e7b8"
+        ]
+      ],
+      "both": [
+        [
+          1,
+          "LOD003",
+          null
+        ],
+        [
+          4,
+          "LOD002",
+          "b4d127b16af2ad4f"
+        ],
+        [
+          5,
+          "LOD002",
+          "39dd81c6aa380c38"
+        ]
+      ],
+      "candidate": [
+        [
+          1,
+          "LOD003",
+          null
+        ],
+        [
+          4,
+          "LOD002",
+          "0b793a0866e75074"
+        ],
+        [
+          5,
+          "LOD002",
+          "e3d855b9cec1bef0"
+        ]
+      ]
+    }
+  },
+  "screw-graduate": {
+    "recording_sha256": "7aa025524b5b82180942fa2fbd1ea9247c72392c24548f7ba9edb290b07b3b75",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "410b04eb732577377e49b1982fbb3c5707b4de6c8d45f2244f8d04bc670e9917"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "force": 3,
+          "step": 3,
+          "work": 3
+        },
+        "state_after": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "85541df33ae8ac3a2bc63371bf4eb927b059b076c244a1513419eaa72f27f77d"
+        },
+        "role": "mechanism",
+        "recorded": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "5d65c98af3d7372c"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "5d65c98af3d7372c",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "prior"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "981ee0a2ecfe0d51a33b331ede711c6ffb59acf38d442f4c5939b77db2ed08e2"
+        },
+        "role": "open_question",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "34ddd1318f66f143be1b5987377779a3c169108f61a23fd884b1dd7043eb9a45"
+        },
+        "role": "mechanism",
+        "recorded": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "f8b9d9d0f0a1621a"
+          },
+          {
+            "id": "new:screw_jack",
+            "stated": false,
+            "proposition_sha256": "56b9996c351c80c5"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "f8b9d9d0f0a1621a",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "ca705900da18657b85dd33e15cf37d28b0dacda8ddfa525d365ea9bbec14cf55"
+        },
+        "role": "mechanism",
+        "recorded": [
+          {
+            "id": "new:screw_jack",
+            "stated": false,
+            "proposition_sha256": "be40601d67810508"
+          }
+        ],
+        "validated": [],
+        "state_before": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 3,
+          "step": 3,
+          "work": 3,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [],
+      "extraction": [
+        [
+          4,
+          "LOD002",
+          "43b986c54fe1a0cb"
+        ],
+        [
+          5,
+          "LOD002",
+          "0bb8d537dae20b0a"
+        ]
+      ],
+      "prior": [],
+      "both": [],
+      "candidate": [
+        [
+          3,
+          "LOD002",
+          "e9ed8898c3021c0b"
+        ],
+        [
+          4,
+          "LOD002",
+          "7982043343e6940b"
+        ],
+        [
+          5,
+          "LOD002",
+          "43ec4fec88454ab3"
+        ]
+      ]
+    }
+  },
+  "screw-novice": {
+    "recording_sha256": "7aa025524b5b82180942fa2fbd1ea9247c72392c24548f7ba9edb290b07b3b75",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "410b04eb732577377e49b1982fbb3c5707b4de6c8d45f2244f8d04bc670e9917"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "force": 2,
+          "step": 0,
+          "work": 0
+        },
+        "state_after": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "85541df33ae8ac3a2bc63371bf4eb927b059b076c244a1513419eaa72f27f77d"
+        },
+        "role": "mechanism",
+        "recorded": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "5d65c98af3d7372c"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "5d65c98af3d7372c",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "981ee0a2ecfe0d51a33b331ede711c6ffb59acf38d442f4c5939b77db2ed08e2"
+        },
+        "role": "open_question",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "ranked": [
+          "LOD003"
+        ],
+        "local": [
+          "LOD003"
+        ],
+        "automatic": "missing"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "34ddd1318f66f143be1b5987377779a3c169108f61a23fd884b1dd7043eb9a45"
+        },
+        "role": "mechanism",
+        "recorded": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "f8b9d9d0f0a1621a"
+          },
+          {
+            "id": "new:screw_jack",
+            "stated": false,
+            "proposition_sha256": "56b9996c351c80c5"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:screw_jack",
+            "stated": true,
+            "proposition_sha256": "f8b9d9d0f0a1621a",
+            "level": 0,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "ca705900da18657b85dd33e15cf37d28b0dacda8ddfa525d365ea9bbec14cf55"
+        },
+        "role": "mechanism",
+        "recorded": [
+          {
+            "id": "new:screw_jack",
+            "stated": false,
+            "proposition_sha256": "be40601d67810508"
+          }
+        ],
+        "validated": [],
+        "state_before": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "state_after": {
+          "force": 2,
+          "step": 0,
+          "work": 0,
+          "new:screw_jack": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [
+        [
+          3,
+          "LOD003",
+          null
+        ]
+      ],
+      "extraction": [
+        [
+          3,
+          "LOD003",
+          null
+        ],
+        [
+          4,
+          "LOD002",
+          "43b986c54fe1a0cb"
+        ],
+        [
+          5,
+          "LOD002",
+          "0bb8d537dae20b0a"
+        ]
+      ],
+      "prior": [
+        [
+          3,
+          "LOD003",
+          null
+        ]
+      ],
+      "both": [
+        [
+          3,
+          "LOD003",
+          null
+        ],
+        [
+          4,
+          "LOD002",
+          "43b986c54fe1a0cb"
+        ],
+        [
+          5,
+          "LOD002",
+          "0bb8d537dae20b0a"
+        ]
+      ],
+      "candidate": [
+        [
+          2,
+          "LOD002",
+          "c0955037e1c312bb"
+        ],
+        [
+          3,
+          "LOD003",
+          null
+        ],
+        [
+          4,
+          "LOD002",
+          "9ad06f445c9ceae8"
+        ],
+        [
+          5,
+          "LOD002",
+          "cfbb0bb040845177"
+        ]
+      ]
+    }
+  },
+  "waves-graduate": {
+    "recording_sha256": "358c8e8d78d190b695db05dad1bd27abf1e49be0b4c527910d0863cb109ba077",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "54c531823d95715a50a38c2503e4545da4b91e66e3a5a6750ef15a14dc41b8bd"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3
+        },
+        "state_after": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "0edad18012cc2ae08c865e18f2b31fb300726a530eae3f84a426ab3ec3280524"
+        },
+        "role": "instruction",
+        "recorded": [
+          {
+            "id": "phase",
+            "stated": false,
+            "proposition_sha256": "01cb419b11a78c74"
+          },
+          {
+            "id": "new:emitter",
+            "stated": false,
+            "proposition_sha256": "3d3060a238bcdbaa"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:emitter",
+            "stated": false,
+            "proposition_sha256": "3d3060a238bcdbaa",
+            "level": 1,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [
+          "LOD002"
+        ],
+        "local": [
+          "LOD002"
+        ],
+        "automatic": "none"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "eb97223d94d7fe4b2794937fa66eddbcf2a8023de0e7976383230d7d6d80a91d"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "1c8dee83b170ffe617b88dbfaada1ffda844025810b127956186384f9c5d065a"
+        },
+        "role": "open_question",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "prior"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "fd0a1fb1e88cf774a2bb30abb733d34a88200f5d57a06f04c59b1f185db6e5d0"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "new:emitter",
+            "stated": false,
+            "proposition_sha256": "df9039070bb12ddb"
+          }
+        ],
+        "validated": [],
+        "state_before": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 3,
+          "intensity": 3,
+          "phase": 3,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "prior"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [
+        [
+          2,
+          "LOD002",
+          "9a01a81a656a50cf"
+        ]
+      ],
+      "extraction": [
+        [
+          2,
+          "LOD002",
+          "9a01a81a656a50cf"
+        ],
+        [
+          5,
+          "LOD002",
+          "361969a0adb1240d"
+        ]
+      ],
+      "prior": [
+        [
+          2,
+          "LOD002",
+          "9a01a81a656a50cf"
+        ]
+      ],
+      "both": [
+        [
+          2,
+          "LOD002",
+          "9a01a81a656a50cf"
+        ]
+      ],
+      "candidate": []
+    }
+  },
+  "waves-novice": {
+    "recording_sha256": "358c8e8d78d190b695db05dad1bd27abf1e49be0b4c527910d0863cb109ba077",
+    "prefixes": [
+      {
+        "line": 1,
+        "raw": {
+          "line": 1,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "54c531823d95715a50a38c2503e4545da4b91e66e3a5a6750ef15a14dc41b8bd"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0
+        },
+        "state_after": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "none"
+      },
+      {
+        "line": 2,
+        "raw": {
+          "line": 2,
+          "version": "extract-v3",
+          "recorded_raw": true,
+          "sha256": "0edad18012cc2ae08c865e18f2b31fb300726a530eae3f84a426ab3ec3280524"
+        },
+        "role": "instruction",
+        "recorded": [
+          {
+            "id": "phase",
+            "stated": false,
+            "proposition_sha256": "01cb419b11a78c74"
+          },
+          {
+            "id": "new:emitter",
+            "stated": false,
+            "proposition_sha256": "3d3060a238bcdbaa"
+          }
+        ],
+        "validated": [
+          {
+            "id": "new:emitter",
+            "stated": false,
+            "proposition_sha256": "3d3060a238bcdbaa",
+            "level": 1,
+            "type": "Prerequisite"
+          }
+        ],
+        "state_before": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [
+          "LOD003",
+          "LOD002"
+        ],
+        "local": [
+          "LOD003"
+        ],
+        "automatic": "none"
+      },
+      {
+        "line": 3,
+        "raw": {
+          "line": 3,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "eb97223d94d7fe4b2794937fa66eddbcf2a8023de0e7976383230d7d6d80a91d"
+        },
+        "role": "claim",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [
+          "LOD003"
+        ],
+        "local": [
+          "LOD003"
+        ],
+        "automatic": "none"
+      },
+      {
+        "line": 4,
+        "raw": {
+          "line": 4,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "1c8dee83b170ffe617b88dbfaada1ffda844025810b127956186384f9c5d065a"
+        },
+        "role": "open_question",
+        "recorded": [],
+        "validated": [],
+        "state_before": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      },
+      {
+        "line": 5,
+        "raw": {
+          "line": 5,
+          "version": "extract-v3-repair-3",
+          "recorded_raw": true,
+          "sha256": "fd0a1fb1e88cf774a2bb30abb733d34a88200f5d57a06f04c59b1f185db6e5d0"
+        },
+        "role": "claim",
+        "recorded": [
+          {
+            "id": "new:emitter",
+            "stated": false,
+            "proposition_sha256": "df9039070bb12ddb"
+          }
+        ],
+        "validated": [],
+        "state_before": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "state_after": {
+          "amplitude": 0,
+          "intensity": 0,
+          "phase": 0,
+          "new:emitter": 1,
+          "new:frequency": 1,
+          "new:microphone": 0
+        },
+        "ranked": [],
+        "local": [],
+        "automatic": "missing"
+      }
+    ],
+    "advice_by_arm": {
+      "baseline": [
+        [
+          2,
+          "LOD003",
+          null
+        ],
+        [
+          3,
+          "LOD003",
+          null
+        ]
+      ],
+      "extraction": [
+        [
+          2,
+          "LOD003",
+          null
+        ],
+        [
+          3,
+          "LOD003",
+          null
+        ],
+        [
+          5,
+          "LOD002",
+          "361969a0adb1240d"
+        ]
+      ],
+      "prior": [
+        [
+          2,
+          "LOD003",
+          null
+        ],
+        [
+          3,
+          "LOD003",
+          null
+        ]
+      ],
+      "both": [
+        [
+          2,
+          "LOD003",
+          null
+        ],
+        [
+          3,
+          "LOD003",
+          null
+        ],
+        [
+          5,
+          "LOD002",
+          "361969a0adb1240d"
+        ]
+      ],
+      "candidate": [
+        [
+          2,
+          "LOD003",
+          null
+        ],
+        [
+          3,
+          "LOD003",
+          null
+        ],
+        [
+          4,
+          "LOD002",
+          "7d6015e7f46d8a0b"
+        ],
+        [
+          5,
+          "LOD002",
+          "69ad25567a12c48f"
+        ]
+      ]
+    }
+  }
+}

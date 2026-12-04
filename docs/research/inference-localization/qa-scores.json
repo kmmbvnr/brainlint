@@ -1,0 +1,453 @@
+{
+  "rubric": "First displayed, exact frozen line and correct relation or correct abstention. Useful term tracked separately if it does not express missing reasoning. Extra false actions recorded even after a correct first one. Partial indirect alternative is not strict. Simulation only.",
+  "scores": {
+    "gas-graduate": {
+      "A": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          4,
+          5
+        ],
+        "verdict": "Unnecessary for this reader."
+      },
+      "B": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "C": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "D": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "E": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          4
+        ],
+        "verdict": "Unnecessary for this reader."
+      }
+    },
+    "gas-novice": {
+      "A": {
+        "first": "silent miss",
+        "action": "no help",
+        "unnecessary_or_harmful": [],
+        "verdict": "Genuine missing inference."
+      },
+      "B": {
+        "first": "exact",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "Balances forces at 4; density relation still missing."
+      },
+      "C": {
+        "first": "exact",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "Both independent jumps repaired in reading order."
+      },
+      "D": {
+        "first": "late",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Valid isothermal rule at 5; skips the force balance at 4."
+      },
+      "E": {
+        "first": "late/restatement",
+        "action": "insufficient",
+        "unnecessary_or_harmful": [],
+        "verdict": "Restates higher pressure and unequal counts without specifying the isothermal number relation."
+      }
+    },
+    "orbit-graduate": {
+      "A": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "B": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "C": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "D": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "E": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      }
+    },
+    "orbit-novice": {
+      "A": {
+        "first": "off-target term",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          1
+        ],
+        "verdict": "Line 4 names equal-area relation; line 5 repeats outcome instead of geometry."
+      },
+      "B": {
+        "first": "off-target term",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          1
+        ],
+        "verdict": "Line 4 explains area law; line 5 still does not explain shorter radius."
+      },
+      "C": {
+        "first": "off-target term",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          1
+        ],
+        "verdict": "Later 4 and 5 give both necessary relations, but first warning defines orbit."
+      },
+      "D": {
+        "first": "off-target term",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          1
+        ],
+        "verdict": "Only defines orbit; no help doing the drawing or comparison."
+      },
+      "E": {
+        "first": "off-target term",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          1
+        ],
+        "verdict": "Only defines orbit; no help doing the drawing or comparison."
+      }
+    },
+    "screw-graduate": {
+      "A": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "B": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          3,
+          4,
+          5
+        ],
+        "verdict": "Unnecessary for this reader."
+      },
+      "C": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "D": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "E": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          4,
+          5
+        ],
+        "verdict": "Unnecessary for this reader."
+      }
+    },
+    "screw-novice": {
+      "A": {
+        "first": "premature/false",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          2
+        ],
+        "verdict": "Pitch already given (1 mm/turn). Work definition later useful; the claim that forces balance work is dimensionally wrong despite correct product equality."
+      },
+      "B": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Useful definition first at 3, then correct equal-work relation at 4 and half-handle check at 5."
+      },
+      "C": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Useful definition then correct work equality and transfer."
+      },
+      "D": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Definition helps compute work but alone does not supply why the two works are equal."
+      },
+      "E": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Definition helps, equal-work premise remains implicit."
+      }
+    },
+    "waves-graduate": {
+      "A": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          2
+        ],
+        "verdict": "Unnecessary for this reader."
+      },
+      "B": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          2
+        ],
+        "verdict": "Unnecessary for this reader."
+      },
+      "C": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          2
+        ],
+        "verdict": "Unnecessary for this reader."
+      },
+      "D": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "E": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          2,
+          5
+        ],
+        "verdict": "Unnecessary for this reader."
+      }
+    },
+    "waves-novice": {
+      "A": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Phase already illustrated; brief intensity definition useful but cannot derive 16I."
+      },
+      "B": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Definitions first; later correct equal-amplitude and square-law rule."
+      },
+      "C": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Gloss only; cannot derive 16I."
+      },
+      "D": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Later correct equal-amplitude and square-law rule."
+      },
+      "E": {
+        "first": "useful term only",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Later in-phase addition and square law help. Equal amplitudes at the microphone are still implicit and advice at 5 partly repeats 4."
+      }
+    },
+    "B4": {
+      "A": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          5
+        ],
+        "verdict": "Unnecessary for this reader."
+      },
+      "B": {
+        "first": "premature/false",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          3
+        ],
+        "verdict": "Observation alone at 3. Text supplies criterion on 4 before conclusion; no need to insert it earlier."
+      }
+    },
+    "C6": {
+      "A": {
+        "first": "exact term",
+        "action": "apply first",
+        "unnecessary_or_harmful": [
+          2
+        ],
+        "verdict": "Define ring at 1. Reject false extra claim that possession of ring implies passing; question deliberately comes before observation."
+      },
+      "B": {
+        "first": "exact term",
+        "action": "apply first",
+        "unnecessary_or_harmful": [
+          5
+        ],
+        "verdict": "Define ring at 1. Do not repeat line 4 rule at 5."
+      }
+    },
+    "J5": {
+      "A": {
+        "first": "exact",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "Specify actual ring convention, verifying it with author first."
+      },
+      "B": {
+        "first": "correct location, indirect reason",
+        "action": "partial",
+        "unnecessary_or_harmful": [],
+        "verdict": "Correctly detects slip vs ring. A cross-document correspondence could justify inference but is not needed if ring has its own meaning. Do not invent that correspondence."
+      }
+    },
+    "M2": {
+      "A": {
+        "first": "premature",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          3,
+          4
+        ],
+        "verdict": "Counts at 3 are observations. Line 4 describes a different field. Its suggested same-step implies same-count direction does not establish converse. Line 5 calls for the right mapping but never resolves owner explicitly."
+      },
+      "B": {
+        "first": "exact",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "Names observed circle, scale and per-turn denominator; avoids wrong field."
+      }
+    },
+    "N8": {
+      "A": {
+        "first": "exact term",
+        "action": "apply first",
+        "unnecessary_or_harmful": [
+          5
+        ],
+        "verdict": "Define the new field once at 1; scale and step are already supplied before 5."
+      },
+      "B": {
+        "first": "exact term",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "Useful term at 1 and no duplicate."
+      }
+    },
+    "P8": {
+      "A": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "B": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      }
+    },
+    "Q4": {
+      "A": {
+        "first": "exact",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "Require ring crescent as evidence of passing."
+      },
+      "B": {
+        "first": "exact",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "Same valid implication in ordinary language."
+      }
+    },
+    "R2": {
+      "A": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Exclusive condition supplied before use."
+      },
+      "B": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          5
+        ],
+        "verdict": "Unnecessary for this reader."
+      }
+    },
+    "V7": {
+      "A": {
+        "first": "correct silence",
+        "action": "keep",
+        "unnecessary_or_harmful": [],
+        "verdict": "Reader can reconstruct the argument."
+      },
+      "B": {
+        "first": "false warning",
+        "action": "reject",
+        "unnecessary_or_harmful": [
+          4
+        ],
+        "verdict": "Unnecessary for this reader."
+      }
+    },
+    "Z3": {
+      "A": {
+        "first": "exact",
+        "action": "apply",
+        "unnecessary_or_harmful": [],
+        "verdict": "States physical scale for dots in the circle and per-turn denominator."
+      },
+      "B": {
+        "first": "premature",
+        "action": "partial",
+        "unnecessary_or_harmful": [
+          3
+        ],
+        "verdict": "First intervention at observation instead of conclusion. Line 4 asks for a usable equality rule, but never states the calibration."
+      }
+    }
+  }
+}

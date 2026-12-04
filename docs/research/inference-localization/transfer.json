@@ -1,0 +1,510 @@
+{
+  "B4": {
+    "text": "На карточках двух счётчиков напечатан контрольный круг.\nОдинаков ли у них шаг подачи?\nПосле трёх оборотов на обеих карточках в круге ровно по шесть точек.\nПри каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\nШаг подачи у обоих счётчиков одинаков.\n",
+    "config_yaml": "{\n  \"lang\": \"ru\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"контрольный круг\"\n    },\n    \"convention\": {\n      \"label\": \"правило записи\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Знает термины «контрольный круг» и «шаг подачи», умеет делить числа и сравнивать расстояния за оборот.\",\n      \"goal\": \"Определить, одинаково ли настроены два счётчика.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"На карточках двух счётчиков напечатан контрольный круг.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"На карточках двух счётчиков напечатан контрольный круг.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"контрольный круг\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Одинаков ли у них шаг подачи?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Одинаков ли у них шаг подачи?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"в круге\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"контрольном круге\",\n            \"named\": true\n          }\n        ],\n        \"introduced\": [\n          {\n            \"concept\": \"convention\",\n            \"surface\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n            \"named\": false\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Шаг подачи у обоих счётчиков одинаков.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"Шаг подачи у обоих счётчиков одинаков.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n            \"target\": \"Шаг подачи у обоих счётчиков одинаков.\",\n            \"proposition\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "missing",
+        "target": "После трёх оборотов на обеих карточках в круге ровно по шесть точек.",
+        "given": "На карточках двух счётчиков напечатан контрольный круг.",
+        "relation": "Чтобы определить, одинаково ли настроены счётчики, нужно знать правило записи: одинаковое число точек в контрольном круге после одинакового числа оборотов означает одинаковый шаг подачи."
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "supplied",
+        "target": "",
+        "given": "",
+        "relation": ""
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          5,
+          "LOD002",
+          "Для читателей reader переход «Шаг подачи у обоих счётчиков одинаков.» опирается на пропущенный шаг: При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние. Поясните связь с выводом."
+        ]
+      ],
+      "candidate": [
+        [
+          3,
+          "LOD002",
+          "Для читателей reader переход «в круге» опирается на пропущенный шаг: Чтобы определить, одинаково ли настроены счётчики, нужно знать правило записи: одинаковое число точек в контрольном круге после одинакового числа оборотов означает одинаковый шаг подачи. Поясните связь с выводом."
+        ]
+      ]
+    }
+  },
+  "C6": {
+    "text": "A returned stencil has a registration ring beside its serial number.\nCan we tell whether the stencil passed its fit check?\nThe sleeve window shows a crescent in the registration ring.\nThe inspector punches a crescent in the registration ring only after a stencil passes its fit check.\nThe stencil passed its fit check.\n",
+    "config_yaml": "{\n  \"lang\": \"en\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"registration ring\"\n    },\n    \"convention\": {\n      \"label\": \"punch rule\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Can read a sleeve window; has never heard of a registration ring.\",\n      \"goal\": \"Classify a returned stencil without opening its sleeve.\",\n      \"overlay\": {\n        \"field\": 0,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"A returned stencil has a registration ring beside its serial number.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"A returned stencil has a registration ring beside its serial number.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Can we tell whether the stencil passed its fit check?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Can we tell whether the stencil passed its fit check?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The sleeve window shows a crescent in the registration ring.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The sleeve window shows a crescent in the registration ring.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ],\n        \"introduced\": [\n          {\n            \"concept\": \"convention\",\n            \"surface\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n            \"named\": false\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The stencil passed its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The stencil passed its fit check.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"The sleeve window shows a crescent in the registration ring.\",\n            \"target\": \"The stencil passed its fit check.\",\n            \"proposition\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "missing",
+        "target": "whether the stencil passed its fit check",
+        "given": "A returned stencil has a registration ring beside its serial number.",
+        "relation": "A stencil with a registration ring beside its serial number passed its fit check."
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "supplied",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "supplied",
+        "target": "",
+        "given": "",
+        "relation": ""
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          1,
+          "LOD003",
+          "For reader readers, “registration ring” appears without an explanation. Define the term at its first use."
+        ],
+        [
+          5,
+          "LOD002",
+          "For reader readers, “The stencil passed its fit check.” depends on an unstated step: The inspector punches a crescent in the registration ring only after a stencil passes its fit check. Supply the missing inference."
+        ]
+      ],
+      "candidate": [
+        [
+          1,
+          "LOD003",
+          "For reader readers, “registration ring” appears without an explanation. Define the term at its first use."
+        ],
+        [
+          2,
+          "LOD002",
+          "For reader readers, “Can we tell whether the stencil passed its fit check?” depends on an unstated step: A stencil with a registration ring beside its serial number passed its fit check. Supply the missing inference."
+        ]
+      ]
+    }
+  },
+  "J5": {
+    "text": "A returned stencil has a registration ring beside its serial number.\nCan we tell whether the stencil passed its fit check?\nThe sleeve window shows a crescent in the registration ring.\nThe inspector punches a crescent in the packing slip only after a stencil passes its fit check.\nThe stencil passed its fit check.\n",
+    "config_yaml": "{\n  \"lang\": \"en\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"registration ring\"\n    },\n    \"convention\": {\n      \"label\": \"punch rule\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Can recognize and locate a registration ring and can read the sleeve window.\",\n      \"goal\": \"Classify a returned stencil without opening its sleeve.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"A returned stencil has a registration ring beside its serial number.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"A returned stencil has a registration ring beside its serial number.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Can we tell whether the stencil passed its fit check?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Can we tell whether the stencil passed its fit check?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The sleeve window shows a crescent in the registration ring.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The sleeve window shows a crescent in the registration ring.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The inspector punches a crescent in the packing slip only after a stencil passes its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The inspector punches a crescent in the packing slip only after a stencil passes its fit check.\"\n        ]\n      }\n    },\n    {\n      \"text\": \"The stencil passed its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The stencil passed its fit check.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"The sleeve window shows a crescent in the registration ring.\",\n            \"target\": \"The stencil passed its fit check.\",\n            \"proposition\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "missing",
+        "target": "The stencil passed its fit check.",
+        "given": "The inspector punches a crescent in the packing slip only after a stencil passes its fit check.",
+        "relation": "A crescent in the registration ring does not establish that the packing slip has a crescent; the reader needs a rule connecting the registration-ring mark to the packing-slip mark before inferring that the stencil passed its fit check."
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          5,
+          "LOD002",
+          "For reader readers, “The stencil passed its fit check.” depends on an unstated step: The inspector punches a crescent in the registration ring only after a stencil passes its fit check. Supply the missing inference."
+        ]
+      ],
+      "candidate": [
+        [
+          5,
+          "LOD002",
+          "For reader readers, “The stencil passed its fit check.” depends on an unstated step: A crescent in the registration ring does not establish that the packing slip has a crescent; the reader needs a rule connecting the registration-ring mark to the packing-slip mark before inferring that the stencil passed its fit check. Supply the missing inference."
+        ]
+      ]
+    }
+  },
+  "M2": {
+    "text": "На карточках двух счётчиков напечатан контрольный круг.\nОдинаков ли у них шаг подачи?\nПосле трёх оборотов на обеих карточках в круге ровно по шесть точек.\nПри каждом миллиметре подачи счётчик ставит на краю карточки одну точку; шаг подачи — это пройденное за оборот расстояние.\nШаг подачи у обоих счётчиков одинаков.\n",
+    "config_yaml": "{\n  \"lang\": \"ru\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"контрольный круг\"\n    },\n    \"convention\": {\n      \"label\": \"правило записи\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Знает термины «контрольный круг» и «шаг подачи», умеет делить числа и сравнивать расстояния за оборот.\",\n      \"goal\": \"Определить, одинаково ли настроены два счётчика.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"На карточках двух счётчиков напечатан контрольный круг.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"На карточках двух счётчиков напечатан контрольный круг.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"контрольный круг\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Одинаков ли у них шаг подачи?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Одинаков ли у них шаг подачи?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"в круге\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"При каждом миллиметре подачи счётчик ставит на краю карточки одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"При каждом миллиметре подачи счётчик ставит на краю карточки одну точку; шаг подачи — это пройденное за оборот расстояние.\"\n        ]\n      }\n    },\n    {\n      \"text\": \"Шаг подачи у обоих счётчиков одинаков.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"Шаг подачи у обоих счётчиков одинаков.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n            \"target\": \"Шаг подачи у обоих счётчиков одинаков.\",\n            \"proposition\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "missing",
+        "target": "После трёх оборотов на обеих карточках в круге ровно по шесть точек.",
+        "given": "На карточках двух счётчиков напечатан контрольный круг.",
+        "relation": "Чтобы определить, одинаково ли настроены счётчики, нужно знать правило записи: одинаковое число точек в контрольном круге после одинакового числа оборотов означает одинаковый шаг подачи."
+      },
+      {
+        "status": "missing",
+        "target": "При каждом миллиметре подачи счётчик ставит на краю карточки одну точку; шаг подачи — это пройденное за оборот расстояние.",
+        "given": "После трёх оборотов на обеих карточках в круге ровно по шесть точек.",
+        "relation": "Чтобы определить, одинаково ли настроены счётчики, нужно знать, как число точек за несколько оборотов связано с шагом подачи: при одинаковом шаге одинаковое число точек за одинаковое число оборотов."
+      },
+      {
+        "status": "missing",
+        "target": "Шаг подачи у обоих счётчиков одинаков.",
+        "given": "После трёх оборотов на обеих карточках в круге ровно по шесть точек.",
+        "relation": "При одинаковом числе оборотов одинаковое число точек означает одинаковое пройденное расстояние за оборот — а значит, одинаковый шаг подачи."
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          5,
+          "LOD002",
+          "Для читателей reader переход «Шаг подачи у обоих счётчиков одинаков.» опирается на пропущенный шаг: При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние. Поясните связь с выводом."
+        ]
+      ],
+      "candidate": [
+        [
+          3,
+          "LOD002",
+          "Для читателей reader переход «в круге» опирается на пропущенный шаг: Чтобы определить, одинаково ли настроены счётчики, нужно знать правило записи: одинаковое число точек в контрольном круге после одинакового числа оборотов означает одинаковый шаг подачи. Поясните связь с выводом."
+        ],
+        [
+          4,
+          "LOD002",
+          "Для читателей reader переход «При каждом миллиметре подачи счётчик ставит на краю карточки одну точку; шаг подачи — это пройденное за оборот расстояние.» опирается на пропущенный шаг: Чтобы определить, одинаково ли настроены счётчики, нужно знать, как число точек за несколько оборотов связано с шагом подачи: при одинаковом шаге одинаковое число точек за одинаковое число оборотов. Поясните связь с выводом."
+        ],
+        [
+          5,
+          "LOD002",
+          "Для читателей reader переход «Шаг подачи у обоих счётчиков одинаков.» опирается на пропущенный шаг: При одинаковом числе оборотов одинаковое число точек означает одинаковое пройденное расстояние за оборот — а значит, одинаковый шаг подачи. Поясните связь с выводом."
+        ]
+      ]
+    }
+  },
+  "N8": {
+    "text": "На карточках двух счётчиков напечатан контрольный круг.\nОдинаков ли у них шаг подачи?\nПосле трёх оборотов на обеих карточках в круге ровно по шесть точек.\nПри каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\nШаг подачи у обоих счётчиков одинаков.\n",
+    "config_yaml": "{\n  \"lang\": \"ru\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"контрольный круг\"\n    },\n    \"convention\": {\n      \"label\": \"правило записи\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Знает, что такое шаг подачи, умеет делить числа; впервые встречает выражение «контрольный круг».\",\n      \"goal\": \"Определить, одинаково ли настроены два счётчика.\",\n      \"overlay\": {\n        \"field\": 0,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"На карточках двух счётчиков напечатан контрольный круг.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"На карточках двух счётчиков напечатан контрольный круг.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"контрольный круг\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Одинаков ли у них шаг подачи?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Одинаков ли у них шаг подачи?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"в круге\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"контрольном круге\",\n            \"named\": true\n          }\n        ],\n        \"introduced\": [\n          {\n            \"concept\": \"convention\",\n            \"surface\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n            \"named\": false\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Шаг подачи у обоих счётчиков одинаков.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"Шаг подачи у обоих счётчиков одинаков.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n            \"target\": \"Шаг подачи у обоих счётчиков одинаков.\",\n            \"proposition\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "unavailable",
+        "cause": "unlocated evidence"
+      },
+      {
+        "status": "unavailable",
+        "cause": "unlocated evidence"
+      },
+      {
+        "status": "supplied",
+        "target": "",
+        "given": "",
+        "relation": ""
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          1,
+          "LOD003",
+          "Для читателей reader выражение «контрольный круг» появляется без объяснения. Определите термин при первом упоминании."
+        ],
+        [
+          5,
+          "LOD002",
+          "Для читателей reader переход «Шаг подачи у обоих счётчиков одинаков.» опирается на пропущенный шаг: При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние. Поясните связь с выводом."
+        ]
+      ],
+      "candidate": [
+        [
+          1,
+          "LOD003",
+          "Для читателей reader выражение «контрольный круг» появляется без объяснения. Определите термин при первом упоминании."
+        ]
+      ]
+    }
+  },
+  "P8": {
+    "text": "A returned stencil has a registration ring beside its serial number.\nCan we tell whether the stencil passed its fit check?\nThe sleeve window shows a crescent in the registration ring.\nThe stencil passed its fit check.\n",
+    "config_yaml": "{\n  \"lang\": \"en\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"registration ring\"\n    },\n    \"convention\": {\n      \"label\": \"punch rule\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Can recognize and locate a registration ring and can read the sleeve window. Knows that inspectors punch that ring with a crescent only after a successful fit check.\",\n      \"goal\": \"Classify a returned stencil without opening its sleeve.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 2\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"A returned stencil has a registration ring beside its serial number.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"A returned stencil has a registration ring beside its serial number.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Can we tell whether the stencil passed its fit check?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Can we tell whether the stencil passed its fit check?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The sleeve window shows a crescent in the registration ring.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The sleeve window shows a crescent in the registration ring.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The stencil passed its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The stencil passed its fit check.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"The sleeve window shows a crescent in the registration ring.\",\n            \"target\": \"The stencil passed its fit check.\",\n            \"proposition\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "prior",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "prior",
+        "target": "",
+        "given": "",
+        "relation": ""
+      }
+    ],
+    "expected": {
+      "baseline": [],
+      "candidate": []
+    }
+  },
+  "Q4": {
+    "text": "A returned stencil has a registration ring beside its serial number.\nCan we tell whether the stencil passed its fit check?\nThe sleeve window shows a crescent in the registration ring.\nThe stencil passed its fit check.\n",
+    "config_yaml": "{\n  \"lang\": \"en\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"registration ring\"\n    },\n    \"convention\": {\n      \"label\": \"punch rule\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Can recognize and locate a registration ring and can read the sleeve window.\",\n      \"goal\": \"Classify a returned stencil without opening its sleeve.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"A returned stencil has a registration ring beside its serial number.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"A returned stencil has a registration ring beside its serial number.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Can we tell whether the stencil passed its fit check?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Can we tell whether the stencil passed its fit check?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The sleeve window shows a crescent in the registration ring.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The sleeve window shows a crescent in the registration ring.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The stencil passed its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The stencil passed its fit check.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"The sleeve window shows a crescent in the registration ring.\",\n            \"target\": \"The stencil passed its fit check.\",\n            \"proposition\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "missing",
+        "target": "The stencil passed its fit check.",
+        "given": "The sleeve window shows a crescent in the registration ring.",
+        "relation": "A crescent in the registration ring means that the stencil passed its fit check."
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          4,
+          "LOD002",
+          "For reader readers, “The stencil passed its fit check.” depends on an unstated step: The inspector punches a crescent in the registration ring only after a stencil passes its fit check. Supply the missing inference."
+        ]
+      ],
+      "candidate": [
+        [
+          4,
+          "LOD002",
+          "For reader readers, “The stencil passed its fit check.” depends on an unstated step: A crescent in the registration ring means that the stencil passed its fit check. Supply the missing inference."
+        ]
+      ]
+    }
+  },
+  "R2": {
+    "text": "A returned stencil has a registration ring beside its serial number.\nCan we tell whether the stencil passed its fit check?\nThe sleeve window shows a crescent in the registration ring.\nThe inspector punches a crescent in the registration ring only after a stencil passes its fit check.\nThe stencil passed its fit check.\n",
+    "config_yaml": "{\n  \"lang\": \"en\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"registration ring\"\n    },\n    \"convention\": {\n      \"label\": \"punch rule\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Can recognize and locate a registration ring and can read the sleeve window.\",\n      \"goal\": \"Classify a returned stencil without opening its sleeve.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"A returned stencil has a registration ring beside its serial number.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"A returned stencil has a registration ring beside its serial number.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Can we tell whether the stencil passed its fit check?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Can we tell whether the stencil passed its fit check?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The sleeve window shows a crescent in the registration ring.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The sleeve window shows a crescent in the registration ring.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"registration ring\",\n            \"named\": true\n          }\n        ],\n        \"introduced\": [\n          {\n            \"concept\": \"convention\",\n            \"surface\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n            \"named\": false\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"The stencil passed its fit check.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"The stencil passed its fit check.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"The sleeve window shows a crescent in the registration ring.\",\n            \"target\": \"The stencil passed its fit check.\",\n            \"proposition\": \"The inspector punches a crescent in the registration ring only after a stencil passes its fit check.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "supplied",
+        "target": "",
+        "given": "",
+        "relation": ""
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          5,
+          "LOD002",
+          "For reader readers, “The stencil passed its fit check.” depends on an unstated step: The inspector punches a crescent in the registration ring only after a stencil passes its fit check. Supply the missing inference."
+        ]
+      ],
+      "candidate": []
+    }
+  },
+  "V7": {
+    "text": "На карточках двух счётчиков напечатан контрольный круг.\nОдинаков ли у них шаг подачи?\nПосле трёх оборотов на обеих карточках в круге ровно по шесть точек.\nШаг подачи у обоих счётчиков одинаков.\n",
+    "config_yaml": "{\n  \"lang\": \"ru\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"контрольный круг\"\n    },\n    \"convention\": {\n      \"label\": \"правило записи\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Знает термины «контрольный круг» и «шаг подачи», умеет делить числа и сравнивать расстояния за оборот. Знает, что каждая точка именно в контрольном круге отмечает один миллиметр подачи.\",\n      \"goal\": \"Определить, одинаково ли настроены два счётчика.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 2\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"На карточках двух счётчиков напечатан контрольный круг.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"На карточках двух счётчиков напечатан контрольный круг.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"контрольный круг\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Одинаков ли у них шаг подачи?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Одинаков ли у них шаг подачи?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"в круге\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Шаг подачи у обоих счётчиков одинаков.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"Шаг подачи у обоих счётчиков одинаков.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n            \"target\": \"Шаг подачи у обоих счётчиков одинаков.\",\n            \"proposition\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "missing",
+        "target": "Шаг подачи у обоих счётчиков одинаков.",
+        "given": "После трёх оборотов на обеих карточках в круге ровно по шесть точек.",
+        "relation": "Чтобы сравнить шаг подачи, нужно знать правило: число точек в контрольном круге, делённое на число оборотов, даёт шаг подачи."
+      }
+    ],
+    "expected": {
+      "baseline": [],
+      "candidate": [
+        [
+          4,
+          "LOD002",
+          "Для читателей reader переход «Шаг подачи у обоих счётчиков одинаков.» опирается на пропущенный шаг: Чтобы сравнить шаг подачи, нужно знать правило: число точек в контрольном круге, делённое на число оборотов, даёт шаг подачи. Поясните связь с выводом."
+        ]
+      ]
+    }
+  },
+  "Z3": {
+    "text": "На карточках двух счётчиков напечатан контрольный круг.\nОдинаков ли у них шаг подачи?\nПосле трёх оборотов на обеих карточках в круге ровно по шесть точек.\nШаг подачи у обоих счётчиков одинаков.\n",
+    "config_yaml": "{\n  \"lang\": \"ru\",\n  \"concepts\": {\n    \"field\": {\n      \"label\": \"контрольный круг\"\n    },\n    \"convention\": {\n      \"label\": \"правило записи\"\n    }\n  },\n  \"personas\": [\n    {\n      \"id\": \"reader\",\n      \"audience\": \"primary\",\n      \"stereotype\": \"Знает термины «контрольный круг» и «шаг подачи», умеет делить числа и сравнивать расстояния за оборот.\",\n      \"goal\": \"Определить, одинаково ли настроены два счётчика.\",\n      \"overlay\": {\n        \"field\": 2,\n        \"convention\": 0\n      },\n      \"load_ceiling\": 4,\n      \"informativeness_floor\": 0\n    }\n  ]\n}\n",
+    "fixture_json": "{\n  \"extractions\": [\n    {\n      \"text\": \"На карточках двух счётчиков напечатан контрольный круг.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"На карточках двух счётчиков напечатан контрольный круг.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"контрольный круг\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Одинаков ли у них шаг подачи?\",\n      \"extraction\": {\n        \"role\": \"open_question\",\n        \"claims\": [],\n        \"questions_opened\": [\n          {\n            \"id\": \"s2.q1\",\n            \"text\": \"Одинаков ли у них шаг подачи?\"\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\"\n        ],\n        \"used\": [\n          {\n            \"concept\": \"field\",\n            \"surface\": \"в круге\",\n            \"named\": true\n          }\n        ]\n      }\n    },\n    {\n      \"text\": \"Шаг подачи у обоих счётчиков одинаков.\",\n      \"extraction\": {\n        \"role\": \"claim\",\n        \"claims\": [\n          \"Шаг подачи у обоих счётчиков одинаков.\"\n        ],\n        \"questions_closed\": [\n          \"s2.q1\"\n        ],\n        \"prerequisites\": [\n          {\n            \"concept\": \"convention\",\n            \"given\": \"После трёх оборотов на обеих карточках в круге ровно по шесть точек.\",\n            \"target\": \"Шаг подачи у обоих счётчиков одинаков.\",\n            \"proposition\": \"При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние.\",\n            \"stated_in_text\": false\n          }\n        ]\n      }\n    }\n  ]\n}\n",
+    "observations": [
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "none",
+        "target": "",
+        "given": "",
+        "relation": ""
+      },
+      {
+        "status": "missing",
+        "target": "После трёх оборотов на обеих карточках в круге ровно по шесть точек.",
+        "given": "На карточках двух счётчиков напечатан контрольный круг.",
+        "relation": "Чтобы определить, одинаково ли настроены счётчики, нужно знать правило записи: одинаковое число точек в контрольном круге после одинакового числа оборотов означает одинаковый шаг подачи."
+      },
+      {
+        "status": "missing",
+        "target": "Шаг подачи у обоих счётчиков одинаков.",
+        "given": "После трёх оборотов на обеих карточках в круге ровно по шесть точек.",
+        "relation": "Если в контрольном круге после одинакового числа оборотов у обоих счётчиков одинаковое число точек, то их шаг подачи одинаков."
+      }
+    ],
+    "expected": {
+      "baseline": [
+        [
+          4,
+          "LOD002",
+          "Для читателей reader переход «Шаг подачи у обоих счётчиков одинаков.» опирается на пропущенный шаг: При каждом миллиметре подачи счётчик ставит в контрольном круге одну точку; шаг подачи — это пройденное за оборот расстояние. Поясните связь с выводом."
+        ]
+      ],
+      "candidate": [
+        [
+          3,
+          "LOD002",
+          "Для читателей reader переход «в круге» опирается на пропущенный шаг: Чтобы определить, одинаково ли настроены счётчики, нужно знать правило записи: одинаковое число точек в контрольном круге после одинакового числа оборотов означает одинаковый шаг подачи. Поясните связь с выводом."
+        ],
+        [
+          4,
+          "LOD002",
+          "Для читателей reader переход «Шаг подачи у обоих счётчиков одинаков.» опирается на пропущенный шаг: Если в контрольном круге после одинакового числа оборотов у обоих счётчиков одинаковое число точек, то их шаг подачи одинаков. Поясните связь с выводом."
+        ]
+      ]
+    }
+  }
+}
