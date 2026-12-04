@@ -1,0 +1,421 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-15-closed-stack.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Куда сервер возвращает файл?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "возвращает",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Куда сервер возвращает файл?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "возвращает",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Куда сервер возвращает файл?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Файл попадает в папку «Возвращённые».",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "Возвращённые",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Файл попадает в папку «Возвращённые»."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "Возвращённые",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Файл попадает в папку «Возвращённые»."
+        ]
+      }
+    },
+    {
+      "text": "Кто может открыть эту папку?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "эту папку",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Файл попадает в папку «Возвращённые».",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [
+          {
+            "id": "s3.q1",
+            "text": "Кто может открыть папку «Возвращённые»?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "эту папку",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Файл попадает в папку «Возвращённые».",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [
+          {
+            "text": "Кто может открыть папку «Возвращённые»?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Папка доступна только владельцу запроса.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "Папка",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Файл попадает в папку «Возвращённые».",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s3.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Папка «Возвращённые» доступна только владельцу запроса."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "Папка",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Файл попадает в папку «Возвращённые».",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s3.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Папка «Возвращённые» доступна только владельцу запроса."
+        ]
+      }
+    },
+    {
+      "text": "Сколько дней файл там хранится?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "там",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s5.q1",
+            "text": "Сколько дней файл хранится в папке «Возвращённые»?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "там",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Сколько дней файл хранится в папке «Возвращённые»?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Копия хранится семь дней.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "Копия",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Копия хранится в папке «Возвращённые».",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s5.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Копия хранится семь дней."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "Копия",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Копия хранится в папке «Возвращённые».",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s5.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Копия хранится семь дней."
+        ]
+      }
+    },
+    {
+      "text": "Кому придёт письмо о завершении?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "Копия",
+            "named": false
+          },
+          {
+            "concept": "new:returned_folder",
+            "surface": "там",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s7.q1",
+            "text": "Кому придёт письмо о завершении?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "Копия",
+            "named": true
+          },
+          {
+            "concept": "new:returned_folder",
+            "surface": "там",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Кому придёт письмо о завершении?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Сервер отправит письмо владельцу запроса.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "владельцу запроса",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Папка «Возвращённые» доступна только владельцу запроса.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s7.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Сервер отправит письмо владельцу запроса."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:returned_folder",
+            "surface": "владельцу запроса",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:returned_folder",
+            "proposition": "Папка «Возвращённые» доступна только владельцу запроса.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s7.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Сервер отправит письмо владельцу запроса."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

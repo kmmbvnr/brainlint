@@ -1,0 +1,144 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-13-retention.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Open the dated list of backups.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "backups",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Open the dated list of backups."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "backups",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Open the dated list of backups."
+        ]
+      }
+    },
+    {
+      "text": "Check the retention horizon before selecting a date.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "retention_horizon",
+            "surface": "retention horizon",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Check the retention horizon before selecting a date."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "retention_horizon",
+            "surface": "retention horizon",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Check the retention horizon before selecting a date."
+        ]
+      }
+    },
+    {
+      "text": "Click the file name to preview it.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "file name",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "The file name identifies a backup.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Click the file name to preview the backup."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "file name",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "The file name identifies a backup.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Click the file name to preview the backup."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

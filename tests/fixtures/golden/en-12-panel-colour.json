@@ -1,0 +1,162 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-12-panel-colour.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Pick the date before the file disappeared.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_disappearance_date",
+            "surface": "the date before the file disappeared",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Pick the date before the file disappeared."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_disappearance_date",
+            "surface": "the date before the file disappeared",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Pick the date before the file disappeared."
+        ]
+      }
+    },
+    {
+      "text": "Administrators can change the panel header to match company colours.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:administrators",
+            "surface": "Administrators",
+            "named": true
+          },
+          {
+            "concept": "new:panel_header",
+            "surface": "panel header",
+            "named": true
+          },
+          {
+            "concept": "new:company_colours",
+            "surface": "company colours",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Administrators can change the panel header to match company colours."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:administrators",
+            "surface": "Administrators",
+            "named": true
+          },
+          {
+            "concept": "new:panel_header",
+            "surface": "panel header",
+            "named": true
+          },
+          {
+            "concept": "new:company_colours",
+            "surface": "company colours",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Administrators can change the panel header to match company colours."
+        ]
+      }
+    },
+    {
+      "text": "Select the missing file and click Restore.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_disappearance_date",
+            "surface": "missing file",
+            "named": true
+          },
+          {
+            "concept": "restore",
+            "surface": "Restore",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Select the missing file and click Restore."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_disappearance_date",
+            "surface": "missing file",
+            "named": true
+          },
+          {
+            "concept": "restore",
+            "surface": "Restore",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Select the missing file and click Restore."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

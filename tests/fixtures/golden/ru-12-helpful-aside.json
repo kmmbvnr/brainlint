@@ -1,0 +1,208 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-12-helpful-aside.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Выберите копию за вчера.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копию",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Выберите копию за вчера."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копию",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Выберите копию за вчера."
+        ]
+      }
+    },
+    {
+      "text": "Кстати, в окне просмотра можно проверить содержимое файла до восстановления.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "restore",
+            "surface": "восстановления",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:file_preview_window",
+            "surface": "в окне просмотра",
+            "named": true
+          },
+          {
+            "concept": "new:file_contents",
+            "surface": "содержимое файла",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Файл будет восстановлен из выбранной копии.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В окне просмотра можно проверить содержимое файла до восстановления."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [
+          {
+            "concept": "restore",
+            "surface": "восстановления",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:file_preview_window",
+            "surface": "в окне просмотра",
+            "named": true
+          },
+          {
+            "concept": "new:file_contents",
+            "surface": "содержимое файла",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Файл будет восстановлен из выбранной копии.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В окне просмотра можно проверить содержимое файла до восстановления."
+        ]
+      }
+    },
+    {
+      "text": "Убедившись, что это нужная версия, нажмите «Вернуть».",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_preview_window",
+            "surface": "это нужная версия",
+            "named": false
+          },
+          {
+            "concept": "backup",
+            "surface": "версия",
+            "named": false
+          },
+          {
+            "concept": "restore",
+            "surface": "Вернуть",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "Проверенная копия является нужной версией файла.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "restore",
+            "proposition": "Нажатие «Вернуть» запускает восстановление файла.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "После того как пользователь убедился, что это нужная версия, он нажимает «Вернуть»."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file_preview_window",
+            "surface": "это нужная версия",
+            "named": false
+          },
+          {
+            "concept": "backup",
+            "surface": "версия",
+            "named": false
+          },
+          {
+            "concept": "restore",
+            "surface": "Вернуть",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "Проверенная копия является нужной версией файла.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "restore",
+            "proposition": "Нажатие «Вернуть» запускает восстановление файла.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "После того как пользователь убедился, что это нужная версия, он нажимает «Вернуть»."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

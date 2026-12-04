@@ -1,0 +1,437 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-15-open-stack.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Which folder receives restored files here?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "restored",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Which folder receives restored files here?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "restored",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Which folder receives restored files here?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Who may open that folder?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "that folder",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s2.q1",
+            "text": "Who may open that folder?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "that folder",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Who may open that folder?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "How long does the copy stay there?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "the copy",
+            "named": false
+          },
+          {
+            "concept": "new:folder",
+            "surface": "there",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s3.q1",
+            "text": "How long does the copy stay in the folder?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "the copy",
+            "named": false
+          },
+          {
+            "concept": "new:folder",
+            "surface": "there",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "How long does the copy stay in the folder?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Who receives the completion email?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "folder",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s4.q1",
+            "text": "Who receives the completion email?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "folder",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Who receives the completion email?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "The destination is a folder named Recovered.",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "new:destination_folder",
+            "surface": "The destination",
+            "named": false
+          },
+          {
+            "concept": "new:recovered",
+            "surface": "a folder named Recovered",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "folder",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The destination is a folder named Recovered."
+        ]
+      },
+      "raw": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "new:destination_folder",
+            "surface": "The destination",
+            "named": false
+          },
+          {
+            "concept": "new:recovered",
+            "surface": "a folder named Recovered",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "folder",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The destination is a folder named Recovered."
+        ]
+      }
+    },
+    {
+      "text": "Only the requesting user can open it.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "it",
+            "named": false
+          },
+          {
+            "concept": "new:recovered",
+            "surface": "it",
+            "named": false
+          },
+          {
+            "concept": "new:destination_folder",
+            "surface": "it",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:folder",
+            "proposition": "The folder referred to by “it” is the destination folder named Recovered.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s2.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Only the user who requested the copy can open the destination folder named Recovered."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:folder",
+            "surface": "it",
+            "named": false
+          },
+          {
+            "concept": "new:recovered",
+            "surface": "it",
+            "named": false
+          },
+          {
+            "concept": "new:destination_folder",
+            "surface": "it",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:folder",
+            "proposition": "The folder referred to by “it” is the destination folder named Recovered.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s2.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Only the user who requested the copy can open the destination folder named Recovered."
+        ]
+      }
+    },
+    {
+      "text": "The copy stays for seven days.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "copy",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s3.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The copy stays for seven days."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "copy",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s3.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The copy stays for seven days."
+        ]
+      }
+    },
+    {
+      "text": "The completion email goes to the requester.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:completion_email",
+            "surface": "completion email",
+            "named": true
+          },
+          {
+            "concept": "new:requester",
+            "surface": "requester",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s4.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The completion email goes to the requester."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:completion_email",
+            "surface": "completion email",
+            "named": true
+          },
+          {
+            "concept": "new:requester",
+            "surface": "requester",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [
+          "s4.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The completion email goes to the requester."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}
