@@ -19,7 +19,7 @@ CASES = sorted(p.stem for p in FIXTURES.glob("*.json"))
 
 
 def test_every_annotated_case_has_a_recording() -> None:
-    assert CASES == sorted(path.stem for path in GOLDEN.glob("*.yaml"))
+    assert sorted(path.stem for path in GOLDEN.glob("*.yaml")) == CASES
 
 
 @pytest.mark.parametrize("case_id", CASES)
