@@ -26,3 +26,17 @@ The frozen novice cases distinguish three word-only demonstrations from three in
 The grounded study recognized the English clips-per-gap example without teaching stock management. The shipped model credited both concepts for both readers. Grounded observations of the two Russian demonstrations were invalid. The resulting novice predictions missed both demonstrated operations and reported unnecessary gaps and repairs. On incidental examples grounded linked M1 and M6 to line 5 but missed M3. All arms preserved the knowledgeable reader's target and correctly emitted zero expert gaps and repairs in six cases. There was no human transfer test. Keep the alternative in research. [Frozen outputs, scoring and case judgments](https://github.com/kmmbvnr/brainlint/issues/214#issuecomment-7418277579)
 
 Reproduce the supplied controls using the commands in the [input manifest](../samples/independent-comprehension/README.md). Inspect ordinary warnings and the expanded summary separately.
+
+## Must the author answer a deferred question here?
+
+**Accept #212 as a narrow correction.** The real lunar recording lost the unnecessary line-8 warning and kept its open curiosity on initial `b77bc97`, revised `b04d856`, and combined main `dd8a964`. Neither altered lunar input lost an ordinary warning. Combined main also retained #219's correction to the delayed lunar self-gap.
+
+| Supplied EN/RU questions | Integrated ordinary warning and author decision |
+|---|---|
+| D1, workshop promised next chapter | Both quiet. Keep the signpost. Both initial candidate outputs had unnecessarily demanded a local answer. |
+| D2, future workshop and current scanner question at one anchor | For each language the workshop-only projection was quiet and scanner-only projection warned at 9. The two-question history retained both. State the scanner orientation now. |
+| D3/D4, promise within this exercise or unrelated future subject | All four warned at 9. Deliver the local promise or explain the orientation. |
+| D5, the deferred subject is also needed now | Both warned. The reader must orient the sample before taking today's reading. |
+| Fresh D6/D7, glaze paraphrase and negated promise | Both synonymous colour queries still warned despite the appendix signpost. Adding a colour explanation interrupts the current recording task. Both negated promises retained warnings: the reader needs the certification mark to choose today's specimen. |
+
+The eight original workshop items became regression controls after the initial review. D5 is a separate public stress test. The four ceramics transfers were frozen before running the revision. The residual transfer error was an unnecessary request for detail in 2/2 deferred paraphrases. No necessary current answer was suppressed on the tested projections or the held-out controls. All fourteen full-input candidate results matched combined main on ordinary output and expanded history.

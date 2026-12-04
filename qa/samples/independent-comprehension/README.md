@@ -8,3 +8,15 @@ BRAINLINT_OFFLINE=1 brainlint check "$d/K1.txt" --lang en --backend replay --fix
 ```
 
 Use English for K1, K3 and K6, and Russian for K2, K4 and K5.
+
+The deferral folder holds supplied question-opening observations at the final sentence of a five-sentence section. D1–D4 were frozen blind. D5 is a separate public transfer control. Use the language in the filename and the corresponding JSON recording. D2 places two questions at one anchor. To check one question's eligibility for QUD002 independently, project that row to each question in turn. For example:
+
+```sh
+d=qa/samples/independent-comprehension/deferral
+for index in 0 1; do
+  jq --argjson i "$index" '.extractions[-1].extraction.questions_opened |= [.[$i]]' "$d/en-D2.json" > "/tmp/brainlint-en-D2-$index.json"
+  BRAINLINT_OFFLINE=1 brainlint check "$d/en-D2.txt" --lang en --backend replay --fixtures "/tmp/brainlint-en-D2-$index.json"
+done
+```
+
+Index 0 is the workshop question. Index 1 is the scanner question. Compare both projections with the original two-question outcome and its expanded history.

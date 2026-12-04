@@ -1,0 +1,55 @@
+{
+  "extractions": [
+    {
+      "text": "Open the specimen drawer.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Open the specimen drawer."
+        ]
+      }
+    },
+    {
+      "text": "Each mount has a numbered tab.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Each mount has a numbered tab."
+        ]
+      }
+    },
+    {
+      "text": "Choose the mount for this exercise.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Choose the mount for this exercise."
+        ]
+      }
+    },
+    {
+      "text": "Set it on the table.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "Set it on the table."
+        ]
+      }
+    },
+    {
+      "text": "A later chapter shows which edge faces the scanner, but you must choose that edge before taking this reading.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "A later chapter shows which edge faces the scanner, but you must choose that edge before taking this reading."
+        ],
+        "questions_opened": [
+          {
+            "id": "s5.q1",
+            "text": "Which edge should face the scanner?"
+          }
+        ]
+      }
+    }
+  ]
+}
