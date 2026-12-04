@@ -12,7 +12,7 @@ import yaml
 
 from brainlint.rules.decider import RuleDecider
 from scripts.compare_deciders import FIXTURES, GOLDEN, ROOT, cases, replay
-from scripts.probe_openai import cost, post
+from scripts.probe_openai import post
 
 OUT = ROOT / "docs/research/decider-comparison"
 RECORDS = OUT / "decisions.jsonl.gz"
@@ -87,7 +87,19 @@ def read_records(expanded=False):
             yield from map(json.loads, stream)
 
 
+def decision_cost(usage):
+    details = usage["input_tokens_details"]
+    cached = details["cached_tokens"]
+    written = details["cache_write_tokens"]
+    if (details.get("cache_write_tokens_details") or {}).get("ttl_12h_tokens"):
+        raise ValueError("Unexpected long cache lifetime")
+    regular = usage["input_tokens"] - cached - written
+    return (regular * 0.10 + cached * 0.01 + written * 0.125) / 1e6
+
+
 def record(expanded):
+    if os.environ.get("BRAINLINT_OFFLINE") == "1":
+        raise RuntimeError("Live recording disabled by BRAINLINT_OFFLINE=1")
     key = os.environ["OPENAI_API_KEY"]
     jobs = [job for case in all_cases(expanded) for job in requests(case, expanded)]
     done = {tuple(row["key"]) for row in read_records(expanded)}
@@ -95,12 +107,10 @@ def record(expanded):
         ((*idx, rep), body) for rep in (1, 2) for idx, body in jobs if (*idx, rep) not in done
     ]
     # Conservative reservation: one token per serialized byte plus framing, at the
-    # cache-write price. Reserve one cent for the six Responses extraction calls.
+    # cache-write price. Reserve two cents for extractions and the external goal check.
     reserve = sum((len(json.dumps(body).encode()) + 1024) * 0.125e-6 for _, body in pending)
     spent = sum(
-        cost("decisions", r["response"]["usage"])
-        for mode in (False, True)
-        for r in read_records(mode)
+        decision_cost(r["response"]["usage"]) for mode in (False, True) for r in read_records(mode)
     )
     if 0.02 + spent + reserve > 2:
         raise ValueError(f"Budget preflight failed: {reserve=:.4f}, {spent=:.4f}")

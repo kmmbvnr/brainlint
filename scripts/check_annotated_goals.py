@@ -13,6 +13,8 @@ CORPUS = ROOT / "corpus/ai-docs"
 
 
 def main():
+    if os.environ.get("BRAINLINT_OFFLINE") == "1":
+        raise RuntimeError("Live recording disabled by BRAINLINT_OFFLINE=1")
     personas = yaml.safe_load((CORPUS / "personas.yaml").read_text())
     path = OUT / "annotated-goals.jsonl"
     done = set()

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 from brainlint.rules.decider import PRIORITY, RuleDecider
 from scripts.compare_deciders import FIXTURES, replay, soft_denominators, split
-from scripts.record_decisions import OUT, all_cases, read_records
+from scripts.record_decisions import OUT, all_cases, decision_cost, read_records
 from tests.golden_runner import score
 
 PERSONAS = ("novice", "target", "expert")
@@ -185,12 +185,7 @@ def main(expanded):
                     totals["calls"] += 1
                     totals["ms"] += record["ms"]
                     usage = record["response"]["usage"]
-                    details = usage["input_tokens_details"]
-                    tokens = usage["input_tokens"]
-                    cached, writes = details["cached_tokens"], details["cache_write_tokens"]
-                    totals["usd"] += (
-                        (tokens - cached - writes) * 0.1 + cached * 0.01 + writes * 0.125
-                    ) / 1e6
+                    totals["usd"] += decision_cost(usage)
                 traffic[(*group, rep)]["sentences"] += len(analysis.sentences)
     write_csv(
         prefix + "scores.csv",
