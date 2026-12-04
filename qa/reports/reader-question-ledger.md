@@ -4,7 +4,7 @@ QA #144 used the built-in target reader on three private owner articles. Normal 
 
 ## Functional verdict
 
-Both #133 and #120 passed on #141 at 8b0fa15. For each owner article I ran `brainlint check ARTICLE --format json` and `brainlint check ARTICLE --reader-summary` with BRAINLINT_OFFLINE=1. The three JSON runs made zero model calls.
+Both #133 and #120 passed on #141 at 8b0fa15 and integrated main at 87a4b3b. I reran every listed control on main. All three complete owner JSON reports matched the candidate, including source locations and question history. For each owner article I ran `brainlint check ARTICLE --format json` and `brainlint check ARTICLE --reader-summary` with BRAINLINT_OFFLINE=1. The three JSON runs made zero model calls.
 
 | Article or control | Expected and observed |
 |---|---|
