@@ -21,6 +21,7 @@ from brainlint.config import BACKENDS, ConfigError, load_config
 from brainlint.init import CONFIG_NAME, initialize
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
+from brainlint.passage import format_passage_review, passage_review
 from brainlint.report import format_explain, format_json, format_reader_summary, format_text
 from brainlint.rules import REGISTRY
 from brainlint.sources import STDIN, STDIN_NAME, SourceError, expand_paths, read_source
@@ -75,6 +76,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--reader-summary",
         action="store_true",
         help="show the final reader model; add --explain for all evidence and source quotations",
+    )
+    check.add_argument(
+        "--passage-review",
+        action="store_true",
+        help="review passage placement using existing off-goal signals (experimental)",
     )
     return parser
 
@@ -134,8 +140,13 @@ def run_check(args: argparse.Namespace) -> int:
             config=config,
             goal_responses=goal_responses,
         )
+    if args.passage_review:
+        for result in results:
+            result.summary["passage_review"] = passage_review(result)
     if args.format == "json":
         sys.stdout.write(format_json(results))
+    elif args.passage_review:
+        sys.stdout.write(format_passage_review(results))
     elif args.reader_summary:
         sys.stdout.write(format_reader_summary(results, detailed=args.explain))
     elif args.explain:

@@ -1,0 +1,70 @@
+import json
+
+import pytest
+
+from brainlint import cli
+
+
+@pytest.mark.parametrize(
+    ("lang", "task", "aside", "resume", "later"),
+    [
+        (
+            "en",
+            "Read the pressure gauge.",
+            "For calibration, adjust the silver dial.",
+            "Record the gauge reading.",
+            "The silver dial sets the baseline.",
+        ),
+        (
+            "ru",
+            "Снимите показание датчика.",
+            "Для ремонта, осмотрите пружину.",
+            "Запишите показание датчика.",
+            "Пружина задаёт исходное положение.",
+        ),
+    ],
+)
+def test_retrospective_evidence_uses_later_detail(
+    tmp_path, capsys, lang, task, aside, resume, later
+):
+    article = tmp_path / "guide.txt"
+    article.write_text("\n\n".join([task, aside, resume, later]))
+    fixture = tmp_path / "guide.json"
+    fixture.write_text(
+        json.dumps(
+            {
+                "extractions": [
+                    {"text": text, "extraction": {"role": role}}
+                    for text, role in [
+                        (task, "instruction"),
+                        (aside, "claim"),
+                        (resume, "instruction"),
+                        (later, "claim"),
+                    ]
+                ],
+                "signals": [{"text": aside, "persona_id": "target", "rule_id": "RED002"}],
+            }
+        )
+    )
+    args = [
+        "check",
+        str(article),
+        "--backend",
+        "replay",
+        "--fixtures",
+        str(fixture),
+        "--lang",
+        lang,
+    ]
+    cli.main([*args, "--format", "json"])
+    original = json.loads(capsys.readouterr().out)["texts"][0]["summary"]
+    cli.main([*args, "--passage-review", "--format", "json"])
+    expanded = json.loads(capsys.readouterr().out)["texts"][0]["summary"]
+    (item,) = expanded.pop("passage_review")
+    assert expanded == original
+    assert item["action"] == "keep"
+    assert [item[k]["line"] for k in ("before", "thought", "return", "later_use")] == [1, 3, 5, 7]
+    assert item["thought"]["text"] == aside
+    cli.main([*args, "--passage-review"])
+    rendered = capsys.readouterr().out
+    assert ("Дальнейшее применение" if lang == "ru" else "Later use") in rendered
