@@ -1,0 +1,92 @@
+{
+  "format": "brainlint-replay/2",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Brainlint helps you find the sentence where a reader may lose the thread of a tutorial.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "Brainlint",
+            "named": true
+          },
+          {
+            "concept": "new:tutorial",
+            "surface": "a tutorial",
+            "named": true
+          },
+          {
+            "concept": "new:reader",
+            "surface": "a reader",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Brainlint helps you find the sentence where a reader may lose the thread of a tutorial."
+        ]
+      }
+    },
+    {
+      "text": "It reads English or Russian one sentence at a time and tracks what the text has explained so far.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:sentence_by_sentence_processing",
+            "surface": "one sentence at a time",
+            "named": false
+          },
+          {
+            "concept": "new:explained_content_tracking",
+            "surface": "tracks what the text has explained so far",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "new:english_language",
+            "surface": "English",
+            "named": true
+          },
+          {
+            "concept": "new:russian_language",
+            "surface": "Russian",
+            "named": true
+          },
+          {
+            "concept": "new:tutorial",
+            "surface": "the text",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Brainlint reads English or Russian one sentence at a time.",
+          "Brainlint tracks what the text has explained so far."
+        ]
+      }
+    }
+  ]
+}

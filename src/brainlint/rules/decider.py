@@ -17,6 +17,39 @@ _CALENDAR_PERIOD = re.compile(
 )
 
 
+_PURPOSE = re.compile(
+    r"^([\w -]+?)\s+(?:helps?|lets?|allows?|enables?|помогает|позволяет)\s+(.+)", re.I
+)
+
+
+def _purpose_link(previous, sentence, extraction):
+    """For an explicit purpose, require the same acting subject and a shared task reference."""
+    if previous is None or extraction.role != Role.MECHANISM:
+        return None
+    prior, facts = previous
+    if facts.role not in (Role.CLAIM, Role.MOTIVATION):
+        return None
+    purpose = _PURPOSE.match(prior.text)
+    if not purpose:
+        return None
+    subject, task = purpose.groups()
+    refs = [*facts.introduced, *facts.used]
+    actors = {r.concept for r in refs if r.span and match_key(r.surface) == match_key(subject)}
+    targets = {
+        r.concept
+        for r in refs
+        if r.span
+        and r.concept not in actors
+        and re.search(r"(?<!\w)" + re.escape(r.surface) + r"(?!\w)", task, re.I)
+    }
+    return any(
+        r.concept in actors
+        and r.span
+        and re.match(re.escape(r.surface) + r"(?!\w)", sentence.text, re.I)
+        for r in extraction.used
+    ) and any(r.span and r.concept in targets for r in extraction.used)
+
+
 def _points_back(text, surface):
     if not surface:
         return False
@@ -49,11 +82,13 @@ class RuleDecider:
             if config.rule(rid).enabled and config.rule(rid).params["method"] == "decisions"
         }
         self.scores = {}
+        self.purpose_link = None
         self.vocabulary = config.require_personas().concepts
         self.terms = TermEvidence(config.require_personas().vocabulary())
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
 
-    def prepare_predicates(self, sentence, extraction, personas, states):
+    def prepare_predicates(self, sentence, extraction, personas, states, previous=None):
+        self.purpose_link = _purpose_link(previous, sentence, extraction)
         self.scores = {}
         if not self.semantic or self.goal is None:
             return
@@ -180,7 +215,11 @@ class RuleDecider:
             extraction.role == Role.MECHANISM
             and any(state.level(c) < 2 for c in introduced)
             and not linked
-            and state.previous_role != Role.MOTIVATION
+            and not (
+                self.purpose_link
+                if self.purpose_link is not None
+                else state.previous_role == Role.MOTIVATION
+            )
         )
         if unmotivated and not state.unmotivated_run:
             evidence["QUD001"] = anchor
