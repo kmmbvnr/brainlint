@@ -223,3 +223,106 @@ def test_russian_illustrative_notes_and_severity(capsys, examples):
         "[предупреждение] Для читателей novice и target термин появляется без объяснения: "
         "«Разрешение коллизий» в тексте не объяснялось."
     ) in out
+
+
+def test_record_only_completed_inputs_and_replay_context(capsys, tmp_path):
+    shared = "Inspect the mark."
+    missing = "Copy the tag onto a fresh sheet."
+    fixture = tmp_path / "contexts.json"
+    rows = []
+    paths = []
+    for name, context in (("a", "envelope"), ("b", "packet"), ("c", "folder")):
+        path = str(tmp_path / f"{name}.md")
+        paths.append(path)
+        intro = f"Open the {context}."
+        text = f"{intro} {shared}"
+        if name == "b":
+            text += f" {missing}"
+        Path(path).write_text(text)
+        for sentence, claim in ((intro, intro), (shared, f"The mark is on the {context}.")):
+            rows.append({"source": path, "text": sentence, "extraction": {"claims": [claim]}})
+    fixture.write_text(json.dumps({"extractions": rows}))
+
+    def record(inputs, recordings, output):
+        return run(
+            capsys,
+            *inputs,
+            "--backend",
+            "replay",
+            "--fixtures",
+            str(recordings),
+            "--format",
+            "json",
+            "--record",
+            str(output),
+        )
+
+    saved = tmp_path / "saved.json"
+    code, out, err = record(paths, fixture, saved)
+    assert code == 2 and paths[1] in err and "s3" in err
+    assert [t["path"] for t in json.loads(out)["texts"]] == paths[::2]
+    data = json.loads(saved.read_text())
+    assert data["source"] == ", ".join(paths[::2])
+    expected = [
+        (row["source"], row["extraction"]["claims"]) for row in rows if row["source"] != paths[1]
+    ]
+    assert [(r["source"], r["extraction"]["claims"]) for r in data["extractions"]] == expected
+
+    # Replay both surviving contexts, even in reverse input order.
+    copied = tmp_path / "copied.json"
+    code, _, err = record(paths[::-2], saved, copied)
+    assert code == 0 and not err
+    assert [
+        (r["source"], r["extraction"]["claims"])
+        for r in json.loads(copied.read_text())["extractions"]
+    ] == expected[2:] + expected[:2]
+
+    empty = tmp_path / "empty.json"
+    code, out, err = record([paths[1]], fixture, empty)
+    assert code == 2 and paths[1] in err and "s3" in err
+    assert json.loads(out)["texts"] == []
+    data = json.loads(empty.read_text())
+    assert (data["source"], data["extractions"], data["goal_responses"]) == ("", [], {})
+
+
+def test_batch_recording_replays_equivalent_paths(capsys, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    paths = ["left/guide.md", "right/guide.md"]
+    text = "Inspect the mark."
+    rows = []
+    for path in paths:
+        source = Path(path)
+        source.parent.mkdir()
+        source.write_text(text)
+        rows.append({"source": path, "text": text, "extraction": {"claims": [path]}})
+    fixture = tmp_path / "input.json"
+    fixture.write_text(json.dumps({"extractions": rows}))
+    batch = tmp_path / "batch.json"
+
+    def replay(inputs, fixture, output):
+        code, _, err = run(
+            capsys,
+            *inputs,
+            "--backend",
+            "replay",
+            "--fixtures",
+            str(fixture),
+            "--record",
+            str(output),
+        )
+        assert (code, err) == (0, "")
+
+    replay(paths, fixture, batch)
+    for path in paths:
+        source = tmp_path / path
+        for cwd, spelling in [
+            (tmp_path, path),
+            (tmp_path, str(source)),
+            (source.parent, "guide.md"),
+        ]:
+            monkeypatch.chdir(cwd)
+            output = tmp_path / "single.json"
+            replay([spelling], batch, output)
+            (row,) = json.loads(output.read_text())["extractions"]
+            assert row["extraction"]["claims"] == [path]
+            assert "source" not in row

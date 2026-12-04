@@ -29,6 +29,7 @@ from brainlint.models import (
     Signal,
 )
 from brainlint.rules.decider import RuleDecider
+from brainlint.sources import STDIN_NAME
 
 if TYPE_CHECKING:
     from brainlint.config import Config
@@ -99,6 +100,7 @@ class ReplayMiss(BackendError):
 class RecordedExtraction(BaseModel):
     model_config = ConfigDict(extra="forbid")
     text: str
+    source: str | None = None
     extraction: Extraction
     prompt_version: str | None = None
     raw: dict | None = None
@@ -149,6 +151,11 @@ class ReplayFixture(BaseModel):
         return merged
 
 
+def recording_source(path: str) -> str:
+    """A batch input's identity, independent of the replay working directory."""
+    return path if path == STDIN_NAME else str(Path(path).resolve())
+
+
 def _key(text: str) -> str:
     return " ".join(text.split())
 
@@ -156,10 +163,15 @@ def _key(text: str) -> str:
 class ReplayExtractor:
     """Repeated identical sentences take the recorded responses in order; the last repeats."""
 
-    def __init__(self, fixture: ReplayFixture) -> None:
+    def __init__(self, fixture: ReplayFixture, source: str | None = None) -> None:
         self._items: dict[str, list[Extraction]] = defaultdict(list)
         self._used: dict[str, int] = defaultdict(int)
+        accepted = {None, source}
+        if source is not None:
+            accepted.add(recording_source(source))
         for item in fixture.extractions:
+            if source is not None and item.source not in accepted:
+                continue
             self._items[_key(item.text)].append(item.extraction)
 
     def extract(self, sentence: Sentence, context: ExtractionContext) -> Extraction:
@@ -250,7 +262,7 @@ def build_decider(config: Config) -> Decider:
     return RuleDecider(config)
 
 
-def build_backends(config: Config) -> tuple[Extractor, Decider]:
+def build_backends(config: Config, *, source: str | None = None) -> tuple[Extractor, Decider]:
     """The extractor and decider selected by ``llm.backend``."""
     from brainlint.goals import DecisionsBackend
 
@@ -272,8 +284,8 @@ def build_backends(config: Config) -> tuple[Extractor, Decider]:
         fixture = ReplayFixture.load_all(fixtures)
         if enabled:
             goal = DecisionsBackend(pricing, recordings=fixture.goal_responses)
-            return ReplayExtractor(fixture), RuleDecider(config, goal)
-        return ReplayExtractor(fixture), (
+            return ReplayExtractor(fixture, source), RuleDecider(config, goal)
+        return ReplayExtractor(fixture, source), (
             ReplayDecider(fixture) if fixture.signals else RuleDecider(config)
         )
     raise BackendError(f"unknown backend {config.backend!r}")

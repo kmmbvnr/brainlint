@@ -15,6 +15,7 @@ from brainlint.backends import (
     RecordedExtraction,
     Recorder,
     build_backends,
+    recording_source,
     save_recording,
 )
 from brainlint.config import BACKENDS, ConfigError, load_config
@@ -119,16 +120,24 @@ def run_check(args: argparse.Namespace) -> int:
     had_error = False
     for path in paths:
         try:
-            extractor, decider = build_backends(config)
+            source = read_source(path, args.stdin_format)
+            extractor, decider = build_backends(config, source=source.path)
             if args.record:
-                extractor = Recorder(extractor, records)
-            results.append(lint(read_source(path, args.stdin_format), config, extractor, decider))
+                file_records = []
+                extractor = Recorder(extractor, file_records)
+            result = lint(source, config, extractor, decider)
             if args.passage_review:
-                result = results[-1]
                 result.summary["passage_review"] = passage_review(result)
                 result.summary["passage_review_status"] = review_status(result, config, decider)
-            if args.record and getattr(decider, "goal", None) is not None:
-                goal_responses.update(decider.goal.responses)
+            results.append(result)
+            if args.record:
+                if len(paths) > 1:
+                    identity = recording_source(source.path)
+                    for row in file_records:
+                        row.source = identity
+                records.extend(file_records)
+                if getattr(decider, "goal", None) is not None:
+                    goal_responses.update(decider.goal.responses)
         except SourceError as exc:
             _error(str(exc))
             had_error = True
