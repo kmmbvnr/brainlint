@@ -1,6 +1,6 @@
 # Trying passage edits before a writer acts on them
 
-**Release verdict.** Allow the revised opt-in prototype and keep the default unchanged. At d871e72, four of 16 reader/passage decisions proposed a cut. All four removed an irrelevant historical tangent. The other 12 kept the passage, including the novice’s sleeve-opening convention. There were zero harmful cuts and zero missed tangents among the four supplied tangent candidates. The production selector’s recall on these unseen texts remains unmeasured.
+**Release verdict.** Allow the revised opt-in prototype and keep the default unchanged. On reviewed d871e72 and integrated 4b1ddca6, four of 16 reader/passage decisions proposed a cut. All four removed an irrelevant historical tangent. The other 12 kept the passage, including the novice’s sleeve-opening convention. There were zero harmful cuts and zero missed tangents among the four supplied tangent candidates. The production selector’s recall on these unseen texts remains unmeasured.
 
 At first candidate 796933e the view located both genuine tangents, but one proposed deletion removed a first-time reader’s only explanation of the next action. I returned the candidate for rework. This trial measures editorial choices after a candidate reaches passage review. The eight new passages use supplied extraction roles and RED002 signals. They do not measure the production selector's recall.
 
@@ -22,7 +22,7 @@ Every emitted thought and return sliced to the frozen source span, and every sup
 
 ## Retests and separate transfer control
 
-At b49bfc8 both readers kept the notch detail, with its later use at line 7. The frozen set passed, but the PM’s additional crescent wording still drew two cuts. At d871e72 I repeated all frozen checks and separately changed line 5 to “A crescent marks the open edge of the sleeve.” and line 7 to “Slide the print in at the crescent.” Both readers got keep and the correct line-7 later use, even without a shared introduced concept ID. Retaining the convention lets the novice identify the opening. This extra case is outside the 16 frozen reader judgments.
+At b49bfc8 both readers kept the notch detail, with its later use at line 7. The frozen set passed, but the PM’s additional crescent wording still drew two cuts. At d871e72 I repeated all frozen checks and separately changed line 5 to “A crescent marks the open edge of the sleeve.” and line 7 to “Slide the print in at the crescent.” Both readers got keep and the correct line-7 later use, even without a shared introduced concept ID. Retaining the convention lets the novice identify the opening. This extra case is outside the 16 frozen reader judgments. On integrated main I repeated the complete matrix, both crescent readers, lamp, clear, scale and both Seedkit modes. All reproduced the reviewed verdicts.
 
 The revised view identified the default Seedkit run as disabled, and the configured recorded clear example as evaluated. Missing decision evidence on the enabled private article produced an error before scoring. Normal and opt-in JSON on each successful replay differed only in the retrospective fields.
 
