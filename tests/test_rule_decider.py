@@ -112,3 +112,25 @@ def test_window_alternative_and_strictness():
     counts, details = score(case, result)
     assert counts == {"LOD001": {"hit": 1}, "RED001": {"soft": 1}}
     assert len(details) == 1
+
+
+def test_first_location_requires_the_reported_event_and_its_owner():
+    actor = {"concept": "new:monitor", "surface": "The monitor"}
+    goal = "The monitor helps us locate where a relay first overheats."
+    mechanism = {"concept": "new:record", "surface": "incident log"}
+    for result, expected in (
+        ("first overheating relay", False),
+        ("first overheating fuse", True),
+        ("first failing relay", True),
+    ):
+        analysis = evaluate(
+            [
+                (goal, {"role": "claim", "used": [actor]}),
+                (
+                    f"The monitor reports the {result} in an incident log.",
+                    {"role": "mechanism", "used": [actor], "introduced": [mechanism]},
+                ),
+            ]
+        ).analysis
+        signals = analysis.steps[-1].personas[0].decision.candidates
+        assert any(s.rule_id == "QUD001" for s in signals) == expected

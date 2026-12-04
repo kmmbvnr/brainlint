@@ -58,6 +58,39 @@ def _comparison(goal, operation):
     return False
 
 
+def _first_event_location(goal, operation):
+    """Match a requested first occurrence to a reported component exhibiting that event."""
+    location = re.fullmatch(r"(?:(?:the (?:point|place) )?where|(?:место,? )?где) (.+)", goal)
+    if not location or not re.search(r"\b(?:first|впервые)\b", location[1]):
+        return False
+    result = re.search(
+        r"\b(?:prints?|reports?|marks?|lists?|shows?|печатает|отмечает|показывает|выводит)\b"
+        r"[^.!?;]*?\b(?:first|перв(?:ого|ый|ую|ой)) (\w+) (\w+)",
+        operation,
+    )
+    if not result:
+        return False
+    event, component = result.groups()
+    # Compare the event and its bearer independently. A paraphrase of the event
+    # never licenses changing the component that experienced it.
+    event_root = re.sub(r"(?:ing|ed|ющ(?:его|ий|ую|ей)|вш(?:его|ий|ую|ей))$", "", event)
+    same_event = len(event_root) >= 4 and re.search(
+        rf"\b{re.escape(event_root)}(?:s|es|ed|ing|ет|ют|ит|ят)?\b", location[1]
+    )
+    same_component = match_key(component) in _words(location[1])
+    # Leak is also expressed as a boundary letting fluid through. The visible
+    # leak site can be the joint or seam at which the seal fails.
+    if re.fullmatch(r"leak(?:ing|y)|(?:про)?текающ\w*", event):
+        same_event = same_event or re.search(
+            r"\b(?:lets? (?:water|fluid|liquid|air) (?:through|out)|"
+            r"пропускает (?:воду|жидкость|воздух))\b",
+            location[1],
+        )
+        if re.fullmatch(r"joint|seam|стык\w*|шов|шва", component):
+            same_component = same_component or re.search(r"\b(?:seal|уплотнени\w*)\b", location[1])
+    return bool(same_event and same_component)
+
+
 def serves_purpose(previous, sentence, extraction):
     if previous is None or extraction.role != Role.MECHANISM:
         return False
@@ -74,6 +107,8 @@ def serves_purpose(previous, sentence, extraction):
         return False
     goal = prior.text[target.end() :].casefold().rstrip(".!?")
     operation = sentence.text.casefold()
+    if _first_event_location(goal, operation):
+        return True
     comparison = _comparison(goal, operation)
     if comparison is True:
         return True
