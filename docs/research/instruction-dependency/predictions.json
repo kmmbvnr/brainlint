@@ -1,0 +1,1231 @@
+{
+  "P01": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        61
+      ],
+      "text": "Load the blank dividers into the carousel.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        63,
+        120
+      ],
+      "text": "How can you tell when the carousel has finished indexing?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        122,
+        174
+      ],
+      "text": "Once indexing has finished, insert the first record.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Once indexing has finished, insert the first record.",
+          "start": 122,
+          "end": 174,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Indexing has finished before the first record is inserted.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "The passage does not specify how to tell that indexing has finished; supply an observable criterion for when indexing is complete before instructing the reader to insert the first record.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ],
+  "P02": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        61
+      ],
+      "text": "Load the blank dividers into the carousel.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        63,
+        120
+      ],
+      "text": "How can you tell when the carousel has finished indexing?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        122,
+        168
+      ],
+      "text": "Write the collection name on the empty sleeve.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ],
+  "P03": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        61
+      ],
+      "text": "Load the blank dividers into the carousel.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        63,
+        120
+      ],
+      "text": "How can you tell when the carousel has finished indexing?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        122,
+        166
+      ],
+      "text": "The blue lamp comes on when the lid is shut.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s4",
+      "span": [
+        168,
+        220
+      ],
+      "text": "Once indexing has finished, insert the first record.",
+      "A": [],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s4",
+        "observation": "The passage does not say how to observe that indexing has finished; the blue lamp indicates only that the lid is shut.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ],
+  "P04": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        61
+      ],
+      "text": "Load the blank dividers into the carousel.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        63,
+        120
+      ],
+      "text": "How can you tell when the carousel has finished indexing?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        122,
+        174
+      ],
+      "text": "Once indexing has finished, insert the first record.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Once indexing has finished, insert the first record.",
+          "start": 122,
+          "end": 174,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Indexing has finished before the first record is inserted.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ],
+  "P05": [
+    {
+      "sentence": "s1",
+      "span": [
+        22,
+        55
+      ],
+      "text": "Положите пробную обложку на стол.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        57,
+        95
+      ],
+      "text": "Как узнать, что клей на корешке высох?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        97,
+        150
+      ],
+      "text": "Зелёная точка на зажиме показывает, что он защёлкнут.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Зелёная точка на зажиме показывает, что он защёлкнут.",
+          "start": 97,
+          "end": 150,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Зажим защёлкнут.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s4",
+      "span": [
+        152,
+        197
+      ],
+      "text": "Когда клей высохнет, снимите зажим с корешка.",
+      "A": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "Когда клей высохнет, снимите зажим с корешка.",
+          "start": 152,
+          "end": 197,
+          "line": 9,
+          "kind": "gap",
+          "premise": "Сухой клей позволяет снять зажим с корешка.",
+          "prior_level": 0,
+          "earlier": "s2",
+          "text": "Сухой клей позволяет снять зажим с корешка.",
+          "given": [
+            "Когда клей высохнет, снимите зажим с корешка."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s4",
+        "observation": "В тексте не указано, по какому наблюдаемому признаку определить, что клей на корешке высох.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «зажим» опирается на пропущенный шаг: Сухой клей позволяет снять зажим с корешка. Поясните связь с выводом.",
+          "path": "P05",
+          "start": 152,
+          "end": 197,
+          "line": 9,
+          "column": 1,
+          "end_line": 9,
+          "end_column": 46,
+          "metrics": {
+            "sentence": "s4",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s4",
+                  "section": 1,
+                  "source": "Когда клей высохнет, снимите зажим с корешка.",
+                  "start": 152,
+                  "end": 197,
+                  "line": 9,
+                  "kind": "gap",
+                  "premise": "Сухой клей позволяет снять зажим с корешка.",
+                  "prior_level": 0,
+                  "earlier": "s2",
+                  "text": "Сухой клей позволяет снять зажим с корешка.",
+                  "given": [
+                    "Когда клей высохнет, снимите зажим с корешка."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "зажим",
+                  "detail": "Сухой клей позволяет снять зажим с корешка",
+                  "related": [],
+                  "object_id": "new:trial_cover"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "P06": [
+    {
+      "sentence": "s1",
+      "span": [
+        22,
+        55
+      ],
+      "text": "Положите пробную обложку на стол.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        57,
+        95
+      ],
+      "text": "Как узнать, что клей на корешке высох?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        97,
+        178
+      ],
+      "text": "На этом клее синяя полоса у корешка становится бесцветной только после высыхания.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "На этом клее синяя полоса у корешка становится бесцветной только после высыхания.",
+          "start": 97,
+          "end": 178,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Синяя полоса у корешка становится бесцветной только после высыхания клея.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s4",
+      "span": [
+        180,
+        225
+      ],
+      "text": "Когда клей высохнет, снимите зажим с корешка.",
+      "A": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "Когда клей высохнет, снимите зажим с корешка.",
+          "start": 180,
+          "end": 225,
+          "line": 9,
+          "kind": "gap",
+          "premise": "Высыхание клея служит сигналом снять зажим с корешка.",
+          "prior_level": 0,
+          "earlier": "s3",
+          "text": "Высыхание клея служит сигналом снять зажим с корешка.",
+          "given": [
+            "Когда клей высохнет, снимите зажим с корешка."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s4",
+        "observation": "Чтобы выполнить указание, нужно знать, по какому признаку определить, что клей высох; в тексте указано, что синяя полоса у корешка становится бесцветной только после высыхания.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «клей» опирается на пропущенный шаг: Высыхание клея служит сигналом снять зажим с корешка. Поясните связь с выводом.",
+          "path": "P06",
+          "start": 180,
+          "end": 225,
+          "line": 9,
+          "column": 1,
+          "end_line": 9,
+          "end_column": 46,
+          "metrics": {
+            "sentence": "s4",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s4",
+                  "section": 1,
+                  "source": "Когда клей высохнет, снимите зажим с корешка.",
+                  "start": 180,
+                  "end": 225,
+                  "line": 9,
+                  "kind": "gap",
+                  "premise": "Высыхание клея служит сигналом снять зажим с корешка.",
+                  "prior_level": 0,
+                  "earlier": "s3",
+                  "text": "Высыхание клея служит сигналом снять зажим с корешка.",
+                  "given": [
+                    "Когда клей высохнет, снимите зажим с корешка."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "клей",
+                  "detail": "Высыхание клея служит сигналом снять зажим с корешка",
+                  "related": [],
+                  "object_id": "new:trial_cover"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "P07": [
+    {
+      "sentence": "s1",
+      "span": [
+        22,
+        55
+      ],
+      "text": "Положите пробную обложку на стол.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        57,
+        95
+      ],
+      "text": "Как узнать, что клей на корешке высох?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        97,
+        142
+      ],
+      "text": "Когда клей высохнет, снимите зажим с корешка.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Когда клей высохнет, снимите зажим с корешка.",
+          "start": 97,
+          "end": 142,
+          "line": 7,
+          "kind": "connection",
+          "premise": "клей на корешке высох",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ],
+  "P08": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        61
+      ],
+      "text": "Load the blank dividers into the carousel.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        63,
+        120
+      ],
+      "text": "How can you tell when the carousel has finished indexing?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        122,
+        174
+      ],
+      "text": "Once indexing has finished, insert the first record.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Once indexing has finished, insert the first record.",
+          "start": 122,
+          "end": 174,
+          "line": 7,
+          "kind": "connection",
+          "premise": "Indexing has finished before the first record is inserted.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "The passage does not specify how to tell that indexing has finished; supply an observable criterion for when indexing is complete before instructing the reader to insert the first record.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s4",
+      "span": [
+        176,
+        251
+      ],
+      "text": "A white square appears in the index window only when indexing has finished.",
+      "A": [],
+      "B": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "A white square appears in the index window only when indexing has finished.",
+        "repair_id": "s3"
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": [
+        {
+          "rule_id": "QUD001",
+          "severity": "warning",
+          "message": "For target readers, “A white square” explains a mechanism before its purpose. Open with the problem it solves.",
+          "path": "P08",
+          "start": 176,
+          "end": 251,
+          "line": 9,
+          "column": 1,
+          "end_line": 9,
+          "end_column": 76,
+          "metrics": {
+            "sentence": "s4",
+            "notes": {
+              "target": ""
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "A white square",
+                  "detail": "",
+                  "related": [],
+                  "concepts": [
+                    "new:index_window",
+                    "new:white_square"
+                  ]
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "P09": [
+    {
+      "sentence": "s1",
+      "span": [
+        22,
+        55
+      ],
+      "text": "Положите пробную обложку на стол.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        57,
+        95
+      ],
+      "text": "Как узнать, что клей на корешке высох?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        97,
+        143
+      ],
+      "text": "Запишите название книги на отдельной карточке.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ],
+  "P10": [
+    {
+      "sentence": "s1",
+      "span": [
+        22,
+        55
+      ],
+      "text": "Положите пробную обложку на стол.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        57,
+        95
+      ],
+      "text": "Как узнать, что клей на корешке высох?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        97,
+        142
+      ],
+      "text": "Когда клей высохнет, снимите зажим с корешка.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Когда клей высохнет, снимите зажим с корешка.",
+          "start": 97,
+          "end": 142,
+          "line": 7,
+          "kind": "connection",
+          "premise": "клей на корешке высох",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "В тексте не указан наблюдаемый признак, по которому читатель впервые работающий с этим клеем может определить, что клей на корешке высох.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s4",
+      "span": [
+        144,
+        225
+      ],
+      "text": "На этом клее синяя полоса у корешка становится бесцветной только после высыхания.",
+      "A": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "На этом клее синяя полоса у корешка становится бесцветной только после высыхания.",
+          "start": 144,
+          "end": 225,
+          "line": 9,
+          "kind": "connection",
+          "premise": "Бесцветность синей полосы означает, что клей высох.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "Клей на корешке высох, когда синяя полоса становится бесцветной.",
+        "repair_id": "s3"
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": [
+        {
+          "rule_id": "QUD001",
+          "severity": "warning",
+          "message": "Для читателей target фрагмент «синяя полоса» описывает механизм до объяснения цели. Начните с постановки задачи.",
+          "path": "P10",
+          "start": 144,
+          "end": 225,
+          "line": 9,
+          "column": 1,
+          "end_line": 9,
+          "end_column": 82,
+          "metrics": {
+            "sentence": "s4",
+            "notes": {
+              "target": ""
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "синяя полоса",
+                  "detail": "",
+                  "related": [],
+                  "concepts": [
+                    "new:blue_strip"
+                  ]
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "P11": [
+    {
+      "sentence": "s1",
+      "span": [
+        22,
+        55
+      ],
+      "text": "Положите пробную обложку на стол.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        57,
+        95
+      ],
+      "text": "Как узнать, что клей на корешке высох?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        97,
+        142
+      ],
+      "text": "Когда клей высохнет, снимите зажим с корешка.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Когда клей высохнет, снимите зажим с корешка.",
+          "start": 97,
+          "end": 142,
+          "line": 7,
+          "kind": "connection",
+          "premise": "клей на корешке высох",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "В тексте не указан наблюдаемый признак, по которому читатель впервые работающий с этим клеем может определить, что клей на корешке высох.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ],
+  "P12": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        61
+      ],
+      "text": "Load the blank dividers into the carousel.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        63,
+        120
+      ],
+      "text": "How can you tell when the carousel has finished indexing?",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "question_id": "",
+        "instruction_id": "",
+        "observation": "",
+        "repair_id": ""
+      },
+      "opened": [
+        "s2.q1"
+      ],
+      "closed": [],
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        122,
+        197
+      ],
+      "text": "A white square appears in the index window only when indexing has finished.",
+      "A": [],
+      "B": {
+        "kind": "gap",
+        "question_id": "s2",
+        "instruction_id": "s1",
+        "observation": "The passage does not say how to tell when indexing has finished, a condition the reader needs to observe to know when the loading step is complete.",
+        "repair_id": ""
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": [
+        {
+          "rule_id": "QUD001",
+          "severity": "warning",
+          "message": "For target readers, “A white square” explains a mechanism before its purpose. Open with the problem it solves.",
+          "path": "P12",
+          "start": 122,
+          "end": 197,
+          "line": 7,
+          "column": 1,
+          "end_line": 7,
+          "end_column": 76,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "A white square",
+                  "detail": "",
+                  "related": [],
+                  "concepts": [
+                    "new:index_window",
+                    "new:indexing",
+                    "new:white_square"
+                  ]
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sentence": "s4",
+      "span": [
+        199,
+        251
+      ],
+      "text": "Once indexing has finished, insert the first record.",
+      "A": [
+        {
+          "sentence": "s4",
+          "section": 1,
+          "source": "Once indexing has finished, insert the first record.",
+          "start": 199,
+          "end": 251,
+          "line": 9,
+          "kind": "connection",
+          "premise": "Indexing has finished before the first record is inserted.",
+          "prior_level": 1,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "repair",
+        "question_id": "s2",
+        "instruction_id": "s3",
+        "observation": "A white square appears in the index window only when indexing has finished.",
+        "repair_id": "s4"
+      },
+      "opened": [],
+      "closed": [],
+      "diagnostics": []
+    }
+  ]
+}

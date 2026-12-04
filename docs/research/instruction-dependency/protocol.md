@@ -1,0 +1,11 @@
+# Frozen procedural-dependency study
+
+The QA agent (Codex GPT-6) independently created these twelve fictional project passages, six English and six Russian, on 2026-12-04 under CC0-1.0. The task was to cover two procedures, a missing observation, unrelated and matching indications, early and late repairs, harmless questions and expert reader priors. QA retained its answer key. [Input and key hashes](https://github.com/kmmbvnr/brainlint/issues/162)
+
+The ordinary pipeline at d006768 receives the Markdown and the reader prior as its target stereotype. Preserve actual extraction openings/closures, diagnostics and reader gap/repair history. The normal extractor builds its own context and does not receive a free-text stereotype in its extraction prompt. The proposed extractor receives the explicit reader prior, heading, sentence prefix and its earlier gaps. At each step request one of gap, repair or abstain and the question, action, observable condition and repair anchors. Source IDs resolve to exact original Unicode half-open offsets. An invalid or absent anchor earns no credit. A late observation cannot erase an earlier gap. Each answer is scored at the prefix where it was emitted.
+
+Score correct first action span, both source anchors together, adequate missing observation, false alarms on clear cases and non-gap prefixes, abstentions and linked repairs separately. Withhold a production recommendation unless gains transfer across both procedures and priors. Report assessor and denominators. These two language/domain pairs cannot isolate language effects.
+
+Allow up to 84 calls across both arms on these frozen public inputs, reusing identical requests by hash. Model gpt-6-luna, reasoning none, maximum 1,100 output tokens per call, zero retries. Assuming 2,500 input and 300 output tokens per request, 84 calls cost about $0.0336. Reserve each request against the cumulative $0.05 ceiling before dispatch. Store response text and usage for offline replay. No owner articles or gold labels in requests.
+
+Tandon and colleagues annotate the state of an entity before and after a procedural step. Their formulation motivates anchoring dependencies at individual steps here. Knowing the physical state and knowing how a particular reader can recognize it are separate judgments. [Tandon et al., OpenPI](https://aclanthology.org/2020.emnlp-main.520/)
