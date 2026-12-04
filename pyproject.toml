@@ -35,8 +35,8 @@ build-backend = "hatchling.build"
 line-length = 100
 target-version = "py312"
 # QA's golden-case checker is a role-owned script, not package code (as Airlint excludes
-# docs/research).
-extend-exclude = ["tests/golden"]
+# docs/research). corpus/ holds texts kept verbatim (ruff would format their code blocks).
+extend-exclude = ["tests/golden", "corpus"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
