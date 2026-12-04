@@ -146,3 +146,4 @@ For current behaviour, follow the linked GitHub issues and any superseding decis
 | D4 | Providers | OpenAI for extraction (structured output). OpenAI Decisions API is the candidate for the decision layer, pending the research evaluation. | research, dev |
 | D5 | Keys and cost | The owner holds API keys. Tests run offline with recorded responses. Live calls only where an issue allows them, with a stated budget. | all |
 | D6 | Ground truth first | Thresholds are calibrated on QA reference cases and annotated real texts, not taken from the concept. Unsourced numbers are marked `assumption`. | research, qa |
+| D7 | Finding codes | `overload`, `missing_bridge`, `cold_reference`, `redundant`, `misconception_clash`, `unmotivated`; `ok` in golden files means no finding expected. Proposed by QA, shared by dev and QA. | #3, #4 |
