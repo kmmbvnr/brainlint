@@ -1,0 +1,148 @@
+# brainlint — concept brief
+
+Source: design conversation with Gemini (Deep Research, 2026-12-04), owner's original idea, PM review on 2026-12-04.
+
+## The idea
+
+A tutorial article works when each sentence is a small, understandable step on top of the
+reader's current mental model. Authors know their topic, so they cannot see the gaps: the
+"obvious" bridge they skipped, the third new term in one sentence, the paragraph that an
+experienced reader finds boring. An LLM asked "is this text clear?" has the same blind spot: it
+sees the whole article and knows the topic.
+
+**brainlint** is a prose linter for explanatory texts that *simulates readers*. It reads the
+article one sentence at a time, keeps an explicit knowledge state for 2–3 reader personas, and
+warns where a step is too large (overload, missing bridge, forgotten concept) or too small
+(redundant, filler, boring for an expert).
+
+Languages: **English and Russian** from the start. Keep language-specific parts (sentence
+splitting, prompts, examples) behind interfaces.
+
+## Scientific background (to verify, see "Prior work")
+
+- **Cognitive Load Theory** (Sweller; element interactivity): readers lose the thread when they
+  must hold too many new, not-yet-connected elements in working memory at once.
+- **Text comprehension as incremental model building**: Kintsch's Construction-Integration model
+  (long-term text graph + small active buffer), Gernsbacher's Structure Building Framework
+  (foundation / mapping / shifting), Discourse Representation Theory.
+- **Local cohesion**: Centering theory, Entity Grid (Barzilay & Lapata), Coh-Metrix
+  (McNamara, Graesser): argument overlap, given/new, connectives.
+- **The Goldilocks zone**: too predictable and too complex both lose the reader
+  (Kidd, Piantadosi & Aslin; Uniform Information Density, surprisal).
+- **Reverse cohesion / expertise reversal** (McNamara et al. 1996; Kalyuga): explicit bridges help
+  novices and bore experts.
+- **Rhetorical roles** (RST): an example, analogy or recap adds no new concepts but is not filler.
+- **Questions Under Discussion** (Roberts; Ko et al. DCQA): good explanations raise a question
+  before answering it.
+- **Reader modelling**: stereotypes (Rich), overlay model and Knowledge Space Theory,
+  misconceptions (Brown & Burton; Chi), mastery levels and chunking, ACT-R activation decay,
+  knowledge tracing.
+- **LLM-simulated learners leak knowledge** (GPTeach, Generative Students, Käser & Alexandron):
+  an LLM told "you are a beginner" still understands everything.
+
+## Architecture
+
+Per sentence `s_t`, three layers:
+
+1. **Extraction (one LLM call per sentence, shared by all personas).** The LLM sees only the text
+   read so far (as state, not the future) and the current sentence. It returns strict JSON:
+   concepts introduced, concepts referenced (canonical IDs), hidden prerequisites / missing
+   bridges, rhetorical role (definition, mechanism, example, analogy, recap, transition,
+   open_question, filler), questions opened and closed. It does **not** judge difficulty.
+2. **Decision layer (per persona, in parallel).** A fast classifier (candidate: OpenAI
+   Decisions API) and deterministic rules project the extraction onto each persona's state:
+   redundant, too complex / missing bridge, cold reference, misconception clash,
+   unmotivated answer, OK.
+3. **State update (code).** Add concepts and relations, raise mastery on use in examples, decay
+   activation of concepts not mentioned recently. LLM calls only on triggers (coreference,
+   misconception resolved, chunking at section boundaries).
+
+A window aggregator (3–5 sentences) turns raw signals into warnings, so that one breather after a
+dense paragraph or one dense sentence followed by an example does not fire.
+
+### Reader persona
+
+- **Stereotype**: one line of background ("confident Python developer, basic HTTP, no compilers").
+- **Overlay**: levels 0–3 (unknown / heard of / operational / automated chunk) on the 15–25 key
+  concepts of the article. Generated as a draft from the article plus the stereotype; the author
+  edits it.
+- **Misconceptions**: 2–4 statements the reader wrongly believes at the start.
+- **Pace**: load ceiling (new + cold + bridged elements per step) and informativeness floor.
+
+### Output for the author
+
+Per-sentence warnings with spans, and a divergence view across personas:
+
+| Novice / Target / Expert | Diagnosis | Fix |
+|---|---|---|
+| complex / complex / complex | Broken logic or hidden jump | Rewrite |
+| redundant / redundant / redundant | Filler | Cut |
+| complex / ok / ok | Lower bound lacks a prerequisite | Footnote, example or link |
+| ok / ok / redundant | Reverse cohesion, expert bored | Tighten or move to a collapsible note |
+
+## Known traps
+
+1. **The LLM's curse of knowledge.** Never ask the model "is this too hard?". It extracts; code scores.
+2. **Examples and rhythm.** Zero concept delta is filler only for `filler` / redundant paraphrase roles.
+3. **Forgetting.** A concept from paragraph 2 is cold in paragraph 40. Activation decays.
+4. **No difficulty without a reader.** Every judgement is relative to a persona's prior knowledge.
+5. **State drift.** Keep the state atomic and canonical (concept IDs, relations, open questions
+   tied to sentence IDs), never a free-text summary. Concept canonicalisation (synonyms,
+   "this mechanism" → `event_loop`) is the main engineering risk.
+6. **No ground truth yet.** Thresholds must be calibrated on texts where real readers or the author
+   marked where they lost the thread, not invented.
+
+## MVP
+
+In: CLI over `.md` / `.txt`, en + ru; personas in a YAML file; extraction via OpenAI structured
+output; decision layer (Decisions API if research confirms it fits, otherwise rules over the
+extraction); code-side state with decay; window aggregation; text and JSON reports with the
+divergence view. Tests run offline with recorded LLM responses.
+
+Later: NLI classifier, knowledge tracing / half-life regression, surprisal / UID from logprobs,
+automatic persona drafting beyond the basic overlay, editor integration.
+
+## Prior work to verify (research track)
+
+The list came from an LLM conversation. Several inline sources there looked unrelated to the
+claims, and the 2026 references are unverified. Treat every item as unverified until research
+opens the source.
+
+- Sweller, van Merriënboer & Paas (2019), Cognitive load theory: A retrospective, *Educ. Psych. Review*.
+- Chen, Kalyuga & Sweller (2019?), element interactivity and learning difficulty.
+- Noetel et al. (2022), Multimedia design for learning: overview of reviews with meta-meta-analysis, *RER*.
+- Skulmowski & Xu (2022), extraneous cognitive load in digital learning, *Educ. Psych. Review*.
+- Fiorella & Mayer (2021?), Learning as a generative activity; Mayer, Multimedia Learning (3rd ed.).
+- Kala & Ayas (2023); Triana-Vera & López-Vargas (2026); Lamacchia et al. (2026) — suspicious, verify.
+- Kintsch (1988, 1998), Construction-Integration; Gernsbacher (1990), Structure Building Framework.
+- Grosz, Joshi & Weinstein (1995), Centering; Barzilay & Lapata (2008), Entity Grid; Kamp & Reyle (1993), DRT.
+- Jaeger (2010) and Meister et al. (2021), Uniform Information Density; Hale (2001), Levy (2008), surprisal.
+- Kidd, Piantadosi & Aslin (2012), Goldilocks effect, *PLOS ONE*.
+- McNamara, Graesser et al. (2014), Coh-Metrix; McNamara, Kintsch, Songer & Kintsch (1996), Are good texts always better?
+- van den Broek et al. (1995), standards of coherence; Metcalfe & Kornell (2005), region of proximal learning.
+- Mann & Thompson (1988), RST.
+- Roberts (1996/2012), QUD; Ko et al. (2020, 2022), Inquisitive / DCQA.
+- Rich (1979), stereotypes; Clark (1996), common ground; Carr & Goldstein (1977), overlay;
+  Brusilovsky & Millán (2007); Doignon & Falmagne, Knowledge Space Theory.
+- Brown & Burton (1978), buggy models; Chi (2008), conceptual change.
+- Chase & Simon (1973); Gobet & Simon (1996); Kalyuga (2007), expertise reversal; Koedinger, Corbett & Perfetti (2012), KLI.
+- Anderson et al. (2004), ACT-R activation; Corbett & Anderson (1995), BKT; Settles & Meeder (2016), half-life regression.
+- Min et al. (2023), FActScore; Laban et al. (2022), SummaC.
+- Dalvi et al. (2018), ProPara; Henaff et al. (2017), Recurrent Entity Networks; Packer et al. (2023), MemGPT; Park et al. (2023), Generative Agents.
+- Markel et al. (2023), GPTeach; Lu & Wang (2024), Generative Students; Käser & Alexandron (2024), simulated learners.
+
+## Decisions log
+
+For current behaviour, follow the linked GitHub issues and any superseding decisions under the
+[team workflow](WORKFLOW.md#scope-and-decisions).
+
+### 2026-12-04 — kickoff
+
+| # | Topic | Decision | Affects |
+|---|---|---|---|
+| D1 | Who judges difficulty | The LLM extracts structure; code and the decision layer score against persona state. No "pretend you are a beginner" prompts. | all |
+| D2 | Extraction sharing | One extraction call per sentence, shared by all personas. Personas differ only in state and thresholds. | dev |
+| D3 | Languages | English and Russian from the start, behind interfaces. Prompts and tests cover both. | all |
+| D4 | Providers | OpenAI for extraction (structured output). OpenAI Decisions API is the candidate for the decision layer, pending the research evaluation. | research, dev |
+| D5 | Keys and cost | The owner holds API keys. Tests run offline with recorded responses. Live calls only where an issue allows them, with a stated budget. | all |
+| D6 | Ground truth first | Thresholds are calibrated on QA reference cases and annotated real texts, not taken from the concept. Unsourced numbers are marked `assumption`. | research, qa |
