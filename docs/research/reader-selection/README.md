@@ -1,6 +1,8 @@
-# Select grounded takeaways once, after reading
+# Reader evidence during reading and at document end
 
-Use **final Decisions selection as an optional presentation step** when a deterministic summary omits an available action or leaves an observed result without its available qualification. Keep the code summary when it already covers both parts. A final pass recovered 24 of 28 expected source IDs, compared with 16 for code and 19 for section-by-section selection. On the three reserved originals alone the counts were 11/12, 8/12 and 6/12 respectively. This is a small authored study with one public recording per language. The comparison measures evidence selection for simulated readers, without human comprehension measurements.
+The owner requires each reader’s understanding to update before the next sentence. The second experiment measures those transitions and localizes missing connections. The first experiment below measures summary selection only; its final arm is an experimental comparator. [Sequential results and current recommendation](transitions.md)
+
+**Summary-selection experiment.** A final pass recovered 24 of 28 expected source IDs, compared with 16 for code and 19 for section-by-section selection. On the three reserved originals alone the counts were 11/12, 8/12 and 6/12 respectively. This is a small authored study with one public recording per language. The comparison measures evidence selection for simulated readers, without human comprehension measurements.
 
 ## Identical inputs and two evidence slots
 
@@ -50,4 +52,4 @@ BRAINLINT_OFFLINE=1 uv run python -m scripts.reader_selection > reader-selection
 jq -c '.[] | [.doc,.reader,.code,.runs.final1,.runs.incremental1]' reader-selection.json
 ```
 
-Prefer deterministic output for descriptive text, unavailable evidence and cases the genre-specific code already handles. For an optional final call, require two independently citable action/reason or result/limit candidates and a missing member in the deterministic output. On refusal, timeout, missing ID, or a selection that drops an already-supported required member, keep the deterministic result and all underlying evidence. These proposed gates were inferred from the measured failures and need a fresh holdout before adoption. The absolute spend was small; the extra boundary calls reduced coverage and sometimes discarded evidence that the reader later needed. Keep iterative selection out of production for now.
+The initial summary-only proposal preferred deterministic output for descriptive text and cases the genre-specific code already handles. Its proposed final-call trigger required two independently citable action/reason or result/limit candidates and a missing member in the deterministic output. On refusal, timeout, missing ID, or a selection that drops an already-supported required member, keep the deterministic result and all underlying evidence. The subsequent owner decision supersedes that proposal. Terminal rendering must use evidence accumulated while reading. The absolute spend was small; the extra boundary calls reduced coverage and sometimes discarded evidence that the reader later needed. Keep iterative selection out of production for now.

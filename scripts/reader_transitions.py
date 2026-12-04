@@ -36,11 +36,12 @@ class SemanticGate:
             for line in RECORDS.read_text().splitlines()
         )
 
-    def accepts(self, kind, evidence, target):
+    def accepts(self, kind, evidence, target, prefix):
         body = {
             "model": MODEL,
             "input": json.dumps(
                 {
+                    **({"earlier sentences for reference": prefix} if prefix is not None else {}),
                     "evidence": evidence,
                     "requested premise" if kind == "bridge" else "earlier result": target,
                 },
@@ -48,6 +49,11 @@ class SemanticGate:
             ),
             "questions": [{"type": "predicate", "name": kind, "instructions": INSTRUCTIONS[kind]}],
         }
+        if prefix is not None:
+            body["questions"][0]["instructions"] += (
+                " Use earlier sentences only to resolve references. The evidence itself must "
+                "support this relation; a conclusion cannot prove its own premise."
+            )
         key = request_key(body)
         self.lookups.append(key)
         record = self.records.get(key)
@@ -84,13 +90,15 @@ class SemanticGate:
         return score is not None and score >= 0.5
 
 
-def read(rows, priors, gate=None, *, evict=False):
+def read(rows, priors, gate=None, *, evict=False, contextual=False):
     # Facts and validated aliases carry immutable source IDs. History is never rewritten.
     facts = {p["id"]: {**p, "source": "prior"} for p in priors}
     pending = {}
     history = []
     qualified = {}
     for number, row in enumerate(rows, 1):
+        start = max(int(evict), number - 4)
+        prefix = [r["text"] for r in rows[start : number - 1]] if contextual else None
         source = f"s{number}"
         links = []
         status = "fact"
@@ -99,7 +107,7 @@ def read(rows, priors, gate=None, *, evict=False):
             if not known and gate:
                 for candidate in facts.values():
                     if candidate["topic"] == row["topic"] and gate.accepts(
-                        "bridge", candidate["text"], row["premise"]
+                        "bridge", candidate["text"], row["premise"], prefix
                     ):
                         known = candidate
                         break
@@ -117,14 +125,14 @@ def read(rows, priors, gate=None, *, evict=False):
                 if exact or (
                     gate
                     and row["topic"] == missing["topic"]
-                    and gate.accepts("bridge", row["text"], missing["premise"])
+                    and gate.accepts("bridge", row["text"], missing["premise"], prefix)
                 ):
                     status = "repair"
                     links.append(origin)
                     facts[missing["needs"]] = facts[row["id"]]
                     del pending[origin]
             earlier = facts.get(row.get("assess"))
-            if earlier and gate and gate.accepts("revision", row["text"], earlier["text"]):
+            if earlier and gate and gate.accepts("revision", row["text"], earlier["text"], prefix):
                 status = "revision"
                 links.append(earlier["source"])
                 qualified[earlier["source"]] = source
@@ -163,9 +171,26 @@ def run(live):
         for case in cases:
             for reader, expected in case["expected"].items():
                 priors = case["expert_prior"] if reader == "expert" else []
-                for mode in ("exact", "gated"):
+                for mode in ("exact", "gated", "contextual"):
                     start = len(gate.lookups)
-                    history = read(case["rows"], priors, gate if mode == "gated" else None)
+                    history = read(
+                        case["rows"],
+                        priors,
+                        gate if mode != "exact" else None,
+                        contextual=mode == "contextual",
+                    )
+                    end = len(gate.lookups)
+                    # A truncated document must give the same historical records as the
+                    # corresponding prefix of a longer one, including pending and repair IDs.
+                    for stop in range(1, len(history)):
+                        prefix_history = read(
+                            case["rows"][:stop],
+                            priors,
+                            gate if mode != "exact" else None,
+                            contextual=mode == "contextual",
+                        )
+                        if prefix_history != history[:stop]:
+                            raise AssertionError(f"Prefix changed: {case['id']} at {stop}")
                     correct = [
                         i
                         for i, (event, label) in enumerate(zip(history, expected, strict=True), 1)
@@ -182,11 +207,15 @@ def run(live):
                         coverage=len(set(central) & set(correct)),
                         display=visible,
                         display_hits=sum(f"s{i}" in visible and i in correct for i in central),
-                        lookups=gate.lookups[start:],
+                        lookups=gate.lookups[start:end],
                     )
                     if case["id"] == "shoreline" and reader == "novice":
                         item["forced_eviction"] = read(
-                            case["rows"], priors, gate if mode == "gated" else None, evict=True
+                            case["rows"],
+                            priors,
+                            gate if mode != "exact" else None,
+                            contextual=mode == "contextual",
+                            evict=True,
                         )
                     print(json.dumps(item, ensure_ascii=False))
 
