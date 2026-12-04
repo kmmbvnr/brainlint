@@ -138,9 +138,9 @@ def run_check(args: argparse.Namespace) -> int:
         sys.stdout.write(format_json(results))
     elif args.reader_summary:
         sys.stdout.write(format_reader_summary(results))
+    elif args.explain:
+        sys.stdout.write(format_explain(results))
     else:
-        if args.explain:
-            sys.stdout.write(format_explain(results))
         sys.stdout.write(format_text(results))
     if had_error:
         return EXIT_ERROR

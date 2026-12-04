@@ -110,20 +110,26 @@ def test_text_format_is_airlint_shaped(capsys, examples) -> None:
     assert all(AIRLINT_TEXT_LINE.match(line) for line in lines)
 
 
-def test_explain_prints_one_line_per_sentence_with_persona_columns(capsys, examples) -> None:
+@pytest.mark.parametrize("width", [48, 60, 100])
+def test_explain_preserves_same_location_findings(capsys, examples, monkeypatch, width):
+    monkeypatch.setenv("COLUMNS", str(width))
     code, out, _ = run(capsys, str(examples / "en/event-loop.md"), "--config", CONFIG, "--explain")
     assert code == 1
     lines = out.splitlines()
-    assert lines[0].startswith(f"== {examples / 'en/event-loop.md'} (lang: en")
-    assert re.match(r"line +novice +target\* +expert +sentence$", lines[1])
-    rows = lines[2:12]
-    assert len(rows) == 10
-    assert rows[3].startswith("9:1 ")
-    # load/ceiling: the numbers come from the live recording; the arithmetic is tested elsewhere
-    assert re.search(r" \d+/2! LOD003 +\d+/3! LOD001 +\d+/5 ", rows[3])
-    assert rows[3].endswith("puts its callback into the task queue.")
-    assert lines[12] == "Advice by audience"
-    assert AIRLINT_TEXT_LINE.match(lines[-1])
+    assert max(map(len, lines)) <= width
+    timeline, details = out.split("Advice by audience")
+    if width == 100:
+        assert re.search(r"line +novice +target\* +expert +sentence", timeline)
+        assert re.search(r"9:1 +\d+/2! LOD003 +\d+/3! LOD001", timeline)
+    else:
+        assert "9:1  When an asynchronous" in timeline
+        assert re.search(r"novice \d+/2! LOD003", timeline)
+        assert re.search(r"target\* \d+/3! LOD001", timeline)
+    assert details.count("9:1  LOD001 [warning]  target") == 1
+    assert details.count("9:1  LOD003 [info]  novice") == 1
+    words = " ".join(details.split())
+    assert words.count("Define the term at first use for novice.") == 1
+    assert words.count("Uses 'callback' and 'asynchronous operation' as if known.") == 1
 
 
 def test_explain_is_ignored_for_json(capsys, examples) -> None:

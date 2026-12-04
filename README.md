@@ -93,8 +93,9 @@ brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--e
   that step for the affected readers. Readers share an edit when their final findings identify
   the same action and object, such as the same term or missing premise. When the evidence is
   incomplete, the advice asks the author to check it before editing. The same advice appears after the `--explain` timeline.
-- `--explain` prints a load timeline before the findings: one line per sentence, one column per
-  persona. A cell such as `4/2! LOD003` means 4 concepts in the step that this persona knows at
+- `--explain` shows the load timeline followed by each finding’s location, severity, affected
+  readers and editing advice. Wide terminals show reader columns. On narrow terminals the
+  sentence wraps first, with reader scores beneath it. A cell such as `4/2! LOD003` means 4 concepts in the step that this persona knows at
   level 0–1 or needs to reactivate, against a load ceiling of 2, and rule LOD003 raised. `*` marks the primary persona.
 - Exit codes: 0 no findings, 1 findings, 2 error.
 - `--backend replay` replays recorded responses from `llm.fixtures` or `--fixtures`. A sentence

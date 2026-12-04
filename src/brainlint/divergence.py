@@ -72,87 +72,90 @@ def _edit_object(rule, item):
 
 
 def advice(diagnostics, personas, lang):
+    return " ".join(
+        action for diagnostic in diagnostics for action in advice_items(diagnostic, personas, lang)
+    )
+
+
+def advice_items(diagnostic, personas, lang):
     primary = personas.primary
     ru = lang == "ru"
     actions = []
-    for diagnostic in diagnostics:
-        rule = diagnostic.rule_id
-        readers = diagnostic.metrics.get("personas", personas.ids)
-        audience = ", ".join(readers)
-        if diagnostic.metrics.get("variant") == "window" and rule == "RED001":
-            key = "familiar_window" if primary.id in readers else "expert_redundancy"
-            actions.append(ADVICE[key][int(ru)].format(readers=audience, primary=primary.id))
-            continue
+    rule = diagnostic.rule_id
+    readers = diagnostic.metrics.get("personas", personas.ids)
+    audience = ", ".join(readers)
+    if diagnostic.metrics.get("variant") == "window" and rule == "RED001":
+        key = "familiar_window" if primary.id in readers else "expert_redundancy"
+        actions.append(ADVICE[key][int(ru)].format(readers=audience, primary=primary.id))
+        return actions
 
-        evidence = diagnostic.metrics.get("evidence", {})
-        groups = {}
-        uncertain = {}
-        for reader in readers:
-            items = evidence.get(reader, [])
-            if not items:
-                uncertain.setdefault("", []).append(reader)
-            for item in items:
-                obj = _edit_object(rule, item)
-                if obj is None:
-                    uncertain.setdefault(item["quote"], []).append(reader)
-                    continue
-                ids, _ = groups.setdefault(obj, ([], item))
-                if reader not in ids:
-                    ids.append(reader)
-
-        for ids, item in groups.values():
-            audience = ", ".join(ids)
-            if rule == "LOD002":
-                premise = item["detail"]
-                action = (
-                    f"Объясните читателям {audience} недостающую предпосылку: {premise}."
-                    if ru
-                    else f"Before the conclusion, explain this premise for {audience}: {premise}."
-                )
-            elif (
-                rule == "LOD003"
-                and primary.id in ids
-                and (
-                    item["object_id"] not in primary.overlay
-                    or primary.overlay[item["object_id"]] >= 2
-                )
-            ):
-                # For out-of-overlay concepts the rule cannot establish primary-reader ignorance.
-                term = item["quote"]
-                action = (
-                    f"Проверьте по профилю {primary.id}, нужно ли объяснять "
-                    f"«{term}» для {audience}."
-                    if ru
-                    else f"Check {primary.id}’s background before adding a gloss of "
-                    f"“{term}” for {audience}."
-                )
-            elif rule == "RED001" and primary.id not in readers:
-                action = ADVICE["expert_redundancy"][int(ru)].format(
-                    readers=audience, primary=primary.id
-                )
-                action = f"«{item['quote']}» — {action}"
-            else:
-                action = evidence_message(
-                    lang,
-                    rule,
-                    ids,
-                    item["quote"],
-                    item["detail"],
-                    item["related"],
-                    item.get("count", 0),
-                )
-            actions.append(f"{rule}: {action}")
-        for quote, ids in uncertain.items():
-            if rule not in ADVICE:
+    evidence = diagnostic.metrics.get("evidence", {})
+    groups = {}
+    uncertain = {}
+    for reader in readers:
+        items = evidence.get(reader, [])
+        if not items:
+            uncertain.setdefault("", []).append(reader)
+        for item in items:
+            obj = _edit_object(rule, item)
+            if obj is None:
+                uncertain.setdefault(item["quote"], []).append(reader)
                 continue
-            audience = ", ".join(dict.fromkeys(ids))
-            cited = f" «{quote}»" if quote else ""
-            prompt = (
-                f"Проверьте основание{cited} для {audience}. Если оно подтвердится: "
+            ids, _ = groups.setdefault(obj, ([], item))
+            if reader not in ids:
+                ids.append(reader)
+
+    for ids, item in groups.values():
+        audience = ", ".join(ids)
+        if rule == "LOD002":
+            premise = item["detail"]
+            action = (
+                f"Объясните читателям {audience} недостающую предпосылку: {premise}."
                 if ru
-                else f"Check the evidence{cited} for {audience}. If confirmed: "
+                else f"Before the conclusion, explain this premise for {audience}: {premise}."
             )
-            key = "expert_redundancy" if rule == "RED001" and primary.id not in readers else rule
-            action = ADVICE[key][int(ru)].format(readers=audience, primary=primary.id)
-            actions.append(f"{rule}: {prompt}{action}")
-    return " ".join(actions)
+        elif (
+            rule == "LOD003"
+            and primary.id in ids
+            and (
+                item["object_id"] not in primary.overlay or primary.overlay[item["object_id"]] >= 2
+            )
+        ):
+            # For out-of-overlay concepts the rule cannot establish primary-reader ignorance.
+            term = item["quote"]
+            action = (
+                f"Проверьте по профилю {primary.id}, нужно ли объяснять «{term}» для {audience}."
+                if ru
+                else f"Check {primary.id}’s background before adding a gloss of "
+                f"“{term}” for {audience}."
+            )
+        elif rule == "RED001" and primary.id not in readers:
+            action = ADVICE["expert_redundancy"][int(ru)].format(
+                readers=audience, primary=primary.id
+            )
+            action = f"«{item['quote']}» — {action}"
+        else:
+            action = evidence_message(
+                lang,
+                rule,
+                ids,
+                item["quote"],
+                item["detail"],
+                item["related"],
+                item.get("count", 0),
+            )
+        actions.append(f"{rule}: {action}")
+    for quote, ids in uncertain.items():
+        if rule not in ADVICE:
+            continue
+        audience = ", ".join(dict.fromkeys(ids))
+        cited = f" «{quote}»" if quote else ""
+        prompt = (
+            f"Проверьте основание{cited} для {audience}. Если оно подтвердится: "
+            if ru
+            else f"Check the evidence{cited} for {audience}. If confirmed: "
+        )
+        key = "expert_redundancy" if rule == "RED001" and primary.id not in readers else rule
+        action = ADVICE[key][int(ru)].format(readers=audience, primary=primary.id)
+        actions.append(f"{rule}: {prompt}{action}")
+    return actions
