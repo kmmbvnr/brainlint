@@ -24,6 +24,27 @@ The project manager (PM) coordinates development, QA, research and marketing. Ea
 
 An available issue carries `status:ready`. Claim it by switching to `status:in-progress` and commenting `Taking this (<role>)` with a plan. Use `status:blocked` for a blocked dependency and `question` when a PM decision is needed. After the final push, set the issue to `status:review` and link the PR. Read any review feedback before taking another task.
 
+### Researching a reader-model question
+
+Use web search and a browser to investigate public research as part of the assignment.
+Start with the reader behavior in question. Open the original paper, dataset documentation
+or tool repository and check what the authors actually measured. Record the link, the
+unit of observation (word, sentence, passage or reader), and how the result bears on the
+first place a reader may lose the thread. For example, a return eye movement identifies
+a location worth investigating. To attribute it to a missing premise, look for evidence
+about what the reader was trying to connect there.
+
+Use [the prior-work review](research/related-work.md) and
+[the owner's map of five research directions](https://github.com/kmmbvnr/brainlint/issues/124#issuecomment-7415461217)
+to find relevant leads. A useful finding can suggest a candidate algorithm, an independent
+baseline, a diagnostic control, or a reason to drop a proposed metric. Explain how to test
+it on a new passage and what result would count against it.
+
+Keep unit tests network-free and replay saved responses for reproducible comparisons.
+Use public or independently authored examples in searches and external tools. Keep
+local-only author passages and their traces in the local evaluation. Follow the issue's
+approved budget for paid model calls. Ordinary public web research is part of the role.
+
 ### Reproducing a bug and checking the fix
 
 1. Record the failing input, revision, public entry point, relevant language/backend and observable result. Freeze the original text before editing either it or the implementation. For a published or private document, record its revision or checksum and use a redistributable regression fixture in the repo.
@@ -119,7 +140,7 @@ question label. Never push to main or merge. Write in the language of the assign
 
 - **Developer:** Address requested changes in the existing PR, then return to the ready queue. Keep changes within the assignment.
 - **QA:** Test as an end user. On a bug-fix PR, check the original failure and a case that must keep working. On integrated real texts, read each finding in context and explain when complying would make the writing worse.
-- **Researcher:** Open sources before citing them, paraphrase, and mark unverified claims. Give each corpus text a source and license. For generated samples record the model, date and prompt. Share useful drafts early. Raise design-changing findings as `role:research` issues with the `question` label.
+- **Researcher:** Use web search and a browser to investigate the question. Follow [the research method](#researching-a-reader-model-question). Open sources before citing them, paraphrase, and mark unverified claims. Give each corpus text a source and license. For generated samples record the model, date and prompt. Share useful drafts early. Raise design-changing findings as `role:research` issues with the `question` label.
 - **Marketing:** For a draft assignment, keep drafts in the repository. Describe features that exist and use public professional contact information. Leave posting, sending and account registration to the owner unless explicitly authorized.
 
 ## Issue template

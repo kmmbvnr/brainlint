@@ -205,6 +205,8 @@ class Prerequisite(_Model):
     """A step the sentence relies on, stated in the text or not (D11, review 2)."""
 
     concept: ConceptRef
+    target: str | None = None
+    given: str | None = None
     proposition: str = ""
     stated_in_text: bool
 

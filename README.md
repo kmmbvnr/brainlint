@@ -95,6 +95,8 @@ brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--e
   URLs are masked as in Airlint. Headings start sections and are not sentences. Inline code stays
   in the sentence. Offsets are code points into the original file (BOM removed); lines and
   columns are 1-based.
+- reStructuredText (`.rst`, or `--stdin-format rst`) supports Sphinx prose, lists, inline
+  labels and literal examples. Includes and autodoc directives are never evaluated.
 - Text output: `path:line:col: RULE [severity] message`. JSON: `{version, diagnostics, texts}`, where each
   diagnostic has `rule_id, severity, message, path, start, end, line, column, end_line,
   end_column, metrics`. The affected personas are in `metrics.personas` and named in the

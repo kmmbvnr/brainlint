@@ -167,6 +167,8 @@ class Canonicalizer:
             prerequisites.append(
                 Prerequisite(
                     concept=self.resolve(str(item.get("concept", ""))),
+                    target=item.get("target"),
+                    given=item.get("given"),
                     proposition=str(item.get("proposition", "")).strip(),
                     stated_in_text=bool(item.get("stated_in_text")),
                 )
