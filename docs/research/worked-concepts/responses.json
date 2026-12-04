@@ -1,0 +1,218 @@
+{
+  "00a3fd5eafbb9be5e095b457bb7bb24b885b12c234a76e90207c7d7db1b9de15": {
+    "cached": 1208,
+    "charge": 0.00012308,
+    "input": 1403,
+    "model": "gpt-6-luna",
+    "output": 183,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"net_duration\",\"surface\":\"чистую длительность записи\",\"named\":true}],\"prerequisites\":[{\"concept\":\"net_duration\",\"proposition\":\"Чистая длительность записи равна длительности сеанса за вычетом времени паузы.\",\"stated_in_text\":false,\"target\":\"Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.\",\"given\":\"Сеанс занял десять минут, из них две ушли на паузу, поэтому на плёнке записано восемь минут.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Нужно назвать чистую длительность записи при сеансе в девять минут с паузой в три минуты.\"]}"
+  },
+  "0de049e84903787947b119a23244badbd53f7d71b6b3e10b42e63d256b1f7982": {
+    "cached": 1034,
+    "charge": 0.00010344,
+    "input": 1185,
+    "model": "gpt-6-luna",
+    "output": 156,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:bay\",\"surface\":\"bays\",\"named\":true},{\"concept\":\"clip_stock\",\"surface\":\"clips\",\"named\":true}],\"prerequisites\":[{\"concept\":\"gap_count\",\"proposition\":\"Seven bays in one row have six gaps between them.\",\"stated_in_text\":false,\"target\":\"Work out how many clips to fit between seven bays in one row.\",\"given\":\"Four bays have three gaps between them, and three clips are needed, one for each gap.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The reader is asked to work out how many clips to fit between seven bays in one row.\"]}"
+  },
+  "32ef81d7e18229a9ae8d85b4e2e3aed3f7456e61db98ba9a41e6464d9a943477": {
+    "cached": 1034,
+    "charge": 0.00013384,
+    "input": 1194,
+    "model": "gpt-6-luna",
+    "output": 215,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:clip_stock\",\"surface\":\"clips\",\"named\":true},{\"concept\":\"new:bay\",\"surface\":\"bays\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:bay\",\"proposition\":\"There are seven bays to arrange in one row.\",\"stated_in_text\":true,\"target\":\"Work out how many clips to fit between seven bays in one row.\",\"given\":\"seven bays in one row\"},{\"concept\":\"new:clip_stock\",\"proposition\":\"The clips left over from last week are available to fit between the bays.\",\"stated_in_text\":false,\"target\":\"Work out how many clips to fit between seven bays in one row.\",\"given\":\"three clips left over from last week\"}],\"questions_opened\":[{\"text\":\"How many clips fit between seven bays in one row?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The reader should work out how many clips to fit between seven bays in one row.\"]}"
+  },
+  "35e5e1995f16b1c39cf4d9b86e15a857d6fc1edcbd0eb2cb57fe70d7806e18eb": {
+    "cached": 0,
+    "charge": 3.9399999999999995e-05,
+    "input": 254,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"concept\":\"число промежутков\",\"inputs\":\"\",\"operation\":\"\",\"result\":\"\",\"entity\":\"\",\"kind\":\"none\"}"
+  },
+  "4150a8fb1243efbae383a5f02a9f1b1235ff12d26db9f5e19266d86e6ee8fb2e": {
+    "cached": 1208,
+    "charge": 0.00011997999999999999,
+    "input": 1382,
+    "model": "gpt-6-luna",
+    "output": 181,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"divider_stock\",\"surface\":\"разделителей\",\"named\":true},{\"concept\":\"gap_count\",\"surface\":\"между восемью лотками в одном ряду\",\"named\":false}],\"prerequisites\":[{\"concept\":\"gap_count\",\"proposition\":\"В ряду из восьми лотков семь промежутков.\",\"stated_in_text\":false,\"target\":\"сколько разделителей установить между восемью лотками\",\"given\":\"В ряду из пяти лотков четыре промежутка.\"},{\"concept\":\"divider_stock\",\"proposition\":\"Количество устанавливаемых разделителей равно числу промежутков между лотками.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  },
+  "49b6c076eebacc86976ae1a79e3f5586d5ad260bb89a856758cb39856bbc94c9": {
+    "cached": 0,
+    "charge": 5.76e-05,
+    "input": 261,
+    "model": "gpt-6-luna",
+    "output": 63,
+    "text": "{\"concept\":\"число промежутков\",\"inputs\":\"из пяти лотков\",\"operation\":\"четыре промежутка, поэтому между соседними лотками ставят четыре разделителя\",\"result\":\"четыре разделителя\",\"entity\":\"лотков\",\"kind\":\"worked\"}"
+  },
+  "4a967af4d2694712a029fe3e5139e606cbd97f70f13640e888a4d30303433783": {
+    "cached": 0,
+    "charge": 4.29e-05,
+    "input": 234,
+    "model": "gpt-6-luna",
+    "output": 39,
+    "text": "{\"concept\":\"gap_count\",\"inputs\":\"Four bays\",\"operation\":\"three gaps between them\",\"result\":\"three clips\",\"entity\":\"Four bays\",\"kind\":\"worked\"}"
+  },
+  "4b54a3d5b1b0d8e49c66017b68b4f0a2fdc46a330b0395763eac9ada5fcb6fb4": {
+    "cached": 1208,
+    "charge": 0.00011257999999999998,
+    "input": 1408,
+    "model": "gpt-6-luna",
+    "output": 161,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"gap_count\",\"surface\":\"Внутренних промежутков\",\"named\":true},{\"concept\":\"divider_stock\",\"surface\":\"разделитель\",\"named\":true}],\"used\":[{\"concept\":\"new:tray\",\"surface\":\"лотков\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:tray\",\"proposition\":\"Число внутренних промежутков на один меньше числа лотков.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Число внутренних промежутков на один меньше числа лотков.\",\"В каждый внутренний промежуток ставят один разделитель.\"]}"
+  },
+  "5420decb16733fd5e2eae7cb1ca30db425c90a6856d66e05fc6509d5a17b1a3b": {
+    "cached": 1208,
+    "charge": 0.00011698,
+    "input": 1367,
+    "model": "gpt-6-luna",
+    "output": 178,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"gap_count\",\"surface\":\"сколько разделителей установить между восемью лотками в одном ряду\",\"named\":true}],\"prerequisites\":[{\"concept\":\"gap_count\",\"proposition\":\"Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками.\",\"stated_in_text\":false,\"target\":\"Определите, сколько разделителей установить между восемью лотками в одном ряду.\",\"given\":\"На полке лежат пять лотков и восемь разделителей для карточек.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Нужно определить, сколько разделителей установить между восемью лотками в одном ряду.\"]}"
+  },
+  "5da983db9ac6a4f2173729a4d51665767158f183133a7577be9daa02b9fc6ee6": {
+    "cached": 1034,
+    "charge": 7.554e-05,
+    "input": 1151,
+    "model": "gpt-6-luna",
+    "output": 107,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:order_log\",\"surface\":\"order log\",\"named\":true},{\"concept\":\"new:bay\",\"surface\":\"bays\",\"named\":true},{\"concept\":\"clip_stock\",\"surface\":\"clips\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The order log lists four bays.\",\"The order log lists three clips left over from last week.\"]}"
+  },
+  "6797d18ac7b122e067e4f655e269e404d5357ee2014033bb571f1100fc43bc7c": {
+    "cached": 0,
+    "charge": 3.58e-05,
+    "input": 233,
+    "model": "gpt-6-luna",
+    "output": 25,
+    "text": "{\"concept\":\"gap_count\",\"inputs\":\"\",\"operation\":\"\",\"result\":\"\",\"entity\":\"\",\"kind\":\"none\"}"
+  },
+  "6d4500c65bbaafd87a669fdfec68fe31515700f4e3ae08267bb76e0f66bbed54": {
+    "cached": 1034,
+    "charge": 7.413999999999999e-05,
+    "input": 1152,
+    "model": "gpt-6-luna",
+    "output": 104,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"new:bay\",\"surface\":\"bays\",\"named\":true},{\"concept\":\"gap_count\",\"surface\":\"gaps\",\"named\":true},{\"concept\":\"clip_stock\",\"surface\":\"clips\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Four bays have three gaps between them.\",\"Three clips are needed, one for each gap.\"]}"
+  },
+  "6e3d505b5620fe0a3288b243adcfb4b7a7e9db802b2be60210a0e1435872c31d": {
+    "cached": 0,
+    "charge": 4.14e-05,
+    "input": 264,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"concept\":\"чистая_длительность\",\"inputs\":\"\",\"operation\":\"\",\"result\":\"\",\"entity\":\"\",\"kind\":\"none\"}"
+  },
+  "717ac7f18e8b36e7cc27d4af93251559d6525f71b96d4b469bcb91d4ccf63c52": {
+    "cached": 1208,
+    "charge": 9.878e-05,
+    "input": 1450,
+    "model": "gpt-6-luna",
+    "output": 125,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"net_duration\",\"surface\":\"чистую длительность записи\",\"named\":true}],\"prerequisites\":[{\"concept\":\"net_duration\",\"proposition\":\"Чистая длительность записи равна длительности сеанса минус время паузы.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Чтобы узнать чистую длительность записи, нужно вычесть время паузы из длительности сеанса.\"]}"
+  },
+  "82bda2e715bbd5a6d7e26ea587557b1a79e0ff7f2dd9d720561b12657df93be6": {
+    "cached": 1208,
+    "charge": 0.00014167999999999999,
+    "input": 1339,
+    "model": "gpt-6-luna",
+    "output": 233,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"gap_count\",\"surface\":\"четыре промежутка\",\"named\":true},{\"concept\":\"divider_stock\",\"surface\":\"четыре разделителя\",\"named\":true}],\"prerequisites\":[{\"concept\":\"gap_count\",\"proposition\":\"В ряду из пяти лотков четыре промежутка.\",\"stated_in_text\":true,\"target\":\"Между соседними лотками ставят четыре разделителя.\",\"given\":\"В ряду из пяти лотков четыре промежутка.\"},{\"concept\":\"divider_stock\",\"proposition\":\"Для каждого промежутка между соседними лотками ставят по одному разделителю.\",\"stated_in_text\":false,\"target\":\"Между соседними лотками ставят четыре разделителя.\",\"given\":\"В ряду из пяти лотков четыре промежутка.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"В ряду из пяти лотков четыре промежутка.\",\"Между соседними лотками ставят четыре разделителя.\"]}"
+  },
+  "89d8e254bca9223c2913109de3ec30ddce18aac80d312b9af1157c2afcde00d0": {
+    "cached": 0,
+    "charge": 6.14e-05,
+    "input": 269,
+    "model": "gpt-6-luna",
+    "output": 69,
+    "text": "{\"concept\":\"чистая_длительность\",\"inputs\":\"десять минут, из них две ушли на паузу\",\"operation\":\"из длительности сеанса вычли время паузы\",\"result\":\"восемь минут\",\"entity\":\"на плёнке\",\"kind\":\"worked\"}"
+  },
+  "8fafe95e623e099978114a23b3b4bb2acaa107ce836060981f9f2b1430e92912": {
+    "cached": 1034,
+    "charge": 8.863999999999999e-05,
+    "input": 1222,
+    "model": "gpt-6-luna",
+    "output": 119,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:internal_gap_count_relation\",\"surface\":\"one fewer internal gap than bays\",\"named\":false},{\"concept\":\"clip_stock\",\"surface\":\"one clip in each\",\"named\":false}],\"used\":[{\"concept\":\"new:bay\",\"surface\":\"bays\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"A row has one fewer internal gap than bays.\",\"A row takes one clip in each internal gap.\"]}"
+  },
+  "9488a07f77e70b1dd6257a4cceff96581596862ad6bb9d0aff2deffe26fc6752": {
+    "cached": 1208,
+    "charge": 0.00010688,
+    "input": 1391,
+    "model": "gpt-6-luna",
+    "output": 153,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"net_duration\",\"surface\":\"чистую длительность записи\",\"named\":true}],\"prerequisites\":[{\"concept\":\"net_duration\",\"proposition\":\"Чистая длительность записи равна длительности сеанса за вычетом времени паузы.\",\"stated_in_text\":false,\"target\":\"Назовите чистую длительность записи при сеансе в девять минут с паузой в три минуты.\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Нужно назвать чистую длительность записи при сеансе в девять минут с паузой в три минуты.\"]}"
+  },
+  "b9b7265545e6d18440c076e94f80eb1ca16ad2f16ba3e2ad54455f14bb7dc377": {
+    "cached": 0,
+    "charge": 5.4499999999999997e-05,
+    "input": 260,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"concept\":\"число_промежутков\",\"inputs\":\"лотков\",\"operation\":\"Внутренних промежутков на один меньше\",\"result\":\"на один меньше\",\"entity\":\"Внутренних промежутков\",\"kind\":\"rule\"}"
+  },
+  "c278cc612a9cc80f01072adb77463cd28e1e2311034f04c9e617379030213ae3": {
+    "cached": 0,
+    "charge": 3.64e-05,
+    "input": 234,
+    "model": "gpt-6-luna",
+    "output": 26,
+    "text": "{\"concept\":\"gap_count\",\"inputs\":\"\",\"operation\":\"\",\"result\":\"\",\"entity\":\"\",\"kind\":\"uncertain\"}"
+  },
+  "cbcefeddbf3f52b220a55e242ef19b3e9e383e421138f2158ce7ea91dea4b6a7": {
+    "cached": 1208,
+    "charge": 7.348e-05,
+    "input": 1332,
+    "model": "gpt-6-luna",
+    "output": 98,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"gap_count\",\"surface\":\"пять лотков\",\"named\":false},{\"concept\":\"divider_stock\",\"surface\":\"восемь разделителей\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"На полке лежат пять лотков и восемь разделителей для карточек.\"]}"
+  },
+  "cfcaa1276c40d21ac33af28913ce90208a78e12ceadb0989853b6ad5e7c964d9": {
+    "cached": 1208,
+    "charge": 0.00015408000000000002,
+    "input": 1413,
+    "model": "gpt-6-luna",
+    "output": 243,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:internal_gaps\",\"surface\":\"Внутренних промежутков\",\"named\":true}],\"used\":[{\"concept\":\"new:trays\",\"surface\":\"лотков\",\"named\":true},{\"concept\":\"divider_stock\",\"surface\":\"разделитель\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:trays\",\"proposition\":\"Число лотков в ряду — восемь.\",\"stated_in_text\":true,\"target\":\"Внутренних промежутков на один меньше, чем лотков\",\"given\":\"между восемью лотками в одном ряду\"},{\"concept\":\"new:internal_gaps\",\"proposition\":\"Каждому внутреннему промежутку соответствует один разделитель.\",\"stated_in_text\":true,\"target\":\"в каждый ставят один разделитель\",\"given\":\"в каждый ставят один разделитель\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Число внутренних промежутков на один меньше числа лотков.\",\"В каждый внутренний промежуток ставят один разделитель.\"]}"
+  },
+  "d00fc7d4ebf82cb5cdf7e30bb829bb211679f4410401677541d221a681fd8d2e": {
+    "cached": 1208,
+    "charge": 0.00011918,
+    "input": 1349,
+    "model": "gpt-6-luna",
+    "output": 186,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"net_duration\",\"surface\":\"на плёнке записано восемь минут\",\"named\":true},{\"concept\":\"tape_stock\",\"surface\":\"на плёнке\",\"named\":true}],\"prerequisites\":[{\"concept\":\"net_duration\",\"proposition\":\"Длительность записи равна общей длительности сеанса за вычетом времени паузы.\",\"stated_in_text\":false,\"target\":\"на плёнке записано восемь минут\",\"given\":\"Сеанс занял десять минут, из них две ушли на паузу.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Сеанс занял десять минут.\",\"Две минуты сеанса ушли на паузу.\",\"На плёнке записано восемь минут.\"]}"
+  },
+  "e70f7f60c53334e846a3dd1fedcf2dba1754ae86d0c22908d587c3e395e6e2a6": {
+    "cached": 1208,
+    "charge": 6.968e-05,
+    "input": 1344,
+    "model": "gpt-6-luna",
+    "output": 88,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"tape_stock\",\"surface\":\"плёнки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"На коробке плёнки указан номер десять, а на крышке магнитофона наклеена цифра восемь.\"]}"
+  },
+  "ea9a756ebbe1a9d585218761bf57315479b67afb285076a9e3571e9052219edd": {
+    "cached": 0,
+    "charge": 5.2e-05,
+    "input": 260,
+    "model": "gpt-6-luna",
+    "output": 52,
+    "text": "{\"concept\":\"чистая_длительность\",\"inputs\":\"длительности сеанса\",\"operation\":\"вычтите время паузы\",\"result\":\"\",\"entity\":\"чистую длительность записи\",\"kind\":\"rule\"}"
+  },
+  "f6bd3240144d617856c078353c49363b2dd02251b36512fb81e6f9336a62ee07": {
+    "cached": 1034,
+    "charge": 9.124e-05,
+    "input": 1243,
+    "model": "gpt-6-luna",
+    "output": 120,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"gap_count\",\"surface\":\"one fewer internal gap than bays\",\"named\":true},{\"concept\":\"clip_stock\",\"surface\":\"one clip in each\",\"named\":true}],\"used\":[{\"concept\":\"new:bay\",\"surface\":\"bays\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"A row has one fewer internal gap than bays.\",\"A row takes one clip in each internal gap.\"]}"
+  },
+  "fe10888e3533ac3265d2217bb4f3ce0f74cf576de6be7b08b6310b149eafc443": {
+    "cached": 1208,
+    "charge": 9.908e-05,
+    "input": 1438,
+    "model": "gpt-6-luna",
+    "output": 128,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"net_duration\",\"surface\":\"чистую длительность записи\",\"named\":true}],\"prerequisites\":[{\"concept\":\"net_duration\",\"proposition\":\"Чтобы получить чистую длительность записи, нужно вычесть время паузы из длительности сеанса.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Чтобы узнать чистую длительность записи, нужно из длительности сеанса вычесть время паузы.\"]}"
+  }
+}
