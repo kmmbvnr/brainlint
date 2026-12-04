@@ -1,8 +1,6 @@
 """Rule registry (as Airlint's).
 
-A rule is an id, a name, a default severity and a ``check`` function. Rules with no check are
-reserved: they appear in the registry and config, but no built-in check runs yet. Signals that
-the decision layer raises for a reserved rule (the replay backend) still become diagnostics.
+A rule can run in the per-persona decider or provide a diagnostic check over the analysis.
 """
 
 from __future__ import annotations
@@ -12,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from brainlint.diagnostics import Diagnostic, Severity
+from brainlint.rules.decider import PRIORITY
 
 if TYPE_CHECKING:
     from brainlint.linter import LintContext
@@ -29,7 +28,7 @@ class Rule:
 
     @property
     def implemented(self) -> bool:
-        return self.check is not None
+        return self.check is not None or self.id in PRIORITY
 
 
 REGISTRY: dict[str, Rule] = {}

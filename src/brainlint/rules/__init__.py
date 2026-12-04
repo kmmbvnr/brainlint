@@ -7,8 +7,6 @@ from brainlint.rules.registry import REGISTRY, Rule, all_rules, register
 
 WARN = Severity.WARNING
 
-# Reserved ids (docs/CONCEPT.md, Interface D8, D9 and D21); each issue that implements a rule
-# replaces its entry with a real check.
 for _rule in (
     Rule("LOD001", "overload", WARN, "Too many new or not-yet-integrated elements in one step"),
     Rule("LOD002", "missing-bridge", WARN, "Needs a prerequisite or inference the text skips"),

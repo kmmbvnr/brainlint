@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from brainlint.diagnostics import Severity
 from brainlint.lang import LANGUAGES
@@ -20,6 +21,15 @@ from brainlint.models import PersonaSet
 from brainlint.personas import PersonaError, parse_persona_set
 
 BACKENDS = ("openai", "replay")
+
+
+class MemoryParameters(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    reading_rate_wpm_en: float = Field(gt=0)
+    reading_rate_wpm_ru: float = Field(gt=0)
+    decay_d: float = Field(gt=0)
+    hot_window_clauses: int = Field(ge=0)
+    activation_threshold: float
 
 
 class ConfigError(Exception):
@@ -36,6 +46,7 @@ class RuleConfig:
 @dataclass(frozen=True, slots=True)
 class Config:
     lang: str
+    memory: MemoryParameters
     personas: PersonaSet | None  # None when the config defines no personas
     llm: dict[str, Any]
     rules: dict[str, RuleConfig]
@@ -149,7 +160,12 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         if not isinstance(params, dict):
             raise ConfigError(f"rules.{rule_id}.params must be a mapping")
         rules[rule_id] = RuleConfig(enabled=enabled, severity=severity, params=params)
+    try:
+        memory = MemoryParameters.model_validate(raw["memory"])
+    except ValidationError as exc:
+        raise ConfigError(f"memory: {exc}") from None
     return Config(
+        memory=memory,
         lang=raw["lang"],
         personas=personas,
         llm=llm,

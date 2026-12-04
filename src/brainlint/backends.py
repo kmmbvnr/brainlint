@@ -28,6 +28,7 @@ from brainlint.models import (
     Sentence,
     Signal,
 )
+from brainlint.rules.decider import RuleDecider
 
 if TYPE_CHECKING:
     from brainlint.config import Config
@@ -226,10 +227,10 @@ def save_recording(
 
 
 def build_decider(config: Config) -> Decider:
-    """The decider alone: replayed signals for the replay backend, else none yet."""
+    """Use recorded decisions when present, otherwise compute them from the extraction."""
     if config.backend == "replay":
         return build_backends(config)[1]
-    return OkDecider()
+    return RuleDecider(config)
 
 
 def build_backends(config: Config) -> tuple[Extractor, Decider]:
@@ -237,7 +238,7 @@ def build_backends(config: Config) -> tuple[Extractor, Decider]:
     if config.backend == "openai":
         from brainlint.llm import make_openai_extractor
 
-        return make_openai_extractor(config.llm), OkDecider()
+        return make_openai_extractor(config.llm), RuleDecider(config)
     if config.backend == "replay":
         fixtures = config.llm.get("fixtures")
         if not fixtures:
@@ -246,5 +247,7 @@ def build_backends(config: Config) -> tuple[Extractor, Decider]:
                 "or pass --fixtures DIR"
             )
         fixture = ReplayFixture.load_all(fixtures)
-        return ReplayExtractor(fixture), ReplayDecider(fixture)
+        return ReplayExtractor(fixture), (
+            ReplayDecider(fixture) if fixture.signals else RuleDecider(config)
+        )
     raise BackendError(f"unknown backend {config.backend!r}")

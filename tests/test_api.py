@@ -11,7 +11,7 @@ def test_public_api_names() -> None:
     for name in ["check_text", "analyze_text", "load_config", "REGISTRY", "Diagnostic", "Severity"]:
         assert hasattr(brainlint, name)
     assert brainlint.REGISTRY is REGISTRY
-    assert REGISTRY["LOD001"].implemented is False
+    assert REGISTRY["LOD001"].implemented is True
 
 
 def test_check_text_with_replay_config(examples) -> None:
