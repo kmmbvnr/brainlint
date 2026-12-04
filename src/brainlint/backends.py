@@ -223,6 +223,13 @@ def save_recording(
     )
 
 
+def build_decider(config: Config) -> Decider:
+    """The decider alone: replayed signals for the replay backend, else none yet."""
+    if config.backend == "replay":
+        return build_backends(config)[1]
+    return OkDecider()
+
+
 def build_backends(config: Config) -> tuple[Extractor, Decider]:
     """The extractor and decider selected by ``llm.backend``."""
     if config.backend == "openai":

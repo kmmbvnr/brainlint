@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from brainlint.backends import Decider, Extractor, build_backends
+from brainlint.backends import Decider, Extractor, build_backends, build_decider
 from brainlint.config import Config, RuleConfig
 from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.models import PersonaSet, Section, Sentence
@@ -65,8 +65,11 @@ def analyze(
     decider: Decider | None = None,
 ) -> Analysis:
     personas = config.require_personas()
-    if extractor is None or decider is None:
-        extractor, decider = build_backends(config)
+    if extractor is None:
+        extractor, built = build_backends(config)
+        decider = decider or built
+    elif decider is None:
+        decider = build_decider(config)
     sections, sentences = split_source(source)
     steps = list(
         run(
