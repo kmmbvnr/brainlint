@@ -71,16 +71,19 @@ def evidence(calls, model, vocab, sentence):
 def study(case, c, calls):
     vocab = c["watch_vocabulary"]
     target = c["task_target"]
+    aliases = {"число_промежутков": "gap_count", "запас_разделителей": "divider_stock",
+               "чистая_длительность": "net_duration", "запас_плёнки": "tape_stock"}
+    ids = {k: aliases.get(k, k) for k in vocab}
     config = load_config(
         overrides={
             "lang": c["lang"],
-            "concepts": {k: {"label": v} for k, v in vocab.items()},
+            "concepts": {ids[k]: {"label": v} for k, v in vocab.items()},
             "personas": [
                 {
                     "id": rid,
                     "audience": "primary" if rid == "novice" else "secondary",
                     "stereotype": description,
-                    "overlay": {target: 0 if rid == "novice" else 2},
+                    "overlay": {ids[target]: 0 if rid == "novice" else 2},
                     "load_ceiling": 3,
                     "informativeness_floor": 0,
                 }
@@ -92,7 +95,7 @@ def study(case, c, calls):
 
     def observe(state, persona, sentence, extraction, end_time, number):
         advance(state, persona, sentence, extraction, end_time, number)
-        levels[persona.id].append([k for k in vocab if state.level(k) >= 2])
+        levels[persona.id].append([k for k in vocab if state.level(ids[k]) >= 2])
 
     extractor = make_openai_extractor(config.llm, client=calls)
     extractor.cache = NoCache()
