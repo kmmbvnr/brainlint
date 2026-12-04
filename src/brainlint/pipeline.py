@@ -44,11 +44,13 @@ class SentenceStep:
     extraction: Extraction
     personas: tuple[PersonaStep, ...]
 
+    heading_question: OpenQuestion | None = None
+
     def findings(self) -> list[Finding]:
         return [
             Finding(
                 sentence_id=self.sentence.id,
-                span=self.sentence.span,
+                span=signal.span or self.sentence.span,
                 persona_id=step.persona_id,
                 rule_id=signal.rule_id,
                 note=signal.note,
@@ -130,11 +132,13 @@ def run(
         )
         heading = titles.get(sentence.section) or ""
         section_start = sentence.section != previous_section
+        heading_question = None
         if section_start and heading:
             seconds += 60 * word_count(heading) / rate
             if heading.endswith("?") or re.match(r"^(why|почему|зачем)\b", heading, re.I):
                 qid = f"heading-{sentence.section}"
-                text_state.questions[qid] = OpenQuestion(id=qid, text=heading, opened_at=qid)
+                heading_question = OpenQuestion(id=qid, text=heading, opened_at=qid)
+                text_state.questions[qid] = heading_question
         seconds += 60 * sum(word_count(block) for block in code) / rate
         end_time = seconds + 60 * word_count(sentence.text) / rate
         context = ExtractionContext(
@@ -171,4 +175,4 @@ def run(
         seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
-        yield SentenceStep(sentence, extraction, tuple(steps))
+        yield SentenceStep(sentence, extraction, tuple(steps), heading_question)

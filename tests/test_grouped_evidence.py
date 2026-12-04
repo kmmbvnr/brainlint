@@ -32,6 +32,6 @@ def test_grouped_message_preserves_each_readers_evidence(capsys, examples):
     assert "For novice readers, “callback”" in fourth["message"]
     assert "For target and expert readers, “a `fetch()` call”" in fourth["message"]
     assert fourth["message"].count("a `fetch()` call") == 1
-    shared = findings["s3"]["message"]
-    assert "For novice and target readers, “the event loop”" in shared
-    assert shared.count("the event loop") == 1
+    shared = findings["s7"]["message"]
+    assert "For target and expert readers, “timer callback”" in shared
+    assert shared.count("timer callback") == 1

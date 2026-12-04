@@ -28,7 +28,7 @@ class Rule:
 
     @property
     def implemented(self) -> bool:
-        return self.check is not None or self.id in PRIORITY
+        return self.check is not None or self.id in (*PRIORITY, "QUD002", "QUD003")
 
 
 REGISTRY: dict[str, Rule] = {}

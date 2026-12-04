@@ -32,6 +32,14 @@ class MemoryParameters(BaseModel):
     activation_threshold: float
 
 
+class WindowParameters(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    late_resolution_sentences: int = Field(ge=0)
+    example_sentences: int = Field(ge=0)
+    boring_run_sentences: int = Field(ge=1)
+    min_section_sentences: int = Field(ge=1)
+
+
 class ConfigError(Exception):
     """The configuration is invalid."""
 
@@ -47,6 +55,7 @@ class RuleConfig:
 class Config:
     lang: str
     memory: MemoryParameters
+    windows: WindowParameters
     personas: PersonaSet | None  # None when the config defines no personas
     llm: dict[str, Any]
     rules: dict[str, RuleConfig]
@@ -164,7 +173,15 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         memory = MemoryParameters.model_validate(raw["memory"])
     except ValidationError as exc:
         raise ConfigError(f"memory: {exc}") from None
+    try:
+        windows = WindowParameters.model_validate(raw["windows"])
+    except ValidationError as exc:
+        raise ConfigError(f"windows: {exc}") from None
+    threshold = rules["QUD003"].params.get("max_open_questions", 3) if "QUD003" in rules else 3
+    if type(threshold) is not int or threshold < 1:
+        raise ConfigError("max_open_questions must be a positive integer")
     return Config(
+        windows=windows,
         memory=memory,
         lang=raw["lang"],
         personas=personas,

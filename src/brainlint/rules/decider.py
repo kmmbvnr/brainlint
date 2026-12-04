@@ -2,10 +2,34 @@
 
 from __future__ import annotations
 
+import re
+from collections import defaultdict
+
 from brainlint.canonical import match_key
 from brainlint.models import Decision, Extraction, Persona, ReaderState, Role, Sentence, Signal
 
-PRIORITY = ("MIS001", "LOD003", "LOD002", "QUD001", "MEM001", "LOD001", "RED001")
+PRIORITY = ("MIS001", "REF001", "LOD003", "LOD002", "QUD001", "MEM001", "LOD001", "RED001")
+
+
+def _points_back(text, surface):
+    if not surface:
+        return False
+    # A demonstrative, or a relative clause explicitly claiming an earlier mention.
+    if re.match(
+        r"^(?:this|that|these|those|it|they|them|the same|эт(?:от|а|о|у|и|ой|им|их|ого)|тот же)\b",
+        surface,
+        re.I,
+    ):
+        return True
+    return bool(
+        re.search(
+            re.escape(surface) + r"\s*,?\s*(?:(?:that |which )?(?:we |I )?"
+            r"(?:mentioned|discussed|described) (?:above|earlier)"
+            r"|(?:о )?котор\w* [^.!?]{0,40}(?:ранее|выше|раньше))",
+            text,
+            re.I,
+        )
+    )
 
 
 class RuleDecider:
@@ -13,7 +37,7 @@ class RuleDecider:
         self.vocabulary = config.require_personas().concepts
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
 
-    def _heading_mentions(self, heading, refs):
+    def mentions(self, heading, refs):
         words = f" {match_key(heading)} "
         for ref in refs:
             names = [ref.concept.removeprefix("new:")]
@@ -40,6 +64,7 @@ class RuleDecider:
         evidence = {}
         detail = {}
         related = {}
+        concepts = defaultdict(list)
         introduced = {r.concept for r in extraction.introduced}
         addressed = {hit.id for hit in extraction.misconceptions if hit.relation == "addresses"}
         for hit in extraction.misconceptions:
@@ -53,10 +78,18 @@ class RuleDecider:
             prior = state.concepts.get(ref.concept)
             if (
                 ref.concept not in introduced
+                and not (prior and prior.last_seen)
+                and _points_back(sentence.text, ref.surface)
+            ):
+                evidence.setdefault("REF001", quote(ref))
+                concepts["REF001"].append(ref.concept)
+            if (
+                ref.concept not in introduced
                 and state.level(ref.concept) < 2
                 and not (prior and prior.taught)
             ):
                 evidence.setdefault("LOD003", quote(ref))
+                concepts["LOD003"].append(ref.concept)
             if (
                 prior
                 and prior.cold
@@ -80,7 +113,7 @@ class RuleDecider:
 
         linked = any(
             q.id in extraction.questions_closed
-            or (q.id == f"heading-{sentence.section}" and self._heading_mentions(q.text, refs))
+            or (q.id == f"heading-{sentence.section}" and self.mentions(q.text, refs))
             for q in state.open_questions
         )
         unmotivated = (
@@ -91,6 +124,7 @@ class RuleDecider:
         )
         if unmotivated and not state.unmotivated_run:
             evidence["QUD001"] = anchor
+            concepts["QUD001"] = sorted(c for c in introduced if state.level(c) < 2)
         state.unmotivated_run = unmotivated
 
         if state.load(extraction) > persona.load_ceiling:
@@ -98,6 +132,9 @@ class RuleDecider:
                 quote(r)
                 for r in refs
                 if state.level(r.concept) < 2 or state.concepts[r.concept].cold
+            ]
+            concepts["LOD001"] = [
+                c for c in extraction.concept_ids() if state.level(c) < 2 or state.concepts[c].cold
             ]
             evidence["LOD001"] = dense[0]
             detail["LOD001"] = ", ".join(dict.fromkeys(dense))
@@ -110,15 +147,14 @@ class RuleDecider:
         ranked = [rule for rule in PRIORITY if rule in evidence and rule in self.enabled]
         if not ranked:
             return Decision()
-        winner = ranked[0]
-        return Decision(
-            signals=[
-                Signal(
-                    rule_id=winner,
-                    quote=evidence[winner],
-                    detail=detail.get(winner, ""),
-                    related=related.get(winner, []),
-                )
-            ],
-            also=ranked[1:],
-        )
+        signals = [
+            Signal(
+                rule_id=rule,
+                quote=evidence[rule],
+                detail=detail.get(rule, ""),
+                related=related.get(rule, []),
+                concepts=concepts[rule],
+            )
+            for rule in ranked
+        ]
+        return Decision(signals=signals[:1], candidates=signals, also=ranked[1:])
