@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import textwrap
 
@@ -83,6 +84,24 @@ def format_explain(results: list[LintResult]) -> str:
     return "\n".join(out) + ("\n" if out else "")
 
 
+def _standalone_label(item, takeaways):
+    """The terminal lists concepts; their full teaching sentences stay in JSON."""
+    label = item["text"]
+    if len(label.split()) > 8 or len(label) > 64:
+        return False
+    if re.match(
+        r"^(?:it|they|he|she|this|that|these|those|он|она|оно|они|это|этот|эта|эти)\b",
+        label,
+        re.I,
+    ):
+        return False
+    key = label.casefold().strip(" .!?…")
+    return all(
+        key != sentence.casefold().strip(" .!?…")
+        for sentence in (item["source"], *(t["text"] for t in takeaways))
+    )
+
+
 def format_reader_summary(results: list[LintResult]) -> str:
     """A bounded text view of the same outcomes exposed in JSON."""
     width = min(78, shutil.get_terminal_size().columns)
@@ -115,18 +134,24 @@ def format_reader_summary(results: list[LintResult]) -> str:
             for reader in readers:
                 items = reader[key]
                 visible = []
+                shown_labels = set()
                 for item in items:
                     if not item["text"]:
                         continue
                     prefix = ""
                     if key == "learned":
+                        label = item["text"].casefold()
+                        if label in shown_labels or not _standalone_label(
+                            item, reader["takeaways"]
+                        ):
+                            continue
+                        shown_labels.add(label)
                         if item["evidence"] == "example":
                             prefix = "На примере: " if ru else "Worked example: "
                         else:
                             prefix = "Введено: " if ru else "Introduced: "
                     where = ("стр." if ru else "line") + f" {item['line']}"
-                    description = item.get("explanation") or item["text"]
-                    excerpt = textwrap.shorten(description, width=215, placeholder="…")
+                    excerpt = textwrap.shorten(item["text"], width=215, placeholder="…")
                     entry = f"{prefix}{excerpt} ({where})"
                     if entry not in visible:
                         visible.append(entry)
@@ -158,7 +183,14 @@ def format_reader_summary(results: list[LintResult]) -> str:
                 for entry in visible:
                     lines.append("  • " + entry)
                 if omitted:
-                    lines.append(f"  Ещё: {omitted}" if ru else f"  {omitted} more")
+                    if key == "learned" and not visible:
+                        lines.append(
+                            f"  Данные об изменениях знаний — в JSON ({omitted})."
+                            if ru
+                            else f"  See JSON for learning evidence ({omitted} concepts)."
+                        )
+                    else:
+                        lines.append(f"  Ещё: {omitted}" if ru else f"  {omitted} more")
         wrapped = []
         for line in lines:
             indent = "    " if line.startswith("  • ") and width > 4 else ""

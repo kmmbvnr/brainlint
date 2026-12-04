@@ -7,6 +7,7 @@ from brainlint.models import Mastery, Role
 
 def reader_outcomes(personas, states, steps, sections, index):
     locations = {}
+    sources = {}
     labels = {}
     first_seen = {}
     mentions = Counter()
@@ -21,6 +22,7 @@ def reader_outcomes(personas, states, steps, sections, index):
         sentence, extraction = step.sentence, step.extraction
         loc = {"sentence": sentence.id, "line": index.position(sentence.span[0])[0]}
         locations[sentence.id] = loc
+        sources[sentence.id] = sentence.text
         mentions.update(extraction.concept_ids())
         for ref in (*extraction.introduced, *extraction.used):
             first_seen.setdefault(ref.concept, loc)
@@ -99,6 +101,7 @@ def reader_outcomes(personas, states, steps, sections, index):
                             if not example and cid in explanations
                             else {}
                         ),
+                        "source": sources[where["sentence"]],
                         "from": int(start),
                         "to": int(end),
                         "evidence": "example" if example else "introduction",
