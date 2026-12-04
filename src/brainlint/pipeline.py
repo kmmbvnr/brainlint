@@ -7,6 +7,7 @@ from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
 from brainlint.backends import Decider, ExtractionContext, Extractor
+from brainlint.canonical import match_key
 from brainlint.config import MemoryParameters, load_defaults
 from brainlint.models import (
     Decision,
@@ -15,6 +16,7 @@ from brainlint.models import (
     OpenQuestion,
     PersonaSet,
     ReaderState,
+    Role,
     Section,
     Sentence,
     Span,
@@ -101,6 +103,35 @@ def _with_spans(extraction: Extraction, text: str, span: Span) -> Extraction:
     )
 
 
+def _answers_why_heading(question, sentence, extraction, vocabulary):
+    """Recover an unrecorded closure from a stated cause and its explained outcome."""
+    if not re.match(r"^(why|почему)\b", question.text, re.I) or extraction.role != Role.MECHANISM:
+        return False
+    premises = {p.concept for p in extraction.prerequisites if p.stated_in_text}
+    if not any(ref.concept in premises for ref in extraction.used):
+        return False
+    # Match the requested outcome to the result clause, not merely to the heading's topic.
+    parts = re.split(
+        r"\b(?:so|therefore|consequently|поэтому|потому и)\b", sentence.text, maxsplit=1, flags=re.I
+    )
+    if len(parts) != 2:
+        return False
+    question_words = " " + match_key(question.text)
+    outcome = match_key(parts[1])
+    claims = [match_key(claim) for claim in extraction.claims]
+    for ref in extraction.introduced:
+        surface = match_key(ref.surface)
+        if not surface or surface not in outcome or not any(surface in claim for claim in claims):
+            continue
+        concept = vocabulary.get(ref.concept)
+        names = [ref.concept.removeprefix("new:"), ref.surface]
+        if concept:
+            names.extend([concept.label, *concept.aliases])
+        if any(question_words.endswith(" " + key) for name in names if (key := match_key(name))):
+            return True
+    return False
+
+
 def run(
     sentences: Sequence[Sentence],
     personas: PersonaSet,
@@ -115,6 +146,7 @@ def run(
 ) -> Iterator[SentenceStep]:
     """Score each sentence against the preceding reader state, then apply its evidence."""
     vocabulary = tuple(personas.vocabulary())
+    concepts_by_id = {c.id: c for c in vocabulary}
     watch_list = tuple(personas.misconceptions())
     titles = {s.id: s.title for s in sections}
     text_state = _TextState()
@@ -154,6 +186,16 @@ def run(
             claims=tuple(text_state.claims),
         )
         extraction = _with_spans(extractor.extract(sentence, context), text, sentence.span)
+        heading_id = f"heading-{sentence.section}"
+        pending = text_state.questions.get(heading_id)
+        if (
+            pending
+            and heading_id not in extraction.questions_closed
+            and _answers_why_heading(pending, sentence, extraction, concepts_by_id)
+        ):
+            extraction = extraction.model_copy(
+                update={"questions_closed": [*extraction.questions_closed, heading_id]}
+            )
         steps = []
         for persona in personas.personas:
             state = states[persona.id]
