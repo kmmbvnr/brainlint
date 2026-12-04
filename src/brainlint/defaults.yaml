@@ -33,6 +33,7 @@ llm:
     gpt-5-nano: {input: 0.05, cached_input: 0.005, output: 0.40}
     gpt-4.1-mini: {input: 0.40, cached_input: 0.10, output: 1.60}
 
+# Rule severity applies when the primary persona is affected. Other findings use info (D17).
 rules:
   LOD001:   # overload: concepts introduced or used in one step exceed the load ceiling (D14)
     enabled: true
