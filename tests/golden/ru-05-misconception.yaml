@@ -1,0 +1,70 @@
+id: ru-05-misconception
+language: ru
+text: ru-05-misconception.md
+phenomenon: misconception_clash
+kind: target
+summary: >
+  В PostgreSQL по умолчанию READ COMMITTED: каждый запрос видит данные, зафиксированные к его
+  началу. Целевой читатель уверен, что транзакция — это снимок на момент BEGIN, и предложение 3 ему
+  противоречит; текст не объясняет расхождение, а предложение 4 его не снимает. Заблуждение есть
+  только у средней персоны: новичок не ожидает ничего, эксперт знает. Ожидаемая строка расхождения
+  ok / clash / ok в таблице концепции отсутствует.
+
+concepts:
+  transaction: транзакция
+  commit: COMMIT
+  concurrent_client: параллельный клиент
+  isolation_level: уровень изоляции
+  read_committed: READ COMMITTED (каждый запрос видит зафиксированное к его началу)
+  snapshot: снимок данных
+
+personas:
+  - id: novice
+    stereotype: "Разработчик, который пишет SQL-запросы и видел BEGIN/COMMIT только как обёртку вокруг кода."
+    overlay: {transaction: 1, commit: 2, concurrent_client: 1, isolation_level: 0, read_committed: 0, snapshot: 0}
+    misconceptions: []
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Бэкенд-разработчик, который каждый день работает с транзакциями и считает, что транзакция видит данные на момент BEGIN."
+    overlay: {transaction: 3, commit: 3, concurrent_client: 2, isolation_level: 1, read_committed: 1, snapshot: 2}
+    misconceptions:
+      - "Повторный SELECT внутри одной транзакции всегда возвращает те же данные, что и первый."
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Администратор PostgreSQL, который разбирает аномалии изоляции в продакшене."
+    overlay: {transaction: 3, commit: 3, concurrent_client: 3, isolation_level: 3, read_committed: 3, snapshot: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Откройте транзакцию командой `BEGIN` и выполните `SELECT balance FROM accounts WHERE id = 1`."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Простой шаг."}
+      target: {verdict: ok, strict: hard, why: "Простой шаг."}
+      expert: {verdict: ok, strict: hard, why: "Простой шаг."}
+  - n: 2
+    text: "Пока транзакция открыта, другой клиент списывает со счёта 100 рублей и делает `COMMIT`."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Понятный сценарий."}
+      target: {verdict: ok, strict: hard, why: "Понятный сценарий; я жду, что моя транзакция этого не увидит."}
+      expert: {verdict: ok, strict: hard, why: "Классическая постановка."}
+  - n: 3
+    text: "Повторите тот же `SELECT` в первой транзакции: он вернёт уже уменьшенный баланс."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Логично: деньги списали, баланс меньше. Заблуждения нет, удивляться нечему."}
+      target: {verdict: misconception_clash, strict: hard, why: "Это противоречит тому, что я знаю о транзакциях, и текст не говорит, почему. Я решу, что в статье ошибка. Исправление: прямо сказать, что снимок берётся на каждый запрос, а не на BEGIN."}
+      expert: {verdict: ok, strict: hard, why: "Верно для READ COMMITTED."}
+  - n: 4
+    text: "Так работает уровень изоляции по умолчанию."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: soft, why: "Новый термин назван без объяснения, но он один и сейчас мне не нужен; спорно, стоит ли предупреждать."}
+      target: {verdict: ok, strict: soft, why: "Намёк, что есть другие уровни, но заблуждение не названо; предупреждение уже выдано на предложении 3, второе не нужно."}
+      expert: {verdict: ok, strict: hard, why: "Верно."}

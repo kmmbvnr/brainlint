@@ -1,0 +1,73 @@
+id: ru-03-filler
+language: ru
+text: ru-03-filler.md
+phenomenon: redundant
+kind: target
+summary: >
+  «Вода»: предложение 1 — общее место, предложение 2 — штамп «как известно» с тенью смысла,
+  предложение 5 выглядит как вывод («Таким образом»), но повторяет предложение 1 и не подводит итог
+  сказанному. Роль recap не должна спасать предложение 5 от предупреждения. Определение и совет —
+  контроль: они не должны срабатывать.
+
+concepts:
+  logging: логирование
+  log_record: запись лога (событие, время, модуль)
+  log_level: уровень важности
+  filtering: фильтрация по уровню
+
+personas:
+  - id: novice
+    stereotype: "Студент, который пишет первые приложения и отлаживает их через print."
+    overlay: {logging: 1, log_record: 0, log_level: 0, filtering: 0}
+    misconceptions: []
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Разработчик, который пишет в лог через print-подобные вызовы и не пользуется уровнями."
+    overlay: {logging: 2, log_record: 1, log_level: 1, filtering: 1}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "SRE, который настраивает сбор и поиск логов для десятков сервисов."
+    overlay: {logging: 3, log_record: 3, log_level: 3, filtering: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "В современном мире разработки логирование играет очень важную роль."
+    role: filler
+    expect:
+      novice: {verdict: redundant, strict: hard, why: "Общее место без содержания; убрать."}
+      target: {verdict: redundant, strict: hard, why: "Ничего не сообщает."}
+      expert: {verdict: redundant, strict: hard, why: "Ничего не сообщает."}
+  - n: 2
+    text: "Как известно, без логов невозможно понять, что происходит с приложением."
+    role: motivation
+    expect:
+      novice: {verdict: redundant, strict: soft, why: "Мне это не «известно», но мысль «логи нужны, чтобы понять, что происходит» — слабая мотивация. Правильный совет — не «удалить», а заменить штамп конкретной ситуацией. Спорно."}
+      target: {verdict: redundant, strict: hard, why: "Я это знаю; штамп «как известно» ничего не добавляет."}
+      expert: {verdict: redundant, strict: hard, why: "Ничего нового."}
+  - n: 3
+    text: "Лог — это запись о событии в программе: что случилось, когда и в каком модуле."
+    role: definition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Первое полезное предложение; три поля записи — понятно."}
+      target: {verdict: ok, strict: hard, why: "Короткое точное определение."}
+      expert: {verdict: ok, strict: soft, why: "Известно, но одно определение — не повод для предупреждения."}
+  - n: 4
+    text: "Записывайте вместе с сообщением уровень важности, чтобы потом отделить ошибки от отладочных сообщений."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Новое понятие сразу с объяснением, зачем оно."}
+      target: {verdict: ok, strict: hard, why: "Ровно то, чего мне не хватает."}
+      expert: {verdict: ok, strict: soft, why: "Известно; одно предложение."}
+  - n: 5
+    text: "Таким образом, можно с уверенностью сказать, что логирование — это важно."
+    role: filler
+    expect:
+      novice: {verdict: redundant, strict: hard, why: "Похоже на вывод, но повторяет предложение 1 и не опирается на 3-4; убрать или заменить настоящим итогом."}
+      target: {verdict: redundant, strict: hard, why: "Пустой псевдовывод."}
+      expert: {verdict: redundant, strict: hard, why: "Пустой псевдовывод."}

@@ -1,0 +1,105 @@
+id: ru-06-recap
+language: ru
+text: ru-06-recap.md
+phenomenon: redundant
+kind: control
+summary: >
+  Восемь предложений о Cache-Control и ETag, затем заголовок «Итог» и одно предложение-итог.
+  Итог не добавляет новых понятий, а Cache-Control упомянут восемь предложений назад, но итог не должен
+  получать ни «избыточно», ни «холодную ссылку» для новичка и целевого читателя: напомнить
+  остывшее после длинного раздела — его работа. Для эксперта весь текст ниже порога, допустима одна
+  заметка на окно 1-9.
+
+concepts:
+  cache_control: заголовок Cache-Control
+  max_age: max-age (срок хранения)
+  stale_copy: устаревшая копия
+  etag: ETag (отпечаток содержимого)
+  conditional_request: условный запрос If-None-Match
+  not_modified: ответ 304 Not Modified
+
+personas:
+  - id: novice
+    stereotype: "Начинающий веб-разработчик: знает, что браузер что-то кеширует, и чистит кеш, когда «не обновляется»."
+    overlay: {cache_control: 0, max_age: 0, stale_copy: 0, etag: 0, conditional_request: 0, not_modified: 0}
+    misconceptions:
+      - "Когда срок кеша истёк, браузер скачивает файл заново целиком."
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Фронтенд-разработчик, который настраивал Cache-Control для статики по чек-листу, но ETag не трогал."
+    overlay: {cache_control: 2, max_age: 2, stale_copy: 1, etag: 1, conditional_request: 0, not_modified: 1}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Инженер CDN, который отлаживает заголовки кеширования каждый день."
+    overlay: {cache_control: 3, max_age: 3, stale_copy: 3, etag: 3, conditional_request: 3, not_modified: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Когда сервер отдаёт файл, он может добавить заголовок `Cache-Control`."
+    role: definition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Одно новое понятие."}
+      target: {verdict: ok, strict: hard, why: "Знакомое начало."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "Весь текст — азы для эксперта; допустима одна заметка «опытные читатели могут пропустить» на окно, отсутствие заметки тоже допустимо."}
+  - n: 2
+    text: "Значение `max-age=3600` разрешает браузеру час пользоваться сохранённой копией и не спрашивать сервер."
+    role: example
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Конкретное значение с понятным смыслом."}
+      target: {verdict: ok, strict: hard, why: "Знаю."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}
+  - n: 3
+    text: "Через час копия считается устаревшей, но браузер не выбрасывает её сразу."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Противоречит моему ожиданию, но прямо об этом говорит и создаёт вопрос «а что тогда?»."}
+      target: {verdict: ok, strict: hard, why: "Новое для меня, понятно."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}
+  - n: 4
+    text: "Вместе с файлом сервер мог прислать заголовок `ETag` — короткий отпечаток содержимого."
+    role: definition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Одно новое понятие с определением."}
+      target: {verdict: ok, strict: hard, why: "Наконец объяснили, что такое ETag."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}
+  - n: 5
+    text: "Устаревшую копию браузер проверяет: отправляет запрос с заголовком `If-None-Match`, в котором повторяет этот отпечаток."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Отвечает на вопрос из предложения 3; «отпечаток» ещё свежий."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}
+  - n: 6
+    text: "Если файл на сервере не менялся, сервер отвечает кодом `304` без тела, и браузер снова пользуется своей копией."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Понятная ветка «да»."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}
+  - n: 7
+    text: "Если файл изменился, сервер присылает новую версию с новым `ETag`."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Ветка «нет», симметрична предыдущей."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}
+  - n: 8
+    text: "Так браузер экономит трафик даже после того, как срок хранения истёк."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Связывает механизм с пользой и снимает моё заблуждение."}
+      target: {verdict: ok, strict: hard, why: "Короткий вывод."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}
+  - n: 9
+    text: "`Cache-Control` говорит браузеру, сколько можно не спрашивать сервер, а `ETag` позволяет дёшево проверить, не изменился ли файл."
+    role: recap
+    expect:
+      novice: {verdict: ok, strict: hard, why: "После восьми предложений я помню механизм, но уже путаю, какой заголовок за что отвечает; итог раскладывает по местам. Не «избыточно» и не «холодная ссылка»: напомнить Cache-Control — его работа."}
+      target: {verdict: ok, strict: hard, why: "Итог, который я сохраню себе в заметки."}
+      expert: {verdict: redundant, strict: soft, window: [1, 9], why: "См. предложение 1."}

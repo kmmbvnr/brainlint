@@ -1,0 +1,70 @@
+id: ru-07-question-first
+language: ru
+text: ru-07-question-first.md
+phenomenon: unmotivated
+kind: control
+summary: >
+  Те же факты, что в ru-04-unmotivated, в порядке «вопрос — ответ — механизм». Ничего не должно
+  срабатывать для новичка и целевого читателя: вопрос в предложении 1 — не вода и не «ответ без
+  вопроса», механизм в 3-4 уже мотивирован. Если инструмент предупреждает здесь так же, как в ru-04,
+  он не различает порядок изложения.
+
+concepts:
+  cross_origin_request: запрос на другой домен
+  same_origin_policy: политика одного источника
+  preflight: предварительный запрос OPTIONS
+  origin_header: заголовок Origin
+  request_method_header: заголовок Access-Control-Request-Method
+  allow_methods_header: заголовок Access-Control-Allow-Methods
+  csrf_risk: изменение данных на чужом сайте от имени пользователя
+
+personas:
+  - id: novice
+    stereotype: "Фронтенд-разработчик на первой работе: делает fetch к API и впервые увидел в консоли ошибку CORS."
+    overlay: {cross_origin_request: 1, same_origin_policy: 0, preflight: 0, origin_header: 0, request_method_header: 0, allow_methods_header: 0, csrf_risk: 0}
+    misconceptions:
+      - "CORS — это защита сервера от чужих запросов."
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Бэкенд-разработчик, который добавлял CORS-заголовки по ответу со Stack Overflow, не понимая, от чего они защищают."
+    overlay: {cross_origin_request: 2, same_origin_policy: 1, preflight: 1, origin_header: 1, request_method_header: 0, allow_methods_header: 2, csrf_risk: 1}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Специалист по веб-безопасности, который проводит аудит CORS-политик."
+    overlay: {cross_origin_request: 3, same_origin_policy: 3, preflight: 3, origin_header: 3, request_method_header: 3, allow_methods_header: 3, csrf_risk: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Почему браузер не отправляет запрос `PUT` на другой домен сразу?"
+    role: open_question
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Хороший вопрос, я сам о нём думал, глядя на ошибку в консоли. Не вода и не «ответ без вопроса»: это и есть вопрос."}
+      target: {verdict: ok, strict: hard, why: "Вопрос, который задаёт тему."}
+      expert: {verdict: ok, strict: hard, why: "Одна вводная фраза."}
+  - n: 2
+    text: "Иначе скрипт с одного сайта мог бы незаметно менять данные на другом сайте от имени пользователя."
+    role: motivation
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Ответ сразу; моё заблуждение исправлено явно."}
+      target: {verdict: ok, strict: hard, why: "То, чего мне не хватало."}
+      expert: {verdict: ok, strict: hard, why: "Коротко и верно."}
+  - n: 3
+    text: "Поэтому браузер сначала спрашивает разрешения: отправляет запрос `OPTIONS` с заголовками `Origin` и `Access-Control-Request-Method`."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: soft, why: "Мотивация есть, «спрашивает разрешения» я понял; два имени заголовков новые, но их не нужно понимать по отдельности. Перегрузка спорна, «ответ без вопроса» — точно нет."}
+      target: {verdict: ok, strict: hard, why: "Теперь ясно, зачем заголовки, которые я ставил."}
+      expert: {verdict: ok, strict: hard, why: "Точное описание."}
+  - n: 4
+    text: "Сервер отвечает заголовком `Access-Control-Allow-Methods`, и только если `PUT` в нём есть, браузер отправляет настоящий запрос."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Завершает механизм, который я уже жду."}
+      target: {verdict: ok, strict: hard, why: "Связывает с заголовком, который я знаю."}
+      expert: {verdict: ok, strict: hard, why: "Точное описание."}
