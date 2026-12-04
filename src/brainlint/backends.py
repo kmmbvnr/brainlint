@@ -118,6 +118,7 @@ class ReplayFixture(BaseModel):
     recorded_with: dict[str, str] = Field(default_factory=dict)
     """Provenance, e.g. ``{"model": "...", "date": "..."}`` or ``{"model": "hand-written"}``."""
     extractions: list[RecordedExtraction] = Field(default_factory=list)
+    goal_responses: dict[str, dict] = Field(default_factory=dict)
     signals: list[RecordedSignal] = Field(default_factory=list)
 
     @classmethod
@@ -139,6 +140,7 @@ class ReplayFixture(BaseModel):
         for file in sorted(path.rglob("*.json")):
             fixture = cls.load(file)
             merged.extractions.extend(fixture.extractions)
+            merged.goal_responses.update(fixture.goal_responses)
             merged.signals.extend(fixture.signals)
         return merged
 
@@ -210,6 +212,7 @@ def save_recording(
     *,
     source: str,
     config: Config,
+    goal_responses: dict | None = None,
 ) -> None:
     provenance = {"backend": config.backend, "lang": config.lang, "date": date.today().isoformat()}
     if config.backend == "openai":
@@ -220,7 +223,12 @@ def save_recording(
             "prompt_version": PROMPT_VERSION,
             "reasoning_effort": str(config.llm.get("reasoning_effort")),
         }
-    fixture = ReplayFixture(source=source, recorded_with=provenance, extractions=records)
+    fixture = ReplayFixture(
+        source=source,
+        recorded_with=provenance,
+        extractions=records,
+        goal_responses=goal_responses or {},
+    )
     Path(path).write_text(
         fixture.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8"
     )
@@ -230,15 +238,23 @@ def build_decider(config: Config) -> Decider:
     """Use recorded decisions when present, otherwise compute them from the extraction."""
     if config.backend == "replay":
         return build_backends(config)[1]
+    if config.rule("RED002").enabled:
+        return build_backends(config)[1]
     return RuleDecider(config)
 
 
 def build_backends(config: Config) -> tuple[Extractor, Decider]:
     """The extractor and decider selected by ``llm.backend``."""
+    from brainlint.goals import GoalPredicate
+
+    enabled = config.rule("RED002").enabled
+    pricing = config.llm["pricing"]
     if config.backend == "openai":
         from brainlint.llm import make_openai_extractor
 
-        return make_openai_extractor(config.llm), RuleDecider(config)
+        extractor = make_openai_extractor(config.llm)
+        goal = GoalPredicate(pricing, client=extractor.client) if enabled else None
+        return extractor, RuleDecider(config, goal)
     if config.backend == "replay":
         fixtures = config.llm.get("fixtures")
         if not fixtures:
@@ -247,6 +263,9 @@ def build_backends(config: Config) -> tuple[Extractor, Decider]:
                 "or pass --fixtures DIR"
             )
         fixture = ReplayFixture.load_all(fixtures)
+        if enabled:
+            goal = GoalPredicate(pricing, recordings=fixture.goal_responses)
+            return ReplayExtractor(fixture), RuleDecider(config, goal)
         return ReplayExtractor(fixture), (
             ReplayDecider(fixture) if fixture.signals else RuleDecider(config)
         )

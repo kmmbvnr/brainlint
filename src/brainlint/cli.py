@@ -96,6 +96,7 @@ def run_check(args: argparse.Namespace) -> int:
 
     results: list[LintResult] = []
     records: list[RecordedExtraction] = []
+    goal_responses = {}
     had_error = False
     for path in paths:
         try:
@@ -103,6 +104,8 @@ def run_check(args: argparse.Namespace) -> int:
             if args.record:
                 extractor = Recorder(extractor, records)
             results.append(lint(read_source(path, args.stdin_format), config, extractor, decider))
+            if args.record and getattr(decider, "goal", None) is not None:
+                goal_responses.update(decider.goal.responses)
         except SourceError as exc:
             _error(str(exc))
             had_error = True
@@ -112,7 +115,11 @@ def run_check(args: argparse.Namespace) -> int:
 
     if args.record:
         save_recording(
-            args.record, records, source=", ".join(r.path for r in results), config=config
+            args.record,
+            records,
+            source=", ".join(r.path for r in results),
+            config=config,
+            goal_responses=goal_responses,
         )
     if args.explain and args.format == "text":
         sys.stdout.write(format_explain(results))

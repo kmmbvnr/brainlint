@@ -33,7 +33,9 @@ def _points_back(text, surface):
 
 
 class RuleDecider:
-    def __init__(self, config):
+    def __init__(self, config, goal=None):
+        self.goal = goal
+        self.threshold = config.rule("RED002").params["threshold"]
         self.vocabulary = config.require_personas().concepts
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
 
@@ -55,6 +57,11 @@ class RuleDecider:
     def decide(
         self, sentence: Sentence, extraction: Extraction, persona: Persona, state: ReaderState
     ) -> Decision:
+        goal_probability = (
+            self.goal.evaluate(sentence, extraction, persona, state)
+            if self.goal is not None and persona.goal.strip()
+            else None
+        )
         refs = [*extraction.introduced, *extraction.used]
 
         def quote(ref):
@@ -145,6 +152,11 @@ class RuleDecider:
         ):
             evidence["RED001"] = sentence.text
         ranked = [rule for rule in PRIORITY if rule in evidence and rule in self.enabled]
+        if goal_probability is not None and goal_probability >= self.threshold:
+            evidence["RED002"] = sentence.text
+            detail["RED002"] = persona.goal.strip().rstrip(".")
+            position = ranked.index("RED001") if "RED001" in ranked else len(ranked)
+            ranked.insert(position, "RED002")
         if not ranked:
             return Decision()
         signals = [

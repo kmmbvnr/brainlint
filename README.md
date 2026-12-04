@@ -105,6 +105,23 @@ comparison with the annotated English and Russian cases.
 | QUD003 | open-question-overload | More open questions pending than the reader can hold |
 | REF001 | dangling-reference | Refers to something the text never introduced |
 
+### Experimental goal relevance (RED002)
+
+Enable `rules: {RED002: {enabled: true, params: {threshold: 0.5}}}` to ask OpenAI
+Decisions whether a sentence serves each reader’s stated goal. This adds one request
+per sentence and persona with a nonempty goal. Each request includes the sentence,
+extraction, persona and preceding reader state. Decisions uses `gpt-6-luna` and omits
+the unsupported `store` parameter. The default threshold of 0.5 is experimental.
+A refusal produces no RED002 candidate. D15 priority can move a positive candidate
+into `metrics.also`.
+
+Decisions responses use a separate disk cache keyed by the full request. The JSON
+summary includes Decisions usage in the totals and provides a breakdown under
+`llm.decisions`. Use `--record FILE` during an opted-in run to save the predicate
+responses alongside the extractions. Replay with the same goal, state and extraction
+from that fixture. A missing recording reports an error. With the OpenAI backend,
+`BRAINLINT_OFFLINE=1` permits cache hits only.
+
 ## Configuration
 
 `src/brainlint/defaults.yaml` holds every setting. `--config FILE` is merged over it, and

@@ -65,9 +65,10 @@ rules:
   RED001:   # redundant (D16)
     enabled: true
     params: {}
-  RED002:   # off-goal: irrelevant to the persona's goal (D9)
-    enabled: true
-    params: {}
+  RED002:   # experimental per-reader Decisions predicate (#32), explicitly opt in
+    enabled: false
+    params:
+      threshold: 0.5
   MIS001:   # misconception-clash (D11)
     enabled: true
     params: {}
