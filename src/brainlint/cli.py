@@ -21,6 +21,7 @@ from brainlint.config import BACKENDS, ConfigError, load_config
 from brainlint.init import CONFIG_NAME, initialize
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
+from brainlint.passage import format_passage_review, passage_review, review_status
 from brainlint.report import format_explain, format_json, format_reader_summary, format_text
 from brainlint.rules import REGISTRY
 from brainlint.sources import STDIN, STDIN_NAME, SourceError, expand_paths, read_source
@@ -76,6 +77,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="show the final reader model; add --explain for all evidence and source quotations",
     )
+    check.add_argument(
+        "--passage-review",
+        action="store_true",
+        help="review passage placement using existing off-goal signals (experimental)",
+    )
     return parser
 
 
@@ -117,6 +123,10 @@ def run_check(args: argparse.Namespace) -> int:
             if args.record:
                 extractor = Recorder(extractor, records)
             results.append(lint(read_source(path, args.stdin_format), config, extractor, decider))
+            if args.passage_review:
+                result = results[-1]
+                result.summary["passage_review"] = passage_review(result)
+                result.summary["passage_review_status"] = review_status(result, config, decider)
             if args.record and getattr(decider, "goal", None) is not None:
                 goal_responses.update(decider.goal.responses)
         except SourceError as exc:
@@ -136,6 +146,8 @@ def run_check(args: argparse.Namespace) -> int:
         )
     if args.format == "json":
         sys.stdout.write(format_json(results))
+    elif args.passage_review:
+        sys.stdout.write(format_passage_review(results))
     elif args.reader_summary:
         sys.stdout.write(format_reader_summary(results, detailed=args.explain))
     elif args.explain:

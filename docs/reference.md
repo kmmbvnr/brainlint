@@ -198,3 +198,9 @@ records which methods to use or evaluate next.
 uv run pytest          # offline; any network connection fails the test run
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## Review passage placement
+
+With RED002 enabled in your reader configuration, add `--passage-review` to check whether an aside interrupts a task that resumes later. The experimental view uses the signals from that run. It shows the reader's goal, the passage, the earlier task, the return and any later use it identifies. A service detail might belong in a note for an operator while a maintainer needs a shorter version in the instructions. The writer chooses the edit.
+
+Use `--passage-review --format json` for exact spans under `texts[].summary.passage_review`. Check `passage_review_status` alongside the list. An evaluated review can find no actionable candidates. A disabled review gives instructions for enabling RED002. Supplied signals and incomplete decisions are reported separately. Analyzing placement makes no additional model calls. RED002 itself still requires its usual opt-in and recorded or live decisions. The review looks for explicit instructions and shared terms. It can miss a return expressed indirectly or a later dependency under different wording.
