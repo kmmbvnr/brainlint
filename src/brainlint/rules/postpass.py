@@ -93,12 +93,18 @@ def _example_cue(steps, n):
 
 def _sentence_findings(steps, config, decider):
     previous = {}
+    definitions = {}
     for n, step in enumerate(steps):
+        if n and step.sentence.section != steps[n - 1].sentence.section:
+            definitions.clear()
         current = {}
         cue = _example_cue(steps, n)
         for reader in step.personas:
             d = reader.decision
             surviving = []
+            reported = definitions.setdefault(reader.persona_id, {})
+            for ref in step.extraction.introduced:
+                reported.pop(ref.concept, None)
             for signal in d.candidates:
                 if signal.rule_id == "RED001" and cue:
                     continue
@@ -113,6 +119,15 @@ def _sentence_findings(steps, config, decider):
                     else config.windows.late_resolution_sentences
                 )
                 related = _resolution(signal, step, steps[n + 1 : n + 1 + width], decider)
+                if not related and signal.rule_id == "LOD003":
+                    fresh = [c for c in signal.concepts if c not in reported]
+                    if not fresh:
+                        related = list(dict.fromkeys(reported[c] for c in signal.concepts))
+                    elif signal.object_id not in fresh:
+                        ref = next(r for r in step.extraction.used if r.concept in fresh)
+                        signal.object_id = ref.concept
+                        signal.quote = decider.terms.quote(ref, step.sentence.text)
+                    signal.concepts = fresh or signal.concepts
                 prior = previous.get(reader.persona_id)
                 if (
                     not related
@@ -131,6 +146,8 @@ def _sentence_findings(steps, config, decider):
             d.also = [s.rule_id for s in surviving[1:]]
             if surviving:
                 current[reader.persona_id] = surviving[0]
+                if surviving[0].rule_id == "LOD003":
+                    reported[surviving[0].object_id] = step.sentence.id
         previous = current
 
 
@@ -149,7 +166,19 @@ def _redundancy(section, config):
             run = list(group)
             if not low or len(run) < config.windows.boring_run_sentences:
                 continue
+            # A familiar sequence can still pose the question the passage answers,
+            # or supply the only quoted observation behind a subsequent inference.
+            if any(s.extraction.questions_opened or s.extraction.questions_closed for s in run):
+                continue
             first, last = run[0], run[-1]
+            if any(
+                p.given and p.given.casefold() in s.sentence.text.casefold()
+                for later in section
+                if later.sentence.span[0] >= last.sentence.span[1]
+                for p in later.extraction.prerequisites
+                for s in run
+            ):
+                continue
             first.personas[index].decision.signals.append(
                 Signal(
                     rule_id="RED001",

@@ -6,7 +6,16 @@ import re
 from collections import defaultdict
 
 from brainlint.canonical import match_key
-from brainlint.models import Decision, Extraction, Persona, ReaderState, Role, Sentence, Signal
+from brainlint.models import (
+    Decision,
+    Extraction,
+    ObservationBridge,
+    Persona,
+    ReaderState,
+    Role,
+    Sentence,
+    Signal,
+)
 from brainlint.rules.purpose import serves_purpose
 from brainlint.terms import TermEvidence
 
@@ -162,13 +171,16 @@ class RuleDecider:
                 label = self.vocabulary.get(ref.concept)
                 detail["MEM001"] = label.label if label and label.label else prior.surface
                 related["MEM001"] = [prior.last_seen]
+        bridge = None
         for pre in extraction.prerequisites:
             if (
                 not pre.stated_in_text
                 and pre.concept not in introduced
                 and pre.prior_level(state) < 2
             ):
-                evidence["LOD002"] = anchor
+                if isinstance(pre, ObservationBridge):
+                    bridge = pre.concept
+                evidence["LOD002"] = pre.target if bridge else anchor
                 if pre.proposition.strip():
                     objects["LOD002"] = pre.concept
                 detail["LOD002"] = pre.proposition.rstrip(".") or anchor
@@ -208,6 +220,9 @@ class RuleDecider:
             if p is None or p < threshold:
                 evidence.pop(rule, None)
         ranked = [rule for rule in PRIORITY if rule in evidence and rule in self.enabled]
+        if bridge in concepts["LOD003"] and "LOD003" in ranked and "LOD002" in ranked:
+            ranked.remove("LOD002")
+            ranked.insert(ranked.index("LOD003"), "LOD002")
         if goal_probability is not None and goal_probability >= self.threshold:
             evidence["RED002"] = sentence.text
             detail["RED002"] = persona.goal.strip().rstrip(".")

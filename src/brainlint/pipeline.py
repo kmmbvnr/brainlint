@@ -15,6 +15,7 @@ from brainlint.models import (
     Decision,
     Extraction,
     Finding,
+    ObservationBridge,
     OpenQuestion,
     PersonaSet,
     ReaderState,
@@ -99,6 +100,44 @@ def _supported_premise(pre, sentence, extraction, context):
         re.I,
     )
     return not (gloss and extraction.role == Role.TRANSITION and not inference)
+
+
+def _observation_bridge(pre, extraction, previous, context, terms):
+    if (
+        pre.stated_in_text
+        or not previous
+        or not pre.target
+        or not pre.given
+        or extraction.role not in (Role.CLAIM, Role.MECHANISM)
+    ):
+        return pre
+    sentence, observed = previous
+    if pre.given.casefold() not in sentence.text.casefold() or not any(
+        ref.concept == pre.concept and ref.span for ref in (*observed.introduced, *observed.used)
+    ):
+        return pre
+    proposition = " " + match_key(pre.proposition) + " "
+    outcomes = {
+        ref.concept: ref
+        for ref in extraction.used
+        if ref.span
+        and ref.surface.casefold() in pre.target.casefold()
+        and ref.concept not in observed.concept_ids()
+        and ref.concept in terms.term_names
+        and any(" " + name + " " in proposition for name in terms.term_names[ref.concept])
+    }
+    if len(outcomes) != 1:
+        return pre
+    outcome = next(iter(outcomes))
+    stated = pre.proposition.strip(" .").casefold() in {
+        c.strip(" .").casefold() for c in context.claims
+    }
+    return ObservationBridge(
+        **(
+            pre.model_dump()
+            | {"concept": outcome, "observation_concept": pre.concept, "stated_in_text": stated}
+        )
+    )
 
 
 def _task_mapping(extraction, sentence, context, vocabulary):
@@ -526,12 +565,14 @@ def run(
             [mapping]
             if mapping
             else [
-                p
+                _observation_bridge(
+                    p, extraction, None if section_start else previous_step, context, terms
+                )
                 for p in extraction.prerequisites
                 if _supported_premise(p, sentence, extraction, context)
             ]
         )
-        if mapping or len(supported) != len(extraction.prerequisites):
+        if supported != extraction.prerequisites:
             extraction = extraction.model_copy(update={"prerequisites": supported})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)
