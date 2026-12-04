@@ -1,0 +1,172 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": []
+      },
+      "text": "Осмотрите номера на обоих концах полки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "У полки номера четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Размах номеров равен шести."
+        ],
+        "introduced": [
+          {
+            "concept": "shelf_span",
+            "named": false,
+            "surface": "размах"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:subtraction",
+            "given": "у полки номера четыре и десять",
+            "proposition": "Чтобы получить размах номеров, нужно вычесть меньший номер из большего.",
+            "stated_in_text": false,
+            "target": "хранитель вычитает четыре из десяти и отмечает размах шесть"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:custodian",
+            "named": true,
+            "surface": "хранитель"
+          },
+          {
+            "concept": "new:shelf_numbers",
+            "named": true,
+            "surface": "номерами"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "У полки номера четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Размах номеров равен шести."
+        ],
+        "introduced": [
+          {
+            "concept": "shelf_span",
+            "named": true,
+            "surface": "размах"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:subtraction",
+            "given": "у полки номера четыре и десять",
+            "proposition": "Чтобы получить размах номеров, нужно вычесть меньший номер из большего.",
+            "stated_in_text": false,
+            "target": "хранитель вычитает четыре из десяти и отмечает размах шесть"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:custodian",
+            "named": true,
+            "surface": "хранитель"
+          },
+          {
+            "concept": "new:shelf_numbers",
+            "named": true,
+            "surface": "номерами"
+          }
+        ]
+      },
+      "text": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть."
+    },
+    {
+      "extraction": {
+        "claims": [],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "surface": "код полки"
+          },
+          {
+            "concept": "new:shelf_numbers",
+            "named": true,
+            "surface": "номерами"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "surface": "код полки"
+          },
+          {
+            "concept": "new:shelf_numbers",
+            "named": true,
+            "surface": "номерами"
+          }
+        ]
+      },
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "ru",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "P01"
+}

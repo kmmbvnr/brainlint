@@ -1,0 +1,198 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "На карточке кружки указана масса кружки с водой.",
+          "На карточке кружки указана масса пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "surface": "масса пустой кружки"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "definition",
+        "used": []
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "На карточке кружки указана масса кружки с водой.",
+          "На карточке кружки указана масса пустой кружки."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "surface": "масса пустой кружки"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "definition",
+        "used": []
+      },
+      "text": "На карточке кружки указаны масса с водой и масса пустой кружки."
+    },
+    {
+      "extraction": {
+        "claims": [],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "Масса кружки с водой — 700 граммов, масса пустой кружки — 200 граммов.",
+            "proposition": "Масса воды равна разности между массой кружки с водой и массой пустой кружки.",
+            "stated_in_text": false,
+            "target": "Заполнить поле «налив» значением 500 граммов."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "поле «налив»"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "Масса кружки с водой — 700 граммов, масса пустой кружки — 200 граммов.",
+            "proposition": "Масса воды равна разности между массой кружки с водой и массой пустой кружки.",
+            "stated_in_text": false,
+            "target": "Заполнить поле «налив» значением 500 граммов."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": true,
+            "surface": "поле «налив»"
+          }
+        ]
+      },
+      "text": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле «налив»."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Чтобы заполнить поле «налив» в карточке кружки, нужно вычесть массу пустой кружки из массы кружки с водой."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "surface": "поля «налив»"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "На карточке кружки указана масса кружки с водой и масса пустой кружки.",
+            "proposition": "Разность массы кружки с водой и массы пустой кружки равна массе воды в кружке.",
+            "stated_in_text": false,
+            "target": "вычтите массу пустой кружки из массы кружки с водой"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "массу пустой кружки"
+          },
+          {
+            "concept": "new:full_mug_mass",
+            "named": true,
+            "surface": "массы кружки с водой"
+          }
+        ]
+      },
+      "prompt_version": "extract-v3",
+      "raw": {
+        "claims": [
+          "Чтобы заполнить поле «налив» в карточке кружки, нужно вычесть массу пустой кружки из массы кружки с водой."
+        ],
+        "introduced": [
+          {
+            "concept": "fill_field",
+            "named": true,
+            "surface": "поля «налив»"
+          }
+        ],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "fill_field",
+            "given": "На карточке кружки указана масса кружки с водой и масса пустой кружки.",
+            "proposition": "Разность массы кружки с водой и массы пустой кружки равна массе воды в кружке.",
+            "stated_in_text": false,
+            "target": "вычтите массу пустой кружки из массы кружки с водой"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:empty_mug_mass",
+            "named": true,
+            "surface": "массу пустой кружки"
+          },
+          {
+            "concept": "new:full_mug_mass",
+            "named": true,
+            "surface": "массы кружки с водой"
+          }
+        ]
+      },
+      "text": "В карточке кружки для поля «налив» вычтите массу пустой кружки из массы кружки с водой."
+    }
+  ],
+  "format": "brainlint-replay/2",
+  "goal_responses": {},
+  "recorded_with": {
+    "backend": "openai",
+    "date": "2026-12-04",
+    "lang": "ru",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "low"
+  },
+  "signals": [],
+  "source": "B14"
+}
