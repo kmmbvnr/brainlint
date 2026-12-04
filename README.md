@@ -19,6 +19,25 @@ uv sync
 uv run --env-file .env brainlint check article.md
 ```
 
+To see what a simulated reader might take away from the article, run:
+
+```sh
+uv run --env-file .env brainlint check article.md --reader-summary
+```
+
+The standalone view shows up to two takeaways drawn from extracted explanations, with
+source lines. It compares each reader’s starting knowledge with their final modeled
+knowledge, distinguishes introductions from worked examples, and lists questions still
+open after the final sentence. It also shows previously familiar concepts used in the
+article, beliefs the text addresses and concepts recalled after a gap when available.
+Matching reader sections appear once. Each section shows up to three items per group
+and counts the rest. These are simulated outcomes. Generating the summary uses the
+existing extraction and makes no additional model requests.
+
+Use `--format json` for the full lists in `texts[].summary.reader_outcomes`, or
+`brainlint.analyze_text(...).reader_outcomes` in Python. The report changes the view
+only: exit codes are still 0 for clean, 1 for findings and 2 for errors.
+
 The built-in primary reader aims to understand the article's main ideas. Use `--lang ru`
 for a Russian article. To describe your own reader, run the optional setup:
 
@@ -55,7 +74,7 @@ One language per run (D19, as Airlint): `lang` comes from the config or `--lang`
 so a directory with English and Russian texts needs two runs.
 
 ```text
-brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--explain]
+brainlint check PATH... [--format text|json] [--config FILE] [--lang ru|en] [--explain] [--reader-summary]
                         [--stdin-format text|md] [--backend openai|replay] [--fixtures PATH]
                         [--record FILE]
 ```

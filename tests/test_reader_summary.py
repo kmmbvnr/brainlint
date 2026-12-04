@@ -1,0 +1,132 @@
+import json
+
+import pytest
+
+from brainlint import cli
+from brainlint.report import format_json, format_reader_summary
+from tests.test_rule_decider import evaluate
+
+
+def test_terminal_state_and_evidence():
+    ref = {"concept": "new:token", "surface": "token"}
+    result = evaluate(
+        [
+            (
+                "Can we reuse a token?",
+                {
+                    "used": [ref, {"concept": "known", "surface": "reuse"}],
+                    "questions_opened": [{"id": "q", "text": "Can we reuse a token?"}],
+                },
+            ),
+            (
+                "A token identifies a record.",
+                {
+                    "role": "definition",
+                    "introduced": [ref],
+                    "claims": ["A token identifies a record."],
+                },
+            ),
+            ("Use this token to open a record.", {"role": "example", "used": [ref]}),
+            (
+                "Each token expires.",
+                {
+                    "used": [ref],
+                    "role": "claim",
+                    "questions_closed": ["q", "heading-1"],
+                    "misconceptions": [{"id": "bug", "relation": "addresses"}],
+                },
+            ),
+        ],
+        heading="## What identifies a record?\n\n",
+    )
+    (model,) = result.analysis.reader_outcomes
+    assert model == json.loads(format_json([result]))["texts"][0]["summary"]["reader_outcomes"][0]
+    (learned,) = model["learned"]
+    assert (learned["text"], learned["from"], learned["to"], learned["line"]) == ("token", 0, 2, 7)
+    assert model["takeaways"] == [
+        {
+            "text": "A token identifies a record.",
+            "source": "A token identifies a record.",
+            "sentence": "s2",
+            "line": 5,
+        }
+    ]
+    assert model["open_questions"] == []
+    assert model["addressed"][0]["line"] == 9
+    assert model["prior"][0]["concept"] == "known"
+    report = format_reader_summary([result])
+    assert "new:token" not in report and "Worked example: token (line 7)" in report
+
+
+def test_open_question_at_end_and_bare_mention():
+    (model,) = evaluate(
+        [
+            (
+                "What about tokens?",
+                {
+                    "used": [{"concept": "new:token", "surface": "tokens"}],
+                    "questions_opened": [{"id": "q", "text": "What about tokens?"}],
+                },
+            ),
+        ],
+        heading="## Why read?\n\n",
+    ).analysis.reader_outcomes
+    assert model["learned"] == []
+    assert [(q["text"], q["line"]) for q in model["open_questions"]] == [
+        ("Why read?", 1),
+        ("What about tokens?", 3),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("lang", "article", "title"),
+    [
+        ("en", "event-loop", "Reader summary"),
+        ("ru", "hash-table", "Итог чтения"),
+    ],
+)
+def test_standalone_outcome_matches_json(capsys, examples, lang, article, title):
+    base = examples / lang
+    args = [
+        "check",
+        str(base / (article + ".md")),
+        "--config",
+        str(base / "brainlint.yaml"),
+        "--fixtures",
+        str(base / "fixtures" / (article + ".json")),
+        "--reader-summary",
+    ]
+    assert cli.main([*args, "--explain"]) == 1
+    out = capsys.readouterr().out
+    assert out.count(title) == 1 and "LOD003" not in out
+    assert cli.main([*args, "--format", "json"]) == 1
+    models = json.loads(capsys.readouterr().out)["texts"][0]["summary"]["reader_outcomes"]
+    assert [m["reader"] for m in models] == ["target", "novice", "expert"]
+    assert models[0]["takeaways"] and models[0]["learned"] != models[-1]["learned"]
+
+
+@pytest.mark.parametrize("width", [48, 60, 78])
+def test_empty_and_long_output(monkeypatch, width):
+    monkeypatch.setenv("COLUMNS", str(width))
+    empty = evaluate([])
+    out = format_reader_summary([empty])
+    assert "No modeled knowledge gain" in out and "No questions left open" in out
+    claim = " ".join(["Long sentence"] * 80)
+    rows = [
+        (
+            f"Token {n} has a name.",
+            {
+                "role": "definition",
+                "claims": [claim],
+                "introduced": [{"concept": f"term_{n}", "surface": f"Token {n}"}],
+            },
+        )
+        for n in range(30)
+    ]
+    result = evaluate(rows)
+    result.path = "/long-directory" * 9 + "/article.md"
+    report = format_reader_summary([result])
+    assert report.splitlines()[0].endswith("/article.md")
+    assert "27 more" in report and "…" in report
+    assert all(len(line) <= width for line in report.splitlines())
+    assert len(result.analysis.reader_outcomes[0]["learned"]) == 30

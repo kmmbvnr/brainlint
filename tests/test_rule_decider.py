@@ -68,6 +68,9 @@ def test_mastery_cold_reactivation_and_hot_reference():
     assert [s.personas[0].load for s in result.analysis.steps] == [1, 1, 0, 0, 1]
     assert [d.rule_id for d in result.diagnostics] == ["MEM001"]
     assert result.diagnostics[0].metrics["related"] == ["s3"]
+    assert result.analysis.reader_outcomes[0]["reactivated"] == [
+        {"concept": "new:token", "text": "token", "sentence": "s5", "line": 9}
+    ]
 
 
 def test_before_and_after_question_heading_and_repeated_claim():

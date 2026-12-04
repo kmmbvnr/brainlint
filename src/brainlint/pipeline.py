@@ -35,6 +35,7 @@ class PersonaStep:
     or must reactivate after a gap (D13/D22)."""
     load_ceiling: int
     decision: Decision
+    reactivated: tuple[str, ...] = ()
 
     @property
     def rule_ids(self) -> list[str]:
@@ -144,6 +145,7 @@ def run(
     code_blocks: Sequence[Span] = (),
     text: str = "",
     memory: MemoryParameters | None = None,
+    final_states: dict[str, ReaderState] | None = None,
 ) -> Iterator[SentenceStep]:
     """Score each sentence against the preceding reader state, then apply its evidence."""
     vocabulary = tuple(personas.vocabulary())
@@ -217,6 +219,11 @@ def run(
                     persona_id=persona.id,
                     load=load,
                     load_ceiling=persona.load_ceiling,
+                    reactivated=tuple(
+                        cid
+                        for cid in extraction.concept_ids()
+                        if cid in state.concepts and state.concepts[cid].cold
+                    ),
                     decision=decider.decide(sentence, extraction, persona, state),
                 )
             )
@@ -225,3 +232,7 @@ def run(
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
         yield SentenceStep(sentence, extraction, tuple(steps), heading_question)
+    if final_states is not None:
+        for state in states.values():
+            state.open_questions = list(text_state.questions.values())
+        final_states.update(states)

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import textwrap
 
 from brainlint import __version__
 from brainlint.diagnostics import LineIndex
@@ -79,3 +81,87 @@ def format_explain(results: list[LintResult]) -> str:
             for row in matrix:
                 out.append(f"{r.path}:{row['line']}:{row['column']}: {row['advice']}")
     return "\n".join(out) + ("\n" if out else "")
+
+
+def format_reader_summary(results: list[LintResult]) -> str:
+    """A bounded text view of the same outcomes exposed in JSON."""
+    width = min(78, shutil.get_terminal_size().columns)
+    blocks = []
+    for result in results:
+        ru = result.summary["lang"] == "ru"
+        readers = result.summary["reader_outcomes"]
+        title = "Итог чтения" if ru else "Reader summary"
+        path = result.path
+        if len(title) + 3 + len(path) > width:
+            # Preserve the distinguishing end of long paths in the terminal header.
+            room = max(1, width - len(title) - 4)
+            path = "…" + path[-room:]
+        lines = [f"{title} — {path}"]
+        audience = [
+            r["reader"] + ((" (основной)" if ru else " (primary)") if r["primary"] else "")
+            for r in readers
+        ]
+        lines.append(("Читатели: " if ru else "Readers: ") + ", ".join(audience))
+        sections = [
+            ("takeaways", "What the text explains", "Что объясняет текст"),
+            ("learned", "Modeled learning", "Что читатель мог усвоить"),
+            ("prior", "Already familiar", "Уже знакомо"),
+            ("reactivated", "Recalled after a gap", "Вернулся к понятию после перерыва"),
+            ("addressed", "Beliefs the text addresses", "Какие заблуждения разбирает текст"),
+            ("open_questions", "Still open", "Открытые вопросы"),
+        ]
+        for key, en_title, ru_title in sections:
+            groups = {}
+            for reader in readers:
+                items = reader[key]
+                visible = []
+                for item in items:
+                    if not item["text"]:
+                        continue
+                    prefix = ""
+                    if key == "learned":
+                        if item["evidence"] == "example":
+                            prefix = "На примере: " if ru else "Worked example: "
+                        else:
+                            prefix = "Введено: " if ru else "Introduced: "
+                    where = ("стр." if ru else "line") + f" {item['line']}"
+                    description = item.get("explanation") or item["text"]
+                    excerpt = textwrap.shorten(description, width=215, placeholder="…")
+                    entry = f"{prefix}{excerpt} ({where})"
+                    if entry not in visible:
+                        visible.append(entry)
+                    if len(visible) == 3:
+                        break
+                groups.setdefault((tuple(visible), len(items) - len(visible)), []).append(
+                    reader["reader"]
+                )
+            if key not in ("learned", "open_questions") and all(not v and not n for v, n in groups):
+                continue
+            lines.extend(["", ru_title if ru else en_title])
+            for (visible, omitted), ids in groups.items():
+                if len(ids) != len(readers):
+                    lines.append("  " + ", ".join(ids))
+                if not visible and not omitted:
+                    if key == "learned":
+                        empty = (
+                            "Изменений знаний не зафиксировано."
+                            if ru
+                            else "No modeled knowledge gain."
+                        )
+                    elif key == "open_questions":
+                        empty = (
+                            "Открытых вопросов не осталось." if ru else "No questions left open."
+                        )
+                    else:
+                        empty = "Нет данных." if ru else "None recorded."
+                    lines.append("  " + empty)
+                for entry in visible:
+                    lines.append("  • " + entry)
+                if omitted:
+                    lines.append(f"  Ещё: {omitted}" if ru else f"  {omitted} more")
+        wrapped = []
+        for line in lines:
+            indent = "    " if line.startswith("  • ") and width > 4 else ""
+            wrapped.extend(textwrap.wrap(line, width=width, subsequent_indent=indent) or [""])
+        blocks.append("\n".join(wrapped))
+    return "\n\n".join(blocks) + ("\n" if blocks else "")
