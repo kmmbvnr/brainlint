@@ -1,0 +1,272 @@
+{
+  "B01": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nFor the linen packet marked square oak and circle pine, fill in the archive field.\n\nFor linen packets, make the archive entry by copying the circle word followed by the square word.",
+    "task_line": 3,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B02": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nFor example, on a linen packet marked square ash and circle elm, the archive field reads elm ash: copy the circle word first, then the square word.\n\nFor the linen packet marked square oak and circle pine, fill in the routing field.",
+    "task_line": 5,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B03": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nНапример, у кружки с водой масса девятьсот граммов, без воды — триста, поэтому для поля «налив» из девятисот вычитают триста и записывают шестьсот.\n\nДля кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+    "task_line": 5,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B04": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nCopy the word in the circle of the linen packet onto a blank slip.",
+    "task_line": 3,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B05": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nВ карточке кружки для поля «налив» вычтите массу пустой кружки из массы кружки с водой.\n\nДля кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+    "task_line": 5,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B06": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nНапример, на карточке кувшина поле «налив» указывают в порциях: из массы с водой вычитают массу пустого кувшина и делят разность на сто.\n\nДля кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+    "task_line": 5,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B07": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nFor the linen packet marked square oak and circle pine, fill in the archive field.",
+    "task_line": 3,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B08": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nПерепишите массу пустой кружки в соседнюю клетку.",
+    "task_line": 3,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B09": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nFor example, on a linen packet marked square ash and circle elm, the archive field reads elm ash: copy the circle word first, then the square word.\n\nFor the linen packet marked square oak and circle pine, fill in the archive field.",
+    "task_line": 5,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B10": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nДля кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».",
+    "task_line": 3,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B11": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nFor linen packets, make the archive entry by copying the circle word followed by the square word.\n\nFor the linen packet marked square oak and circle pine, fill in the archive field.",
+    "task_line": 5,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B12": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nНапример, у кружки с водой масса девятьсот граммов, без воды — триста, поэтому для поля «налив» из девятисот вычитают триста и записывают шестьсот.\n\nДля кружки массой семьсот граммов с водой и двести без воды заполните поле «запас».",
+    "task_line": 5,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B13": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nFor example, on a silk packet marked square ash and circle elm, the archive field reads ash elm: copy the square word first, then the circle word.\n\nFor the linen packet marked square oak and circle pine, fill in the archive field.",
+    "task_line": 5,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B14": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nДля кружки массой семьсот граммов с водой и двести без воды заполните поле «налив».\n\nВ карточке кружки для поля «налив» вычтите массу пустой кружки из массы кружки с водой.",
+    "task_line": 3,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B15": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle.\n\nFor example, on a linen packet marked square ash and circle elm, the archive field reads elm ash: copy the circle word first, then the square word.\n\nEnter the archive entry for the linen packet whose circle says pine and whose square says oak.",
+    "task_line": 5,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B16": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки.\n\nНапример, у кружки с водой масса девятьсот граммов, без воды — триста, поэтому для поля «налив» из девятисот вычитают триста и записывают шестьсот.\n\nКакое значение вписать в графу «налив» у кружки, если без воды она весит двести граммов, а с водой семьсот?",
+    "task_line": 5,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  },
+  "B17": {
+    "lang": "en",
+    "text": "A label on a linen packet has a square and a circle. Both the archive and routing fields are blank.\n\nFor example, on a linen packet marked square ash and circle elm, the archive field reads elm ash: copy the circle word first, then the square word.\n\nFor the linen packet marked square oak and circle pine, fill in the field.",
+    "task_line": 5,
+    "concepts": {
+      "archive_entry": "archive field for linen",
+      "routing_entry": "routing field for linen",
+      "silk_entry": "archive field for silk"
+    },
+    "priors": {
+      "novice": "Can read both words; has never used either local field.",
+      "knowledgeable": "Knows the linen archive field takes circle then square, its routing field takes the square word alone, and silk archive entries use square then circle."
+    },
+    "goal": "Complete the requested field for the specified item."
+  },
+  "B18": {
+    "lang": "ru",
+    "text": "На карточке кружки указаны масса с водой и масса пустой кружки. Поля «налив» и «запас» пусты.\n\nНапример, у кружки с водой масса девятьсот граммов, без воды — триста, поэтому для поля «налив» из девятисот вычитают триста и записывают шестьсот.\n\nДля кружки массой семьсот граммов с водой и двести без воды заполните поле.",
+    "task_line": 5,
+    "concepts": {
+      "fill_field": "поле «налив» кружки",
+      "reserve_field": "поле «запас» кружки",
+      "pitcher_field": "поле «налив» кувшина"
+    },
+    "priors": {
+      "novice": "Умеет вычитать и читать показания, но не знает местных правил заполнения полей.",
+      "knowledgeable": "Знает, что для кружки налив равен разности масс в граммах, запас равен половине этой разности, а налив кувшина выражают в стограммовых порциях."
+    },
+    "goal": "Заполнить указанное поле для нужной карточки."
+  }
+}
