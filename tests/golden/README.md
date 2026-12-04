@@ -36,6 +36,12 @@ uv run --with pyyaml python tests/golden/check_cases.py
 | `ru-05-misconception` | MIS001 | target | READ COMMITTED vs "a transaction is a snapshot", only the middle persona clashes; one soft LOD003 |
 | `ru-06-recap` | RED001 | control | recap after a long section, under a heading |
 | `ru-07-question-first` | QUD001 | control | the same CORS content as `ru-04`, reordered question-first |
+| `en-08-unmotivated` | QUD001 | target | write-ahead-log mechanism three sentences before the question |
+| `en-09-question-first` | QUD001 | control | the same WAL facts as `en-08`, question-first |
+| `en-10-question-heading` | QUD001 | control | the heading is the question; the mechanism must not fire (D18) |
+| `ru-08-cold-reference` | MEM001 | target | «этой таблицей» eight sentences after `schema_migrations` |
+| `ru-09-reverse-cohesion` | RED001 | target + control | DNS for beginners: window RED001 for the expert only, never on the analogy |
+| `ru-10-code-block` | MIS001 | target | the surprise lives in a code block; MIS001 anchors on the next prose sentence (D18) |
 
 REF001, QUD002 and RED002 (D9) get their own cases in #7.
 
