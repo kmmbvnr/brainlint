@@ -43,7 +43,9 @@ def advance(
     for cid in extraction.concept_ids():
         concept = state.concepts.setdefault(cid, ConceptState(level=Mastery.UNKNOWN))
         if extraction.role == Role.EXAMPLE:
-            concept.level = max(concept.level, Mastery.OPERATIONAL)
+            if concept.level < Mastery.OPERATIONAL:
+                concept.operational_at = sentence
+                concept.level = Mastery.OPERATIONAL
             concept.taught = True
         elif cid in defined:
             concept.level = max(concept.level, Mastery.HEARD_OF)

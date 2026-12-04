@@ -532,7 +532,7 @@ def run(
                 )
             advance(state, persona, sentence, extraction, end_time, number)
         for claim in extraction.claims:
-            previous_claims[claim.strip(" .").casefold()] = sentence.id
+            previous_claims[claim.strip(" .").casefold()] = sentence
         seconds = end_time
         text_state.advance(sentence, extraction)
         previous_end, previous_section = sentence.span[1], sentence.section
