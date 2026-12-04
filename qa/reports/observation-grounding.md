@@ -1,6 +1,6 @@
 # Which item had the purple tab?
 
-**Functional verdict.** Revised #177 head 19b5f4e passes the original short observation and the independent wrong-owner controls. At first head 0777ebf the same evidence could incorrectly ground an action on the wrong item. On the revised head, the production late-rule recording preserves the original gap but supplies no repair event.
+**Functional verdict.** Revised #177 head 19b5f4e and integrated 2b74ffb pass the original short observation and the independent wrong-owner controls. At first head 0777ebf the same evidence could incorrectly ground an action on the wrong item. On the revised head, the production late-rule recording preserves the original gap but supplies no repair event.
 
 **Editorial verdict.** A new volunteer reading the short sorting article now gets LOD002 at the first unsupported instruction, line 9:1. It names the missing rule connecting a green stripe to the lower tray. I followed the advice by writing “At this desk, envelopes with a green stripe go in the lower tray.” before the instruction. The volunteer can now choose the tray, even for a white envelope. The preserved address instruction still tells them how to place it. This is an independent QA judgment about usability.
 
@@ -24,7 +24,7 @@ Before inspecting the implementation, I froze a folder/score procedure for a new
 
 The revised folder fixtures gave 3/3 correct gap locations on the clear short, explicit and late variants, 1/1 explicit linked repair, and 0/3 spurious diagnoses for wrong owner, invented property and diverted attention. The reverse-order missed link is outside those three clear positives.
 
-All runs used BRAINLINT_OFFLINE=1. To reproduce the actual article, run:
+I repeated all seven original recordings and ten independent/PM controls on the integrated revision. Locations, messages and repair verdicts agreed with the reviewed head. All runs used BRAINLINT_OFFLINE=1. To reproduce the actual article, run:
 
 ```sh
 d=qa/samples/returns-desk
