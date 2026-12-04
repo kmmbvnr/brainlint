@@ -189,3 +189,27 @@ def test_only_deferred_comparison_is_exempt(
     assert check(local) == 2
     assert check(unrelated) == 2
     assert check(preview, True) == 2
+
+
+def test_named_preview_does_not_absorb_another_owner_or_question():
+    rows = [
+        (t, {})
+        for t in ("Unroll the map.", "Check the margins.", "Open the ledger.", "Turn the page.")
+    ]
+    source = "The next chapter identifies its publisher, but first decide which scale to use."
+    questions = [
+        "Which publisher issued the map?",
+        "Which publisher issued the atlas?",
+        "Which scale should we use?",
+    ]
+    rows.append(
+        (
+            source,
+            {"questions_opened": [{"id": f"q{i}", "text": q} for i, q in enumerate(questions)]},
+        )
+    )
+    result = evaluate(rows)
+    (finding,) = [d for d in result.diagnostics if d.rule_id == "QUD002"]
+    assert questions[0] not in finding.message
+    assert all(q in finding.message for q in questions[1:])
+    assert all(item["quote"] == source for item in finding.metrics["evidence"]["target"])

@@ -172,16 +172,12 @@ _LATER_UNIT = re.compile(
     re.I,
 )
 _PREVIEW = re.compile(
-    r"\b(?:see|look at|return to|cover|discuss|examin|compar|explor|consider|show|give|learn|"
-    r"увид|рассмотр|разбер|обсуд|сравн|покаж|верн|привед|привод)\w*\b",
+    r"\b(?:(?:see|look at|return to|cover|discuss|examine|compare|explore|consider|"
+    r"show|give|learn|read)(?:s|es)?|identif(?:y|ies)|"
+    r"(?:увид|рассмотр|разбер|обсуд|сравн|покаж|верн|привед|привод|прочт|прочит|поговор|узна)\w*)\b",
     re.I,
 )
-_EXAMPLES = re.compile(
-    r"\b(?:other|else|additional|further examples|not the only|"
-    r"друг\w*|ещ[её]|не единственн\w*|дополнительн\w*)\b",
-    re.I,
-)
-_WHICH = re.compile(r"^(?:which|what|where|каки\w*|како\w*|где)\b", re.I)
+_WHICH = re.compile(r"^(?:(?:в|на|о) )?(?:which|what|where|каки\w*|како\w*|где)\b", re.I)
 _LOCAL = re.compile(
     r"\b(?:here|now|this (?:section|exercise|chapter)|before continuing|"
     r"сейчас|здесь|в эт(?:ой|ом) (?:главе|разделе|упражнении))\b",
@@ -204,31 +200,67 @@ def _in_order(words, text):
     return all(w in remaining for w in words)
 
 
+def _preview_topic(clause, question, words, preceding):
+    unit = _LATER_UNIT.search(clause)
+    verb = _PREVIEW.search(clause)
+    if not unit or not verb or _LOCAL.search(clause):
+        return False
+    if re.search(r"\b(?:not|never|won't|не)\s+(?:be |будем )?" + re.escape(verb[0]), clause, re.I):
+        return False
+    # Russian commonly puts the subject of a preview before its reporting verb.
+    fronted = re.match(
+        r"^(?:О|Об|Про)\s+(.+?)(?:,?\s+(?:мы|вы)\s+|\s+$)", clause[: verb.start()], re.I
+    )
+    topic = fronted[1] if fronted else clause[verb.end() :]
+    if re.search(r"\b(?:not(?! the only\b)|never|не(?! единствен))\b", topic, re.I):
+        return False
+    if _in_order(words, topic):
+        return True
+    # A bare topic explicitly promised for later can name the identity being
+    # asked for ("its publisher", "об издательстве"). Do not use a noun found
+    # somewhere inside a description of a different subject.
+    identity = re.match(r"^(?:(?:в|на|о) )?(?:which|како[йм])\s+([\w-]+)", question, re.I)
+    if not identity:
+        return False
+    head = match_key(identity[1])
+    bare = re.fullmatch(r"\s*(?:(its|their)\s+)?([\w-]+)[,.\s]*", topic, re.I)
+    if bare and (fronted or bare[1]) and match_key(bare[2]) == head:
+        # An elliptical topic refers back to an object already present; a new
+        # owner in the question cannot be supplied by the possessive alone.
+        return words[-1] != head and any(
+            words[-1] in match_key(s.sentence.text).split() for s in preceding
+        )
+    # In a fronted Russian topic, a relative participle can express the verb
+    # that the question puts in the past tense (читавший / читали).
+    if fronted:
+
+        def past(word):
+            return re.sub(r"(?:вш(?:ий|ей|ая|ую|ие|их)|л[аио]?)$", "", word)
+
+        subject = " ".join(past(w) for w in re.findall(r"\w+", topic.casefold()))
+        request = " ".join(past(w) for w in re.findall(r"\w+", question.casefold()))
+        return _in_order(_subject_words(request), subject)
+    return False
+
+
 def _deferred_example(question, step, section):
     """Only waive the local answer when the preview identifies this specific curiosity."""
-    if not _WHICH.match(question) or not _EXAMPLES.search(question):
+    if not _WHICH.match(question) or _LOCAL.search(question):
         return False
     words = _subject_words(question)
-    if not words or _LOCAL.search(question):
-        return False
     source = step.sentence.text
-    if not _LATER_UNIT.search(source):
+    if not words or not _LATER_UNIT.search(source):
         return False
-    # Keep independent clauses separate: a later reference can concern a different topic.
+    # Independent clauses can commit to different subjects or deadlines.
     clauses = re.split(
         r"[;!?]|\b(?:but|whereas|while|however|но|однако|тогда как)\b|,\s+(?:а|and|и)\s+",
         source,
         flags=re.I,
     )
-    if not any(
-        _LATER_UNIT.search(c)
-        and not _LOCAL.search(c)
-        and (verb := _PREVIEW.search(c))
-        and _EXAMPLES.search(c[verb.end() :])
-        and _in_order(words, c[verb.end() :])
-        and not re.search(r"\b(?:won't|will not|не (?:будем|рассмотрим|увидим))\b", c, re.I)
-        for c in clauses
-    ):
+    if any(_LOCAL.search(c) and _in_order(words, c) for c in clauses):
+        return False
+    preceding = [s for s in section if s.sentence.span[1] <= step.sentence.span[0]]
+    if not any(_preview_topic(c.strip(), question, words, preceding) for c in clauses):
         return False
     # A local instruction or an extracted premise can still require the answer.
     return not any(
@@ -292,5 +324,15 @@ def finalize(steps, config, decider):
                 if origin == section[0].sentence.section and qid not in deferred:
                     _emit(
                         anchor,
-                        Signal(rule_id="QUD002", quote=text, related=[section[-1].sentence.id]),
+                        Signal(
+                            rule_id="QUD002",
+                            quote=text,
+                            related=[section[-1].sentence.id],
+                            detail=next(
+                                (q.text for q in anchor.extraction.questions_opened if q.id == qid),
+                                "",
+                            )
+                            if _LATER_UNIT.search(anchor.sentence.text)
+                            else "",
+                        ),
                     )

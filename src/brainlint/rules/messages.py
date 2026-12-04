@@ -41,6 +41,8 @@ def message(lang, rule, readers, quote, detail, related, count=0):
     audience = audience + conjunction + readers[-1] if audience else readers[0]
     ref = ", ".join(s.removeprefix("s") for s in related)
     where = (f" (предложение {ref})" if ru else f" (sentence {ref})") if ref else ""
+    if rule == "QUD002" and detail:
+        quote = detail
     template = (RU if ru else EN)[rule]
     return (f"Для читателей {audience} " if ru else f"For {audience} readers, ") + template.format(
         q=f"«{quote}»" if ru else f"“{quote}”", c=detail, r=where, n=count
