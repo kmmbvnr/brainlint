@@ -82,11 +82,10 @@ The six extraction calls set `store: false`. Decisions rejected that field, so t
 
 ## Reproduce offline
 
-From the repository root, these commands replay the committed probabilities and extraction fixtures, refit the thresholds and regenerate the result tables. The live recorder and separate passage check contain the exact prompts. All sampled text came from existing repository QA sources. Model and collection date for the decision recordings were `gpt-6-luna`, 2026-12-04. [Golden source notes](../../tests/golden/README.md) · [Passage check](../../scripts/check_annotated_goals.py)
+From the repository root with project dependencies installed, run the command below. It extracts production commit `612c0ae44dee9b2496c6ea115d8ff7be387fbaa5` (the #36 merge on main) into a temporary directory. This pins rules, reader state, golden cases, scorer and extraction fixtures. The script overlays the research runner and its recordings, runs both scopes offline and compares all seven CSV files byte for byte. Later changes to production rules can otherwise introduce predicates absent from the recordings. [Replay script](../../scripts/replay_decider_comparison.sh)
 
 ```sh
-BRAINLINT_OFFLINE=1 uv run python -m scripts.compare_deciders
-BRAINLINT_OFFLINE=1 uv run python -m scripts.score_decisions
-BRAINLINT_OFFLINE=1 uv run python -m scripts.score_decisions --expanded
-BRAINLINT_OFFLINE=1 uv run python -m tests.golden_runner
+uv run --offline bash scripts/replay_decider_comparison.sh
 ```
+
+The live recorder and separate passage check contain the exact prompts. All sampled text came from existing repository QA sources. The decision recordings used `gpt-6-luna` on 2026-12-04. [Golden source notes](../../tests/golden/README.md) · [Passage check](../../scripts/check_annotated_goals.py)
