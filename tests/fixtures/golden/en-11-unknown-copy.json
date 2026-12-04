@@ -1,0 +1,166 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/en-11-unknown-copy.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Open the backup panel.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "backup",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The user should open the backup panel."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "backup",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The user should open the backup panel."
+        ]
+      }
+    },
+    {
+      "text": "Look for the badge we mentioned earlier.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:badge",
+            "surface": "the badge",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:badge",
+            "proposition": "A badge is present and can be looked for.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The user should look for the badge mentioned earlier."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:badge",
+            "surface": "the badge",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:badge",
+            "proposition": "A badge is present and can be looked for.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The user should look for the badge mentioned earlier."
+        ]
+      }
+    },
+    {
+      "text": "Choose the date when the file was still present.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "the file",
+            "named": true
+          },
+          {
+            "concept": "new:date",
+            "surface": "the date",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "The file has a backup from a date when it was still present.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The user should choose the date when the file was still present."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:file",
+            "surface": "the file",
+            "named": true
+          },
+          {
+            "concept": "new:date",
+            "surface": "the date",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "The file has a backup from a date when it was still present.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The user should choose the date when the file was still present."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

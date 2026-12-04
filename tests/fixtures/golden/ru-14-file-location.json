@@ -1,0 +1,278 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-14-file-location.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "В какой каталог эта установка возвращает файл?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "возвращает",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "В какой каталог эта установка возвращает файл?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      },
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "возвращает",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "В какой каталог эта установка возвращает файл?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Откройте панель копирования.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копирования",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте панель копирования."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копирования",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте панель копирования."
+        ]
+      }
+    },
+    {
+      "text": "Укажите дату последней рабочей версии.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "рабочей версии",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Для восстановления нужно выбрать дату версии, к которой следует вернуться.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пользователь должен указать дату последней рабочей версии."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "рабочей версии",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Для восстановления нужно выбрать дату версии, к которой следует вернуться.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пользователь должен указать дату последней рабочей версии."
+        ]
+      }
+    },
+    {
+      "text": "Выберите имя файла в списке.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "списке",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "Файл отображается в списке.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пользователь должен выбрать имя файла в списке."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "списке",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "Файл отображается в списке.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пользователь должен выбрать имя файла в списке."
+        ]
+      }
+    },
+    {
+      "text": "Нажмите кнопку восстановления.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "восстановления",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пользователь должен нажать кнопку восстановления."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "восстановления",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пользователь должен нажать кнопку восстановления."
+        ]
+      }
+    },
+    {
+      "text": "Зелёная галочка означает, что копирование завершено.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копирование",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Зелёная галочка означает, что копирование завершено."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копирование",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Зелёная галочка означает, что копирование завершено."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}

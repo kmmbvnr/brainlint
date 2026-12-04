@@ -18,9 +18,8 @@ FIXTURES = ROOT / "tests" / "fixtures" / "golden"
 CASES = sorted(p.stem for p in FIXTURES.glob("*.json"))
 
 
-def test_at_least_four_cases_per_language_are_recorded() -> None:
-    assert sum(c.startswith("en-") for c in CASES) >= 4
-    assert sum(c.startswith("ru-") for c in CASES) >= 4
+def test_every_annotated_case_has_a_recording() -> None:
+    assert sorted(path.stem for path in GOLDEN.glob("*.yaml")) == CASES
 
 
 @pytest.mark.parametrize("case_id", CASES)
