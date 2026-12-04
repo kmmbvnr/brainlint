@@ -1,0 +1,298 @@
+{
+  "093255139164d3afea28233919d72418ac5bb419532c61b45249eeb1fe2e757e": {
+    "cached": 1208,
+    "charge": 7.378e-05,
+    "input": 1315,
+    "model": "gpt-6-luna",
+    "output": 102,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:track_checker\",\"surface\":\"Проверщик дорожки\",\"named\":true},{\"concept\":\"new:audio_track_duration\",\"surface\":\"длительность звуковой дорожки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Проверщик дорожки помогает вычислить длительность звуковой дорожки.\"]}"
+  },
+  "2008256a6cfc7a1ac3ff8ec4e83f3947afb9872c506461e848fed45f494f67c1": {
+    "cached": 1208,
+    "charge": 9.347999999999999e-05,
+    "input": 1367,
+    "model": "gpt-6-luna",
+    "output": 131,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:track_checker\",\"surface\":\"Проверщик дорожки\",\"named\":true},{\"concept\":\"new:audio_track_parameters\",\"surface\":\"звуковых отсчётов дорожки\",\"named\":true},{\"concept\":\"new:sampling_rate\",\"surface\":\"частоту дискретизации\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Проверщик дорожки делит число звуковых отсчётов дорожки на частоту дискретизации.\"]}"
+  },
+  "23d19726249a5931b0b7127272632227267052fefb3e8a4c2c538860f67e6f77": {
+    "cached": 0,
+    "charge": 7.34e-05,
+    "input": 324,
+    "model": "gpt-6-luna",
+    "output": 82,
+    "text": "{\"purpose\":\"calculate the aspect ratio of the image\",\"prior_entity\":\"the image\",\"operation\":\"divides the pixel width of the image by its pixel height\",\"current_entity\":\"the image\",\"advice\":\"Dividing the image’s pixel width by its pixel height directly computes its aspect ratio, using values available from the image without requiring calibration.\",\"decision\":\"serves\"}"
+  },
+  "2400fdce83d0d58a13af56bb4516c1161419d60240154a66083ff78cfe8ca93d": {
+    "cached": 1034,
+    "charge": 7.334e-05,
+    "input": 1139,
+    "model": "gpt-6-luna",
+    "output": 105,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:image_inspector\",\"surface\":\"image inspector\",\"named\":true},{\"concept\":\"new:total_pixel_count\",\"surface\":\"total pixel count\",\"named\":true},{\"concept\":\"new:image\",\"surface\":\"image\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The image inspector helps you calculate the total pixel count of the image.\"]}"
+  },
+  "28d774baed652b8eef67a07b02f675abfa6d7f5ccef0da06b2516175005e3271": {
+    "cached": 0,
+    "charge": 7.82e-05,
+    "input": 317,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"purpose\":\"find the sentence where a reader may lose the thread of a tutorial\",\"prior_entity\":\"the sentence\",\"operation\":\"tracks what the text has explained so far\",\"current_entity\":\"It (Brainlint)\",\"advice\":\"Tracking what the text has explained so far may help identify where a reader loses the thread, but this sentence does not say that it detects or identifies such a sentence.\",\"decision\":\"insufficient\"}"
+  },
+  "3046ca27ec649fc3bbc49113fdcc562959a5d1a744ba9a5db19b662c8699a9a6": {
+    "cached": 0,
+    "charge": 7.879999999999999e-05,
+    "input": 323,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"purpose\":\"check the dimensions of the image\",\"prior_entity\":\"the display\",\"operation\":\"divides the pixel width of the image by its pixel height\",\"current_entity\":\"the image\",\"advice\":\"Dividing pixel width by pixel height gives the image's aspect ratio, which is useful for checking one dimension relationship, but it does not provide the image's dimensions.\",\"decision\":\"insufficient\"}"
+  },
+  "33131eef0a9cfade2ce7073d4bfcb882fc298b85a056a3696c6ffd6ec4f1bd53": {
+    "cached": 1208,
+    "charge": 8.897999999999999e-05,
+    "input": 1377,
+    "model": "gpt-6-luna",
+    "output": 120,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:spool_holder\",\"surface\":\"Держатель катушки\",\"named\":true},{\"concept\":\"new:spool\",\"surface\":\"катушке\",\"named\":true},{\"concept\":\"new:thread_tension\",\"surface\":\"натяжение нити\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Держатель катушки выводит на экран натяжение нити на катушке.\"]}"
+  },
+  "33849708139bdd9cfae81f661d0e8f66963fef5a4feb2235752abdbfd4de3544": {
+    "cached": 1034,
+    "charge": 8.523999999999999e-05,
+    "input": 1183,
+    "model": "gpt-6-luna",
+    "output": 120,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:seal_viewer\",\"surface\":\"The seal viewer\",\"named\":true},{\"concept\":\"new:magnified_image\",\"surface\":\"a magnified image\",\"named\":true}],\"used\":[{\"concept\":\"new:lettering_on_seal\",\"surface\":\"the lettering on the seal\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The seal viewer shows a magnified image of the lettering on the seal.\"]}"
+  },
+  "4064161e293cd214f0371649b5328a0f62a167264ba442bcffe8191659e42d3e": {
+    "cached": 1034,
+    "charge": 7.274e-05,
+    "input": 1138,
+    "model": "gpt-6-luna",
+    "output": 104,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:image_inspector\",\"surface\":\"The image inspector\",\"named\":true},{\"concept\":\"new:aspect_ratio\",\"surface\":\"aspect ratio\",\"named\":true},{\"concept\":\"new:image\",\"surface\":\"the image\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The image inspector helps you calculate the aspect ratio of the image.\"]}"
+  },
+  "49989af70db1ec948407ff647b5bed373632db3f99bdb6409fe8dd4738f95911": {
+    "cached": 1208,
+    "charge": 7.418e-05,
+    "input": 1314,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:spool_holder\",\"surface\":\"Держатель катушки\",\"named\":true}],\"used\":[{\"concept\":\"new:thread_on_spool\",\"surface\":\"нити на катушке\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Держатель катушки помогает проверить состояние нити на катушке.\"]}"
+  },
+  "4c50acd9aaae79c6e55b17139a52501acbf521ee175ca9e74c0f491f4d9d7083": {
+    "cached": 1034,
+    "charge": 8.074e-05,
+    "input": 1178,
+    "model": "gpt-6-luna",
+    "output": 112,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:image_inspector\",\"surface\":\"The image inspector\",\"named\":true},{\"concept\":\"new:image_dimensions\",\"surface\":\"the pixel width of the image\",\"named\":true},{\"concept\":\"new:image_dimensions\",\"surface\":\"its pixel height\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The image inspector divides the pixel width of the image by its pixel height.\"]}"
+  },
+  "50e1b6f6ce46c3ee805474a77f921c1ad7ebf1a52182f1d23f51e0dffb595a80": {
+    "cached": 1034,
+    "charge": 8.523999999999999e-05,
+    "input": 1193,
+    "model": "gpt-6-luna",
+    "output": 118,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:magnified_image\",\"surface\":\"a magnified image\",\"named\":false}],\"used\":[{\"concept\":\"new:seal_viewer\",\"surface\":\"The seal viewer\",\"named\":true},{\"concept\":\"new:lettering_engraving_time\",\"surface\":\"the lettering\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The seal viewer shows a magnified image of the lettering on the seal.\"]}"
+  },
+  "535ffb872918c4d624d4d91b876306b2a4b6600dd9de2d7fd1280d87c0fc0373": {
+    "cached": 1208,
+    "charge": 8.608e-05,
+    "input": 1318,
+    "model": "gpt-6-luna",
+    "output": 126,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:track_checker\",\"surface\":\"Проверщик дорожки\",\"named\":true},{\"concept\":\"new:audio_track\",\"surface\":\"звуковой дорожки\",\"named\":true},{\"concept\":\"new:byte_volume\",\"surface\":\"объём звуковой дорожки в байтах\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Проверщик дорожки помогает вычислить объём звуковой дорожки в байтах.\"]}"
+  },
+  "5c8c730e6ad3752683674d9d5ec30c7e8872504a75b0ef4b2445e8d8b42a1772": {
+    "cached": 1208,
+    "charge": 8.188e-05,
+    "input": 1316,
+    "model": "gpt-6-luna",
+    "output": 118,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:spool_holder\",\"surface\":\"Держатель катушки\",\"named\":true},{\"concept\":\"new:thread_tension\",\"surface\":\"натяжение нити\",\"named\":true},{\"concept\":\"new:spool\",\"surface\":\"катушке\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Держатель катушки помогает узнать натяжение нити на катушке.\"]}"
+  },
+  "5ee4cdbdaaf4bb761f05b646702cc79f4fb980e13237aa9ca48a6ec2134c31e7": {
+    "cached": 1034,
+    "charge": 6.574e-05,
+    "input": 1138,
+    "model": "gpt-6-luna",
+    "output": 90,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:seal_viewer\",\"surface\":\"The seal viewer\",\"named\":true},{\"concept\":\"new:seal\",\"surface\":\"the seal\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The seal viewer helps you read the tiny letters on the seal.\"]}"
+  },
+  "6490e1179c4e889a68e3a689875948d7a5a1a66ece560f07c46f8f3bbf032840": {
+    "cached": 1208,
+    "charge": 0.00020448,
+    "input": 1372,
+    "model": "gpt-6-luna",
+    "output": 352,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:track_checker\",\"surface\":\"Проверщик дорожки\",\"named\":true},{\"concept\":\"new:audio_track_duration\",\"surface\":\"дорожки\",\"named\":true},{\"concept\":\"new:sample_count\",\"surface\":\"число звуковых отсчётов дорожки\",\"named\":true},{\"concept\":\"new:sampling_rate\",\"surface\":\"частоту дискретизации\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:sample_count\",\"proposition\":\"Число звуковых отсчётов дорожки нужно знать.\",\"stated_in_text\":false,\"target\":\"Проверщик дорожки делит число звуковых отсчётов дорожки на частоту дискретизации.\",\"given\":\"\"},{\"concept\":\"new:sampling_rate\",\"proposition\":\"Частота дискретизации нужна для вычисления длительности звуковой дорожки.\",\"stated_in_text\":false,\"target\":\"Проверщик дорожки делит число звуковых отсчётов дорожки на частоту дискретизации.\",\"given\":\"\"},{\"concept\":\"new:audio_track_duration\",\"proposition\":\"Деление числа звуковых отсчётов на частоту дискретизации даёт длительность звуковой дорожки.\",\"stated_in_text\":false,\"target\":\"Проверщик дорожки делит число звуковых отсчётов дорожки на частоту дискретизации.\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Проверщик дорожки делит число звуковых отсчётов дорожки на частоту дискретизации.\"]}"
+  },
+  "692e199aaabc0c1b6975849a948a067cd7eba010b74fbf7663f3568a7ecbd38b": {
+    "cached": 1034,
+    "charge": 6.864e-05,
+    "input": 1137,
+    "model": "gpt-6-luna",
+    "output": 96,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:seal_viewer\",\"surface\":\"The seal viewer\",\"named\":true},{\"concept\":\"new:lettering_on_seal\",\"surface\":\"the lettering on the seal\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The seal viewer helps you assess the lettering on the seal.\"]}"
+  },
+  "6a0cc3aed95b539518845ae6f0a2a2f9fa6a72029a93feda04d91aae5f928b75": {
+    "cached": 0,
+    "charge": 7.869999999999999e-05,
+    "input": 342,
+    "model": "gpt-6-luna",
+    "output": 89,
+    "text": "{\"purpose\":\"узнать натяжение нити на катушке\",\"prior_entity\":\"Держатель катушки\",\"operation\":\"выводит на экран натяжение нити на катушке\",\"current_entity\":\"Держатель катушки\",\"advice\":\"Операция непосредственно показывает требуемое новичку натяжение; скрытые измерения ему не нужны.\",\"decision\":\"serves\"}"
+  },
+  "749a559dae31a93345dbaab86f80bdf226e1ced153e4528a09d2650860319eb0": {
+    "cached": 1034,
+    "charge": 8.923999999999999e-05,
+    "input": 1178,
+    "model": "gpt-6-luna",
+    "output": 129,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:magnified_image\",\"surface\":\"a magnified image\",\"named\":true}],\"used\":[{\"concept\":\"new:seal_viewer\",\"surface\":\"The seal viewer\",\"named\":true},{\"concept\":\"new:seal\",\"surface\":\"the seal\",\"named\":true},{\"concept\":\"new:lettering\",\"surface\":\"the lettering\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The seal viewer shows a magnified image of the lettering on the seal.\"]}"
+  },
+  "7586e1ba0a45430a48aa8c29b05069398cc89cd51dce6183af14f0d8f837cac6": {
+    "cached": 0,
+    "charge": 8.409999999999998e-05,
+    "input": 341,
+    "model": "gpt-6-luna",
+    "output": 100,
+    "text": "{\"purpose\":\"узнать длину нити на катушке\",\"prior_entity\":\"Держатель катушки\",\"operation\":\"выводит на экран натяжение нити\",\"current_entity\":\"Держатель катушки\",\"advice\":\"На экране показывается натяжение, а не длина нити; новичок не знает скрытых измерений, поэтому это не даёт обещанных сведений о длине.\",\"decision\":\"insufficient\"}"
+  },
+  "7fab83271dbe75552480272f12896d8f10eaa51969a4a0595b90258f31c7055a": {
+    "cached": 1034,
+    "charge": 7.244e-05,
+    "input": 1140,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:seal_viewer\",\"surface\":\"The seal viewer\",\"named\":true},{\"concept\":\"new:lettering_engraving_time\",\"surface\":\"when the lettering was engraved on the seal\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The seal viewer helps you determine when the lettering was engraved on the seal.\"]}"
+  },
+  "90cdeb3249b799915d9478acfcce9ad477bd52da7218a460ef55ca8f1f046f54": {
+    "cached": 1208,
+    "charge": 0.00014848,
+    "input": 1392,
+    "model": "gpt-6-luna",
+    "output": 236,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:track_checker\",\"surface\":\"Проверщик дорожки\",\"named\":true},{\"concept\":\"new:audio_track\",\"surface\":\"звуковых отсчётов дорожки\",\"named\":true},{\"concept\":\"new:byte_volume\",\"surface\":\"делит число звуковых отсчётов дорожки на частоту дискретизации\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:audio_track\",\"proposition\":\"Число звуковых отсчётов дорожки и частота дискретизации позволяют определить её объём в байтах.\",\"stated_in_text\":false,\"target\":\"Проверщик дорожки делит число звуковых отсчётов дорожки на частоту дискретизации.\",\"given\":\"Проверщик дорожки помогает вычислить объём звуковой дорожки в байтах.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Проверщик дорожки делит число звуковых отсчётов дорожки на частоту дискретизации.\"]}"
+  },
+  "94e6b305386d0a9f9ded68fc83fd547832c552355a274345d45fc1ca912bdc19": {
+    "cached": 1034,
+    "charge": 7.094e-05,
+    "input": 1185,
+    "model": "gpt-6-luna",
+    "output": 91,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:image_inspector\",\"surface\":\"The image inspector\",\"named\":true},{\"concept\":\"new:image\",\"surface\":\"the image\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The image inspector divides the pixel width of the image by its pixel height.\"]}"
+  },
+  "97ca287e17c3ec3f8016b6c13dad1ec0a92ec24ee6c20de21fb38ee4749a2183": {
+    "cached": 1034,
+    "charge": 8.764e-05,
+    "input": 1187,
+    "model": "gpt-6-luna",
+    "output": 124,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:pixel_width\",\"surface\":\"pixel width\",\"named\":true},{\"concept\":\"new:pixel_height\",\"surface\":\"pixel height\",\"named\":true}],\"used\":[{\"concept\":\"new:image_inspector\",\"surface\":\"The image inspector\",\"named\":true},{\"concept\":\"new:image\",\"surface\":\"the image\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The image inspector divides the pixel width of the image by its pixel height.\"]}"
+  },
+  "a5dcc6439d642822b31c82539f7db2c310072add9ac5c09642819afdccdd2b21": {
+    "cached": 1208,
+    "charge": 8.937999999999999e-05,
+    "input": 1381,
+    "model": "gpt-6-luna",
+    "output": 120,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:spool_holder\",\"surface\":\"Держатель катушки\",\"named\":true},{\"concept\":\"new:thread_tension\",\"surface\":\"натяжение нити\",\"named\":true},{\"concept\":\"new:spool\",\"surface\":\"катушке\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Держатель катушки выводит на экран натяжение нити на катушке.\"]}"
+  },
+  "ba434b6f5e762ce2897848bd573df8bdd0e764145f29535297f2b4d36d523201": {
+    "cached": 0,
+    "charge": 8.36e-05,
+    "input": 346,
+    "model": "gpt-6-luna",
+    "output": 98,
+    "text": "{\"purpose\":\"вычислить длительность звуковой дорожки\",\"prior_entity\":\"звуковой дорожки\",\"operation\":\"делит число звуковых отсчётов дорожки на частоту дискретизации\",\"current_entity\":\"дорожки\",\"advice\":\"Деление числа отсчётов на частоту дискретизации даёт длительность дорожки, то есть непосредственно вычисляет обещанный результат.\",\"decision\":\"serves\"}"
+  },
+  "c00addf0c2bc03f699192001ed45b5bdc28f883f77f2625656d23ea402e181b6": {
+    "cached": 0,
+    "charge": 9.539999999999999e-05,
+    "input": 344,
+    "model": "gpt-6-luna",
+    "output": 122,
+    "text": "{\"purpose\":\"проверить параметры звуковой дорожки\",\"prior_entity\":\"звуковой дорожки\",\"operation\":\"делит число звуковых отсчётов дорожки на частоту дискретизации\",\"current_entity\":\"звуковой дорожки\",\"advice\":\"Деление числа отсчётов на частоту дискретизации даёт длительность дорожки, но не показывает остальные параметры и не выполняет скрытые измерения или калибровку. Для заявленной проверки это лишь частичное свидетельство.\",\"decision\":\"serves\"}"
+  },
+  "c6505ff056911f45df1f970db38ced7755eeba174a4fdf96cef50f859b5603f2": {
+    "cached": 1208,
+    "charge": 7.408e-05,
+    "input": 1313,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:track_checker\",\"surface\":\"Проверщик дорожки\",\"named\":true}],\"used\":[{\"concept\":\"new:audio_track_parameters\",\"surface\":\"параметры звуковой дорожки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Проверщик дорожки помогает проверить параметры звуковой дорожки.\"]}"
+  },
+  "d011265d4e056d7d1c2bd6eb0e475a2726e81a0aed82d48e2a80fa3402f90751": {
+    "cached": 0,
+    "charge": 7.299999999999999e-05,
+    "input": 325,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"purpose\":\"calculate the total pixel count of the image\",\"prior_entity\":\"the image\",\"operation\":\"divides the pixel width of the image by its pixel height\",\"current_entity\":\"the image\",\"advice\":\"Dividing width by height gives the aspect ratio, not the total pixel count, so this does not provide the promised result.\",\"decision\":\"insufficient\"}"
+  },
+  "d67279357165d195fbbc68572409b241db6bc78092847e72c6eadf45e26ed871": {
+    "cached": 1208,
+    "charge": 8.118e-05,
+    "input": 1369,
+    "model": "gpt-6-luna",
+    "output": 106,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:spool_holder\",\"surface\":\"Держатель катушки\",\"named\":true},{\"concept\":\"new:thread_on_spool\",\"surface\":\"нити на катушке\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Держатель катушки выводит на экран натяжение нити на катушке.\"]}"
+  },
+  "daa41ac55ef6f855d9c3de4e13882b68c23459bb5f723b38135b7ae12bb28d95": {
+    "cached": 0,
+    "charge": 7.209999999999999e-05,
+    "input": 326,
+    "model": "gpt-6-luna",
+    "output": 79,
+    "text": "{\"purpose\":\"determine when the lettering was engraved on the seal\",\"prior_entity\":\"the lettering on the seal\",\"operation\":\"shows a magnified image of the lettering on the seal\",\"current_entity\":\"the lettering on the seal\",\"advice\":\"A magnified image shows the lettering but does not establish when it was engraved.\",\"decision\":\"insufficient\"}"
+  },
+  "e0f9ebdd267062d55ca0771b635ddb027029fae0e7d05fb9ed57d0d9f7fe3417": {
+    "cached": 1208,
+    "charge": 8.078e-05,
+    "input": 1315,
+    "model": "gpt-6-luna",
+    "output": 116,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:spool_holder\",\"surface\":\"Держатель катушки\",\"named\":true},{\"concept\":\"new:thread_length\",\"surface\":\"длину нити\",\"named\":true},{\"concept\":\"new:spool\",\"surface\":\"катушке\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Держатель катушки помогает узнать длину нити на катушке.\"]}"
+  },
+  "e98f844326111a9762a488afd20eebd0632fc7df94339a040a9391fc4f23aa2a": {
+    "cached": 0,
+    "charge": 6.69e-05,
+    "input": 324,
+    "model": "gpt-6-luna",
+    "output": 69,
+    "text": "{\"purpose\":\"read the tiny letters\",\"prior_entity\":\"the display\",\"operation\":\"shows a magnified image of the lettering\",\"current_entity\":\"the seal\",\"advice\":\"The magnified image directly helps the operator read the tiny lettering, without requiring unstated measurements or calibration.\",\"decision\":\"serves\"}"
+  },
+  "ebef059fe4b9701743e9a8480e3cd3bc1422b878557c4e4463a0906cfa34dddc": {
+    "cached": 1034,
+    "charge": 6.613999999999999e-05,
+    "input": 1137,
+    "model": "gpt-6-luna",
+    "output": 91,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:image_inspector\",\"surface\":\"The image inspector\",\"named\":true},{\"concept\":\"new:image_dimensions\",\"surface\":\"the dimensions of the image\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The image inspector helps you check the dimensions of the image.\"]}"
+  },
+  "f4edb5f9d64dba933dfaca31bcecf94e732c5759035c7f056cad6dcd4626baa1": {
+    "cached": 0,
+    "charge": 8.39e-05,
+    "input": 349,
+    "model": "gpt-6-luna",
+    "output": 98,
+    "text": "{\"purpose\":\"вычислить объём звуковой дорожки в байтах\",\"prior_entity\":\"звуковой дорожки\",\"operation\":\"делит число звуковых отсчётов дорожки на частоту дискретизации\",\"current_entity\":\"дорожки\",\"advice\":\"Это вычисление даёт длительность дорожки, а не её объём в байтах; заявленная цель не подтверждена.\",\"decision\":\"insufficient\"}"
+  },
+  "f646dd77b8dc389691c2c41e9d743cf9fa539102883a88eddb886a79af0b5b5d": {
+    "cached": 0,
+    "charge": 7.75e-05,
+    "input": 340,
+    "model": "gpt-6-luna",
+    "output": 87,
+    "text": "{\"purpose\":\"проверить состояние нити на катушке\",\"prior_entity\":\"Держатель катушки\",\"operation\":\"выводит на экран натяжение нити на катушке\",\"current_entity\":\"Держатель катушки\",\"advice\":\"Отображение натяжения — доступное новичку показание, которое помогает проверить состояние нити.\",\"decision\":\"serves\"}"
+  },
+  "fe8f2defe6d3e3a18d4f58a5e34543e2b4de22698877be8efbab898047b6f016": {
+    "cached": 0,
+    "charge": 6.529999999999999e-05,
+    "input": 323,
+    "model": "gpt-6-luna",
+    "output": 66,
+    "text": "{\"purpose\":\"assess the lettering on the seal\",\"prior_entity\":\"the seal\",\"operation\":\"shows a magnified image of the lettering\",\"current_entity\":\"the seal\",\"advice\":\"La imagen ampliada aporta evidencia visual directa para evaluar las letras del sello.\",\"decision\":\"serves\"}"
+  }
+}

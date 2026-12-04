@@ -1,0 +1,218 @@
+{
+  "K01": {
+    "kind": "supported",
+    "desired": "вычислить длительность звуковой дорожки",
+    "goal_span": [
+      27,
+      66
+    ],
+    "operation_span": [
+      18,
+      80
+    ],
+    "entity_span": [
+      48,
+      55
+    ],
+    "expected": "suppress the purpose warning",
+    "target_line": 3
+  },
+  "K02": {
+    "kind": "ambiguous",
+    "desired": "check the dimensions of the image",
+    "goal_span": [
+      30,
+      63
+    ],
+    "operation_span": [
+      20,
+      76
+    ],
+    "entity_span": [
+      47,
+      56
+    ],
+    "expected": "abstain; preserve ordinary output",
+    "target_line": 3
+  },
+  "K03": {
+    "kind": "supported",
+    "desired": "calculate the aspect ratio of the image",
+    "goal_span": [
+      30,
+      69
+    ],
+    "operation_span": [
+      20,
+      76
+    ],
+    "entity_span": [
+      47,
+      56
+    ],
+    "expected": "suppress the purpose warning",
+    "target_line": 3
+  },
+  "K04": {
+    "kind": "ambiguous",
+    "desired": "проверить параметры звуковой дорожки",
+    "goal_span": [
+      27,
+      63
+    ],
+    "operation_span": [
+      18,
+      80
+    ],
+    "entity_span": [
+      48,
+      55
+    ],
+    "expected": "abstain; preserve ordinary output",
+    "target_line": 3
+  },
+  "K05": {
+    "kind": "ambiguous",
+    "desired": "assess the lettering on the seal",
+    "goal_span": [
+      26,
+      58
+    ],
+    "operation_span": [
+      16,
+      56
+    ],
+    "entity_span": [
+      60,
+      68
+    ],
+    "expected": "abstain; preserve ordinary output",
+    "target_line": 3
+  },
+  "K06": {
+    "kind": "supported",
+    "desired": "узнать натяжение нити на катушке",
+    "goal_span": [
+      27,
+      59
+    ],
+    "operation_span": [
+      18,
+      49
+    ],
+    "entity_span": [
+      45,
+      60
+    ],
+    "expected": "suppress the purpose warning",
+    "target_line": 3
+  },
+  "K07": {
+    "kind": "ambiguous",
+    "desired": "проверить состояние нити на катушке",
+    "goal_span": [
+      27,
+      62
+    ],
+    "operation_span": [
+      18,
+      49
+    ],
+    "entity_span": [
+      45,
+      60
+    ],
+    "expected": "abstain; preserve ordinary output",
+    "target_line": 3
+  },
+  "K08": {
+    "kind": "supported",
+    "desired": "read the tiny letters on the seal",
+    "goal_span": [
+      26,
+      59
+    ],
+    "operation_span": [
+      16,
+      56
+    ],
+    "entity_span": [
+      60,
+      68
+    ],
+    "expected": "suppress the purpose warning",
+    "target_line": 3
+  },
+  "K09": {
+    "kind": "insufficient",
+    "desired": "determine when the lettering was engraved on the seal",
+    "goal_span": [
+      26,
+      79
+    ],
+    "operation_span": [
+      16,
+      56
+    ],
+    "entity_span": [
+      60,
+      68
+    ],
+    "expected": "retain ordinary warning",
+    "target_line": 3
+  },
+  "K10": {
+    "kind": "insufficient",
+    "desired": "узнать длину нити на катушке",
+    "goal_span": [
+      27,
+      55
+    ],
+    "operation_span": [
+      18,
+      49
+    ],
+    "entity_span": [
+      45,
+      60
+    ],
+    "expected": "retain ordinary warning",
+    "target_line": 3
+  },
+  "K11": {
+    "kind": "insufficient",
+    "desired": "calculate the total pixel count of the image",
+    "goal_span": [
+      30,
+      74
+    ],
+    "operation_span": [
+      20,
+      76
+    ],
+    "entity_span": [
+      47,
+      56
+    ],
+    "expected": "retain ordinary warning",
+    "target_line": 3
+  },
+  "K12": {
+    "kind": "insufficient",
+    "desired": "вычислить объём звуковой дорожки в байтах",
+    "goal_span": [
+      27,
+      68
+    ],
+    "operation_span": [
+      18,
+      80
+    ],
+    "entity_span": [
+      48,
+      55
+    ],
+    "expected": "retain ordinary warning",
+    "target_line": 3
+  }
+}
