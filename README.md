@@ -20,7 +20,7 @@ uv run brainlint check examples/ru/ --config examples/ru/brainlint.yaml --format
 uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml --explain
 ```
 
-One language per run (D19, as Airlint): `lang` comes from the config or `--lang` (default `ru`),
+One language per run (D19, as Airlint): `lang` comes from the config or `--lang` (default `en`),
 so a directory with English and Russian texts needs two runs.
 
 ```text
@@ -102,7 +102,7 @@ See [examples/en/brainlint.yaml](examples/en/brainlint.yaml) and
 [examples/ru/brainlint.yaml](examples/ru/brainlint.yaml).
 
 ```yaml
-lang: en                          # en | ru (default ru)
+lang: en                          # en | ru (default en)
 
 concepts:                         # shared vocabulary: id -> label, or {label, aliases}
   callback: callback
