@@ -274,6 +274,18 @@ def test_offline_version_pins_every_lookup(monkeypatch):
         extractor.raw_response(changed, sentence)
     monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", PROMPT_VERSION)
     assert make_openai_extractor(config().llm).raw_response(current, sentence) == {"source": "new"}
+    monkeypatch.delenv("BRAINLINT_OFFLINE_VERSION")
+    auto = make_openai_extractor(config().llm)
+    old_context = [old[0], old[1] | {"content": "another context"}]
+    cache.put(
+        cache.key(auto.model, old_context, opts, version="extract-v2", schema=V2_SCHEMA),
+        {"raw": {"source": "legacy"}},
+    )
+    assert auto.raw_response([current[0], old_context[1]], sentence) == {"source": "legacy"}
+    assert auto.usage.to_dict()["prompt_version"] == "extract-v2"
+    auto.raw_response(current, sentence)
+    assert auto.usage.to_dict()["prompt_version"] == "mixed"
+    assert auto.usage.to_dict()["response_versions"] == {"extract-v2": 1, PROMPT_VERSION: 1}
     monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", "typo")
     with pytest.raises(BackendError, match="must be"):
         make_openai_extractor(config().llm)

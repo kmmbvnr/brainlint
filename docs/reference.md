@@ -31,6 +31,9 @@ Russian word forms, a per-text registry of `new:<id>` concepts).
   lookup tries v3 then v2 for each input.
 - The JSON summary has `llm: {model, prompt_version, calls, cache_hits, input_tokens,
   cached_input_tokens, output_tokens, estimated_cost_usd}`, priced from `llm.pricing`.
+- For a completed extraction, `llm.response_versions` counts responses by the prompt version
+  actually used. `llm.prompt_version` names that version or reports `mixed`. Each newly saved
+  OpenAI fixture row records its version.
 - Default model (D24): `gpt-6-luna` with `reasoning_effort: none`.
 
 Python API: `brainlint.check_text(text, lang=..., config=...)` returns a list of `Diagnostic`.
