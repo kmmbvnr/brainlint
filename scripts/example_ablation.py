@@ -67,7 +67,7 @@ def freeze(live):
         rows = []
         extract = model.extract
 
-        def capture(sentence, context):
+        def capture(sentence, context, extract=extract, rows=rows):
             e = extract(sentence, context)
             rows.append({"text": sentence.text, "extraction": e.model_dump(mode="json")})
             return e
@@ -214,6 +214,57 @@ def run_arm(k, c, rows, arm, gold):
     }
 
 
+def diagnosis():
+    cases, records, gold = {}, {}, {}
+    old = BASE / "comprehension-audit"
+    for c in json.loads((old / "cases.json").read_text()):
+        cid = c["id"]
+        for kind in ("absent", "incidental", "worked", "late"):
+            k = f"{cid}-{kind}"
+            rows = json.loads((old / f"{k}.json").read_text())["extractions"]
+            parts = [r["text"] for r in rows]
+            task = 1 + 2 * parts.index(c["task"])
+            reason = (
+                "Divide the input speed by the input-to-output rotation ratio."
+                if cid == "gear_ratio"
+                else c["premise"]
+            )
+            cases[k] = dict(
+                text="\n\n".join(parts),
+                concepts={cid: c["label"]},
+                lang="en",
+                task_line=task,
+                priors={"novice": "novice", "experienced": "experienced"},
+            )
+            records[k] = rows
+            gold[k] = dict(
+                target=cid,
+                reason=reason,
+                worked=cid if kind == "worked" else None,
+                worked_line=task - 2 if kind == "worked" else None,
+                repair_line=task + 2 if kind == "late" and cid == "round_up" else None,
+            )
+    old = BASE / "worked-concepts"
+    traces = json.loads((old / "trace.json").read_text())
+    for k, c in json.loads((old / "inputs.json").read_text()).items():
+        cs = {ALIASES.get(cid, cid): label for cid, label in c["watch_vocabulary"].items()}
+        target = ALIASES.get(c["task_target"], c["task_target"])
+        worked = k in ("M2", "M4", "M5")
+        parts = c["text"].split("\n\n")
+        cases[k] = dict(c, concepts=cs, task_line=3)
+        records[k] = [
+            dict(text=t, extraction=e) for t, e in zip(parts, traces[k]["steps"], strict=True)
+        ]
+        gold[k] = dict(
+            target=target,
+            reason=parts[-1],
+            worked=target if worked else None,
+            worked_line=1 if worked else None,
+            repair_line=None if worked else 5,
+        )
+    return cases, records, gold
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--live", action="store_true")
@@ -224,9 +275,9 @@ def main():
     else:
         cases = json.loads((DATA / "inputs.json").read_text())
         records = json.loads((DATA / "recordings.json").read_text())
-        gold = {} if a.mode == "blind" else json.loads((DATA / "annotations.json").read_text())
+        gold = json.loads((DATA / "annotations.json").read_text()) if a.mode == "oracle" else {}
         if a.mode == "diagnosis":
-            cases, records = diagnosis()
+            cases, records, gold = diagnosis()
         arms = BLIND if a.mode == "blind" else ORACLE if a.mode == "oracle" else BLIND + ORACLE
         out = {
             k: {arm: run_arm(k, c, records[k], arm, gold.get(k, {})) for arm in arms}

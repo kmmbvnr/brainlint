@@ -1,0 +1,162 @@
+{
+  "04da2f91e0bc64400a883531c80c06916eddc80299275dce5a6631fae7294f16": {
+    "cached": 1034,
+    "charge": 9.963999999999999e-05,
+    "input": 1182,
+    "model": "gpt-6-luna",
+    "output": 149,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"reed_count\",\"surface\":\"reeds one through four\",\"named\":true},{\"concept\":\"loom_order\",\"surface\":\"thread one, four, two, three\",\"named\":false}],\"prerequisites\":[{\"concept\":\"loom_order\",\"proposition\":\"The threading order alternates between the lowest and highest remaining numbered reeds.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For reeds numbered one through four, the weaver threads them in the order one, four, two, three by alternating between the lowest and highest remaining numbers.\"]}"
+  },
+  "0fb6cfbba86e8f0999dc6b732df687216eae92fa349ce2db9e9d328a46098fc0": {
+    "cached": 1034,
+    "charge": 0.00012043999999999999,
+    "input": 1190,
+    "model": "gpt-6-luna",
+    "output": 189,
+    "text": "{\"role\":\"instruction\",\"introduced\":[{\"concept\":\"new:alternating_lowest_and_highest_unused_reeds\",\"surface\":\"alternate the lowest unused number with the highest unused number\",\"named\":false}],\"used\":[{\"concept\":\"loom_order\",\"surface\":\"sampler\",\"named\":true},{\"concept\":\"reed_count\",\"surface\":\"reeds\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:alternating_lowest_and_highest_unused_reeds\",\"proposition\":\"Reeds are numbered so the lowest and highest unused numbers can be identified.\",\"stated_in_text\":false,\"target\":\"alternate the lowest unused number with the highest unused number\",\"given\":\"Lay the numbered reeds on the bench.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"For the sampler, alternate the lowest unused number with the highest unused number until no reeds remain.\"]}"
+  },
+  "26db6a8931dfb8e8b3a5cfaf9af9badf139d7359d96172f5036300a752363b01": {
+    "cached": 1034,
+    "charge": 6.774e-05,
+    "input": 1188,
+    "model": "gpt-6-luna",
+    "output": 84,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"reed_count\",\"surface\":\"one through six\",\"named\":true},{\"concept\":\"loom_order\",\"surface\":\"sampler order\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Thread reeds one through six in the sampler order.\"]}"
+  },
+  "4adda99d38e38b5da39b4f3bc25f29ad7a462d8c1600d043357d8089e61eb6e3": {
+    "cached": 0,
+    "charge": 0.000148,
+    "input": 1145,
+    "model": "gpt-6-luna",
+    "output": 67,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"reed_count\",\"surface\":\"numbered reeds\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Lay the numbered reeds on the bench.\"]}"
+  },
+  "5c240e8f7c1300f29bedadec2796ae2449974a2032ba713f65da6c6d8a723bc8": {
+    "cached": 1208,
+    "charge": 7.337999999999999e-05,
+    "input": 1351,
+    "model": "gpt-6-luna",
+    "output": 94,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"код полки\",\"named\":true},{\"concept\":\"new:old_catalog\",\"surface\":\"старом каталоге\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"В старом каталоге код полки напечатан зелёным цветом.\"]}"
+  },
+  "62b69ebf8cd2b6b730b04d14cc1cbc4e27f4553b49f47e8bedb7ca60f3987844": {
+    "cached": 1208,
+    "charge": 8.458e-05,
+    "input": 1348,
+    "model": "gpt-6-luna",
+    "output": 117,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"код полки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"index_code\",\"proposition\":\"Код полки с номерами шесть и четырнадцать нужно записать в каталог.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Запишите в каталог код полки с номерами шесть и четырнадцать.\"]}"
+  },
+  "6bb2bad60fe4206fe8823aef09fa1bec92626a1866fc7340e9bd3533851dd8e6": {
+    "cached": 1034,
+    "charge": 5.884e-05,
+    "input": 1164,
+    "model": "gpt-6-luna",
+    "output": 71,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"loom_order\",\"surface\":\"reed threading order\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The woven label names the reed threading order in green ink.\"]}"
+  },
+  "6e6d9b4741de39271179a82a106ce8f5afd6dab82a4d7eacc86d7059410fea32": {
+    "cached": 1208,
+    "charge": 0.00011387999999999999,
+    "input": 1366,
+    "model": "gpt-6-luna",
+    "output": 172,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"код\",\"named\":true},{\"concept\":\"shelf_span\",\"surface\":\"полки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"index_code\",\"proposition\":\"Код для полки равен среднему арифметическому номеров на обоих концах полки.\",\"stated_in_text\":false,\"target\":\"в каталог попадает код семь\",\"given\":\"хранитель складывает оба номера и делит сумму пополам\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"На полке номера четыре и десять.\",\"Хранитель складывает номера четыре и десять и делит сумму пополам.\",\"В каталог попадает код семь.\"]}"
+  },
+  "72c37937cadbbac4443b6f04b48ed9b9d1e069df78a5d5f6c4efc6eee4ca2ce0": {
+    "cached": 1034,
+    "charge": 6.484e-05,
+    "input": 1159,
+    "model": "gpt-6-luna",
+    "output": 84,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"reed_count\",\"surface\":\"one through six\",\"named\":true},{\"concept\":\"loom_order\",\"surface\":\"sampler order\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Thread reeds one through six in the sampler order.\"]}"
+  },
+  "80b4d4c65ccc6a963185b47d79483e7ed51fd8d11ce59c1787442ba83e6036ec": {
+    "cached": 1208,
+    "charge": 0.00011277999999999999,
+    "input": 1420,
+    "model": "gpt-6-luna",
+    "output": 159,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"код полки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"index_code\",\"proposition\":\"Код полки вычисляется как среднее арифметическое номеров на её концах.\",\"stated_in_text\":true,\"target\":\"Запишите в каталог код полки с номерами шесть и четырнадцать.\",\"given\":\"Хранитель складывает номера четыре и десять и делит сумму пополам; в каталог попадает код семь.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Запишите в каталог код полки с номерами шесть и четырнадцать.\"]}"
+  },
+  "8d48644138708a64a3c6e7d47d8089869f437e032ecbb0a5fae72ccf6caface7": {
+    "cached": 0,
+    "charge": 0.0001674,
+    "input": 1324,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"shelf_span\",\"surface\":\"полки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Осмотрите номера на обоих концах полки.\"]}"
+  },
+  "943270fefb4e20b6fd03f96ed26fbd3224d8ae9b21850155a5b99376b17df0e1": {
+    "cached": 1034,
+    "charge": 7.204e-05,
+    "input": 1226,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"reed_count\",\"surface\":\"one through six\",\"named\":true},{\"concept\":\"loom_order\",\"surface\":\"sampler order\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Thread reeds numbered one through six in the sampler order.\"]}"
+  },
+  "ada0d97ece5b57e6a7383551e786c7118588fefdeaf7b8792a83c90cb54dc489": {
+    "cached": 1208,
+    "charge": 0.00014488,
+    "input": 1361,
+    "model": "gpt-6-luna",
+    "output": 235,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"номерами\",\"named\":true},{\"concept\":\"shelf_span\",\"surface\":\"размах\",\"named\":true}],\"prerequisites\":[{\"concept\":\"index_code\",\"proposition\":\"Номера на концах полки показывают её код полки.\",\"stated_in_text\":false,\"target\":\"у полки с номерами четыре и десять\",\"given\":\"Осмотрите номера на обоих концах полки.\"},{\"concept\":\"shelf_span\",\"proposition\":\"Размах номеров вычисляют, вычитая меньший номер из большего.\",\"stated_in_text\":false,\"target\":\"хранитель вычитает четыре из десяти и отмечает размах шесть\",\"given\":\"у полки с номерами четыре и десять хранитель вычитает четыре из десяти\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"У полки номера четыре и десять.\",\"Хранитель вычитает четыре из десяти.\",\"Размах номеров равен шести.\"]}"
+  },
+  "b4fcd2634ae8439ac80403ac90564af0fb82027baa54da8150b7475794ef14bd": {
+    "cached": 1208,
+    "charge": 0.00011338,
+    "input": 1386,
+    "model": "gpt-6-luna",
+    "output": 167,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"код полки\",\"named\":true},{\"concept\":\"shelf_span\",\"surface\":\"крайние номера\",\"named\":true}],\"prerequisites\":[{\"concept\":\"shelf_span\",\"proposition\":\"Крайние номера полки шесть и четырнадцать.\",\"stated_in_text\":true,\"target\":\"Чтобы получить код полки, сложите её крайние номера и разделите сумму на два.\",\"given\":\"Запишите в каталог код полки с номерами шесть и четырнадцать.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Чтобы получить код полки, нужно сложить её крайние номера и разделить сумму на два.\"]}"
+  },
+  "ca6fe21e8a4c1f45559f5978ee85d6fbb6641f3affba7bb93246cc3565f0798a": {
+    "cached": 1208,
+    "charge": 0.00011378,
+    "input": 1410,
+    "model": "gpt-6-luna",
+    "output": 163,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"код полки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:shelf_number_difference\",\"proposition\":\"Чтобы записать код полки с номерами шесть и четырнадцать, нужно определить разницу между этими номерами.\",\"stated_in_text\":false,\"target\":\"Запишите в каталог код полки с номерами шесть и четырнадцать.\",\"given\":\"Хранитель вычитает четыре из десяти и отмечает размах шесть.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Нужно записать в каталог код полки с номерами шесть и четырнадцать.\"]}"
+  },
+  "cec16964375d59289c2a6d0aaf5518392a312b57f20f4e8c08549107a77f1708": {
+    "cached": 1208,
+    "charge": 6.947999999999999e-05,
+    "input": 1392,
+    "model": "gpt-6-luna",
+    "output": 78,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"shelf_span\",\"surface\":\"оба крайних номера полки\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Перепишите оба крайних номера полки в две пустые клетки.\"]}"
+  },
+  "d102fbdecf34cf466bae91bde878a7d6c263a6cb89001d4daf4574332d625243": {
+    "cached": 1034,
+    "charge": 6.084e-05,
+    "input": 1189,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:reed\",\"surface\":\"reeds\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Put all six reeds in the tray marked for today.\"]}"
+  },
+  "e3f056c0ff41993f0ecd02b087a26a3053f6405ffeffd2615496828f86bac61c": {
+    "cached": 1034,
+    "charge": 7.214e-05,
+    "input": 1222,
+    "model": "gpt-6-luna",
+    "output": 86,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"loom_order\",\"surface\":\"sampler order\",\"named\":true},{\"concept\":\"reed_count\",\"surface\":\"reeds one through six\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Thread reeds one through six in the sampler order.\"]}"
+  },
+  "e8158668811694c6d91be555d6467cb9176cfab26f8592af8e773a9b0aeb2a39": {
+    "cached": 1208,
+    "charge": 0.00011067999999999999,
+    "input": 1394,
+    "model": "gpt-6-luna",
+    "output": 160,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"index_code\",\"surface\":\"код полки\",\"named\":true},{\"concept\":\"new:old_catalog\",\"surface\":\"каталог\",\"named\":true}],\"prerequisites\":[{\"concept\":\"shelf_span\",\"proposition\":\"Номера на обоих концах полки — шесть и четырнадцать.\",\"stated_in_text\":false,\"target\":\"Запишите в каталог код полки с номерами шесть и четырнадцать.\",\"given\":\"Осмотрите номера на обоих концах полки.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Запишите в каталог код полки с номерами шесть и четырнадцать.\"]}"
+  },
+  "eeea01cc380149dca6c77d696505951dafd047dde1deb7232d633ec903cbb4ad": {
+    "cached": 1034,
+    "charge": 0.00011324,
+    "input": 1173,
+    "model": "gpt-6-luna",
+    "output": 178,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"reed_count\",\"surface\":\"counting reeds\",\"named\":true},{\"concept\":\"new:bundle\",\"surface\":\"bundles\",\"named\":true},{\"concept\":\"new:tag\",\"surface\":\"tag\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:bundle\",\"proposition\":\"The two bundles each contain three reeds.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"reed_count\",\"proposition\":\"Adding the sizes of the two bundles gives the total reed count.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"A weaver counts reeds in two bundles of three by adding the bundle sizes.\",\"The weaver writes six on the tag.\"]}"
+  }
+}
