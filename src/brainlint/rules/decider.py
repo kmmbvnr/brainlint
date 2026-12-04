@@ -11,11 +11,16 @@ from brainlint.models import Decision, Extraction, Persona, ReaderState, Role, S
 PRIORITY = ("MIS001", "REF001", "LOD003", "LOD002", "QUD001", "MEM001", "LOD001", "RED001")
 
 
+_CALENDAR_PERIOD = re.compile(
+    r"^this\s+(?:morning|afternoon|evening|week|month|quarter|year)\b", re.I
+)
+
+
 def _points_back(text, surface):
     if not surface:
         return False
     # A demonstrative, or a relative clause explicitly claiming an earlier mention.
-    if re.match(
+    if not _CALENDAR_PERIOD.match(surface) and re.match(
         r"^(?:this|that|these|those|it|they|them|the same|эт(?:от|а|о|у|и|ой|им|их|ого)|тот же)\b",
         surface,
         re.I,
