@@ -119,3 +119,89 @@ def test_guard_retains_a_distinct_prerequisite(lang, text, condition):
     )
     assert not _supported_premise(pre, sentence, ext, ctx)
     assert _supported_premise(pre.model_copy(update={"proposition": condition}), sentence, ext, ctx)
+
+
+def test_shelf_operation_is_a_question_for_the_novice_on_the_recorded_task():
+    import json
+    from pathlib import Path
+
+    from brainlint.backends import ReplayExtractor, ReplayFixture
+    from brainlint.linter import lint
+    from brainlint.rules.decider import RuleDecider
+    from brainlint.sources import make_source
+    from scripts.operation_binding import settings
+
+    data = Path(__file__).resolve().parents[1] / "docs/research/example-ablation"
+    cases = json.loads((data / "inputs.json").read_text())
+    recordings = json.loads((data / "recordings.json").read_text())
+    for case_id in ("P01", "P04"):
+        case = cases[case_id]
+        cfg = settings(case, ["index_code"])
+        result = lint(
+            make_source(case_id, case["text"], "text"),
+            cfg,
+            ReplayExtractor(ReplayFixture(extractions=recordings[case_id])),
+            RuleDecider(cfg),
+        )
+        warnings = [d for d in result.diagnostics if d.line == case["task_line"]]
+        if case_id == "P04":
+            assert warnings == []
+            continue
+        (warning,) = warnings
+        assert warning.metrics["personas"] == ["novice"]
+        assert "«код полки»?" in warning.message
+        novice, expert = result.analysis.reader_outcomes
+        gap = next(e for e in novice["history"] if e["kind"] == "gap" and e["line"] == 5)
+        assert gap["premise"] in warning.message
+        assert any(
+            e["kind"] == "connection" and e["line"] == 5 and e["basis"] == "configured_prior"
+            for e in expert["history"]
+        )
+
+
+def test_neighbor_claim_is_neither_the_requested_rule_nor_its_repair():
+    from tests.test_rule_decider import evaluate
+
+    neighbor = "For a tall jar, the batch mark repeats the digit."
+    task = "Enter the batch mark for short jar B9."
+    rule = "For a short jar, the batch mark repeats the letter."
+    config = {
+        "concepts": {
+            "known": "known",
+            "short_batch": "short jar batch mark",
+            "tall_batch": "tall jar batch mark",
+        }
+    }
+
+    def run(candidate):
+        rows = [
+            (neighbor, {"role": "claim", "claims": [neighbor]}),
+            (
+                task,
+                {
+                    "role": "instruction",
+                    "prerequisites": [
+                        {
+                            "target": task,
+                            "given": task,
+                            "stated_in_text": False,
+                            "proposition": candidate,
+                            "concept": "short_batch",
+                        }
+                    ],
+                },
+            ),
+            (candidate, {"role": "claim", "claims": [candidate]}),
+        ]
+        result = evaluate(rows, overrides=config)
+        (warning,) = [d for d in result.diagnostics if d.rule_id == "LOD002"]
+        assert warning.line == 3 and warning.message.endswith("for this task?")
+        assert "repeat" not in warning.message
+        return [
+            e["earlier"]
+            for e in result.analysis.reader_outcomes[0]["history"]
+            if e["kind"] == "repair"
+        ]
+
+    assert run(neighbor) == []
+    assert run(rule) == ["s2"]
