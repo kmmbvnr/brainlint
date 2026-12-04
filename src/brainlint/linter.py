@@ -79,7 +79,7 @@ def analyze(
 ) -> Analysis:
     personas = config.require_personas()
     if extractor is None:
-        extractor, built = build_backends(config)
+        extractor, built = build_backends(config, source=source.path)
         decider = decider or built
     elif decider is None:
         decider = build_decider(config)

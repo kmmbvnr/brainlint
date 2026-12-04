@@ -150,3 +150,17 @@ def test_api_abstains_on_recorded_refusal_and_skips_blank_goal(tmp_path):
     usage = result.usage["decisions"]
     assert (usage["refusals"], usage["replayed"], usage["calls"]) == (6, 6, 0)
     assert all(not p.rule_ids for step in result.steps for p in step.personas)
+
+
+def test_failed_input_discards_recorded_decisions(tmp_path, capsys):
+    article, config = goal_case(tmp_path, "en-12-panel-colour")
+    partial = tmp_path / "partial.md"
+    partial.write_text(article.read_text() + "\n\nInspect the unrecorded ticket.")
+    recording = tmp_path / "record.json"
+    assert (
+        cli.main(["check", str(partial), "--config", str(config), "--record", str(recording)]) == 2
+    )
+    assert "no recorded extraction" in capsys.readouterr().err
+    saved = json.loads(recording.read_text())
+    assert saved["goal_responses"] == {}
+    assert saved["extractions"] == []
