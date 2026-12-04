@@ -122,7 +122,8 @@ def test_explain_prints_one_line_per_sentence_with_persona_columns(capsys, examp
     # load/ceiling: the numbers come from the live recording; the arithmetic is tested elsewhere
     assert re.search(r" \d+/2! LOD003 +\d+/3! LOD001 +\d+/5 ", rows[3])
     assert rows[3].endswith("puts its callback into the task queue.")
-    assert AIRLINT_TEXT_LINE.match(lines[12])  # the findings follow the timeline
+    assert lines[12] == "Advice by audience"
+    assert AIRLINT_TEXT_LINE.match(lines[-1])
 
 
 def test_explain_is_ignored_for_json(capsys, examples) -> None:
