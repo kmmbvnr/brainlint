@@ -32,10 +32,21 @@ from brainlint.prompts import INFERENCE, PROMPT_VERSION, SCHEMA, V2_SCHEMA, buil
 
 OFFLINE_ENV = "BRAINLINT_OFFLINE"
 CACHE_ENV = "BRAINLINT_CACHE"
+VERSION_ENV = "BRAINLINT_OFFLINE_VERSION"
 
 
 def offline() -> bool:
     return os.environ.get(OFFLINE_ENV, "").strip() not in ("", "0", "false", "no")
+
+
+def offline_version() -> str | None:
+    version = os.environ.get(VERSION_ENV)
+    if version is not None:
+        if not offline():
+            raise BackendError(f"{VERSION_ENV} requires {OFFLINE_ENV}=1")
+        if version not in ("extract-v2", PROMPT_VERSION):
+            raise BackendError(f"{VERSION_ENV} must be extract-v2 or {PROMPT_VERSION}")
+    return version
 
 
 def cache_dir() -> Path:
@@ -79,6 +90,7 @@ class Usage:
     input_tokens: int = 0
     cached_input_tokens: int = 0
     output_tokens: int = 0
+    prompt_version: str = PROMPT_VERSION
 
     def add(self, usage: dict[str, int]) -> None:
         self.calls += 1
@@ -102,7 +114,7 @@ class Usage:
     def to_dict(self) -> dict[str, Any]:
         return {
             "model": self.model,
-            "prompt_version": PROMPT_VERSION,
+            "prompt_version": self.prompt_version,
             "calls": self.calls,
             "cache_hits": self.cache_hits,
             "input_tokens": self.input_tokens,
@@ -168,6 +180,7 @@ class OpenAIExtractor:
         reasoning_effort: str | None = None,
         store: bool = False,
         offline_only: bool = False,
+        offline_version: str | None = None,
     ) -> None:
         self.model = model
         self.client = client
@@ -176,6 +189,7 @@ class OpenAIExtractor:
         self.reasoning_effort = reasoning_effort
         self.store = store
         self.offline_only = offline_only
+        self.offline_version = offline_version
         self.canonicalizer: Canonicalizer | None = None
         self.last_raw: dict[str, Any] | None = None
 
@@ -223,8 +237,8 @@ class OpenAIExtractor:
 
     def raw_response(self, messages: list[dict[str, str]], sentence: Sentence) -> dict[str, Any]:
         key = self.cache.key(self.model, messages, self._options())
-        entry = self.cache.get(key)
-        if entry is None and self.offline_only:
+        entry = None if self.offline_version == "extract-v2" else self.cache.get(key)
+        if entry is None and self.offline_only and self.offline_version != PROMPT_VERSION:
             # Keep pre-v3 local recordings available for offline validation.
             legacy = [dict(message) for message in messages]
             for suffix in INFERENCE.values():
@@ -237,8 +251,14 @@ class OpenAIExtractor:
             self.usage.cache_hits += 1
             return entry["raw"]
         if self.offline_only:
+            recovery = (
+                f"Selected {self.offline_version}; the exact reader context is missing."
+                if self.offline_version
+                else f"If the newer recording is incomplete, restart with {VERSION_ENV}=extract-v2."
+            )
             raise BackendError(
-                f"{OFFLINE_ENV}=1 and no cached response for {sentence.id}: {sentence.text!r}"
+                f"{OFFLINE_ENV}=1 and no cached response for {sentence.id}: "
+                f"{sentence.text!r}. {recovery}"
             )
         raw, usage = self._call(messages)
         self.usage.add(usage)
@@ -275,6 +295,7 @@ def make_openai_extractor(llm: dict[str, Any], client: Any | None = None) -> Ope
     if not model:
         raise BackendError("llm.model is not set")
     offline_only = offline()
+    version = offline_version()
     if client is None and not offline_only:
         from openai import OpenAI
 
@@ -287,8 +308,11 @@ def make_openai_extractor(llm: dict[str, Any], client: Any | None = None) -> Ope
         model=model,
         client=client,
         cache=ResponseCache(),
-        usage=Usage(model=model, pricing=llm.get("pricing") or {}),
+        usage=Usage(
+            model=model, pricing=llm.get("pricing") or {}, prompt_version=version or PROMPT_VERSION
+        ),
         reasoning_effort=llm.get("reasoning_effort"),
         store=bool(llm.get("store", False)),
         offline_only=offline_only,
+        offline_version=version,
     )

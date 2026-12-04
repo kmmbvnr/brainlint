@@ -248,3 +248,35 @@ def test_build_messages_marks_unknown_language_as_english_prompt() -> None:
     system, user = build_messages(context, sentence)
     assert system["content"].startswith("You annotate")
     assert user["content"].endswith("CURRENT SENTENCE:\nHallo.")
+
+
+def test_offline_version_pins_every_lookup(monkeypatch):
+    from brainlint.models import Sentence
+    from brainlint.prompts import INFERENCE, V2_SCHEMA
+
+    monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
+    monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", "extract-v2")
+    extractor = make_openai_extractor(config().llm)
+    sentence = Sentence(id="s2", text="Read the dial.", span=(0, 14), section=0)
+    old = [{"role": "system", "content": "annotate"}, {"role": "user", "content": "old context"}]
+    current = [old[0] | {"content": "annotate\n\n" + INFERENCE["en"]}, old[1]]
+    opts = extractor._options()
+    cache = extractor.cache
+    cache.put(cache.key(extractor.model, current, opts), {"raw": {"source": "new"}})
+    cache.put(
+        cache.key(extractor.model, old, opts, version="extract-v2", schema=V2_SCHEMA),
+        {"raw": {"source": "old"}},
+    )
+    assert extractor.raw_response(current, sentence) == {"source": "old"}
+    changed = [current[0], old[1] | {"content": "different context"}]
+    cache.put(cache.key(extractor.model, changed, opts), {"raw": {"source": "different"}})
+    with pytest.raises(BackendError, match="Selected extract-v2"):
+        extractor.raw_response(changed, sentence)
+    monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", PROMPT_VERSION)
+    assert make_openai_extractor(config().llm).raw_response(current, sentence) == {"source": "new"}
+    monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", "typo")
+    with pytest.raises(BackendError, match="must be"):
+        make_openai_extractor(config().llm)
+    monkeypatch.delenv("BRAINLINT_OFFLINE")
+    with pytest.raises(BackendError, match="requires BRAINLINT_OFFLINE=1"):
+        make_openai_extractor(config().llm)
