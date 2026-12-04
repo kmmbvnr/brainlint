@@ -1,0 +1,978 @@
+{
+  "P01": [
+    {
+      "text": "Осмотрите номера на обоих концах полки.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "shelf_span",
+            "surface": "полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ]
+      }
+    },
+    {
+      "text": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "номерами",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "shelf_span",
+            "surface": "размах",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "target": "у полки с номерами четыре и десять",
+            "given": "Осмотрите номера на обоих концах полки.",
+            "proposition": "Номера на концах полки показывают её код полки.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "shelf_span",
+            "target": "хранитель вычитает четыре из десяти и отмечает размах шесть",
+            "given": "у полки с номерами четыре и десять хранитель вычитает четыре из десяти",
+            "proposition": "Размах номеров вычисляют, вычитая меньший номер из большего.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "У полки номера четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Размах номеров равен шести."
+        ]
+      }
+    },
+    {
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:shelf_number_difference",
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+            "given": "Хранитель вычитает четыре из десяти и отмечает размах шесть.",
+            "proposition": "Чтобы записать код полки с номерами шесть и четырнадцать, нужно определить разницу между этими номерами.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Нужно записать в каталог код полки с номерами шесть и четырнадцать."
+        ]
+      }
+    }
+  ],
+  "P02": [
+    {
+      "text": "Lay the numbered reeds on the bench.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "numbered reeds",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Lay the numbered reeds on the bench."
+        ]
+      }
+    },
+    {
+      "text": "For example, the woven label names the reed threading order in green ink.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "loom_order",
+            "surface": "reed threading order",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The woven label names the reed threading order in green ink."
+        ]
+      }
+    },
+    {
+      "text": "Put all six reeds in the tray marked for today.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:reed",
+            "surface": "reeds",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Put all six reeds in the tray marked for today."
+        ]
+      }
+    }
+  ],
+  "P03": [
+    {
+      "text": "Lay the numbered reeds on the bench.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "numbered reeds",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Lay the numbered reeds on the bench."
+        ]
+      }
+    },
+    {
+      "text": "For example, the woven label names the reed threading order in green ink.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "loom_order",
+            "surface": "reed threading order",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The woven label names the reed threading order in green ink."
+        ]
+      }
+    },
+    {
+      "text": "Thread reeds one through six in the sampler order.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "one through six",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "loom_order",
+            "surface": "sampler order",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Thread reeds one through six in the sampler order."
+        ]
+      }
+    }
+  ],
+  "P04": [
+    {
+      "text": "Осмотрите номера на обоих концах полки.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "shelf_span",
+            "surface": "полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ]
+      }
+    },
+    {
+      "text": "Например, для полки с номерами четыре и десять хранитель складывает оба номера и делит сумму пополам, поэтому в каталог попадает код семь.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "shelf_span",
+            "surface": "полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "target": "в каталог попадает код семь",
+            "given": "хранитель складывает оба номера и делит сумму пополам",
+            "proposition": "Код для полки равен среднему арифметическому номеров на обоих концах полки.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "На полке номера четыре и десять.",
+          "Хранитель складывает номера четыре и десять и делит сумму пополам.",
+          "В каталог попадает код семь."
+        ]
+      }
+    },
+    {
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+            "given": "Хранитель складывает номера четыре и десять и делит сумму пополам; в каталог попадает код семь.",
+            "proposition": "Код полки вычисляется как среднее арифметическое номеров на её концах.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Запишите в каталог код полки с номерами шесть и четырнадцать."
+        ]
+      }
+    }
+  ],
+  "P05": [
+    {
+      "text": "Осмотрите номера на обоих концах полки.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "shelf_span",
+            "surface": "полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ]
+      }
+    },
+    {
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "target": "",
+            "given": "",
+            "proposition": "Код полки с номерами шесть и четырнадцать нужно записать в каталог.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Запишите в каталог код полки с номерами шесть и четырнадцать."
+        ]
+      }
+    },
+    {
+      "text": "Чтобы получить код полки, сложите её крайние номера и разделите сумму на два.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          },
+          {
+            "concept": "shelf_span",
+            "surface": "крайние номера",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "target": "Чтобы получить код полки, сложите её крайние номера и разделите сумму на два.",
+            "given": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+            "proposition": "Крайние номера полки шесть и четырнадцать.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Чтобы получить код полки, нужно сложить её крайние номера и разделить сумму на два."
+        ]
+      }
+    }
+  ],
+  "P06": [
+    {
+      "text": "Lay the numbered reeds on the bench.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "numbered reeds",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Lay the numbered reeds on the bench."
+        ]
+      }
+    },
+    {
+      "text": "Thread reeds one through six in the sampler order.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "one through six",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "loom_order",
+            "surface": "sampler order",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Thread reeds one through six in the sampler order."
+        ]
+      }
+    }
+  ],
+  "P07": [
+    {
+      "text": "Осмотрите номера на обоих концах полки.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "shelf_span",
+            "surface": "полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ]
+      }
+    },
+    {
+      "text": "Например, в старом каталоге код полки напечатан зелёным цветом.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          },
+          {
+            "concept": "new:old_catalog",
+            "surface": "старом каталоге",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В старом каталоге код полки напечатан зелёным цветом."
+        ]
+      }
+    },
+    {
+      "text": "Перепишите оба крайних номера полки в две пустые клетки.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "shelf_span",
+            "surface": "оба крайних номера полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Перепишите оба крайних номера полки в две пустые клетки."
+        ]
+      }
+    }
+  ],
+  "P08": [
+    {
+      "text": "Lay the numbered reeds on the bench.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "numbered reeds",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Lay the numbered reeds on the bench."
+        ]
+      }
+    },
+    {
+      "text": "For example, with reeds one through four the weaver takes the lowest remaining number, then the highest, alternating ends to thread one, four, two, three.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "reeds one through four",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "loom_order",
+            "surface": "thread one, four, two, three",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "loom_order",
+            "target": "",
+            "given": "",
+            "proposition": "The threading order alternates between the lowest and highest remaining numbered reeds.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "For reeds numbered one through four, the weaver threads them in the order one, four, two, three by alternating between the lowest and highest remaining numbers."
+        ]
+      }
+    },
+    {
+      "text": "Thread reeds one through six in the sampler order.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "one through six",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "loom_order",
+            "surface": "sampler order",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Thread reeds numbered one through six in the sampler order."
+        ]
+      }
+    }
+  ],
+  "P09": [
+    {
+      "text": "Осмотрите номера на обоих концах полки.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "shelf_span",
+            "surface": "полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ]
+      }
+    },
+    {
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "target": "",
+            "given": "",
+            "proposition": "Код полки с номерами шесть и четырнадцать нужно записать в каталог.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Запишите в каталог код полки с номерами шесть и четырнадцать."
+        ]
+      }
+    }
+  ],
+  "P10": [
+    {
+      "text": "Lay the numbered reeds on the bench.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "numbered reeds",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Lay the numbered reeds on the bench."
+        ]
+      }
+    },
+    {
+      "text": "For example, a weaver counting reeds in two bundles of three adds the bundle sizes and writes six on the tag.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "counting reeds",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "new:bundle",
+            "surface": "bundles",
+            "named": true,
+            "span": null
+          },
+          {
+            "concept": "new:tag",
+            "surface": "tag",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:bundle",
+            "target": "",
+            "given": "",
+            "proposition": "The two bundles each contain three reeds.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "reed_count",
+            "target": "",
+            "given": "",
+            "proposition": "Adding the sizes of the two bundles gives the total reed count.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A weaver counts reeds in two bundles of three by adding the bundle sizes.",
+          "The weaver writes six on the tag."
+        ]
+      }
+    },
+    {
+      "text": "Thread reeds one through six in the sampler order.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "loom_order",
+            "surface": "sampler order",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "reed_count",
+            "surface": "reeds one through six",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Thread reeds one through six in the sampler order."
+        ]
+      }
+    }
+  ],
+  "P11": [
+    {
+      "text": "Lay the numbered reeds on the bench.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "numbered reeds",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Lay the numbered reeds on the bench."
+        ]
+      }
+    },
+    {
+      "text": "Thread reeds one through six in the sampler order.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "reed_count",
+            "surface": "one through six",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "loom_order",
+            "surface": "sampler order",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Thread reeds one through six in the sampler order."
+        ]
+      }
+    },
+    {
+      "text": "For the sampler, alternate the lowest unused number with the highest unused number until no reeds remain.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [
+          {
+            "concept": "new:alternating_lowest_and_highest_unused_reeds",
+            "surface": "alternate the lowest unused number with the highest unused number",
+            "named": false,
+            "span": null
+          }
+        ],
+        "used": [
+          {
+            "concept": "loom_order",
+            "surface": "sampler",
+            "named": false,
+            "span": null
+          },
+          {
+            "concept": "reed_count",
+            "surface": "reeds",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:alternating_lowest_and_highest_unused_reeds",
+            "target": "alternate the lowest unused number with the highest unused number",
+            "given": "Lay the numbered reeds on the bench.",
+            "proposition": "Reeds are numbered so the lowest and highest unused numbers can be identified.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "For the sampler, alternate the lowest unused number with the highest unused number until no reeds remain."
+        ]
+      }
+    }
+  ],
+  "P12": [
+    {
+      "text": "Осмотрите номера на обоих концах полки.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "shelf_span",
+            "surface": "полки",
+            "named": false,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ]
+      }
+    },
+    {
+      "text": "Например, в старом каталоге код полки напечатан зелёным цветом.",
+      "extraction": {
+        "role": "example",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          },
+          {
+            "concept": "new:old_catalog",
+            "surface": "старом каталоге",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В старом каталоге код полки напечатан зелёным цветом."
+        ]
+      }
+    },
+    {
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "index_code",
+            "surface": "код полки",
+            "named": true,
+            "span": null
+          },
+          {
+            "concept": "new:old_catalog",
+            "surface": "каталог",
+            "named": true,
+            "span": null
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "shelf_span",
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать.",
+            "given": "Осмотрите номера на обоих концах полки.",
+            "proposition": "Номера на обоих концах полки — шесть и четырнадцать.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Запишите в каталог код полки с номерами шесть и четырнадцать."
+        ]
+      }
+    }
+  ]
+}
