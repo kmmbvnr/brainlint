@@ -8,6 +8,7 @@ from typing import Any
 from brainlint.backends import Decider, Extractor, build_backends, build_decider
 from brainlint.config import Config, RuleConfig
 from brainlint.diagnostics import Diagnostic, LineIndex, Severity
+from brainlint.divergence import advice
 from brainlint.models import PersonaSet, Section, Sentence
 from brainlint.pipeline import SentenceStep, run
 from brainlint.rules import REGISTRY, Rule, all_rules
@@ -222,17 +223,36 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
     return diagnostics
 
 
-def divergence(analysis: Analysis, index: LineIndex) -> dict[str, Any]:
+def divergence(
+    analysis: Analysis, index: LineIndex, diagnostics: list[Diagnostic]
+) -> dict[str, Any]:
     """The divergence matrix: rule ids per persona for every sentence with a signal."""
     ids = analysis.personas.ids
     counts = dict.fromkeys(ids, 0)
     matrix = []
-    for step in analysis.steps:
-        rules = {p.persona_id: p.rule_ids for p in step.personas}
-        if not any(rules.values()):
+    by_sentence = {}
+    for d in diagnostics:
+        anchor = d.metrics.get("sentence")
+        if anchor is None:
+            anchor = next(
+                (
+                    s.sentence.id
+                    for s in analysis.steps
+                    if s.sentence.span[0] <= d.start < s.sentence.span[1]
+                ),
+                None,
+            )
+        if anchor is None:
             continue
-        for persona_id, rule_ids in rules.items():
-            counts[persona_id] += len(rule_ids)
+        rules = by_sentence.setdefault(anchor, {p: [] for p in ids})
+        for reader in d.metrics.get("personas", ids):
+            counts[reader] += 1
+            if d.rule_id not in rules[reader]:
+                rules[reader].append(d.rule_id)
+    for step in analysis.steps:
+        rules = by_sentence.get(step.sentence.id)
+        if not rules:
+            continue
         line, column = index.position(step.sentence.span[0])
         matrix.append(
             {
@@ -242,6 +262,7 @@ def divergence(analysis: Analysis, index: LineIndex) -> dict[str, Any]:
                 "line": line,
                 "column": column,
                 "rules": rules,
+                "advice": advice(rules, step, analysis.personas, analysis.lang),
             }
         )
     return {
@@ -283,7 +304,7 @@ def lint(
         "backend": config.backend,
         "sentences": len(analysis.steps),
         "sections": len(analysis.sections) - 1,
-        "personas": divergence(analysis, index),
+        "personas": divergence(analysis, index, diagnostics),
         **({"llm": analysis.usage} if analysis.usage is not None else {}),
         **ctx.summary,
     }

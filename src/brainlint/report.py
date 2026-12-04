@@ -48,18 +48,14 @@ def format_explain(results: list[LintResult]) -> str:
         personas = analysis.personas
         out.append(f"== {r.path} (lang: {analysis.lang}, backend: {analysis.backend})")
         index = LineIndex(r.source_text)
-        findings = {}
-        for d in r.diagnostics:
-            for reader in d.metrics.get("personas", []):
-                ids = findings.setdefault((d.metrics.get("sentence"), reader), [])
-                if d.rule_id not in ids:
-                    ids.append(d.rule_id)
+        matrix = r.summary["personas"]["matrix"]
+        findings = {row["sentence"]: row["rules"] for row in matrix}
         rows = []
         for step in analysis.steps:
             line, column = index.position(step.sentence.span[0])
             cells = []
             for p in step.personas:
-                rules = ",".join(findings.get((step.sentence.id, p.persona_id), []))
+                rules = ",".join(findings.get(step.sentence.id, {}).get(p.persona_id, []))
                 over = "!" if rules else ""
                 cells.append(f"{p.load}/{p.load_ceiling}{over} {rules}".rstrip())
             rows.append((f"{line}:{column}", cells, step.sentence.text))
@@ -78,4 +74,8 @@ def format_explain(results: list[LintResult]) -> str:
         for position, cells, text in rows:
             columns = (c.ljust(w) for c, w in zip(cells, widths, strict=True))
             out.append(" ".join([position.ljust(pos_width), *columns, text]))
+        if matrix:
+            out.append("Советы по аудиториям" if analysis.lang == "ru" else "Advice by audience")
+            for row in matrix:
+                out.append(f"{r.path}:{row['line']}:{row['column']}: {row['advice']}")
     return "\n".join(out) + ("\n" if out else "")
