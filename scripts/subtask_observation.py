@@ -96,10 +96,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
-    if args.live:
-        if (
-            hashlib.sha256((STUDY / "inputs.json").read_bytes()).hexdigest()
-            != "601abb81f89b460658e148861ecc5f052461bb63b48633edda3b3d9895420d1d"
-        ):
-            raise ValueError("Frozen inputs changed")
+    if args.live and (
+        hashlib.sha256((STUDY / "inputs.json").read_bytes()).hexdigest()
+        != "601abb81f89b460658e148861ecc5f052461bb63b48633edda3b3d9895420d1d"
+    ):
+        raise ValueError("Frozen inputs changed")
     run(args.live)
