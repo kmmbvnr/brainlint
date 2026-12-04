@@ -219,11 +219,12 @@ def save_recording(
 ) -> None:
     provenance = {"backend": config.backend, "lang": config.lang, "date": date.today().isoformat()}
     if config.backend == "openai":
+        from brainlint.llm import offline_version
         from brainlint.prompts import PROMPT_VERSION
 
         provenance |= {
             "model": str(config.llm["model"]),
-            "prompt_version": PROMPT_VERSION,
+            "prompt_version": offline_version() or PROMPT_VERSION,
             "reasoning_effort": str(config.llm.get("reasoning_effort")),
         }
     fixture = ReplayFixture(

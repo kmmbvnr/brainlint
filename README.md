@@ -134,7 +134,16 @@ Russian word forms, a per-text registry of `new:<id>` concepts).
   set one.
 - Responses are cached in `~/.cache/brainlint` (`BRAINLINT_CACHE` to move it) by model, prompt
   version and full input; re-running an unchanged file makes no calls. `BRAINLINT_OFFLINE=1`
-  uses the cache only and never needs a key.
+  uses the cache only and never needs a key. If an incomplete newer recording changes the
+  reader context mid-run, restart from the first sentence with the complete recording:
+
+  ```sh
+  BRAINLINT_OFFLINE=1 BRAINLINT_OFFLINE_VERSION=extract-v2 brainlint check article.md
+  ```
+
+  Use `extract-v3` to select only the current recording. With either selector every lookup
+  requires an exact match for that version and reader context. Without a selector, offline
+  lookup tries v3 then v2 for each input.
 - The JSON summary has `llm: {model, prompt_version, calls, cache_hits, input_tokens,
   cached_input_tokens, output_tokens, estimated_cost_usd}`, priced from `llm.pricing`.
 - Default model (D24): `gpt-6-luna` with `reasoning_effort: none`.
