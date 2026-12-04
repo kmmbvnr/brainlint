@@ -1,0 +1,1217 @@
+{
+  "E1": [
+    {
+      "sentence": "s1",
+      "span": [
+        17,
+        62
+      ],
+      "text": "The stamp left a dark mark on every wet slip.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        64,
+        118
+      ],
+      "text": "Therefore the mark stays legible after the slip dries.",
+      "A": [
+        {
+          "sentence": "s2",
+          "section": 1,
+          "source": "Therefore the mark stays legible after the slip dries.",
+          "start": 64,
+          "end": 118,
+          "line": 5,
+          "kind": "gap",
+          "premise": "The mark remains legible after the slip dries.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "The mark remains legible after the slip dries.",
+          "given": [
+            "The mark stays legible after the slip dries."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "measurement": "s2 concludes that the mark remains legible after drying, but s1 only reports a dark mark on wet slips. The missing observable outcome is whether the mark is legible on the slips after they dry.",
+        "evidence_id": "s1",
+        "evidence_quote": "The stamp left a dark mark on every wet slip.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "For target readers, “the mark” depends on an unstated step: The mark remains legible after the slip dries. Supply the missing inference.",
+          "path": "E1",
+          "start": 64,
+          "end": 118,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 55,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s2",
+                  "section": 1,
+                  "source": "Therefore the mark stays legible after the slip dries.",
+                  "start": 64,
+                  "end": 118,
+                  "line": 5,
+                  "kind": "gap",
+                  "premise": "The mark remains legible after the slip dries.",
+                  "prior_level": 0,
+                  "earlier": "s1",
+                  "text": "The mark remains legible after the slip dries.",
+                  "given": [
+                    "The mark stays legible after the slip dries."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "the mark",
+                  "detail": "The mark remains legible after the slip dries",
+                  "related": [],
+                  "object_id": "new:wet_slip"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "R1": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        68
+      ],
+      "text": "На каждой мокрой бирке отпечаток был виден сразу.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "Отпечаток на каждой мокрой бирке был виден сразу.",
+        "evidence_id": "s1",
+        "evidence_quote": "На каждой мокрой бирке отпечаток был виден сразу.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        70,
+        126
+      ],
+      "text": "Значит, через неделю надпись тоже можно будет прочитать.",
+      "A": [
+        {
+          "sentence": "s2",
+          "section": 1,
+          "source": "Значит, через неделю надпись тоже можно будет прочитать.",
+          "start": 70,
+          "end": 126,
+          "line": 5,
+          "kind": "gap",
+          "premise": "Если отпечаток был виден сразу на мокрой бирке, надпись останется читаемой через неделю.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "Если отпечаток был виден сразу на мокрой бирке, надпись останется читаемой через неделю.",
+          "given": [
+            "Через неделю надпись можно будет прочитать."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "measurement": "Видимость отпечатка сразу не показывает, останется ли надпись читаемой через неделю. Не хватает наблюдения о читаемости надписи на мокрых бирках через неделю.",
+        "evidence_id": "s1",
+        "evidence_quote": "На каждой мокрой бирке отпечаток был виден сразу.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «надпись» опирается на пропущенный шаг: Если отпечаток был виден сразу на мокрой бирке, надпись останется читаемой через неделю. Поясните связь с выводом.",
+          "path": "R1",
+          "start": 70,
+          "end": 126,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 57,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s2",
+                  "section": 1,
+                  "source": "Значит, через неделю надпись тоже можно будет прочитать.",
+                  "start": 70,
+                  "end": 126,
+                  "line": 5,
+                  "kind": "gap",
+                  "premise": "Если отпечаток был виден сразу на мокрой бирке, надпись останется читаемой через неделю.",
+                  "prior_level": 0,
+                  "earlier": "s1",
+                  "text": "Если отпечаток был виден сразу на мокрой бирке, надпись останется читаемой через неделю.",
+                  "given": [
+                    "Через неделю надпись можно будет прочитать."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "надпись",
+                  "detail": "Если отпечаток был виден сразу на мокрой бирке, надпись останется читаемой через неделю",
+                  "related": [],
+                  "object_id": "new:fingerprint"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "E2": [
+    {
+      "sentence": "s1",
+      "span": [
+        17,
+        69
+      ],
+      "text": "We weighed every small jar before and after filling.",
+      "A": [],
+      "B": {
+        "kind": "gap",
+        "measurement": "The sentence reports weighing the jars but gives no resulting weights or comparison showing how much they gained after filling.",
+        "evidence_id": "s1",
+        "evidence_quote": "We weighed every small jar before and after filling.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        71,
+        119
+      ],
+      "text": "All jar sizes now contain the advertised weight.",
+      "A": [
+        {
+          "sentence": "s2",
+          "section": 1,
+          "source": "All jar sizes now contain the advertised weight.",
+          "start": 71,
+          "end": 119,
+          "line": 5,
+          "kind": "gap",
+          "premise": "The jars were weighed after filling, and those measurements matched the advertised weight.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "The jars were weighed after filling, and those measurements matched the advertised weight.",
+          "given": [
+            "All jar sizes now contain the advertised weight."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "measurement": "The weighing procedure is reported, but no measured weights or comparison with the advertised weights is given to show that every jar contains the advertised weight.",
+        "evidence_id": "s1",
+        "evidence_quote": "We weighed every small jar before and after filling.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "For target readers, “jar sizes” depends on an unstated step: The jars were weighed after filling, and those measurements matched the advertised weight. Supply the missing inference.",
+          "path": "E2",
+          "start": 71,
+          "end": 119,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 49,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s2",
+                  "section": 1,
+                  "source": "All jar sizes now contain the advertised weight.",
+                  "start": 71,
+                  "end": 119,
+                  "line": 5,
+                  "kind": "gap",
+                  "premise": "The jars were weighed after filling, and those measurements matched the advertised weight.",
+                  "prior_level": 0,
+                  "earlier": "s1",
+                  "text": "The jars were weighed after filling, and those measurements matched the advertised weight.",
+                  "given": [
+                    "All jar sizes now contain the advertised weight."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "jar sizes",
+                  "detail": "The jars were weighed after filling, and those measurements matched the advertised weight",
+                  "related": [],
+                  "object_id": "new:weighing"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "R2": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        77
+      ],
+      "text": "Мы проверили точность весов только с грузом в сто граммов.",
+      "A": [],
+      "B": {
+        "kind": "gap",
+        "measurement": "Не приведён результат проверки точности весов: неизвестно, какое показание они дали при грузе в сто граммов.",
+        "evidence_id": "s1",
+        "evidence_quote": "Мы проверили точность весов только с грузом в сто граммов.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        79,
+        108
+      ],
+      "text": "Весы точны во всём диапазоне.",
+      "A": [
+        {
+          "sentence": "s2",
+          "section": 1,
+          "source": "Весы точны во всём диапазоне.",
+          "start": 79,
+          "end": 108,
+          "line": 5,
+          "kind": "gap",
+          "premise": "Проверка точности весов с грузом в сто граммов позволяет заключить, что весы точны во всём диапазоне.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "Проверка точности весов с грузом в сто граммов позволяет заключить, что весы точны во всём диапазоне.",
+          "given": [
+            "Весы точны во всём диапазоне."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "gap",
+        "measurement": "Не приведён результат проверки точности весов при грузе в сто граммов; также не сообщены результаты для остальных значений диапазона, поэтому точность во всём диапазоне не установлена.",
+        "evidence_id": "s1",
+        "evidence_quote": "Мы проверили точность весов только с грузом в сто граммов.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «Весы точны» опирается на пропущенный шаг: Проверка точности весов с грузом в сто граммов позволяет заключить, что весы точны во всём диапазоне. Поясните связь с выводом.",
+          "path": "R2",
+          "start": 79,
+          "end": 108,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 30,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s2",
+                  "section": 1,
+                  "source": "Весы точны во всём диапазоне.",
+                  "start": 79,
+                  "end": 108,
+                  "line": 5,
+                  "kind": "gap",
+                  "premise": "Проверка точности весов с грузом в сто граммов позволяет заключить, что весы точны во всём диапазоне.",
+                  "prior_level": 0,
+                  "earlier": "s1",
+                  "text": "Проверка точности весов с грузом в сто граммов позволяет заключить, что весы точны во всём диапазоне.",
+                  "given": [
+                    "Весы точны во всём диапазоне."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "Весы точны",
+                  "detail": "Проверка точности весов с грузом в сто граммов позволяет заключить, что весы точны во всём диапазоне",
+                  "related": [],
+                  "object_id": "new:weight_accuracy"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "E3": [
+    {
+      "sentence": "s1",
+      "span": [
+        17,
+        62
+      ],
+      "text": "We ran the label reader on twenty faded tags.",
+      "A": [],
+      "B": {
+        "kind": "gap",
+        "measurement": "The sentence reports running the reader but gives no outcome, such as how many tags it read correctly.",
+        "evidence_id": "s1",
+        "evidence_quote": "We ran the label reader on twenty faded tags.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        64,
+        103
+      ],
+      "text": "The reader decoded every tag correctly.",
+      "A": [],
+      "B": {
+        "kind": "repair",
+        "measurement": "The earlier gap is repaired: the passage reports that all twenty tags were decoded correctly.",
+        "evidence_id": "s2",
+        "evidence_quote": "The reader decoded every tag correctly.",
+        "repairs_id": "s1"
+      },
+      "diagnostics": []
+    }
+  ],
+  "R3": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        61
+      ],
+      "text": "Через фильтр пропустили пробу мутной воды.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        63,
+        103
+      ],
+      "text": "После фильтра в воде не осталось взвеси.",
+      "A": [
+        {
+          "sentence": "s2",
+          "section": 1,
+          "source": "После фильтра в воде не осталось взвеси.",
+          "start": 63,
+          "end": 103,
+          "line": 5,
+          "kind": "gap",
+          "premise": "Фильтр задерживает взвесь из воды.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "Фильтр задерживает взвесь из воды.",
+          "given": [
+            "После прохождения через фильтр в воде не осталось взвеси."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "support",
+        "measurement": "Достаточно оснований",
+        "evidence_id": "s2",
+        "evidence_quote": "После фильтра в воде не осталось взвеси.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «фильтра» опирается на пропущенный шаг: Фильтр задерживает взвесь из воды. Поясните связь с выводом.",
+          "path": "R3",
+          "start": 63,
+          "end": 103,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 41,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s2",
+                  "section": 1,
+                  "source": "После фильтра в воде не осталось взвеси.",
+                  "start": 63,
+                  "end": 103,
+                  "line": 5,
+                  "kind": "gap",
+                  "premise": "Фильтр задерживает взвесь из воды.",
+                  "prior_level": 0,
+                  "earlier": "s1",
+                  "text": "Фильтр задерживает взвесь из воды.",
+                  "given": [
+                    "После прохождения через фильтр в воде не осталось взвеси."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "фильтра",
+                  "detail": "Фильтр задерживает взвесь из воды",
+                  "related": [],
+                  "object_id": "new:filter"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "E4": [
+    {
+      "sentence": "s1",
+      "span": [
+        17,
+        83
+      ],
+      "text": "We compared the printed code with the register on all twelve tags.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        84,
+        103
+      ],
+      "text": "All twelve matched.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "The comparison was performed on all twelve tags, and all twelve matched.",
+        "evidence_id": "s2",
+        "evidence_quote": "All twelve matched.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        105,
+        150
+      ],
+      "text": "Every tested tag carried its registered code.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "",
+        "evidence_id": "s2",
+        "evidence_quote": "All twelve matched.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    }
+  ],
+  "R4": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        66
+      ],
+      "text": "Мы сверили номера на восьми талонах с журналом.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        67,
+        86
+      ],
+      "text": "Все восемь совпали.",
+      "A": [
+        {
+          "sentence": "s2",
+          "section": 1,
+          "source": "Все восемь совпали.",
+          "start": 67,
+          "end": 86,
+          "line": 3,
+          "kind": "gap",
+          "premise": "Номера на всех восьми талонах совпадают с записями в журнале.",
+          "prior_level": 0,
+          "earlier": "s1",
+          "text": "Номера на всех восьми талонах совпадают с записями в журнале.",
+          "given": [
+            "Все восемь талонов совпали с журналом."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "support",
+        "measurement": "Все восемь номеров на талонах совпали с журналом.",
+        "evidence_id": "s2",
+        "evidence_quote": "Все восемь совпали.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «восемь» опирается на пропущенный шаг: Номера на всех восьми талонах совпадают с записями в журнале. Поясните связь с выводом.",
+          "path": "R4",
+          "start": 67,
+          "end": 86,
+          "line": 3,
+          "column": 49,
+          "end_line": 3,
+          "end_column": 68,
+          "metrics": {
+            "sentence": "s2",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s2",
+                  "section": 1,
+                  "source": "Все восемь совпали.",
+                  "start": 67,
+                  "end": 86,
+                  "line": 3,
+                  "kind": "gap",
+                  "premise": "Номера на всех восьми талонах совпадают с записями в журнале.",
+                  "prior_level": 0,
+                  "earlier": "s1",
+                  "text": "Номера на всех восьми талонах совпадают с записями в журнале.",
+                  "given": [
+                    "Все восемь талонов совпали с журналом."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "восемь",
+                  "detail": "Номера на всех восьми талонах совпадают с записями в журнале",
+                  "related": [],
+                  "object_id": "new:tickets"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        88,
+        132
+      ],
+      "text": "На проверенных талонах номера указаны верно.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "Утверждение подтверждается проверкой всех восьми талонов: номера на каждом из проверенных талонов совпали с журналом.",
+        "evidence_id": "s2",
+        "evidence_quote": "Все восемь совпали.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    }
+  ],
+  "E5": [
+    {
+      "sentence": "s1",
+      "span": [
+        17,
+        60
+      ],
+      "text": "We ran the feeder with thirty folded cards.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        62,
+        93
+      ],
+      "text": "It delivered every card singly.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "The feeder delivered all thirty cards singly.",
+        "evidence_id": "s2",
+        "evidence_quote": "It delivered every card singly.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        95,
+        163
+      ],
+      "text": "A camera recorded thirty single-card deliveries and no double feeds.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "The feeder delivered each of the thirty cards singly.",
+        "evidence_id": "s2",
+        "evidence_quote": "It delivered every card singly.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    }
+  ],
+  "R5": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        63
+      ],
+      "text": "Мы включили считыватель над шестью билетами.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        65,
+        104
+      ],
+      "text": "Все шесть номеров распознаны правильно.",
+      "A": [
+        {
+          "sentence": "s2",
+          "section": 1,
+          "source": "Все шесть номеров распознаны правильно.",
+          "start": 65,
+          "end": 104,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Считыватель распознал номера правильно.",
+          "prior_level": 1,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "support",
+        "measurement": "Число правильно распознанных номеров совпадает с числом билетов: шесть.",
+        "evidence_id": "s2",
+        "evidence_quote": "Все шесть номеров распознаны правильно.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        106,
+        183
+      ],
+      "text": "Мы сверили шесть распознанных номеров с оригиналами и нашли шесть совпадений.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Мы сверили шесть распознанных номеров с оригиналами и нашли шесть совпадений.",
+          "start": 106,
+          "end": 183,
+          "line": 7,
+          "kind": "gap",
+          "premise": "Распознанные номера принадлежат билетам, оригиналы которых доступны для сверки.",
+          "prior_level": 1,
+          "earlier": "s2",
+          "text": "Распознанные номера принадлежат билетам, оригиналы которых доступны для сверки.",
+          "given": [
+            "Мы сверили шесть распознанных номеров с оригиналами.",
+            "Мы нашли шесть совпадений."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "support",
+        "measurement": "Последнее предложение сообщает о шести совпадениях при сверке распознанных номеров с оригиналами.",
+        "evidence_id": "s3",
+        "evidence_quote": "Мы сверили шесть распознанных номеров с оригиналами и нашли шесть совпадений.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "Для читателей target переход «шесть» опирается на пропущенный шаг: Распознанные номера принадлежат билетам, оригиналы которых доступны для сверки. Поясните связь с выводом.",
+          "path": "R5",
+          "start": 106,
+          "end": 183,
+          "line": 7,
+          "column": 1,
+          "end_line": 7,
+          "end_column": 78,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s3",
+                  "section": 1,
+                  "source": "Мы сверили шесть распознанных номеров с оригиналами и нашли шесть совпадений.",
+                  "start": 106,
+                  "end": 183,
+                  "line": 7,
+                  "kind": "gap",
+                  "premise": "Распознанные номера принадлежат билетам, оригиналы которых доступны для сверки.",
+                  "prior_level": 1,
+                  "earlier": "s2",
+                  "text": "Распознанные номера принадлежат билетам, оригиналы которых доступны для сверки.",
+                  "given": [
+                    "Мы сверили шесть распознанных номеров с оригиналами.",
+                    "Мы нашли шесть совпадений."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "шесть",
+                  "detail": "Распознанные номера принадлежат билетам, оригиналы которых доступны для сверки",
+                  "related": [],
+                  "object_id": "new:ticket"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "E6": [
+    {
+      "sentence": "s1",
+      "span": [
+        17,
+        56
+      ],
+      "text": "Fold the leaflet along the dotted line.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        58,
+        93
+      ],
+      "text": "Write the date on the visible flap.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    }
+  ],
+  "R6": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        52
+      ],
+      "text": "Сложите лист по пунктирной линии.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        54,
+        91
+      ],
+      "text": "Подпишите видимую сторону карандашом.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    }
+  ],
+  "E7": [
+    {
+      "sentence": "s1",
+      "span": [
+        17,
+        82
+      ],
+      "text": "The frame has a separate numbered slot for each of the six chips.",
+      "A": [
+        {
+          "sentence": "s1",
+          "section": 1,
+          "source": "The frame has a separate numbered slot for each of the six chips.",
+          "start": 17,
+          "end": 82,
+          "line": 3,
+          "kind": "connection",
+          "premise": "A frame has a separate numbered slot for each of six chips.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "support",
+        "measurement": "Each of the six chips has its own numbered slot in the frame.",
+        "evidence_id": "s1",
+        "evidence_quote": "The frame has a separate numbered slot for each of the six chips.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        83,
+        112
+      ],
+      "text": "Only the sixth slot is empty.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "The claim that exactly one slot is empty is supported: the frame has six slots and only the sixth is empty.",
+        "evidence_id": "s2",
+        "evidence_quote": "Only the sixth slot is empty.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        114,
+        149
+      ],
+      "text": "Put the remaining chip in slot six.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Put the remaining chip in slot six.",
+          "start": 114,
+          "end": 149,
+          "line": 5,
+          "kind": "gap",
+          "premise": "There is a remaining chip to place.",
+          "prior_level": 1,
+          "earlier": "s1",
+          "text": "There is a remaining chip to place.",
+          "given": [
+            "Put the remaining chip in the sixth slot."
+          ]
+        }
+      ],
+      "B": {
+        "kind": "support",
+        "measurement": "The remaining chip belongs in slot six.",
+        "evidence_id": "s2",
+        "evidence_quote": "Only the sixth slot is empty.",
+        "repairs_id": ""
+      },
+      "diagnostics": [
+        {
+          "rule_id": "LOD002",
+          "severity": "warning",
+          "message": "For target readers, “chip” depends on an unstated step: There is a remaining chip to place. Supply the missing inference.",
+          "path": "E7",
+          "start": 114,
+          "end": 149,
+          "line": 5,
+          "column": 1,
+          "end_line": 5,
+          "end_column": 36,
+          "metrics": {
+            "sentence": "s3",
+            "notes": {
+              "target": ""
+            },
+            "reader_links": {
+              "target": [
+                {
+                  "sentence": "s3",
+                  "section": 1,
+                  "source": "Put the remaining chip in slot six.",
+                  "start": 114,
+                  "end": 149,
+                  "line": 5,
+                  "kind": "gap",
+                  "premise": "There is a remaining chip to place.",
+                  "prior_level": 1,
+                  "earlier": "s1",
+                  "text": "There is a remaining chip to place.",
+                  "given": [
+                    "Put the remaining chip in the sixth slot."
+                  ]
+                }
+              ]
+            },
+            "evidence": {
+              "target": [
+                {
+                  "quote": "chip",
+                  "detail": "There is a remaining chip to place",
+                  "related": [],
+                  "object_id": "new:chip"
+                }
+              ]
+            },
+            "personas": [
+              "target"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "R7": [
+    {
+      "sentence": "s1",
+      "span": [
+        19,
+        47
+      ],
+      "text": "У каждого ключа своё гнездо.",
+      "A": [],
+      "B": {
+        "kind": "abstain",
+        "measurement": "",
+        "evidence_id": "",
+        "evidence_quote": "",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s2",
+      "span": [
+        48,
+        99
+      ],
+      "text": "Свободно только третье гнездо, и остался один ключ.",
+      "A": [],
+      "B": {
+        "kind": "support",
+        "measurement": "Свободным осталось третье гнездо.",
+        "evidence_id": "s2",
+        "evidence_quote": "Свободно только третье гнездо, и остался один ключ.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    },
+    {
+      "sentence": "s3",
+      "span": [
+        101,
+        142
+      ],
+      "text": "Положите оставшийся ключ в третье гнездо.",
+      "A": [
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Положите оставшийся ключ в третье гнездо.",
+          "start": 101,
+          "end": 142,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Остался один ключ.",
+          "prior_level": 0,
+          "earlier": "s2",
+          "stated": true
+        },
+        {
+          "sentence": "s3",
+          "section": 1,
+          "source": "Положите оставшийся ключ в третье гнездо.",
+          "start": 101,
+          "end": 142,
+          "line": 5,
+          "kind": "connection",
+          "premise": "Третье гнездо свободно.",
+          "prior_level": 0,
+          "earlier": null,
+          "stated": true
+        }
+      ],
+      "B": {
+        "kind": "support",
+        "measurement": "Немедленная инструкция следует из данных: свободно третье гнездо, и остался один ключ.",
+        "evidence_id": "s2",
+        "evidence_quote": "Свободно только третье гнездо, и остался один ключ.",
+        "repairs_id": ""
+      },
+      "diagnostics": []
+    }
+  ]
+}

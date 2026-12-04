@@ -1,0 +1,546 @@
+{
+  "020af29754d593550de60d1a25c77cbce5c2339d5996d94070d1e21a58c0e253": {
+    "cached": 1208,
+    "charge": 0.00010868,
+    "input": 1359,
+    "model": "gpt-6-luna",
+    "output": 163,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:six\",\"surface\":\"шесть\",\"named\":true},{\"concept\":\"new:ticket\",\"surface\":\"номеров\",\"named\":true},{\"concept\":\"new:ticket_reader\",\"surface\":\"распознаны\",\"named\":false}],\"prerequisites\":[{\"concept\":\"new:ticket_reader\",\"proposition\":\"Считыватель распознал номера правильно.\",\"stated_in_text\":true,\"target\":\"Все шесть номеров распознаны правильно.\",\"given\":\"Мы включили считыватель над шестью билетами.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Считыватель правильно распознал номера всех шести билетов.\"]}"
+  },
+  "09286d00f6a36d724a7e69f067efc6ff8bea2dc797c5edf464be65a92688b818": {
+    "cached": 0,
+    "charge": 4.18e-05,
+    "input": 268,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "1aafe56b92d442ea0dd79576f1adfd1222dce3cd09d7d640c7ed221558b3e3fc": {
+    "cached": 1208,
+    "charge": 6.908e-05,
+    "input": 1348,
+    "model": "gpt-6-luna",
+    "output": 86,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:key\",\"surface\":\"ключа\",\"named\":true},{\"concept\":\"new:keyhole\",\"surface\":\"гнездо\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"У каждого ключа есть своё гнездо.\"]}"
+  },
+  "1c89c8b4d67237f5ff55d590aeb33ae88e7218c878b969bcd351306248a5f483": {
+    "cached": 0,
+    "charge": 4.15e-05,
+    "input": 265,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "1db03a20fc73239e29bf329278559fb70d6c42329206c47e9aee417af427a00e": {
+    "cached": 0,
+    "charge": 5.1699999999999996e-05,
+    "input": 272,
+    "model": "gpt-6-luna",
+    "output": 49,
+    "text": "{\"kind\":\"support\",\"measurement\":\"The comparison was performed on all twelve tags, and all twelve matched.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"All twelve matched.\",\"repairs_id\":\"\"}"
+  },
+  "210a9206f58c41c0d4b99ced059cf41e3363da2e833ae17764b58d4a91eea48a": {
+    "cached": 1034,
+    "charge": 7.554e-05,
+    "input": 1171,
+    "model": "gpt-6-luna",
+    "output": 103,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:printed_code\",\"surface\":\"matched\",\"named\":false},{\"concept\":\"new:register\",\"surface\":\"matched\",\"named\":false},{\"concept\":\"new:tag\",\"surface\":\"All twelve\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"All twelve tags in the printed code matched the corresponding tags in the register.\"]}"
+  },
+  "286faba4858f19b2bac881c872183f56985e8bb603085013c22e6e377e9e1d73": {
+    "cached": 0,
+    "charge": 4.18e-05,
+    "input": 268,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "2c30120e1ea764117e21c54fe2adf7f9a71c1874dc773ad8dfbf8ed16ccf7668": {
+    "cached": 1034,
+    "charge": 9.583999999999999e-05,
+    "input": 1179,
+    "model": "gpt-6-luna",
+    "output": 142,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:dark_mark\",\"surface\":\"the mark\",\"named\":true},{\"concept\":\"new:wet_slip\",\"surface\":\"the slip\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:wet_slip\",\"proposition\":\"The mark remains legible after the slip dries.\",\"stated_in_text\":false,\"target\":\"the mark stays legible after the slip dries\",\"given\":\"The stamp left a dark mark on every wet slip.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The mark stays legible after the slip dries.\"]}"
+  },
+  "2d7455bdb77447af2955c0249a55c6890e1a2327b2f1600a86fdc0b13851ed44": {
+    "cached": 0,
+    "charge": 6.259999999999999e-05,
+    "input": 296,
+    "model": "gpt-6-luna",
+    "output": 66,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Утверждение подтверждается проверкой всех восьми талонов: номера на каждом из проверенных талонов совпали с журналом.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"Все восемь совпали.\",\"repairs_id\":\"\"}"
+  },
+  "2ee4da939f91bf37200dd19c73dd2b25f6a87d6c005738e7160d73b2de5ea5a6": {
+    "cached": 0,
+    "charge": 4.13e-05,
+    "input": 263,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "3292bf7ba8c67f929426f0bfc107a69ff5896cdc542b2878fe7ae5271912c7b9": {
+    "cached": 0,
+    "charge": 4.09e-05,
+    "input": 259,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "334c02a744abb4ffe772d1cd8b202b276902348b2b2de581ff24513898a43d22": {
+    "cached": 1034,
+    "charge": 7.684e-05,
+    "input": 1169,
+    "model": "gpt-6-luna",
+    "output": 106,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:weighing\",\"surface\":\"weighed\",\"named\":true},{\"concept\":\"new:small_jar\",\"surface\":\"small jar\",\"named\":true},{\"concept\":\"new:filling\",\"surface\":\"filling\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"We weighed every small jar before filling it and after filling it.\"]}"
+  },
+  "3703c5752f1c7a36acdbf38f63bf11511d96dd2c82f741aedfcea445e467c1b5": {
+    "cached": 1034,
+    "charge": 6.734e-05,
+    "input": 1169,
+    "model": "gpt-6-luna",
+    "output": 87,
+    "text": "{\"role\":\"example\",\"introduced\":[],\"used\":[{\"concept\":\"new:label_reader\",\"surface\":\"label reader\",\"named\":true},{\"concept\":\"new:faded_tags\",\"surface\":\"faded tags\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"We ran the label reader on twenty faded tags.\"]}"
+  },
+  "40f73cb53d1e42dc6f0dbb21151cb39e06dd3d242820fbbde556f069945246c4": {
+    "cached": 0,
+    "charge": 5.24e-05,
+    "input": 284,
+    "model": "gpt-6-luna",
+    "output": 48,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Достаточно оснований\",\"evidence_id\":\"s2\",\"evidence_quote\":\"После фильтра в воде не осталось взвеси.\",\"repairs_id\":\"\"}"
+  },
+  "51e1bd11b9f7002beb4b583616f82296725c4e76dbd3d293dab99538d656e8d6": {
+    "cached": 1034,
+    "charge": 7.594e-05,
+    "input": 1170,
+    "model": "gpt-6-luna",
+    "output": 104,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:stamp\",\"surface\":\"stamp\",\"named\":true},{\"concept\":\"new:dark_mark\",\"surface\":\"a dark mark\",\"named\":true},{\"concept\":\"new:wet_slip\",\"surface\":\"every wet slip\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The stamp left a dark mark on every wet slip.\"]}"
+  },
+  "560ba6a99e65187e9a19fb390756728a12064d9929da939685f22aef17354532": {
+    "cached": 1208,
+    "charge": 0.00010127999999999999,
+    "input": 1355,
+    "model": "gpt-6-luna",
+    "output": 149,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:filter\",\"surface\":\"фильтра\",\"named\":true},{\"concept\":\"new:turbid_water_sample\",\"surface\":\"воде\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:filter\",\"proposition\":\"Фильтр задерживает взвесь из воды.\",\"stated_in_text\":false,\"target\":\"После фильтра в воде не осталось взвеси.\",\"given\":\"Пробу мутной воды пропустили через фильтр.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"После прохождения через фильтр в воде не осталось взвеси.\"]}"
+  },
+  "5622ca8cac42d496ff84a26b2042144687168a1bff2b948c84ae15728f4ef7dd": {
+    "cached": 0,
+    "charge": 5.81e-05,
+    "input": 276,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"kind\":\"support\",\"measurement\":\"The claim that exactly one slot is empty is supported: the frame has six slots and only the sixth is empty.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"Only the sixth slot is empty.\",\"repairs_id\":\"\"}"
+  },
+  "592f417c1dcd515996fe29aa45734e71b8280f4062b2109eccdf6040518a92ae": {
+    "cached": 0,
+    "charge": 6.51e-05,
+    "input": 306,
+    "model": "gpt-6-luna",
+    "output": 69,
+    "text": "{\"kind\":\"gap\",\"measurement\":\"The weighing procedure is reported, but no measured weights or comparison with the advertised weights is given to show that every jar contains the advertised weight.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"We weighed every small jar before and after filling.\",\"repairs_id\":\"\"}"
+  },
+  "5c8ae0b012a3fe32a355eb21a5c6f93ed69cba50511825d1e28dbaeffcfef6e1": {
+    "cached": 0,
+    "charge": 5.4499999999999997e-05,
+    "input": 280,
+    "model": "gpt-6-luna",
+    "output": 53,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Все восемь номеров на талонах совпали с журналом.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"Все восемь совпали.\",\"repairs_id\":\"\"}"
+  },
+  "5d7da032ec096fd56f67bc639d4893852fd732c58027022849e4f9a835b7b3a0": {
+    "cached": 0,
+    "charge": 4.95e-05,
+    "input": 270,
+    "model": "gpt-6-luna",
+    "output": 45,
+    "text": "{\"kind\":\"support\",\"measurement\":\"The feeder delivered all thirty cards singly.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"It delivered every card singly.\",\"repairs_id\":\"\"}"
+  },
+  "5db33531cd03d89589a1ae15033a97565ae27b8f8939ed1961877cc027754446": {
+    "cached": 1208,
+    "charge": 7.938e-05,
+    "input": 1351,
+    "model": "gpt-6-luna",
+    "output": 106,
+    "text": "{\"role\":\"claim\",\"introduced\":[{\"concept\":\"new_ticket_reader\",\"surface\":\"считыватель\",\"named\":true},{\"concept\":\"new_ticket\",\"surface\":\"билетами\",\"named\":true}],\"used\":[{\"concept\":\"new_six\",\"surface\":\"шестью\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Мы включили считыватель над шестью билетами.\"]}"
+  },
+  "5ebffd70bca0993900fb3dff4d2bdbbadb19431de7721f6ec1ea13bae022e395": {
+    "cached": 0,
+    "charge": 4.18e-05,
+    "input": 268,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "5ee44d024580e610acbf189d46849aa64e3f80b1730b586ee0a6b6b313fe7499": {
+    "cached": 1034,
+    "charge": 6.774e-05,
+    "input": 1168,
+    "model": "gpt-6-luna",
+    "output": 88,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:feeder\",\"surface\":\"the feeder\",\"named\":true},{\"concept\":\"new:folded_cards\",\"surface\":\"thirty folded cards\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"We ran the feeder with thirty folded cards.\"]}"
+  },
+  "64225f4e516aedada5237bd3880a074461c4f16343ee70e7d4f92fb95d821926": {
+    "cached": 0,
+    "charge": 5.82e-05,
+    "input": 287,
+    "model": "gpt-6-luna",
+    "output": 59,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Свободным осталось третье гнездо.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"Свободно только третье гнездо, и остался один ключ.\",\"repairs_id\":\"\"}"
+  },
+  "656a417a60cab69e142d56921d4e8a95222526aa86b93d7c64c6b586db4f9508": {
+    "cached": 0,
+    "charge": 5.19e-05,
+    "input": 289,
+    "model": "gpt-6-luna",
+    "output": 46,
+    "text": "{\"kind\":\"support\",\"measurement\":\"The remaining chip belongs in slot six.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"Only the sixth slot is empty.\",\"repairs_id\":\"\"}"
+  },
+  "67ab9b2272564e9cd4961ac2bd9ea2ba2609f76fbb31b0b339c429200e112865": {
+    "cached": 0,
+    "charge": 6.36e-05,
+    "input": 271,
+    "model": "gpt-6-luna",
+    "output": 73,
+    "text": "{\"kind\":\"gap\",\"measurement\":\"Не приведён результат проверки точности весов: неизвестно, какое показание они дали при грузе в сто граммов.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"Мы проверили точность весов только с грузом в сто граммов.\",\"repairs_id\":\"\"}"
+  },
+  "6ba57ca3ef1cd6b84f1fc51be143c62c7eb56b8b11675484351ca3a2d567d3b6": {
+    "cached": 0,
+    "charge": 5.59e-05,
+    "input": 264,
+    "model": "gpt-6-luna",
+    "output": 59,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Each of the six chips has its own numbered slot in the frame.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"The frame has a separate numbered slot for each of the six chips.\",\"repairs_id\":\"\"}"
+  },
+  "7209d172353ba472a83c8e194e50d990f6033a33dd72aa43b8e041f651e16b26": {
+    "cached": 1208,
+    "charge": 0.00012057999999999999,
+    "input": 1403,
+    "model": "gpt-6-luna",
+    "output": 178,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:six\",\"surface\":\"шесть\",\"named\":true},{\"concept\":\"new:ticket\",\"surface\":\"номеров\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:ticket\",\"proposition\":\"Распознанные номера принадлежат билетам, оригиналы которых доступны для сверки.\",\"stated_in_text\":false,\"target\":\"Мы сверили шесть распознанных номеров с оригиналами и нашли шесть совпадений.\",\"given\":\"Считыватель правильно распознал номера всех шести билетов.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Мы сверили шесть распознанных номеров с оригиналами.\",\"Мы нашли шесть совпадений.\"]}"
+  },
+  "7449ddc40ef8fee8a6ecd64f38939217f01517792b32b327c299d80af5d0221b": {
+    "cached": 1208,
+    "charge": 6.568e-05,
+    "input": 1354,
+    "model": "gpt-6-luna",
+    "output": 78,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:weight_accuracy\",\"surface\":\"точность весов\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Мы проверили точность весов только с грузом в сто граммов.\"]}"
+  },
+  "79946f2465981ba9403b46c35286142d40a38022a32ff58e9cf054e3f37de10f": {
+    "cached": 1208,
+    "charge": 0.00010378,
+    "input": 1385,
+    "model": "gpt-6-luna",
+    "output": 148,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:key\",\"surface\":\"ключ\",\"named\":true},{\"concept\":\"new:keyhole\",\"surface\":\"гнездо\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:key\",\"proposition\":\"Остался один ключ.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:keyhole\",\"proposition\":\"Третье гнездо свободно.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Положите оставшийся ключ в третье гнездо.\"]}"
+  },
+  "7da9df2ec8459494eed624d24b8001dcbd1eb7b56cbec25efb49151994e75b56": {
+    "cached": 0,
+    "charge": 4.1099999999999996e-05,
+    "input": 261,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "80f8610facfba9defdc0d305afb82d5abbb3af083c30ef24dd97412c8c4e9311": {
+    "cached": 0,
+    "charge": 7.63e-05,
+    "input": 323,
+    "model": "gpt-6-luna",
+    "output": 88,
+    "text": "{\"kind\":\"gap\",\"measurement\":\"Не приведён результат проверки точности весов при грузе в сто граммов; также не сообщены результаты для остальных значений диапазона, поэтому точность во всём диапазоне не установлена.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"Мы проверили точность весов только с грузом в сто граммов.\",\"repairs_id\":\"\"}"
+  },
+  "822ce4c000915572fc46277579bb21418902f019459f933ade67592b8201a496": {
+    "cached": 1034,
+    "charge": 7.504e-05,
+    "input": 1196,
+    "model": "gpt-6-luna",
+    "output": 97,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:tag\",\"surface\":\"tag\",\"named\":true},{\"concept\":\"new:register\",\"surface\":\"registered\",\"named\":true},{\"concept\":\"new:printed_code\",\"surface\":\"code\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Every tested tag carried the code registered for it.\"]}"
+  },
+  "8571a73ba987086ec3d132e8795b354b4d1672859fce4af9842bc22170dcfdf4": {
+    "cached": 1208,
+    "charge": 6.958e-05,
+    "input": 1348,
+    "model": "gpt-6-luna",
+    "output": 87,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:sheet\",\"surface\":\"лист\",\"named\":true},{\"concept\":\"new:dotted_line\",\"surface\":\"пунктирной линии\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Сложите лист по пунктирной линии.\"]}"
+  },
+  "8b893f18494bb24cfa6204759f0a98c33dd53bcb755a50a90ebbef6fec484e7f": {
+    "cached": 1034,
+    "charge": 0.00010174,
+    "input": 1173,
+    "model": "gpt-6-luna",
+    "output": 155,
+    "text": "{\"role\":\"claim\",\"introduced\":[{\"concept\":\"new:frame\",\"surface\":\"The frame\",\"named\":true},{\"concept\":\"new:numbered_slot\",\"surface\":\"numbered slot\",\"named\":true},{\"concept\":\"new:chip\",\"surface\":\"chips\",\"named\":true}],\"used\":[{\"concept\":\"new:six\",\"surface\":\"six\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:frame\",\"proposition\":\"A frame has a separate numbered slot for each of six chips.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The frame has a separate numbered slot for each of the six chips.\"]}"
+  },
+  "8bc0e323fb8c5fcd961d22308c566fae7375e8ea66f47c38f58042f31ee9259e": {
+    "cached": 0,
+    "charge": 6.659999999999999e-05,
+    "input": 306,
+    "model": "gpt-6-luna",
+    "output": 72,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Немедленная инструкция следует из данных: свободно третье гнездо, и остался один ключ.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"Свободно только третье гнездо, и остался один ключ.\",\"repairs_id\":\"\"}"
+  },
+  "8ca5f283bd8844d93f7c21e6e690dab7e886d689bba3c7114169fced9f2761ac": {
+    "cached": 0,
+    "charge": 7.14e-05,
+    "input": 289,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"kind\":\"gap\",\"measurement\":\"Видимость отпечатка сразу не показывает, останется ли надпись читаемой через неделю. Не хватает наблюдения о читаемости надписи на мокрых бирках через неделю.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"На каждой мокрой бирке отпечаток был виден сразу.\",\"repairs_id\":\"\"}"
+  },
+  "90549e986c24babcbb9cb73378ddcd129607326ab00a32cf9406b25caa21cb5a": {
+    "cached": 1208,
+    "charge": 9.798000000000001e-05,
+    "input": 1352,
+    "model": "gpt-6-luna",
+    "output": 143,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:keyhole\",\"surface\":\"гнездо\",\"named\":true},{\"concept\":\"new:key\",\"surface\":\"ключ\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:keyhole\",\"proposition\":\"Другие гнёзда заняты.\",\"stated_in_text\":false,\"target\":\"Свободно только третье гнездо.\",\"given\":\"У каждого ключа своё гнездо.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Свободно только третье гнездо.\",\"Остался один ключ.\"]}"
+  },
+  "986195d1914ae3c455e7287606d91ad9708a232f94cc19c7a3b4c17bf1a72586": {
+    "cached": 1208,
+    "charge": 9.338e-05,
+    "input": 1346,
+    "model": "gpt-6-luna",
+    "output": 135,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:tickets\",\"surface\":\"восемь\",\"named\":false}],\"prerequisites\":[{\"concept\":\"new:tickets\",\"proposition\":\"Номера на всех восьми талонах совпадают с записями в журнале.\",\"stated_in_text\":false,\"target\":\"Все восемь совпали.\",\"given\":\"Мы сверили номера на восьми талонах с журналом.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Все восемь талонов совпали с журналом.\"]}"
+  },
+  "9a4cf4478f6b2c86a60aad0c1297009764e29d079dcb4c56590b5f7045616ef2": {
+    "cached": 1034,
+    "charge": 6.614e-05,
+    "input": 1167,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:leaflet\",\"surface\":\"the leaflet\",\"named\":true},{\"concept\":\"new:dotted_line\",\"surface\":\"the dotted line\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Fold the leaflet along the dotted line.\"]}"
+  },
+  "a572c75900af9ab337bffdd3f13c4c77591196fa549a412135217791bd6fbff7": {
+    "cached": 1034,
+    "charge": 6.464e-05,
+    "input": 1162,
+    "model": "gpt-6-luna",
+    "output": 83,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:feeder\",\"surface\":\"It\",\"named\":false},{\"concept\":\"new:folded_cards\",\"surface\":\"every card\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The feeder delivered every card singly.\"]}"
+  },
+  "a5a75f72c13b20f8f058e6f7ac4cdc79a210c7d360bd115464ffe1a1b3936a2a": {
+    "cached": 1208,
+    "charge": 0.00010127999999999999,
+    "input": 1350,
+    "model": "gpt-6-luna",
+    "output": 150,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:weight_accuracy\",\"surface\":\"Весы точны\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:weight_accuracy\",\"proposition\":\"Проверка точности весов с грузом в сто граммов позволяет заключить, что весы точны во всём диапазоне.\",\"stated_in_text\":false,\"target\":\"Весы точны во всём диапазоне.\",\"given\":\"Мы проверили точность весов только с грузом в сто граммов.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Весы точны во всём диапазоне.\"]}"
+  },
+  "ac98c29520062a7aa75a50c03080698c13a30c089cfd0747299c9575a2e10ffb": {
+    "cached": 0,
+    "charge": 4.15e-05,
+    "input": 265,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "ae3b33cfe74b72fde9f01dd4a9c799656a7ac780c924f0e683bc504045763e2b": {
+    "cached": 0,
+    "charge": 7.01e-05,
+    "input": 311,
+    "model": "gpt-6-luna",
+    "output": 78,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Последнее предложение сообщает о шести совпадениях при сверке распознанных номеров с оригиналами.\",\"evidence_id\":\"s3\",\"evidence_quote\":\"Мы сверили шесть распознанных номеров с оригиналами и нашли шесть совпадений.\",\"repairs_id\":\"\"}"
+  },
+  "ae8c3c689bd0da70513c6d450278c2b72df3660a7b5542a2ddb1eb2e5a4958c1": {
+    "cached": 1208,
+    "charge": 6.337999999999999e-05,
+    "input": 1371,
+    "model": "gpt-6-luna",
+    "output": 70,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:tickets\",\"surface\":\"талонах\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"На проверенных талонах номера указаны верно.\"]}"
+  },
+  "aee0645bb3bd76248821323ef35d84d65034e6399b1f83cb80ec4b4afbef998e": {
+    "cached": 0,
+    "charge": 4.599999999999999e-05,
+    "input": 285,
+    "model": "gpt-6-luna",
+    "output": 35,
+    "text": "{\"kind\":\"support\",\"measurement\":\"\",\"evidence_id\":\"s2\",\"evidence_quote\":\"All twelve matched.\",\"repairs_id\":\"\"}"
+  },
+  "b504a4971a6b72d102b96136f46a01c0529166a0ead72e6820374610c7608079": {
+    "cached": 1208,
+    "charge": 7.387999999999999e-05,
+    "input": 1351,
+    "model": "gpt-6-luna",
+    "output": 95,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:filter\",\"surface\":\"фильтр\",\"named\":true},{\"concept\":\"new:turbid_water_sample\",\"surface\":\"пробу мутной воды\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Пробу мутной воды пропустили через фильтр.\"]}"
+  },
+  "b64f4606d8ee84269070f38e886987f8f88d6ff2e8bf2f3acc3f83ee88a41d7f": {
+    "cached": 1034,
+    "charge": 9.144e-05,
+    "input": 1205,
+    "model": "gpt-6-luna",
+    "output": 128,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:chip\",\"surface\":\"chip\",\"named\":true},{\"concept\":\"new:numbered_slot\",\"surface\":\"slot six\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:chip\",\"proposition\":\"There is a remaining chip to place.\",\"stated_in_text\":false,\"target\":\"Put the remaining chip in slot six.\",\"given\":\"Only the sixth slot is empty.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Put the remaining chip in the sixth slot.\"]}"
+  },
+  "b819e0bb6703c8b47889804a5f08ae8e74fca2c4093270ff30db87e22f634065": {
+    "cached": 0,
+    "charge": 5.2199999999999995e-05,
+    "input": 287,
+    "model": "gpt-6-luna",
+    "output": 47,
+    "text": "{\"kind\":\"support\",\"measurement\":\"The feeder delivered each of the thirty cards singly.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"It delivered every card singly.\",\"repairs_id\":\"\"}"
+  },
+  "b88023bca8fe59eff27138bd19704d1d08c2f1f287c2e23598aa553642897e85": {
+    "cached": 1034,
+    "charge": 6.474000000000001e-05,
+    "input": 1163,
+    "model": "gpt-6-luna",
+    "output": 83,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:label_reader\",\"surface\":\"reader\",\"named\":true},{\"concept\":\"new:faded_tags\",\"surface\":\"tag\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The label reader decoded every faded tag correctly.\"]}"
+  },
+  "ba9f28d2ddc69f188c3498328b5acb9c77b1a791f3e3530fc4a5fde1c5ff0d72": {
+    "cached": 1034,
+    "charge": 7.464e-05,
+    "input": 1172,
+    "model": "gpt-6-luna",
+    "output": 101,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:printed_code\",\"surface\":\"printed code\",\"named\":true},{\"concept\":\"new:register\",\"surface\":\"register\",\"named\":true},{\"concept\":\"new:tag\",\"surface\":\"tags\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"We compared the printed code with the register on all twelve tags.\"]}"
+  },
+  "bbd8689856dfde7d4df176779315fb4520ecabafa1ce5c58de75883e42ec712f": {
+    "cached": 0,
+    "charge": 5.7e-05,
+    "input": 260,
+    "model": "gpt-6-luna",
+    "output": 62,
+    "text": "{\"kind\":\"gap\",\"measurement\":\"The sentence reports weighing the jars but gives no resulting weights or comparison showing how much they gained after filling.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"We weighed every small jar before and after filling.\",\"repairs_id\":\"\"}"
+  },
+  "c174a170f4a2a066abc787999acc9f0066617d93aaa1a82f4e0f346118827334": {
+    "cached": 1208,
+    "charge": 7.038e-05,
+    "input": 1351,
+    "model": "gpt-6-luna",
+    "output": 88,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:tickets\",\"surface\":\"талонах\",\"named\":true},{\"concept\":\"new:log\",\"surface\":\"журналом\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Мы сверили номера на восьми талонах с журналом.\"]}"
+  },
+  "c5e83ac00605670df624858d3dbbcab5b4f107f1cf052924b700dfda2c93c1b6": {
+    "cached": 1034,
+    "charge": 9.024e-05,
+    "input": 1183,
+    "model": "gpt-6-luna",
+    "output": 130,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:camera\",\"surface\":\"A camera\",\"named\":true},{\"concept\":\"new:folded_cards\",\"surface\":\"thirty\",\"named\":false},{\"concept\":\"new:single_card_deliveries\",\"surface\":\"thirty single-card deliveries\",\"named\":true},{\"concept\":\"new:double_feeds\",\"surface\":\"double feeds\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"A camera recorded thirty single-card deliveries.\",\"A camera recorded no double feeds.\"]}"
+  },
+  "c8abda3ce5a14465c4b8187aed9aab2a276681b67d23d4aa884be914fe276769": {
+    "cached": 0,
+    "charge": 0.0001822,
+    "input": 1352,
+    "model": "gpt-6-luna",
+    "output": 94,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:wet_tag\",\"surface\":\"мокрой бирке\",\"named\":true},{\"concept\":\"new:fingerprint\",\"surface\":\"отпечаток\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"На каждой мокрой бирке отпечаток был виден сразу.\"]}"
+  },
+  "cfca9668998030a4511cd2dff910da1a21063b3dd1e925080b9d1d7c24742bb1": {
+    "cached": 0,
+    "charge": 5.9300000000000005e-05,
+    "input": 283,
+    "model": "gpt-6-luna",
+    "output": 62,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Число правильно распознанных номеров совпадает с числом билетов: шесть.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"Все шесть номеров распознаны правильно.\",\"repairs_id\":\"\"}"
+  },
+  "d4f49791b91819e4b27c7585c700f275562f5620c602c25bb6a4985807c5a9e7": {
+    "cached": 0,
+    "charge": 5.65e-05,
+    "input": 260,
+    "model": "gpt-6-luna",
+    "output": 61,
+    "text": "{\"kind\":\"gap\",\"measurement\":\"The sentence reports running the reader but gives no outcome, such as how many tags it read correctly.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"We ran the label reader on twenty faded tags.\",\"repairs_id\":\"\"}"
+  },
+  "db6cc2a92e200af8028b52e5bb10a51c75cb8fdbeec143ffef440dc96c9ab5a8": {
+    "cached": 1034,
+    "charge": 5.7039999999999996e-05,
+    "input": 1161,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:leaflet\",\"surface\":\"flap\",\"named\":false}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Write the date on the visible flap.\"]}"
+  },
+  "dcaf475d929395f9141759add990d4a7ff5886fa780301d64f55c66301bfc9a7": {
+    "cached": 0,
+    "charge": 4.08e-05,
+    "input": 258,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "e3007807b5a76045fc27839240fc788b96821c19913eb4ef12ef1dfe9d43d2c1": {
+    "cached": 0,
+    "charge": 5.8299999999999994e-05,
+    "input": 303,
+    "model": "gpt-6-luna",
+    "output": 56,
+    "text": "{\"kind\":\"repair\",\"measurement\":\"The earlier gap is repaired: the passage reports that all twenty tags were decoded correctly.\",\"evidence_id\":\"s2\",\"evidence_quote\":\"The reader decoded every tag correctly.\",\"repairs_id\":\"s1\"}"
+  },
+  "e30f70ab27e769252459a704e38964ef780c23ebe86ded672aa8c9bee1e2cf45": {
+    "cached": 1208,
+    "charge": 0.00010827999999999999,
+    "input": 1360,
+    "model": "gpt-6-luna",
+    "output": 162,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:wet_tag\",\"surface\":\"мокрой бирке\",\"named\":true},{\"concept\":\"new:fingerprint\",\"surface\":\"надпись\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:fingerprint\",\"proposition\":\"Если отпечаток был виден сразу на мокрой бирке, надпись останется читаемой через неделю.\",\"stated_in_text\":false,\"target\":\"через неделю надпись тоже можно будет прочитать\",\"given\":\"На каждой мокрой бирке отпечаток был виден сразу.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Через неделю надпись можно будет прочитать.\"]}"
+  },
+  "e38ac5c2bdc2f6f6e9d1bf0e81354de79b0ee5840181eb217e83c8985a0ec26f": {
+    "cached": 0,
+    "charge": 4.209999999999999e-05,
+    "input": 271,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "e6c4a4fbc8d15be5e2ef316108030a1d9ddd2c196eee5518169e5910889f026a": {
+    "cached": 0,
+    "charge": 6.97e-05,
+    "input": 277,
+    "model": "gpt-6-luna",
+    "output": 84,
+    "text": "{\"kind\":\"gap\",\"measurement\":\"s2 concludes that the mark remains legible after drying, but s1 only reports a dark mark on wet slips. The missing observable outcome is whether the mark is legible on the slips after they dry.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"The stamp left a dark mark on every wet slip.\",\"repairs_id\":\"\"}"
+  },
+  "e87ebb0028b0e61b602c1b2fb65ac5776d117ab935f6a833d92a0925606f7fb2": {
+    "cached": 0,
+    "charge": 5.69e-05,
+    "input": 269,
+    "model": "gpt-6-luna",
+    "output": 60,
+    "text": "{\"kind\":\"support\",\"measurement\":\"Отпечаток на каждой мокрой бирке был виден сразу.\",\"evidence_id\":\"s1\",\"evidence_quote\":\"На каждой мокрой бирке отпечаток был виден сразу.\",\"repairs_id\":\"\"}"
+  },
+  "f01f3fac5e33cd6c0de151e4d56d3bc7bd242055b2880070468fe81e1e28d356": {
+    "cached": 1034,
+    "charge": 6.583999999999999e-05,
+    "input": 1184,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:numbered_slot\",\"surface\":\"slot\",\"named\":true},{\"concept\":\"new:six\",\"surface\":\"sixth\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Only the sixth slot is empty.\"]}"
+  },
+  "f274a3adf07af7b8e9ca1c718a60c4cf863f47ca18b493d4e2493affd5793221": {
+    "cached": 1208,
+    "charge": 6.988e-05,
+    "input": 1346,
+    "model": "gpt-6-luna",
+    "output": 88,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:sheet\",\"surface\":\"сторону\",\"named\":false},{\"concept\":\"new:pencil\",\"surface\":\"карандашом\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Подпишите видимую сторону карандашом.\"]}"
+  },
+  "f37cf436d90fbc92e9a8801d6b63b54ed108178450da0e75c522a3b814d0a205": {
+    "cached": 0,
+    "charge": 4.31e-05,
+    "input": 281,
+    "model": "gpt-6-luna",
+    "output": 30,
+    "text": "{\"kind\":\"abstain\",\"measurement\":\"\",\"evidence_id\":\"\",\"evidence_quote\":\"\",\"repairs_id\":\"\"}"
+  },
+  "f8be6985fd2b449341535cb41611b726211c38c0bf8684886c58bd10778f59fd": {
+    "cached": 1034,
+    "charge": 9.654e-05,
+    "input": 1176,
+    "model": "gpt-6-luna",
+    "output": 144,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:small_jar\",\"surface\":\"jar sizes\",\"named\":true},{\"concept\":\"new:weighing\",\"surface\":\"weight\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:weighing\",\"proposition\":\"The jars were weighed after filling, and those measurements matched the advertised weight.\",\"stated_in_text\":false,\"target\":\"All jar sizes now contain the advertised weight.\",\"given\":\"We weighed every small jar before and after filling.\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"All jar sizes now contain the advertised weight.\"]}"
+  }
+}
