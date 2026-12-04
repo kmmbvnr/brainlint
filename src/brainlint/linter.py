@@ -92,6 +92,16 @@ def analyze(
     if isinstance(decider, RuleDecider):
         finalize(steps, config, decider)
     usage = getattr(extractor, "usage", None)
+    summary = usage.to_dict() if usage is not None else None
+    goal = getattr(decider, "goal", None)
+    if goal is not None:
+        decisions = goal.summary()
+        summary = dict(summary or {})
+        for key in ("calls", "cache_hits", "input_tokens", "cached_input_tokens", "output_tokens"):
+            summary[key] = summary.get(key, 0) + decisions[key]
+        amounts = (summary.get("estimated_cost_usd", 0), decisions["estimated_cost_usd"])
+        summary["estimated_cost_usd"] = round(sum(amounts), 6) if None not in amounts else None
+        summary["decisions"] = decisions
     return Analysis(
         path=source.path,
         lang=config.lang,
@@ -99,7 +109,7 @@ def analyze(
         personas=personas,
         sections=sections,
         steps=steps,
-        usage=usage.to_dict() if usage is not None else None,
+        usage=summary,
     )
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 EN = {
+    "RED002": "{q} does not help with the goal “{c}”. Move this detail to a separate note.",
     "window": "the passage beginning {q} covers familiar material. Offer it as a collapsible note.",
     "REF001": "{q} points to something the text has not identified. Introduce the referent.",
     "QUD002": "the section leaves {q} unanswered. Give the answer before the section ends.",
@@ -16,6 +17,7 @@ EN = {
     "RED001": "{q} adds no new information. Cut the redundant sentence.",
 }
 RU = {
+    "RED002": "фрагмент {q} уводит от цели «{c}». Вынесите эту деталь в отдельное примечание.",
     "window": "отрывок со слов {q} повторяет знакомое. Оформите его как сворачиваемую справку.",
     "REF001": "по словам {q} нельзя определить предмет. Назовите его при первом упоминании.",
     "QUD002": "к концу раздела вопрос {q} остаётся открытым. Ответьте на него в этом разделе.",

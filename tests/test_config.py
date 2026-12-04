@@ -35,9 +35,7 @@ PERSONAS = [{"id": "target", "stereotype": "x", "load_ceiling": 2, "informativen
 
 def test_registry_reserves_all_rules() -> None:
     assert set(REGISTRY) == RULE_IDS
-    assert {r.id for r in REGISTRY.values() if not r.implemented} == {
-        "RED002",
-    }
+    assert all(rule.implemented for rule in REGISTRY.values())
     assert set(load_defaults()["rules"]) == RULE_IDS
 
 
@@ -47,7 +45,7 @@ def test_defaults() -> None:
     assert config.backend == "openai"
     assert config.personas is None
     assert config.llm["api_key_env"] == "OPENAI_API_KEY"
-    assert all(config.rule(r).enabled for r in RULE_IDS)
+    assert {r for r in RULE_IDS if not config.rule(r).enabled} == {"RED002"}
     with pytest.raises(ConfigError, match="no personas configured"):
         config.require_personas()
 
