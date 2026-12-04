@@ -145,7 +145,9 @@ def run(live):
             "text": source.read_text(),
             "priors": {
                 "novice": "First contributor; can edit files and run commands. New to staging.",
-                "knowledgeable": "Knows Git commits the version saved in the index at the last add.",
+                "knowledgeable": (
+                    "Knows Git commits the version saved in the index at the last add."
+                ),
             },
             "goals": {
                 "predict": (
