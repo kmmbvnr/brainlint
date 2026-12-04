@@ -543,3 +543,78 @@ def test_connected_premise_provenance_survives_later_mentions(lang):
     assert (
         "states this premise on line 5" if lang == "en" else "сформулирована в строке 5"
     ) in detailed
+
+
+@pytest.mark.parametrize(
+    "closes,topic,line", [(True, "water", 5), (False, "water", 1), (True, "lamp", 1)]
+)
+def test_summary_prefers_an_explicit_answer_with_its_source(closes, topic, line):
+    question = "Where does the water drain?"
+    answer = "The water drains into the tank." if topic == "water" else "The lamp shines."
+    rows = [
+        (
+            "The switch starts the pump.",
+            {"role": "mechanism", "claims": ["The switch starts the pump."]},
+        ),
+        (
+            question,
+            {
+                "role": "open_question",
+                "used": [{"concept": "water", "surface": "water"}],
+                "questions_opened": [{"id": "q", "text": question}],
+            },
+        ),
+        (
+            answer,
+            {
+                "role": "claim",
+                "claims": [answer],
+                "used": [{"concept": topic, "surface": topic}],
+                "questions_closed": ["q"] if closes else [],
+            },
+        ),
+    ]
+    result = evaluate(rows)
+    (reader,) = result.analysis.reader_outcomes
+    expected = answer if line == 5 else rows[0][0]
+    assert reader["takeaways"] == [
+        dict(
+            text=expected,
+            source=expected,
+            sentence="s3" if line == 5 else "s1",
+            line=line,
+        )
+    ]
+    for detailed in (False, True):
+        summary = format_reader_summary([result], detailed=detailed)
+        assert f"What the text explains\n  • {expected} (line {line})" in summary
+
+
+@pytest.mark.parametrize(
+    "answer,selected",
+    [
+        ("The courier crossed the border.", True),
+        ("The courier waited beside the border.", False),
+        ("The tower beside the border is empty.", False),
+    ],
+)
+def test_closed_question_requires_the_requested_relation(answer, selected):
+    question = "Did the courier cross the border?"
+    ref = {"concept": "border", "surface": "border"}
+    (reader,) = evaluate(
+        [
+            (
+                question,
+                {
+                    "role": "open_question",
+                    "used": [ref],
+                    "questions_opened": [{"id": "q", "text": question}],
+                },
+            ),
+            (
+                answer,
+                {"role": "claim", "claims": [answer], "used": [ref], "questions_closed": ["q"]},
+            ),
+        ]
+    ).analysis.reader_outcomes
+    assert [t["text"] for t in reader["takeaways"]] == ([answer] if selected else [])

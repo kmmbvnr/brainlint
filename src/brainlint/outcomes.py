@@ -1,8 +1,52 @@
 """Describe changes from each reader's starting overlay using the completed reading trace."""
 
+import re
 from collections import Counter
 
+from brainlint.canonical import match_key
 from brainlint.models import Mastery, Role
+
+_QUESTION_WORDS = frozenset(
+    "do does did is are was were what which who how why when where the a an of "
+    "ли как что где куда почему когда".split()
+)
+
+
+def _question_terms(text, refs):
+    # Remove the named topics before comparing the remaining relation. A
+    # shared location in two different assertions is weak evidence.
+    for ref in sorted(refs, key=lambda r: len(r.surface), reverse=True):
+        text = re.sub(r"(?<!\w)" + re.escape(ref.surface) + r"(?!\w)", " ", text, flags=re.I)
+    return set(re.findall(r"\w+", text.casefold()))
+
+
+def _answers_passage_question(question, answer, refs, premises, earlier_sources):
+    text, topics, terms = question
+    if not topics.intersection(ref.concept for ref in refs):
+        return False
+    # A grounded observation-to-conclusion link also supports paraphrased
+    # answers. Require its target in the current source and its observation
+    # in an earlier sentence, as distinct from the question itself.
+    if any(
+        p.target
+        and p.target.rstrip(".") == answer.rstrip(".")
+        and p.given
+        and p.given != text
+        and p.given in earlier_sources
+        and p.proposition
+        for p in premises
+    ):
+        return True
+    required = terms - _QUESTION_WORDS
+    observed = _question_terms(answer, [ref for ref in refs if ref.concept in topics])
+    # Account for English do-support without stemming arbitrary substrings:
+    # "did ... drain" can be answered by "... drained".
+    return bool(required) and all(
+        word in observed
+        or any(form in observed for form in (word + "ed", word + "d", word + "s", word + "es"))
+        or any(match_key(word) == match_key(candidate) for candidate in observed)
+        for word in required
+    )
 
 
 def reader_outcomes(personas, states, steps, sections, index, histories, experiments):
@@ -17,10 +61,45 @@ def reader_outcomes(personas, states, steps, sections, index, histories, experim
     demonstrated = {}
     addressed = {}
     refreshed = {p.id: {} for p in personas.personas}
+    question_topics = {}
+    answers = []
     for step in steps:
         sentence, extraction = step.sentence, step.extraction
         loc = {"sentence": sentence.id, "line": index.position(sentence.span[0])[0]}
         locations[sentence.id] = loc
+        # Rank explicit answers using the validated closure and a topic named
+        # at both source locations. An inferred question or an incidental
+        # observation alone does not identify a passage takeaway.
+        refs = [ref for ref in (*extraction.introduced, *extraction.used) if ref.named and ref.span]
+        if (
+            extraction.claims
+            and extraction.role in (Role.CLAIM, Role.DEFINITION, Role.MECHANISM, Role.RECAP)
+            and any(
+                qid in question_topics
+                and _answers_passage_question(
+                    question_topics[qid],
+                    sentence.text,
+                    refs,
+                    extraction.prerequisites,
+                    sources.values(),
+                )
+                for qid in extraction.questions_closed
+            )
+        ):
+            answers.append(
+                dict(loc, text=sentence.text, source=sentence.text, section=sentence.section)
+            )
+        for q in extraction.questions_opened:
+            if (
+                not q.bibliography_span
+                and sentence.text.rstrip().endswith("?")
+                and q.text in sentence.text
+            ):
+                question_topics[q.id] = (
+                    q.text,
+                    {r.concept for r in refs},
+                    _question_terms(q.text, refs),
+                )
         sources[sentence.id] = sentence.text
         mentions.update(extraction.concept_ids())
         for ref in (*extraction.introduced, *extraction.used):
@@ -89,10 +168,11 @@ def reader_outcomes(personas, states, steps, sections, index, histories, experim
         takeaways = []
         covered = set()
         ranks = ["mechanism", "definition", "example", "claim"]
-        for e in sorted(
+        explanations_by_rank = sorted(
             (e for e in history.events if e["kind"] == "explanation"),
             key=lambda e: (ranks.index(e["role"]), -e["start"]),
-        ):
+        )
+        for e in [*answers, *explanations_by_rank]:
             if e["section"] in covered or any(t["text"] == e["text"] for t in takeaways):
                 continue
             takeaways.append({k: e[k] for k in ("text", "source", "sentence", "line")})

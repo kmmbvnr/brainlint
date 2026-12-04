@@ -166,7 +166,11 @@ def _detailed_items(reader, key):
         "illustrations": "illustrative_instruction",
     }
     if key in procedure:
-        return [e for e in reader["history"] if e["kind"] == procedure[key]]
+        events = [e for e in reader["history"] if e["kind"] == procedure[key]]
+        if key == "takeaways":
+            selected = {item["sentence"] for item in reader["takeaways"]}
+            return [*reader["takeaways"], *(e for e in events if e["sentence"] not in selected)]
+        return events
     if key in {
         "evaluation",
         "method",
