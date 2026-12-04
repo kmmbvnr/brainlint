@@ -238,22 +238,22 @@ def build_decider(config: Config) -> Decider:
     """Use recorded decisions when present, otherwise compute them from the extraction."""
     if config.backend == "replay":
         return build_backends(config)[1]
-    if config.rule("RED002").enabled:
+    if config.uses_decisions:
         return build_backends(config)[1]
     return RuleDecider(config)
 
 
 def build_backends(config: Config) -> tuple[Extractor, Decider]:
     """The extractor and decider selected by ``llm.backend``."""
-    from brainlint.goals import GoalPredicate
+    from brainlint.goals import DecisionsBackend
 
-    enabled = config.rule("RED002").enabled
+    enabled = config.uses_decisions
     pricing = config.llm["pricing"]
     if config.backend == "openai":
         from brainlint.llm import make_openai_extractor
 
         extractor = make_openai_extractor(config.llm)
-        goal = GoalPredicate(pricing, client=extractor.client) if enabled else None
+        goal = DecisionsBackend(pricing, client=extractor.client) if enabled else None
         return extractor, RuleDecider(config, goal)
     if config.backend == "replay":
         fixtures = config.llm.get("fixtures")
@@ -264,7 +264,7 @@ def build_backends(config: Config) -> tuple[Extractor, Decider]:
             )
         fixture = ReplayFixture.load_all(fixtures)
         if enabled:
-            goal = GoalPredicate(pricing, recordings=fixture.goal_responses)
+            goal = DecisionsBackend(pricing, recordings=fixture.goal_responses)
             return ReplayExtractor(fixture), RuleDecider(config, goal)
         return ReplayExtractor(fixture), (
             ReplayDecider(fixture) if fixture.signals else RuleDecider(config)
