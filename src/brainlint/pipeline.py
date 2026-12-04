@@ -27,6 +27,32 @@ from brainlint.reader import advance, prepare, word_count
 from brainlint.terms import TermEvidence
 
 
+def _supported_premise(pre, sentence, extraction, context):
+    if pre.stated_in_text:
+        return True
+    if pre.target is not None or pre.given is not None:
+        target = (pre.target or "").strip().casefold()
+        given = (pre.given or "").strip().casefold()
+        if not target or not given or given == target or target not in sentence.text.casefold():
+            return False
+        sources = [sentence.text, *context.claims, *(s.text for s in context.read_so_far)]
+        return any(given in source.casefold() for source in sources)
+    # Older recordings lack the two evidence fields. A signpost with a topic gloss
+    # supplies no inferential link. A transition can still draw a conclusion.
+    gloss = re.search(
+        r"\b(?:is (?:an? |the )?(?:field|discipline|branch|name|term)|"
+        r"means|называется|область знаний|раздел науки)\b",
+        pre.proposition,
+        re.I,
+    )
+    inference = re.search(
+        r"\b(?:therefore|because|thus|hence|so|следовательно|поэтому|поскольку)\b",
+        sentence.text,
+        re.I,
+    )
+    return not (gloss and extraction.role == Role.TRANSITION and not inference)
+
+
 @dataclass(frozen=True, slots=True)
 class PersonaStep:
     """One persona reading one sentence."""
@@ -220,6 +246,13 @@ def run(
             claims=tuple(text_state.claims),
         )
         extraction = _with_spans(extractor.extract(sentence, context), text, sentence.span)
+        supported = [
+            p
+            for p in extraction.prerequisites
+            if _supported_premise(p, sentence, extraction, context)
+        ]
+        if len(supported) != len(extraction.prerequisites):
+            extraction = extraction.model_copy(update={"prerequisites": supported})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)
         if (

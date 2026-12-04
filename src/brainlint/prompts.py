@@ -9,6 +9,7 @@ cache key.
 
 from __future__ import annotations
 
+from copy import deepcopy
 from typing import TYPE_CHECKING, Any
 
 from brainlint.models import Role
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
     from brainlint.backends import ExtractionContext
     from brainlint.models import Sentence
 
-PROMPT_VERSION = "extract-v2"
+PROMPT_VERSION = "extract-v3"
 RECENT_SENTENCES = 3
 MAX_CODE_CHARS = 2000
 
@@ -32,7 +33,7 @@ _REFERENCE = {
     },
 }
 
-SCHEMA: dict[str, Any] = {
+V2_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
     "required": [
@@ -86,6 +87,25 @@ SCHEMA: dict[str, Any] = {
         },
         "claims": {"type": "array", "items": {"type": "string"}},
     },
+}
+
+SCHEMA = deepcopy(V2_SCHEMA)
+_premise = SCHEMA["properties"]["prerequisites"]["items"]
+for _field in ("target", "given"):
+    _premise["required"].append(_field)
+    _premise["properties"][_field] = {"type": "string"}
+
+INFERENCE = {
+    "en": "For an unstated prerequisite, quote the target conclusion from the current sentence "
+    "in target and the fact from the current sentence or preceding text/claims in given. "
+    "Include it only if the given could hold without the conclusion and the proposed premise "
+    "explains why the conclusion follows. A topic gloss alone is insufficient. Apply this "
+    "test inside transitions too. For a stated premise use empty strings for these quotes.",
+    "ru": "Для пропущенной предпосылки процитируй вывод из текущего предложения в target, "
+    "а исходный факт из текущего или предыдущего текста либо утверждений в given. "
+    "Добавь предпосылку, только если без неё исходный факт допускает другой вывод, а она "
+    "объясняет переход. Одного определения темы недостаточно. Проверь и переходы между темами. "
+    "Для явно изложенной предпосылки оставь обе строки пустыми.",
 }
 
 SYSTEM = {
@@ -244,4 +264,5 @@ def build_messages(context: ExtractionContext, sentence: Sentence) -> list[dict[
         ]
     )
     system = SYSTEM.get(context.language, SYSTEM["en"])
+    system += "\n\n" + INFERENCE.get(context.language, INFERENCE["en"])
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]

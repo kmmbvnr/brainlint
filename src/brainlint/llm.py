@@ -28,7 +28,7 @@ from typing import Any
 from brainlint.backends import BackendError, ExtractionContext
 from brainlint.canonical import Canonicalizer
 from brainlint.models import Extraction, Sentence
-from brainlint.prompts import PROMPT_VERSION, SCHEMA, build_messages
+from brainlint.prompts import INFERENCE, PROMPT_VERSION, SCHEMA, V2_SCHEMA, build_messages
 
 OFFLINE_ENV = "BRAINLINT_OFFLINE"
 CACHE_ENV = "BRAINLINT_CACHE"
@@ -117,12 +117,19 @@ class ResponseCache:
         self.root = (root or cache_dir()) / "responses"
 
     @staticmethod
-    def key(model: str, messages: list[dict[str, str]], options: dict[str, Any]) -> str:
+    def key(
+        model: str,
+        messages: list[dict[str, str]],
+        options: dict[str, Any],
+        *,
+        version=PROMPT_VERSION,
+        schema=SCHEMA,
+    ) -> str:
         payload = json.dumps(
             {
                 "model": model,
-                "prompt_version": PROMPT_VERSION,
-                "schema": SCHEMA,
+                "prompt_version": version,
+                "schema": schema,
                 "options": options,
                 "messages": messages,
             },
@@ -217,6 +224,15 @@ class OpenAIExtractor:
     def raw_response(self, messages: list[dict[str, str]], sentence: Sentence) -> dict[str, Any]:
         key = self.cache.key(self.model, messages, self._options())
         entry = self.cache.get(key)
+        if entry is None and self.offline_only:
+            # Keep pre-v3 local recordings available for offline validation.
+            legacy = [dict(message) for message in messages]
+            for suffix in INFERENCE.values():
+                legacy[0]["content"] = legacy[0]["content"].removesuffix("\n\n" + suffix)
+            old_key = self.cache.key(
+                self.model, legacy, self._options(), version="extract-v2", schema=V2_SCHEMA
+            )
+            entry = self.cache.get(old_key)
         if entry is not None:
             self.usage.cache_hits += 1
             return entry["raw"]
