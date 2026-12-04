@@ -170,7 +170,7 @@ def test_clean_text_exits_0(capsys, tmp_path, examples) -> None:
 @pytest.mark.parametrize(
     ("argv", "message"),
     [
-        (["nope.md"], "no personas configured"),
+        (["nope.md"], "OPENAI_API_KEY"),
         (["nope.md", "--config", CONFIG], "nope.md: No such file"),
         (["--config", CONFIG, "--backend", "openai", "X"], "export OPENAI_API_KEY="),
         (["--config", "missing.yaml", "x.md"], "missing.yaml"),

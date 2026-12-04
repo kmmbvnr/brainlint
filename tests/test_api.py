@@ -40,7 +40,7 @@ def test_analyze_text_returns_the_trace(examples) -> None:
 
 
 def test_errors() -> None:
-    with pytest.raises(brainlint.ConfigError, match="no personas"):
+    with pytest.raises(brainlint.BackendError, match="OPENAI_API_KEY"):
         brainlint.check_text("Text.")
     with pytest.raises(brainlint.ConfigError, match="lang"):
         brainlint.check_text("Text.", lang="de")

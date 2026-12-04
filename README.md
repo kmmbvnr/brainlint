@@ -1,7 +1,7 @@
 # brainlint
 
 A linter for tutorial and explanatory articles that simulates readers. It reads the text one
-sentence at a time, keeps a knowledge state for 2–3 reader personas, and warns where a step is
+sentence at a time, keeps a knowledge state for one or more reader personas, and warns where a step is
 too large (overload, missing bridge, forgotten concept) or too small (redundant, boring for an
 expert). English and Russian.
 
@@ -11,15 +11,34 @@ shows both kinds of error. See also [the concept](docs/CONCEPT.md) and [the team
 
 ## Usage
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). The interface mirrors
-[Airlint](https://github.com/kmmbvnr/airlint): the same `check` command, config merge, output formats and
-exit codes; only the analysis and the rules differ.
+With Python 3.12+ and uv installed, check an article from the project directory. If your
+OpenAI key is in a local `.env`, run:
 
 ```sh
 uv sync
-uv run brainlint check examples/en/ --config examples/en/brainlint.yaml
-uv run brainlint check examples/ru/ --config examples/ru/brainlint.yaml --format json
-uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml --explain
+uv run --env-file .env brainlint check article.md
+```
+
+The built-in primary reader aims to understand the article's main ideas. Use `--lang ru`
+for a Russian article. To describe your own reader, run the optional setup:
+
+```sh
+uv run brainlint init
+```
+
+Choose English or Russian, describe the reader and their goal, and enter familiar concepts
+as a comma-separated list. Enter accepts the displayed defaults. Setup creates
+`brainlint.yaml` in the current directory and gives familiar concepts operational mastery.
+It works offline and preserves an existing file. Subsequent checks automatically read that
+directory’s config, including when the article is passed on stdin. `--config FILE`
+selects another file, and CLI flags override the selected settings. The Python API uses
+the built-in reader unless you pass a config.
+
+To try the general reader offline from a checkout without a local config:
+
+```sh
+uv run brainlint check examples/en/event-loop.md --backend replay \
+  --fixtures examples/en/fixtures/event-loop.json
 ```
 
 The example configs load hand-written findings to demonstrate how to read the report.
