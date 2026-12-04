@@ -68,13 +68,18 @@ def passage_review(result):
         concepts = set(step.extraction.concept_ids())
         introduced = {r.concept for r in step.extraction.introduced}
         # Only new terms discriminate this detail from the surrounding task.
-        distinctive = _terms(step) - _terms(before)
+        # A word already present in the task (such as the department name)
+        # is weaker evidence than a marker first introduced by the aside.
+        prior_task_terms = set().union(
+            *(_terms(s) for s in earlier if s.extraction.role == Role.INSTRUCTION)
+        )
+        distinctive = _terms(step) - prior_task_terms
         dependency = next(
             (
                 s
                 for s in later
                 if introduced.intersection(s.extraction.concept_ids())
-                or len(distinctive & _terms(s)) >= (2 if s is resume else 1)
+                or distinctive.intersection(_terms(s))
             ),
             None,
         )

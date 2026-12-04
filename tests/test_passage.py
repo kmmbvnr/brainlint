@@ -89,3 +89,42 @@ def test_disabled_status_is_actionable(examples, capsys):
         json.loads(capsys.readouterr().out)["texts"][0]["summary"]["passage_review_status"]
         == "disabled"
     )
+
+
+def test_single_new_marker_in_return_instruction(tmp_path, capsys):
+    rows = [
+        "Lift one print by its edges.",
+        "A crescent marks the open edge of the sleeve.",
+        "Slide the print in at the crescent.",
+    ]
+    path = tmp_path / "filing.txt"
+    path.write_text("\n\n".join(rows))
+    fixture = tmp_path / "signals.json"
+    fixture.write_text(
+        json.dumps(
+            {
+                "extractions": [
+                    {"text": text, "extraction": {"role": role}}
+                    for text, role in zip(
+                        rows, ("instruction", "claim", "instruction"), strict=True
+                    )
+                ],
+                "signals": [{"text": rows[1], "persona_id": "target", "rule_id": "RED002"}],
+            }
+        )
+    )
+    cli.main(
+        [
+            "check",
+            str(path),
+            "--backend",
+            "replay",
+            "--fixtures",
+            str(fixture),
+            "--passage-review",
+            "--format",
+            "json",
+        ]
+    )
+    (item,) = json.loads(capsys.readouterr().out)["texts"][0]["summary"]["passage_review"]
+    assert item["action"] == "keep" and item["later_use"]["text"] == rows[2]
