@@ -32,7 +32,7 @@ You may decide your readers already know this. Each warning is a suggestion to c
 
 ## Check your own article
 
-Save your draft as `article.md`. With your own OpenAI key exported as `OPENAI_API_KEY`, run:
+Save your draft as `article.md`. Brainlint reads your OpenAI key from a shell environment variable named `OPENAI_API_KEY`. Once you have set it, run:
 
 ```sh
 uv run brainlint check article.md
@@ -62,7 +62,7 @@ uv run brainlint check article.md --backend replay --fixtures review.json
 
 The recording must cover the sentences you check. After an edit, use the OpenAI backend to extract the new text. It caches responses by model, prompt version and reader context in `~/.cache/brainlint`. Set `BRAINLINT_CACHE` to choose another directory.
 
-Use `BRAINLINT_OFFLINE=1` for a cache-only run. If an incomplete newer recording causes a miss partway through, restart with the version that has the complete article:
+Use `BRAINLINT_OFFLINE=1` for a cache-only run. Recovery requires a complete recording of the article. If you have one in the older format, you can select it when a partial newer recording causes a miss:
 
 ```sh
 BRAINLINT_OFFLINE=1 BRAINLINT_OFFLINE_VERSION=extract-v2 uv run brainlint check article.md
@@ -70,6 +70,6 @@ BRAINLINT_OFFLINE=1 BRAINLINT_OFFLINE_VERSION=extract-v2 uv run brainlint check 
 
 Use `extract-v3` to select that version instead. Without a selector, Brainlint looks for the current version first and falls back to the older one on a miss. Each hit must match the full request context.
 
-The reference explains each rule, the Python API and the recording format. It also lists optional checks that add model requests. [Configuration and rule reference](docs/reference.md) · [Default settings](src/brainlint/defaults.yaml) · [Decision-layer comparison](docs/research/decider-comparison.md) · [Decision on optional rules](https://github.com/kmmbvnr/brainlint/issues/24#issuecomment-7410897357)
+The reference explains each rule, the Python API and the recording format. Optional checks can add model requests. [Configuration and rule reference](docs/reference.md) · [Default settings](src/brainlint/defaults.yaml) · [Decision-layer comparison](docs/research/decider-comparison.md) · [Decision on optional rules](https://github.com/kmmbvnr/brainlint/issues/24#issuecomment-7410897357)
 
 For the reader model and its assumptions, see the concept and methodology. Contributors can find the test and review process in the team workflow. [Concept](docs/CONCEPT.md) · [Methodology](docs/METHODOLOGY.md) · [Team workflow](docs/WORKFLOW.md) · [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data)
