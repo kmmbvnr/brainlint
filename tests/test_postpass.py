@@ -142,3 +142,50 @@ def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path)
         "target",
         "expert",
     ]
+
+
+@pytest.mark.parametrize(
+    "lang,question,preview,other,local,unrelated,needed",
+    [
+        (
+            "en",
+            "Which other materials conduct heat?",
+            "In a later chapter we examine other materials that conduct heat.",
+            "Which tools measure temperature?",
+            "In this section we examine other materials that conduct heat.",
+            "Other materials conduct heat, but a later chapter will discuss tools.",
+            "Identify which other materials conduct heat before choosing the liner.",
+        ),
+        (
+            "ru",
+            "Какие ещё материалы проводят ток?",
+            "В следующей главе рассмотрим другие материалы, которые проводят ток.",
+            "Какие приборы измеряют напряжение?",
+            "В этой главе рассмотрим другие материалы, которые проводят ток.",
+            "Другие материалы проводят ток, но в следующей главе мы обсудим приборы.",
+            "Укажите, какие ещё материалы проводят ток, перед выбором проводника.",
+        ),
+    ],
+)
+def test_only_deferred_comparison_is_exempt(
+    lang, question, preview, other, local, unrelated, needed
+):
+    def check(text, needs_answer=False):
+        qs = [{"id": "compare", "text": question}, {"id": "tools", "text": other}]
+        rows = [(f"Item {i}.", {"role": "claim"}) for i in range(4)]
+        rows.append((text, {"role": "claim", "questions_opened": qs}))
+        if needs_answer:
+            rows.append((needed, {"role": "instruction"}))
+        result = evaluate(rows, overrides={"lang": lang})
+        assert {q["text"] for q in result.analysis.reader_outcomes[0]["open_questions"]} == {
+            question,
+            other,
+        }
+        return sum(
+            s.rule_id == "QUD002" for s in result.analysis.steps[4].personas[0].decision.signals
+        )
+
+    assert check(preview) == 1
+    assert check(local) == 2
+    assert check(unrelated) == 2
+    assert check(preview, True) == 2

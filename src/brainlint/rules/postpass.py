@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from itertools import groupby
 
+from brainlint.canonical import match_key
 from brainlint.models import Role, Signal
 
 
@@ -165,6 +166,85 @@ def _emit(step, signal):
         reader.decision.signals.append(signal)
 
 
+_LATER_UNIT = re.compile(
+    r"\b(?:later|coming|subsequent|future|next|following) (?:chapters?|sections?|lessons?)\b"
+    r"|\b(?:следующ|дальнейш|последующ|будущ)\w* (?:глав|раздел|урок)\w*\b",
+    re.I,
+)
+_PREVIEW = re.compile(
+    r"\b(?:see|look at|return to|cover|discuss|examin|compar|explor|consider|show|give|learn|"
+    r"увид|рассмотр|разбер|обсуд|сравн|покаж|верн|привед|привод)\w*\b",
+    re.I,
+)
+_EXAMPLES = re.compile(
+    r"\b(?:other|else|additional|further examples|not the only|"
+    r"друг\w*|ещ[её]|не единственн\w*|дополнительн\w*)\b",
+    re.I,
+)
+_WHICH = re.compile(r"^(?:which|what|where|каки\w*|како\w*|где)\b", re.I)
+_LOCAL = re.compile(
+    r"\b(?:here|now|this (?:section|exercise|chapter)|before continuing|"
+    r"сейчас|здесь|в эт(?:ой|ом) (?:главе|разделе|упражнении))\b",
+    re.I,
+)
+_FUNCTION_WORDS = set(
+    match_key(
+        "what which where other else examples example are is do does can also of in "
+        "какие каких какой где другие ещё еще примеры также из в"
+    ).split()
+)
+
+
+def _subject_words(text):
+    return [w for w in match_key(text).split() if w not in _FUNCTION_WORDS]
+
+
+def _in_order(words, text):
+    remaining = iter(match_key(text).split())
+    return all(w in remaining for w in words)
+
+
+def _deferred_example(question, step, section):
+    """Only waive the local answer when the preview identifies this specific curiosity."""
+    if not _WHICH.match(question) or not _EXAMPLES.search(question):
+        return False
+    words = _subject_words(question)
+    if not words or _LOCAL.search(question):
+        return False
+    source = step.sentence.text
+    if not _LATER_UNIT.search(source):
+        return False
+    # Keep independent clauses separate: a later reference can concern a different topic.
+    clauses = re.split(
+        r"[;!?]|\b(?:but|whereas|while|however|но|однако|тогда как)\b|,\s+(?:а|and|и)\s+",
+        source,
+        flags=re.I,
+    )
+    if not any(
+        _LATER_UNIT.search(c)
+        and not _LOCAL.search(c)
+        and (verb := _PREVIEW.search(c))
+        and _EXAMPLES.search(c[verb.end() :])
+        and _in_order(words, c[verb.end() :])
+        and not re.search(r"\b(?:won't|will not|не (?:будем|рассмотрим|увидим))\b", c, re.I)
+        for c in clauses
+    ):
+        return False
+    # A local instruction or an extracted premise can still require the answer.
+    return not any(
+        (
+            s is not step
+            and s.extraction.role == Role.INSTRUCTION
+            and _in_order(words, s.sentence.text)
+        )
+        or any(
+            not p.stated_in_text and _in_order(words, p.proposition)
+            for p in s.extraction.prerequisites
+        )
+        for s in section
+    )
+
+
 def finalize(steps, config, decider):
     opened = {}  # question ID -> (text, first prose anchor, section)
     threshold = config.rule("QUD003").params["max_open_questions"]
@@ -188,6 +268,7 @@ def finalize(steps, config, decider):
     _sentence_findings(steps, config, decider)
     for _, group in groupby(steps, key=lambda s: s.sentence.section):
         section = list(group)
+        deferred = set()
         _redundancy(section, config)
         for step in section:
             e = step.extraction
@@ -204,9 +285,11 @@ def finalize(steps, config, decider):
                     continue
                 quote = q.text if q.text in step.sentence.text else step.sentence.text
                 open_question(step, q.id, quote, initial_count)
+                if _deferred_example(q.text, step, section):
+                    deferred.add(q.id)
         if config.rule("QUD002").enabled and len(section) >= config.windows.min_section_sentences:
-            for text, anchor, origin in opened.values():
-                if origin == section[0].sentence.section:
+            for qid, (text, anchor, origin) in opened.items():
+                if origin == section[0].sentence.section and qid not in deferred:
                     _emit(
                         anchor,
                         Signal(rule_id="QUD002", quote=text, related=[section[-1].sentence.id]),
