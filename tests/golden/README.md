@@ -119,6 +119,11 @@ span overlaps sentence N (or, with `window`, any sentence of the window). Severi
 expectation: findings for the `audience: primary` persona are warnings and the others are `info`
 (D17).
 
+Headings and fenced code blocks are read text but never sentences or anchors (D18). A diagnostic
+whose span lies inside a heading or a code block is always a failure. A finding caused by a code
+block is expected on the first prose sentence after it (`ru-10-code-block`), and one motivated by a
+question-heading must not appear at all (`en-10-question-heading`).
+
 ### Strictness
 
 - `hard`: a regression test should fail on mismatch. For `ok`, no finding of any code for this
@@ -168,6 +173,9 @@ The union of all personas' misconceptions is the watch list given to extraction 
 ### Sentence text
 
 `text` repeats each sentence exactly as in the `.md` so the expectations survive splitter changes.
-Headings are not sentences; they start sections. Splitter traps the cases contain on purpose:
-inline code with dots and semicolons (`settings.timeout = 5000;`), the dash in "Диффи — Хеллмана",
-and a heading (`## Итог`) right before a recap.
+Headings and fenced code blocks are not sentences, and `text` never comes from them;
+`check_cases.py` skips both when it looks for the sentence text. Splitter traps the cases contain on
+purpose: inline code with dots and semicolons (`settings.timeout = 5000;`), an IP address in inline
+code (`203.0.113.10`), the dash in "Диффи — Хеллмана", a heading (`## Итог`) right before a recap,
+a heading phrased as a question with inline code, and a fenced Python block between two prose
+sentences.
