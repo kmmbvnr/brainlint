@@ -176,3 +176,103 @@ def test_learning_lists_labels_and_keeps_teaching_context(lang, name, pronoun, s
     assert ("line 1" if lang == "en" else "стр. 1") in learning
     assert all(item["source"] == item["explanation"] == sentence for item in model["learned"])
     assert len(model["learned"]) == 2
+
+
+@pytest.mark.parametrize(
+    ("lang", "aim", "method", "result", "limit", "plan"),
+    [
+        (
+            "en",
+            "We tested whether a cover reduces evaporation.",
+            "We measured two trays overnight.",
+            "We observed less water loss in the covered tray.",
+            "It is unclear whether this holds outdoors.",
+            "We plan to test a thicker cover next.",
+        ),
+        (
+            "ru",
+            "Мы проверили, снизит ли крышка испарение.",
+            "Мы сравнили два лотка за ночь.",
+            "Мы обнаружили меньшие потери воды под крышкой.",
+            "Неясно, сохранится ли эффект на улице.",
+            "Мы планируем проверить другую крышку.",
+        ),
+    ],
+)
+def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, monkeypatch):
+    monkeypatch.setenv("COLUMNS", "48")
+    rows = [
+        (s, {"role": role, "claims": [s]})
+        for s, role in [
+            (aim, "motivation"),
+            (method, "claim"),
+            (result, "claim"),
+            (limit, "claim"),
+            (plan, "mechanism"),
+        ]
+    ]
+    report = evaluate(rows, overrides={"lang": lang})
+    (model,) = json.loads(format_json([report]))["texts"][0]["summary"]["reader_outcomes"]
+    evidence = model["experiment"]
+    for key, expected, line in [
+        ("evaluation", aim, 1),
+        ("method", method, 3),
+        ("observations", result, 5),
+        ("limits", limit, 7),
+    ]:
+        (item,) = evidence[key]
+        assert (item["text"], item["source"], item["line"]) == (expected, expected, line)
+    text = format_reader_summary([report])
+    assert max(map(len, text.splitlines())) <= 48
+    assert result in " ".join(text.split()) and plan not in " ".join(text.split())
+
+
+def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions():
+    def claim(text):
+        return text, {"role": "claim", "claims": [text]}
+
+    rows = [
+        claim(s)
+        for s in [
+            "We tested whether an insert prevents leaks.",
+            "We measured two seals.",
+            "The result was inconclusive.",
+            "A new insert could yield better results.",
+        ]
+    ]
+    rows[1][1]["questions_opened"] = [
+        {"id": f"q{i}", "text": f"Inferred question {i}?"} for i in range(4)
+    ]
+    question = "Does the seal hold in winter?"
+    rows.append(
+        (
+            question,
+            {"role": "open_question", "questions_opened": [{"id": "winter", "text": question}]},
+        )
+    )
+    report = evaluate(rows)
+    (model,) = report.analysis.reader_outcomes
+    assert model["experiment"]["observations"] == []
+    assert model["experiment"]["limits"][0]["line"] == 5
+    assert model["open_questions"][0]["text"] == question
+    assert len(model["open_questions"]) == 5 and question in format_reader_summary([report])
+
+
+def test_experiment_retains_prefix_gap_when_method_arrives_later():
+    rows = [
+        (s, {"role": "claim", "claims": [s]})
+        for s in [
+            "Our question was whether a pad reduces vibration.",
+            "We observed less vibration.",
+            "We measured two motors.",
+            "In a future run the sample might be insufficient.",
+        ]
+    ]
+    (prefix,) = evaluate(rows[:2]).analysis.reader_outcomes
+    (full,) = evaluate(rows).analysis.reader_outcomes
+    history = full["experiment_history"]
+    assert prefix["experiment_history"] == history[:2]
+    assert history[1]["methods_read"] == []
+    assert history[1]["source"] == rows[1][0] and history[1]["line"] == 3
+    assert history[3]["kind"] == "later_method_context" and history[3]["earlier"] == ["s2"]
+    assert history[-1]["kind"] == "proposal" and full["experiment"]["limits"] == []

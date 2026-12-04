@@ -5,7 +5,7 @@ from collections import Counter
 from brainlint.models import Mastery, Role
 
 
-def reader_outcomes(personas, states, steps, sections, index):
+def reader_outcomes(personas, states, steps, sections, index, experiments):
     locations = {}
     sources = {}
     labels = {}
@@ -74,6 +74,34 @@ def reader_outcomes(personas, states, steps, sections, index):
         if len(takeaways) == 2:
             break
 
+    # All readers encounter the same evaluation sentences. Per-reader prior levels
+    # and links come from their individual sequential records.
+    experiment = experiments[personas.primary.id].compact()
+    definitions = {
+        r.concept
+        for step in steps
+        if step.extraction.role == Role.DEFINITION
+        for r in step.extraction.introduced
+    }
+
+    evidence_ids = {e["sentence"] for items in experiment.values() for e in items}
+    focus = {
+        cid
+        for step in steps
+        if step.sentence.id in evidence_ids
+        for cid in step.extraction.concept_ids()
+    }
+    explicit_questions = {
+        step.sentence.id for step in steps if step.extraction.role == Role.OPEN_QUESTION
+    }
+
+    if experiment:
+        aim_id = experiment["evaluation"][0]["sentence"]
+        aim = next(step.extraction for step in steps if step.sentence.id == aim_id)
+        for ref in (*aim.introduced, *aim.used):
+            if ref.named and ref.span:
+                labels[ref.concept] = ref.surface
+
     def concept_item(cid, loc):
         entry = personas.concepts.get(cid)
         label = entry.label if entry and entry.label else labels.get(cid)
@@ -111,6 +139,11 @@ def reader_outcomes(personas, states, steps, sections, index):
         learned.sort(
             key=lambda item: (
                 not bool(item["text"]),
+                bool(experiment)
+                and not (
+                    item["concept"] in definitions and item["text"] and item["text"][:1].isupper()
+                ),
+                bool(experiment) and item["concept"] not in focus,
                 item["concept"] not in explained,
                 item["concept"] not in introduced,
                 -mentions[item["concept"]],
@@ -125,11 +158,21 @@ def reader_outcomes(personas, states, steps, sections, index):
             else:
                 loc = locations[q.opened_at]
             questions.append({"text": q.text, **loc})
+        if experiment:
+            # Prefer a question the author actually asks to one suggested by the extraction.
+            questions.sort(
+                key=lambda q: (
+                    not sources.get(q.get("sentence"), "").rstrip().endswith("?"),
+                    q.get("sentence") not in explicit_questions,
+                )
+            )
         outcomes.append(
             {
                 "reader": p.id,
                 "primary": p.id == personas.primary.id,
-                "takeaways": takeaways,
+                "experiment": experiments[p.id].compact(),
+                "experiment_history": experiments[p.id].events,
+                "takeaways": takeaways if not experiment else [],
                 "prior": prior,
                 "learned": learned,
                 "addressed": [
