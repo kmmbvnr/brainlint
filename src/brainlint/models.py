@@ -306,6 +306,10 @@ class Signal(_Model):
 
     rule_id: RuleId
     note: str = ""
+    concepts: list[str] = Field(default_factory=list)
+    span: Span | None = None
+    variant: str = ""
+    count: int = 0
     quote: str = ""
     detail: str = ""
     related: list[str] = Field(default_factory=list)
@@ -314,6 +318,8 @@ class Signal(_Model):
 class Decision(_Model):
     """One persona's verdict on one sentence; no signals means ok."""
 
+    candidates: list[Signal] = Field(default_factory=list, exclude=True)
+    withdrawn: dict[str, list[str]] = Field(default_factory=dict)
     also: list[RuleId] = Field(default_factory=list)
     signals: list[Signal] = Field(default_factory=list)
 
