@@ -159,9 +159,7 @@ def run(live):
                     A=baseline,
                     B=candidate,
                     diagnostics=[
-                        d.to_dict()
-                        for d in result.diagnostics
-                        if d.metrics.get("sentence") == s.id
+                        d.to_dict() for d in result.diagnostics if d.metrics.get("sentence") == s.id
                     ],
                 )
             )
