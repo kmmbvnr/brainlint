@@ -9,7 +9,13 @@ import argparse
 import sys
 
 from brainlint import __version__
-from brainlint.backends import BackendError
+from brainlint.backends import (
+    BackendError,
+    RecordedExtraction,
+    Recorder,
+    build_backends,
+    save_recording,
+)
 from brainlint.config import BACKENDS, ConfigError, load_config
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
@@ -51,6 +57,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--fixtures", metavar="PATH", help="replay fixture file or directory (llm.fixtures)"
     )
     check.add_argument(
+        "--record",
+        metavar="FILE",
+        help="save the extractions of this run as a replay fixture (with --backend openai)",
+    )
+    check.add_argument(
         "--explain",
         action="store_true",
         help="print the per-sentence load timeline, one column per persona",
@@ -73,7 +84,8 @@ def run_check(args: argparse.Namespace) -> int:
             },
         )
         config.require_personas()
-    except ConfigError as exc:
+        build_backends(config)  # fail once, before any file, on a missing key or fixture
+    except (ConfigError, BackendError) as exc:
         _error(str(exc))
         return EXIT_ERROR
 
@@ -83,10 +95,14 @@ def run_check(args: argparse.Namespace) -> int:
         return EXIT_ERROR
 
     results: list[LintResult] = []
+    records: list[RecordedExtraction] = []
     had_error = False
     for path in paths:
         try:
-            results.append(lint(read_source(path, args.stdin_format), config))
+            extractor, decider = build_backends(config)
+            if args.record:
+                extractor = Recorder(extractor, records)
+            results.append(lint(read_source(path, args.stdin_format), config, extractor, decider))
         except SourceError as exc:
             _error(str(exc))
             had_error = True
@@ -94,6 +110,10 @@ def run_check(args: argparse.Namespace) -> int:
             _error(f"{path}: {exc}")
             had_error = True
 
+    if args.record:
+        save_recording(
+            args.record, records, source=", ".join(r.path for r in results), config=config
+        )
     if args.explain and args.format == "text":
         sys.stdout.write(format_explain(results))
     render = {"text": format_text, "json": format_json}

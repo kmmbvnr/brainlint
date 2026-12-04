@@ -7,7 +7,7 @@ Offsets are code-point offsets into the original text (BOM removed), as in
 from __future__ import annotations
 
 from enum import IntEnum, StrEnum
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -147,6 +147,14 @@ class PersonaSet(_Model):
     def ids(self) -> list[str]:
         return [p.id for p in self.personas]
 
+    def vocabulary(self) -> list[Concept]:
+        """The concept vocabulary for extraction: ``concepts``, plus overlay ids it lacks (D11)."""
+        vocabulary = dict(self.concepts)
+        for persona in self.personas:
+            for concept_id in persona.overlay:
+                vocabulary.setdefault(concept_id, Concept(id=concept_id))
+        return list(vocabulary.values())
+
     def misconceptions(self) -> list[Misconception]:
         """The persona-independent watch list: the union of all misconceptions (D11)."""
         seen: dict[str, Misconception] = {}
@@ -158,6 +166,12 @@ class PersonaSet(_Model):
 
 # --- Layer 1: extraction --------------------------------------------------------------------
 
+NEW_PREFIX = "new:"
+
+ConceptRef = Annotated[str, StringConstraints(pattern=r"^(?:new:)?[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")]
+"""A vocabulary concept id, or ``new:<id>`` for a concept outside the personas' vocabulary
+(level 0 for every persona, D11)."""
+
 
 class Role(StrEnum):
     DEFINITION = "definition"
@@ -168,19 +182,31 @@ class Role(StrEnum):
     TRANSITION = "transition"
     OPEN_QUESTION = "open_question"
     FILLER = "filler"
+    # D12
+    INSTRUCTION = "instruction"
+    CLAIM = "claim"
+    MOTIVATION = "motivation"
+    PARAPHRASE = "paraphrase"
 
 
-class ConceptMention(_Model):
-    id: ConceptId
+class Reference(_Model):
+    """A concept the sentence introduces or uses."""
+
+    concept: ConceptRef
     surface: str = ""
-    """The words in the sentence that name the concept, if any."""
+    """The words of the sentence that refer to the concept ("the loop", "it")."""
+    named: bool = True
+    """The concept's name or an alias appears; false for "this mechanism", "it" (D11, D13)."""
+    span: Span | None = None
+    """Offsets of ``surface`` in the original text; set by the pipeline, not by the model."""
 
 
-class Bridge(_Model):
-    """A prerequisite the sentence relies on without stating it."""
+class Prerequisite(_Model):
+    """A step the sentence relies on, stated in the text or not (D11, review 2)."""
 
-    requires: ConceptId
-    description: str = ""
+    concept: ConceptRef
+    proposition: str = ""
+    stated_in_text: bool
 
 
 class Question(_Model):
@@ -188,23 +214,35 @@ class Question(_Model):
     text: str
 
 
+class MisconceptionHit(_Model):
+    """How the sentence relates to an item of the misconception watch list (D11, review 12)."""
+
+    id: str
+    relation: Literal["contradicts", "addresses"]
+
+
 class Extraction(_Model):
     """Structure of one sentence, read against the text so far. No difficulty judgement (D1).
 
-    The schema is a draft; #5 replaces it per D11 and D12.
+    The contract of D11, D12, D18 and D20: concepts introduced (defined or explained here) vs
+    used as known, prerequisites with ``stated_in_text``, questions, misconception relations and
+    atomic claims.
     """
 
-    introduced: list[ConceptMention] = Field(default_factory=list)
-    referenced: list[ConceptMention] = Field(default_factory=list)
-    missing_bridges: list[Bridge] = Field(default_factory=list)
     role: Role | None = None
+    introduced: list[Reference] = Field(default_factory=list)
+    used: list[Reference] = Field(default_factory=list)
+    prerequisites: list[Prerequisite] = Field(default_factory=list)
     questions_opened: list[Question] = Field(default_factory=list)
     questions_closed: list[str] = Field(default_factory=list)
     """Ids of previously opened questions this sentence answers."""
+    misconceptions: list[MisconceptionHit] = Field(default_factory=list)
+    claims: list[str] = Field(default_factory=list)
+    """Short canonical propositions the sentence asserts (D20)."""
 
     def concept_ids(self) -> list[str]:
         """Distinct concepts the sentence introduces or uses, in order of appearance."""
-        return list(dict.fromkeys(m.id for m in (*self.introduced, *self.referenced)))
+        return list(dict.fromkeys(r.concept for r in (*self.introduced, *self.used)))
 
 
 # --- Reader state ---------------------------------------------------------------------------

@@ -62,6 +62,8 @@ class SourceText:
     list_spans: tuple[tuple[int, int], ...] = field(default=())
     # Inline code spans, backticks included: blanked in lint_text but read as prose.
     code_spans: tuple[tuple[int, int], ...] = field(default=())
+    # Fenced and indented code blocks: never sentences, but read before the next sentence (D18).
+    code_blocks: tuple[tuple[int, int], ...] = field(default=())
 
 
 # Inline spans to blank inside paragraphs and headings: an HTML comment, or a code span
@@ -174,6 +176,7 @@ class SourceLayout:
     boundaries: list[Boundary]
     list_spans: list[tuple[int, int]]
     code_spans: list[tuple[int, int]] = field(default_factory=list)
+    code_blocks: list[tuple[int, int]] = field(default_factory=list)
 
 
 _ATX_CLOSE = re.compile(r"[ \t]+#+[ \t]*$")
@@ -231,6 +234,7 @@ def markdown_layout(text: str) -> SourceLayout:
     ranges = {tuple(t.map) for t in tokens if t.map and t.type in ("inline", "html_block")}
     citations: set[str] = set()
     code_spans: list[tuple[int, int]] = []
+    code_blocks: list[tuple[int, int]] = []
     for token in tokens:
         if token.type == "inline" and token.map:
             start, end = line_span(*token.map)
@@ -261,6 +265,8 @@ def markdown_layout(text: str) -> SourceLayout:
             or (t == "html_block" and token.content.lstrip().startswith("<!--"))
         ):
             _blank(chars, start, end)
+            if t in ("fence", "code_block"):
+                code_blocks.append((start, end))
         elif t == "footnote_reference_open":
             marker = "[^" + token.meta["label"] + "]:"
             at = text.find(marker, start, starts[token.map[0] + 1])
@@ -330,6 +336,7 @@ def markdown_layout(text: str) -> SourceLayout:
         sorted(set(boundaries), key=lambda b: b.offset),
         sorted(list_spans),
         sorted(set(code_spans)),
+        sorted(code_blocks),
     )
 
 
@@ -405,6 +412,7 @@ def make_source(path: str, text: str, kind: str) -> SourceText:
         boundaries=tuple(layout.boundaries),
         list_spans=tuple(layout.list_spans),
         code_spans=tuple(layout.code_spans),
+        code_blocks=tuple(layout.code_blocks),
     )
 
 

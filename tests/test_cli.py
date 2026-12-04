@@ -107,7 +107,8 @@ def test_explain_prints_one_line_per_sentence_with_persona_columns(capsys, examp
     rows = lines[2:12]
     assert len(rows) == 10
     assert rows[3].startswith("9:1 ")
-    assert "4/2! LOD003" in rows[3] and "2/3 LOD001" in rows[3]
+    # load/ceiling from the recorded extraction (novice: event_loop, callback, task_queue at 0-1)
+    assert "3/2! LOD003" in rows[3] and "1/3 LOD001" in rows[3]
     assert rows[3].endswith("puts its callback into the task queue.")
     assert AIRLINT_TEXT_LINE.match(lines[12])  # the findings follow the timeline
 
@@ -147,7 +148,7 @@ def test_clean_text_exits_0(capsys, tmp_path, examples) -> None:
     [
         (["nope.md"], "no personas configured"),
         (["nope.md", "--config", CONFIG], "nope.md: No such file"),
-        (["--config", CONFIG, "--backend", "openai", "X"], "not implemented yet (#5)"),
+        (["--config", CONFIG, "--backend", "openai", "X"], "export OPENAI_API_KEY="),
         (["--config", "missing.yaml", "x.md"], "missing.yaml"),
     ],
 )

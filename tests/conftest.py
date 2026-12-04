@@ -27,6 +27,14 @@ def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket, "create_connection", refuse)
 
 
+@pytest.fixture(autouse=True)
+def _hermetic_llm_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """No API key, no offline flag and a private response cache for every test."""
+    for name in ("OPENAI_API_KEY", "OPENAI_BASE_URL", "BRAINLINT_OFFLINE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "brainlint-cache"))
+
+
 @pytest.fixture
 def examples() -> Path:
     return EXAMPLES

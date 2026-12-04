@@ -6,12 +6,12 @@ import pytest
 from pydantic import ValidationError
 
 from brainlint.models import (
-    ConceptMention,
     Extraction,
     Finding,
     Mastery,
     Persona,
     ReaderState,
+    Reference,
     Role,
     Signal,
 )
@@ -19,35 +19,52 @@ from brainlint.models import (
 
 def test_extraction_round_trip() -> None:
     data = {
-        "introduced": [{"id": "event_loop", "surface": "the event loop"}],
-        "referenced": [{"id": "callback"}, {"id": "event_loop"}],
-        "missing_bridges": [{"requires": "callback", "description": "what a callback is"}],
-        "role": "mechanism",
-        "questions_opened": [{"id": "q1", "text": "Why?"}],
-        "questions_closed": ["q0"],
+        "role": "claim",
+        "introduced": [{"concept": "event_loop", "surface": "the event loop"}],
+        "used": [
+            {"concept": "callback", "surface": "it", "named": False},
+            {"concept": "new:microtask", "surface": "microtasks", "span": [3, 13]},
+        ],
+        "prerequisites": [
+            {"concept": "callback", "proposition": "Callbacks wait.", "stated_in_text": False}
+        ],
+        "questions_opened": [{"id": "s2.q1", "text": "Why?"}],
+        "questions_closed": ["s1.q1"],
+        "misconceptions": [{"id": "parallel_js", "relation": "contradicts"}],
+        "claims": ["The event loop runs callbacks."],
     }
     extraction = Extraction.model_validate(data)
-    assert extraction.role is Role.MECHANISM
-    assert extraction.concept_ids() == ["event_loop", "callback"]
+    assert extraction.role is Role.CLAIM
+    assert extraction.concept_ids() == ["event_loop", "callback", "new:microtask"]
+    assert extraction.used[1].span == (3, 13)
     assert Extraction.model_validate_json(extraction.model_dump_json()) == extraction
 
 
-def test_extraction_schema_is_available_for_structured_output() -> None:
-    schema = Extraction.model_json_schema()
-    assert set(schema["properties"]) == {
-        "introduced",
-        "referenced",
-        "missing_bridges",
+def test_extraction_has_the_d11_d12_d20_fields() -> None:
+    assert set(Extraction.model_json_schema()["properties"]) == {
         "role",
+        "introduced",
+        "used",
+        "prerequisites",
         "questions_opened",
         "questions_closed",
+        "misconceptions",
+        "claims",
     }
+    assert {"instruction", "claim", "motivation", "paraphrase"} <= {r.value for r in Role}
 
 
-@pytest.mark.parametrize("bad", ["Event_Loop", "event-loop", "event loop", "1loop", "цикл", ""])
+@pytest.mark.parametrize(
+    "bad", ["Event_Loop", "event-loop", "event loop", "1loop", "цикл", "", "new:", "old:x"]
+)
 def test_concept_ids_are_snake_case(bad: str) -> None:
     with pytest.raises(ValidationError):
-        ConceptMention(id=bad)
+        Reference(concept=bad)
+
+
+def test_misconception_relation_is_closed() -> None:
+    with pytest.raises(ValidationError):
+        Extraction.model_validate({"misconceptions": [{"id": "m1", "relation": "mentions"}]})
 
 
 def test_unknown_fields_are_rejected() -> None:

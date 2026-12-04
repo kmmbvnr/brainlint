@@ -40,5 +40,5 @@ def test_errors() -> None:
     with pytest.raises(brainlint.ConfigError, match="lang"):
         brainlint.check_text("Text.", lang="de")
     config = brainlint.load_config(str(EN_CONFIG), overrides={"llm": {"backend": "openai"}})
-    with pytest.raises(brainlint.BackendError, match="#5"):
+    with pytest.raises(brainlint.BackendError, match="OPENAI_API_KEY"):
         brainlint.check_text("Text.", config=config)
