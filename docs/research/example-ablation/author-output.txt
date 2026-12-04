@@ -1,0 +1,161 @@
+P01
+shipped / remove / demand / acquisition
+P01:3:1: LOD002 [предупреждение] Для читателей novice переход «номерами» опирается на пропущенный шаг: Номера на концах полки показывают её код полки. Поясните связь с выводом. Для читателей knowledgeable переход «номерами» опирается на пропущенный шаг: Размах номеров вычисляют, вычитая меньший номер из большего. Поясните связь с выводом.
+P01:5:1: LOD002 [предупреждение] Для читателей novice и knowledgeable переход «код полки» опирается на пропущенный шаг: Чтобы записать код полки с номерами шесть и четырнадцать, нужно определить разницу между этими номерами. Поясните связь с выводом.
+prerequisite
+P01:3:1: LOD002 [предупреждение] Для читателей novice переход «номерами» опирается на пропущенный шаг: Номера на концах полки показывают её код полки. Поясните связь с выводом. Для читателей knowledgeable переход «номерами» опирается на пропущенный шаг: Размах номеров вычисляют, вычитая меньший номер из большего. Поясните связь с выводом.
+both / repair
+P01:3:1: LOD002 [предупреждение] Для читателей novice переход «номерами» опирается на пропущенный шаг: Номера на концах полки показывают её код полки. Поясните связь с выводом. Для читателей knowledgeable переход «номерами» опирается на пропущенный шаг: Размах номеров вычисляют, вычитая меньший номер из большего. Поясните связь с выводом.
+P01:5:1: LOD002 [предупреждение] Для читателей novice переход «код полки» опирается на пропущенный шаг: Чтобы получить код полки, сложите её крайние номера и разделите сумму на два. Поясните связь с выводом.
+
+P02
+shipped / remove / demand / acquisition / prerequisite / both / repair
+P02:3:1: LOD003 [warning] For novice readers, “reed threading order” appears without an explanation. Define the term at its first use.
+
+P03
+shipped / remove / demand / acquisition / prerequisite
+P03:3:1: LOD003 [warning] For novice readers, “reed threading order” appears without an explanation. Define the term at its first use.
+both / repair
+P03:3:1: LOD003 [warning] For novice readers, “reed threading order” appears without an explanation. Define the term at its first use.
+P03:5:1: LOD002 [warning] For novice readers, “one through six” depends on an unstated step: For the sampler, alternate the lowest unused number with the highest unused number until no reeds remain. Supply the missing inference.
+
+P04
+shipped / remove / demand / acquisition / prerequisite / both / repair
+P04:3:1: LOD002 [предупреждение] Для читателей novice переход «код» опирается на пропущенный шаг: Код для полки равен среднему арифметическому номеров на обоих концах полки. Поясните связь с выводом.
+
+P05
+shipped / remove / demand / acquisition / prerequisite / both / repair
+P05:3:1: LOD003 [предупреждение] Для читателей novice выражение «код полки» появляется без объяснения. Определите термин при первом упоминании.
+
+P06
+shipped / remove / demand / acquisition
+(silent)
+prerequisite / both / repair
+P06:3:1: LOD002 [warning] For novice readers, “one through six” depends on an unstated step: For the sampler, alternate the lowest unused number with the highest unused number until no reeds remain. Supply the missing inference.
+
+P07
+shipped / remove / demand / acquisition / prerequisite / both / repair
+P07:3:1: LOD003 [предупреждение] Для читателей novice выражение «код полки» появляется без объяснения. Определите термин при первом упоминании.
+
+P08
+shipped / remove / demand / acquisition / prerequisite / both / repair
+(silent)
+
+P09
+shipped / remove / demand / acquisition / prerequisite / both / repair
+P09:3:1: LOD003 [предупреждение] Для читателей novice выражение «код полки» появляется без объяснения. Определите термин при первом упоминании.
+
+P10
+shipped / remove / demand / acquisition
+(silent)
+prerequisite / both / repair
+P10:5:1: LOD002 [warning] For novice readers, “sampler order” depends on an unstated step: For the sampler, alternate the lowest unused number with the highest unused number until no reeds remain. Supply the missing inference.
+
+P11
+shipped / remove / demand / acquisition
+(silent)
+prerequisite / both / repair
+P11:3:1: LOD002 [warning] For novice readers, “one through six” depends on an unstated step: For the sampler, alternate the lowest unused number with the highest unused number until no reeds remain. Supply the missing inference.
+
+P12
+shipped / remove / demand / acquisition
+P12:3:1: LOD003 [предупреждение] Для читателей novice выражение «код полки» появляется без объяснения. Определите термин при первом упоминании.
+P12:5:1: LOD002 [предупреждение] Для читателей novice и knowledgeable переход «код полки» опирается на пропущенный шаг: Номера на обоих концах полки — шесть и четырнадцать. Поясните связь с выводом.
+prerequisite
+P12:3:1: LOD003 [предупреждение] Для читателей novice выражение «код полки» появляется без объяснения. Определите термин при первом упоминании.
+both / repair
+P12:3:1: LOD003 [предупреждение] Для читателей novice выражение «код полки» появляется без объяснения. Определите термин при первом упоминании.
+P12:5:1: LOD002 [предупреждение] Для читателей novice переход «код полки» опирается на пропущенный шаг: Чтобы получить код полки, сложите её крайние номера и разделите сумму на два. Поясните связь с выводом.
+
+gear_ratio-absent
+shipped / remove / demand / acquisition / prerequisite / both / repair
+gear_ratio-absent:1:1: LOD003 [warning] For novice readers, “gear ratio” appears without an explanation. Define the term at its first use.
+
+gear_ratio-incidental
+shipped / prerequisite
+gear_ratio-incidental:1:1: LOD003 [warning] For novice readers, “the gear ratio” appears without an explanation. Define the term at its first use.
+remove / demand / acquisition
+gear_ratio-incidental:1:1: LOD003 [warning] For novice readers, “the gear ratio” appears without an explanation. Define the term at its first use.
+gear_ratio-incidental:3:1: LOD002 [warning] For novice readers, “gear ratio” depends on an unstated step: The gear ratio can be used to calculate the output speed. Supply the missing inference.
+both / repair
+gear_ratio-incidental:1:1: LOD003 [warning] For novice readers, “the gear ratio” appears without an explanation. Define the term at its first use.
+gear_ratio-incidental:3:1: LOD002 [warning] For novice readers, “gear ratio” depends on an unstated step: Divide the input speed by the input-to-output rotation ratio. Supply the missing inference.
+
+gear_ratio-worked
+shipped / remove / demand / acquisition / prerequisite / both / repair
+gear_ratio-worked:1:1: LOD002 [info] For experienced readers, “gear ratio” depends on an unstated step: Output turn rate is half the input turn rate for a 2:1 gear ratio. Supply the missing inference.
+gear_ratio-worked:1:1: LOD003 [warning] For novice readers, “gear ratio” appears without an explanation. Define the term at its first use.
+
+gear_ratio-late
+shipped / prerequisite
+(silent)
+remove / demand / acquisition
+gear_ratio-late:3:1: LOD002 [warning] For novice readers, “gear ratio” depends on an unstated step: The gear ratio can be used to calculate the output speed. Supply the missing inference.
+both / repair
+gear_ratio-late:3:1: LOD002 [warning] For novice readers, “gear ratio” depends on an unstated step: Divide the input speed by the input-to-output rotation ratio. Supply the missing inference.
+
+round_up-absent
+shipped / remove / demand / acquisition
+(silent)
+prerequisite / both / repair
+round_up-absent:5:1: LOD002 [warning] For novice readers, “strips” depends on an unstated step: Divide the booklet count by four and round any remainder up to one additional whole strip. Supply the missing inference.
+
+round_up-incidental
+shipped / remove / demand / acquisition
+(silent)
+prerequisite / both / repair
+round_up-incidental:7:1: LOD002 [warning] For novice readers, “strips” depends on an unstated step: Divide the booklet count by four and round any remainder up to one additional whole strip. Supply the missing inference.
+
+round_up-worked
+shipped / remove / demand / acquisition / both / repair
+(silent)
+prerequisite
+round_up-worked:7:1: LOD002 [warning] For novice readers, “strips” depends on an unstated step: Divide the booklet count by four and round any remainder up to one additional whole strip. Supply the missing inference.
+
+round_up-late
+shipped / remove / demand / acquisition
+(silent)
+prerequisite / both / repair
+round_up-late:7:1: LOD002 [warning] For novice readers, “strips” depends on an unstated step: Divide the booklet count by four and round any remainder up to one additional whole strip. Supply the missing inference.
+
+M1
+shipped / remove / demand / acquisition
+M1:3:1: LOD002 [предупреждение] Для читателей novice переход «сколько разделителей установить между восемью лотками в одном ряду» опирается на пропущенный шаг: Чтобы определить количество разделителей для ряда из восьми лотков, нужно знать, сколько промежутков между лотками. Поясните связь с выводом.
+M1:5:1: QUD001 [предупреждение] Для читателей novice и knowledgeable фрагмент «Внутренних промежутков» описывает механизм до объяснения цели. Начните с постановки задачи.
+prerequisite / both / repair
+M1:3:1: LOD002 [предупреждение] Для читателей novice переход «сколько разделителей установить между восемью лотками в одном ряду» опирается на пропущенный шаг: Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель. Поясните связь с выводом.
+M1:5:1: QUD001 [предупреждение] Для читателей novice и knowledgeable фрагмент «Внутренних промежутков» описывает механизм до объяснения цели. Начните с постановки задачи.
+
+M2
+shipped / remove / demand / acquisition / prerequisite / both / repair
+M2:5:1: QUD001 [warning] For novice and knowledgeable readers, “one fewer internal gap than bays” explains a mechanism before its purpose. Open with the problem it solves.
+
+M3
+shipped / remove / demand / acquisition
+M3:3:1: LOD002 [warning] For novice and knowledgeable readers, “clips” depends on an unstated step: The clips left over from last week are available to fit between the bays. Supply the missing inference.
+prerequisite / both / repair
+M3:3:1: LOD002 [warning] For novice readers, “clips” depends on an unstated step: A row has one fewer internal gap than bays and takes one clip in each. Supply the missing inference.
+
+M4
+shipped / remove / demand
+M4:3:1: LOD002 [предупреждение] Для читателей novice переход «разделителей» опирается на пропущенный шаг: В ряду из восьми лотков семь промежутков. Поясните связь с выводом.
+M4:5:1: QUD001 [предупреждение] Для читателей novice и knowledgeable фрагмент «Внутренних промежутков» описывает механизм до объяснения цели. Начните с постановки задачи.
+acquisition / both / repair
+M4:5:1: QUD001 [предупреждение] Для читателей novice и knowledgeable фрагмент «Внутренних промежутков» описывает механизм до объяснения цели. Начните с постановки задачи.
+prerequisite
+M4:3:1: LOD002 [предупреждение] Для читателей novice переход «разделителей» опирается на пропущенный шаг: Внутренних промежутков на один меньше, чем лотков, и в каждый ставят один разделитель. Поясните связь с выводом.
+M4:5:1: QUD001 [предупреждение] Для читателей novice и knowledgeable фрагмент «Внутренних промежутков» описывает механизм до объяснения цели. Начните с постановки задачи.
+
+M5
+shipped / remove / demand
+M5:3:1: LOD002 [предупреждение] Для читателей novice переход «чистую длительность записи» опирается на пропущенный шаг: Чистая длительность записи равна длительности сеанса за вычетом времени паузы. Поясните связь с выводом.
+acquisition / both / repair
+(silent)
+prerequisite
+M5:3:1: LOD002 [предупреждение] Для читателей novice переход «чистую длительность записи» опирается на пропущенный шаг: Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы. Поясните связь с выводом.
+
+M6
+shipped / remove / demand / acquisition
+(silent)
+prerequisite / both / repair
+M6:3:1: LOD002 [предупреждение] Для читателей novice переход «чистую длительность записи» опирается на пропущенный шаг: Чтобы узнать чистую длительность записи, из длительности сеанса вычтите время паузы. Поясните связь с выводом.

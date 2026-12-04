@@ -13,7 +13,7 @@ from brainlint.llm import make_openai_extractor
 from brainlint.models import ConceptState, Mastery, Prerequisite
 from brainlint.procedure import ProcedureHistory
 from brainlint.reader import advance
-from brainlint.report import format_text
+from brainlint.report import format_reader_summary, format_text
 from brainlint.rules.decider import RuleDecider
 from brainlint.sources import make_source
 from scripts.measurement_extraction import Calls, NoCache
@@ -82,7 +82,7 @@ def norm(s):
     return s.strip(" .").casefold()
 
 
-def run_arm(k, c, rows, arm, gold):
+def run_arm(k, c, rows, arm, gold, summaries=False):
     cfg = config(c)
     source = make_source(k, c["text"], "text")
     replay = ReplayExtractor(ReplayFixture(extractions=rows))
@@ -201,6 +201,7 @@ def run_arm(k, c, rows, arm, gold):
     ):
         result = lint(source, cfg, replay, RuleDecider(cfg))
     return {
+        **({"reader_summary": format_reader_summary([result], detailed=True)} if summaries else {}),
         "rendered": format_text([result]),
         "diagnostics": [
             [d.rule_id, d.line, d.column, d.message, d.metrics.get("personas", [])]
@@ -268,6 +269,7 @@ def diagnosis():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--live", action="store_true")
+    p.add_argument("--summaries", action="store_true")
     p.add_argument("--mode", choices=["record", "blind", "oracle", "diagnosis"], default="blind")
     a = p.parse_args()
     if a.mode == "record":
@@ -280,7 +282,7 @@ def main():
             cases, records, gold = diagnosis()
         arms = BLIND if a.mode == "blind" else ORACLE if a.mode == "oracle" else BLIND + ORACLE
         out = {
-            k: {arm: run_arm(k, c, records[k], arm, gold.get(k, {})) for arm in arms}
+            k: {arm: run_arm(k, c, records[k], arm, gold.get(k, {}), a.summaries) for arm in arms}
             for k, c in cases.items()
         }
     print(json.dumps(out, ensure_ascii=False, indent=2))
