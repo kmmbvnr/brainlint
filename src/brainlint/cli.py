@@ -74,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument(
         "--reader-summary",
         action="store_true",
-        help="show the final reader model by itself (brainlint check article.md --reader-summary)",
+        help="show the final reader model; add --explain for all evidence and source quotations",
     )
     return parser
 
@@ -137,7 +137,7 @@ def run_check(args: argparse.Namespace) -> int:
     if args.format == "json":
         sys.stdout.write(format_json(results))
     elif args.reader_summary:
-        sys.stdout.write(format_reader_summary(results))
+        sys.stdout.write(format_reader_summary(results, detailed=args.explain))
     elif args.explain:
         sys.stdout.write(format_explain(results))
     else:
