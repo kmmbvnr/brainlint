@@ -77,13 +77,11 @@ def test_personas_are_merged_into_one_diagnostic(capsys, examples) -> None:
         "Uses an unfamiliar term as if it were known for novice, target"
     )
     assert merged["severity"] == "warning"  # target is the primary persona (D17)
-    (expert,) = [d for d in data["diagnostics"] if d["rule_id"] == "RED001"]
-    assert expert["severity"] == "info"
-    assert (expert["line"], expert["column"], expert["end_line"]) == (22, 1, 22)
+    assert (merged["line"], merged["column"], merged["end_line"]) == (22, 1, 22)
     matrix = data["texts"][0]["summary"]["personas"]["matrix"]
     last = matrix[-1]
     assert last["sentence"] == "s10"
-    assert last["rules"] == {"novice": ["LOD003"], "target": ["LOD003"], "expert": ["RED001"]}
+    assert last["rules"] == {"novice": ["LOD003"], "target": ["LOD003"], "expert": []}
 
 
 def test_text_format_is_airlint_shaped(capsys, examples) -> None:

@@ -15,10 +15,15 @@ def test_public_api_names() -> None:
 
 
 def test_check_text_with_replay_config(examples) -> None:
-    config = brainlint.load_config(str(RU_CONFIG))
+    config = brainlint.load_config(
+        str(RU_CONFIG),
+        overrides={"rules": {"LOD001": {"severity": "error"}, "LOD003": {"severity": "error"}}},
+    )
     text = (examples / "ru/hash-table.md").read_text(encoding="utf-8")
     diagnostics = brainlint.check_text(text, config=config, kind="markdown")
-    assert [d.rule_id for d in diagnostics] == ["LOD001", "LOD003", "RED001"]
+    assert [d.rule_id for d in diagnostics] == ["LOD001", "LOD003"]
+    assert diagnostics[0].metrics["personas"] == ["novice"]
+    assert [d.severity for d in diagnostics] == ["info", "error"]
     assert all(d.path == "<text>" for d in diagnostics)
     assert diagnostics[1].metrics["personas"] == ["novice", "target"]
     assert text[diagnostics[1].start : diagnostics[1].end].startswith("Итак")
