@@ -107,6 +107,41 @@ def _with_spans(extraction: Extraction, text: str, span: Span) -> Extraction:
     )
 
 
+_EVIDENCE_QUESTION = re.compile(
+    r"\b(?:how\b[^?]{0,60}?\b(?:tell|know|detect|recognize|verify|determine)|"
+    r"what (?:evidence|sign|reading|observation)|как\b[^?]{0,60}?\b"
+    r"(?:узнать|определить|заметить|проверить|понять)|по каким признакам)\b",
+    re.I,
+)
+_OBSERVATION = re.compile(
+    r"\b(?:visible|observe\w*|reading|display\w*|gauge|thermometer\w*|indicator|"
+    r"flag|light|flash\w*|sound\w*|hear\w*|click\w*|measur\w*|видн\w*|"
+    r"показани\w*|датчик\w*|индикатор\w*|термометр\w*|слыш\w*|мига\w*)\b",
+    re.I,
+)
+_CONDITION_LINK = re.compile(
+    r"\b(?:when|if|unless|indicat\w*|signal\w*|means?|shows?|confirm\w*|"
+    r"find out that|implies|при|если|когда|означа\w*|показыва\w*|указыв\w*)\b",
+    re.I,
+)
+
+
+def _answers_requested_question(question, sentence):
+    request = _EVIDENCE_QUESTION.search(question.text)
+    if not request:
+        return True
+    answer = sentence.text
+    if not (_OBSERVATION.search(answer) and _CONDITION_LINK.search(answer)):
+        return False
+    # Match the requested condition after the question stem. Short anaphoric
+    # questions have no explicit condition; the extractor supplies their referent.
+    stop = {"that", "there", "still", "this", "whether", "what", "from", "что", "этот"}
+    condition = {
+        w for w in match_key(question.text[request.end() :]).split() if len(w) > 2 and w not in stop
+    }
+    return not condition or bool(condition.intersection(match_key(answer).split()))
+
+
 def _answers_why_heading(question, sentence, extraction, vocabulary):
     """Recover an unrecorded closure from a stated cause and its explained outcome."""
     if not re.match(r"^(why|почему)\b", question.text, re.I) or extraction.role != Role.MECHANISM:
@@ -215,6 +250,14 @@ def run(
             extraction = extraction.model_copy(
                 update={"questions_closed": [*extraction.questions_closed, heading_id]}
             )
+        closed = [
+            qid
+            for qid in extraction.questions_closed
+            if qid in text_state.questions
+            and _answers_requested_question(text_state.questions[qid], sentence)
+        ]
+        if closed != extraction.questions_closed:
+            extraction = extraction.model_copy(update={"questions_closed": closed})
         steps = []
         for persona in personas.personas:
             state = states[persona.id]
