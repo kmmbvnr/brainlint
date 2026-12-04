@@ -259,6 +259,8 @@ class ConceptState(_Model):
     taught: bool = False
     last_step: int = 0
     mentions: list[float] = Field(default_factory=list)
+    operational_at: Sentence | None = Field(default=None, exclude=True)
+    """First example that raised mastery to operational. Reporting only, outside model inputs."""
     last_seen: str | None = None
     """Id of the sentence that last mentioned the concept."""
 

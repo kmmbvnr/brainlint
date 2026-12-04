@@ -86,13 +86,32 @@ class ProcedureHistory:
             known = state.level(pre.concept) >= 2
             earlier = previous_claims.get(key)
             if pre.stated_in_text or known or earlier:
-                event(
+                support = earlier
+                if earlier:
+                    basis = "earlier_claim"
+                elif pre.stated_in_text:
+                    basis = "stated_in_text"
+                else:
+                    support = state.concepts[pre.concept].operational_at
+                    basis = "example_assumption" if support else "configured_prior"
+                connection = event(
                     "connection",
                     premise=premise,
                     prior_level=int(state.level(pre.concept)),
-                    earlier=earlier,
+                    earlier=earlier.id if earlier else None,
                     stated=pre.stated_in_text,
+                    concept=pre.concept,
+                    basis=basis,
                 )
+                if support:
+                    a, b = support.span
+                    connection["support"] = {
+                        "sentence": support.id,
+                        "line": index.position(a)[0],
+                        "start": a,
+                        "end": b,
+                        "source": source[a:b] or support.text,
+                    }
             elif key not in self.pending:
                 prior = state.concepts.get(pre.concept)
                 gap = event(

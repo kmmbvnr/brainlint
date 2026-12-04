@@ -452,3 +452,94 @@ def test_detailed_evidence_is_complete_and_groups_by_all_entries(lang, monkeypat
     assert "finalword." in expanded and "…" not in expanded
     assert max(map(len, expanded.splitlines())) <= 48
     assert "--explain" in format_reader_summary([result])
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_connected_premise_provenance_survives_later_mentions(lang):
+    texts = {
+        "en": (
+            "The card shows the scale.",
+            "Inspect the scale.",
+            "The chart also shows the scale.",
+            "Use the scale to read the offset.",
+            "The offset depends on the scale.",
+        ),
+        "ru": (
+            "На карточке показана шкала.",
+            "Осмотрите шкалу.",
+            "На схеме тоже показана шкала.",
+            "Определите смещение по шкале.",
+            "Смещение зависит от шкалы.",
+        ),
+    }
+    first, mention, other_example, task, premise = texts[lang]
+    ref = {"concept": "scale", "surface": "scale" if lang == "en" else "шкала"}
+    task_row = (
+        task,
+        {
+            "role": "instruction",
+            "prerequisites": [
+                {"concept": "scale", "proposition": premise, "stated_in_text": False}
+            ],
+        },
+    )
+    rows = [
+        (first, {"role": "example", "used": [ref]}),
+        (mention, {"role": "instruction", "used": [ref]}),
+        (other_example, {"role": "example", "used": [ref]}),
+        task_row,
+    ]
+    config = {
+        "lang": lang,
+        "personas": [
+            {
+                "id": name,
+                "audience": "primary" if name == "novice" else "secondary",
+                "stereotype": name,
+                "overlay": {"scale": level},
+                "load_ceiling": 3,
+                "informativeness_floor": 0,
+            }
+            for name, level in [("novice", 0), ("experienced", 3)]
+        ],
+    }
+    result = evaluate(rows, overrides=config)
+
+    def connections(result):
+        summary = json.loads(format_json([result]))["texts"][0]["summary"]
+        return [
+            next(e for e in reader["history"] if e["kind"] == "connection")
+            for reader in summary["reader_outcomes"]
+        ]
+
+    novice, expert = connections(result)
+    assert (novice["basis"], novice["prior_level"], novice["line"]) == ("example_assumption", 2, 7)
+    support = novice["support"]
+    assert (support["sentence"], support["line"], support["source"]) == ("s1", 1, first)
+    assert result.source_text[support["start"] : support["end"]] == first
+    assert (expert["basis"], expert["prior_level"]) == ("configured_prior", 3)
+    assert "support" not in expert
+    detailed = " ".join(format_reader_summary([result], detailed=True).split())
+    assert (
+        "from the example on line 1" if lang == "en" else "после примера в строке 1"
+    ) in detailed
+    assert ("starting knowledge" if lang == "en" else "начальные знания") in detailed
+    compact = " ".join(format_reader_summary([result]).split())
+    assert (
+        "from the example on line 1" if lang == "en" else "после примера в строке 1"
+    ) not in compact
+
+    explicit = evaluate(
+        [*rows[:2], (premise, {"role": "claim", "claims": [premise]}), task_row], overrides=config
+    )
+    for link in connections(explicit):
+        assert (link["basis"], link["earlier"], link["support"]["line"]) == (
+            "earlier_claim",
+            "s3",
+            5,
+        )
+        assert link["support"]["source"] == premise
+    detailed = " ".join(format_reader_summary([explicit], detailed=True).split())
+    assert (
+        "states this premise on line 5" if lang == "en" else "сформулирована в строке 5"
+    ) in detailed

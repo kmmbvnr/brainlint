@@ -179,6 +179,38 @@ def _detailed_items(reader, key):
     return reader.get(key, [])
 
 
+def _connection_basis(item, ru):
+    basis = item.get("basis")
+    line = item.get("support", {}).get("line")
+    if basis == "example_assumption":
+        return (
+            f"Модель предполагает, что после примера в строке {line} "
+            "читатель сможет применить это понятие."
+            if ru
+            else "The simulation assumed the concept became usable "
+            f"from the example on line {line}."
+        )
+    if basis == "earlier_claim":
+        return (
+            f"Предпосылка сформулирована в строке {line}."
+            if ru
+            else f"The text states this premise on line {line}."
+        )
+    if basis == "configured_prior":
+        return (
+            "Понятие входит в заданные начальные знания читателя."
+            if ru
+            else "The reader profile includes this concept in its starting knowledge."
+        )
+    if basis == "stated_in_text":
+        return (
+            "В разборе предпосылка отмечена как изложенная в тексте."
+            if ru
+            else "The extraction marks this premise as stated in the text."
+        )
+    return ""
+
+
 def format_reader_summary(results: list[LintResult], *, detailed=False) -> str:
     """A bounded text view of the same outcomes exposed in JSON."""
     width = min(78, shutil.get_terminal_size().columns)
@@ -297,6 +329,8 @@ def format_reader_summary(results: list[LintResult], *, detailed=False) -> str:
                             excerpt += f" — «{source}»" if ru else f" — “{source}”"
 
                     entry = f"{prefix}{excerpt} ({where})"
+                    if detailed and key == "connections" and (basis := _connection_basis(item, ru)):
+                        entry += " " + basis
                     if detailed or entry not in visible:
                         visible.append(entry)
                     if not detailed and len(visible) == 3:
