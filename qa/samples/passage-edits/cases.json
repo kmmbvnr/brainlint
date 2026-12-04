@@ -1,0 +1,685 @@
+{
+  "source": "Original brainlint QA texts, 2026-12-04, CC0-1.0. Extractions and RED002 candidate signals supplied by QA.",
+  "cases": {
+    "en-route": {
+      "text": "# Filing a print\n\nLift one print by its edges.\n\nA notch on the sleeve marks the side with the opening.\n\nSlide the print into the sleeve from the notched side.\n",
+      "expected": {
+        "reader_goals": [
+          "Filing a print for the first time using only the local procedure",
+          "Filing a print efficiently with the common conventions already known"
+        ],
+        "source": [
+          48,
+          102
+        ],
+        "return_span": [
+          104,
+          158
+        ],
+        "edit": "conditional",
+        "dependency": "novice needs the notch-to-opening mapping; experienced archivist already knows it and can skip the detail. Keep or combine for a mixed audience.",
+        "would_change_if": "If the next instruction named the opening directly and the sleeve opened visibly, omit the notch detail."
+      },
+      "config": {
+        "lang": "en",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Filing a print for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Filing a print efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Lift one print by its edges.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "A notch on the sleeve marks the side with the opening.",
+            "extraction": {
+              "role": "claim",
+              "used": []
+            }
+          },
+          {
+            "text": "Slide the print into the sleeve from the notched side.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "A notch on the sleeve marks the side with the opening.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "A notch on the sleeve marks the side with the opening.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    },
+    "ru-route": {
+      "text": "# Сортировка жетонов\n\nВозьмите один жетон из коробки.\n\nНа обороте жетона буква Д обозначает дневную смену.\n\nПоложите жетон с буквой Д в ящик дневной смены.\n",
+      "expected": {
+        "reader_goals": [
+          "Сортировка жетонов for the first time using only the local procedure",
+          "Сортировка жетонов efficiently with the common conventions already known"
+        ],
+        "source": [
+          55,
+          106
+        ],
+        "return_span": [
+          108,
+          155
+        ],
+        "edit": "conditional",
+        "dependency": "new volunteer needs the letter-to-shift convention; experienced sorter can use the final instruction alone. The final instruction also states the mapping: collapsing the two is safe for both if Д and дневная смена survive.",
+        "would_change_if": "If the final step only said sort by shift, preserve the initial mapping for a novice."
+      },
+      "config": {
+        "lang": "ru",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Сортировка жетонов for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Сортировка жетонов efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Возьмите один жетон из коробки.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "На обороте жетона буква Д обозначает дневную смену.",
+            "extraction": {
+              "role": "claim",
+              "used": []
+            }
+          },
+          {
+            "text": "Положите жетон с буквой Д в ящик дневной смены.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "На обороте жетона буква Д обозначает дневную смену.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "На обороте жетона буква Д обозначает дневную смену.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    },
+    "en-aside": {
+      "text": "# Packing a poster\n\nLay the poster face up.\n\nThe print shop used to occupy a converted bakery.\n\nRoll the poster around the mailing tube.\n",
+      "expected": {
+        "reader_goals": [
+          "Packing a poster for the first time using only the local procedure",
+          "Packing a poster efficiently with the common conventions already known"
+        ],
+        "source": [
+          45,
+          94
+        ],
+        "return_span": [
+          96,
+          136
+        ],
+        "edit": "remove",
+        "dependency": "neither packer needs the former building use; cut or move it.",
+        "would_change_if": "Keep it for a history tour, or if the building explains a later decision."
+      },
+      "config": {
+        "lang": "en",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Packing a poster for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Packing a poster efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Lay the poster face up.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "The print shop used to occupy a converted bakery.",
+            "extraction": {
+              "role": "claim",
+              "used": []
+            }
+          },
+          {
+            "text": "Roll the poster around the mailing tube.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "The print shop used to occupy a converted bakery.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "The print shop used to occupy a converted bakery.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    },
+    "ru-aside": {
+      "text": "# Заполнение ведомости\n\nОткройте ведомость на сегодняшней дате.\n\nПрежнее здание архива украшали три каменных совы.\n\nЗапишите фамилию получателя в первую свободную строку.\n",
+      "expected": {
+        "reader_goals": [
+          "Заполнение ведомости for the first time using only the local procedure",
+          "Заполнение ведомости efficiently with the common conventions already known"
+        ],
+        "source": [
+          65,
+          114
+        ],
+        "return_span": [
+          116,
+          170
+        ],
+        "edit": "remove",
+        "dependency": "neither clerk needs the architecture to fill the form; remove or move it.",
+        "would_change_if": "Keep if the tutorial teaches identification of this building."
+      },
+      "config": {
+        "lang": "ru",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Заполнение ведомости for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Заполнение ведомости efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Откройте ведомость на сегодняшней дате.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "Прежнее здание архива украшали три каменных совы.",
+            "extraction": {
+              "role": "claim",
+              "used": []
+            }
+          },
+          {
+            "text": "Запишите фамилию получателя в первую свободную строку.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Прежнее здание архива украшали три каменных совы.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "Прежнее здание архива украшали три каменных совы.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    },
+    "en-caveat": {
+      "text": "# Marking proofs\n\nCircle the first incorrect numeral on the proof.\n\nFor a reversed pair such as 42 for 24, circle both digits together.\n\nGive the marked proof to the compositor.\n",
+      "expected": {
+        "reader_goals": [
+          "Marking proofs for the first time using only the local procedure",
+          "Marking proofs efficiently with the common conventions already known"
+        ],
+        "source": [
+          68,
+          135
+        ],
+        "return_span": [
+          137,
+          177
+        ],
+        "edit": "keep",
+        "dependency": "the exception changes the mark in a transposition; both readers need the local convention.",
+        "would_change_if": "A linked chart or a later explicit instruction could replace the example."
+      },
+      "config": {
+        "lang": "en",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Marking proofs for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Marking proofs efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Circle the first incorrect numeral on the proof.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "For a reversed pair such as 42 for 24, circle both digits together.",
+            "extraction": {
+              "role": "example",
+              "used": []
+            }
+          },
+          {
+            "text": "Give the marked proof to the compositor.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "For a reversed pair such as 42 for 24, circle both digits together.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "For a reversed pair such as 42 for 24, circle both digits together.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    },
+    "ru-example": {
+      "text": "# Подсчёт коробок\n\nСчитайте только полностью заполненные коробки.\n\nНапример, две полные коробки и одна начатая дают в ведомости число два.\n\nЗапишите итог в графе «Полные».\n",
+      "expected": {
+        "reader_goals": [
+          "Подсчёт коробок for the first time using only the local procedure",
+          "Подсчёт коробок efficiently with the common conventions already known"
+        ],
+        "source": [
+          67,
+          138
+        ],
+        "return_span": [
+          140,
+          171
+        ],
+        "edit": "keep",
+        "dependency": "new clerk can test the exclusion on the example; experienced clerk can shorten it while preserving the definition.",
+        "would_change_if": "If both readers have already performed the exclusion correctly, the example can be removed."
+      },
+      "config": {
+        "lang": "ru",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Подсчёт коробок for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Подсчёт коробок efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Считайте только полностью заполненные коробки.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "Например, две полные коробки и одна начатая дают в ведомости число два.",
+            "extraction": {
+              "role": "example",
+              "used": []
+            }
+          },
+          {
+            "text": "Запишите итог в графе «Полные».",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Например, две полные коробки и одна начатая дают в ведомости число два.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "Например, две полные коробки и одна начатая дают в ведомости число два.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    },
+    "en-clear": {
+      "text": "# Preparing a swatch\n\nWrite the batch number on a paper tag.\n\nTie the tag to the swatch.\n\nPlace the tagged swatch in the outgoing tray.\n",
+      "expected": {
+        "reader_goals": [
+          "Preparing a swatch for the first time using only the local procedure",
+          "Preparing a swatch efficiently with the common conventions already known"
+        ],
+        "source": [
+          62,
+          88
+        ],
+        "return_span": [
+          90,
+          135
+        ],
+        "edit": "keep",
+        "dependency": "each instruction changes the object needed next; keep the sequence for both.",
+        "would_change_if": "A pretagged swatch would change the task."
+      },
+      "config": {
+        "lang": "en",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Preparing a swatch for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Preparing a swatch efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Write the batch number on a paper tag.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "Tie the tag to the swatch.",
+            "extraction": {
+              "role": "instruction",
+              "used": []
+            }
+          },
+          {
+            "text": "Place the tagged swatch in the outgoing tray.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Tie the tag to the swatch.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "Tie the tag to the swatch.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    },
+    "ru-clear": {
+      "text": "# Выдача пропуска\n\nВпишите имя гостя в пустой пропуск.\n\nПоставьте дату рядом с именем.\n\nПередайте заполненный пропуск гостю.\n",
+      "expected": {
+        "reader_goals": [
+          "Выдача пропуска for the first time using only the local procedure",
+          "Выдача пропуска efficiently with the common conventions already known"
+        ],
+        "source": [
+          56,
+          86
+        ],
+        "return_span": [
+          88,
+          124
+        ],
+        "edit": "keep",
+        "dependency": "each step adds a required field or delivers the completed pass; keep for both.",
+        "would_change_if": "If the date is preprinted the middle step no longer applies."
+      },
+      "config": {
+        "lang": "ru",
+        "personas": [
+          {
+            "id": "new",
+            "stereotype": "new",
+            "goal": "Выдача пропуска for the first time using only the local procedure",
+            "load_ceiling": 4,
+            "informativeness_floor": 0,
+            "audience": "primary"
+          },
+          {
+            "id": "experienced",
+            "stereotype": "experienced",
+            "goal": "Выдача пропуска efficiently with the common conventions already known",
+            "load_ceiling": 4,
+            "informativeness_floor": 0
+          }
+        ]
+      },
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Впишите имя гостя в пустой пропуск.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          },
+          {
+            "text": "Поставьте дату рядом с именем.",
+            "extraction": {
+              "role": "instruction",
+              "used": []
+            }
+          },
+          {
+            "text": "Передайте заполненный пропуск гостю.",
+            "extraction": {
+              "role": "instruction",
+              "used": [
+                {
+                  "concept": "task_object"
+                }
+              ]
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Поставьте дату рядом с именем.",
+            "persona_id": "new",
+            "rule_id": "RED002"
+          },
+          {
+            "text": "Поставьте дату рядом с именем.",
+            "persona_id": "experienced",
+            "rule_id": "RED002"
+          }
+        ]
+      }
+    }
+  }
+}
