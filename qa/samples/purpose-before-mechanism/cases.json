@@ -432,6 +432,114 @@
       },
       "expected": "QUD001 at 5:1",
       "frozen": true
+    },
+    "en-signature": {
+      "text": "# Stacks\n\nThe page checker helps you find a missing signature on a page.\n\nThe page checker compares the printed page numbers with a list of consecutive numbers.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "The page checker helps you find a missing signature on a page.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "a page"
+                }
+              ],
+              "claims": [
+                "The page checker helps you find a missing signature on a page."
+              ]
+            }
+          },
+          {
+            "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "consecutive numbers"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "page numbers"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "printed page numbers"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": false
+    },
+    "ru-signature": {
+      "text": "# Сверка листов\n\nСверщик листов помогает найти пропущенную подпись на странице.\n\nСверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Сверщик листов помогает найти пропущенную подпись на странице.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "странице"
+                }
+              ],
+              "claims": [
+                "Сверщик листов помогает найти пропущенную подпись на странице."
+              ]
+            }
+          },
+          {
+            "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "последовательностью чисел"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "номера страниц"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "напечатанные номера страниц"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": false
     }
   }
 }

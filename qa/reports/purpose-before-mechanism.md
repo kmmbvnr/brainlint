@@ -1,5 +1,7 @@
 # Does this mechanism serve the stated purpose?
 
+**Integrated verdict.** Accept the study at 8f7d17e. Defer the production change. The README still gets an unnecessary warning, but both attempted fixes suppressed valid warnings when the mechanism could not serve the stated purpose. The writer should keep the README opening. [Open product bug #168](https://github.com/kmmbvnr/brainlint/issues/168)
+
 On first candidate 60da7fb, the full recorded README replay removed the erroneous QUD001 at 3:89 and preserved the other 14 diagnostics. All six independently frozen controls passed. Two additional controls with the same actor **and** object exposed a missing warning in both languages. I sent them for rework separately from the six-case count.
 
 ## Reading the README
@@ -21,4 +23,8 @@ The reader is a filing clerk who knows numbers and storage boxes. Both versions 
 
 On the unrelated case, I tried replacing the stated storage goal with finding a missing page. This makes the mechanism relevant and removes the warning. A writer who actually meant to teach storage should instead explain the box-selection mechanism. The neutral case benefits from the same missing-page purpose.
 
-The eight texts and exact fixtures are in qa/samples/purpose-before-mechanism/cases.json. Run each using `brainlint check passage.md --backend replay --fixtures fixture.json --lang en --format json`, replacing the language with ru for Russian. For a compatible local #160 recording, run `BRAINLINT_OFFLINE=1 brainlint check final.md --lang en --backend replay --fixtures final-record.json --format json`.
+On revised dd5f032, all six frozen cases and both ink-color cases passed. The PM’s independent scanner control also kept the warning for translation and removed it for weighing an overweight card. A separate transfer case still failed in both languages: “The page checker helps you find a missing signature on a page.” The same number comparison detects a missing page, but it cannot establish whether a page was signed. The candidate suppressed both warnings. This limits the result to the tested phrases and prevents a general production recommendation.
+
+On study head dfff230 and merged 8f7d17e I repeated the actual README replay and independent controls. The complete array returned to all 15 baseline diagnostics with identical messages, locations, metrics and order. The two genuine missing-page purposes still receive an unnecessary warning, and all four frozen unrelated or absent purposes retain their justified warning. Ink-color and signature warnings returned in both languages. The study’s own 25-case command reports 18 matches and exits 1. Its seven remaining mismatches document the limit of current behavior.
+
+The ten texts and exact fixtures are in qa/samples/purpose-before-mechanism/cases.json. Run each using `brainlint check passage.md --backend replay --fixtures fixture.json --lang en --format json`, replacing the language with ru for Russian. For a compatible local #160 recording, run `BRAINLINT_OFFLINE=1 brainlint check final.md --lang en --backend replay --fixtures final-record.json --format json`.
