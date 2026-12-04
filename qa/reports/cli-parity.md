@@ -75,8 +75,8 @@ when the rules land. They are not bugs today.
 2. **"for novice" attaches to the wrong words.** "Uses an unfamiliar term as if it were known for
    novice" reads as "known for novice". Put the persona first, or in brackets at the end:
    "LOD003 Novice has not met 'callback' or 'asynchronous operation'; define them before use."
-3. **No suggested change.** None of the four English messages says what to change. Airlint's
-   messages end with an action ("Read the sequence aloud.", "Rewrite the passage before «говоря» as
+3. **No suggested change.** None of the four English messages says what to change. Most
+   Airlint messages end with an action ("Read the sequence aloud.", "Rewrite the passage before «говоря» as
    shorter sentences."). That is the third rubric question (`qa/RUBRIC.md`). Without it, a correct
    finding is rated `right-place-bad-message`.
 4. **No quote of the problem text.** Airlint quotes the fragment («…», "…"), so a writer can find it
