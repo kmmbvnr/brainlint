@@ -15,6 +15,7 @@ from brainlint.backends import (
     RecordedExtraction,
     Recorder,
     build_backends,
+    recording_source,
     save_recording,
 )
 from brainlint.config import BACKENDS, ConfigError, load_config
@@ -131,8 +132,9 @@ def run_check(args: argparse.Namespace) -> int:
             results.append(result)
             if args.record:
                 if len(paths) > 1:
+                    identity = recording_source(source.path)
                     for row in file_records:
-                        row.source = source.path
+                        row.source = identity
                 records.extend(file_records)
                 if getattr(decider, "goal", None) is not None:
                     goal_responses.update(decider.goal.responses)

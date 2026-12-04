@@ -283,3 +283,46 @@ def test_record_only_completed_inputs_and_replay_context(capsys, tmp_path):
     assert json.loads(out)["texts"] == []
     data = json.loads(empty.read_text())
     assert (data["source"], data["extractions"], data["goal_responses"]) == ("", [], {})
+
+
+def test_batch_recording_replays_equivalent_paths(capsys, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    paths = ["left/guide.md", "right/guide.md"]
+    text = "Inspect the mark."
+    rows = []
+    for path in paths:
+        source = Path(path)
+        source.parent.mkdir()
+        source.write_text(text)
+        rows.append({"source": path, "text": text, "extraction": {"claims": [path]}})
+    fixture = tmp_path / "input.json"
+    fixture.write_text(json.dumps({"extractions": rows}))
+    batch = tmp_path / "batch.json"
+
+    def replay(inputs, fixture, output):
+        code, _, err = run(
+            capsys,
+            *inputs,
+            "--backend",
+            "replay",
+            "--fixtures",
+            str(fixture),
+            "--record",
+            str(output),
+        )
+        assert (code, err) == (0, "")
+
+    replay(paths, fixture, batch)
+    for path in paths:
+        source = tmp_path / path
+        for cwd, spelling in [
+            (tmp_path, path),
+            (tmp_path, str(source)),
+            (source.parent, "guide.md"),
+        ]:
+            monkeypatch.chdir(cwd)
+            output = tmp_path / "single.json"
+            replay([spelling], batch, output)
+            (row,) = json.loads(output.read_text())["extractions"]
+            assert row["extraction"]["claims"] == [path]
+            assert "source" not in row

@@ -29,6 +29,7 @@ from brainlint.models import (
     Signal,
 )
 from brainlint.rules.decider import RuleDecider
+from brainlint.sources import STDIN_NAME
 
 if TYPE_CHECKING:
     from brainlint.config import Config
@@ -150,6 +151,11 @@ class ReplayFixture(BaseModel):
         return merged
 
 
+def recording_source(path: str) -> str:
+    """A batch input's identity, independent of the replay working directory."""
+    return path if path == STDIN_NAME else str(Path(path).resolve())
+
+
 def _key(text: str) -> str:
     return " ".join(text.split())
 
@@ -160,8 +166,11 @@ class ReplayExtractor:
     def __init__(self, fixture: ReplayFixture, source: str | None = None) -> None:
         self._items: dict[str, list[Extraction]] = defaultdict(list)
         self._used: dict[str, int] = defaultdict(int)
+        accepted = {None, source}
+        if source is not None:
+            accepted.add(recording_source(source))
         for item in fixture.extractions:
-            if source is not None and item.source is not None and item.source != source:
+            if source is not None and item.source not in accepted:
                 continue
             self._items[_key(item.text)].append(item.extraction)
 
