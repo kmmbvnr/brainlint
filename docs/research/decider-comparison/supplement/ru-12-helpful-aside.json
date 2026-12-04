@@ -1,0 +1,156 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-12-helpful-aside.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Выберите копию за вчера.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копию",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Выберите копию за вчера."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копию",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Выберите копию за вчера."
+        ]
+      }
+    },
+    {
+      "text": "Кстати, в окне просмотра можно проверить содержимое файла до восстановления.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "восстановления",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Восстановление ещё не произошло, поэтому содержимое файла можно проверить до него.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В окне просмотра можно проверить содержимое файла до восстановления файла."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "восстановления",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Восстановление ещё не произошло, поэтому содержимое файла можно проверить до него.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В окне просмотра можно проверить содержимое файла до восстановления файла."
+        ]
+      }
+    },
+    {
+      "text": "Убедившись, что это нужная версия, нажмите «Вернуть».",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "Вернуть",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Пользователь выбрал нужную версию файла для восстановления.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "После того как пользователь убедился, что выбрана нужная версия файла, он нажимает «Вернуть»."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "restore",
+            "surface": "Вернуть",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "restore",
+            "proposition": "Пользователь выбрал нужную версию файла для восстановления.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "После того как пользователь убедился, что выбрана нужная версия файла, он нажимает «Вернуть»."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}
