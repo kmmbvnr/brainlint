@@ -24,7 +24,7 @@ def normalize(result, arm, lines):
         except (TypeError, KeyError, ValueError):
             return {"status": "unavailable", "findings": []}
     findings = []
-    for d in response["texts"][0]["diagnostics"]:
+    for d in response["diagnostics"]:
         # Remove the persona display prefix; the card already names its profile.
         msg = re.sub(r"^Для читателей [\w-]+ ", "", d["message"])
         reason, sep, edit = msg.rpartition(". ")
