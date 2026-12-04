@@ -27,6 +27,39 @@ from brainlint.reader import advance, prepare, word_count
 from brainlint.terms import TermEvidence
 
 
+def _grounded_observation(given, target, context):
+    """Resolve a short observed property against its immediately preceding referent."""
+    if len(context.read_so_far) < 2:
+        return False
+    observed = re.fullmatch(
+        r"the (?P<feature>\w+) (?P<prep>on|in|of) the (?P<object>\w+) "
+        r"(?P<predicate>(?:is|was) [\w -]+)[.!]?",
+        given,
+    )
+    if not observed:
+        return False
+    feature, prep, owner, predicate = observed.groups()
+    # One observed object's property can ground a decision about that object.
+    # It does not establish a general rule about the entire population.
+    if not re.search(rf"\b(?:(?:this|that|the) {owner}|it)\b", target):
+        return False
+    introduction, observation = context.read_so_far[-2:]
+    if observation.text.casefold().strip(" .!") != f"the {feature} {predicate}":
+        return False
+    attachment = rf"\bthe {feature} {prep} the (?:\w+ of the )?{owner}\b"
+    if re.search(attachment, introduction.text, re.I):
+        return True
+    # A local claim can resolve "the front" to "the front of the envelope".
+    # Require the short source relation and an independently mentioned owner.
+    relation = re.search(rf"\bthe {feature} {prep} the (\w+)[.!]?$", introduction.text, re.I)
+    if not relation or not any(
+        re.search(rf"\b{owner}\b", sentence.text, re.I) for sentence in context.read_so_far[-3:-2]
+    ):
+        return False
+    expanded = rf"\bthe {feature} {prep} the {re.escape(relation[1])} of the {owner}\b"
+    return any(re.search(expanded, claim, re.I) for claim in context.claims[-2:])
+
+
 def _supported_premise(pre, sentence, extraction, context):
     if pre.stated_in_text:
         return True
@@ -36,7 +69,9 @@ def _supported_premise(pre, sentence, extraction, context):
         if not target or not given or given == target or target not in sentence.text.casefold():
             return False
         sources = [sentence.text, *context.claims, *(s.text for s in context.read_so_far)]
-        return any(given in source.casefold() for source in sources)
+        return any(given in source.casefold() for source in sources) or _grounded_observation(
+            given, target, context
+        )
     # Older recordings lack the two evidence fields. A signpost with a topic gloss
     # supplies no inferential link. A transition can still draw a conclusion.
     gloss = re.search(
