@@ -205,3 +205,49 @@ def test_neighbor_claim_is_neither_the_requested_rule_nor_its_repair():
 
     assert run(neighbor) == []
     assert run(rule) == ["s2"]
+
+
+def test_knowing_both_conventions_cannot_select_an_unspecified_result():
+    from tests.test_rule_decider import evaluate
+
+    task = "The arrival cue and departure cue are blank; enter the cue for this studio."
+    config = {
+        "concepts": {"arrival": "studio arrival cue", "departure": "studio departure cue"},
+        "personas": [
+            {
+                "id": "target",
+                "stereotype": "coordinator",
+                "overlay": {"arrival": 2, "departure": 2},
+                "load_ceiling": 3,
+                "informativeness_floor": 0,
+            }
+        ],
+    }
+
+    def check(text):
+        return evaluate(
+            [
+                (
+                    text,
+                    {
+                        "role": "instruction",
+                        "prerequisites": [
+                            {
+                                "concept": "arrival",
+                                "target": text,
+                                "given": text,
+                                "proposition": "Use the manager's initials.",
+                                "stated_in_text": False,
+                            }
+                        ],
+                    },
+                )
+            ],
+            overrides=config,
+        )
+
+    (warning,) = check(task).diagnostics
+    assert warning.rule_id == "LOD002"
+    assert "studio arrival cue" in warning.message and "studio departure cue" in warning.message
+    assert warning.message.endswith("?")
+    assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
