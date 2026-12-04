@@ -1,0 +1,110 @@
+id: ru-08-cold-reference
+language: ru
+text: ru-08-cold-reference.md
+phenomenon: MEM001
+kind: target
+summary: >
+  Служебная таблица `schema_migrations` вводится один раз в предложении 1 и возвращается в
+  предложении 9 как «эта таблица» после семи предложений о файлах миграций, блокировках и
+  переименовании колонок. Ближайшая «таблица» в тексте — пользовательская из предложения 6, так что
+  голая ссылка ещё и ведёт не туда. Новичок и целевой читатель должны получить MEM001 на
+  предложении 9; администратор БД знал `schema_migrations` до чтения и не должен (D13).
+
+concepts:
+  migration_table: {label: "служебная таблица миграций", aliases: ["schema_migrations", "служебная таблица"]}
+  migration_file: {label: "файл миграции"}
+  up_down: {label: "части up и down"}
+  rollback: {label: "откат схемы"}
+  data_migration: {label: "миграция данных"}
+  table_lock: {label: "блокировка таблицы долгой транзакцией"}
+  expand_contract: {label: "переименование колонки в три шага"}
+  rolling_deploy: {label: "старая и новая версии приложения работают одновременно"}
+
+personas:
+  - id: novice
+    stereotype: "Джуниор, который запускает миграции командой из README и ни разу не писал миграцию сам."
+    goal: "Хочет написать первую миграцию и не сломать базу."
+    overlay: {migration_table: 0, migration_file: 1, up_down: 0, rollback: 1, data_migration: 0, table_lock: 0, expand_contract: 0, rolling_deploy: 0}
+    misconceptions: []
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Бэкенд-разработчик, который генерирует миграции средствами ORM, но не задумывался, как инструмент решает, что применять."
+    goal: "Разбирается, почему на тестовом стенде одна миграция применилась дважды."
+    audience: primary
+    overlay: {migration_table: 1, migration_file: 2, up_down: 2, rollback: 2, data_migration: 1, table_lock: 2, expand_contract: 1, rolling_deploy: 2}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Администратор баз данных, который проверяет каждую миграцию перед выкладкой."
+    goal: "Решает, включить ли статью в чек-лист ревью миграций."
+    overlay: {migration_table: 3, migration_file: 3, up_down: 3, rollback: 3, data_migration: 3, table_lock: 3, expand_contract: 3, rolling_deploy: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Инструмент миграций хранит в базе служебную таблицу `schema_migrations`: в ней записаны номера уже применённых миграций."
+    role: definition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Одно новое понятие с определением, хотя зачем она, пока неясно."}
+      target: {verdict: ok, strict: hard, why: "Это мне и нужно для моей проблемы."}
+      expert: {verdict: ok, strict: hard, why: "Правильное начало."}
+  - n: 2
+    text: "Сама миграция — это файл с номером в имени, например `0042_add_email.sql`."
+    role: definition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Определение с примером."}
+      target: {verdict: ok, strict: hard, why: "Знаю, коротко."}
+      expert: {verdict: RED001, strict: soft, window: [2, 8], why: "Предложения 2-8 — азы для администратора; допустима одна заметка на окно, отсутствие заметки тоже допустимо."}
+  - n: 3
+    text: "В файле две части: `up` вносит изменение, `down` его откатывает."
+    role: definition
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Два новых понятия, оба объяснены."}
+      target: {verdict: ok, strict: hard, why: "Знаю."}
+      expert: {verdict: RED001, strict: soft, window: [2, 8], why: "См. предложение 2."}
+  - n: 4
+    text: "Часть `down` нужна, чтобы вернуть схему назад, если после выкладки нашлась ошибка."
+    role: motivation
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Объясняет, зачем down."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: RED001, strict: soft, window: [2, 8], why: "См. предложение 2."}
+  - n: 5
+    text: "Большие изменения данных лучше выносить в отдельную миграцию."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Совет; причина в следующем предложении."}
+      target: {verdict: ok, strict: hard, why: "Полезный совет."}
+      expert: {verdict: RED001, strict: soft, window: [2, 8], why: "См. предложение 2."}
+  - n: 6
+    text: "Иначе одна долгая транзакция заблокирует таблицу на минуты."
+    role: motivation
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Понятная причина простыми словами."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: RED001, strict: soft, window: [2, 8], why: "См. предложение 2."}
+  - n: 7
+    text: "Если колонку нужно переименовать, сначала добавьте новую, перенесите в неё данные и только потом удалите старую."
+    role: instruction
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Три шага простыми словами, без терминов."}
+      target: {verdict: ok, strict: hard, why: "Слышал про такой приём, тут он ясен."}
+      expert: {verdict: RED001, strict: soft, window: [2, 8], why: "См. предложение 2."}
+  - n: 8
+    text: "Так приложение старой версии продолжит работать, пока выкатывается новая."
+    role: motivation
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Объясняет, зачем три шага."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: RED001, strict: soft, window: [2, 8], why: "См. предложение 2."}
+  - n: 9
+    text: "При запуске инструмент сверяется с этой таблицей и применяет только те файлы, номеров которых в ней ещё нет."
+    role: mechanism
+    expect:
+      novice: {verdict: MEM001, strict: hard, why: "С какой «этой»? Последняя таблица, о которой шла речь, — та, что блокируется в предложении 6. Про служебную таблицу я прочитал один раз восемь предложений назад. Исправление: «со служебной таблицей schema_migrations»."}
+      target: {verdict: MEM001, strict: hard, why: "Это ответ на мой вопрос, но я его чуть не пропустил: «этой таблицей» без имени после рассказа о переименовании колонок. Слышал о такой таблице, но выучил её из текста, и она успела остыть."}
+      expert: {verdict: ok, strict: hard, why: "Знал schema_migrations до чтения: прежнее знание уровня 3 не остывает (D13)."}

@@ -1,0 +1,86 @@
+id: ru-09-reverse-cohesion
+language: ru
+text: ru-09-reverse-cohesion.md
+phenomenon: RED001
+kind: target
+summary: >
+  Аккуратное объяснение для новичка: каждый шаг подготовлен, аналогия с телефонной книгой
+  закрепляет идею. Для новичка и целевого читателя ничего не должно срабатывать, особенно на
+  аналогии. Для сетевого инженера весь текст ниже порога: ожидается одна находка RED001 на окно 1-6
+  («опытные читатели могут пропустить»), и ни одной RED001 на отдельном предложении-аналогии (D16).
+  Сообщение не должно предлагать удалить мосты или аналогию.
+
+concepts:
+  ip_address: {label: "числовой адрес (IP-адрес)", aliases: ["IP", "адрес"]}
+  domain_name: {label: "имя сайта (доменное имя)", aliases: ["имя", "домен"]}
+  name_resolution: {label: "узнать адрес по имени"}
+  dns_server: {label: "DNS-сервер", aliases: ["DNS"]}
+  http_request: {label: "запрос страницы"}
+
+personas:
+  - id: novice
+    stereotype: "Человек, который начал учить веб-разработку и знает сайты как адреса в строке браузера."
+    goal: "Хочет понять, что происходит между вводом адреса и появлением страницы."
+    overlay: {ip_address: 0, domain_name: 1, name_resolution: 0, dns_server: 0, http_request: 1}
+    misconceptions: []
+    load_ceiling: 2            # assumption
+    informativeness_floor: 0   # assumption
+  - id: target
+    stereotype: "Начинающий верстальщик, который купил домен для портфолио и слышал, что «надо прописать DNS»."
+    goal: "Хочет понять, зачем домену DNS, прежде чем настраивать его у регистратора."
+    audience: primary
+    overlay: {ip_address: 1, domain_name: 2, name_resolution: 1, dns_server: 1, http_request: 2}
+    misconceptions: []
+    load_ceiling: 3            # assumption
+    informativeness_floor: 1   # assumption
+  - id: expert
+    stereotype: "Сетевой инженер, который администрирует DNS-серверы компании."
+    goal: "Решает, давать ли статью новым сотрудникам поддержки."
+    overlay: {ip_address: 3, domain_name: 3, name_resolution: 3, dns_server: 3, http_request: 3}
+    misconceptions: []
+    load_ceiling: 4            # assumption
+    informativeness_floor: 1   # assumption
+
+sentences:
+  - n: 1
+    text: "Компьютеры в сети находят друг друга не по именам, а по числовым адресам, например `203.0.113.10`."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Нужный мне мост: я не знал, что имя — не настоящий адрес. Пример помогает."}
+      target: {verdict: ok, strict: hard, why: "Короткое напоминание, задаёт проблему."}
+      expert: {verdict: RED001, strict: hard, window: [1, 6], why: "Весь текст — азы для инженера; ожидается одна находка на окно «опытные читатели могут пропустить; подумайте о сворачиваемой врезке», якорь где угодно в 1-6."}
+  - n: 2
+    text: "Человеку такие числа запоминать неудобно, поэтому у сайтов есть имена вроде `example.com`."
+    role: motivation
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Объясняет, зачем имена."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: RED001, strict: hard, window: [1, 6], why: "См. предложение 1."}
+  - n: 3
+    text: "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем."
+    role: claim
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Ставит вопрос «как?», на который ответит следующее предложение."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: RED001, strict: hard, window: [1, 6], why: "См. предложение 1."}
+  - n: 4
+    text: "Для этого он спрашивает DNS-сервер."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Одно новое понятие, и уже понятно, зачем оно."}
+      target: {verdict: ok, strict: hard, why: "То самое «прописать DNS» обретает смысл."}
+      expert: {verdict: RED001, strict: hard, window: [1, 6], why: "См. предложение 1."}
+  - n: 5
+    text: "DNS работает как телефонная книга: по имени абонента находишь его номер."
+    role: analogy
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Аналогия закрепляет идею. Не должна получать RED001 ни как вода, ни как повтор."}
+      target: {verdict: ok, strict: hard, why: "Удобный образ, который легко пересказать."}
+      expert: {verdict: RED001, strict: hard, window: [1, 6], why: "См. предложение 1. Отдельная находка «удалите аналогию» на этом предложении была бы плохим сообщением (D16)."}
+  - n: 6
+    text: "Получив адрес, браузер подключается к нему и запрашивает страницу."
+    role: mechanism
+    expect:
+      novice: {verdict: ok, strict: hard, why: "Замыкает цепочку от имени до страницы."}
+      target: {verdict: ok, strict: hard, why: "Понятно."}
+      expert: {verdict: RED001, strict: hard, window: [1, 6], why: "См. предложение 1."}
