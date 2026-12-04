@@ -204,7 +204,14 @@ def test_procedure_preserves_steps_and_stated_purpose(lang, actions, reason, hea
     assert [(a["text"], a["line"]) for a in model["instructions"]] == list(
         zip(actions, [1, 3], strict=True)
     )
-    assert model["purpose"] == [{"text": reason, "source": reason, "sentence": "s3", "line": 5}]
+    (purpose,) = model["purpose"]
+    assert (
+        purpose["text"],
+        purpose["source"],
+        purpose["sentence"],
+        purpose["line"],
+        purpose["earlier"],
+    ) == (reason, reason, "s3", 5, "s2")
     out = format_reader_summary([result])
     assert header in out and max(map(len, out.splitlines())) <= 48
     assert all(s in " ".join(out.split()) for s in [*actions, reason])
@@ -231,3 +238,93 @@ def test_descriptive_passage_preserves_explanation_and_open_question():
     assert not model["instructions"] and not model["purpose"]
     assert model["takeaways"][0]["text"] == "Minerals settle in layers."
     assert model["open_questions"][0]["text"] == "Why do bands form?"
+
+
+def test_prefix_gap_repair_and_prior_are_reader_specific():
+    premise = "The latch springs shut."
+    missing = (
+        "The lid therefore stays closed.",
+        {
+            "role": "claim",
+            "claims": ["The lid stays closed."],
+            "prerequisites": [
+                {"concept": "latch", "proposition": premise, "stated_in_text": False}
+            ],
+        },
+    )
+    later = (premise, {"role": "definition", "claims": [premise]})
+    readers = [
+        {
+            "id": cid,
+            "stereotype": "reader",
+            "overlay": {"latch": level},
+            "load_ceiling": 3,
+            "informativeness_floor": 0,
+        }
+        for cid, level in [("target", 0), ("expert", 2)]
+    ]
+
+    def histories(rows):
+        return [
+            o["history"]
+            for o in evaluate(rows, overrides={"personas": readers}).analysis.reader_outcomes
+        ]
+
+    before, known = histories([missing])
+    after, _ = histories([missing, later])
+    assert after[: len(before)] == before
+    (gap,) = [e for e in before if e["kind"] == "gap"]
+    assert gap["start"] == 0 and gap["source"] == missing[0] and gap["prior_level"] == 0
+    assert any(e["kind"] == "connection" and e["prior_level"] == 2 for e in known)
+    (repair,) = [e for e in after if e["kind"] == "repair"]
+    assert repair["earlier"] == gap["sentence"] and repair["line"] == 3
+    supplied, _ = histories([later, missing])
+    assert not any(e["kind"] == "gap" for e in supplied)
+
+
+def test_action_rationale_prefix_and_quoted_transfer():
+    rows = [
+        ("Compare the two maps.", {"role": "instruction", "used": [{"concept": "map"}]}),
+        ("Mark the conflicting route.", {"role": "instruction", "used": [{"concept": "map"}]}),
+        (
+            "This helps avoid a detour.",
+            {"role": "motivation", "claims": ["Comparing the maps helps avoid a detour."]},
+        ),
+        ('"Select the blue marker."', {"role": "instruction"}),
+    ]
+    (prefix,) = evaluate(rows[:2]).analysis.reader_outcomes
+    (full,) = evaluate(rows).analysis.reader_outcomes
+    assert prefix["history"] == full["history"][: len(prefix["history"])]
+    assert not prefix["purpose"] and full["purpose"][0]["earlier"] == "s2"
+    assert [a["text"] for a in full["instructions"]] == [rows[0][0], rows[1][0]]
+
+
+def test_explicit_fenced_prompt_is_read_before_next_prose():
+    from brainlint.backends import ReplayExtractor, ReplayFixture
+    from brainlint.config import load_config
+    from brainlint.linter import lint
+    from brainlint.sources import make_source
+
+    cue = "Ask the reviewer:"
+    content = "List two routes.\nMark the blocked route."
+    text = f"{cue}\n\n~~~\n{content}\n~~~\n"
+    fixture = ReplayFixture.model_validate(
+        {
+            "extractions": [
+                {"text": cue, "extraction": {"role": "instruction"}},
+                {"text": "Save the route.", "extraction": {"role": "instruction"}},
+            ]
+        }
+    )
+
+    def model(source):
+        return lint(
+            make_source("routes.md", source, "markdown"), load_config(), ReplayExtractor(fixture)
+        ).analysis.reader_outcomes[0]
+
+    prefix = model(text)
+    full = model(text + "\nSave the route.")
+    assert full["history"][: len(prefix["history"])] == prefix["history"]
+    (prompt,) = prefix["instructions"]
+    assert text[prompt["start"] : prompt["end"]] == content
+    assert (prompt["line"], prompt["end_line"]) == (4, 5)

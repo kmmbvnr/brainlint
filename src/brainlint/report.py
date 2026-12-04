@@ -184,12 +184,26 @@ def format_reader_summary(results: list[LintResult]) -> str:
             ("prior", "Already familiar", "Уже знакомо"),
             ("reactivated", "Recalled after a gap", "Вернулся к понятию после перерыва"),
             ("addressed", "Beliefs the text addresses", "Какие заблуждения разбирает текст"),
+            ("reader_links", "Simulated gaps and repairs", "Возможные пробелы и пояснения"),
             ("open_questions", "Still open", "Открытые вопросы"),
         ]
         for key, en_title, ru_title in sections:
             groups = {}
             for reader in readers:
-                items = reader[key]
+                if key == "reader_links":
+                    items = []
+                    for event in reader["history"]:
+                        if event["kind"] == "gap":
+                            label = "Не хватает предпосылки" if ru else "Needed premise"
+                        elif event["kind"] == "repair":
+                            label = "Позднее пояснение" if ru else "Later clarification"
+                        else:
+                            continue
+                        items.append(
+                            event | {"text": f"{label}: {event['premise']} — {event['source']}"}
+                        )
+                else:
+                    items = reader[key]
                 visible = []
                 shown_labels = set()
                 for item in items:
