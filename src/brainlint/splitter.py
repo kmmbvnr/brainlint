@@ -26,7 +26,8 @@ _CLOSERS = "\"'”’»)]*_"
 _OPENERS = "\"'“‘«([*_"
 _INITIAL = re.compile(r"(?<!\w)\w\.\Z")
 _PREVIOUS_INITIAL = re.compile(r"(?<!\w)[^\W\d_]\.\s+\Z")
-_BLANK_LINE = re.compile(r"(?:\r\n|\r|\n)(?:[ \t]*(?:\r\n|\r|\n))+")
+_NL = r"(?:\r\n|\r(?!\n)|\n)"  # a lone "\r" only when it is not the start of "\r\n"
+_BLANK_LINE = re.compile(rf"{_NL}(?:[ \t]*{_NL})+")
 _ATX = re.compile(r"[ \t]{0,3}(#{1,6})")
 _LINE_BREAK = re.compile(r"\r\n|\r|\n")
 
