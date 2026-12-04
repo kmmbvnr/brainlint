@@ -32,3 +32,28 @@ def test_definition_answers_requested_information(question, answer, closed):
         ]
     )
     assert (not result.analysis.reader_outcomes[0]["open_questions"]) is closed
+
+
+@pytest.mark.parametrize(
+    ("answer", "closed"),
+    [
+        ("The tray light flashes when the room door opens.", False),
+        ("A yellow light flashes only when the tray is seated.", True),
+    ],
+)
+def test_carrier_of_indicator_is_distinct_from_indicated_condition(answer, closed):
+    question = "How can we tell whether the tray is seated?"
+    result = evaluate(
+        [
+            ("The tray slides into the cabinet.", {"role": "claim"}),
+            ("Its rear stop is concealed.", {"role": "claim"}),
+            ("The cabinet stays shut.", {"role": "claim"}),
+            (
+                question,
+                {"role": "open_question", "questions_opened": [{"id": "s4.q1", "text": question}]},
+            ),
+            (answer, {"role": "claim", "questions_closed": ["s4.q1"]}),
+        ]
+    )
+    assert (not result.analysis.reader_outcomes[0]["open_questions"]) is closed
+    assert [d.line for d in result.diagnostics if d.rule_id == "QUD002"] == ([] if closed else [7])

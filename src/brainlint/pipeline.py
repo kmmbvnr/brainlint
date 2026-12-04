@@ -160,7 +160,8 @@ def _answers_requested_question(question, sentence):
     if not request:
         return True
     answer = sentence.text
-    if not (_OBSERVATION.search(answer) and _CONDITION_LINK.search(answer)):
+    relation = _CONDITION_LINK.search(answer)
+    if not (_OBSERVATION.search(answer) and relation):
         return False
     # Match the requested condition after the question stem. Short anaphoric
     # questions have no explicit condition; the extractor supplies their referent.
@@ -168,7 +169,13 @@ def _answers_requested_question(question, sentence):
     condition = {
         w for w in match_key(question.text[request.end() :]).split() if len(w) > 2 and w not in stop
     }
-    return not condition or bool(condition.intersection(match_key(answer).split()))
+    # The carrier of an indicator may be unrelated to what it indicates.
+    # Compare the condition clause with the request, excluding the carrier.
+    indicated = answer[relation.end() :]
+    if relation.group().lower() in {"when", "if", "когда", "если"}:
+        indicated = indicated.split(",", 1)[0]
+    observed_words = {w.removesuffix("ed") for w in match_key(indicated).split()}
+    return all(w.removesuffix("ed") in observed_words for w in condition)
 
 
 def _answers_why_heading(question, sentence, extraction, vocabulary):
