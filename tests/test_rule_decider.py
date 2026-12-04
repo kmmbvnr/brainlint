@@ -116,10 +116,12 @@ def test_window_alternative_and_strictness():
 
 def test_first_location_requires_the_reported_event_and_its_owner():
     actor = {"concept": "new:monitor", "surface": "The monitor"}
-    goal = "The monitor helps us locate where a relay first overheats."
+    goal = "The monitor helps us locate where a relay in rack two first overheats."
     mechanism = {"concept": "new:record", "surface": "incident log"}
     for result, expected in (
-        ("first overheating relay", False),
+        ("first overheating relay in rack two", False),
+        ("first overheating relay in rack one", True),
+        ("first overheating relay", True),
         ("first overheating fuse", True),
         ("first failing relay", True),
     ):
