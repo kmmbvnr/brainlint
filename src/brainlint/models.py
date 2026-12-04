@@ -217,9 +217,12 @@ class Prerequisite(_Model):
 class TaskMapping(Prerequisite):
     """An unverified operation for a named result, derived after extraction."""
 
+    ambiguous_result: bool = Field(default=False, exclude=True)
+    candidate_claim: str = Field(default="", exclude=True)
+
     def prior_level(self, state: ReaderState) -> Mastery:
         item = state.concepts.get(self.concept)
-        if item and item.operational_at:
+        if self.ambiguous_result or (item and item.operational_at):
             # Example exposure alone does not establish this particular mapping.
             return Mastery.UNKNOWN
         return state.level(self.concept)

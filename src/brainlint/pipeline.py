@@ -102,45 +102,98 @@ def _supported_premise(pre, sentence, extraction, context):
 
 
 def _task_mapping(extraction, sentence, context, vocabulary):
-    """A prior observation can motivate a question without establishing the operation."""
-    if extraction.role != Role.INSTRUCTION or not extraction.prerequisites:
-        return None
-    # Limit this to instructions asking for an output. Knowledge of a tool named
-    # in an arbitrary instruction does not establish how to carry out the task.
-    if not re.match(
-        r"^(?:record|enter|write|fill|calculate|compute|determine|"
-        r"запишите|введите|заполните|вычислите|определите)\b",
-        sentence.text,
-        re.I,
-    ):
-        return None
-    refs = [r for r in extraction.used if r.named and r.span]
-    if len(refs) != 1:
-        return None
-    result = refs[0]
-    if len(extraction.prerequisites) != 1:
+    """Ground the requested output separately from the extractor's proposed formula."""
+    if extraction.role != Role.INSTRUCTION or len(extraction.prerequisites) != 1:
         return None
     pre = extraction.prerequisites[0]
-    if (
-        pre.stated_in_text
-        or not pre.given
-        or not pre.target
-        or pre.concept in extraction.concept_ids()
-        or result.surface.casefold() not in pre.target.casefold()
-        or pre.given.casefold() in sentence.text.casefold()
-    ):
+    if pre.stated_in_text or not pre.target or not pre.given:
         return None
-    label = vocabulary.get(result.concept)
-    if not label or match_key(result.surface) not in {
-        match_key(name) for name in (label.label, *label.aliases)
-    }:
-        return None
-    question = (
-        f"По какому правилу здесь определить «{result.surface}»?"
-        if context.language == "ru"
-        else f"Which rule determines “{result.surface}” for this task?"
+    task = sentence.text.strip()
+    parts = re.split(r"[;:—]", task)
+    introduction, instruction = " ".join(parts[:-1]), parts[-1]
+    match = re.match(
+        r"^(?:record|enter|write|fill|calculate|compute|determine|"
+        r"запишите|введите|заполните|вычислите|определите)\b\s*(.+)",
+        instruction.strip(),
+        re.I,
     )
-    return TaskMapping(**(pre.model_dump() | {"concept": result.concept, "proposition": question}))
+    if not match or pre.target.casefold() not in task.casefold():
+        return None
+    rest = match_key(match[1])
+    result = None
+    # A task quoted as its own evidence cannot prove a formula. Independently
+    # check that its direct object actually names the configured result.
+    if pre.given == pre.target == task:
+        label = vocabulary.get(pre.concept)
+        if not label:
+            return None
+        for name in (label.label, *label.aliases):
+            words = match_key(name).split()
+            if not words:
+                continue
+            forms = [" ".join(words)]
+            # "blue seal catalog mark" can be requested as "catalog mark for blue seal".
+            forms.extend(" ".join([*words[i:], "for", *words[:i]]) for i in range(1, len(words)))
+            if any(rest == form or rest.startswith(form + " ") for form in forms):
+                result = (pre.concept, name)
+                break
+        if result is None and introduction:
+            # Two named choices precede an instruction that only repeats their
+            # shared field and owner. Knowing both conventions cannot select one.
+            requested = set(rest.split())
+            listed = set(match_key(introduction).split())
+            choices = []
+            for concept in vocabulary.values():
+                words = set(match_key(concept.label).split())
+                omitted = words - requested
+                if omitted and omitted <= listed and words & requested:
+                    choices.append((words & requested, omitted, concept.label))
+            if len(choices) == 2:
+                (shared, first, left), (other, second, right) = choices
+                if len(shared) >= 2 and shared == other and first.isdisjoint(second):
+                    question = (
+                        f"Какой результат здесь нужен: «{left}» или «{right}»?"
+                        if context.language == "ru"
+                        else f"Which result is requested here: “{left}” or “{right}”?"
+                    )
+                    return TaskMapping(
+                        **pre.model_dump(exclude={"proposition"}),
+                        proposition=question,
+                        ambiguous_result=True,
+                    )
+    elif _supported_premise(pre, sentence, extraction, context):
+        refs = [r for r in extraction.used if r.named and r.span]
+        if len(refs) == 1 and pre.concept not in extraction.concept_ids():
+            ref = refs[0]
+            label = vocabulary.get(ref.concept)
+            if (
+                label
+                and ref.surface.casefold() in pre.target.casefold()
+                and pre.given.casefold() not in task.casefold()
+                and match_key(ref.surface) in {match_key(n) for n in (label.label, *label.aliases)}
+            ):
+                result = (ref.concept, ref.surface)
+    if not result:
+        return None
+    cid, name = result
+    claim = pre.proposition.strip().rstrip(".").casefold()
+    # An exact claim about a neighboring output is still not a rule for this task.
+    words = set(match_key(claim).split())
+    if not set(match_key(name).split()) <= words or any(
+        concept.id != cid and concept.label and set(match_key(concept.label).split()) <= words
+        for concept in vocabulary.values()
+    ):
+        claim = ""
+    if claim and any(claim == s.text.strip().rstrip(".").casefold() for s in context.read_so_far):
+        return pre.model_copy(update={"concept": cid, "stated_in_text": True})
+    question = (
+        f"По какому правилу здесь определить «{name}»?"
+        if context.language == "ru"
+        else f"Which rule determines “{name}” for this task?"
+    )
+    return TaskMapping(
+        **(pre.model_dump() | {"concept": cid, "proposition": question, "candidate_claim": claim})
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -449,16 +502,18 @@ def run(
             claims=tuple(text_state.claims),
         )
         extraction = _with_spans(extractor.extract(sentence, context), text, sentence.span)
-        supported = [
-            p
-            for p in extraction.prerequisites
-            if _supported_premise(p, sentence, extraction, context)
-        ]
-        if len(supported) != len(extraction.prerequisites):
-            extraction = extraction.model_copy(update={"prerequisites": supported})
         mapping = _task_mapping(extraction, sentence, context, concepts_by_id)
-        if mapping:
-            extraction = extraction.model_copy(update={"prerequisites": [mapping]})
+        supported = (
+            [mapping]
+            if mapping
+            else [
+                p
+                for p in extraction.prerequisites
+                if _supported_premise(p, sentence, extraction, context)
+            ]
+        )
+        if mapping or len(supported) != len(extraction.prerequisites):
+            extraction = extraction.model_copy(update={"prerequisites": supported})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)
         if (

@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
-from brainlint.models import Role
+from brainlint.models import Role, TaskMapping
 
 
 @dataclass
@@ -73,7 +73,11 @@ class ProcedureHistory:
         # Only prior evidence can support a link. Retain the original gap when a
         # later sentence explicitly states its premise.
         for key, gap in list(self.pending.items()):
-            if any(c.strip(" .").casefold() == key for c in extraction.claims):
+            if gap.get("mapping_question"):
+                matched = key == text.strip(" .").casefold()
+            else:
+                matched = any(c.strip(" .").casefold() == key for c in extraction.claims)
+            if matched:
                 event(
                     "repair", earlier=gap["sentence"], premise=gap["premise"], text=gap["premise"]
                 )
@@ -83,8 +87,10 @@ class ProcedureHistory:
             if not premise:
                 continue
             key = premise.strip(" .").casefold()
+            if isinstance(pre, TaskMapping) and pre.candidate_claim:
+                key = pre.candidate_claim
             known = pre.prior_level(state) >= 2
-            earlier = previous_claims.get(key)
+            earlier = None if isinstance(pre, TaskMapping) else previous_claims.get(key)
             if pre.stated_in_text or known or earlier:
                 support = earlier
                 if earlier:
@@ -97,7 +103,7 @@ class ProcedureHistory:
                 connection = event(
                     "connection",
                     premise=premise,
-                    prior_level=int(pre.prior_level(state)),
+                    prior_level=int(state.level(pre.concept)),
                     earlier=earlier.id if earlier else None,
                     stated=pre.stated_in_text,
                     concept=pre.concept,
@@ -117,11 +123,13 @@ class ProcedureHistory:
                 gap = event(
                     "gap",
                     premise=premise,
-                    prior_level=int(pre.prior_level(state)),
+                    prior_level=int(state.level(pre.concept)),
                     earlier=prior.last_seen if prior else None,
                     text=premise,
                     given=list(extraction.claims),
                 )
+                if isinstance(pre, TaskMapping):
+                    gap["mapping_question"] = True
                 self.pending[key] = gap
 
         self.cue = None
