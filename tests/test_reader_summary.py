@@ -130,3 +130,49 @@ def test_empty_and_long_output(monkeypatch, width):
     assert "27 more" in report and "…" in report
     assert all(len(line) <= width for line in report.splitlines())
     assert len(result.analysis.reader_outcomes[0]["learned"]) == 30
+
+
+@pytest.mark.parametrize(
+    ("lang", "name", "pronoun", "sentence", "heading"),
+    [
+        (
+            "en",
+            "back pressure",
+            "It",
+            "It uses back pressure to slow the producer.",
+            "Modeled learning",
+        ),
+        (
+            "ru",
+            "обратное давление",
+            "Она",
+            "Она применяет обратное давление для регулирования потока.",
+            "Что читатель мог усвоить",
+        ),
+    ],
+)
+def test_learning_lists_labels_and_keeps_teaching_context(lang, name, pronoun, sentence, heading):
+    result = evaluate(
+        [
+            (
+                sentence,
+                {
+                    "role": "mechanism",
+                    "introduced": [
+                        {"concept": "pressure", "surface": name},
+                        {"concept": "subject", "surface": pronoun},
+                    ],
+                    "claims": [sentence],
+                },
+            )
+        ],
+        overrides={"lang": lang},
+    )
+    (model,) = result.analysis.reader_outcomes
+    report = format_reader_summary([result])
+    learning = report.split(heading)[1]
+    assert report.count(sentence) == 1
+    assert name in learning and pronoun not in learning
+    assert ("line 1" if lang == "en" else "стр. 1") in learning
+    assert all(item["source"] == item["explanation"] == sentence for item in model["learned"])
+    assert len(model["learned"]) == 2
