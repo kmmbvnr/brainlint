@@ -212,6 +212,7 @@ class Prerequisite(_Model):
 
 
 class Question(_Model):
+    bibliography_span: Span | None = None
     id: str = Field(min_length=1)
     text: str
 
@@ -269,6 +270,7 @@ class Relation(_Model):
 
 
 class OpenQuestion(_Model):
+    bibliography_span: Span | None = None
     id: str
     text: str
     opened_at: str
