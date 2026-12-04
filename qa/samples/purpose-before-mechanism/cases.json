@@ -1,0 +1,545 @@
+{
+  "source": "Original fictional English/Russian QA material for #186, CC0-1.0. Supplied extractions.",
+  "cases": {
+    "en-absent": {
+      "text": "# Stacks\n\nThere is a page checker on the desk.\n\nThe page checker compares the printed page numbers with a list of consecutive numbers.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "There is a page checker on the desk.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "page checker"
+                }
+              ],
+              "claims": [
+                "There is a page checker on the desk."
+              ]
+            }
+          },
+          {
+            "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "consecutive numbers"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "page numbers"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "printed page numbers"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": true
+    },
+    "en-served": {
+      "text": "# Stacks\n\nThe page checker helps you find a missing page in a stack.\n\nThe page checker compares the printed page numbers with a list of consecutive numbers.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "The page checker helps you find a missing page in a stack.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "a missing page"
+                },
+                {
+                  "concept": "new:stack",
+                  "surface": "a stack"
+                }
+              ],
+              "claims": [
+                "The page checker helps you find a missing page in a stack."
+              ]
+            }
+          },
+          {
+            "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "consecutive numbers"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "page numbers"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "printed page numbers"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "quiet",
+      "frozen": true
+    },
+    "en-shared-numbers": {
+      "text": "# Stacks\n\nThe page checker helps you choose the ink color for the printed page numbers.\n\nThe page checker compares the printed page numbers with a list of consecutive numbers.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "The page checker helps you choose the ink color for the printed page numbers.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "printed page numbers"
+                }
+              ],
+              "claims": [
+                "The page checker helps you choose the ink color for the printed page numbers."
+              ]
+            }
+          },
+          {
+            "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "consecutive numbers"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "page numbers"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "printed page numbers"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": false
+    },
+    "en-unrelated": {
+      "text": "# Stacks\n\nThe page checker helps you choose a storage box for a stack.\n\nThe page checker compares the printed page numbers with a list of consecutive numbers.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "The page checker helps you choose a storage box for a stack.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:stack",
+                  "surface": "a stack"
+                }
+              ],
+              "claims": [
+                "The page checker helps you choose a storage box for a stack."
+              ]
+            }
+          },
+          {
+            "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "consecutive numbers"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "page numbers"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "printed page numbers"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": true
+    },
+    "ru-absent": {
+      "text": "# Сверка листов\n\nНа столе стоит сверщик листов.\n\nСверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "На столе стоит сверщик листов.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "сверщик листов"
+                }
+              ],
+              "claims": [
+                "На столе стоит сверщик листов."
+              ]
+            }
+          },
+          {
+            "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "последовательностью чисел"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "номера страниц"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "напечатанные номера страниц"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": true
+    },
+    "ru-served": {
+      "text": "# Сверка листов\n\nСверщик листов помогает найти пропущенный лист в пачке.\n\nСверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Сверщик листов помогает найти пропущенный лист в пачке.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "пропущенный лист"
+                },
+                {
+                  "concept": "new:stack",
+                  "surface": "пачке"
+                }
+              ],
+              "claims": [
+                "Сверщик листов помогает найти пропущенный лист в пачке."
+              ]
+            }
+          },
+          {
+            "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "последовательностью чисел"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "номера страниц"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "напечатанные номера страниц"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "quiet",
+      "frozen": true
+    },
+    "ru-shared-numbers": {
+      "text": "# Сверка листов\n\nСверщик листов помогает выбрать цвет для напечатанных номеров страниц.\n\nСверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Сверщик листов помогает выбрать цвет для напечатанных номеров страниц.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "напечатанных номеров страниц"
+                }
+              ],
+              "claims": [
+                "Сверщик листов помогает выбрать цвет для напечатанных номеров страниц."
+              ]
+            }
+          },
+          {
+            "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "последовательностью чисел"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "номера страниц"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "напечатанные номера страниц"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": false
+    },
+    "ru-unrelated": {
+      "text": "# Сверка листов\n\nСверщик листов помогает выбрать коробку для хранения пачки.\n\nСверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Сверщик листов помогает выбрать коробку для хранения пачки.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:stack",
+                  "surface": "пачки"
+                }
+              ],
+              "claims": [
+                "Сверщик листов помогает выбрать коробку для хранения пачки."
+              ]
+            }
+          },
+          {
+            "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "последовательностью чисел"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "номера страниц"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "напечатанные номера страниц"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": true
+    },
+    "en-signature": {
+      "text": "# Stacks\n\nThe page checker helps you find a missing signature on a page.\n\nThe page checker compares the printed page numbers with a list of consecutive numbers.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "The page checker helps you find a missing signature on a page.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "a page"
+                }
+              ],
+              "claims": [
+                "The page checker helps you find a missing signature on a page."
+              ]
+            }
+          },
+          {
+            "text": "The page checker compares the printed page numbers with a list of consecutive numbers.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "consecutive numbers"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "The page checker"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "page numbers"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "printed page numbers"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": false
+    },
+    "ru-signature": {
+      "text": "# Сверка листов\n\nСверщик листов помогает найти пропущенную подпись на странице.\n\nСверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.\n",
+      "fixture": {
+        "extractions": [
+          {
+            "text": "Сверщик листов помогает найти пропущенную подпись на странице.",
+            "extraction": {
+              "role": "claim",
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "странице"
+                }
+              ],
+              "claims": [
+                "Сверщик листов помогает найти пропущенную подпись на странице."
+              ]
+            }
+          },
+          {
+            "text": "Сверщик листов сравнивает напечатанные номера страниц с последовательностью чисел.",
+            "extraction": {
+              "role": "mechanism",
+              "introduced": [
+                {
+                  "concept": "new:sequence",
+                  "surface": "последовательностью чисел"
+                }
+              ],
+              "used": [
+                {
+                  "concept": "new:tool",
+                  "surface": "Сверщик листов"
+                },
+                {
+                  "concept": "new:page",
+                  "surface": "номера страниц"
+                },
+                {
+                  "concept": "new:numbers",
+                  "surface": "напечатанные номера страниц"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "QUD001 at 5:1",
+      "frozen": false
+    }
+  }
+}
