@@ -1,0 +1,130 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "На карточке кружки указаны масса кружки с водой и масса пустой кружки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "span": null,
+            "surface": "масса с водой"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "span": null,
+            "surface": "масса пустой кружки"
+          }
+        ]
+      },
+      "text": "На карточке кружки указаны масса с водой и масса пустой кружки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Поля «налив» и «запас» пусты."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "claim",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "span": null,
+            "surface": "«налив»"
+          },
+          {
+            "concept": "reserve_field",
+            "named": false,
+            "span": null,
+            "surface": "«запас»"
+          }
+        ]
+      },
+      "text": "Поля «налив» и «запас» пусты."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Масса кружки с водой составляет девятьсот граммов.",
+          "Масса кружки без воды составляет триста граммов.",
+          "Для поля «налив» из девятисот вычитают триста.",
+          "В поле «налив» записывают шестьсот."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:mass_difference_gives_water_mass",
+            "given": "у кружки с водой масса девятьсот граммов, без воды — триста",
+            "proposition": "Разность массы кружки с водой и массы пустой кружки равна массе воды в кружке.",
+            "stated_in_text": false,
+            "target": "для поля «налив» из девятисот вычитают триста и записывают шестьсот"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "span": null,
+            "surface": "поля «налив»"
+          }
+        ]
+      },
+      "text": "Например, у кружки с водой масса девятьсот граммов, без воды — триста, поэтому для поля «налив» из девятисот вычитают триста и записывают шестьсот."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Для кружки массой семьсот граммов с водой и двести граммов без воды нужно заполнить поле «налив»."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:mass_difference_gives_water_mass",
+            "given": "для поля «налив» из девятисот вычитают триста и записывают шестьсот",
+            "proposition": "Чтобы заполнить поле «налив», нужно вычесть массу кружки без воды из массы кружки с водой.",
+            "stated_in_text": true,
+            "target": "заполните поле"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "fill_field",
+            "named": false,
+            "span": null,
+            "surface": "поле"
+          },
+          {
+            "concept": "new:mass_difference_gives_water_mass",
+            "named": false,
+            "span": null,
+            "surface": "с водой и двести без воды"
+          }
+        ]
+      },
+      "text": "Для кружки массой семьсот граммов с водой и двести без воды заполните поле."
+    }
+  ],
+  "source": "B18"
+}

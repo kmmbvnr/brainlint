@@ -1,0 +1,102 @@
+{
+  "extractions": [
+    {
+      "extraction": {
+        "claims": [
+          "Осмотрите номера на обоих концах полки."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "shelf_span",
+            "named": false,
+            "span": null,
+            "surface": "полки"
+          }
+        ]
+      },
+      "text": "Осмотрите номера на обоих концах полки."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "У полки номера четыре и десять.",
+          "Хранитель вычитает четыре из десяти.",
+          "Размах номеров равен шести."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "index_code",
+            "given": "Осмотрите номера на обоих концах полки.",
+            "proposition": "Номера на концах полки показывают её код полки.",
+            "stated_in_text": false,
+            "target": "у полки с номерами четыре и десять"
+          },
+          {
+            "concept": "shelf_span",
+            "given": "у полки с номерами четыре и десять хранитель вычитает четыре из десяти",
+            "proposition": "Размах номеров вычисляют, вычитая меньший номер из большего.",
+            "stated_in_text": false,
+            "target": "хранитель вычитает четыре из десяти и отмечает размах шесть"
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "example",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": false,
+            "span": null,
+            "surface": "номерами"
+          },
+          {
+            "concept": "shelf_span",
+            "named": false,
+            "span": null,
+            "surface": "размах"
+          }
+        ]
+      },
+      "text": "Например, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть."
+    },
+    {
+      "extraction": {
+        "claims": [
+          "Нужно записать в каталог код полки с номерами шесть и четырнадцать."
+        ],
+        "introduced": [],
+        "misconceptions": [],
+        "prerequisites": [
+          {
+            "concept": "new:shelf_number_difference",
+            "given": "Хранитель вычитает четыре из десяти и отмечает размах шесть.",
+            "proposition": "Чтобы записать код полки с номерами шесть и четырнадцать, нужно определить разницу между этими номерами.",
+            "stated_in_text": false,
+            "target": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+          }
+        ],
+        "questions_closed": [],
+        "questions_opened": [],
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "index_code",
+            "named": true,
+            "span": null,
+            "surface": "код полки"
+          }
+        ]
+      },
+      "text": "Запишите в каталог код полки с номерами шесть и четырнадцать."
+    }
+  ],
+  "source": "P01"
+}
