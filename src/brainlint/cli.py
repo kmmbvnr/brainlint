@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from brainlint import __version__
 from brainlint.backends import (
@@ -17,6 +18,7 @@ from brainlint.backends import (
     save_recording,
 )
 from brainlint.config import BACKENDS, ConfigError, load_config
+from brainlint.init import CONFIG_NAME, initialize
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
 from brainlint.report import format_explain, format_json, format_text
@@ -33,11 +35,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"brainlint {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("init", help="set up a reader interactively in ./brainlint.yaml")
     check = sub.add_parser("check", help="lint .txt/.md files, directories, or stdin (-)")
     check.add_argument("paths", nargs="+", metavar="PATH")
     check.add_argument("--format", choices=("text", "json"), default="text")
     check.add_argument(
-        "--config", metavar="FILE", help="YAML file merged over the defaults (personas, llm)"
+        "--config",
+        metavar="FILE",
+        help="settings file (default: ./brainlint.yaml if present, otherwise the built-in reader)",
     )
     check.add_argument(
         "--lang", choices=available_languages(), help="language of the texts (default: en)"
@@ -75,8 +80,11 @@ def _error(message: str) -> None:
 
 def run_check(args: argparse.Namespace) -> int:
     try:
+        path = args.config
+        if path is None and Path(CONFIG_NAME).exists():
+            path = CONFIG_NAME
         config = load_config(
-            args.config,
+            path,
             known_rules=set(REGISTRY),
             overrides={
                 "lang": args.lang,
@@ -136,6 +144,16 @@ def main(argv: list[str] | None = None) -> int:
         args = parser.parse_args(argv)
     except SystemExit as exc:  # argparse exits 2 on usage errors, 0 on --help/--version
         return int(exc.code or 0)
+    if args.command == "init":
+        try:
+            initialize()
+        except (ConfigError, OSError) as exc:
+            _error(str(exc))
+            return EXIT_ERROR
+        except (EOFError, KeyboardInterrupt):
+            _error("setup cancelled / настройка отменена")
+            return EXIT_ERROR
+        return EXIT_CLEAN
     if args.command == "check":
         return run_check(args)
     parser.error(f"unknown command {args.command}")  # pragma: no cover

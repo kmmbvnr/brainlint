@@ -11,7 +11,13 @@ concepts: {}
 
 # Reader personas (see README). Exactly one is `audience: primary`; by default the persona
 # with id `target` (D17). Its findings are warnings; the others' are info.
-personas: []
+personas:
+  - id: target
+    audience: primary
+    stereotype: General reader
+    goal: Understand the main ideas of the article.
+    load_ceiling: 3
+    informativeness_floor: 0
 
 # ACT-R defaults from docs/research/parameters.yaml (D22).
 memory:

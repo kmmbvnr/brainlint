@@ -43,11 +43,12 @@ def test_defaults() -> None:
     config = load_config()
     assert config.lang == "en"
     assert config.backend == "openai"
-    assert config.personas is None
+    assert config.require_personas().ids == ["target"]
+    assert config.require_personas().primary.overlay == {}
     assert config.llm["api_key_env"] == "OPENAI_API_KEY"
     assert {r for r in RULE_IDS if not config.rule(r).enabled} == {"RED002"}
     with pytest.raises(ConfigError, match="no personas configured"):
-        config.require_personas()
+        load_config(overrides={"personas": []}).require_personas()
 
 
 def test_file_then_overrides(tmp_path) -> None:
