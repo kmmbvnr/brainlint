@@ -16,6 +16,10 @@ ADVICE = {
         "Add a short prerequisite or worked example for {readers}.",
         "Добавьте пояснение или короткий пример для читателей {readers}.",
     ),
+    "familiar_window": (
+        "Offer {readers} a skip link or make this passage a collapsible note.",
+        "Предложите читателям {readers} пропустить отрывок или свернуть его в справку.",
+    ),
     "expert_redundancy": (
         "Keep the explanation for {primary}. Give {readers} a skip link or a collapsible note.",
         "Сохраните объяснение для {primary}. Предложите читателям {readers} сворачиваемую справку.",
@@ -61,7 +65,7 @@ ADVICE = {
 }
 
 
-def advice(rules, step, personas, lang):
+def advice(rules, step, personas, lang, window_readers):
     affected = [p for p, codes in rules.items() if codes]
     codes = {code for p in affected for code in rules[p]}
     primary = personas.primary
@@ -92,6 +96,18 @@ def advice(rules, step, personas, lang):
         template = russian if lang == "ru" else english
         return template.format(readers=", ".join(ids), primary=primary.id)
 
+    if window_readers:
+        window_action = "familiar_window" if primary.id in window_readers else "expert_redundancy"
+        actions = [render(window_action, [p for p in affected if p in window_readers])]
+        for code in sorted(codes):
+            ids = [
+                p
+                for p in affected
+                if code in rules[p] and not (code == "RED001" and p in window_readers)
+            ]
+            if ids and code in ADVICE:
+                actions.append(f"{code}: {render(code, ids)}")
+        return " ".join(actions)
     if pattern:
         return render(pattern, affected)
     return " ".join(
