@@ -1,0 +1,372 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "qa/samples/returns-desk/edited.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Take one envelope from the returns bin.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "envelope",
+            "named": true
+          },
+          {
+            "concept": "new:returns_bin",
+            "surface": "returns bin",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Take one envelope from the returns bin."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "envelope",
+            "named": true
+          },
+          {
+            "concept": "new:returns_bin",
+            "surface": "returns bin",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Take one envelope from the returns bin."
+        ]
+      }
+    },
+    {
+      "text": "Look at the stripe on the front.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "the front",
+            "named": false
+          },
+          {
+            "concept": "new:stripe",
+            "surface": "the stripe",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:envelope",
+            "target": "Look at the stripe on the front.",
+            "given": "The sentence refers to the front of the envelope.",
+            "proposition": "An envelope has a front side.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Look at the stripe on the front of the envelope."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "the front",
+            "named": false
+          },
+          {
+            "concept": "new:stripe",
+            "surface": "the stripe",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:envelope",
+            "proposition": "An envelope has a front side.",
+            "stated_in_text": false,
+            "target": "Look at the stripe on the front.",
+            "given": "The sentence refers to the front of the envelope."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Look at the stripe on the front of the envelope."
+        ]
+      }
+    },
+    {
+      "text": "The stripe on the envelope is green.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:stripe",
+            "surface": "The stripe",
+            "named": true
+          },
+          {
+            "concept": "new:envelope",
+            "surface": "the envelope",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The stripe on the envelope is green."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:stripe",
+            "surface": "The stripe",
+            "named": true
+          },
+          {
+            "concept": "new:envelope",
+            "surface": "the envelope",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The stripe on the envelope is green."
+        ]
+      }
+    },
+    {
+      "text": "At this desk, green envelopes go in the lower tray.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "envelopes",
+            "named": true
+          },
+          {
+            "concept": "new:stripe",
+            "surface": "green",
+            "named": false
+          },
+          {
+            "concept": "new:lower_tray",
+            "surface": "lower tray",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:stripe",
+            "target": "green envelopes go in the lower tray",
+            "given": "The stripe on the envelope is green.",
+            "proposition": "The envelope's stripe is green, so the envelope is classified as green.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "At this desk, green envelopes go in the lower tray."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "envelopes",
+            "named": true
+          },
+          {
+            "concept": "new:stripe",
+            "surface": "green",
+            "named": false
+          },
+          {
+            "concept": "new:lower_tray",
+            "surface": "lower tray",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:stripe",
+            "proposition": "The envelope's stripe is green, so the envelope is classified as green.",
+            "stated_in_text": false,
+            "target": "green envelopes go in the lower tray",
+            "given": "The stripe on the envelope is green."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "At this desk, green envelopes go in the lower tray."
+        ]
+      }
+    },
+    {
+      "text": "Therefore, put this envelope in the lower tray.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "this envelope",
+            "named": true
+          },
+          {
+            "concept": "new:lower_tray",
+            "surface": "the lower tray",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:stripe",
+            "target": "",
+            "given": "",
+            "proposition": "The envelope's stripe is green.",
+            "stated_in_text": true
+          },
+          {
+            "concept": "new:lower_tray",
+            "target": "",
+            "given": "",
+            "proposition": "Green envelopes go in the lower tray at this desk.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Put this envelope in the lower tray."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "this envelope",
+            "named": false
+          },
+          {
+            "concept": "new:lower_tray",
+            "surface": "the lower tray",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:stripe",
+            "proposition": "The envelope's stripe is green.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:lower_tray",
+            "proposition": "Green envelopes go in the lower tray at this desk.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Put this envelope in the lower tray."
+        ]
+      }
+    },
+    {
+      "text": "Leave the address facing up.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "the address",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Leave the address of the envelope facing up."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:envelope",
+            "surface": "the address",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Leave the address of the envelope facing up."
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}
