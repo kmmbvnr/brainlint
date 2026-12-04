@@ -53,7 +53,7 @@ def main(argv: list[str]) -> int:
     for case in cases:
         usage = record(case)
         total += usage["estimated_cost_usd"] or 0
-        print(case.stem, json.dumps({k: usage[k] for k in ("calls", "cache_hits")}), flush=True)
+        print(case.stem, json.dumps(usage), flush=True)
     print(f"estimated cost: ${total:.4f}")
     return 0
 

@@ -1,0 +1,141 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "tests/golden/ru-11-known-copy.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v2",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "На экране появится карточка последней копии.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копии",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Как вернуть файл?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "На экране появится карточка последней резервной копии."
+        ]
+      },
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "копии",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Как вернуть файл?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "На экране появится карточка последней резервной копии."
+        ]
+      }
+    },
+    {
+      "text": "Проверьте дату в верхней строке.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Проверьте дату в верхней строке."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Проверьте дату в верхней строке."
+        ]
+      }
+    },
+    {
+      "text": "Откройте эту карточку.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "эту карточку",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "На экране есть карточка последней резервной копии.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте карточку последней резервной копии."
+        ]
+      },
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "backup",
+            "surface": "эту карточку",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "backup",
+            "proposition": "На экране есть карточка последней резервной копии.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте карточку последней резервной копии."
+        ]
+      }
+    }
+  ],
+  "signals": []
+}
