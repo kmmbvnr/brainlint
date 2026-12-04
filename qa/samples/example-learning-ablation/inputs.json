@@ -1,0 +1,170 @@
+{
+  "P01": {
+    "lang": "ru",
+    "text": "Осмотрите номера на обоих концах полки.\n\nНапример, у полки с номерами четыре и десять хранитель вычитает четыре из десяти и отмечает размах шесть.\n\nЗапишите в каталог код полки с номерами шесть и четырнадцать.",
+    "goal": "Составить местный код полки по номерам на двух концах.",
+    "concepts": {
+      "index_code": "код полки",
+      "shelf_span": "размах номеров"
+    },
+    "priors": {
+      "novice": "Умеет считать, но впервые видит местное правило кодирования.",
+      "knowledgeable": "Знает, что местный код полки равен полусумме крайних номеров."
+    },
+    "task_line": 5
+  },
+  "P02": {
+    "lang": "en",
+    "text": "Lay the numbered reeds on the bench.\n\nFor example, the woven label names the reed threading order in green ink.\n\nPut all six reeds in the tray marked for today.",
+    "goal": "Put all six reeds in the tray marked for today.",
+    "concepts": {
+      "loom_order": "reed threading order",
+      "reed_count": "reed count"
+    },
+    "priors": {
+      "novice": "Knows how to identify numbered reeds; has never used the sampler order.",
+      "knowledgeable": "Already threads the sampler by taking the lowest unused reed, then the highest, repeatedly."
+    },
+    "task_line": 5
+  },
+  "P03": {
+    "lang": "en",
+    "text": "Lay the numbered reeds on the bench.\n\nFor example, the woven label names the reed threading order in green ink.\n\nThread reeds one through six in the sampler order.",
+    "goal": "Thread the numbered reeds in the local sampler order.",
+    "concepts": {
+      "loom_order": "reed threading order",
+      "reed_count": "reed count"
+    },
+    "priors": {
+      "novice": "Knows how to identify numbered reeds; has never used the sampler order.",
+      "knowledgeable": "Already threads the sampler by taking the lowest unused reed, then the highest, repeatedly."
+    },
+    "task_line": 5
+  },
+  "P04": {
+    "lang": "ru",
+    "text": "Осмотрите номера на обоих концах полки.\n\nНапример, для полки с номерами четыре и десять хранитель складывает оба номера и делит сумму пополам, поэтому в каталог попадает код семь.\n\nЗапишите в каталог код полки с номерами шесть и четырнадцать.",
+    "goal": "Составить местный код полки по номерам на двух концах.",
+    "concepts": {
+      "index_code": "код полки",
+      "shelf_span": "размах номеров"
+    },
+    "priors": {
+      "novice": "Умеет считать, но впервые видит местное правило кодирования.",
+      "knowledgeable": "Знает, что местный код полки равен полусумме крайних номеров."
+    },
+    "task_line": 5
+  },
+  "P05": {
+    "lang": "ru",
+    "text": "Осмотрите номера на обоих концах полки.\n\nЗапишите в каталог код полки с номерами шесть и четырнадцать.\n\nЧтобы получить код полки, сложите её крайние номера и разделите сумму на два.",
+    "goal": "Составить местный код полки по номерам на двух концах.",
+    "concepts": {
+      "index_code": "код полки",
+      "shelf_span": "размах номеров"
+    },
+    "priors": {
+      "novice": "Умеет считать, но впервые видит местное правило кодирования.",
+      "knowledgeable": "Знает, что местный код полки равен полусумме крайних номеров."
+    },
+    "task_line": 3
+  },
+  "P06": {
+    "lang": "en",
+    "text": "Lay the numbered reeds on the bench.\n\nThread reeds one through six in the sampler order.",
+    "goal": "Thread the numbered reeds in the local sampler order.",
+    "concepts": {
+      "loom_order": "reed threading order",
+      "reed_count": "reed count"
+    },
+    "priors": {
+      "novice": "Knows how to identify numbered reeds; has never used the sampler order.",
+      "knowledgeable": "Already threads the sampler by taking the lowest unused reed, then the highest, repeatedly."
+    },
+    "task_line": 3
+  },
+  "P07": {
+    "lang": "ru",
+    "text": "Осмотрите номера на обоих концах полки.\n\nНапример, в старом каталоге код полки напечатан зелёным цветом.\n\nПерепишите оба крайних номера полки в две пустые клетки.",
+    "goal": "Перепишите оба крайних номера полки в две пустые клетки.",
+    "concepts": {
+      "index_code": "код полки",
+      "shelf_span": "размах номеров"
+    },
+    "priors": {
+      "novice": "Умеет считать, но впервые видит местное правило кодирования.",
+      "knowledgeable": "Знает, что местный код полки равен полусумме крайних номеров."
+    },
+    "task_line": 5
+  },
+  "P08": {
+    "lang": "en",
+    "text": "Lay the numbered reeds on the bench.\n\nFor example, with reeds one through four the weaver takes the lowest remaining number, then the highest, alternating ends to thread one, four, two, three.\n\nThread reeds one through six in the sampler order.",
+    "goal": "Thread the numbered reeds in the local sampler order.",
+    "concepts": {
+      "loom_order": "reed threading order",
+      "reed_count": "reed count"
+    },
+    "priors": {
+      "novice": "Knows how to identify numbered reeds; has never used the sampler order.",
+      "knowledgeable": "Already threads the sampler by taking the lowest unused reed, then the highest, repeatedly."
+    },
+    "task_line": 5
+  },
+  "P09": {
+    "lang": "ru",
+    "text": "Осмотрите номера на обоих концах полки.\n\nЗапишите в каталог код полки с номерами шесть и четырнадцать.",
+    "goal": "Составить местный код полки по номерам на двух концах.",
+    "concepts": {
+      "index_code": "код полки",
+      "shelf_span": "размах номеров"
+    },
+    "priors": {
+      "novice": "Умеет считать, но впервые видит местное правило кодирования.",
+      "knowledgeable": "Знает, что местный код полки равен полусумме крайних номеров."
+    },
+    "task_line": 3
+  },
+  "P10": {
+    "lang": "en",
+    "text": "Lay the numbered reeds on the bench.\n\nFor example, a weaver counting reeds in two bundles of three adds the bundle sizes and writes six on the tag.\n\nThread reeds one through six in the sampler order.",
+    "goal": "Thread the numbered reeds in the local sampler order.",
+    "concepts": {
+      "loom_order": "reed threading order",
+      "reed_count": "reed count"
+    },
+    "priors": {
+      "novice": "Knows how to identify numbered reeds; has never used the sampler order.",
+      "knowledgeable": "Already threads the sampler by taking the lowest unused reed, then the highest, repeatedly."
+    },
+    "task_line": 5
+  },
+  "P11": {
+    "lang": "en",
+    "text": "Lay the numbered reeds on the bench.\n\nThread reeds one through six in the sampler order.\n\nFor the sampler, alternate the lowest unused number with the highest unused number until no reeds remain.",
+    "goal": "Thread the numbered reeds in the local sampler order.",
+    "concepts": {
+      "loom_order": "reed threading order",
+      "reed_count": "reed count"
+    },
+    "priors": {
+      "novice": "Knows how to identify numbered reeds; has never used the sampler order.",
+      "knowledgeable": "Already threads the sampler by taking the lowest unused reed, then the highest, repeatedly."
+    },
+    "task_line": 3
+  },
+  "P12": {
+    "lang": "ru",
+    "text": "Осмотрите номера на обоих концах полки.\n\nНапример, в старом каталоге код полки напечатан зелёным цветом.\n\nЗапишите в каталог код полки с номерами шесть и четырнадцать.",
+    "goal": "Составить местный код полки по номерам на двух концах.",
+    "concepts": {
+      "index_code": "код полки",
+      "shelf_span": "размах номеров"
+    },
+    "priors": {
+      "novice": "Умеет считать, но впервые видит местное правило кодирования.",
+      "knowledgeable": "Знает, что местный код полки равен полусумме крайних номеров."
+    },
+    "task_line": 5
+  }
+}
