@@ -1,0 +1,29 @@
+document: airlint-reviewer-en-luna.md
+persona: airlint-reviewer-en-luna
+persona_changes: []
+keep: Keep the book-keeping about shared offsets for expanded numbers. A change in pronunciation can otherwise look
+  like a position bug.
+marks:
+- line: 64
+  quote: '`lang/en/` handles US English segmentation, CMUdict pronunciations, syntax, rule-based editorial checks,
+    and optional Kokoro predictions.'
+  rule: LOD001
+  question: Which part decides how a word sounds and which part predicts how long it takes?
+- line: 68
+  quote: It represents text as paragraphs and sentences containing tokens and pauses; tokens contain syllables and
+    phonemes.
+  rule: LOD003
+  question: What is a phoneme and which one would I look for in a junction test?
+- line: 95
+  quote: A word junction may create a dense consonant sequence, repeated onset, or difficult stress pattern.
+  rule: LOD003
+  question: What does “repeated onset” mean in an actual pair of words?
+- line: 166
+  quote: The `docs/marketing/` directory contains draft outreach and promotional materials; it is not part of the
+    implementation or evaluation pipeline.
+  rule: RED002
+  question: Why read about promotional material while evaluating a rule?
+- line: 193
+  quote: Are abstention cases handled appropriately?
+  rule: LOD003
+  question: What counts as an abstention case for the rule I am reviewing?

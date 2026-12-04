@@ -1,0 +1,89 @@
+id: ru-11-known-copy
+language: ru
+text: ru-11-known-copy.md
+phenomenon: REF001
+kind: control
+summary: Между введением карточки и ссылкой одно предложение; карточка названа двумя предложениями ранее.
+concepts:
+  backup:
+    label: резервная копия
+  restore:
+    label: восстановление
+personas:
+- id: novice
+  stereotype: Впервые открывает панель копирования, умеет работать с файлами.
+  goal: Вернуть потерянный файл.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Пользуется панелью ежедневно, восстанавливал файлы по дате.
+  goal: Восстановить файл и проверить результат.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Администратор резервного копирования, обучает службу поддержки.
+  goal: Подготовить инструкцию по восстановлению и обслуживанию панели.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: На экране появится карточка последней копии.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: У карточки есть однозначное описание.
+    target:
+      verdict: ok
+      strict: hard
+      why: У карточки есть однозначное описание.
+    expert:
+      verdict: ok
+      strict: hard
+      why: У карточки есть однозначное описание.
+- n: 2
+  text: Проверьте дату в верхней строке.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Дата помогает выбрать версию.
+    target:
+      verdict: ok
+      strict: hard
+      why: Дата помогает выбрать версию.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Дата помогает выбрать версию.
+- n: 3
+  text: Откройте эту карточку.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Речь о единственной карточке из первого предложения.
+    target:
+      verdict: ok
+      strict: hard
+      why: Речь о единственной карточке из первого предложения.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Речь о единственной карточке из первого предложения.

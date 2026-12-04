@@ -1,0 +1,11 @@
+document: brainlint-reviewer-ru-astra.md
+persona: brainlint-reviewer-ru-astra
+persona_changes: []
+keep: Keep the fixture walk-through and the explanation that one extraction feeds every reader. Both directly address
+  how to review the pipeline.
+marks:
+- line: 21
+  quote: 'Например, `4/2! LOD003` читается так: в шаге четыре понятия, которые читатель знает на уровне 0–1, при
+    его лимите два; для шага также отмечен `LOD003`.'
+  rule: LOD003
+  question: What do levels zero and one mean when interpreting this load measurement?

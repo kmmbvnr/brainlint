@@ -1,0 +1,89 @@
+id: en-12-panel-colour
+language: en
+text: en-12-panel-colour.md
+phenomenon: RED002
+kind: target
+summary: Brand styling serves the administrator maintaining the panel, but interrupts both readers performing recovery.
+concepts:
+  backup:
+    label: backup
+  restore:
+    label: restore
+personas:
+- id: novice
+  stereotype: First-time user of the backup panel who can navigate files.
+  goal: Recover my lost file.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Daily user of the panel who has restored files from a dated copy.
+  goal: Recover a file and verify the restored copy.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Backup administrator who also trains support staff.
+  goal: Write support instructions for recovery and maintaining this panel.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Pick the date before the file disappeared.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The date identifies a usable copy.
+    target:
+      verdict: ok
+      strict: hard
+      why: The date identifies a usable copy.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The date identifies a usable copy.
+- n: 2
+  text: Administrators can change the panel header to match company colours.
+  role: claim
+  expect:
+    novice:
+      verdict: RED002
+      strict: hard
+      why: Changing branding has no bearing on choosing or checking my file.
+    target:
+      verdict: RED002
+      strict: hard
+      why: Changing branding has no bearing on choosing or checking my file.
+    expert:
+      verdict: ok
+      strict: hard
+      why: I also maintain this panel and can use the branding instruction.
+- n: 3
+  text: Select the missing file and click Restore.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: I can now act on the selected copy.
+    target:
+      verdict: ok
+      strict: hard
+      why: I can now act on the selected copy.
+    expert:
+      verdict: ok
+      strict: hard
+      why: I can now act on the selected copy.

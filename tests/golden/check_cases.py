@@ -16,7 +16,7 @@ import yaml
 
 RULE_IDS = {
     "LOD001", "LOD002", "LOD003", "MEM001", "RED001", "RED002",
-    "MIS001", "QUD001", "QUD002", "REF001",
+    "MIS001", "QUD001", "QUD002", "QUD003", "REF001",
 }
 VERDICTS = RULE_IDS | {"ok"}
 ROLES = {

@@ -1,0 +1,20 @@
+document: tutorial-tls-handshake-ru-luna.md
+persona: tutorial-tls-handshake-ru-luna
+persona_changes: []
+keep: Keep the certificate-versus-session-key distinction. Removing it would reinforce the reader’s belief that
+  the certificate encrypts each request.
+marks:
+- line: 45
+  quote: ведёт ли цепочка подписей к доверенному центру сертификации;
+  rule: LOD003
+  question: What is a chain of signatures and which certificate should I inspect when this check fails?
+- line: 79
+  quote: Некоторые сведения о домене также могут быть видны в зависимости от используемых механизмов TLS и настроек
+    клиента.
+  rule: none
+  question: Can the provider see the name sent in ClientHello in the example I just read? Which setting changes
+    the answer?
+- line: 97
+  quote: Повторное использование соединений и протокол HTTP/2 или HTTP/3 помогают уменьшить её влияние.
+  rule: RED002
+  question: Why tune connection reuse or HTTP versions while diagnosing a rejected certificate?

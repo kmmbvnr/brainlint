@@ -1,0 +1,169 @@
+id: ru-15-closed-stack
+language: ru
+text: ru-15-closed-stack.md
+phenomenon: QUD003
+kind: control
+summary: Четыре вопроса получают ответы по очереди; максимальная глубина равна одному.
+concepts:
+  backup:
+    label: резервная копия
+  restore:
+    label: восстановление
+personas:
+- id: novice
+  stereotype: Впервые открывает панель копирования, умеет работать с файлами.
+  goal: Вернуть потерянный файл.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Пользуется панелью ежедневно, восстанавливал файлы по дате.
+  goal: Восстановить файл и проверить результат.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Администратор резервного копирования, обучает службу поддержки.
+  goal: Подготовить инструкцию по восстановлению и обслуживанию панели.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Куда сервер возвращает файл?
+  role: open_question
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о каталоге.
+    target:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о каталоге.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о каталоге.
+- n: 2
+  text: Файл попадает в папку «Возвращённые».
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Ответ закрывает вопрос о каталоге.
+    target:
+      verdict: ok
+      strict: hard
+      why: Ответ закрывает вопрос о каталоге.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Ответ закрывает вопрос о каталоге.
+- n: 3
+  text: Кто может открыть эту папку?
+  role: open_question
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о доступе.
+    target:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о доступе.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о доступе.
+- n: 4
+  text: Папка доступна только владельцу запроса.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Теперь известно, у кого есть доступ.
+    target:
+      verdict: ok
+      strict: hard
+      why: Теперь известно, у кого есть доступ.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Теперь известно, у кого есть доступ.
+- n: 5
+  text: Сколько дней файл там хранится?
+  role: open_question
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о сроке.
+    target:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о сроке.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о сроке.
+- n: 6
+  text: Копия хранится семь дней.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Срок назван.
+    target:
+      verdict: ok
+      strict: hard
+      why: Срок назван.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Срок назван.
+- n: 7
+  text: Кому придёт письмо о завершении?
+  role: open_question
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о получателе.
+    target:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о получателе.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Открыт один вопрос о получателе.
+- n: 8
+  text: Сервер отправит письмо владельцу запроса.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: Все четыре вопроса закрыты.
+    target:
+      verdict: ok
+      strict: hard
+      why: Все четыре вопроса закрыты.
+    expert:
+      verdict: ok
+      strict: hard
+      why: Все четыре вопроса закрыты.

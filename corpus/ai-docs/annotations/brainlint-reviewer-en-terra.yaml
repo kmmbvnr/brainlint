@@ -1,0 +1,17 @@
+document: brainlint-reviewer-en-terra.md
+persona: brainlint-reviewer-en-terra
+persona_changes: []
+keep: Keep the distinction between a replay signal and an implemented detector. Removing it would make a fixture
+  look like proof of rule quality.
+marks:
+- line: 26
+  quote: 'This distinction matters when reviewing the concept document: its state decay, aggregation, post-passes,
+    live calls and calibration requirements are design decisions or planned behavior, not evidence that those features
+    already work.'
+  rule: LOD001
+  question: Which of state decay, aggregation and post-passes changes the state, and which changes the reported
+    warning?
+- line: 95
+  quote: Overlay levels range from `0` (unknown) to `3` (automated chunk).
+  rule: LOD003
+  question: What would a reader actually be able to do at “automated chunk”?

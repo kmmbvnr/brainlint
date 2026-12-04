@@ -1,0 +1,170 @@
+id: en-15-open-stack
+language: en
+text: en-15-open-stack.md
+phenomenon: QUD003
+kind: target
+summary: Four site-specific questions remain open at sentence four (assumed limit three); all receive answers before
+  section end.
+concepts:
+  backup:
+    label: backup
+  restore:
+    label: restore
+personas:
+- id: novice
+  stereotype: First-time user of the backup panel who can navigate files.
+  goal: Recover my lost file.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Daily user of the panel who has restored files from a dated copy.
+  goal: Recover a file and verify the restored copy.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Backup administrator who also trains support staff.
+  goal: Write support instructions for recovery and maintaining this panel.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Which folder receives restored files here?
+  role: open_question
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: One site-specific question is pending.
+    target:
+      verdict: ok
+      strict: hard
+      why: One site-specific question is pending.
+    expert:
+      verdict: ok
+      strict: hard
+      why: One site-specific question is pending.
+- n: 2
+  text: Who may open that folder?
+  role: open_question
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The access question brings the count to two.
+    target:
+      verdict: ok
+      strict: hard
+      why: The access question brings the count to two.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The access question brings the count to two.
+- n: 3
+  text: How long does the copy stay there?
+  role: open_question
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The retention question is the third outstanding question.
+    target:
+      verdict: ok
+      strict: hard
+      why: The retention question is the third outstanding question.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The retention question is the third outstanding question.
+- n: 4
+  text: Who receives the completion email?
+  role: open_question
+  expect:
+    novice:
+      verdict: QUD003
+      strict: hard
+      why: The recipient is the fourth unknown setting and none of the preceding three questions has an answer yet.
+    target:
+      verdict: QUD003
+      strict: hard
+      why: The recipient is the fourth unknown setting and none of the preceding three questions has an answer yet.
+    expert:
+      verdict: QUD003
+      strict: hard
+      why: The recipient is the fourth unknown setting and none of the preceding three questions has an answer yet.
+- n: 5
+  text: The destination is a folder named Recovered.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The destination question closes.
+    target:
+      verdict: ok
+      strict: hard
+      why: The destination question closes.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The destination question closes.
+- n: 6
+  text: Only the requesting user can open it.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The access question closes.
+    target:
+      verdict: ok
+      strict: hard
+      why: The access question closes.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The access question closes.
+- n: 7
+  text: The copy stays for seven days.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The retention question closes.
+    target:
+      verdict: ok
+      strict: hard
+      why: The retention question closes.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The retention question closes.
+- n: 8
+  text: The completion email goes to the requester.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The recipient question closes before section end.
+    target:
+      verdict: ok
+      strict: hard
+      why: The recipient question closes before section end.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The recipient question closes before section end.

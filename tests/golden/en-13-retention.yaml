@@ -1,0 +1,94 @@
+id: en-13-retention
+language: en
+text: en-13-retention.md
+phenomenon: LOD003
+kind: target
+summary: The administrator knows retention horizon; the other readers cannot infer the required date check.
+concepts:
+  backup:
+    label: backup
+  restore:
+    label: restore
+  retention_horizon:
+    label: retention horizon
+personas:
+- id: novice
+  stereotype: First-time user of the backup panel who can navigate files.
+  goal: Recover my lost file.
+  overlay:
+    backup: 1
+    restore: 1
+    retention_horizon: 0
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Daily user of the panel who has restored files from a dated copy.
+  goal: Recover a file and verify the restored copy.
+  overlay:
+    backup: 2
+    restore: 2
+    retention_horizon: 1
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Backup administrator who also trains support staff.
+  goal: Write support instructions for recovery and maintaining this panel.
+  overlay:
+    backup: 3
+    restore: 3
+    retention_horizon: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Open the dated list of backups.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: I know where to find the list.
+    target:
+      verdict: ok
+      strict: hard
+      why: I know where to find the list.
+    expert:
+      verdict: ok
+      strict: hard
+      why: I know where to find the list.
+- n: 2
+  text: Check the retention horizon before selecting a date.
+  role: instruction
+  expect:
+    novice:
+      verdict: LOD003
+      strict: hard
+      why: I cannot tell which date counts as inside the retention horizon.
+    target:
+      verdict: LOD003
+      strict: hard
+      why: I cannot tell which date counts as inside the retention horizon.
+    expert:
+      verdict: ok
+      strict: hard
+      why: I maintain retention settings and can identify the cutoff.
+- n: 3
+  text: Click the file name to preview it.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The preview action is familiar.
+    target:
+      verdict: ok
+      strict: hard
+      why: The preview action is familiar.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The preview action is familiar.

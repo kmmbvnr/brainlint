@@ -1,0 +1,10 @@
+document: tutorial-event-loop-en-terra.md
+persona: tutorial-event-loop-en-terra
+persona_changes: []
+keep: Keep the sleep counterexample. It directly addresses the misconception that a synchronous sleep pauses only
+  the current coroutine.
+marks:
+- line: 43
+  quote: '**`await`** waits for an awaitable operation to finish.'
+  rule: LOD003
+  question: How do I tell whether the HTTP client call I already use is awaitable?

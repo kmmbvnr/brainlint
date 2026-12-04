@@ -1,0 +1,138 @@
+id: en-14-file-location
+language: en
+text: en-14-file-location.md
+phenomenon: QUD002
+kind: target
+summary: The opening destination question survives five sentences and the section boundary. The archive policy is
+  installation-specific.
+concepts:
+  backup:
+    label: backup
+  restore:
+    label: restore
+personas:
+- id: novice
+  stereotype: First-time user of the backup panel who can navigate files.
+  goal: Recover my lost file.
+  overlay:
+    backup: 1
+    restore: 1
+  misconceptions: []
+  load_ceiling: 2
+  informativeness_floor: 0
+- id: target
+  stereotype: Daily user of the panel who has restored files from a dated copy.
+  goal: Recover a file and verify the restored copy.
+  overlay:
+    backup: 2
+    restore: 2
+  misconceptions: []
+  load_ceiling: 3
+  informativeness_floor: 0
+  audience: primary
+- id: expert
+  stereotype: Backup administrator who also trains support staff.
+  goal: Write support instructions for recovery and maintaining this panel.
+  overlay:
+    backup: 3
+    restore: 3
+  misconceptions: []
+  load_ceiling: 4
+  informativeness_floor: 0
+sentences:
+- n: 1
+  text: Where does this installation put a restored file?
+  role: open_question
+  expect:
+    novice:
+      verdict: QUD002
+      strict: hard
+      why: By section end I still have neither a directory nor a way to find it.
+    target:
+      verdict: QUD002
+      strict: hard
+      why: By section end I still have neither a directory nor a way to find it.
+    expert:
+      verdict: QUD002
+      strict: hard
+      why: By section end I still have neither a directory nor a way to find it.
+- n: 2
+  text: Open the backup panel.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: I can follow the first step.
+    target:
+      verdict: ok
+      strict: hard
+      why: I can follow the first step.
+    expert:
+      verdict: ok
+      strict: hard
+      why: I can follow the first step.
+- n: 3
+  text: Choose the last date on which the file opened correctly.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The date identifies a version.
+    target:
+      verdict: ok
+      strict: hard
+      why: The date identifies a version.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The date identifies a version.
+- n: 4
+  text: Select the file in the list.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: I can select the file by name.
+    target:
+      verdict: ok
+      strict: hard
+      why: I can select the file by name.
+    expert:
+      verdict: ok
+      strict: hard
+      why: I can select the file by name.
+- n: 5
+  text: Click Restore to start copying.
+  role: instruction
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: This starts the operation.
+    target:
+      verdict: ok
+      strict: hard
+      why: This starts the operation.
+    expert:
+      verdict: ok
+      strict: hard
+      why: This starts the operation.
+- n: 6
+  text: A green tick marks the end of the copy.
+  role: claim
+  expect:
+    novice:
+      verdict: ok
+      strict: hard
+      why: The tick answers when copying finishes.
+    target:
+      verdict: ok
+      strict: hard
+      why: The tick answers when copying finishes.
+    expert:
+      verdict: ok
+      strict: hard
+      why: The tick answers when copying finishes.
