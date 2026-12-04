@@ -142,3 +142,74 @@ def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path)
         "target",
         "expert",
     ]
+
+
+@pytest.mark.parametrize(
+    "lang,question,preview,other,local,unrelated,needed",
+    [
+        (
+            "en",
+            "Which other materials conduct heat?",
+            "In a later chapter we examine other materials that conduct heat.",
+            "Which tools measure temperature?",
+            "In this section we examine other materials that conduct heat.",
+            "Other materials conduct heat, but a later chapter will discuss tools.",
+            "Identify which other materials conduct heat before choosing the liner.",
+        ),
+        (
+            "ru",
+            "Какие ещё материалы проводят ток?",
+            "В следующей главе рассмотрим другие материалы, которые проводят ток.",
+            "Какие приборы измеряют напряжение?",
+            "В этой главе рассмотрим другие материалы, которые проводят ток.",
+            "Другие материалы проводят ток, но в следующей главе мы обсудим приборы.",
+            "Укажите, какие ещё материалы проводят ток, перед выбором проводника.",
+        ),
+    ],
+)
+def test_only_deferred_comparison_is_exempt(
+    lang, question, preview, other, local, unrelated, needed
+):
+    def check(text, needs_answer=False):
+        qs = [{"id": "compare", "text": question}, {"id": "tools", "text": other}]
+        rows = [(f"Item {i}.", {"role": "claim"}) for i in range(4)]
+        rows.append((text, {"role": "claim", "questions_opened": qs}))
+        if needs_answer:
+            rows.append((needed, {"role": "instruction"}))
+        result = evaluate(rows, overrides={"lang": lang})
+        assert {q["text"] for q in result.analysis.reader_outcomes[0]["open_questions"]} == {
+            question,
+            other,
+        }
+        return sum(
+            s.rule_id == "QUD002" for s in result.analysis.steps[4].personas[0].decision.signals
+        )
+
+    assert check(preview) == 1
+    assert check(local) == 2
+    assert check(unrelated) == 2
+    assert check(preview, True) == 2
+
+
+def test_named_preview_does_not_absorb_another_owner_or_question():
+    rows = [
+        (t, {})
+        for t in ("Unroll the map.", "Check the margins.", "Open the ledger.", "Turn the page.")
+    ]
+    source = "The next chapter identifies its publisher, but first decide which scale to use."
+    questions = [
+        "Which publisher issued the map?",
+        "Which publisher issued the atlas?",
+        "Which scale should we use?",
+    ]
+    rows.append(
+        (
+            source,
+            {"questions_opened": [{"id": f"q{i}", "text": q} for i, q in enumerate(questions)]},
+        )
+    )
+    result = evaluate(rows)
+    (finding,) = [d for d in result.diagnostics if d.rule_id == "QUD002"]
+    assert questions[0] not in finding.message
+    assert all(q in finding.message for q in questions[1:])
+    assert all(item["quote"] == source for item in finding.metrics["evidence"]["target"])
