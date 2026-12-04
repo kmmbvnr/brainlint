@@ -1,0 +1,51 @@
+{
+  "format": "brainlint-replay/2",
+  "extractions": [
+    {
+      "text": "The meter is ready.",
+      "extraction": {
+        "role": "claim",
+        "claims": [
+          "The meter is ready."
+        ]
+      }
+    },
+    {
+      "text": "In other words, the meter is ready.",
+      "extraction": {
+        "role": "paraphrase",
+        "claims": [
+          "The meter is ready."
+        ]
+      }
+    },
+    {
+      "text": "A protection stage combines a latch, relay, shunt and fuse.",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "new:latch",
+            "surface": "latch",
+            "named": true
+          },
+          {
+            "concept": "new:relay",
+            "surface": "relay",
+            "named": true
+          },
+          {
+            "concept": "new:shunt",
+            "surface": "shunt",
+            "named": true
+          },
+          {
+            "concept": "new:fuse",
+            "surface": "fuse",
+            "named": true
+          }
+        ]
+      }
+    }
+  ]
+}
