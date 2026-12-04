@@ -204,14 +204,6 @@ class RuleDecider:
                 # A predicate supplies no token attribution. Quote the full sentence.
                 evidence[rule] = sentence.text
                 concepts[rule] = [r.concept for r in extraction.used if r.concept not in introduced]
-            elif rule == "RED001" and extraction.role not in (
-                Role.EXAMPLE,
-                Role.ANALOGY,
-                Role.RECAP,
-                Role.OPEN_QUESTION,
-                Role.TRANSITION,
-            ):
-                evidence[rule] = sentence.text
         ranked = [rule for rule in PRIORITY if rule in evidence and rule in self.enabled]
         if goal_probability is not None and goal_probability >= self.threshold:
             evidence["RED002"] = sentence.text
