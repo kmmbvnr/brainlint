@@ -588,3 +588,33 @@ def test_summary_prefers_an_explicit_answer_with_its_source(closes, topic, line)
     for detailed in (False, True):
         summary = format_reader_summary([result], detailed=detailed)
         assert f"What the text explains\n  • {expected} (line {line})" in summary
+
+
+@pytest.mark.parametrize(
+    "answer,selected",
+    [
+        ("The courier crossed the border.", True),
+        ("The courier waited beside the border.", False),
+        ("The tower beside the border is empty.", False),
+    ],
+)
+def test_closed_question_requires_the_requested_relation(answer, selected):
+    question = "Did the courier cross the border?"
+    ref = {"concept": "border", "surface": "border"}
+    (reader,) = evaluate(
+        [
+            (
+                question,
+                {
+                    "role": "open_question",
+                    "used": [ref],
+                    "questions_opened": [{"id": "q", "text": question}],
+                },
+            ),
+            (
+                answer,
+                {"role": "claim", "claims": [answer], "used": [ref], "questions_closed": ["q"]},
+            ),
+        ]
+    ).analysis.reader_outcomes
+    assert [t["text"] for t in reader["takeaways"]] == ([answer] if selected else [])
