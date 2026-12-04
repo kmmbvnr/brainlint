@@ -36,6 +36,7 @@ class _Reader:
     """``lint_text`` with inline code counted as visible text."""
 
     def __init__(self, source: SourceText) -> None:
+        self.rst = source.kind == "rst"
         self.text = source.text
         self.lint = source.lint_text
         self.code = bytearray(len(self.text))
@@ -110,8 +111,11 @@ def _sentence_text(reader: _Reader, start: int, end: int) -> str:
         if line_start and char in " \t>" and not reader.visible(i):
             continue
         line_start = False
+        if reader.rst and not char.isspace() and not reader.visible(i):
+            continue
         out.append(char)
-    return " ".join("".join(out).split())
+    rendered = " ".join("".join(out).split())
+    return re.sub(r" +([.,;:!?])", r"\1", rendered) if reader.rst else rendered
 
 
 class _Builder:
@@ -170,7 +174,7 @@ def split_source(
 ) -> tuple[list[Section], list[Sentence]]:
     """Sections and sentences of ``source``, in reading order."""
     builder = _Builder(source, profile or splitting_profile())
-    if source.kind == "markdown":
+    if source.kind in {"markdown", "rst"}:
         previous = 0
         for boundary in source.boundaries:
             if boundary.kind == "heading":
