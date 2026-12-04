@@ -30,8 +30,8 @@ def cases():
             yield yaml.safe_load(path.read_text())
 
 
-def replay(case, decider_factory=RuleDecider):
-    fixture = FIXTURES / (case["id"] + ".json")
+def replay(case, decider_factory=RuleDecider, *, fixtures=FIXTURES):
+    fixture = fixtures / (case["id"] + ".json")
     config = load_config(
         overrides={
             "lang": case["language"],
