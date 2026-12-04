@@ -21,7 +21,7 @@ from brainlint.config import BACKENDS, ConfigError, load_config
 from brainlint.init import CONFIG_NAME, initialize
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
-from brainlint.report import format_explain, format_json, format_text
+from brainlint.report import format_explain, format_json, format_reader_summary, format_text
 from brainlint.rules import REGISTRY
 from brainlint.sources import STDIN, STDIN_NAME, SourceError, expand_paths, read_source
 
@@ -70,6 +70,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--explain",
         action="store_true",
         help="print the per-sentence load timeline, one column per persona",
+    )
+    check.add_argument(
+        "--reader-summary",
+        action="store_true",
+        help="show the final reader model by itself (brainlint check article.md --reader-summary)",
     )
     return parser
 
@@ -129,10 +134,14 @@ def run_check(args: argparse.Namespace) -> int:
             config=config,
             goal_responses=goal_responses,
         )
-    if args.explain and args.format == "text":
-        sys.stdout.write(format_explain(results))
-    render = {"text": format_text, "json": format_json}
-    sys.stdout.write(render[args.format](results))
+    if args.format == "json":
+        sys.stdout.write(format_json(results))
+    elif args.reader_summary:
+        sys.stdout.write(format_reader_summary(results))
+    else:
+        if args.explain:
+            sys.stdout.write(format_explain(results))
+        sys.stdout.write(format_text(results))
     if had_error:
         return EXIT_ERROR
     return EXIT_FINDINGS if any(r.diagnostics for r in results) else EXIT_CLEAN

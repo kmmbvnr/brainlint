@@ -10,6 +10,7 @@ from brainlint.config import Config, RuleConfig
 from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.divergence import advice
 from brainlint.models import PersonaSet, Section, Sentence
+from brainlint.outcomes import reader_outcomes
 from brainlint.pipeline import SentenceStep, run
 from brainlint.rules import REGISTRY, Rule, all_rules
 from brainlint.rules.decider import RuleDecider
@@ -33,6 +34,8 @@ class Analysis:
     usage: dict[str, Any] | None = None
     """LLM calls, cache hits, tokens and estimated cost, when a live backend ran."""
 
+    reader_outcomes: list[dict] = field(default_factory=list)
+
     @property
     def sentences(self) -> list[Sentence]:
         return [step.sentence for step in self.steps]
@@ -44,6 +47,7 @@ class Analysis:
             "backend": self.backend,
             "personas": self.personas.ids,
             "primary": self.personas.primary.id,
+            "reader_outcomes": self.reader_outcomes,
             "sections": [s.model_dump(mode="json") for s in self.sections],
             "sentences": [
                 {
@@ -77,6 +81,7 @@ def analyze(
     elif decider is None:
         decider = build_decider(config)
     sections, sentences = split_source(source)
+    final_states = {}
     steps = list(
         run(
             sentences,
@@ -85,6 +90,7 @@ def analyze(
             decider,
             config.lang,
             memory=config.memory,
+            final_states=final_states,
             sections=sections,
             code_blocks=source.code_blocks,
             text=source.text,
@@ -111,6 +117,9 @@ def analyze(
         sections=sections,
         steps=steps,
         usage=summary,
+        reader_outcomes=reader_outcomes(
+            personas, final_states, steps, sections, LineIndex(source.text)
+        ),
     )
 
 
@@ -338,6 +347,7 @@ def lint(
         "backend": config.backend,
         "sentences": len(analysis.steps),
         "sections": len(analysis.sections) - 1,
+        "reader_outcomes": analysis.reader_outcomes,
         "personas": divergence(analysis, index, diagnostics),
         **({"llm": analysis.usage} if analysis.usage is not None else {}),
         **ctx.summary,
