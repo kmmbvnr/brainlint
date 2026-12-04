@@ -6,7 +6,7 @@ import yaml
 import brainlint
 from brainlint import cli
 from brainlint.goals import request_key
-from scripts.compare_joint import METHODS
+from scripts.compare_joint import METHODS, Historical
 from scripts.record_decisions import read_records, requests
 from tests.test_golden_fixtures import FIXTURES, GOLDEN
 
@@ -68,10 +68,13 @@ def test_confirmation_and_refusal_controls():
 
         def answers(self, body, names, description):
             self.queries.append(names)
-            return {
-                name: {"target_MIS001": None, "target_LOD003": 1.0, "target_RED001": 1.0}[name]
-                for name in names
+            sentence = json.loads(body["input"])["sentence"]
+            scores = {
+                "target_MIS001": None,
+                "target_LOD003": float("token" in sentence),
+                "target_RED001": 1.0,
             }
+            return {name: scores[name] for name in names}
 
         def summary(self):
             return dict.fromkeys(
@@ -112,6 +115,12 @@ def test_confirmation_and_refusal_controls():
             "A token identifies a record.",
             {"role": "example", "introduced": [{"concept": "token", "surface": "token"}]},
         ),
+        ("Caching matters.", {"role": "motivation"}),
+        ("Servers take time to respond.", {"role": "claim", "claims": ["server latency"]}),
+        (
+            "Caching is a very important topic that every developer should understand.",
+            {"role": "filler"},
+        ),
     ]
     fixture = ReplayFixture.model_validate(
         {"extractions": [{"text": t, "extraction": e} for t, e in rows]}
@@ -123,14 +132,52 @@ def test_confirmation_and_refusal_controls():
         ReplayExtractor(fixture),
         RuleDecider(config, backend),
     )
-    assert backend.queries == [
+    assert backend.queries[:4] == [
         ["target_LOD003", "target_MIS001"],
         ["target_RED001"],
         ["target_LOD003"],
         ["target_RED001"],
     ]
-    first, second = result.analysis.steps
+    first, second, motivation, claim, filler = result.analysis.steps
     assert first.personas[0].decision.withdrawn == {"LOD003": ["s2"]}
-    assert first.personas[0].rule_ids == ["RED001"]
+    assert first.personas[0].rule_ids == []
     assert second.personas[0].rule_ids == ["LOD003"]  # no per-sentence RED001 on worked examples
     assert second.personas[0].decision.signals[0].quote == second.sentence.text
+    for useful in (motivation, claim):
+        assert "RED001" not in useful.personas[0].decision.also
+        assert "RED001" not in useful.personas[0].rule_ids
+    assert filler.personas[0].rule_ids == ["RED001"]
+
+
+def test_recorded_scraper_introduction_survives_mixed_decisions():
+    from brainlint.linter import lint
+    from brainlint.rules.decider import RuleDecider
+    from brainlint.sources import read_source
+
+    case_id = "en-01-overload"
+    case = yaml.safe_load((GOLDEN / (case_id + ".yaml")).read_text())
+    records = {
+        tuple(r["key"][:3]): r["response"]
+        for r in read_records(expanded=True)
+        if r["key"][0] == case_id and r["key"][3] == 1
+    }
+    config = brainlint.load_config(
+        overrides={
+            "lang": case["language"],
+            "personas": case["personas"],
+            "concepts": case["concepts"],
+            "llm": {"backend": "replay", "fixtures": str(FIXTURES / (case_id + ".json"))},
+            "rules": {**METHODS, "RED002": {"enabled": True}},
+        }
+    )
+    historical = Historical(case_id, records)
+    result = lint(
+        read_source(str(GOLDEN / case["text"])), config, decider=RuleDecider(config, historical)
+    )
+    intro = result.analysis.steps[0]
+    assert intro.extraction.role == "claim"
+    assert {p.persona_id: p.rule_ids for p in intro.personas} == {
+        "novice": [],
+        "target": ["RED002"],
+        "expert": [],
+    }
