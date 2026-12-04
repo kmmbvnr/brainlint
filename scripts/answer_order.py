@@ -59,15 +59,18 @@ def predict(calls, prompt, fields, payload):
             }
         },
     )
-    return json.loads(answer.output_text)
+    try:
+        return json.loads(answer.output_text)
+    except json.JSONDecodeError:
+        return {"kind": "abstain", "error": "invalid JSON response"}
 
 
 def valid(pred, current, prefix, prior, gaps):
     kind = pred["kind"]
+    if kind == "abstain":
+        return "error" not in pred
     q = pred["question_id"]
     a = pred["instruction_id"]
-    if kind == "abstain":
-        return True
     if q not in prefix or q == current:
         return False
     if kind == "gap":

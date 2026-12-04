@@ -1,0 +1,626 @@
+{
+  "0190f9e98ebce14cd0ac996cd51d05fce09e0302b3e3067e327f420f324cf4fa": {
+    "cached": 0,
+    "charge": 6.379999999999999e-05,
+    "input": 378,
+    "model": "gpt-6-luna",
+    "output": 52,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window.\",\"repair_id\":\"s3\"}"
+  },
+  "025d945e14ce84d71fe64edb3627ec6707af3933835d3889255e23b39fe2afd5": {
+    "cached": 0,
+    "charge": 4.51e-05,
+    "input": 311,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "03ce910c10c607ebb2533a7f633d19d7e2c59c23ce12dea04b38ac6a43230d7e": {
+    "cached": 0,
+    "charge": 5.79e-05,
+    "input": 409,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "04059a6d4b6cb462b087a83a5ff0e6b0419ccee11f87ab78e0dafbb20efcd62c": {
+    "cached": 0,
+    "charge": 4.17e-05,
+    "input": 277,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "07f501c4a52aec40e2fab3e044569aeb54564959bef1dd1cefda74950f8753ee": {
+    "cached": 1208,
+    "charge": 0.00010827999999999999,
+    "input": 1420,
+    "model": "gpt-6-luna",
+    "output": 150,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблон\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"полями\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"первое окошко\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Шаблон совмещён с полями страницы.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Когда шаблон совмещён с полями, обведите первое окошко.\"]}"
+  },
+  "0910609f1fa15f288a4bb1aca7ae44a0bf9b04aafdc9c40e5c96c6f4aa45f33c": {
+    "cached": 0,
+    "charge": 4.3e-05,
+    "input": 290,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "096e03e0ba091fc5966753f4b646f0bec0ef1ad8a99625e71bcd775e3e9c357c": {
+    "cached": 0,
+    "charge": 4.54e-05,
+    "input": 314,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "0d7a6b5dd94f78846675959eec41b41da9dc3d49135897640aaf4210cc28a685": {
+    "cached": 1208,
+    "charge": 0.00010558,
+    "input": 1418,
+    "model": "gpt-6-luna",
+    "output": 145,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблон\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"полями\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Обведите первое окошко шаблона.\",\"stated_in_text\":false,\"target\":\"обведите первое окошко\",\"given\":\"Когда шаблон совмещён с полями\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Когда шаблон совмещён с полями, обведите первое окошко.\"]}"
+  },
+  "17783bd3fbaa093ad5c159bf1516d0c5fee32f28353d80b2992dae20d895b9a7": {
+    "cached": 0,
+    "charge": 6.429999999999999e-05,
+    "input": 403,
+    "model": "gpt-6-luna",
+    "output": 48,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"\",\"instruction_id\":\"s1\",\"observation\":\"la señal de que el carrier está alineado con la ventana\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "26c6095743a3b9bbf011cad95f8ef69a037c3c1172423e193bb657be860c0e0a": {
+    "cached": 0,
+    "charge": 7.439999999999999e-05,
+    "input": 434,
+    "model": "gpt-6-luna",
+    "output": 62,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"Укажите, по какому видимому признаку определить, что шаблон совмещён с полями страницы.\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "2e03c173e8bf7a3c6883b78b1376e46e990372283b7de90f18f54b50e155da3f": {
+    "cached": 1034,
+    "charge": 0.00013214,
+    "input": 1207,
+    "model": "gpt-6-luna",
+    "output": 209,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true},{\"concept\":\"new:alignment\",\"surface\":\"it is aligned\",\"named\":false},{\"concept\":\"new:triangles\",\"surface\":\"The two triangles\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:triangles\",\"proposition\":\"The two triangles on the carrier meet tip to tip.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"},{\"concept\":\"new:alignment\",\"proposition\":\"The carrier is aligned with the window if and only if the two triangles meet tip to tip.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"The two triangles on the carrier meet tip to tip only when the carrier is aligned with the window.\"]}"
+  },
+  "2f6a8db812bfd4ce49e0be8b76cdaceb3328ae8a76bb0168b4a9ccae6be609ba": {
+    "cached": 0,
+    "charge": 5.6e-05,
+    "input": 390,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "2ffe537ae4649e1ec37ad8453d6490718b9a8e14485be03a9c6966576f940d03": {
+    "cached": 0,
+    "charge": 7.58e-05,
+    "input": 348,
+    "model": "gpt-6-luna",
+    "output": 82,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s4\",\"observation\":\"Критерий совмещения шаблона с полями страницы не дан: видимость краёв этикетки через прорези обложки не показывает, что шаблон совмещён с полями.\",\"repair_id\":\"s3\"}"
+  },
+  "35d3d6691e5821a2e6affda83fba4b04cda05bddf276f467c6db8e55bf0c43fa": {
+    "cached": 0,
+    "charge": 5.97e-05,
+    "input": 427,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "3659d4341a13c152175a43dba3852b589083cdea953291ace53ea789d52d3111": {
+    "cached": 0,
+    "charge": 4.66e-05,
+    "input": 326,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "3b1bbff8a0c340e761204459eadf2d5fe71892d905beeb404d3e6b991ed64f57": {
+    "cached": 0,
+    "charge": 5.8700000000000004e-05,
+    "input": 332,
+    "model": "gpt-6-luna",
+    "output": 51,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s1\",\"observation\":\"The passage says alignment is observable when the two triangles on the carrier meet tip to tip.\",\"repair_id\":\"s3\"}"
+  },
+  "3b4860ce8b3134c0e969e66f3884a42cc5f1756dde0870654b40fc891f5319c5": {
+    "cached": 1034,
+    "charge": 7.434e-05,
+    "input": 1204,
+    "model": "gpt-6-luna",
+    "output": 94,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:triangle\",\"surface\":\"triangles\",\"named\":true},{\"concept\":\"new:lid\",\"surface\":\"lid\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"The two triangles on the lid meet tip to tip when the lid is closed.\"]}"
+  },
+  "3e20854428d59d23089ea1d3a2e4fb53225b98a4617a5a7d0d0b629a9031ef3e": {
+    "cached": 1034,
+    "charge": 0.00011584,
+    "input": 1259,
+    "model": "gpt-6-luna",
+    "output": 166,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:alignment\",\"surface\":\"aligned\",\"named\":true},{\"concept\":\"new:slide\",\"surface\":\"the slide\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:alignment\",\"proposition\":\"The carrier is aligned with the window when it is aligned.\",\"stated_in_text\":false,\"target\":\"When the carrier is aligned\",\"given\":\"The carrier is aligned.\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"When the carrier is aligned, copy the number from the slide.\"]}"
+  },
+  "3f398efa8aa262a2554e0d8db45ce93a60cd410713175ae5d0ccee2c4b594625": {
+    "cached": 0,
+    "charge": 8.25e-05,
+    "input": 460,
+    "model": "gpt-6-luna",
+    "output": 73,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"\",\"instruction_id\":\"s4\",\"observation\":\"Через обе прорези шаблона видны края рамки страницы.\",\"repair_id\":\"\",\"evidence_id\":\"s3\",\"quote\":\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\"}"
+  },
+  "41d0456f01bc24983738a4b7839bc86c85e42b979a2d3e282e7b76e5112f6b73": {
+    "cached": 1208,
+    "charge": 0.00014587999999999998,
+    "input": 1346,
+    "model": "gpt-6-luna",
+    "output": 240,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:template\",\"surface\":\"шаблона\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"страницы\",\"named\":true},{\"concept\":\"new:frame_edges\",\"surface\":\"края рамки\",\"named\":true},{\"concept\":\"new:slots\",\"surface\":\"обе прорези\",\"named\":true}],\"used\":[],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Шаблон имеет две прорези.\",\"stated_in_text\":false,\"target\":\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\",\"given\":\"\"},{\"concept\":\"new:page\",\"proposition\":\"На странице есть поля и рамка.\",\"stated_in_text\":false,\"target\":\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"При совмещении шаблона с полями страницы через обе прорези шаблона видны края рамки страницы.\"]}"
+  },
+  "425066eca019b443c5ccfe7c106a2c3810f13b9d150ddbedee281b61fa707ed8": {
+    "cached": 0,
+    "charge": 8.199999999999999e-05,
+    "input": 445,
+    "model": "gpt-6-luna",
+    "output": 75,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"\",\"instruction_id\":\"s4\",\"observation\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window.\",\"repair_id\":\"\",\"evidence_id\":\"s2\",\"quote\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window.\"}"
+  },
+  "4331586f9fcd3baf8042d1d1e92f8eaa8d90566f6a1238a9255d63a12290f4c2": {
+    "cached": 0,
+    "charge": 8.659999999999999e-05,
+    "input": 461,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"\",\"instruction_id\":\"s4\",\"observation\":\"Через обе прорези обложки видны края этикетки, когда обложка закрыта.\",\"repair_id\":\"\",\"evidence_id\":\"s3\",\"quote\":\"Через обе прорези обложки видны края этикетки, когда обложка закрыта.\"}"
+  },
+  "4813d9c67318b946d6df2d7dcbf9b6c0899d679fd900907cb69973dd79098493": {
+    "cached": 0,
+    "charge": 5.63e-05,
+    "input": 393,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "4c564b50c1f76a15f61e67aebee1a15178cc3a797e2ab57d34bf9f7f8e99e7ff": {
+    "cached": 0,
+    "charge": 8.52e-05,
+    "input": 427,
+    "model": "gpt-6-luna",
+    "output": 85,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s1\",\"observation\":\"which sign shows that the slide is seated in the carrier correctly\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "529a41477a660a7b66305e33980abf343e96caafe82eb4f4507d242ec7109988": {
+    "cached": 0,
+    "charge": 4.54e-05,
+    "input": 314,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "537fd472c1a1f1125ad7ca70d78aee6b1c9a2fe553fbd188b1dbbffbb9c3534a": {
+    "cached": 0,
+    "charge": 4.2e-05,
+    "input": 280,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "5871f446c681eb3315722e5e7192a2c223ff31d00c119369d4e670fbfbcdccd0": {
+    "cached": 1034,
+    "charge": 6.424e-05,
+    "input": 1168,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:slide\",\"surface\":\"the slide\",\"named\":true},{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Place the slide in the carrier.\"]}"
+  },
+  "5a2ba595d409ffbb2b999fd237ff5575d5bd5ae2bc8991e54240dba971be7a4c": {
+    "cached": 1034,
+    "charge": 9.803999999999999e-05,
+    "input": 1251,
+    "model": "gpt-6-luna",
+    "output": 132,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:slide\",\"surface\":\"the slide\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:triangle_alignment\",\"proposition\":\"The triangles meeting tip to tip indicates that the carrier is aligned with the window.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[\"s3.q1\"],\"misconceptions\":[],\"claims\":[\"When the carrier is aligned, copy the number from the slide.\"]}"
+  },
+  "5c571f3b89c0e2681ef2a3fe2079bb64328b8e733cfd141a74f23e818e6d8f8f": {
+    "cached": 1208,
+    "charge": 7.167999999999999e-05,
+    "input": 1339,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"role\":\"open_question\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблон\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"страницы\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[{\"text\":\"Как понять, что шаблон совмещён с полями страницы?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  },
+  "5d7e4d3099a682cf4ed4748d437d2ba7bafbf32c23817c6066a25543c7c0ed0a": {
+    "cached": 1208,
+    "charge": 7.837999999999999e-05,
+    "input": 1406,
+    "model": "gpt-6-luna",
+    "output": 93,
+    "text": "{\"role\":\"open_question\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблон\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"страницы\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[{\"text\":\"Как понять, что шаблон совмещён с полями страницы?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  },
+  "5da01eafd77f4532a083888fcd31624816f65c3bbd01700066ba5a00de20b0af": {
+    "cached": 0,
+    "charge": 6.0899999999999996e-05,
+    "input": 439,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "69fe0ed19d0a202eda66beb24f5c314170d1451659898b584784179c9f4bbbff": {
+    "cached": 0,
+    "charge": 9.04e-05,
+    "input": 484,
+    "model": "gpt-6-luna",
+    "output": 84,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"Los dos triángulos del portador se unen punta con punta solo cuando está alineado con la ventana.\",\"repair_id\":\"s3\",\"evidence_id\":\"s4\",\"quote\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window.\"}"
+  },
+  "6f91b784f332d3c285e5d57220bbcaeb5e1382898081587b7d7929fe351787b1": {
+    "cached": 1034,
+    "charge": 0.00012404,
+    "input": 1201,
+    "model": "gpt-6-luna",
+    "output": 194,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true},{\"concept\":\"new:slide\",\"surface\":\"the slide\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:carrier\",\"proposition\":\"The carrier has aligned with the window.\",\"stated_in_text\":false,\"target\":\"copy the number from the slide\",\"given\":\"When the carrier is aligned\"},{\"concept\":\"new:slide\",\"proposition\":\"The slide contains a number to copy.\",\"stated_in_text\":false,\"target\":\"copy the number from the slide\",\"given\":\"copy the number from the slide\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"When the carrier is aligned with the window, copy the number from the slide.\"]}"
+  },
+  "7283edfb181bf2b5fe7aa56055194748eea93690e9c53b16eeff608f3cf50abf": {
+    "cached": 0,
+    "charge": 4.65e-05,
+    "input": 325,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "72e1e8eab8b4846386e205cf0d59dae25aa0c63a7b92d6b4f8ee3abd13db9979": {
+    "cached": 0,
+    "charge": 6.46e-05,
+    "input": 321,
+    "model": "gpt-6-luna",
+    "output": 65,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"В тексте не указано, по каким наблюдаемым признакам определить, что шаблон совмещён с полями страницы.\",\"repair_id\":\"\"}"
+  },
+  "75dff29e717e7c7d3fbdb50c5d56a23c944e439414562250e36366ab9f5bbbd6": {
+    "cached": 0,
+    "charge": 8.989999999999999e-05,
+    "input": 414,
+    "model": "gpt-6-luna",
+    "output": 97,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s1\",\"observation\":\"Объяснить, по какому наблюдаемому признаку видно, что шаблон совмещён с полями страницы.\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "7713b5eda1185357d6249099e72181ea66d474e8c0f8a0315bdaad9537476323": {
+    "cached": 0,
+    "charge": 4.46e-05,
+    "input": 306,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "787b3040bb7e88762dd3a8469e9f575083fbc1e37a0b3b40d9646edc5480c6ec": {
+    "cached": 0,
+    "charge": 5.7799999999999995e-05,
+    "input": 408,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "7885ca98c03f7c4e4a4cee0b63be6c05e3ede17c561799830b27ff9f86911614": {
+    "cached": 0,
+    "charge": 7.35e-05,
+    "input": 395,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "788b8cde2b2a616f41991b465ccbca87a9d58397bcb279cbe7bdadfcb1cead86": {
+    "cached": 0,
+    "charge": 7.37e-05,
+    "input": 332,
+    "model": "gpt-6-luna",
+    "output": 81,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s3\",\"instruction_id\":\"s4\",\"observation\":\"The passage needs to state an observable criterion for when the carrier is aligned with the window. The triangle detail in s2 does not establish this condition, since it says the tips meet only when aligned, not that they meet whenever it is aligned.\",\"repair_id\":\"\"}"
+  },
+  "7932a0cf6ffbb44884c85ec98642bb627d0031694c1a357a915f1ea62f0a7fa1": {
+    "cached": 0,
+    "charge": 5.82e-05,
+    "input": 412,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "799b931e99e92d514723d8f75be2e42d41cf30b0b7aad752b1f3875499077eb1": {
+    "cached": 0,
+    "charge": 8.25e-05,
+    "input": 460,
+    "model": "gpt-6-luna",
+    "output": 73,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"\",\"instruction_id\":\"s4\",\"observation\":\"Через обе прорези шаблона видны края рамки страницы.\",\"repair_id\":\"\",\"evidence_id\":\"s2\",\"quote\":\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\"}"
+  },
+  "815a11fd304128681312d85442e8229bc63e35cf08cc4662b65920a80539b12e": {
+    "cached": 0,
+    "charge": 7.06e-05,
+    "input": 421,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"El escritor debe explicar qué señal observable indica que el portador está alineado con la ventana.\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "8270ceb3747907a2c4bcfc8448151a54de317de1ff4ed4026563bc6514581c9b": {
+    "cached": 0,
+    "charge": 5.8899999999999995e-05,
+    "input": 419,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "8271d8fb33116a2ad43af55e74227e3081c30509f3b2ca76497e6272d6c328bd": {
+    "cached": 0,
+    "charge": 4.35e-05,
+    "input": 295,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "838e10b4e5b2cdeae0797001c17660ae0b42367961adccd1dce4613237d6d9a0": {
+    "cached": 1208,
+    "charge": 6.708e-05,
+    "input": 1343,
+    "model": "gpt-6-luna",
+    "output": 83,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблон\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"страницу\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"Положите шаблон на страницу.\"]}"
+  },
+  "84c3a7a4f6f355dd743bb7bd2d1e2f5656c92cb9e80dec71570975484d7b7cf8": {
+    "cached": 0,
+    "charge": 6.74e-05,
+    "input": 329,
+    "model": "gpt-6-luna",
+    "output": 69,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s4\",\"observation\":\"The passage does not state how to observe that the carrier is aligned with the window. The triangle criterion in s3 concerns whether the lid is closed, not whether the carrier is aligned.\",\"repair_id\":\"\"}"
+  },
+  "8568613c2b6948c6177f81d4a194c92398611e33bf3f1f7610ea3dab15215ef0": {
+    "cached": 0,
+    "charge": 7.91e-05,
+    "input": 426,
+    "model": "gpt-6-luna",
+    "output": 73,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"The carrier triangles meet tip to tip only when the carrier is aligned with the window.\",\"repair_id\":\"\",\"evidence_id\":\"PRIOR\",\"quote\":\"the carrier triangles meet tip to tip only when it is aligned with the window.\"}"
+  },
+  "86bce24ccdfa5b085be2de0f0fbf8ed4f0f5ce0bcc1746ce22cb5155bb68c7d4": {
+    "cached": 1034,
+    "charge": 9.724000000000001e-05,
+    "input": 1238,
+    "model": "gpt-6-luna",
+    "output": 133,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:alignment_indicator\",\"surface\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window\",\"named\":false}],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"The two triangles on the carrier meet tip to tip only when the carrier is aligned with the window.\"]}"
+  },
+  "8dcc2daeab39ebcb6747a3b36b08002708e77cd8c987d5c92042f2db1e31990e": {
+    "cached": 0,
+    "charge": 7.869999999999999e-05,
+    "input": 442,
+    "model": "gpt-6-luna",
+    "output": 69,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"\",\"instruction_id\":\"s4\",\"observation\":\"The two triangles on the lid meet tip to tip when the lid is closed.\",\"repair_id\":\"\",\"evidence_id\":\"s3\",\"quote\":\"The two triangles on the lid meet tip to tip when the lid is closed.\"}"
+  },
+  "906aa6652eea6eea9bb219246c2e919a2592aab953812471587fee3a0c35bc9b": {
+    "cached": 0,
+    "charge": 4.3599999999999996e-05,
+    "input": 296,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "920406bcd9d4f7005f439b9ebd73c5b5c2917c2c056c37c76bda000c917754c0": {
+    "cached": 1034,
+    "charge": 7.454e-05,
+    "input": 1221,
+    "model": "gpt-6-luna",
+    "output": 91,
+    "text": "{\"role\":\"open_question\",\"introduced\":[],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[{\"text\":\"How can you tell that the carrier has aligned with the window?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  },
+  "943ef5819348dfe77b39968a92471aee4249be6d86878378b23b5668a95eb6f0": {
+    "cached": 1208,
+    "charge": 0.00010507999999999999,
+    "input": 1378,
+    "model": "gpt-6-luna",
+    "output": 152,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблона\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"страницы\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Через обе прорези шаблона видны края рамки страницы, если шаблон совмещён с полями страницы.\",\"stated_in_text\":true,\"target\":\"\",\"given\":\"\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\"]}"
+  },
+  "9b7ed2f2f57c4be1b078553a3a07e150dfc4a28b245dec7b51872f827cbc8675": {
+    "cached": 0,
+    "charge": 6.4e-05,
+    "input": 385,
+    "model": "gpt-6-luna",
+    "output": 51,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"\",\"instruction_id\":\"s1\",\"observation\":\"how to recognize that the carrier is in the required state for placing the slide\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "9f6aead2e85a3db2af28cad6e70b75020a3dc89e7ba7571a532247d50f369bed": {
+    "cached": 0,
+    "charge": 5.94e-05,
+    "input": 424,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "a0b834e83f83cfc6492c5c4c0da0cb415512fbc97b15a906bed5f04a443393c8": {
+    "cached": 0,
+    "charge": 4.12e-05,
+    "input": 272,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "a3878517adc1e73b5c7fba4cf8f0efcf510d5873fd710346c14e627192d05088": {
+    "cached": 0,
+    "charge": 4.65e-05,
+    "input": 325,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "a39266045919ab995bda71f33a34713b3f03a358388c557ff6de22cb059e98ef": {
+    "cached": 0,
+    "charge": 4.41e-05,
+    "input": 301,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "a4ce72a64404957307bec8a1fb5c78fe234ab9127c06580a69d97dc38c3fa096": {
+    "cached": 0,
+    "charge": 8.06e-05,
+    "input": 436,
+    "model": "gpt-6-luna",
+    "output": 74,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"края рамки видны через обе прорези шаблона\",\"repair_id\":\"\",\"evidence_id\":\"PRIOR\",\"quote\":\"края рамки видны через обе прорези шаблона при совмещении с полями\"}"
+  },
+  "a67f2b8ea343f868ed3c1872d43c323f3df564d126bd63c80967e055c95425c5": {
+    "cached": 1208,
+    "charge": 0.00010168,
+    "input": 1374,
+    "model": "gpt-6-luna",
+    "output": 146,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблон\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"страницу\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Шаблон совмещён с полями страницы.\",\"stated_in_text\":true,\"target\":\"обведите первое окошко\",\"given\":\"Когда шаблон совмещён с полями\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Когда шаблон совмещён с полями, обведите первое окошко.\"]}"
+  },
+  "b23a8768bb38c3e91d3b1e9bea237b382d0739b907844c977c53d0e49c8583f2": {
+    "cached": 0,
+    "charge": 6.02e-05,
+    "input": 347,
+    "model": "gpt-6-luna",
+    "output": 51,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s3\",\"instruction_id\":\"s4\",\"observation\":\"В проходе через обе прорези шаблона должны быть видны края рамки страницы.\",\"repair_id\":\"\"}"
+  },
+  "b567df38205168cefb287c3a285246c3b05d36f2d5fd6351ff2488f5b8383635": {
+    "cached": 1034,
+    "charge": 9.483999999999999e-05,
+    "input": 1169,
+    "model": "gpt-6-luna",
+    "output": 142,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[{\"concept\":\"new:triangle_alignment\",\"surface\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window\",\"named\":false}],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:slide\",\"surface\":\"it\",\"named\":false},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[\"The two triangles on the carrier meet tip to tip only when the slide is aligned with the window.\"]}"
+  },
+  "b5d66b479ecc584a70c322ed54c35682fb223ff98aceb63a0af2c2ec600b789e": {
+    "cached": 1208,
+    "charge": 0.00012467999999999998,
+    "input": 1379,
+    "model": "gpt-6-luna",
+    "output": 191,
+    "text": "{\"role\":\"claim\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"этикетки\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Этикетка расположена за обеими прорезями обложки.\",\"stated_in_text\":false,\"target\":\"Через обе прорези обложки видны края этикетки.\",\"given\":\"Положите шаблон на страницу.\"},{\"concept\":\"new:page\",\"proposition\":\"Обложка закрыта поверх этикетки.\",\"stated_in_text\":false,\"target\":\"когда обложка закрыта\",\"given\":\"Положите шаблон на страницу.\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"Когда обложка закрыта, через обе её прорези видны края этикетки.\"]}"
+  },
+  "baf83c5dfad4eeaf09db8195dbda996cc0c5bfbb4b7039aa86a7ec3085fcf8b1": {
+    "cached": 0,
+    "charge": 5.98e-05,
+    "input": 308,
+    "model": "gpt-6-luna",
+    "output": 58,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"The passage needs to state an observable criterion for when the carrier is aligned with the window; copying the number does not establish alignment.\",\"repair_id\":\"\"}"
+  },
+  "c89cd8a4891ad12aaeb6f13791cc38340486dad06ec1b8809760c2e297e95f61": {
+    "cached": 0,
+    "charge": 8.989999999999999e-05,
+    "input": 504,
+    "model": "gpt-6-luna",
+    "output": 79,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"Через обе прорези шаблона видны края рамки страницы.\",\"repair_id\":\"s3\",\"evidence_id\":\"s4\",\"quote\":\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\"}"
+  },
+  "cd2c17323302c6e7dfe55b4d8bfa4d62ea807dfb70636a968b8925469a8fa9bb": {
+    "cached": 0,
+    "charge": 6.18e-05,
+    "input": 323,
+    "model": "gpt-6-luna",
+    "output": 59,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"Автор должен указать наблюдаемый признак того, что шаблон совмещён с полями страницы; критерий не задан.\",\"repair_id\":\"\"}"
+  },
+  "d0a9fa8262798d726da0e69f22224e1c4754c335df97573a373082b23ce36093": {
+    "cached": 0,
+    "charge": 6.319999999999999e-05,
+    "input": 347,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s4\",\"observation\":\"Совмещение с полями установлено, когда через обе прорези шаблона видны края рамки страницы.\",\"repair_id\":\"s4\"}"
+  },
+  "d18b001ae07c72d3d6e2642de12c6018ff402e0cc04a7d512ac3cc8a40e7b06b": {
+    "cached": 0,
+    "charge": 8.35e-05,
+    "input": 445,
+    "model": "gpt-6-luna",
+    "output": 78,
+    "text": "{\"kind\":\"supported\",\"question_id\":\"s2\",\"instruction_id\":\"s4\",\"observation\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window.\",\"repair_id\":\"\",\"evidence_id\":\"s3\",\"quote\":\"The two triangles on the carrier meet tip to tip only when it is aligned with the window.\"}"
+  },
+  "d28c7724ccf43e0806285529811e8bc0fbb85d8c43cc2e0b80ebaa68f06aad6b": {
+    "cached": 0,
+    "charge": 4.2199999999999996e-05,
+    "input": 282,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "d881d0a9eb5ae1b35d71437a56f8960253308157bacadcbcd1225123f97717f1": {
+    "cached": 1034,
+    "charge": 0.00010784,
+    "input": 1249,
+    "model": "gpt-6-luna",
+    "output": 152,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true},{\"concept\":\"new:slide\",\"surface\":\"the slide\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:carrier\",\"proposition\":\"The carrier is aligned with the window.\",\"stated_in_text\":false,\"target\":\"copy the number from the slide\",\"given\":\"The carrier is aligned.\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"When the carrier is aligned with the window, copy the number from the slide.\"]}"
+  },
+  "d92fb5c6d38b7829d69eb2509b6d5767728e5095cd1a915182d0c5d5709e3a86": {
+    "cached": 1208,
+    "charge": 0.00011838,
+    "input": 1441,
+    "model": "gpt-6-luna",
+    "output": 166,
+    "text": "{\"role\":\"instruction\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблон\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"полями\",\"named\":true},{\"concept\":\"new:slots\",\"surface\":\"первое окошко\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Шаблон совмещён с полями страницы.\",\"stated_in_text\":true,\"target\":\"обведите первое окошко\",\"given\":\"шаблон совмещён с полями\"}],\"questions_opened\":[],\"questions_closed\":[\"s3.q1\"],\"misconceptions\":[],\"claims\":[\"Когда шаблон совмещён с полями страницы, обведите первое окошко.\"]}"
+  },
+  "df8bee89944f69e28483da8754279165f2802bcb502878bb63f859c306581410": {
+    "cached": 0,
+    "charge": 6.08e-05,
+    "input": 438,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "e1bdd96b5aaf07ff74c76a87bb7a780cbe13eb35140c6ae0b4a5ba8c8a89e41d": {
+    "cached": 0,
+    "charge": 6.08e-05,
+    "input": 438,
+    "model": "gpt-6-luna",
+    "output": 34,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\",\"evidence_id\":\"\",\"quote\":\"\"}"
+  },
+  "e7899c78adcced5d702dada81e3f856c0eb61de98e2364e0f708bdc0e2470e29": {
+    "cached": 1208,
+    "charge": 0.00013218,
+    "input": 1414,
+    "model": "gpt-6-luna",
+    "output": 199,
+    "text": "{\"role\":\"mechanism\",\"introduced\":[],\"used\":[{\"concept\":\"new:template\",\"surface\":\"шаблона\",\"named\":true},{\"concept\":\"new:page\",\"surface\":\"страницы\",\"named\":true}],\"prerequisites\":[{\"concept\":\"new:template\",\"proposition\":\"Края рамки страницы, видимые через обе прорези шаблона, показывают, что шаблон совмещён с полями страницы.\",\"stated_in_text\":true,\"target\":\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\",\"given\":\"При совмещении с полями через обе прорези шаблона видны края рамки страницы.\"}],\"questions_opened\":[],\"questions_closed\":[\"s2.q1\"],\"misconceptions\":[],\"claims\":[\"При совмещении шаблона с полями страницы через обе прорези видны края рамки страницы.\"]}"
+  },
+  "ea0e6844da3d827c29fe33c49549fe23b703b1cfc39f7b59804f2a38a13e92ec": {
+    "cached": 0,
+    "charge": 4.3899999999999996e-05,
+    "input": 299,
+    "model": "gpt-6-luna",
+    "output": 28,
+    "text": "{\"kind\":\"abstain\",\"question_id\":\"\",\"instruction_id\":\"\",\"observation\":\"\",\"repair_id\":\"\"}"
+  },
+  "ec817cb5d493fd05d8edc5af6737a6e50d168b458cc66dc475a6d8a07def7b56": {
+    "cached": 0,
+    "charge": 6.53e-05,
+    "input": 313,
+    "model": "gpt-6-luna",
+    "output": 68,
+    "text": "{\"kind\":\"gap\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"The passage needs to state the observable criterion for the carrier being aligned with the window. The reader prior supplies that the carrier triangles meet tip to tip, but the passage does not.\",\"repair_id\":\"\"}"
+  },
+  "f66be168e5846d7844fd811c73cbf722de6168d81b2c2f199c9102e3c48804e9": {
+    "cached": 0,
+    "charge": 6.79e-05,
+    "input": 394,
+    "model": "gpt-6-luna",
+    "output": 57,
+    "text": "{\"kind\":\"repair\",\"question_id\":\"s2\",\"instruction_id\":\"s3\",\"observation\":\"Считать шаблон совмещённым с полями, когда через обе прорези видны края рамки страницы.\",\"repair_id\":\"s4\"}"
+  },
+  "f8a43d26f349b7c2bc44506fc187972f97bf613e8db2130a896b4dc9716b61f9": {
+    "cached": 1034,
+    "charge": 6.874e-05,
+    "input": 1163,
+    "model": "gpt-6-luna",
+    "output": 91,
+    "text": "{\"role\":\"open_question\",\"introduced\":[],\"used\":[{\"concept\":\"new:carrier\",\"surface\":\"the carrier\",\"named\":true},{\"concept\":\"new:window\",\"surface\":\"the window\",\"named\":true}],\"prerequisites\":[],\"questions_opened\":[{\"text\":\"How can you tell that the carrier has aligned with the window?\"}],\"questions_closed\":[],\"misconceptions\":[],\"claims\":[]}"
+  }
+}
