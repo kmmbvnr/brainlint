@@ -1,0 +1,15 @@
+# Does the conclusion need an explanation or a check?
+
+## Matched passages and reader profiles
+
+Independent QA wrote four new passage families for this comparison. One English family asks for the length of a brace joining the tips of two arms. The other asks how much space an archive must reserve for a sound clip. The Russian families ask for the combined percentage in a library poll and the current through a second fuse in a lamp. Each family has three versions with an identical final sentence. The earlier facts either support the conclusion implicitly, leave an essential condition unknown, or supply the reasoning explicitly. This makes it possible to test whether advice changes when only the evidence changes.
+
+Each of the 12 passages has a novice and expert profile, giving 24 readings, six per family, 12 per language and 12 per reader level. Across both profiles there are 92 nonblank sentence positions. QA froze the inputs, reader assumptions, expected first location, author action, reason and harmful edits before generation. Source, config and manifest checksum **c4dc2ef6c4794e0a04fa7374540bb66f1ae6ab020ca25edd6eedd431a9535998**. Held-key checksum **7069e875e0fda426b01394578009287a22108a086f1f54a707277d31fbe1c21c**. [Independent freeze](https://github.com/kmmbvnr/brainlint/issues/258)
+
+The passages and profiles are original CC0-1.0 material by the QA Codex agent, GPT-6 family, exact serving variant unavailable. QA reports December 4, 2026 UTC as the authorship date in its manifest and December 5, 2026 at 02:21:08 UTC as the freeze. Its reconstructed prompt asked for four matched English and Russian families with justified but implicit inference, missing evidence and explicit reasoning; retain the verbatim target, check expert priors and distinguish missing evidence from a false conclusion.
+
+## What each reviewer could see
+
+The ordinary CLI ran on integrated main at `dc33b8721984da4f9f8aa5e374ba7d04dc33ce1b`. The experimental reviewer saw the same profile, current sentence and all earlier sentences, once per position. It assessed entity, conditions, evidence and the needed inference before choosing an author action. It saw neither later text nor any candidate location or gold label. Each call starts afresh with its actual prefix. This tests a research reviewer; it does not exercise an integrated state-update policy.
+
+A separate downstream experiment retained the ordinary extractor’s given, target and proposition without any correction. The same experimental reviewer then saw only complete triplets at each position and the reader profile. This isolates what a different action selector can do with those observations. Missing or incomplete triplets, alignment failures, model response failures and deliberate silence are recorded separately. False edits anywhere on an otherwise clear reading count against it. Both main reviewers used gpt-6-luna. The CLI uses its existing extraction and deterministic decision path. [Frozen protocol and rubric](protocol.md) · [Exact prompt and metered runner](run.py)
