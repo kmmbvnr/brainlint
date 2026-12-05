@@ -99,7 +99,7 @@ class ProcedureHistory:
             key = premise.strip(" .").casefold()
             if isinstance(pre, TaskMapping) and pre.candidate_claim:
                 key = pre.candidate_claim
-            known = pre.prior_level(state) >= 2
+            known = state.premise_level(pre) >= 2
             earlier = None if isinstance(pre, TaskMapping) else previous_claims.get(key)
             if pre.stated_in_text or known or earlier:
                 support = earlier
@@ -108,8 +108,7 @@ class ProcedureHistory:
                 elif pre.stated_in_text:
                     basis = "stated_in_text"
                 else:
-                    support = state.concepts[pre.concept].operational_at
-                    basis = "example_assumption" if support else "configured_prior"
+                    basis, support = state.premise_basis(pre)
                 connection = event(
                     "connection",
                     premise=premise,

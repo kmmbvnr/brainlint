@@ -25,6 +25,7 @@ from brainlint.models import (
     Span,
     TaskMapping,
 )
+from brainlint.profile_priors import ProfileReader
 from brainlint.reader import advance, prepare, word_count
 from brainlint.terms import TermEvidence
 
@@ -336,6 +337,7 @@ def run(
     memory: MemoryParameters | None = None,
     histories=None,
     experiments=None,
+    profile_priors=None,
     final_states: dict[str, ReaderState] | None = None,
 ) -> Iterator[SentenceStep]:
     """Score each sentence against the preceding reader state, then apply its evidence."""
@@ -349,7 +351,11 @@ def run(
     text_state = _TextState()
     legacy_questions = {}
     equivalents = {}
-    states = {p.id: ReaderState.from_persona(p) for p in personas.personas}
+    reader_type = ProfileReader if profile_priors is not None else ReaderState
+    states = {p.id: reader_type.from_persona(p) for p in personas.personas}
+    if profile_priors and profile_priors.arm == "B":
+        for persona in personas.personas:
+            states[persona.id].ordinary = ReaderState.from_persona(persona)
     previous_end = 0
     previous_section: int | None = None
     memory = memory or MemoryParameters.model_validate(load_defaults()["memory"])
@@ -476,6 +482,16 @@ def run(
             if section_start:
                 state.previous_role = None
                 state.unmotivated_run = False
+            if profile_priors is not None:
+                state.observe_priors(
+                    profile_priors,
+                    persona,
+                    language,
+                    extraction,
+                    sentence,
+                    index.position(sentence.span[0])[0],
+                    previous_claims,
+                )
             prepare(state, extraction, seconds, number, memory)
         prepare_predicates = getattr(decider, "prepare_predicates", None)
         if prepare_predicates is not None:
@@ -522,7 +538,17 @@ def run(
                 experiments[persona.id].observe(
                     sentence, extraction, state, index.position(sentence.span[0])[0]
                 )
-            advance(state, persona, sentence, extraction, end_time, number)
+            if profile_priors is None:
+                advance(state, persona, sentence, extraction, end_time, number)
+            else:
+                state.learn(
+                    persona,
+                    sentence,
+                    extraction,
+                    end_time,
+                    number,
+                    index.position(sentence.span[0])[0],
+                )
         for claim in extraction.claims:
             previous_claims[claim.strip(" .").casefold()] = sentence
         previous_step = (sentence, extraction)

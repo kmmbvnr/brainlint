@@ -349,6 +349,13 @@ class ReaderState(_Model):
             concepts={cid: ConceptState(level=level) for cid, level in persona.overlay.items()},
         )
 
+    def premise_level(self, pre: Prerequisite) -> Mastery:
+        return pre.prior_level(self)
+
+    def premise_basis(self, pre: Prerequisite):
+        source = self.concepts[pre.concept].operational_at
+        return ("example_assumption" if source else "configured_prior"), source
+
     def load(self, extraction: Extraction) -> int:
         return sum(self.level(c) < 2 or self.concepts[c].cold for c in extraction.concept_ids())
 

@@ -173,7 +173,7 @@ class RuleDecider:
             if (
                 not pre.stated_in_text
                 and pre.concept not in introduced
-                and pre.prior_level(state) < 2
+                and state.premise_level(pre) < 2
             ):
                 if isinstance(pre, ObservationBridge):
                     bridge = pre.concept
