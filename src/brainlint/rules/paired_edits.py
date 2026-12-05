@@ -1,0 +1,74 @@
+"""A definition and a separate inference may both block the same step."""
+
+from brainlint.models import Role
+from brainlint.rules.messages import message
+
+
+def paired_edit(step, reader, primary, profile, steps_by_id, repairs):
+    if primary.rule_id not in ("LOD002", "LOD003"):
+        return None
+    if step.extraction.role not in (Role.INSTRUCTION, Role.CLAIM):
+        return None
+    candidates = {s.rule_id: s for s in reader.decision.candidates}
+    term, reason = candidates.get("LOD003"), candidates.get("LOD002")
+    if not term or not reason or not reason.detail or reason.detail.endswith("?"):
+        return None
+    if (
+        len(term.concepts) != 1
+        or term.object_id == reason.object_id
+        or profile.overlay.get(term.object_id, 2) >= 2
+        or not any(
+            event["kind"] == "gap" and event["premise"].rstrip(".") == reason.detail
+            for event in reader.reading_events
+        )
+    ):
+        return None
+
+    first_use = step.sentence.span[0]
+    definition = None
+    for sid in reader.decision.withdrawn.get("LOD003", ()):
+        other = steps_by_id[sid]
+        # A previously reported term is already covered at its earlier citation.
+        if other.sentence.span[0] <= first_use:
+            return None
+        if other.extraction.role == Role.DEFINITION and any(
+            ref.concept == term.object_id and ref.span for ref in other.extraction.introduced
+        ):
+            definition = other.sentence
+
+    reason_source = repairs.get((reader.persona_id, step.sentence.id, reason.detail))
+    # Separately sourced evidence distinguishes two changes from two labels
+    # for one edit. A single later sentence can itself provide both.
+    if definition is not None and definition.id == reason_source:
+        return None
+    if not reason_source and not definition:
+        # Distinct, explicitly configured prior needs are stronger evidence than
+        # two model-generated IDs. A proposed gloss of the very term can itself
+        # be the missing premise, so leave that ambiguous case as one edit.
+        independent = (
+            reason.object_id in profile.overlay
+            and profile.overlay[reason.object_id] < 2
+            and term.quote.casefold() not in reason.detail.casefold()
+        )
+        if not independent:
+            return None
+    if primary.rule_id == "LOD003":
+        return ("LOD002", reason.quote, reason.detail, reason_source)
+    if definition is not None:
+        return ("LOD003", term.quote, definition.text, definition.id)
+    return None
+
+
+def edit_message(lang, rule, readers, quote, detail, line):
+    if rule == "LOD003" and line is not None:
+        audience = ", ".join(readers)
+        if lang == "ru":
+            return (
+                f"Для читателей {audience} поясните, что здесь означает «{quote}». "
+                f"Сравните с употреблением в строке {line}: {detail}"
+            )
+        return (
+            f"For {audience} readers, identify what “{quote}” refers to here. "
+            f"Compare its use on line {line}: {detail}"
+        )
+    return message(lang, rule, readers, quote, detail, [], repair_line=line)

@@ -156,4 +156,5 @@ def advice_items(diagnostic, personas, lang):
         key = "expert_redundancy" if rule == "RED001" and primary.id not in readers else rule
         action = ADVICE[key][int(ru)].format(readers=audience, primary=primary.id)
         actions.append(f"{rule}: {prompt}{action}")
+    actions.extend(edit["message"] for edit in diagnostic.metrics.get("additional_edits", ()))
     return actions

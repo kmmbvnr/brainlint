@@ -18,6 +18,7 @@ from brainlint.rules import REGISTRY, Rule, all_rules
 from brainlint.rules.decider import RuleDecider
 from brainlint.rules.messages import message as reader_message
 from brainlint.rules.messages import replay_message
+from brainlint.rules.paired_edits import edit_message, paired_edit
 from brainlint.rules.postpass import finalize
 from brainlint.sources import SourceText
 from brainlint.splitter import split_source
@@ -208,20 +209,52 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
     The affected personas are merged into ``metrics.personas`` and named in the message.
     """
     order = ctx.analysis.personas.ids
-    repair_lines = {
-        (reader.persona_id, event["earlier"], event["premise"].rstrip(".")): event["line"]
+    repair_sources = {
+        (reader.persona_id, event["earlier"], event["premise"].rstrip(".")): event["sentence"]
         for step in ctx.analysis.steps
         for reader in step.personas
         for event in reader.reading_events
         if event["kind"] == "repair"
     }
     diagnostics = []
+    steps_by_id = {s.sentence.id: s for s in ctx.analysis.steps}
+    profiles = {p.id: p for p in ctx.analysis.personas.personas}
     for step in ctx.analysis.steps:
         groups = {}
         for reader in step.personas:
             for signal in reader.decision.signals:
                 key = signal.rule_id, signal.span or step.sentence.span, signal.variant
                 groups.setdefault(key, {}).setdefault(reader.persona_id, []).append(signal)
+        additions = {}
+        for reader in step.personas:
+            for signal in reader.decision.signals:
+                extra = paired_edit(
+                    step,
+                    reader,
+                    signal,
+                    profiles[reader.persona_id],
+                    steps_by_id,
+                    repair_sources,
+                )
+                if not extra:
+                    continue
+                rule, quote, detail, source = extra
+                group_key = (rule, signal.span or step.sentence.span, "")
+                existing = groups.get(group_key, {})
+                # Share the same move across audiences when another reader already
+                # has it as their primary action at this location.
+                if rule == "LOD002" and any(
+                    other.quote == quote
+                    and other.detail == detail
+                    and repair_sources.get((rid, step.sentence.id, detail)) == source
+                    for rid, signals in existing.items()
+                    for other in signals
+                ):
+                    reason = next(s for s in reader.decision.candidates if s.rule_id == rule)
+                    existing[reader.persona_id] = [reason]
+                else:
+                    key = signal.rule_id, signal.span or step.sentence.span, signal.variant
+                    additions.setdefault(key, {}).setdefault(extra, []).append(reader.persona_id)
         for (rule_id, span, variant), group in groups.items():
             if rule_id not in REGISTRY:
                 raise ValueError(f"{step.sentence.id}: unknown rule id {rule_id}")
@@ -273,8 +306,10 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     evidence.setdefault(reader, []).append(item)
                     repaired_at = None
                     if rule_id == "LOD002" and not variant:
-                        repaired_at = repair_lines.get((reader, step.sentence.id, signal.detail))
-                        if repaired_at:
+                        repair_id = repair_sources.get((reader, step.sentence.id, signal.detail))
+                        if repair_id:
+                            repair = steps_by_id[repair_id].sentence
+                            repaired_at = ctx.index.position(repair.span[0])[0]
                             item["repair_line"] = repaired_at
                     key = (
                         signal.quote,
@@ -304,6 +339,26 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     )
                     for (quote, detail, refs, count, repair_line), readers in audiences.items()
                 )
+            companion_audiences = additions.get((rule_id, span, variant), {})
+            if companion_audiences:
+                edits = []
+                for (rule, quote, detail, source_id), ids in companion_audiences.items():
+                    source = steps_by_id[source_id].sentence if source_id else None
+                    line = ctx.index.position(source.span[0])[0] if source else None
+                    action = edit_message(ctx.config.lang, rule, ids, quote, detail, line)
+                    edits.append(
+                        dict(
+                            rule=rule,
+                            readers=ids,
+                            quote=quote,
+                            detail=detail,
+                            source_line=line,
+                            source_span=source.span if source else None,
+                            message=action,
+                        )
+                    )
+                    message += " " + action
+                metrics["additional_edits"] = edits
             diagnostics.append(
                 ctx.diagnostic(
                     *span,
