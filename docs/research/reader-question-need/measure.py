@@ -11,7 +11,7 @@ from overlay import QUD, reader_finalize
 from brainlint.cli import main
 
 
-def measure(source, fixture, config, lang, relations=None):
+def measure(source, fixture, config, lang, relations=None, *, full=False):
     stream = io.StringIO()
     ledger = {}
     postpass = (
@@ -50,7 +50,7 @@ def measure(source, fixture, config, lang, relations=None):
             "message": d["message"],
         }
         for d in result["diagnostics"]
-        if d["rule_id"] in QUD
+        if full or d["rule_id"] in QUD
     ]
     author = {
         p["reader"]: p["open_questions"] for p in result["texts"][0]["summary"]["reader_outcomes"]
