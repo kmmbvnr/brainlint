@@ -86,6 +86,16 @@ class Decider(Protocol):
     ) -> Decision: ...
 
 
+class NullExtractor:
+    """Zero-cost pass-through extractor used when LunaDecider runs without Layer 1 outputs."""
+
+    def __init__(self, client=None) -> None:
+        self.client = client
+
+    def extract(self, sentence: Sentence, context: ExtractionContext) -> Extraction:
+        return Extraction()
+
+
 class OkDecider:
     """Raises nothing. The decision layer and the rule checks come in the rule issues."""
 
@@ -292,7 +302,9 @@ def build_decider(config: Config, *, extractor: Extractor | None = None) -> Deci
     return RuleDecider(config)
 
 
-def build_backends(config: Config, *, source: str | None = None) -> tuple[Extractor, Decider]:
+def build_backends(
+    config: Config, *, source: str | None = None, need_extraction: bool = True
+) -> tuple[Extractor, Decider]:
     """The extractor and decider selected by ``llm.backend`` and ``decider``."""
     from brainlint.goals import DecisionsBackend
     from brainlint.reader_decider import LunaDecider
@@ -300,12 +312,17 @@ def build_backends(config: Config, *, source: str | None = None) -> tuple[Extrac
     enabled = config.uses_decisions
     pricing = config.llm["pricing"]
     if config.backend == "openai":
-        from brainlint.llm import make_openai_extractor
+        from brainlint.llm import make_openai_client, make_openai_extractor
 
-        extractor = make_openai_extractor(config.llm)
         if config.decider == "luna":
+            if not need_extraction:
+                client = make_openai_client(config.llm)
+                goal = DecisionsBackend(pricing, client=client)
+                return NullExtractor(client=client), LunaDecider(config, client=client, goal=goal)
+            extractor = make_openai_extractor(config.llm)
             goal = DecisionsBackend(pricing, client=extractor.client)
             return extractor, LunaDecider(config, client=extractor.client, goal=goal)
+        extractor = make_openai_extractor(config.llm)
         goal = DecisionsBackend(pricing, client=extractor.client) if enabled else None
         return extractor, RuleDecider(config, goal)
     if config.backend == "replay":

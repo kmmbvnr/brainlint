@@ -121,7 +121,17 @@ def run_check(args: argparse.Namespace) -> int:
             if config.backend != "replay":
                 raise ConfigError("--profile-priors requires --backend replay")
             profile_priors = ProfileCache.load(args.profile_priors)
-        build_backends(config)  # fail once, before any file, on a missing key or fixture
+        need_extraction = bool(
+            args.explain
+            or args.reader_summary
+            or args.passage_review
+            or args.record
+            or config.decider != "luna"
+            or config.backend != "openai"
+        )
+        build_backends(
+            config, need_extraction=need_extraction
+        )  # fail once, before any file, on a missing key or fixture
     except (ConfigError, BackendError) as exc:
         _error(str(exc))
         return EXIT_ERROR
@@ -140,7 +150,9 @@ def run_check(args: argparse.Namespace) -> int:
     for path in paths:
         try:
             source = read_source(path, args.stdin_format)
-            extractor, decider = build_backends(config, source=source.path)
+            extractor, decider = build_backends(
+                config, source=source.path, need_extraction=need_extraction
+            )
             if args.record:
                 file_records = []
                 extractor = Recorder(extractor, file_records)

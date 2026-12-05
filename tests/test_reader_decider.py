@@ -547,3 +547,193 @@ def test_lod003_deduplicated_within_section(monkeypatch, tmp_path):
     result = lint(make_source("tool.md", text, "md"), cfg, extractor)
     assert len(result.diagnostics) == 1
     assert result.diagnostics[0].metrics["sentence"] == "s1"
+
+
+def test_null_extractor_skips_layer1_for_default_luna_cli(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-used")
+    from brainlint.backends import NullExtractor
+
+    cfg = load_config()
+    ext_fast, dec_fast = build_backends(cfg, need_extraction=False)
+    assert isinstance(ext_fast, NullExtractor)
+    assert isinstance(dec_fast, LunaDecider)
+
+    doc = tmp_path / "fast.md"
+    doc.write_text("Tighten the collet before starting the spindle.\n", encoding="utf-8")
+    cfg_path = tmp_path / "brainlint.yaml"
+    cfg_path.write_text(
+        "lang: en\ndecider: luna\npersonas:\n"
+        "  - id: novice\n    audience: primary\n"
+        "    stereotype: Beginner\n    goal: Mount bit\n"
+        "    load_ceiling: 3\n    informativeness_floor: 0\n",
+        encoding="utf-8",
+    )
+    client = FakeLunaClient(
+        decisions_fn=lambda b: _preds({"LOD003": 0.10, "LOD002": 0.10, "stumble": 0.10}, b),
+        stage2_fn=lambda r: {"rule": "none", "quote": "", "reason": "", "edit": ""},
+    )
+    import brainlint.llm as llm_mod
+
+    monkeypatch.setattr(llm_mod, "make_openai_client", lambda llm_cfg, client=None: client or _c)
+    _c = client
+    code = cli.main(["check", str(doc), "--config", str(cfg_path), "--format", "json"])
+    assert code == 0
+    # Zero Layer 1 extraction calls made!
+    assert len(client.extract_requests) == 0
+    assert len(client.decisions_requests) == 1
+
+
+def test_misconception_enum_and_failure_aware_state(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    text = "The rotor uses a spline.\n\nNext align the spline carefully.\n"
+    personas = [
+        {
+            "id": "novice",
+            "audience": "primary",
+            "stereotype": "New technician",
+            "goal": "Assemble the shaft",
+            "misconceptions": [{"id": "glue_holds", "text": "The rotor is held by glue."}],
+        }
+    ]
+    cfg = _base_config(personas)
+    schemas_seen = []
+    s1_payloads = []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            return _preds(
+                {
+                    "genuine_blocker": 0.85,
+                    "not_already_covered": 0.90,
+                    "not_resolved_immediately": 0.90,
+                },
+                body,
+            )
+        s1_payloads.append(inp)
+        return _preds({"LOD003": 0.95}, body)
+
+    def stage2_fn(req):
+        schemas_seen.append(req["text"]["format"]["schema"])
+        cur = json.loads(req["input"][1]["content"])["current_sentence"]
+        if "uses a spline" in cur:
+            return {
+                "rule": "LOD003",
+                "quote": "spline",
+                "reason": "Undefined term spline.",
+                "edit": "Define spline.",
+                # Model tries to claim spline was taught even though step broke
+                "taught_terms": ["spline"],
+                "addressed_misconceptions": [],
+            }
+        return {
+            "rule": "none",
+            "quote": "",
+            "reason": "",
+            "edit": "",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    extractor = make_openai_extractor(cfg.llm, client=client)
+    result = lint(make_source("shaft.md", text, "md"), cfg, extractor)
+    assert len(result.diagnostics) == 1
+    # Explicit enum on addressed_misconceptions
+    assert schemas_seen[0]["properties"]["addressed_misconceptions"]["items"]["enum"] == [
+        "glue_holds"
+    ]
+    # Failure-aware state: broken s1 did not add 'spline' to taught_so_far and recorded stumble
+    assert "spline" not in s1_payloads[1]["taught_so_far"]
+    assert s1_payloads[1]["recent_stumbles"] == [
+        {"sentence": "s1", "rule": "LOD003", "quote": "spline"}
+    ]
+
+
+def test_stage2_malformed_json_retries_once_and_abstains(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    text = "Tighten the collet.\n"
+    personas = [
+        {"id": "novice", "audience": "primary", "stereotype": "Beginner", "goal": "Mount bit"}
+    ]
+    cfg = _base_config(personas)
+    attempts = 0
+
+    class BrokenStage2Client(FakeLunaClient):
+        def create(self, **request):
+            nonlocal attempts
+            fmt_name = request.get("text", {}).get("format", {}).get("name")
+            if fmt_name == "iterative_reader_step":
+                attempts += 1
+                return SimpleNamespace(
+                    output=[],
+                    output_text="{not valid json",
+                    usage=SimpleNamespace(
+                        input_tokens=100,
+                        output_tokens=10,
+                        input_tokens_details=SimpleNamespace(cached_tokens=0),
+                    ),
+                )
+            return super().create(**request)
+
+    client = BrokenStage2Client(
+        decisions_fn=lambda b: _preds({"LOD003": 0.95}, b),
+        stage2_fn=lambda r: {},
+    )
+    extractor = make_openai_extractor(cfg.llm, client=client)
+    decider = LunaDecider(cfg, client=client)
+    result = lint(make_source("bad.md", text, "md"), cfg, extractor, decider)
+    assert attempts == 2
+    assert decider.abstentions == 1
+    assert result.diagnostics == []
+
+
+def test_multi_persona_batch_and_stage3_parallel_deterministic(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    text = "Tighten the collet.\n\nCheck the runout.\n"
+    personas = [
+        {"id": "novice", "audience": "primary", "stereotype": "Beginner", "goal": "Use router"},
+        {"id": "target", "audience": "secondary", "stereotype": "Hobbyist", "goal": "Use router"},
+        {"id": "expert", "audience": "secondary", "stereotype": "Machinist", "goal": "Check log"},
+    ]
+    cfg = _base_config(personas)
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            return _preds(
+                {
+                    "genuine_blocker": 0.9,
+                    "not_already_covered": 0.9,
+                    "not_resolved_immediately": 0.9,
+                },
+                body,
+            )
+        is_expert = "Machinist" in inp["reader"]["stereotype"]
+        return _preds({"LOD003": 0.05 if is_expert else 0.95}, body)
+
+    def stage2_fn(req):
+        cur = json.loads(req["input"][1]["content"])["current_sentence"]
+        term = "collet" if "collet" in cur else "runout"
+        return {
+            "rule": "LOD003",
+            "quote": term,
+            "reason": f"Undefined {term}.",
+            "edit": f"Define {term}.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    extractor = make_openai_extractor(cfg.llm, client=client)
+    result = lint(make_source("multi.md", text, "md"), cfg, extractor)
+    assert len(result.diagnostics) == 2
+    assert [d.metrics["personas"] for d in result.diagnostics] == [
+        ["novice", "target"],
+        ["novice", "target"],
+    ]

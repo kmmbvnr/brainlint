@@ -537,6 +537,12 @@ def run(
         prepare_predicates = getattr(decider, "prepare_predicates", None)
         if prepare_predicates is not None:
             prepare_predicates(sentence, extraction, personas.personas, states)
+        decide_batch = getattr(decider, "decide_batch", None)
+        batch_decisions = (
+            decide_batch(sentence, extraction, personas.personas, states)
+            if decide_batch is not None and len(personas.personas) > 1
+            else None
+        )
         for persona in personas.personas:
             state = states[persona.id]
             load = len(terms.loaded_refs(sentence, extraction, state))
@@ -565,7 +571,11 @@ def run(
                 for cid in extraction.concept_ids()
                 if cid in state.concepts and state.concepts[cid].cold and state.concepts[cid].taught
             )
-            decision = decider.decide(sentence, extraction, persona, state)
+            decision = (
+                batch_decisions[persona.id]
+                if batch_decisions is not None
+                else decider.decide(sentence, extraction, persona, state)
+            )
             if experiments:
                 experiments[persona.id].observe(
                     sentence, extraction, state, index.position(sentence.span[0])[0]
