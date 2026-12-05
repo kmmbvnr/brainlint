@@ -343,3 +343,12 @@ def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous)
     assert "studio arrival cue" in warning.message and "studio departure cue" in warning.message
     assert warning.message.endswith("?")
     assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
+
+
+@pytest.mark.parametrize("prefix", ["", "Under normal conditions, "])
+def test_a_return_to_the_same_words_can_reverse_the_relation(prefix):
+    from brainlint.canonical import reverses_source_order
+
+    required = "The author interviewed the editor."
+    assert reverses_source_order(required, prefix + "the editor interviewed the author.")
+    assert not reverses_source_order(required, prefix + "the author interviewed the editor.")

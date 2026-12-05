@@ -9,7 +9,7 @@ class ExperimentState:
     evidence: dict = field(default_factory=dict)
     pending_method: list[dict] = field(default_factory=list)
 
-    def observe(self, sentence, extraction, reader, line, heading):
+    def observe(self, sentence, extraction, reader, line):
         text = sentence.text
         observation = extraction.experiment
         if not observation or not observation.quote.strip() or observation.quote not in text:

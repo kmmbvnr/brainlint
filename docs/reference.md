@@ -26,8 +26,8 @@ Russian word forms, a per-text registry of `new:<id>` concepts).
   BRAINLINT_OFFLINE=1 BRAINLINT_OFFLINE_VERSION=extract-v2 brainlint check article.md
   ```
 
-  Use `extract-v4` for the current base extractor or `extract-v3` and `extract-v2` for
-  earlier base extractors. Each lookup still requires that version's exact reader context.
+  Use `extract-v4` for the current extractor or `extract-v3` and `extract-v2` for
+  earlier versions. A pinned version can use its own base and repair cache entries. Each lookup still requires that version's exact reader context.
   Automatic offline lookup can also use a matching repair observation before falling
   back to a base extraction. Old system prompts are reconstructed only for local cache keys.
   New requests use v4. Its experiment summary requires a stage and a verbatim source quote.

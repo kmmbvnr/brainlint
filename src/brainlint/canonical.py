@@ -17,6 +17,7 @@ word stems, so Russian case forms match ("корзина", "корзину", "к
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Any
 
 from brainlint.models import (
@@ -76,14 +77,21 @@ def match_key(text: str) -> str:
 
 
 def reverses_source_order(first: str, second: str) -> bool:
-    """Reject an unsupported reordering of distinct words shared by two propositions.
+    """Reject an assertion made by permuting the same normalized words.
 
     Changing order can also be a legitimate paraphrase. This guard abstains in
     that case; preserved order alone does not establish a semantic relationship.
     """
     left = match_key(first).split()
     right = match_key(second).split()
-    return sorted(left) == sorted(right) and left != right
+    # A contextual preface may add words to an otherwise identical assertion.
+    # Preserve every occurrence and its order when one assertion contains all
+    # the words of the other. A match only rejects conflicts; it cannot prove a repair.
+    short, long = (left, right) if len(left) <= len(right) else (right, left)
+    if not short or Counter(short) - Counter(long):
+        return False
+    remaining = iter(long)
+    return not all(word in remaining for word in short)
 
 
 class Canonicalizer:

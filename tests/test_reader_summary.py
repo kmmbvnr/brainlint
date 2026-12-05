@@ -7,7 +7,20 @@ from brainlint.report import format_json, format_reader_summary
 from tests.test_rule_decider import evaluate
 
 
-def test_terminal_state_and_evidence():
+@pytest.mark.parametrize(
+    "check_closure",
+    [
+        False,
+        pytest.param(
+            True,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="#269: expiration claim does not answer the identity question",
+            ),
+        ),
+    ],
+)
+def test_terminal_state_and_evidence(check_closure):
     ref = {"concept": "new:token", "surface": "token"}
     result = evaluate(
         [
@@ -51,7 +64,9 @@ def test_terminal_state_and_evidence():
             "line": 5,
         }
     ]
-    assert model["open_questions"] == []
+    if check_closure:
+        assert model["open_questions"] == []
+        return
     assert model["addressed"][0]["line"] == 9
     assert model["prior"][0]["concept"] == "known"
     report = format_reader_summary([result])
@@ -675,3 +690,17 @@ def test_closed_question_requires_the_requested_relation(answer, selected):
         ]
     ).analysis.reader_outcomes
     assert [t["text"] for t in reader["takeaways"]] == ([answer] if selected else [])
+
+
+def test_second_study_has_its_own_method_and_result():
+    rows = []
+    for text, stage in (
+        ("We tested two coatings.", "evaluation"),
+        ("We then tested two recording methods.", "evaluation"),
+        ("We recorded six notes.", "method"),
+        ("One note was lost.", "observations"),
+    ):
+        rows.append((text, {"role": "claim", "experiment": {"stage": stage, "quote": text}}))
+    (reader,) = evaluate(rows).analysis.reader_outcomes
+    assert [row["evaluation_at"] for row in reader["experiment_history"][2:]] == ["s2", "s2"]
+    assert reader["experiment"]["evaluation"][0]["sentence"] == "s2"

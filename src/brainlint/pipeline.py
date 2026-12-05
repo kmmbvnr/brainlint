@@ -296,7 +296,7 @@ def _question_key(text):
     return ("cause", match_key(body))
 
 
-def _swapped_participants(question, extraction):
+def _grounded_answer(question, extraction):
     refs = [ref for ref in (*extraction.used, *extraction.introduced) if ref.named and ref.span]
     question_order = []
     for ref in sorted(refs, key=lambda r: r.span):
@@ -304,7 +304,13 @@ def _swapped_participants(question, extraction):
         where = (" " + match_key(question.text) + " ").find(" " + words + " ")
         if words and where >= 0:
             question_order.append(where)
-    return question_order != sorted(question_order)
+    if question_order != sorted(question_order):
+        return False
+    # The claimed answer must have support beyond a bare closure id. Require
+    # a source-bound topic or a quoted observation and conclusion.
+    return bool(question_order) or any(
+        p.target and p.given and p.target != p.given for p in extraction.prerequisites
+    )
 
 
 def _fence_tokens(text):
@@ -443,7 +449,7 @@ def run(
         closed = []
         for qid in extraction.questions_closed:
             question = text_state.questions.get(qid)
-            if not question or _swapped_participants(question, extraction):
+            if not question or not _grounded_answer(question, extraction):
                 continue
             closed.append(qid)
             for other in sorted(equivalents.get(qid, ())):
@@ -514,7 +520,7 @@ def run(
             )
             if experiments:
                 experiments[persona.id].observe(
-                    sentence, extraction, state, index.position(sentence.span[0])[0], heading
+                    sentence, extraction, state, index.position(sentence.span[0])[0]
                 )
             advance(state, persona, sentence, extraction, end_time, number)
         for claim in extraction.claims:

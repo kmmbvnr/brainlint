@@ -215,7 +215,7 @@ class OpenAIExtractor:
         self.offline_version = offline_version
         self.canonicalizer: Canonicalizer | None = None
         self._offline_questions = ()
-        self._offline_extra_ids = set()
+        self._offline_closed = set()
         self.last_raw: dict[str, Any] | None = None
         self.last_prompt_version: str | None = None
 
@@ -354,16 +354,20 @@ class OpenAIExtractor:
         if self.offline_only:
             if context.legacy_questions is not None:
                 candidates.append(context.legacy_questions)
-            # Older versions sometimes kept an observer-closed question pending.
-            # Try the last successful cache context plus newly opened questions.
-            # Only an exact original cache hash authorizes using any response.
-            retained = {q.id: q for q in self._offline_questions}
-            retained.update((q.id, q) for q in context.open_questions)
-            current_ids = {q.id for q in context.open_questions}
-            candidates.append(
-                tuple(q for q in retained.values() if q.id in current_ids | self._offline_extra_ids)
-            )
-            candidates.append(tuple(retained.values()))
+            # Continue the historical prefix whose exact key matched at the previous
+            # step. A historical reader might accept or reject the last observer closure.
+            # These alternatives affect local lookup only; they never close reader questions.
+            if context.read_so_far:
+                previous_id = context.read_so_far[-1].id
+                new_ids = {previous_id}
+                if context.section_start:
+                    new_ids.add(f"heading-{sentence.section}")
+                new_questions = tuple(q for q in context.open_questions if q.opened_at in new_ids)
+                for removed in (self._offline_closed, set()):
+                    candidates.append(
+                        tuple(q for q in self._offline_questions if q.id not in removed)
+                        + new_questions
+                    )
         for questions in candidates:
             recorded_context = replace(context, open_questions=questions)
             try:
@@ -377,7 +381,7 @@ class OpenAIExtractor:
             raise error
         if self.offline_only:
             self._offline_questions = questions
-            self._offline_extra_ids = {q.id for q in questions} - current_ids
+            self._offline_closed = set(raw.get("questions_closed", ()))
         self.last_raw = raw
         extraction = self.canonicalizer.extraction(
             raw,
