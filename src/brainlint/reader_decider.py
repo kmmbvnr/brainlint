@@ -147,6 +147,11 @@ STAGE3_PREDICATES = {
         "current_sentence, plus any following code block), does the flagged problem remain "
         "unresolved (i.e. NOT immediately defined, bridged, or clarified right after)?"
     ),
+    "edit_logically_sound": (
+        "For this LOD002 missing-bridge finding, is the proposed reason and edit logically "
+        "sound and accurate — i.e., does it identify a real missing connecting premise rather "
+        "than asking the author to justify a factually wrong claim or supplying a non-sequitur?"
+    ),
 }
 
 
@@ -300,6 +305,7 @@ class LunaDecider:
         self.gate_blocker = float(config.llm.get("decision_gate_blocker", 0.30))
         self.gate_covered = float(config.llm.get("decision_gate_covered", 0.50))
         self.gate_resolved = float(config.llm.get("decision_gate_resolved", 0.50))
+        self.gate_sound = float(config.llm.get("decision_gate_sound", 0.50))
         self.usage = Usage(model=self.model, pricing=config.llm["pricing"])
         self.responses: dict[str, dict[str, Any]] = {}
         self.replayed = 0
@@ -396,7 +402,7 @@ class LunaDecider:
         params: dict[str, Any] = {
             "model": self.model,
             "store": self.store,
-            "max_output_tokens": 550,
+            "max_output_tokens": 1000,
             "input": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_content},
@@ -677,10 +683,12 @@ class LunaDecider:
                             "edit": signal.note,
                         },
                     }
+                    check_sound = signal.rule_id == "LOD002"
                     s3_questions = [
                         {"type": "predicate", "name": name, "instructions": instr}
                         for name, instr in STAGE3_PREDICATES.items()
-                        if name != "not_resolved_immediately" or has_lookahead
+                        if (name != "not_resolved_immediately" or has_lookahead)
+                        and (name != "edit_logically_sound" or check_sound)
                     ]
                     s3_body = {
                         "model": DECISIONS_MODEL,
@@ -726,6 +734,8 @@ class LunaDecider:
             p_block = probs.get("genuine_blocker")
             p_cov = probs.get("not_already_covered")
             p_res = probs.get("not_resolved_immediately", 1.0) if has_lookahead else 1.0
+            check_sound = signal.rule_id == "LOD002"
+            p_sound = probs.get("edit_logically_sound", 1.0) if check_sound else 1.0
 
             passed = (
                 p_block is not None
@@ -733,11 +743,19 @@ class LunaDecider:
                 and p_cov is not None
                 and p_cov >= self.gate_covered
                 and (not has_lookahead or (p_res is not None and p_res >= self.gate_resolved))
+                and (not check_sound or (p_sound is not None and p_sound >= self.gate_sound))
             )
             if not passed:
                 if has_lookahead and p_res is not None and p_res < self.gate_resolved:
                     decision.withdrawn[signal.rule_id] = next_ids or ["cataphora"]
-                elif p_block is None or p_cov is None or (has_lookahead and p_res is None):
+                elif check_sound and p_sound is not None and p_sound < self.gate_sound:
+                    decision.withdrawn[signal.rule_id] = ["unsound_edit"]
+                elif (
+                    p_block is None
+                    or p_cov is None
+                    or (has_lookahead and p_res is None)
+                    or (check_sound and p_sound is None)
+                ):
                     decision.withdrawn[signal.rule_id] = ["refusal"]
                 else:
                     decision.withdrawn[signal.rule_id] = ["gate"]

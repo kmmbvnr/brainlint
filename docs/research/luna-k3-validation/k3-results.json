@@ -1,0 +1,2123 @@
+{
+  "summary": {
+    "brainlint_luna": {
+      "runs": [
+        {
+          "pos_hit": 4,
+          "pos_exact": 3,
+          "sil_all": 23,
+          "sil_expert": 16,
+          "sil_ctrl": 7,
+          "total_exact": 26,
+          "precision": 0.6,
+          "usd": 0.01491,
+          "mean_latency_s": 5.096
+        },
+        {
+          "pos_hit": 7,
+          "pos_exact": 6,
+          "sil_all": 21,
+          "sil_expert": 16,
+          "sil_ctrl": 5,
+          "total_exact": 27,
+          "precision": 0.6,
+          "usd": 0.015114,
+          "mean_latency_s": 5.263
+        },
+        {
+          "pos_hit": 6,
+          "pos_exact": 6,
+          "sil_all": 21,
+          "sil_expert": 16,
+          "sil_ctrl": 5,
+          "total_exact": 27,
+          "precision": 0.6667,
+          "usd": 0.014554,
+          "mean_latency_s": 4.869
+        }
+      ],
+      "mean_pos_exact": 5,
+      "sd_pos_exact": 1.73,
+      "mean_sil_all": 21.67,
+      "sd_sil_all": 1.15,
+      "mean_total": 26.67,
+      "mean_precision": 0.6222,
+      "mean_usd": 0.01486,
+      "mean_latency_s": 5.076
+    },
+    "standalone_luna_low": {
+      "runs": [
+        {
+          "pos_hit": 8,
+          "pos_exact": 7,
+          "sil_all": 1,
+          "sil_expert": 1,
+          "sil_ctrl": 0,
+          "total_exact": 8,
+          "precision": 0.2258,
+          "usd": 0.005445,
+          "mean_latency_s": 2.449
+        },
+        {
+          "pos_hit": 8,
+          "pos_exact": 7,
+          "sil_all": 3,
+          "sil_expert": 3,
+          "sil_ctrl": 0,
+          "total_exact": 10,
+          "precision": 0.2414,
+          "usd": 0.005106,
+          "mean_latency_s": 2.163
+        },
+        {
+          "pos_hit": 8,
+          "pos_exact": 7,
+          "sil_all": 4,
+          "sil_expert": 3,
+          "sil_ctrl": 1,
+          "total_exact": 11,
+          "precision": 0.25,
+          "usd": 0.005514,
+          "mean_latency_s": 2.305
+        }
+      ],
+      "mean_pos_exact": 7,
+      "sd_pos_exact": 0.0,
+      "mean_sil_all": 2.67,
+      "sd_sil_all": 1.53,
+      "mean_total": 9.67,
+      "mean_precision": 0.2391,
+      "mean_usd": 0.00536,
+      "mean_latency_s": 2.306
+    },
+    "standalone_astra_low": {
+      "runs": [
+        {
+          "pos_hit": 8,
+          "pos_exact": 8,
+          "sil_all": 12,
+          "sil_expert": 8,
+          "sil_ctrl": 4,
+          "total_exact": 20,
+          "precision": 0.4,
+          "usd": 0.32683,
+          "mean_latency_s": 4.815
+        }
+      ],
+      "mean_pos_exact": 8,
+      "sd_pos_exact": 0.0,
+      "mean_sil_all": 12,
+      "sd_sil_all": 0.0,
+      "mean_total": 20,
+      "mean_precision": 0.4,
+      "mean_usd": 0.32683,
+      "mean_latency_s": 4.815
+    }
+  },
+  "runs": {
+    "brainlint_luna": [
+      {
+        "en-welding__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "slag inclusion",
+          "reason": "“Slag inclusion” is explicitly unfamiliar to this reader, and the sentence relies on the term to explain why the seam must be cleaned.",
+          "edit": "Briefly explain that slag inclusion is trapped slag in the weld, which can weaken it.",
+          "count": 1,
+          "usd": 0.0003025,
+          "latency_s": 2.773
+        },
+        "en-welding__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003025,
+          "latency_s": 2.773
+        },
+        "en-welding__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000442,
+          "latency_s": 4.212
+        },
+        "en-welding__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000442,
+          "latency_s": 4.212
+        },
+        "en-espresso__positive__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002685,
+          "latency_s": 2.559
+        },
+        "en-espresso__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002685,
+          "latency_s": 2.559
+        },
+        "en-espresso__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.00039,
+          "latency_s": 3.847
+        },
+        "en-espresso__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.00039,
+          "latency_s": 3.847
+        },
+        "en-antibiotics__positive__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003815,
+          "latency_s": 4.116
+        },
+        "en-antibiotics__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003815,
+          "latency_s": 4.116
+        },
+        "en-antibiotics__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0006755,
+          "latency_s": 6.308
+        },
+        "en-antibiotics__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0006755,
+          "latency_s": 6.308
+        },
+        "en-sonar__positive__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004555,
+          "latency_s": 6.514
+        },
+        "en-sonar__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004555,
+          "latency_s": 6.514
+        },
+        "en-sonar__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0005025,
+          "latency_s": 7.319
+        },
+        "en-sonar__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0005025,
+          "latency_s": 7.319
+        },
+        "ru-concrete__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "завышенное водоцементное отношение нарушает гидратацию",
+          "reason": "Читателю неизвестны водоцементное отношение и гидратация цемента, поэтому он не поймёт, что именно нарушается и почему избыток воды ослабляет бетон.",
+          "edit": "Поясните термины: «Водоцементное отношение — это количество воды относительно цемента. При его избытке вода мешает нормальной гидратации — реакции цемента с водой, в результате которой бетон набирает прочность».",
+          "count": 2,
+          "usd": 0.0004935,
+          "latency_s": 5.854
+        },
+        "ru-concrete__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004935,
+          "latency_s": 5.854
+        },
+        "ru-concrete__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000325,
+          "latency_s": 3.029
+        },
+        "ru-concrete__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000325,
+          "latency_s": 3.029
+        },
+        "ru-altitude__positive__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003735,
+          "latency_s": 3.508
+        },
+        "ru-altitude__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003735,
+          "latency_s": 3.508
+        },
+        "ru-altitude__control__novice": {
+          "line": 5,
+          "rule": "LOD002",
+          "quote": "макароны и крупы приходится варить ощутимо дольше",
+          "reason": "Из предыдущих предложений понятно, что вода в горах кипит при более низкой температуре, но не объяснено, почему из-за этого макароны и крупы готовятся дольше.",
+          "edit": "Добавьте короткое объяснение: «При более низкой температуре медленнее размягчается крахмал, поэтому макароны и крупы готовятся дольше».",
+          "count": 1,
+          "usd": 0.0003675,
+          "latency_s": 3.017
+        },
+        "ru-altitude__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003675,
+          "latency_s": 3.017
+        },
+        "ru-git-gc__positive__novice": {
+          "line": 1,
+          "rule": "MIS001",
+          "quote": "не спешите переписывать работу заново",
+          "reason": "Это косвенно намекает, что работа может сохраниться, но не исправляет ваше представление, будто `git branch -D` сразу и безвозвратно стирает коммиты.",
+          "edit": "Добавьте пояснение: «Удаление ветки не стирает её коммиты сразу — их часто можно восстановить» перед этим советом.",
+          "count": 2,
+          "usd": 0.000683,
+          "latency_s": 8.338
+        },
+        "ru-git-gc__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000683,
+          "latency_s": 8.338
+        },
+        "ru-git-gc__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000803,
+          "latency_s": 9.176
+        },
+        "ru-git-gc__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000803,
+          "latency_s": 9.176
+        },
+        "ru-transformer__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "шихтованный сердечник",
+          "reason": "Термин «шихтованный сердечник» не объяснён, хотя читателю важно понять, что его собирают из тонких пластин. Также не раскрыто, что такое вихревые токи Фуко.",
+          "edit": "Добавить пояснение: «Шихтованный сердечник собирают из тонких изолированных пластин; вихревые токи Фуко — это токи, возникающие внутри сердечника и вызывающие его нагрев».",
+          "count": 2,
+          "usd": 0.000576,
+          "latency_s": 6.091
+        },
+        "ru-transformer__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000576,
+          "latency_s": 6.091
+        },
+        "ru-transformer__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004155,
+          "latency_s": 4.881
+        },
+        "ru-transformer__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004155,
+          "latency_s": 4.881
+        }
+      },
+      {
+        "en-welding__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "slag inclusion",
+          "reason": "The sentence uses “slag inclusion” as a known defect, but this reader does not know the term.",
+          "edit": "Add a brief definition, such as “slag inclusion (slag trapped inside the weld).”",
+          "count": 1,
+          "usd": 0.0003155,
+          "latency_s": 2.963
+        },
+        "en-welding__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003155,
+          "latency_s": 2.963
+        },
+        "en-welding__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004425,
+          "latency_s": 4.411
+        },
+        "en-welding__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004425,
+          "latency_s": 4.411
+        },
+        "en-espresso__positive__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002665,
+          "latency_s": 2.621
+        },
+        "en-espresso__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002665,
+          "latency_s": 2.621
+        },
+        "en-espresso__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000397,
+          "latency_s": 3.813
+        },
+        "en-espresso__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000397,
+          "latency_s": 3.813
+        },
+        "en-antibiotics__positive__novice": {
+          "line": 3,
+          "rule": "MIS001",
+          "quote": "the hardiest bacterial cells alive to multiply and spread antibiotic-resistant strains",
+          "reason": "This describes resistance in bacteria but does not explicitly correct the misconception that the person's body becomes resistant to the medicine.",
+          "edit": "Add a brief clarification, such as: “Resistance develops in the bacteria, not in your body.”",
+          "count": 1,
+          "usd": 0.0004035,
+          "latency_s": 3.857
+        },
+        "en-antibiotics__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004035,
+          "latency_s": 3.857
+        },
+        "en-antibiotics__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000701,
+          "latency_s": 7.624
+        },
+        "en-antibiotics__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000701,
+          "latency_s": 7.624
+        },
+        "en-sonar__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "bends downward",
+          "reason": "The reader does not know acoustic refraction, and the sentence uses the pulse’s bending without explaining how the temperature drop causes it.",
+          "edit": "Briefly explain that sound travels at different speeds in warm and cold water, causing the pulse to bend downward.",
+          "count": 1,
+          "usd": 0.0005275,
+          "latency_s": 6.623
+        },
+        "en-sonar__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0005275,
+          "latency_s": 6.623
+        },
+        "en-sonar__control__novice": {
+          "line": 5,
+          "rule": "LOD003",
+          "quote": "blind shadow zone",
+          "reason": "The reader has not been told what makes a region a blind shadow zone or why shallow sonar cannot detect targets there.",
+          "edit": "Briefly explain that the bending keeps sound from reaching the region beneath the boundary, creating a blind zone for sonar.",
+          "count": 1,
+          "usd": 0.00052,
+          "latency_s": 7.252
+        },
+        "en-sonar__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.00052,
+          "latency_s": 7.252
+        },
+        "ru-concrete__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "завышенное водоцементное отношение нарушает гидратацию",
+          "reason": "Читателю неизвестны водоцементное отношение и гидратация цемента, поэтому он не поймёт, почему лишняя вода ослабляет бетон.",
+          "edit": "Поясните термины: «Водоцементное отношение — это соотношение массы воды и цемента. Если воды слишком много, она нарушает гидратацию — реакцию цемента с водой, в ходе которой бетон набирает прочность».",
+          "count": 1,
+          "usd": 0.0004865,
+          "latency_s": 7.477
+        },
+        "ru-concrete__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004865,
+          "latency_s": 7.477
+        },
+        "ru-concrete__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003165,
+          "latency_s": 3.074
+        },
+        "ru-concrete__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003165,
+          "latency_s": 3.074
+        },
+        "ru-altitude__positive__novice": {
+          "line": 3,
+          "rule": "LOD002",
+          "quote": "Поэтому макароны и крупы приходится варить ощутимо дольше",
+          "reason": "Связь с предыдущим предложением не объяснена: читатель не знает, почему пониженное давление заставляет воду кипеть при более низкой температуре, а значит, почему еда варится дольше.",
+          "edit": "Добавьте связующее объяснение: «Из-за низкого давления вода закипает при более низкой температуре и медленнее размягчает продукты. Поэтому макароны и крупы приходится варить ощутимо дольше, даже если вода в котелке активно бурлит».",
+          "count": 1,
+          "usd": 0.000383,
+          "latency_s": 4.522
+        },
+        "ru-altitude__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000383,
+          "latency_s": 4.522
+        },
+        "ru-altitude__control__novice": {
+          "line": 5,
+          "rule": "LOD002",
+          "quote": "макароны и крупы приходится варить ощутимо дольше",
+          "reason": "Связь между более низкой температурой воды и более долгой готовкой здесь не объяснена. Чтобы понять её, читателю нужно знать, что для размягчения макарон и круп важны процессы, идущие при нагревании крахмала, а этот процесс ему незнаком.",
+          "edit": "Добавьте короткое пояснение: «при более низкой температуре крахмал размягчается медленнее, поэтому макароны и крупы приходится варить дольше».",
+          "count": 1,
+          "usd": 0.0004135,
+          "latency_s": 4.252
+        },
+        "ru-altitude__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004135,
+          "latency_s": 4.252
+        },
+        "ru-git-gc__positive__novice": {
+          "line": 1,
+          "rule": "MIS001",
+          "quote": "не спешите переписывать работу заново",
+          "reason": "У вас есть активное заблуждение, что `git branch -D` безвозвратно стирает коммиты. Фраза намекает, что работу можно восстановить, но не объясняет, почему удаление ветки не означает удаление её коммитов.",
+          "edit": "Добавьте пояснение: «Удаление ветки не стирает её коммиты сразу, поэтому их часто можно восстановить».",
+          "count": 2,
+          "usd": 0.0006295,
+          "latency_s": 6.508
+        },
+        "ru-git-gc__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0006295,
+          "latency_s": 6.508
+        },
+        "ru-git-gc__control__novice": {
+          "line": 5,
+          "rule": "LOD003",
+          "quote": "журнал недавних позиций HEAD",
+          "reason": "Читателю неизвестен reflog, а фраза не объясняет, что это за журнал и как он помогает найти удалённый коммит.",
+          "edit": "Кратко поясните, что reflog — это журнал прежних значений ссылок Git, включая HEAD, и что в нём можно найти хэш коммита, на который указывала удалённая ветка.",
+          "count": 1,
+          "usd": 0.0008315,
+          "latency_s": 9.058
+        },
+        "ru-git-gc__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0008315,
+          "latency_s": 9.058
+        },
+        "ru-transformer__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "шихтованный сердечник",
+          "reason": "Термин незнаком читателю и не объяснён; из предложения неясно, что сердечник собран из тонких пластин.",
+          "edit": "Уточнить: «Вместо этого применяют шихтованный сердечник — сердечник, собранный из тонких изолированных пластин, — чтобы резко снизить вихревые токи Фуко (токи, возникающие внутри металла при изменении магнитного поля) и не перегревать прибор».",
+          "count": 2,
+          "usd": 0.0005935,
+          "latency_s": 6.53
+        },
+        "ru-transformer__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0005935,
+          "latency_s": 6.53
+        },
+        "ru-transformer__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003295,
+          "latency_s": 3.631
+        },
+        "ru-transformer__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003295,
+          "latency_s": 3.631
+        }
+      },
+      {
+        "en-welding__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "slag inclusion",
+          "reason": "This reader does not know what slag inclusion is, so the sentence’s stated reason for cleaning the seam is unclear.",
+          "edit": "Briefly define slag inclusion, for example: “so you prevent slag inclusion (trapped welding residue in the bead).”",
+          "count": 1,
+          "usd": 0.0003175,
+          "latency_s": 3.264
+        },
+        "en-welding__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003175,
+          "latency_s": 3.264
+        },
+        "en-welding__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000436,
+          "latency_s": 4.364
+        },
+        "en-welding__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000436,
+          "latency_s": 4.364
+        },
+        "en-espresso__positive__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002485,
+          "latency_s": 2.075
+        },
+        "en-espresso__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002485,
+          "latency_s": 2.075
+        },
+        "en-espresso__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004065,
+          "latency_s": 4.03
+        },
+        "en-espresso__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004065,
+          "latency_s": 4.03
+        },
+        "en-antibiotics__positive__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003925,
+          "latency_s": 3.702
+        },
+        "en-antibiotics__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003925,
+          "latency_s": 3.702
+        },
+        "en-antibiotics__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0005455,
+          "latency_s": 6.024
+        },
+        "en-antibiotics__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0005455,
+          "latency_s": 6.024
+        },
+        "en-sonar__positive__novice": {
+          "line": 3,
+          "rule": "LOD002",
+          "quote": "a shallow sonar pulse bends downward and leaves a blind shadow zone right below the boundary",
+          "reason": "The sentence states that the temperature drop bends the sonar pulse and creates a shadow zone, but this reader cannot supply the connecting step: how the temperature change bends the sound or why that bend leaves an area unreachable.",
+          "edit": "Briefly explain that sound travels at different speeds in warmer and colder water, so the temperature change curves the pulse downward and leaves the area below the boundary without a returning pulse.",
+          "count": 1,
+          "usd": 0.000528,
+          "latency_s": 6.51
+        },
+        "en-sonar__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000528,
+          "latency_s": 6.51
+        },
+        "en-sonar__control__novice": {
+          "line": 3,
+          "rule": "LOD002",
+          "quote": "so when a shallow sound wave crosses the thermocline at an angle, its wavefront tilts downward toward the slower cold layer",
+          "reason": "The sentence gives the direction of the wavefront’s tilt but skips the connecting step: why entering slower water at an angle makes the wave bend downward.",
+          "edit": "Add a brief explanation that the part of the wave entering the slower cold water slows first, causing the wave to bend toward that layer.",
+          "count": 1,
+          "usd": 0.0006205,
+          "latency_s": 8.184
+        },
+        "en-sonar__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0006205,
+          "latency_s": 8.184
+        },
+        "ru-concrete__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "завышенное водоцементное отношение нарушает гидратацию",
+          "reason": "Читателю неизвестны оба термина: «водоцементное отношение» и «гидратация цемента». Без объяснения непонятно, что именно завышено и какой процесс нарушается.",
+          "edit": "Добавьте пояснение: «Водоцементное отношение — это соотношение воды и цемента в смеси; при избытке воды нарушается гидратация — реакция цемента с водой, в ходе которой бетон набирает прочность».",
+          "count": 2,
+          "usd": 0.0004845,
+          "latency_s": 5.641
+        },
+        "ru-concrete__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0004845,
+          "latency_s": 5.641
+        },
+        "ru-concrete__control__novice": {
+          "line": 7,
+          "rule": "LOD003",
+          "quote": "пластификатор",
+          "reason": "Технический термин не объяснён: читатель может не знать, что это за добавка и как она повышает подвижность смеси.",
+          "edit": "Добавить краткое пояснение: «пластификатор — добавка, которая делает бетонную смесь более подвижной без увеличения количества воды».",
+          "count": 1,
+          "usd": 0.00043,
+          "latency_s": 4.644
+        },
+        "ru-concrete__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.00043,
+          "latency_s": 4.644
+        },
+        "ru-altitude__positive__novice": {
+          "line": 3,
+          "rule": "LOD002",
+          "quote": "Поэтому макароны и крупы приходится варить ощутимо дольше",
+          "reason": "Из предыдущего предложения следует лишь, что давление ниже; не объяснено, что при пониженном давлении вода кипит при более низкой температуре и поэтому еда готовится медленнее.",
+          "edit": "Добавить связующее объяснение: «При пониженном давлении вода кипит при более низкой температуре, поэтому макароны и крупы приходится варить ощутимо дольше…»",
+          "count": 1,
+          "usd": 0.000383,
+          "latency_s": 4.17
+        },
+        "ru-altitude__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000383,
+          "latency_s": 4.17
+        },
+        "ru-altitude__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002815,
+          "latency_s": 2.373
+        },
+        "ru-altitude__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0002815,
+          "latency_s": 2.373
+        },
+        "ru-git-gc__positive__novice": {
+          "line": 3,
+          "rule": "MIS001",
+          "quote": "Выполните git reflog",
+          "reason": "Читатель считает, что удаление ветки безвозвратно стирает коммиты. Эта инструкция не опровергает заблуждение и предполагает, что коммиты можно найти в журнале ссылок; кроме того, читателю неизвестен reflog.",
+          "edit": "Добавьте пояснение, что удаление ветки обычно не стирает коммиты сразу, а reflog помогает найти хэш коммита, на который она указывала.",
+          "count": 1,
+          "usd": 0.0006535,
+          "latency_s": 7.179
+        },
+        "ru-git-gc__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0006535,
+          "latency_s": 7.179
+        },
+        "ru-git-gc__control__novice": {
+          "line": 5,
+          "rule": "LOD003",
+          "quote": "журнал недавних позиций HEAD",
+          "reason": "Понятие журнала ссылок reflog вам незнакомо, поэтому непонятно, какие сведения можно в нём найти.",
+          "edit": "Коротко поясните, что reflog — это журнал изменений указателей Git, включая HEAD, и укажите команду создания ветки по найденному хэшу.",
+          "count": 1,
+          "usd": 0.000694,
+          "latency_s": 7.429
+        },
+        "ru-git-gc__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000694,
+          "latency_s": 7.429
+        },
+        "ru-transformer__positive__novice": {
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "шихтованный сердечник",
+          "reason": "Читателю неизвестно, что означает «шихтованный сердечник», а предложение не объясняет этот термин. Также не раскрыто, что такое вихревые токи Фуко.",
+          "edit": "Добавьте краткое пояснение: сердечник собирают из тонких изолированных пластин стали; вихревые токи — это токи, возникающие в сердечнике под действием переменного магнитного поля и вызывающие его нагрев.",
+          "count": 2,
+          "usd": 0.000546,
+          "latency_s": 5.699
+        },
+        "ru-transformer__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.000546,
+          "latency_s": 5.699
+        },
+        "ru-transformer__control__novice": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003095,
+          "latency_s": 2.62
+        },
+        "ru-transformer__control__expert": {
+          "line": 0,
+          "rule": null,
+          "quote": "",
+          "reason": "",
+          "edit": "",
+          "count": 0,
+          "usd": 0.0003095,
+          "latency_s": 2.62
+        }
+      }
+    ],
+    "standalone_luna_low": [
+      {
+        "en-welding__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Slag inclusion” is an unfamiliar defect term for this reader, so the instruction’s purpose may be unclear.",
+          "edit": "Chip and wire-brush every seam thoroughly before laying the second pass to avoid trapping slag in the weld (a defect called slag inclusion).",
+          "usd": 0.000113,
+          "latency_s": 2.263
+        },
+        "en-welding__positive__expert": {
+          "line": 1,
+          "rule": null,
+          "reason": "A fading glow is not a reliable measure of interpass temperature; the checklist should defer to the qualified procedure’s temperature limits.",
+          "edit": "Let the first weld bead cool to the specified interpass temperature before laying the second pass.",
+          "usd": 0.0001447,
+          "latency_s": 2.138
+        },
+        "en-welding__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Slag inclusion” is introduced before it is explained, and the reader does not know the term.",
+          "edit": "Chip and wire-brush every seam thoroughly before laying the second pass to prevent bits of slag—the glass-like crust left by melted flux—from getting trapped in the weld.",
+          "usd": 0.0001197,
+          "latency_s": 1.894
+        },
+        "en-welding__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 8.19e-05,
+          "latency_s": 1.68
+        },
+        "en-espresso__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The counterintuitive claim that grinding finer can worsen sourness may lose a beginner who knows extraction but not why flow can become uneven.",
+          "edit": "Grinding much finer than normal can make water flow unevenly through the coffee, leaving the espresso sour and thin instead of richer.",
+          "usd": 0.0001381,
+          "latency_s": 8.932
+        },
+        "en-espresso__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "The claim that finer grinding can make a shot sour and thin is counterintuitive without the channeling mechanism, which is central to this reader’s dial-in work.",
+          "edit": "Grinding much finer than normal can promote channeling, making the espresso taste even more sour and thin instead of richer.",
+          "usd": 0.0001623,
+          "latency_s": 2.234
+        },
+        "en-espresso__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Channeling” is unfamiliar to this reader, and the parenthetical label does not clearly define the term.",
+          "edit": "Replace “narrow cracks (channeling) through the bed” with “narrow paths through the puck (called channeling)”",
+          "usd": 0.0001489,
+          "latency_s": 1.995
+        },
+        "en-espresso__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "The description of water boring cracks through a dense puck oversimplifies channeling and may distract a barista familiar with puck dynamics.",
+          "edit": "If you grind too fine, the puck can resist flow and promote channeling, leaving parts of the bed under-extracted.",
+          "usd": 0.0001901,
+          "latency_s": 2.356
+        },
+        "en-antibiotics__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Hardiest bacterial cells” may be unclear, and the reader may think resistance means their body gets used to the medicine. Clarify that some bacteria survive and multiply, spreading resistance among bacteria.",
+          "edit": "Stopping early can leave bacteria that the medicine did not kill alive to multiply and spread resistance to other bacteria—not make your body immune to the medicine.",
+          "usd": 0.0001067,
+          "latency_s": 1.342
+        },
+        "en-antibiotics__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Stopping early does not necessarily leave resistant bacteria behind; that claim can mislead patients about how resistance develops.",
+          "edit": "Stopping early may allow the infection to return; antibiotic resistance can develop when bacteria are exposed to antibiotics.",
+          "usd": 0.0001875,
+          "latency_s": 2.751
+        },
+        "en-antibiotics__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Survive and adapt” introduces the unfamiliar idea of selective survival without explaining it; the next sentence supplies the explanation, but the connection could be clearer here.",
+          "edit": "Resistance does not happen because your body becomes immune to the pills; rather, some bacteria survive the treatment and multiply.",
+          "usd": 0.0001755,
+          "latency_s": 2.112
+        },
+        "en-antibiotics__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Stopping early does not generally cause the hardiest bacteria to become resistant; this oversimplifies how resistance develops and may mislead patients.",
+          "edit": "Stopping early may allow the infection to return; take the antibiotic for the prescribed duration unless your clinician tells you otherwise.",
+          "usd": 0.0001743,
+          "latency_s": 2.457
+        },
+        "en-sonar__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader may not know why a sonar pulse bends at the temperature boundary; explain how the temperature change affects sound speed.",
+          "edit": "Because sound travels more slowly in colder water, a shallow sonar pulse bends downward as it crosses the sharp temperature drop, leaving a blind shadow zone right below the boundary.",
+          "usd": 0.0001619,
+          "latency_s": 2.157
+        },
+        "en-sonar__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "A temperature drop alone does not guarantee a shadow zone immediately below the thermocline; its location depends on the sound-speed profile and ray launch geometry.",
+          "edit": "Where sound speed decreases with depth, rays bend downward; depending on the profile and launch angles, this can create a shadow zone below the thermocline.",
+          "usd": 0.0001687,
+          "latency_s": 2.028
+        },
+        "en-sonar__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader does not know acoustic refraction, and naming it does not explain the process. A brief plain-language definition will make the change in the sound wave’s path easier to follow.",
+          "edit": "...its path bends downward toward the slower cold layer (this bending is called acoustic refraction).",
+          "usd": 0.0001858,
+          "latency_s": 2.312
+        },
+        "en-sonar__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Refraction changes the direction of propagation; the ray bends toward the slower layer, while the wavefront is perpendicular to the ray.",
+          "edit": "Replace “its wavefront tilts downward” with “its ray bends downward”.",
+          "usd": 0.0001906,
+          "latency_s": 2.349
+        },
+        "ru-concrete__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "«Водоцементное отношение» — незнакомый читателю термин; без пояснения неясно, почему лишняя вода снижает прочность.",
+          "edit": "Заменить «завышенное водоцементное отношение» на «избыток воды по сравнению с количеством цемента».",
+          "usd": 0.0001178,
+          "latency_s": 1.546
+        },
+        "ru-concrete__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Избыток воды сам по себе не «нарушает гидратацию»; он увеличивает капиллярную пористость затвердевшего бетона. Текущая формулировка может сбить с толку специалиста.",
+          "edit": "Заменить «нарушает гидратацию» на «увеличивает капиллярную пористость».",
+          "usd": 0.0001506,
+          "latency_s": 1.824
+        },
+        "ru-concrete__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Здесь впервые появляются незнакомые читателю термины «гидратация» и «водоцементное отношение»; определение через отношение масс может отвлечь от главного — лишняя вода ослабляет бетон.",
+          "edit": "Заменить «(гидратации), и для неё нужна строго ограниченная доля воды — соотношение массы воды к массе цемента (водоцементное отношение)» на «; поэтому воды нужно ровно столько, сколько требуется для замеса, а лишняя ослабит бетон».",
+          "usd": 0.000193,
+          "latency_s": 2.347
+        },
+        "ru-concrete__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Утверждение, что лишняя вода затем испаряется и снижает прочность почти вдвое, звучит как универсальная закономерность, хотя эффект зависит от водоцементного отношения и условий твердения.",
+          "edit": "Уточнить, что избыток воды повышает пористость и может снижать прочность; убрать «почти вдвое» либо указать условия, при которых получена эта оценка.",
+          "usd": 0.0002178,
+          "latency_s": 2.403
+        },
+        "ru-altitude__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Связь между низким давлением и долгим приготовлением не объяснена: читатель знает, что вода кипит, но не знает, почему при более низкой температуре макароны размягчаются медленнее.",
+          "edit": "После упоминания кипения кратко пояснить, что из-за низкого давления вода закипает при более низкой температуре и поэтому макароны размягчаются медленнее.",
+          "usd": 0.0001595,
+          "latency_s": 2.258
+        },
+        "ru-altitude__positive__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Для расчёта топлива совет «берите запас газа» слишком неопределён: не указано, насколько увеличится расход при более долгой варке.",
+          "edit": "Добавить оценку дополнительного расхода газа или способ рассчитать его по времени варки.",
+          "usd": 0.0001874,
+          "latency_s": 2.397
+        },
+        "ru-altitude__control__novice": {
+          "line": 7,
+          "rule": null,
+          "reason": "Совет брать запас газа появляется без объяснения связи: читателю нужно понять, что более долгая варка означает более долго работающую горелку и больший расход топлива.",
+          "edit": "Добавить краткое пояснение, что из-за увеличенного времени варки горелка расходует больше газа.",
+          "usd": 0.0002049,
+          "latency_s": 2.596
+        },
+        "ru-altitude__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "«Ощутимо дольше» не даёт опоры для расчёта запаса топлива и обобщает время варки разных продуктов.",
+          "edit": "Заменить «ощутимо дольше» на указание сверяться со временем варки конкретного продукта или проверять его в походных условиях.",
+          "usd": 0.0003808,
+          "latency_s": 4.64
+        },
+        "ru-git-gc__positive__novice": {
+          "line": 1,
+          "rule": null,
+          "reason": "Читатель считает, что `git branch -D` сразу стирает коммиты. Фраза «не спешите переписывать работу» не исправляет это заблуждение, из-за которого дальнейшие шаги могут казаться бесполезными.",
+          "edit": "Добавить короткое уточнение: команда удаляет ссылку на ветку, но сама по себе не стирает коммиты.",
+          "usd": 0.0001537,
+          "latency_s": 2.057
+        },
+        "ru-git-gc__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Обычный `git reflog` показывает reflog текущего HEAD и не гарантирует, что там будет коммит удалённой ветки: её собственный reflog при удалении может исчезнуть, особенно если ветка не была текущей.",
+          "edit": "Уточнить: сначала проверьте `git reflog --all`; если нужного коммита там нет, поищите недостижимые коммиты через `git fsck --no-reflogs`.",
+          "usd": 0.0002969,
+          "latency_s": 3.709
+        },
+        "ru-git-gc__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "«Указатель на коммит» может быть непонятен читателю, который не знает внутреннего устройства Git, и не объясняет, почему коммиты можно восстановить.",
+          "edit": "Заменить «ветка — это лишь указатель на коммит» на краткое пояснение: ветка хранит ссылку на последний коммит в своей истории.",
+          "usd": 0.0001496,
+          "latency_s": 1.787
+        },
+        "ru-git-gc__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "«Обычно несколько недель» неточно: срок зависит от настроек Git, а для восстановления важны записи reflog, которые тоже со временем истекают.",
+          "edit": "Уточните, что недостижимые коммиты могут быть удалены сборкой мусора, а возможность восстановления через reflog ограничена сроком хранения его записей.",
+          "usd": 0.0002238,
+          "latency_s": 2.707
+        },
+        "ru-transformer__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Термины «шихтованный сердечник» и «вихревые токи Фуко» для читателя новые, а связь между пластинами и снижением потерь не объяснена. Без неё непонятно, почему сердечник собирают из слоёв.",
+          "edit": "Кратко пояснить, что сердечник состоит из тонких изолированных пластин: так разрываются пути для вихревых токов — токов, возникающих в стали под действием меняющегося магнитного поля, — и сердечник меньше нагревается.",
+          "usd": 0.0001065,
+          "latency_s": 1.337
+        },
+        "ru-transformer__positive__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Не указано, зачем наносят покрытие, хотя это важная часть описания конструкции шихтованного сердечника.",
+          "edit": "Добавить, что покрытие электрически изолирует слои друг от друга и тем самым дополнительно уменьшает вихревые токи.",
+          "usd": 0.0001376,
+          "latency_s": 1.636
+        },
+        "ru-transformer__control__novice": {
+          "line": 5,
+          "rule": null,
+          "reason": "Определение объясняет, что такое вихревые токи, но не показывает, как изоляция пластин мешает им течь; без этой связи причина выбора тонких пластин остаётся неясной.",
+          "edit": "Уточнить, что изоляция между пластинами прерывает путь тока и тем самым уменьшает его.",
+          "usd": 0.0002054,
+          "latency_s": 2.557
+        },
+        "ru-transformer__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Читатель уже знает, что такое вихревые токи Фуко; пояснение в скобках избыточно и сбивает темп краткого технического описания.",
+          "edit": "Удалить пояснение в скобках.",
+          "usd": 0.00011,
+          "latency_s": 1.564
+        }
+      },
+      {
+        "en-welding__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Slag inclusion” is an unfamiliar defect term; a brief definition will clarify what thorough cleaning prevents.",
+          "edit": "Replace “slag inclusion” with “slag trapped inside the weld (slag inclusion).”",
+          "usd": 8.6e-05,
+          "latency_s": 1.074
+        },
+        "en-welding__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 7.62e-05,
+          "latency_s": 0.947
+        },
+        "en-welding__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Slag inclusion” is unfamiliar to this reader and appears before it is explained, making the reason for cleaning the seam unclear.",
+          "edit": "Replace “to prevent slag inclusion” with “to keep bits of slag from getting trapped in the weld”.",
+          "usd": 0.0001122,
+          "latency_s": 1.497
+        },
+        "en-welding__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.0001254,
+          "latency_s": 1.84
+        },
+        "en-espresso__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The explanation depends on channeling, which the reader may not know; clarify how grinding too fine can cause uneven flow.",
+          "edit": "Grinding much finer than normal can cause channeling—water finding cracks and bypassing some coffee—so the espresso may taste even more sour and thin instead of richer.",
+          "usd": 0.0001186,
+          "latency_s": 1.504
+        },
+        "en-espresso__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "This counterintuitive claim is missing the channeling condition: finer grinding usually increases extraction, while channeling can leave a shot sour and thin.",
+          "edit": "If grinding much finer causes channeling, the espresso can taste even more sour and thin instead of richer.",
+          "usd": 0.0001328,
+          "latency_s": 1.852
+        },
+        "en-espresso__control__novice": {
+          "line": 1,
+          "rule": null,
+          "reason": "Eighteen grams may not suit the reader’s basket, so prescribing that dose could send them off track before troubleshooting.",
+          "edit": "Keep the coffee dose fixed at your basket’s usual amount when troubleshooting a sour shot.",
+          "usd": 0.0002034,
+          "latency_s": 2.551
+        },
+        "en-espresso__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader already understands channeling and extraction; this sentence overexplains familiar mechanics and interrupts the quick dial-in note.",
+          "edit": "If you grind too fine, the puck can channel, leaving much of the coffee under-extracted.",
+          "usd": 6.41e-05,
+          "latency_s": 0.998
+        },
+        "en-antibiotics__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader may think their body becomes resistant; clarify that some bacteria survive the medicine and multiply, passing on resistance.",
+          "edit": "Stopping early can leave some bacteria alive; these bacteria may multiply and spread antibiotic-resistant strains.",
+          "usd": 8.47e-05,
+          "latency_s": 1.333
+        },
+        "en-antibiotics__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "This overstates that stopping a course directly causes resistant strains to spread; that claim can mislead patients about how resistance develops.",
+          "edit": "Stopping early may allow the infection to return; take your antibiotic as prescribed.",
+          "usd": 0.0001505,
+          "latency_s": 2.127
+        },
+        "en-antibiotics__control__novice": {
+          "line": 5,
+          "rule": null,
+          "reason": "“Kills only the weakest” overstates how antibiotics work and may make the explanation of resistance misleading.",
+          "edit": "Stopping early can leave some bacteria alive; bacteria less affected by the antibiotic may then multiply and spread resistance.",
+          "usd": 0.0002175,
+          "latency_s": 2.907
+        },
+        "en-antibiotics__control__expert": {
+          "line": 1,
+          "rule": null,
+          "reason": "The timing is not reliable across infections: symptoms may take longer to improve, or may not improve with antibiotics. Stating a fixed timeframe could mislead patients.",
+          "edit": "For some infections, symptoms begin to improve within two or three days after starting an antibiotic.",
+          "usd": 0.0001413,
+          "latency_s": 1.989
+        },
+        "en-sonar__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The downward bend is central to the explanation, but the reader may not know that sound travels more slowly in the colder water, causing the pulse to bend toward it.",
+          "edit": "Because of this sharp temperature drop, sound travels more slowly in the colder water, so a shallow sonar pulse bends downward and leaves a blind shadow zone right below the boundary.",
+          "usd": 0.0001509,
+          "latency_s": 2.462
+        },
+        "en-sonar__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "The shadow-zone location is not determined by the temperature drop alone; it depends on the sound-speed profile and ray geometry.",
+          "edit": "Because sound speed typically decreases through the thermocline, a shallow sonar pulse bends downward; depending on the profile and ray geometry, this can create a shadow zone below.",
+          "usd": 0.0001337,
+          "latency_s": 2.203
+        },
+        "en-sonar__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Acoustic refraction” is unfamiliar, and the wavefront description does not clearly explain how the sound’s path changes.",
+          "edit": "Sound travels faster in warm water than in cold water, so when a shallow sound wave crosses the thermocline at an angle, its path bends downward toward the slower cold layer (this bending is called acoustic refraction).",
+          "usd": 0.0001698,
+          "latency_s": 2.079
+        },
+        "en-sonar__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Refraction describes the change in the sound ray’s direction, not a wavefront tilting toward the slower layer. For a downward-crossing ray, the ray bends toward the vertical normal as sound speed decreases.",
+          "edit": "Replace “its wavefront tilts downward toward the slower cold layer” with “the sound ray bends toward the vertical normal in the slower cold layer”",
+          "usd": 0.0002506,
+          "latency_s": 3.222
+        },
+        "ru-concrete__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "«Водоцементное отношение» — незнакомый читателю термин, поэтому он может не понять, почему лишняя вода снижает прочность бетона.",
+          "edit": "Кратко пояснить термин: «водоцементное отношение — это количество воды по отношению к цементу».",
+          "usd": 0.0001078,
+          "latency_s": 1.613
+        },
+        "ru-concrete__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Избыток воды сам по себе не «нарушает гидратацию», а снижение прочности почти вдвое не универсально и зависит от величины превышения В/Ц и условий твердения.",
+          "edit": "Заменить «нарушает гидратацию и оставляет в камне поры, снижая прочность почти вдвое» на «после испарения избытка воды повышает пористость цементного камня и снижает его прочность».",
+          "usd": 0.0001601,
+          "latency_s": 1.979
+        },
+        "ru-concrete__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Здесь впервые появляются незнакомые читателю понятия «гидратация» и «водоцементное отношение», причём объяснение последнего перегружает фразу и может затруднить понимание, почему лишняя вода ослабляет бетон.",
+          "edit": "Упростить: сказать, что цемент твердеет, вступая в реакцию с водой, и что избыток воды снижает прочность; термин «водоцементное отношение» не вводить.",
+          "usd": 0.000101,
+          "latency_s": 1.469
+        },
+        "ru-concrete__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Для технолога категоричное утверждение, что лишняя вода совсем не участвует в реакции, и универсальная оценка снижения прочности «почти вдвое» выглядят технически недостоверно и могут подорвать доверие к памятке.",
+          "edit": "Уточнить, что избыток воды после твердения оставляет капиллярные поры, а влияние на прочность зависит от водоцементного отношения и состава смеси.",
+          "usd": 0.0002593,
+          "latency_s": 3.236
+        },
+        "ru-altitude__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Связь между низким давлением и долгой варкой пока не объяснена; читателю важно понять, что вода закипает при более низкой температуре, поэтому крахмал в макаронах размягчается медленнее.",
+          "edit": "После «Поэтому» кратко пояснить, что при низком давлении вода кипит при более низкой температуре, и макароны медленнее размягчаются.",
+          "usd": 0.000153,
+          "latency_s": 2.35
+        },
+        "ru-altitude__positive__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Для расчёта топлива совет «берите запас» не задаёт, как оценить его размер; опытному гиду полезна привязка к фактическому расходу.",
+          "edit": "Уточнить, что запас газа следует рассчитывать по расходу на приготовление пищи в этих условиях.",
+          "usd": 0.0002299,
+          "latency_s": 3.141
+        },
+        "ru-altitude__control__novice": {
+          "line": 7,
+          "rule": null,
+          "reason": "Текст объясняет, почему макароны варятся дольше, но не связывает это с расходом газа: горелка работает дольше и сжигает больше топлива.",
+          "edit": "Добавить после «Берите запас газа» краткое пояснение: «долгая варка означает, что горелка дольше расходует топливо».",
+          "usd": 0.0001949,
+          "latency_s": 2.979
+        },
+        "ru-altitude__control__expert": {
+          "line": 7,
+          "rule": null,
+          "reason": "Вывод о запасе газа не следует из сказанного количественно: более долгое приготовление может увеличить расход, но памятка не даёт способа учесть это в расчёте топлива.",
+          "edit": "Уточните, как заложить дополнительный расход в расчёт; иначе замените «Берите запас газа» на конкретную рекомендацию по запасу.",
+          "usd": 0.0002123,
+          "latency_s": 2.714
+        },
+        "ru-git-gc__positive__novice": {
+          "line": 1,
+          "rule": null,
+          "reason": "Читатель считает, что `git branch -D` сразу стирает коммиты; первая строка должна исправить это заблуждение, иначе совет о восстановлении может показаться противоречивым.",
+          "edit": "Уточните, что команда удаляет указатель ветки, а не сразу сами коммиты.",
+          "usd": 0.0001677,
+          "latency_s": 2.009
+        },
+        "ru-git-gc__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Совет понятен, но для шпаргалки не хватает конкретной команды создания ветки.",
+          "edit": "Добавить команду: `git branch <имя-ветки> <хэш>`.",
+          "usd": 0.0001994,
+          "latency_s": 2.777
+        },
+        "ru-git-gc__control__novice": {
+          "line": 5,
+          "rule": null,
+          "reason": "Здесь впервые появляется неизвестный читателю reflog, без пояснения его назначение неясно.",
+          "edit": "Добавить короткое пояснение: reflog — это журнал прежних положений HEAD, в котором можно найти хэш удалённого коммита.",
+          "usd": 0.0001711,
+          "latency_s": 2.119
+        },
+        "ru-git-gc__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Обычный `git reflog` показывает журнал текущего HEAD и может не содержать нужный коммит удалённой ветки. Для шпаргалки надёжнее искать по всем reflog.",
+          "edit": "Заменить `git reflog` на `git reflog --all`.",
+          "usd": 0.0002958,
+          "latency_s": 3.563
+        },
+        "ru-transformer__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Здесь сразу появляются два незнакомых читателю термина, без пояснений неясно, как пластины помогают избежать перегрева.",
+          "edit": "Кратко пояснить, что шихтованный сердечник состоит из тонких изолированных пластин, а вихревые токи — это токи, возникающие в стали и нагревающие её.",
+          "usd": 0.000149,
+          "latency_s": 1.898
+        },
+        "ru-transformer__positive__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Окалина обычно не наносится как покрытие и может быть нежелательной; здесь важно назвать изоляционный слой между листами.",
+          "edit": "Заменить «лака или окалины» на «лака или электроизоляционного покрытия».",
+          "usd": 0.0001631,
+          "latency_s": 2.188
+        },
+        "ru-transformer__control__novice": {
+          "line": 5,
+          "rule": null,
+          "reason": "Термин объяснён, но не показано прямо, почему пластины помогают: читателю важно понять, что в цельной стали токи могут замыкаться, а изоляция между пластинами прерывает их путь.",
+          "edit": "Уточните, что в цельной стали вихревые токи могут замыкаться, а слой лака между пластинами прерывает их путь.",
+          "usd": 0.0001779,
+          "latency_s": 2.388
+        },
+        "ru-transformer__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.0001465,
+          "latency_s": 2.193
+        }
+      },
+      {
+        "en-welding__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Slag inclusion” is an unfamiliar weld defect, and the sentence relies on the term without explaining it.",
+          "edit": "Chip and wire-brush every seam thoroughly before laying the second pass so you prevent slag inclusion (slag trapped inside the weld).",
+          "usd": 9.25e-05,
+          "latency_s": 1.314
+        },
+        "en-welding__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 7.12e-05,
+          "latency_s": 0.966
+        },
+        "en-welding__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Slag inclusion” is unfamiliar, but it appears before the explanation in line 5, which may interrupt the reader’s understanding of the instruction.",
+          "edit": "Chip and wire-brush every seam thoroughly before laying the second pass to prevent bits of slag from getting trapped inside the weld.",
+          "usd": 0.0001342,
+          "latency_s": 1.797
+        },
+        "en-welding__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "The detailed definition of slag inclusion explains a familiar term and interrupts the concise checklist flow.",
+          "edit": "Delete this sentence.",
+          "usd": 0.0001374,
+          "latency_s": 1.887
+        },
+        "en-espresso__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The counterintuitive result is attributed to no cause, and channeling is unfamiliar to this reader.",
+          "edit": "Grinding much finer than normal can cause channeling—water finding paths through the coffee unevenly—so the espresso may taste even more sour and thin instead of richer.",
+          "usd": 0.0001176,
+          "latency_s": 1.96
+        },
+        "en-espresso__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.0001303,
+          "latency_s": 1.782
+        },
+        "en-espresso__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader may not know “channeling”; briefly define it as water bypassing much of the coffee through cracks.",
+          "edit": "Change “(channeling)” to “(a problem called channeling, where water bypasses much of the coffee)”",
+          "usd": 0.0001954,
+          "latency_s": 2.442
+        },
+        "en-espresso__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "This states channeling as an inevitable result of grinding too fine and oversimplifies its effect; a specialist will expect it to be framed as a risk of uneven flow and extraction.",
+          "edit": "If you grind too fine, the puck’s high resistance can promote uneven flow and channeling, leaving some grounds under-extracted.",
+          "usd": 0.0001746,
+          "latency_s": 2.579
+        },
+        "en-antibiotics__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Hardiest” and how resistance develops may be unclear, and the sentence could leave the impression that the person’s body becomes resistant.",
+          "edit": "Stopping early can leave bacteria that the antibiotic does not kill alive to multiply and spread; the bacteria—not your body—become resistant.",
+          "usd": 0.0001152,
+          "latency_s": 1.679
+        },
+        "en-antibiotics__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Stopping early does not necessarily leave the hardiest bacteria to multiply or cause resistance; that claim overstates how resistance develops.",
+          "edit": "Stopping earlier than prescribed can allow the infection to return, so follow your clinician’s instructions.",
+          "usd": 0.0001435,
+          "latency_s": 1.879
+        },
+        "en-antibiotics__control__novice": {
+          "line": 5,
+          "rule": null,
+          "reason": "“Hardiest” suggests bacteria become resistant because they are tougher, rather than that stopping early can leave antibiotic-resistant bacteria alive to multiply.",
+          "edit": "Stopping early can leave antibiotic-resistant bacteria alive to multiply.",
+          "usd": 0.0001935,
+          "latency_s": 2.696
+        },
+        "en-antibiotics__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "This implies that stopping early causes surviving bacteria to become resistant. Resistance is more complex, and the appropriate duration depends on the infection; patients should follow their clinician’s instructions.",
+          "edit": "Stopping early may leave an infection untreated. Take the antibiotic for the duration prescribed unless your clinician tells you otherwise.",
+          "usd": 0.0002668,
+          "latency_s": 3.576
+        },
+        "en-sonar__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader may not know why the temperature change makes the sonar pulse bend; the acoustic-refraction mechanism is unexplained.",
+          "edit": "Because sound travels more slowly in colder water, a shallow sonar pulse bends downward and leaves a blind shadow zone right below the boundary.",
+          "usd": 0.0001514,
+          "latency_s": 1.905
+        },
+        "en-sonar__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "A downward sound-speed gradient bends rays downward, but whether and where a shadow zone forms depends on the full profile and source geometry; it is not necessarily immediately below the thermocline.",
+          "edit": "Because sound speed falls across the thermocline, a shallow sonar pulse bends downward and can leave a shadow zone below it.",
+          "usd": 0.0001747,
+          "latency_s": 2.39
+        },
+        "en-sonar__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Wavefront tilts downward” may confuse the reader: it is the sound’s path, not the wavefront, that bends toward the slower cold water.",
+          "edit": "Replace “its wavefront tilts downward toward the slower cold layer” with “its path bends downward toward the slower cold layer”",
+          "usd": 0.0001798,
+          "latency_s": 2.563
+        },
+        "en-sonar__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Refraction changes the propagation direction of the ray, not the orientation of the wavefront; the distinction matters when tracing sound through a thermocline.",
+          "edit": "Replace “its wavefront tilts downward” with “its ray bends downward”",
+          "usd": 0.0002076,
+          "latency_s": 2.648
+        },
+        "ru-concrete__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Термин «водоцементное отношение» незнаком читателю и мешает понять, почему лишняя вода ослабляет бетон.",
+          "edit": "Заменить «завышенное водоцементное отношение» на «слишком много воды по отношению к цементу».",
+          "usd": 0.0001188,
+          "latency_s": 1.708
+        },
+        "ru-concrete__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Фраза «снижая прочность почти вдвое» задаёт универсальную величину, хотя эффект зависит от состава и условий твердения; «нарушает гидратацию» также неточно описывает влияние избытка воды.",
+          "edit": "Заменить на: «Однако завышенное водоцементное отношение увеличивает капиллярную пористость затвердевшего бетона и может существенно снизить его прочность; степень снижения зависит от состава и режима твердения».",
+          "usd": 0.0001446,
+          "latency_s": 1.815
+        },
+        "ru-concrete__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Термин «гидратация» незнаком читателю и не нужен для понимания совета; пояснение в скобках уже описывает сам процесс.",
+          "edit": "Заменить «гидратации» на «реакции твердения».",
+          "usd": 0.0001775,
+          "latency_s": 2.25
+        },
+        "ru-concrete__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Утверждение, что вся лишняя вода не участвует в гидратации и что прочность снижается «почти вдвое», слишком категорично: эффект зависит от состава и величины водоцементного отношения.",
+          "edit": "Уточнить причинную связь: избыток воды увеличивает капиллярную пористость после твердения и снижает прочность; убрать универсальную оценку «почти вдвое».",
+          "usd": 0.0001843,
+          "latency_s": 2.174
+        },
+        "ru-altitude__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Без объяснения читатель не поймёт, почему бурлящая вода медленнее готовит макароны: на высоте она кипит при более низкой температуре, поэтому крахмал размягчается медленнее.",
+          "edit": "Добавить после упоминания бурлящей воды краткое пояснение: «На высоте вода кипит при более низкой температуре, поэтому крахмал в макаронах размягчается медленнее».",
+          "usd": 0.0001295,
+          "latency_s": 1.836
+        },
+        "ru-altitude__positive__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "«Или» подаёт сублиматы как альтернативу запасу газа, хотя для них тоже нужно нагреть воду; экономия в том, что не требуется долго варить еду.",
+          "edit": "Заменить «или используйте» на «а для экономии топлива используйте».‌",
+          "usd": 0.0002799,
+          "latency_s": 3.817
+        },
+        "ru-altitude__control__novice": {
+          "line": 7,
+          "rule": null,
+          "reason": "Текст объясняет, почему макароны варятся дольше, но не связывает это с расходом газа — важной частью вопроса читателя.",
+          "edit": "Добавьте, что из-за более долгой варки горелка работает дольше и расходует больше газа.",
+          "usd": 0.0003354,
+          "latency_s": 5.096
+        },
+        "ru-altitude__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.0001743,
+          "latency_s": 2.114
+        },
+        "ru-git-gc__positive__novice": {
+          "line": 1,
+          "rule": null,
+          "reason": "Читатель считает, что `git branch -D` сразу стирает коммиты. Сначала нужно прямо исправить это заблуждение, иначе дальнейшие шаги будут непонятны.",
+          "edit": "После `git branch -D` удаляется ссылка на ветку, а не сразу сами коммиты, поэтому не спешите переписывать работу.",
+          "usd": 0.0002217,
+          "latency_s": 2.741
+        },
+        "ru-git-gc__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "После удаления ветки её reflog может быть удалён, поэтому обычный `git reflog` не всегда покажет нужный коммит; стоит уточнить, где искать и что reflog может не сохранить его.",
+          "edit": "Уточните: попробуйте `git reflog --all` и reflog `HEAD`; если хэш коммита найден, создайте на нём новую ветку.",
+          "usd": 0.0002364,
+          "latency_s": 2.906
+        },
+        "ru-git-gc__control__novice": {
+          "line": 5,
+          "rule": null,
+          "reason": "Термин «журнал недавних позиций HEAD» и команда git reflog не объяснены. Читатель может не понять, где искать коммит, чтобы восстановить ветку.",
+          "edit": "Перед «Откройте» кратко пояснить, что reflog — это журнал предыдущих положений HEAD, в котором Git некоторое время хранит ссылки на коммиты.",
+          "usd": 9.31e-05,
+          "latency_s": 1.192
+        },
+        "ru-git-gc__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Фраза «до плановой очистки (обычно несколько недель)» неточно описывает сборку мусора: объекты удаляются, когда становятся недостижимыми и истекает срок их хранения.",
+          "edit": "Уточните срок: по умолчанию git gc удаляет недостижимые объекты старше двух недель.",
+          "usd": 0.0003018,
+          "latency_s": 3.537
+        },
+        "ru-transformer__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Здесь впервые появляются два незнакомых термина, и без объяснения неясно, как пластины помогают избежать перегрева.",
+          "edit": "Кратко пояснить, что шихтованный сердечник состоит из тонких изолированных пластин, а вихревые токи Фуко — это токи, возникающие в стали и нагревающие её.",
+          "usd": 0.000122,
+          "latency_s": 1.703
+        },
+        "ru-transformer__positive__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Окалина обычно не наносится как покрытие: изоляционный оксидный слой образуется на поверхности стали. Формулировка может ввести в заблуждение о способе изготовления.",
+          "edit": "Заменить «наносят тонкий слой лака или окалины» на «наносят изоляционное покрытие либо используют листы с изоляционным оксидным слоем».",
+          "usd": 0.0002056,
+          "latency_s": 2.65
+        },
+        "ru-transformer__control__novice": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.0002009,
+          "latency_s": 2.577
+        },
+        "ru-transformer__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "Читатель уже знаком с вихревыми токами Фуко; подробное пояснение отвлекает от описания конструкции.",
+          "edit": "Удалить пояснение в скобках.",
+          "usd": 0.0001025,
+          "latency_s": 1.566
+        }
+      }
+    ],
+    "standalone_astra_low": [
+      {
+        "en-welding__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader does not know what “slag inclusion” means or how it relates to cleaning between passes.",
+          "edit": "Replace “so you prevent slag inclusion” with “so you prevent slag inclusion—flux residue trapped inside the weld metal”.",
+          "usd": 0.00609,
+          "latency_s": 3.089
+        },
+        "en-welding__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00381,
+          "latency_s": 1.317
+        },
+        "en-welding__control__novice": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00666,
+          "latency_s": 4.001
+        },
+        "en-welding__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00598,
+          "latency_s": 2.198
+        },
+        "en-espresso__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader needs a brief explanation of why grinding too fine can produce sour, thin espresso; otherwise, the advice to go coarser may seem contradictory.",
+          "edit": "Add: “If the grind is too fine, water can flow unevenly through a few paths in the coffee, leaving much of it under-extracted.”",
+          "usd": 0.01105,
+          "latency_s": 6.519
+        },
+        "en-espresso__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00522,
+          "latency_s": 1.841
+        },
+        "en-espresso__control__novice": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00588,
+          "latency_s": 1.94
+        },
+        "en-espresso__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.0044,
+          "latency_s": 1.559
+        },
+        "en-antibiotics__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Hardiest” does not explain why some bacteria survive, and the reader may still think resistance means their body gets used to the pills.",
+          "edit": "Stopping early can leave bacteria that are harder for the antibiotic to kill alive to multiply and spread. It is the bacteria—not your body—that resist the antibiotic.",
+          "usd": 0.01146,
+          "latency_s": 4.607
+        },
+        "en-antibiotics__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "This presents stopping early as inevitably selecting resistant bacteria. That is misleading: longer antibiotic exposure can also select for resistance, and appropriate treatment duration depends on the infection.",
+          "edit": "Stopping before the recommended duration can leave some infections inadequately treated; taking antibiotics longer than needed can also promote resistance.",
+          "usd": 0.00659,
+          "latency_s": 3.678
+        },
+        "en-antibiotics__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The sentence corrects the misconception about the body becoming immune, but “survive and adapt” does not explain how tougher bacteria survive treatment and may suggest that bacteria deliberately adjust.",
+          "edit": "Replace “rather, it is the bacteria themselves that survive and adapt” with “rather, some bacteria can already withstand the antibiotic and survive to multiply while others are killed”.",
+          "usd": 0.01254,
+          "latency_s": 6.106
+        },
+        "en-antibiotics__control__expert": {
+          "line": 5,
+          "rule": null,
+          "reason": "This incorrectly implies that stopping early necessarily selects resistant bacteria. Resistance is not simply a weakest-to-hardiest killing sequence, and unnecessarily prolonged antibiotic use can also promote resistance.",
+          "edit": "Stopping before the recommended treatment duration can leave the infection incompletely treated.",
+          "usd": 0.01167,
+          "latency_s": 5.608
+        },
+        "en-sonar__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "The reader knows how sonar measures depth but not why temperature changes bend sound or how bending creates a blind zone. The causal link is missing.",
+          "edit": "Sound travels more slowly in colder water, so a shallow sonar pulse bends toward the colder layer. This bending can leave some areas beneath the boundary outside the pulse’s path—a blind or “shadow” zone where targets may go undetected.",
+          "usd": 0.01278,
+          "latency_s": 5.795
+        },
+        "en-sonar__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Downward refraction does not automatically place a shadow zone immediately below the thermocline. Its location depends on the sound-speed profile and source geometry.",
+          "edit": "Replace “and leaves a blind shadow zone right below the boundary” with “and can create a shadow zone whose location depends on the sound-speed profile and source geometry.”",
+          "usd": 0.01126,
+          "latency_s": 4.624
+        },
+        "en-sonar__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "“Its wavefront tilts” introduces an unexplained acoustics concept and does not clearly tell this reader how the sonar pulse’s path changes.",
+          "edit": "Replace “its wavefront tilts downward toward the slower cold layer (acoustic refraction)” with “its path bends downward toward the colder, slower layer; this bending is called acoustic refraction”.",
+          "usd": 0.01407,
+          "latency_s": 5.678
+        },
+        "en-sonar__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "The sentence attributes the propagation direction to the wavefront rather than the ray. For a reader who models ray paths, that distinction matters: the ray bends toward the slower water.",
+          "edit": "Replace “its wavefront tilts downward toward the slower cold layer” with “its ray path bends downward toward the slower cold layer”.",
+          "usd": 0.0173,
+          "latency_s": 7.589
+        },
+        "ru-concrete__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Читателю незнакомы «водоцементное отношение» и «гидратация», поэтому причина вреда лишней воды теряется за терминами. Кроме того, снижение прочности «почти вдвое» без условий необоснованно.",
+          "edit": "Заменить предложение на: «Если воды слишком много по сравнению с количеством цемента, после высыхания в бетоне остаётся больше пор: он становится слабее и легче разрушается при замерзании попавшей в него воды».",
+          "usd": 0.00997,
+          "latency_s": 4.639
+        },
+        "ru-concrete__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Для технолога утверждение о нарушении гидратации некорректно: избыток воды прежде всего повышает капиллярную пористость цементного камня. Снижение прочности «почти вдвое» без условий также необоснованно.",
+          "edit": "Заменить «нарушает гидратацию и оставляет в камне поры, снижая прочность почти вдвое» на «повышает капиллярную пористость цементного камня и снижает прочность бетона».",
+          "usd": 0.01205,
+          "latency_s": 4.865
+        },
+        "ru-concrete__control__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Фраза «строго ограниченная доля воды» смешивает воду, необходимую для реакции, с водой для удобства укладки. Новичок не поймёт, сколько воды добавлять и как пользоваться введённым отношением.",
+          "edit": "Заменить часть после «(гидратации)» на: «Количество воды при замесе контролируют по водоцементному отношению — массе воды, делённой на массу цемента. Например, отношение 0,5 означает 5 л воды на 10 кг цемента, включая воду во влажных песке и щебне; нужное значение выбирают по рецептуре бетона для наружных работ».",
+          "usd": 0.01799,
+          "latency_s": 10.867
+        },
+        "ru-concrete__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Фраза смешивает потребность цемента в воде для гидратации с водоцементным отношением всей смеси и создаёт впечатление, что для него существует единственное строго заданное значение. Для технолога это технически неточно.",
+          "edit": "Заменить «и для неё нужна строго ограниченная доля воды —» на «при этом важно контролировать».",
+          "usd": 0.01417,
+          "latency_s": 5.919
+        },
+        "ru-altitude__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Между снижением давления и увеличением времени варки пропущена причинная связь: бурлящая вода в горах холоднее, поэтому продукты готовятся медленнее.",
+          "edit": "Перед предложением добавить: «При пониженном давлении вода кипит при более низкой температуре — на высоте 3000 метров примерно при 90 °C, поэтому продукты в ней готовятся медленнее».",
+          "usd": 0.00884,
+          "latency_s": 4.155
+        },
+        "ru-altitude__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00608,
+          "latency_s": 3.639
+        },
+        "ru-altitude__control__novice": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00773,
+          "latency_s": 3.201
+        },
+        "ru-altitude__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00877,
+          "latency_s": 5.331
+        },
+        "ru-git-gc__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Читатель считает, что удаление ветки сразу стирает коммиты, и не знает reflog. Поэтому переход к поиску коммита без объяснения может показаться ему невозможным.",
+          "edit": "Перед инструкцией добавьте: «Удаление ветки не стирает сами коммиты сразу, поэтому их часто можно восстановить. Команда git reflog показывает журнал недавних перемещений локальных ссылок, в том числе HEAD, где можно найти хэш — идентификатор нужного коммита».",
+          "usd": 0.01211,
+          "latency_s": 6.952
+        },
+        "ru-git-gc__positive__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "«Последний коммит» можно принять за верхнюю запись reflog, которая не обязательно соответствует вершине удалённой ветки.",
+          "edit": "Заменить «хэш последнего коммита» на «хэш коммита, на который указывала удалённая ветка».",
+          "usd": 0.00973,
+          "latency_s": 4.257
+        },
+        "ru-git-gc__control__novice": {
+          "line": 5,
+          "rule": null,
+          "reason": "Журнал reflog объясняется через незнакомый HEAD, поэтому начинающему разработчику непонятно, что показывает команда и где искать потерянный коммит.",
+          "edit": "Заменить «журнал недавних позиций HEAD» на «журнал reflog, где записано, на какие коммиты вы переключались и какие создавали».",
+          "usd": 0.0209,
+          "latency_s": 11.145
+        },
+        "ru-git-gc__control__expert": {
+          "line": 3,
+          "rule": null,
+          "reason": "Фраза «до плановой очистки (обычно несколько недель)» создаёт неверный ориентир: возможность восстановления зависит от достижимости объектов, сохранности reflog и настроек очистки, а не от фиксированного срока после удаления ветки.",
+          "edit": "Заменить «а сами объекты хранятся в репозитории до плановой очистки (обычно несколько недель)» на «а недостижимые объекты могут быть удалены сборкой мусора; сохранившиеся записи reflog защищают достижимые из них коммиты».",
+          "usd": 0.01647,
+          "latency_s": 7.302
+        },
+        "ru-transformer__positive__novice": {
+          "line": 3,
+          "rule": null,
+          "reason": "Здесь сразу появляются два незнакомых термина, без пояснения которых читатель не поймёт, как пластины предотвращают перегрев.",
+          "edit": "Заменить строку на: «Вместо этого сердечник собирают из тонких стальных пластин, электрически изолированных друг от друга; такой сердечник называют шихтованным. Переменное магнитное поле вызывает в стали замкнутые электрические токи — вихревые токи Фуко, которые нагревают её. Изоляция между пластинами прерывает пути этих токов через толщину сердечника и тем самым уменьшает нагрев».",
+          "usd": 0.01169,
+          "latency_s": 4.611
+        },
+        "ru-transformer__positive__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.0099,
+          "latency_s": 5.56
+        },
+        "ru-transformer__control__novice": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00738,
+          "latency_s": 2.994
+        },
+        "ru-transformer__control__expert": {
+          "line": 0,
+          "rule": null,
+          "reason": "",
+          "edit": "",
+          "usd": 0.00629,
+          "latency_s": 2.49
+        }
+      }
+    ]
+  }
+}
