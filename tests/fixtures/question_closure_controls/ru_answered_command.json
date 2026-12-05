@@ -1,0 +1,308 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "ru_answered_command.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Какой командой проверить контрольную сумму скачанного пакета?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:checksum",
+            "surface": "контрольную сумму",
+            "named": true
+          },
+          {
+            "concept": "new:downloaded_package",
+            "surface": "скачанного пакета",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Какой командой проверить контрольную сумму скачанного пакета?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:checksum",
+            "surface": "контрольную сумму",
+            "named": true
+          },
+          {
+            "concept": "new:downloaded_package",
+            "surface": "скачанного пакета",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Какой командой проверить контрольную сумму скачанного пакета?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Поместите пакет в каталог релиза.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "пакет",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пакет нужно поместить в каталог релиза."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "пакет",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Пакет нужно поместить в каталог релиза."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Убедитесь, что рядом лежит файл манифеста.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "лежит",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:downloaded_package",
+            "target": "рядом лежит файл манифеста",
+            "given": "Поместите пакет в каталог релиза.",
+            "proposition": "Скачанный пакет уже помещён в каталог релиза.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Рядом с пакетом должен лежать файл манифеста."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "лежит",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:downloaded_package",
+            "proposition": "Скачанный пакет уже помещён в каталог релиза.",
+            "stated_in_text": true,
+            "target": "рядом лежит файл манифеста",
+            "given": "Поместите пакет в каталог релиза."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Рядом с пакетом должен лежать файл манифеста."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Откройте терминал в этом каталоге.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "этом каталоге",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:downloaded_package",
+            "target": "",
+            "given": "",
+            "proposition": "Пакет находится в каталоге релиза.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте терминал в этом каталоге."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "этом каталоге",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:downloaded_package",
+            "proposition": "Пакет находится в каталоге релиза.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Откройте терминал в этом каталоге."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Перед выкладкой убедитесь, что команда завершилась с кодом ноль.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "команда",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:downloaded_package",
+            "target": "Перед выкладкой убедитесь",
+            "given": "Пакет нужно поместить в каталог релиза.",
+            "proposition": "Перед выкладкой проверяется завершение команды проверки пакета.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Перед выкладкой нужно убедиться, что команда завершилась с кодом ноль."
+        ],
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "evidence": "bundlectl verify --manifest release.sha256 release.tar.gz"
+          }
+        ]
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:downloaded_package",
+            "surface": "команда",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:downloaded_package",
+            "proposition": "Перед выкладкой проверяется завершение команды проверки пакета.",
+            "stated_in_text": false,
+            "target": "Перед выкладкой убедитесь",
+            "given": "Пакет нужно поместить в каталог релиза."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Перед выкладкой нужно убедиться, что команда завершилась с кодом ноль."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "bundlectl verify --manifest release.sha256 release.tar.gz"
+          }
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

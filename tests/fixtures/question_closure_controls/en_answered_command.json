@@ -1,0 +1,323 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "en_answered_command.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Which command verifies the checksum of a downloaded bundle?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Which command verifies the checksum of a downloaded bundle?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Which command verifies the checksum of a downloaded bundle?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Place the bundle in your release directory.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bundle",
+            "surface": "the bundle",
+            "named": true
+          },
+          {
+            "concept": "new:release_directory",
+            "surface": "your release directory",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Place the bundle in your release directory."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bundle",
+            "surface": "the bundle",
+            "named": true
+          },
+          {
+            "concept": "new:release_directory",
+            "surface": "your release directory",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Place the bundle in your release directory."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": false,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "Make sure the accompanying manifest sits beside it.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bundle",
+            "surface": "it",
+            "named": false
+          },
+          {
+            "concept": "new:release_directory",
+            "surface": "beside it",
+            "named": false
+          },
+          {
+            "concept": "new:manifest",
+            "surface": "the accompanying manifest",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:bundle",
+            "target": "",
+            "given": "",
+            "proposition": "The manifest should be placed beside the bundle in the release directory.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The accompanying manifest should sit beside the bundle in the release directory."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bundle",
+            "surface": "it",
+            "named": false
+          },
+          {
+            "concept": "new:release_directory",
+            "surface": "beside it",
+            "named": false
+          },
+          {
+            "concept": "new:manifest",
+            "surface": "the accompanying manifest",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:bundle",
+            "proposition": "The manifest should be placed beside the bundle in the release directory.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The accompanying manifest should sit beside the bundle in the release directory."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Open a shell in that directory.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:release_directory",
+            "surface": "that directory",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:release_directory",
+            "target": "",
+            "given": "",
+            "proposition": "The release directory is the directory meant by “that directory.”",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Open a shell in the release directory."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:release_directory",
+            "surface": "that directory",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:release_directory",
+            "proposition": "The release directory is the directory meant by “that directory.”",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Open a shell in the release directory."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Check that the command exits with status zero before deploying.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bundle",
+            "surface": "the command",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:zero_exit_status_means_verification_succeeded",
+            "target": "Check that the command exits with status zero before deploying.",
+            "given": "The code shown is `bundlectl verify --manifest release.sha256 release.tar.gz`.",
+            "proposition": "A command exiting with status zero indicates that verification succeeded.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "The reader should check that the verification command exits with status zero before deploying."
+        ],
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "evidence": "bundlectl verify --manifest release.sha256 release.tar.gz"
+          }
+        ]
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:bundle",
+            "surface": "the command",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:zero_exit_status_means_verification_succeeded",
+            "proposition": "A command exiting with status zero indicates that verification succeeded.",
+            "stated_in_text": false,
+            "target": "Check that the command exits with status zero before deploying.",
+            "given": "The code shown is `bundlectl verify --manifest release.sha256 release.tar.gz`."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The reader should check that the verification command exits with status zero before deploying."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "bundlectl verify --manifest release.sha256 release.tar.gz"
+          }
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

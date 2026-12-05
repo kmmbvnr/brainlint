@@ -4,9 +4,9 @@
   "recorded_with": {
     "backend": "openai",
     "lang": "en",
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v2",
+    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -20,16 +20,6 @@
             "concept": "restore",
             "surface": "restored",
             "named": false
-          },
-          {
-            "concept": "new:file",
-            "surface": "file",
-            "named": true
-          },
-          {
-            "concept": "new:installation",
-            "surface": "installation",
-            "named": true
           }
         ],
         "prerequisites": [],
@@ -41,8 +31,10 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
@@ -50,16 +42,6 @@
           {
             "concept": "restore",
             "surface": "restored",
-            "named": true
-          },
-          {
-            "concept": "new:file",
-            "surface": "file",
-            "named": true
-          },
-          {
-            "concept": "new:installation",
-            "surface": "installation",
             "named": true
           }
         ],
@@ -71,7 +53,9 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -90,8 +74,12 @@
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [
+          "The reader should open the backup panel."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
@@ -106,7 +94,18 @@
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [
+          "The reader should open the backup panel."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": false,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
       }
     },
     {
@@ -116,9 +115,9 @@
         "introduced": [],
         "used": [
           {
-            "concept": "new:file",
+            "concept": "backup",
             "surface": "the file",
-            "named": true
+            "named": false
           }
         ],
         "prerequisites": [],
@@ -126,17 +125,19 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Choose the last date on which the file opened correctly."
-        ]
+          "The reader should choose the last date on which the file opened correctly."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
         "used": [
           {
-            "concept": "new:file",
+            "concept": "backup",
             "surface": "the file",
-            "named": true
+            "named": false
           }
         ],
         "prerequisites": [],
@@ -144,8 +145,10 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Choose the last date on which the file opened correctly."
-        ]
+          "The reader should choose the last date on which the file opened correctly."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -155,8 +158,8 @@
         "introduced": [],
         "used": [
           {
-            "concept": "new:file",
-            "surface": "file",
+            "concept": "new:file_list",
+            "surface": "the file in the list",
             "named": true
           }
         ],
@@ -165,16 +168,18 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Select the file in the list."
-        ]
+          "The reader should select the file in the list."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
         "used": [
           {
-            "concept": "new:file",
-            "surface": "file",
+            "concept": "new:file_list",
+            "surface": "the file in the list",
             "named": true
           }
         ],
@@ -183,8 +188,10 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Select the file in the list."
-        ]
+          "The reader should select the file in the list."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -194,58 +201,40 @@
         "introduced": [],
         "used": [
           {
-            "concept": "backup",
+            "concept": "restore",
             "surface": "Restore",
-            "named": false
-          },
-          {
-            "concept": "new:file",
-            "surface": "copying",
-            "named": false
+            "named": true
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "backup",
-            "proposition": "Clicking Restore starts copying the selected file from the backup.",
-            "stated_in_text": false
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Click Restore to start copying the selected file."
-        ]
+          "The reader should click Restore to start copying."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
         "used": [
           {
-            "concept": "backup",
+            "concept": "restore",
             "surface": "Restore",
             "named": true
-          },
-          {
-            "concept": "new:file",
-            "surface": "copying",
-            "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "backup",
-            "proposition": "Clicking Restore starts copying the selected file from the backup.",
-            "stated_in_text": false
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Click Restore to start copying the selected file."
-        ]
+          "The reader should click Restore to start copying."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -253,40 +242,33 @@
       "extraction": {
         "role": "claim",
         "introduced": [],
-        "used": [
-          {
-            "concept": "new:file",
-            "surface": "the copy",
-            "named": true
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "A green tick marks the end of the copy."
-        ]
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
-        "used": [
-          {
-            "concept": "new:file",
-            "surface": "the copy",
-            "named": true
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "A green tick marks the end of the copy."
-        ]
+        ],
+        "experiment": null,
+        "answers": []
       }
     }
   ],
+  "goal_responses": {},
   "signals": []
 }

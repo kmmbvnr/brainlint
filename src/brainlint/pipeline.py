@@ -8,7 +8,7 @@ from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
 from brainlint.backends import Decider, EarlierPremise, ExtractionContext, Extractor
-from brainlint.canonical import match_key
+from brainlint.canonical import match_key, reverses_source_order
 from brainlint.config import MemoryParameters, load_defaults
 from brainlint.diagnostics import LineIndex
 from brainlint.models import (
@@ -311,7 +311,20 @@ def _question_key(text):
     return ("cause", match_key(body))
 
 
-def _grounded_answer(question, extraction):
+def _grounded_answer(question, extraction, sentence_text="", code=()):
+    if extraction.answers is not None:
+        if extraction.role in (Role.OPEN_QUESTION, Role.FILLER, Role.TRANSITION):
+            return False
+        for item in extraction.answers:
+            evidence = item.evidence.strip()
+            if (
+                item.question_id == question.id
+                and evidence
+                and (evidence in sentence_text or any(evidence in block for block in code))
+                and not reverses_source_order(question.text, evidence)
+            ):
+                return True
+        return False
     refs = [ref for ref in (*extraction.used, *extraction.introduced) if ref.named and ref.span]
     question_order = []
     for ref in sorted(refs, key=lambda r: r.span):
@@ -467,9 +480,19 @@ def run(
                     }
                 )
         closed = []
-        for qid in extraction.questions_closed:
+        candidate_closures = list(
+            dict.fromkeys(
+                [
+                    *extraction.questions_closed,
+                    *(a.question_id for a in extraction.answers or ()),
+                ]
+            )
+        )
+        for qid in candidate_closures:
             question = text_state.questions.get(qid)
-            if not question or not _grounded_answer(question, extraction):
+            if not question or not _grounded_answer(
+                question, extraction, sentence.text, context.code
+            ):
                 continue
             closed.append(qid)
             for other in sorted(equivalents.get(qid, ())):

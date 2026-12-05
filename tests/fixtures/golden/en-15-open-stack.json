@@ -4,9 +4,9 @@
   "recorded_with": {
     "backend": "openai",
     "lang": "en",
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v2",
+    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -31,8 +31,10 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
@@ -51,7 +53,9 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -75,8 +79,10 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
@@ -95,7 +101,16 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
       }
     },
     {
@@ -106,12 +121,7 @@
         "used": [
           {
             "concept": "backup",
-            "surface": "the copy",
-            "named": false
-          },
-          {
-            "concept": "new:folder",
-            "surface": "there",
+            "surface": "copy",
             "named": false
           }
         ],
@@ -119,37 +129,36 @@
         "questions_opened": [
           {
             "id": "s3.q1",
-            "text": "How long does the copy stay in the folder?"
+            "text": "How long does the copy stay there?"
           }
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
         "used": [
           {
             "concept": "backup",
-            "surface": "the copy",
-            "named": false
-          },
-          {
-            "concept": "new:folder",
-            "surface": "there",
-            "named": false
+            "surface": "copy",
+            "named": true
           }
         ],
         "prerequisites": [],
         "questions_opened": [
           {
-            "text": "How long does the copy stay in the folder?"
+            "text": "How long does the copy stay there?"
           }
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -159,8 +168,8 @@
         "introduced": [],
         "used": [
           {
-            "concept": "new:folder",
-            "surface": "folder",
+            "concept": "new:completion_email",
+            "surface": "completion email",
             "named": true
           }
         ],
@@ -173,15 +182,17 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
         "used": [
           {
-            "concept": "new:folder",
-            "surface": "folder",
+            "concept": "new:completion_email",
+            "surface": "completion email",
             "named": true
           }
         ],
@@ -193,7 +204,9 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -202,23 +215,12 @@
         "role": "definition",
         "introduced": [
           {
-            "concept": "new:destination_folder",
-            "surface": "The destination",
-            "named": false
-          },
-          {
-            "concept": "new:recovered",
+            "concept": "new:folder",
             "surface": "a folder named Recovered",
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "new:folder",
-            "surface": "folder",
-            "named": true
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
@@ -227,29 +229,25 @@
         "misconceptions": [],
         "claims": [
           "The destination is a folder named Recovered."
+        ],
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "evidence": "a folder named Recovered"
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "definition",
         "introduced": [
           {
-            "concept": "new:destination_folder",
-            "surface": "The destination",
-            "named": false
-          },
-          {
-            "concept": "new:recovered",
+            "concept": "new:folder",
             "surface": "a folder named Recovered",
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "new:folder",
-            "surface": "folder",
-            "named": true
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
@@ -258,6 +256,15 @@
         "misconceptions": [],
         "claims": [
           "The destination is a folder named Recovered."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "a folder named Recovered"
+          }
         ]
       }
     },
@@ -271,34 +278,25 @@
             "concept": "new:folder",
             "surface": "it",
             "named": false
-          },
-          {
-            "concept": "new:recovered",
-            "surface": "it",
-            "named": false
-          },
-          {
-            "concept": "new:destination_folder",
-            "surface": "it",
-            "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:folder",
-            "proposition": "The folder referred to by “it” is the destination folder named Recovered.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s2.q1"
         ],
         "misconceptions": [],
         "claims": [
-          "Only the user who requested the copy can open the destination folder named Recovered."
+          "Only the requesting user can open the folder named Recovered."
+        ],
+        "answers": [
+          {
+            "question_id": "s2.q1",
+            "evidence": "Only the requesting user can open it."
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -307,32 +305,25 @@
             "concept": "new:folder",
             "surface": "it",
             "named": false
-          },
-          {
-            "concept": "new:recovered",
-            "surface": "it",
-            "named": false
-          },
-          {
-            "concept": "new:destination_folder",
-            "surface": "it",
-            "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:folder",
-            "proposition": "The folder referred to by “it” is the destination folder named Recovered.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s2.q1"
         ],
         "misconceptions": [],
         "claims": [
-          "Only the user who requested the copy can open the destination folder named Recovered."
+          "Only the requesting user can open the folder named Recovered."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s2.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "Only the requesting user can open it."
+          }
         ]
       }
     },
@@ -356,8 +347,15 @@
         "misconceptions": [],
         "claims": [
           "The copy stays for seven days."
+        ],
+        "answers": [
+          {
+            "question_id": "s3.q1",
+            "evidence": "for seven days"
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -376,6 +374,15 @@
         "misconceptions": [],
         "claims": [
           "The copy stays for seven days."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s3.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "for seven days"
+          }
         ]
       }
     },
@@ -389,11 +396,6 @@
             "concept": "new:completion_email",
             "surface": "completion email",
             "named": true
-          },
-          {
-            "concept": "new:requester",
-            "surface": "requester",
-            "named": true
           }
         ],
         "prerequisites": [],
@@ -404,8 +406,15 @@
         "misconceptions": [],
         "claims": [
           "The completion email goes to the requester."
+        ],
+        "answers": [
+          {
+            "question_id": "s4.q1",
+            "evidence": "goes to the requester"
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -414,11 +423,6 @@
             "concept": "new:completion_email",
             "surface": "completion email",
             "named": true
-          },
-          {
-            "concept": "new:requester",
-            "surface": "requester",
-            "named": true
           }
         ],
         "prerequisites": [],
@@ -429,9 +433,19 @@
         "misconceptions": [],
         "claims": [
           "The completion email goes to the requester."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s4.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "goes to the requester"
+          }
         ]
       }
     }
   ],
+  "goal_responses": {},
   "signals": []
 }

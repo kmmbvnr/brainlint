@@ -4,9 +4,9 @@
   "recorded_with": {
     "backend": "openai",
     "lang": "ru",
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v2",
+    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -32,10 +32,11 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Компьютеры в сети находят друг друга по числовым адресам, а не по именам.",
-          "203.0.113.10 — пример числового адреса."
-        ]
+          "Компьютеры в сети находят друг друга не по именам, а по числовым адресам, например 203.0.113.10."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -55,38 +56,42 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Компьютеры в сети находят друг друга по числовым адресам, а не по именам.",
-          "203.0.113.10 — пример числового адреса."
-        ]
+          "Компьютеры в сети находят друг друга не по именам, а по числовым адресам, например 203.0.113.10."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
       "text": "Человеку такие числа запоминать неудобно, поэтому у сайтов есть имена вроде `example.com`.",
       "extraction": {
-        "role": "claim",
-        "introduced": [
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "ip_address",
+            "surface": "такие числа",
+            "named": false
+          },
           {
             "concept": "domain_name",
             "surface": "имена",
             "named": false
           }
         ],
-        "used": [
-          {
-            "concept": "ip_address",
-            "surface": "такие числа",
-            "named": false
-          }
-        ],
         "prerequisites": [
           {
             "concept": "ip_address",
-            "proposition": "Компьютеры в сети находят друг друга по числовым адресам.",
+            "target": "у сайтов есть имена",
+            "given": "Человеку такие числа запоминать неудобно",
+            "proposition": "Числовые адреса неудобно запоминать.",
             "stated_in_text": true
           },
           {
             "concept": "domain_name",
-            "proposition": "Имена сайтов удобнее для запоминания, чем числовые адреса.",
+            "target": "у сайтов есть имена",
+            "given": "Человеку такие числа запоминать неудобно",
+            "proposition": "Имена сайтов служат удобной для человека альтернативой числовым адресам.",
             "stated_in_text": true
           }
         ],
@@ -94,44 +99,58 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Людям неудобно запоминать числовые адреса.",
+          "Человеку неудобно запоминать числовые адреса.",
           "У сайтов есть имена, например example.com."
-        ]
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
-        "role": "claim",
-        "introduced": [
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "ip_address",
+            "surface": "такие числа",
+            "named": false
+          },
           {
             "concept": "domain_name",
             "surface": "имена",
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "ip_address",
-            "surface": "такие числа",
-            "named": false
-          }
-        ],
         "prerequisites": [
           {
             "concept": "ip_address",
-            "proposition": "Компьютеры в сети находят друг друга по числовым адресам.",
-            "stated_in_text": true
+            "proposition": "Числовые адреса неудобно запоминать.",
+            "stated_in_text": true,
+            "target": "у сайтов есть имена",
+            "given": "Человеку такие числа запоминать неудобно"
           },
           {
             "concept": "domain_name",
-            "proposition": "Имена сайтов удобнее для запоминания, чем числовые адреса.",
-            "stated_in_text": true
+            "proposition": "Имена сайтов служат удобной для человека альтернативой числовым адресам.",
+            "stated_in_text": true,
+            "target": "у сайтов есть имена",
+            "given": "Человеку такие числа запоминать неудобно"
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Людям неудобно запоминать числовые адреса.",
+          "Человеку неудобно запоминать числовые адреса.",
           "У сайтов есть имена, например example.com."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
         ]
       }
     },
@@ -161,18 +180,24 @@
         "prerequisites": [
           {
             "concept": "domain_name",
+            "target": "",
+            "given": "",
             "proposition": "У сайтов есть имена.",
             "stated_in_text": true
           },
           {
             "concept": "ip_address",
+            "target": "",
+            "given": "",
             "proposition": "Компьютеры в сети находят друг друга по числовым адресам, а не по именам.",
             "stated_in_text": true
           },
           {
-            "concept": "name_resolution",
-            "proposition": "Чтобы открыть сайт, браузеру нужно узнать адрес, соответствующий его имени.",
-            "stated_in_text": true
+            "concept": "new:browser_site_access",
+            "target": "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем.",
+            "given": "Компьютеры в сети находят друг друга не по именам, а по числовым адресам.",
+            "proposition": "Перед тем как открыть сайт, браузеру нужно получить соответствие между именем сайта и числовым адресом.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -181,16 +206,23 @@
         ],
         "misconceptions": [],
         "claims": [
-          "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем."
+          "Перед тем как открыть сайт, браузер должен узнать числовой адрес, соответствующий имени сайта."
+        ],
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "evidence": "браузер должен узнать, какой адрес стоит за именем"
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "mechanism",
         "introduced": [
           {
             "concept": "name_resolution",
             "surface": "узнать, какой адрес стоит за именем",
-            "named": true
+            "named": false
           }
         ],
         "used": [
@@ -209,17 +241,23 @@
           {
             "concept": "domain_name",
             "proposition": "У сайтов есть имена.",
-            "stated_in_text": true
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
           },
           {
             "concept": "ip_address",
             "proposition": "Компьютеры в сети находят друг друга по числовым адресам, а не по именам.",
-            "stated_in_text": true
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
           },
           {
-            "concept": "name_resolution",
-            "proposition": "Чтобы открыть сайт, браузеру нужно узнать адрес, соответствующий его имени.",
-            "stated_in_text": true
+            "concept": "new:browser_site_access",
+            "proposition": "Перед тем как открыть сайт, браузеру нужно получить соответствие между именем сайта и числовым адресом.",
+            "stated_in_text": false,
+            "target": "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем.",
+            "given": "Компьютеры в сети находят друг друга не по именам, а по числовым адресам."
           }
         ],
         "questions_opened": [],
@@ -228,7 +266,16 @@
         ],
         "misconceptions": [],
         "claims": [
-          "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем."
+          "Перед тем как открыть сайт, браузер должен узнать числовой адрес, соответствующий имени сайта."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "браузер должен узнать, какой адрес стоит за именем"
+          }
         ]
       }
     },
@@ -239,8 +286,8 @@
         "introduced": [],
         "used": [
           {
-            "concept": "name_resolution",
-            "surface": "Для этого",
+            "concept": "new:browser_site_access",
+            "surface": "он",
             "named": false
           },
           {
@@ -252,29 +299,28 @@
         "prerequisites": [
           {
             "concept": "name_resolution",
-            "proposition": "Браузер должен узнать адрес, связанный с именем сайта.",
+            "target": "",
+            "given": "",
+            "proposition": "Чтобы открыть сайт, браузер должен узнать числовой адрес, соответствующий имени сайта.",
             "stated_in_text": true
-          },
-          {
-            "concept": "dns_server",
-            "proposition": "DNS-сервер может предоставить браузеру адрес, связанный с именем сайта.",
-            "stated_in_text": false
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Браузер спрашивает DNS-сервер, чтобы узнать адрес, связанный с именем сайта."
-        ]
+          "Браузер спрашивает DNS-сервер, чтобы узнать числовой адрес, соответствующий имени сайта."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "mechanism",
         "introduced": [],
         "used": [
           {
-            "concept": "name_resolution",
-            "surface": "Для этого",
+            "concept": "new:browser_site_access",
+            "surface": "он",
             "named": false
           },
           {
@@ -286,21 +332,20 @@
         "prerequisites": [
           {
             "concept": "name_resolution",
-            "proposition": "Браузер должен узнать адрес, связанный с именем сайта.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "dns_server",
-            "proposition": "DNS-сервер может предоставить браузеру адрес, связанный с именем сайта.",
-            "stated_in_text": false
+            "proposition": "Чтобы открыть сайт, браузер должен узнать числовой адрес, соответствующий имени сайта.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Браузер спрашивает DNS-сервер, чтобы узнать адрес, связанный с именем сайта."
-        ]
+          "Браузер спрашивает DNS-сервер, чтобы узнать числовой адрес, соответствующий имени сайта."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -320,26 +365,16 @@
             "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "domain_name",
-            "proposition": "Имя сайта связано с числовым адресом.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "dns_server",
-            "proposition": "Браузер спрашивает DNS-сервер, чтобы узнать адрес, связанный с именем сайта.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "DNS работает как телефонная книга.",
-          "По имени абонента можно найти его номер."
-        ]
+          "DNS работает как телефонная книга: по имени абонента находишь его номер."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "analogy",
         "introduced": [],
@@ -355,54 +390,45 @@
             "named": true
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "domain_name",
-            "proposition": "Имя сайта связано с числовым адресом.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "dns_server",
-            "proposition": "Браузер спрашивает DNS-сервер, чтобы узнать адрес, связанный с именем сайта.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "DNS работает как телефонная книга.",
-          "По имени абонента можно найти его номер."
-        ]
+          "DNS работает как телефонная книга: по имени абонента находишь его номер."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
       "text": "Получив адрес, браузер подключается к нему и запрашивает страницу.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "ip_address",
+            "surface": "адрес",
+            "named": true
+          },
+          {
+            "concept": "new:browser_site_access",
+            "surface": "браузер",
+            "named": true
+          },
           {
             "concept": "http_request",
             "surface": "запрашивает страницу",
             "named": false
           }
         ],
-        "used": [
-          {
-            "concept": "ip_address",
-            "surface": "адрес",
-            "named": true
-          }
-        ],
         "prerequisites": [
           {
             "concept": "ip_address",
-            "proposition": "Браузер получил адрес сайта.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "new:browser_connection",
-            "proposition": "Браузер может подключиться к полученному адресу.",
+            "target": "браузер подключается к нему и запрашивает страницу",
+            "given": "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем.",
+            "proposition": "Полученный браузером адрес указывает, к какому адресу подключиться, чтобы запросить страницу.",
             "stated_in_text": false
           }
         ],
@@ -411,35 +437,38 @@
         "misconceptions": [],
         "claims": [
           "Получив адрес, браузер подключается к этому адресу.",
-          "Браузер запрашивает страницу."
-        ]
+          "После подключения браузер запрашивает страницу."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "mechanism",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "ip_address",
+            "surface": "адрес",
+            "named": true
+          },
+          {
+            "concept": "new:browser_site_access",
+            "surface": "браузер",
+            "named": true
+          },
           {
             "concept": "http_request",
             "surface": "запрашивает страницу",
             "named": true
           }
         ],
-        "used": [
-          {
-            "concept": "ip_address",
-            "surface": "адрес",
-            "named": true
-          }
-        ],
         "prerequisites": [
           {
             "concept": "ip_address",
-            "proposition": "Браузер получил адрес сайта.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "new:browser_connection",
-            "proposition": "Браузер может подключиться к полученному адресу.",
-            "stated_in_text": false
+            "proposition": "Полученный браузером адрес указывает, к какому адресу подключиться, чтобы запросить страницу.",
+            "stated_in_text": false,
+            "target": "браузер подключается к нему и запрашивает страницу",
+            "given": "Перед тем как открыть сайт, браузер должен узнать, какой адрес стоит за именем."
           }
         ],
         "questions_opened": [],
@@ -447,10 +476,13 @@
         "misconceptions": [],
         "claims": [
           "Получив адрес, браузер подключается к этому адресу.",
-          "Браузер запрашивает страницу."
-        ]
+          "После подключения браузер запрашивает страницу."
+        ],
+        "experiment": null,
+        "answers": []
       }
     }
   ],
+  "goal_responses": {},
   "signals": []
 }

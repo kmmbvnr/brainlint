@@ -252,14 +252,15 @@ def test_build_messages_marks_unknown_language_as_english_prompt() -> None:
 
 def test_offline_version_pins_every_lookup(monkeypatch):
     from brainlint.models import Sentence
-    from brainlint.prompts import INFERENCE, V2_SCHEMA
+    from brainlint.prompts import ANSWER, EXPERIMENT, INFERENCE, V2_SCHEMA, V4_SCHEMA
 
     monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
     monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", "extract-v2")
     extractor = make_openai_extractor(config().llm)
     sentence = Sentence(id="s2", text="Read the dial.", span=(0, 14), section=0)
     old = [{"role": "system", "content": "annotate"}, {"role": "user", "content": "old context"}]
-    current = [old[0] | {"content": "annotate\n\n" + INFERENCE["en"]}, old[1]]
+    v4_sys = "annotate\n\n" + INFERENCE["en"] + "\n\n" + EXPERIMENT["en"]
+    current = [old[0] | {"content": v4_sys + "\n\n" + ANSWER["en"]}, old[1]]
     opts = extractor._options()
     cache = extractor.cache
     cache.put(cache.key(extractor.model, current, opts), {"raw": {"source": "new"}})
@@ -267,7 +268,20 @@ def test_offline_version_pins_every_lookup(monkeypatch):
         cache.key(extractor.model, old, opts, version="extract-v2", schema=V2_SCHEMA),
         {"raw": {"source": "old"}},
     )
+    cache.put(
+        cache.key(
+            extractor.model,
+            [old[0] | {"content": v4_sys}, old[1]],
+            opts,
+            version="extract-v4",
+            schema=V4_SCHEMA,
+        ),
+        {"raw": {"source": "v4"}},
+    )
     assert extractor.raw_response(current, sentence) == {"source": "old"}
+    monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", "extract-v4")
+    assert make_openai_extractor(config().llm).raw_response(current, sentence) == {"source": "v4"}
+    monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", "extract-v2")
     changed = [current[0], old[1] | {"content": "different context"}]
     cache.put(cache.key(extractor.model, changed, opts), {"raw": {"source": "different"}})
     with pytest.raises(BackendError, match="Selected extract-v2"):
@@ -330,3 +344,65 @@ def test_repair_observations_validate_reference_and_quote_in_current_prefix(monk
     offline = make_openai_extractor(config().llm)
     assert offline.extract(current, context) == result
     assert offline.usage.calls == 0
+
+
+def test_answer_observations_validate_scope_info_and_verbatim_evidence(monkeypatch):
+    from brainlint.backends import ExtractionContext
+    from brainlint.models import OpenQuestion, Sentence
+
+    question = OpenQuestion(id="s1.q1", text="How do I archive the logs?", opened_at="s1")
+    code_block = "```sh\nlogtool archive /var/log/app\n```"
+    current = Sentence(
+        id="s2",
+        text="Run that command before rotating the disk.",
+        span=(0, 42),
+        section=0,
+    )
+    context = ExtractionContext("en", (), (), (question,), code=(code_block,))
+    valid_code = dict(
+        question_id="s1.q1",
+        same_subject_and_scope=True,
+        answers_requested_info=True,
+        evidence="logtool archive /var/log/app",
+    )
+    raw = fake_client().responses.answer(
+        {"input": [{}, {"content": "CURRENT SENTENCE:\n" + current.text}]}
+    )
+    raw["answers"] = [
+        valid_code | {"same_subject_and_scope": False},
+        valid_code | {"answers_requested_info": False},
+        valid_code | {"evidence": "not in source or code"},
+        valid_code | {"question_id": "s9.q9"},
+        valid_code,
+    ]
+    client = fake_client(lambda request: raw)
+    extractor = make_openai_extractor(config().llm, client=client)
+    result = extractor.extract(current, context)
+    assert [(a.question_id, a.evidence) for a in result.answers] == [
+        ("s1.q1", "logtool archive /var/log/app")
+    ]
+    assert result.questions_closed == ["s1.q1"]
+
+
+def test_answer_observations_reject_reversed_order():
+    from brainlint.backends import ExtractionContext
+    from brainlint.models import OpenQuestion, Sentence
+
+    question = OpenQuestion(id="s1.q1", text="Does alpha precede beta?", opened_at="s1")
+    current = Sentence(id="s2", text="beta precede alpha.", span=(0, 19), section=0)
+    context = ExtractionContext("en", (), (), (question,))
+    raw = fake_client().responses.answer(
+        {"input": [{}, {"content": "CURRENT SENTENCE:\n" + current.text}]}
+    )
+    raw["answers"] = [
+        {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": True,
+            "answers_requested_info": True,
+            "evidence": "beta precede alpha",
+        }
+    ]
+    extractor = make_openai_extractor(config().llm, client=fake_client(lambda request: raw))
+    result = extractor.extract(current, context)
+    assert result.answers == []
+    assert result.questions_closed == []
