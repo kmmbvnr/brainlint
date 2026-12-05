@@ -225,6 +225,37 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
             for signal in reader.decision.signals:
                 key = signal.rule_id, signal.span or step.sentence.span, signal.variant
                 groups.setdefault(key, {}).setdefault(reader.persona_id, []).append(signal)
+        additions = {}
+        for reader in step.personas:
+            for signal in reader.decision.signals:
+                extra = paired_edit(
+                    step,
+                    reader,
+                    signal,
+                    profiles[reader.persona_id],
+                    steps_by_id,
+                    repair_lines,
+                    ctx.index,
+                )
+                if not extra:
+                    continue
+                rule, quote, detail, line = extra
+                group_key = (rule, signal.span or step.sentence.span, "")
+                existing = groups.get(group_key, {})
+                # Share the same move across audiences when another reader already
+                # has it as their primary action at this location.
+                if rule == "LOD002" and any(
+                    other.quote == quote
+                    and other.detail == detail
+                    and repair_lines.get((rid, step.sentence.id, detail)) == line
+                    for rid, signals in existing.items()
+                    for other in signals
+                ):
+                    reason = next(s for s in reader.decision.candidates if s.rule_id == rule)
+                    existing[reader.persona_id] = [reason]
+                else:
+                    key = signal.rule_id, signal.span or step.sentence.span, signal.variant
+                    additions.setdefault(key, {}).setdefault(extra, []).append(reader.persona_id)
         for (rule_id, span, variant), group in groups.items():
             if rule_id not in REGISTRY:
                 raise ValueError(f"{step.sentence.id}: unknown rule id {rule_id}")
@@ -307,23 +338,7 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     )
                     for (quote, detail, refs, count, repair_line), readers in audiences.items()
                 )
-            companion_audiences = {}
-            for reader_step in step.personas:
-                reader = reader_step.persona_id
-                if reader not in group:
-                    continue
-                primary = group[reader][0]
-                addition = paired_edit(
-                    step,
-                    reader_step,
-                    primary,
-                    profiles[reader],
-                    steps_by_id,
-                    repair_lines,
-                    ctx.index,
-                )
-                if addition:
-                    companion_audiences.setdefault(addition, []).append(reader)
+            companion_audiences = additions.get((rule_id, span, variant), {})
             if companion_audiences:
                 edits = []
                 for (rule, quote, detail, line), ids in companion_audiences.items():

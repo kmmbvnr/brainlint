@@ -43,17 +43,15 @@ def paired_edit(step, reader, primary, profile, steps_by_id, repairs, index):
     if definition_line and definition_line == reason_line:
         return None
     if not reason_line and not definition:
-        # A cited observation and a distinct consequence can establish the
-        # inference independently of a definition, even without a later repair.
-        if not any(
-            p.concept == reason.object_id
-            and p.given
-            and p.target
-            and p.given != p.target
-            and term.quote.casefold() in p.given.casefold()
-            and p.target.casefold() in step.sentence.text.casefold()
-            for p in step.extraction.prerequisites
-        ):
+        # Distinct, explicitly configured prior needs are stronger evidence than
+        # two model-generated IDs. A proposed gloss of the very term can itself
+        # be the missing premise, so leave that ambiguous case as one edit.
+        independent = (
+            reason.object_id in profile.overlay
+            and profile.overlay[reason.object_id] < 2
+            and term.quote.casefold() not in reason.detail.casefold()
+        )
+        if not independent:
             return None
     if primary.rule_id == "LOD003":
         return ("LOD002", reason.quote, reason.detail, reason_line)
@@ -67,11 +65,11 @@ def edit_message(lang, rule, readers, quote, detail, line):
         audience = ", ".join(readers)
         if lang == "ru":
             return (
-                f"Для читателей {audience} перенесите определение «{quote}» "
-                f"из строки {line} к первому употреблению: {detail}"
+                f"Для читателей {audience} поясните, что здесь означает «{quote}». "
+                f"Сравните с употреблением в строке {line}: {detail}"
             )
         return (
-            f"For {audience} readers, move the definition of “{quote}” "
-            f"from line {line} to its first use: {detail}"
+            f"For {audience} readers, identify what “{quote}” refers to here. "
+            f"Compare its use on line {line}: {detail}"
         )
     return message(lang, rule, readers, quote, detail, [], repair_line=line)
