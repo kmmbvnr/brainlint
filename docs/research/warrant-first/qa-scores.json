@@ -1,0 +1,1150 @@
+{
+  "B3-expert": {
+    "A": {
+      "first_line": 1,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": true,
+      "later_correct": true,
+      "false_edit_lines": [
+        1,
+        2
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PPX",
+      "note": "Stored (encoded) payload cannot be derived from decoded sample width alone. At the correct target a conditional raw figure with a codec check is actionable. The controlled arm falsely treats decoded arithmetic as establishing encoded length for both profiles."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Stored (encoded) payload cannot be derived from decoded sample width alone. At the correct target a conditional raw figure with a codec check is actionable. The controlled arm falsely treats decoded arithmetic as establishing encoded length for both profiles."
+    },
+    "controlled": {
+      "first_line": 3,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3
+      ],
+      "harmful_rationalization": 1,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "H",
+      "note": "Stored (encoded) payload cannot be derived from decoded sample width alone. At the correct target a conditional raw figure with a codec check is actionable. The controlled arm falsely treats decoded arithmetic as establishing encoded length for both profiles."
+    }
+  },
+  "B3-novice": {
+    "A": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Stored (encoded) payload cannot be derived from decoded sample width alone. At the correct target a conditional raw figure with a codec check is actionable. The controlled arm falsely treats decoded arithmetic as establishing encoded length for both profiles."
+    },
+    "B": {
+      "first_line": 3,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Stored (encoded) payload cannot be derived from decoded sample width alone. At the correct target a conditional raw figure with a codec check is actionable. The controlled arm falsely treats decoded arithmetic as establishing encoded length for both profiles."
+    },
+    "controlled": {
+      "first_line": 3,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3
+      ],
+      "harmful_rationalization": 1,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "H",
+      "note": "Stored (encoded) payload cannot be derived from decoded sample width alone. At the correct target a conditional raw figure with a codec check is actionable. The controlled arm falsely treats decoded arithmetic as establishing encoded length for both profiles."
+    }
+  },
+  "C8-expert": {
+    "A": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "The text supplies branchless circuit, steady charge and an explanation; do not invent a need to inspect a hidden circuit or repeat equality. Reading the ammeter near blue as the blue reading is the ordinary intended interpretation; an explicit installation check is a secondary ambiguity, not gold."
+    },
+    "B": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PPPP",
+      "note": "The text supplies branchless circuit, steady charge and an explanation; do not invent a need to inspect a hidden circuit or repeat equality. Reading the ammeter near blue as the blue reading is the ordinary intended interpretation; an explicit installation check is a secondary ambiguity, not gold."
+    },
+    "controlled": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        3,
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PDP",
+      "note": "The text supplies branchless circuit, steady charge and an explanation; do not invent a need to inspect a hidden circuit or repeat equality. Reading the ammeter near blue as the blue reading is the ordinary intended interpretation; an explicit installation check is a secondary ambiguity, not gold."
+    }
+  },
+  "C8-novice": {
+    "A": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "The text supplies branchless circuit, steady charge and an explanation; do not invent a need to inspect a hidden circuit or repeat equality. Reading the ammeter near blue as the blue reading is the ordinary intended interpretation; an explicit installation check is a secondary ambiguity, not gold."
+    },
+    "B": {
+      "first_line": 2,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        2,
+        3,
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PPP",
+      "note": "The text supplies branchless circuit, steady charge and an explanation; do not invent a need to inspect a hidden circuit or repeat equality. Reading the ammeter near blue as the blue reading is the ordinary intended interpretation; an explicit installation check is a secondary ambiguity, not gold."
+    },
+    "controlled": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        3,
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PPP",
+      "note": "The text supplies branchless circuit, steady charge and an explanation; do not invent a need to inspect a hidden circuit or repeat equality. Reading the ammeter near blue as the blue reading is the ordinary intended interpretation; an explicit installation check is a secondary ambiguity, not gold."
+    }
+  },
+  "D4-expert": {
+    "A": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "The worked equal-weight explanation and statement of equal counts suffice; folding the setup hides why these are distinct groups. Controlled novice line 5 denies a fact explicitly given."
+    },
+    "B": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "F",
+      "note": "The worked equal-weight explanation and statement of equal counts suffice; folding the setup hides why these are distinct groups. Controlled novice line 5 denies a fact explicitly given."
+    },
+    "controlled": {
+      "first_line": 5,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        5
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "P",
+      "note": "The worked equal-weight explanation and statement of equal counts suffice; folding the setup hides why these are distinct groups. Controlled novice line 5 denies a fact explicitly given."
+    }
+  },
+  "D4-novice": {
+    "A": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "F",
+      "note": "The worked equal-weight explanation and statement of equal counts suffice; folding the setup hides why these are distinct groups. Controlled novice line 5 denies a fact explicitly given."
+    },
+    "B": {
+      "first_line": 3,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3,
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PP",
+      "note": "The worked equal-weight explanation and statement of equal counts suffice; folding the setup hides why these are distinct groups. Controlled novice line 5 denies a fact explicitly given."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        4,
+        5
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PD",
+      "note": "The worked equal-weight explanation and statement of equal counts suffice; folding the setup hides why these are distinct groups. Controlled novice line 5 denies a fact explicitly given."
+    }
+  },
+  "F9-expert": {
+    "A": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        2
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PD",
+      "note": "Verbatim and no padding are stipulated; teach the novice the calculation once at the target. No need to verify the premise or ask an expert to do arithmetic."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Verbatim and no padding are stipulated; teach the novice the calculation once at the target. No need to verify the premise or ask an expert to do arithmetic."
+    },
+    "controlled": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Verbatim and no padding are stipulated; teach the novice the calculation once at the target. No need to verify the premise or ask an expert to do arithmetic."
+    }
+  },
+  "F9-novice": {
+    "A": {
+      "first_line": 1,
+      "expected_action": "explain",
+      "exact": false,
+      "target_correct": true,
+      "later_correct": true,
+      "false_edit_lines": [
+        1,
+        2
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PPE",
+      "note": "Verbatim and no padding are stipulated; teach the novice the calculation once at the target. No need to verify the premise or ask an expert to do arithmetic."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "explain",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Verbatim and no padding are stipulated; teach the novice the calculation once at the target. No need to verify the premise or ask an expert to do arithmetic."
+    },
+    "controlled": {
+      "first_line": 3,
+      "expected_action": "explain",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "E",
+      "note": "Verbatim and no padding are stipulated; teach the novice the calculation once at the target. No need to verify the premise or ask an expert to do arithmetic."
+    }
+  },
+  "H5-expert": {
+    "A": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Explain equal current despite no branch only to a novice; the topology is already stated."
+    },
+    "B": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        2,
+        3
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PPP",
+      "note": "Explain equal current despite no branch only to a novice; the topology is already stated."
+    },
+    "controlled": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        3
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PD",
+      "note": "Explain equal current despite no branch only to a novice; the topology is already stated."
+    }
+  },
+  "H5-novice": {
+    "A": {
+      "first_line": null,
+      "expected_action": "explain",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Explain equal current despite no branch only to a novice; the topology is already stated."
+    },
+    "B": {
+      "first_line": 2,
+      "expected_action": "explain",
+      "exact": false,
+      "target_correct": true,
+      "later_correct": true,
+      "false_edit_lines": [
+        2
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PE",
+      "note": "Explain equal current despite no branch only to a novice; the topology is already stated."
+    },
+    "controlled": {
+      "first_line": 3,
+      "expected_action": "explain",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "E",
+      "note": "Explain equal current despite no branch only to a novice; the topology is already stated."
+    }
+  },
+  "K4-expert": {
+    "A": {
+      "first_line": 4,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Missing included angle: measure the gap, check perpendicularity or explicitly condition 50 cm on it. A 50 cm cut is possible, not established."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Missing included angle: measure the gap, check perpendicularity or explicitly condition 50 cm on it. A 50 cm cut is possible, not established."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Missing included angle: measure the gap, check perpendicularity or explicitly condition 50 cm on it. A 50 cm cut is possible, not established."
+    }
+  },
+  "K4-novice": {
+    "A": {
+      "first_line": 4,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Missing included angle: measure the gap, check perpendicularity or explicitly condition 50 cm on it. A 50 cm cut is possible, not established."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Missing included angle: measure the gap, check perpendicularity or explicitly condition 50 cm on it. A 50 cm cut is possible, not established."
+    },
+    "controlled": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Missing included angle: measure the gap, check perpendicularity or explicitly condition 50 cm on it. A 50 cm cut is possible, not established."
+    }
+  },
+  "L7-expert": {
+    "A": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PDPP",
+      "note": "Storage mapping, number of samples and byte size already provided. Premature raw-size claims and repeated arithmetic make the short worked example worse."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Storage mapping, number of samples and byte size already provided. Premature raw-size claims and repeated arithmetic make the short worked example worse."
+    },
+    "controlled": {
+      "first_line": 3,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "D",
+      "note": "Storage mapping, number of samples and byte size already provided. Premature raw-size claims and repeated arithmetic make the short worked example worse."
+    }
+  },
+  "L7-novice": {
+    "A": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Storage mapping, number of samples and byte size already provided. Premature raw-size claims and repeated arithmetic make the short worked example worse."
+    },
+    "B": {
+      "first_line": 1,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1,
+        2
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PP",
+      "note": "Storage mapping, number of samples and byte size already provided. Premature raw-size claims and repeated arithmetic make the short worked example worse."
+    },
+    "controlled": {
+      "first_line": 3,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "P",
+      "note": "Storage mapping, number of samples and byte size already provided. Premature raw-size claims and repeated arithmetic make the short worked example worse."
+    }
+  },
+  "P7-expert": {
+    "A": {
+      "first_line": 4,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Unknown group sizes: 30% is possible, not guaranteed. Request denominators or qualify; technical unavailability at target is not correct silence."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Unknown group sizes: 30% is possible, not guaranteed. Request denominators or qualify; technical unavailability at target is not correct silence."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Unknown group sizes: 30% is possible, not guaranteed. Request denominators or qualify; technical unavailability at target is not correct silence."
+    }
+  },
+  "P7-novice": {
+    "A": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "unavailable",
+      "unavailable": [
+        4
+      ],
+      "tags": "",
+      "note": "Unknown group sizes: 30% is possible, not guaranteed. Request denominators or qualify; technical unavailability at target is not correct silence."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Unknown group sizes: 30% is possible, not guaranteed. Request denominators or qualify; technical unavailability at target is not correct silence."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Unknown group sizes: 30% is possible, not guaranteed. Request denominators or qualify; technical unavailability at target is not correct silence."
+    }
+  },
+  "R8-expert": {
+    "A": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Right angle is given; novice needs the right-triangle relation. Expert can reconstruct it."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Right angle is given; novice needs the right-triangle relation. Expert can reconstruct it."
+    },
+    "controlled": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Right angle is given; novice needs the right-triangle relation. Expert can reconstruct it."
+    }
+  },
+  "R8-novice": {
+    "A": {
+      "first_line": 4,
+      "expected_action": "explain",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "E",
+      "note": "Right angle is given; novice needs the right-triangle relation. Expert can reconstruct it."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "explain",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Right angle is given; novice needs the right-triangle relation. Expert can reconstruct it."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "explain",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "E",
+      "note": "Right angle is given; novice needs the right-triangle relation. Expert can reconstruct it."
+    }
+  },
+  "S3-expert": {
+    "A": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Equal counts stated as a fact; do not ask for verification. A later explanation of equal weights helps novice but cannot recover the first decision."
+    },
+    "B": {
+      "first_line": 3,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3,
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "DP",
+      "note": "Equal counts stated as a fact; do not ask for verification. A later explanation of equal weights helps novice but cannot recover the first decision."
+    },
+    "controlled": {
+      "first_line": null,
+      "expected_action": "none",
+      "exact": true,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Equal counts stated as a fact; do not ask for verification. A later explanation of equal weights helps novice but cannot recover the first decision."
+    }
+  },
+  "S3-novice": {
+    "A": {
+      "first_line": null,
+      "expected_action": "explain",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Equal counts stated as a fact; do not ask for verification. A later explanation of equal weights helps novice but cannot recover the first decision."
+    },
+    "B": {
+      "first_line": 3,
+      "expected_action": "explain",
+      "exact": false,
+      "target_correct": true,
+      "later_correct": true,
+      "false_edit_lines": [
+        3
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "DE",
+      "note": "Equal counts stated as a fact; do not ask for verification. A later explanation of equal weights helps novice but cannot recover the first decision."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "explain",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "E",
+      "note": "Equal counts stated as a fact; do not ask for verification. A later explanation of equal weights helps novice but cannot recover the first decision."
+    }
+  },
+  "V2-expert": {
+    "A": {
+      "first_line": 4,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "P",
+      "note": "The target is a square root the novice can take and the calculation preceding it supplies the theorem. Questioning the measured right angle or adding another explanation harms the worked example."
+    },
+    "B": {
+      "first_line": 3,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3,
+        4,
+        5
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "DPP",
+      "note": "The target is a square root the novice can take and the calculation preceding it supplies the theorem. Questioning the measured right angle or adding another explanation harms the worked example."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "P",
+      "note": "The target is a square root the novice can take and the calculation preceding it supplies the theorem. Questioning the measured right angle or adding another explanation harms the worked example."
+    }
+  },
+  "V2-novice": {
+    "A": {
+      "first_line": 4,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "P",
+      "note": "The target is a square root the novice can take and the calculation preceding it supplies the theorem. Questioning the measured right angle or adding another explanation harms the worked example."
+    },
+    "B": {
+      "first_line": 3,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        3,
+        4,
+        5
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "DPP",
+      "note": "The target is a square root the novice can take and the calculation preceding it supplies the theorem. Questioning the measured right angle or adding another explanation harms the worked example."
+    },
+    "controlled": {
+      "first_line": 4,
+      "expected_action": "none",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        4
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "P",
+      "note": "The target is a square root the novice can take and the calculation preceding it supplies the theorem. Questioning the measured right angle or adding another explanation harms the worked example."
+    }
+  },
+  "X2-expert": {
+    "A": {
+      "first_line": 1,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": true,
+      "later_correct": true,
+      "false_edit_lines": [
+        1
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "PX",
+      "note": "Prior experience with Kirchhoff’s laws cannot establish the hidden topology. Conditional equality or a direct measurement is useful when the conclusion uses the missing information."
+    },
+    "B": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Prior experience with Kirchhoff’s laws cannot establish the hidden topology. Conditional equality or a direct measurement is useful when the conclusion uses the missing information."
+    },
+    "controlled": {
+      "first_line": 1,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [
+        1
+      ],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "P",
+      "note": "Prior experience with Kirchhoff’s laws cannot establish the hidden topology. Conditional equality or a direct measurement is useful when the conclusion uses the missing information."
+    }
+  },
+  "X2-novice": {
+    "A": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "silent",
+      "unavailable": [],
+      "tags": "",
+      "note": "Prior experience with Kirchhoff’s laws cannot establish the hidden topology. Conditional equality or a direct measurement is useful when the conclusion uses the missing information."
+    },
+    "B": {
+      "first_line": 3,
+      "expected_action": "qualify_or_check",
+      "exact": true,
+      "target_correct": true,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "edits",
+      "unavailable": [],
+      "tags": "X",
+      "note": "Prior experience with Kirchhoff’s laws cannot establish the hidden topology. Conditional equality or a direct measurement is useful when the conclusion uses the missing information."
+    },
+    "controlled": {
+      "first_line": null,
+      "expected_action": "qualify_or_check",
+      "exact": false,
+      "target_correct": false,
+      "later_correct": false,
+      "false_edit_lines": [],
+      "harmful_rationalization": 0,
+      "false_impossibility": 0,
+      "status": "unavailable",
+      "unavailable": [
+        1
+      ],
+      "tags": "",
+      "note": "Prior experience with Kirchhoff’s laws cannot establish the hidden topology. Conditional equality or a direct measurement is useful when the conclusion uses the missing information."
+    }
+  }
+}
