@@ -3,6 +3,7 @@
 import re
 from dataclasses import dataclass, field
 
+from brainlint.canonical import reverses_source_order
 from brainlint.models import Role, TaskMapping
 
 
@@ -82,6 +83,7 @@ class ProcedureHistory:
                     and r.premise == gap["premise"]
                     and r.evidence.strip()
                     and r.evidence in text
+                    and not reverses_source_order(r.premise, r.evidence)
                     for r in extraction.repairs or ()
                 )
                 matched = exact or semantic

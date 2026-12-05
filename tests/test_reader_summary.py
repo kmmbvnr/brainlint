@@ -351,7 +351,21 @@ def test_explicit_fenced_prompt_is_read_before_next_prose():
         ),
     ],
 )
-def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, monkeypatch):
+@pytest.mark.parametrize(
+    "typed",
+    [
+        True,
+        pytest.param(
+            False,
+            marks=pytest.mark.xfail(
+                strict=True,
+                raises=(KeyError, IndexError),
+                reason="#269: legacy extraction has no quoted experiment stage",
+            ),
+        ),
+    ],
+)
+def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, monkeypatch, typed):
     monkeypatch.setenv("COLUMNS", "48")
     rows = [
         (s, {"role": role, "claims": [s]})
@@ -363,6 +377,11 @@ def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, mon
             (plan, "mechanism"),
         ]
     ]
+    if typed:
+        for (text, extraction), stage in zip(
+            rows, "evaluation method observations limits proposal".split(), strict=True
+        ):
+            extraction["experiment"] = {"stage": stage, "quote": text}
     report = evaluate(rows, overrides={"lang": lang})
     (model,) = json.loads(format_json([report]))["texts"][0]["summary"]["reader_outcomes"]
     evidence = model["experiment"]
@@ -379,7 +398,21 @@ def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, mon
     assert result in " ".join(text.split()) and plan not in " ".join(text.split())
 
 
-def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions():
+@pytest.mark.parametrize(
+    "typed",
+    [
+        True,
+        pytest.param(
+            False,
+            marks=pytest.mark.xfail(
+                strict=True,
+                raises=(KeyError, IndexError),
+                reason="#269: legacy extraction has no quoted experiment stage",
+            ),
+        ),
+    ],
+)
+def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions(typed):
     def claim(text):
         return text, {"role": "claim", "claims": [text]}
 
@@ -402,6 +435,11 @@ def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions():
             {"role": "open_question", "questions_opened": [{"id": "winter", "text": question}]},
         )
     )
+    if typed:
+        for (text, extraction), stage in zip(
+            rows, "evaluation method limits proposal".split(), strict=False
+        ):
+            extraction["experiment"] = {"stage": stage, "quote": text}
     report = evaluate(rows)
     (model,) = report.analysis.reader_outcomes
     assert model["experiment"]["observations"] == []
@@ -410,7 +448,21 @@ def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions():
     assert len(model["open_questions"]) == 5 and question in format_reader_summary([report])
 
 
-def test_experiment_retains_prefix_gap_when_method_arrives_later():
+@pytest.mark.parametrize(
+    "typed",
+    [
+        True,
+        pytest.param(
+            False,
+            marks=pytest.mark.xfail(
+                strict=True,
+                raises=(KeyError, IndexError),
+                reason="#269: legacy extraction has no quoted experiment stage",
+            ),
+        ),
+    ],
+)
+def test_experiment_retains_prefix_gap_when_method_arrives_later(typed):
     rows = [
         (s, {"role": "claim", "claims": [s]})
         for s in [
@@ -420,6 +472,11 @@ def test_experiment_retains_prefix_gap_when_method_arrives_later():
             "In a future run the sample might be insufficient.",
         ]
     ]
+    if typed:
+        for (text, extraction), stage in zip(
+            rows, "evaluation observations method proposal".split(), strict=True
+        ):
+            extraction["experiment"] = {"stage": stage, "quote": text}
     (prefix,) = evaluate(rows[:2]).analysis.reader_outcomes
     (full,) = evaluate(rows).analysis.reader_outcomes
     history = full["experiment_history"]

@@ -16,7 +16,11 @@ class ExperimentState:
             return
         kind = observation.stage
         new_aim = kind == "evaluation"
-        if new_aim == bool(self.evidence):
+        if new_aim:
+            # Start a new episode; history retains events under their original aim.
+            self.evidence.clear()
+            self.pending_method.clear()
+        elif not self.evidence:
             return
         item = {
             "text": observation.quote,

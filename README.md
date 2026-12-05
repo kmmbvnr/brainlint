@@ -31,7 +31,7 @@ The first finding points to the conclusion:
 qa/samples/published-bridges/en/deleted.md:3:1: LOD002 [warning] For target readers, add this before the sentence containing “Moon”. The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth.
 ```
 
-Restore the sentence about spin and orbit just before that conclusion. The edited passage produces no findings:
+Restore the sentence about spin and orbit just before that conclusion. The edited passage clears the missing-step warning. A separate question about a later chapter is still flagged:
 
 ```sh
 uv run brainlint check "$sample/intact.md" --backend replay --fixtures "$sample/intact.json"

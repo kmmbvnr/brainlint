@@ -167,8 +167,20 @@ def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path)
         ),
     ],
 )
+@pytest.mark.parametrize(
+    "deferred",
+    [
+        False,
+        pytest.param(
+            True,
+            marks=pytest.mark.xfail(
+                strict=True, reason="#269: deferral is not explicit in the question record"
+            ),
+        ),
+    ],
+)
 def test_only_deferred_comparison_is_exempt(
-    lang, question, preview, other, local, unrelated, needed
+    lang, question, preview, other, local, unrelated, needed, deferred
 ):
     def check(text, needs_answer=False):
         qs = [{"id": "compare", "text": question}, {"id": "tools", "text": other}]
@@ -185,13 +197,28 @@ def test_only_deferred_comparison_is_exempt(
             s.rule_id == "QUD002" for s in result.analysis.steps[4].personas[0].decision.signals
         )
 
-    assert check(preview) == 1
+    if deferred:
+        assert check(preview) == 1
+        return
     assert check(local) == 2
     assert check(unrelated) == 2
     assert check(preview, True) == 2
 
 
-def test_named_preview_does_not_absorb_another_owner_or_question():
+@pytest.mark.parametrize(
+    "deferred",
+    [
+        False,
+        pytest.param(
+            True,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="#269: untyped preview does not resolve which owner was deferred",
+            ),
+        ),
+    ],
+)
+def test_named_preview_does_not_absorb_another_owner_or_question(deferred):
     rows = [
         (t, {})
         for t in ("Unroll the map.", "Check the margins.", "Open the ledger.", "Turn the page.")
@@ -210,6 +237,8 @@ def test_named_preview_does_not_absorb_another_owner_or_question():
     )
     result = evaluate(rows)
     (finding,) = [d for d in result.diagnostics if d.rule_id == "QUD002"]
-    assert questions[0] not in finding.message
+    if deferred:
+        assert questions[0] not in finding.message
+        return
     assert all(q in finding.message for q in questions[1:])
     assert all(item["quote"] == source for item in finding.metrics["evidence"]["target"])

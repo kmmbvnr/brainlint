@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from brainlint.backends import BackendError, ExtractionContext
-from brainlint.canonical import Canonicalizer
+from brainlint.canonical import Canonicalizer, reverses_source_order
 from brainlint.models import Extraction, PremiseRepair, Sentence
 from brainlint.prompts import (
     PROMPT_VERSION,
@@ -214,6 +214,8 @@ class OpenAIExtractor:
         self.offline_only = offline_only
         self.offline_version = offline_version
         self.canonicalizer: Canonicalizer | None = None
+        self._offline_questions = ()
+        self._offline_extra_ids = set()
         self.last_raw: dict[str, Any] | None = None
         self.last_prompt_version: str | None = None
 
@@ -266,7 +268,7 @@ class OpenAIExtractor:
     ) -> dict[str, Any]:
         version, schema = PROMPT_VERSION, SCHEMA
         original = messages
-        if premises and self.offline_version is None:
+        if premises and self.offline_version != "extract-v2":
             version, schema = REPAIR_VERSION, REPAIR_SCHEMA
             options = [
                 f"{i}. Earlier sentence: {p.sentence.text}\n   Required premise: {p.proposition}"
@@ -291,7 +293,7 @@ class OpenAIExtractor:
                 if version == REPAIR_VERSION
                 else [("extract-v3", V3_SCHEMA), ("extract-v2", V2_SCHEMA)]
             ):
-                if self.offline_version and self.offline_version != legacy_version:
+                if self.offline_version and not legacy_version.startswith(self.offline_version):
                     continue
                 content = offline_system(original[0]["content"], legacy_version)
                 if version == REPAIR_VERSION:
@@ -348,20 +350,34 @@ class OpenAIExtractor:
         if self.canonicalizer is None:
             self.canonicalizer = Canonicalizer(context.vocabulary)
         context = context.with_new_concepts(self.canonicalizer.new_concepts())
-        recorded_context = context
-        try:
-            raw = self.raw_response(
-                build_messages(context, sentence), sentence, context.prior_premises
+        candidates = [context.open_questions]
+        if self.offline_only:
+            if context.legacy_questions is not None:
+                candidates.append(context.legacy_questions)
+            # Older versions sometimes kept an observer-closed question pending.
+            # Try the last successful cache context plus newly opened questions.
+            # Only an exact original cache hash authorizes using any response.
+            retained = {q.id: q for q in self._offline_questions}
+            retained.update((q.id, q) for q in context.open_questions)
+            current_ids = {q.id for q in context.open_questions}
+            candidates.append(
+                tuple(q for q in retained.values() if q.id in current_ids | self._offline_extra_ids)
             )
-        except BackendError:
-            if not self.offline_only or context.legacy_questions is None:
-                raise
-            recorded_context = replace(context, open_questions=context.legacy_questions)
-            raw = self.raw_response(
-                build_messages(recorded_context, sentence),
-                sentence,
-                recorded_context.prior_premises,
-            )
+            candidates.append(tuple(retained.values()))
+        for questions in candidates:
+            recorded_context = replace(context, open_questions=questions)
+            try:
+                raw = self.raw_response(
+                    build_messages(recorded_context, sentence), sentence, context.prior_premises
+                )
+                break
+            except BackendError as exc:
+                error = exc
+        else:
+            raise error
+        if self.offline_only:
+            self._offline_questions = questions
+            self._offline_extra_ids = {q.id for q in questions} - current_ids
         self.last_raw = raw
         extraction = self.canonicalizer.extraction(
             raw,
@@ -384,6 +400,8 @@ class OpenAIExtractor:
                     and evidence in sentence.text
                 ):
                     p = context.prior_premises[number - 1]
+                    if reverses_source_order(p.proposition, evidence):
+                        continue
                     repairs.append(
                         PremiseRepair(
                             earlier=p.sentence.id, premise=p.proposition, evidence=evidence

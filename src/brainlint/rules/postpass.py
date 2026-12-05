@@ -50,30 +50,7 @@ def _resolution(signal, step, later, decider):
 
 
 def _demonstrated(refs, tokens):
-    for ref in refs:
-        if not ref.named:
-            continue
-        words = re.findall(r"\w+", ref.surface)
-        if (
-            words
-            and (
-                len(words) == 1
-                or words[-1].lower()
-                in {
-                    "statement",
-                    "keyword",
-                    "branch",
-                    "part",
-                    "parts",
-                    "function",
-                    "call",
-                    "operator",
-                }
-            )
-            and words[0] in tokens
-        ):
-            return True
-    return False
+    return any(ref.named and ref.surface.strip("`") in tokens for ref in refs)
 
 
 def _example_cue(steps, n):
@@ -234,7 +211,7 @@ def finalize(steps, config, decider):
                 quote = q.text if q.text in step.sentence.text else step.sentence.text
                 open_question(step, q.id, quote, initial_count)
         if config.rule("QUD002").enabled and len(section) >= config.windows.min_section_sentences:
-            for text, anchor, origin in opened.values():
+            for qid, (text, anchor, origin) in opened.items():
                 if origin == section[0].sentence.section:
                     _emit(
                         anchor,
@@ -242,5 +219,9 @@ def finalize(steps, config, decider):
                             rule_id="QUD002",
                             quote=text,
                             related=[section[-1].sentence.id],
+                            detail=next(
+                                (q.text for q in anchor.extraction.questions_opened if q.id == qid),
+                                "",
+                            ),
                         ),
                     )

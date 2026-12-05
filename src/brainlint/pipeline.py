@@ -37,6 +37,9 @@ def _supported_premise(pre, sentence, extraction, context):
         given = (pre.given or "").strip().casefold()
         if not target or not given or given == target or target not in sentence.text.casefold():
             return False
+        if given.strip(" .") == pre.proposition.strip(" .").casefold():
+            # Repeating the supplied fact cannot explain its application to a new conclusion.
+            return False
         # An explanation can introduce a relation and assert it in other words.
         # Requiring that same assertion as a premise would create a circular gap.
         if (
@@ -293,33 +296,15 @@ def _question_key(text):
     return ("cause", match_key(body))
 
 
-def _answers_why_heading(question, sentence, extraction, vocabulary):
-    """Recover an unrecorded closure from a stated cause and its explained outcome."""
-    if not re.match(r"^(why|почему)\b", question.text, re.I) or extraction.role != Role.MECHANISM:
-        return False
-    premises = {p.concept for p in extraction.prerequisites if p.stated_in_text}
-    if not any(ref.concept in premises for ref in extraction.used):
-        return False
-    # Match the requested outcome to the result clause, not merely to the heading's topic.
-    parts = re.split(
-        r"\b(?:so|therefore|consequently|поэтому|потому и)\b", sentence.text, maxsplit=1, flags=re.I
-    )
-    if len(parts) != 2:
-        return False
-    question_words = " " + match_key(question.text)
-    outcome = match_key(parts[1])
-    claims = [match_key(claim) for claim in extraction.claims]
-    for ref in extraction.introduced:
-        surface = match_key(ref.surface)
-        if not surface or surface not in outcome or not any(surface in claim for claim in claims):
-            continue
-        concept = vocabulary.get(ref.concept)
-        names = [ref.concept.removeprefix("new:"), ref.surface]
-        if concept:
-            names.extend([concept.label, *concept.aliases])
-        if any(question_words.endswith(" " + key) for name in names if (key := match_key(name))):
-            return True
-    return False
+def _swapped_participants(question, extraction):
+    refs = [ref for ref in (*extraction.used, *extraction.introduced) if ref.named and ref.span]
+    question_order = []
+    for ref in sorted(refs, key=lambda r: r.span):
+        words = match_key(ref.surface)
+        where = (" " + match_key(question.text) + " ").find(" " + words + " ")
+        if words and where >= 0:
+            question_order.append(where)
+    return question_order != sorted(question_order)
 
 
 def _fence_tokens(text):
@@ -428,14 +413,6 @@ def run(
             extraction = extraction.model_copy(update={"prerequisites": supported})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)
-        if (
-            pending
-            and heading_id not in extraction.questions_closed
-            and _answers_why_heading(pending, sentence, extraction, concepts_by_id)
-        ):
-            extraction = extraction.model_copy(
-                update={"questions_closed": [*extraction.questions_closed, heading_id]}
-            )
         for qid in extraction.questions_closed:
             legacy_questions.pop(qid, None)
         links = []
@@ -466,7 +443,7 @@ def run(
         closed = []
         for qid in extraction.questions_closed:
             question = text_state.questions.get(qid)
-            if not question:
+            if not question or _swapped_participants(question, extraction):
                 continue
             closed.append(qid)
             for other in sorted(equivalents.get(qid, ())):
