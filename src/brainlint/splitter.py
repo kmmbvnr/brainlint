@@ -28,6 +28,8 @@ _INITIAL = re.compile(r"(?<!\w)\w\.\Z")
 _PREVIOUS_INITIAL = re.compile(r"(?<!\w)[^\W\d_]\.\s+\Z")
 _NL = r"(?:\r\n|\r(?!\n)|\n)"  # a lone "\r" only when it is not the start of "\r\n"
 _BLANK_LINE = re.compile(rf"{_NL}(?:[ \t]*{_NL})+")
+# A standalone metadata field has a label and a compact value, e.g. a revision or date.
+_FIELD = re.compile(r"[^\W\d_][\w -]*:[ \t]+\S+\Z")
 _ATX = re.compile(r"[ \t]{0,3}(#{1,6})")
 _LINE_BREAK = re.compile(r"\r\n|\r|\n")
 
@@ -146,7 +148,7 @@ class _Builder:
             )
         )
 
-    def block(self, start: int, end: int, *, in_table_cell: bool = False) -> None:
+    def block(self, start: int, end: int, *, kind: str = "paragraph") -> None:
         reader = self.reader
         section = self.sections[-1].id
         cuts = [start, *_cuts(reader, start, end, self.profile), end]
@@ -160,6 +162,9 @@ class _Builder:
                 e += 1
             if not any(reader.lint[i].isalnum() or reader.code[i] for i in range(s, e)):
                 continue
+            has_reference = reader.code.find(b"\x01", s, e) != -1 or any(
+                lo < e and s < hi for lo, hi in self.link_spans
+            )
             self.sentences.append(
                 Sentence(
                     id=f"s{len(self.sentences) + 1}",
@@ -167,11 +172,11 @@ class _Builder:
                     span=(s, e),
                     section=section,
                     # Keep an anchor in each cell and preserve inline links and code.
-                    protected_table_entry=in_table_cell
-                    and (
-                        a == start
-                        or reader.code.find(b"\x01", s, e) != -1
-                        or any(lo < e and s < hi for lo, hi in self.link_spans)
+                    protected_table_entry=kind == "table_cell" and (a == start or has_reference),
+                    protected_sentence_cut=(
+                        has_reference
+                        or (kind == "list_item" and a == start)
+                        or (a == start and b == end and bool(_FIELD.fullmatch(reader.text[s:e])))
                     ),
                 )
             )
@@ -188,9 +193,7 @@ def split_source(
             if boundary.kind == "heading":
                 builder.heading(previous, boundary.offset)
             else:
-                builder.block(
-                    previous, boundary.offset, in_table_cell=boundary.kind == "table_cell"
-                )
+                builder.block(previous, boundary.offset, kind=boundary.kind)
             previous = boundary.offset
         builder.block(previous, len(source.text))
     else:
