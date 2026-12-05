@@ -28,7 +28,7 @@ uv run brainlint check "$sample/deleted.md" --backend replay --fixtures "$sample
 The first finding points to the conclusion:
 
 ```text
-qa/samples/published-bridges/en/deleted.md:3:1: LOD002 [warning] For target readers, add this before the sentence containing “Moon”. The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth.
+qa/samples/published-bridges/en/deleted.md:3:1: LOD002 [warning] For target readers, check whether the conclusion at “Moon” relies on “The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth”. Explain the link or qualify the conclusion.
 ```
 
 Restore the sentence about spin and orbit just before that conclusion. The edited passage clears the missing-step warning. A separate question about a later chapter is still flagged:
