@@ -1,0 +1,146 @@
+{
+  "en-kiln__positive__novice": {
+    "needs_edit": true,
+    "expected_line": 3,
+    "expected_rule": "LOD003",
+    "reason": "Uses undefined term 'crazing' (overlay 0) without explaining it."
+  },
+  "en-kiln__positive__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Expert ceramicist knows crazing (overlay 3)."
+  },
+  "en-kiln__control__novice": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Cataphora control: 'crazing' is immediately defined in the very next sentence."
+  },
+  "en-kiln__control__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Clean control for expert."
+  },
+  "en-ferment__positive__novice": {
+    "needs_edit": true,
+    "expected_line": 3,
+    "expected_rule": "LOD002",
+    "reason": "Missing causal bridge explaining why 2% salt makes cabbage ferment sour instead of rotting."
+  },
+  "en-ferment__positive__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Food microbiologist already knows the salinity-selection mechanism."
+  },
+  "en-ferment__control__novice": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Control explicitly supplies the salinity-selection bridge."
+  },
+  "en-ferment__control__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Clean control for expert."
+  },
+  "en-battery__positive__novice": {
+    "needs_edit": true,
+    "expected_line": 3,
+    "expected_rule": "MIS001",
+    "reason": "Contradicts active misconception (charger overheating) without addressing it, and uses undefined 'lithium plating'."
+  },
+  "en-battery__positive__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "BMS engineer holds no misconception and knows lithium plating."
+  },
+  "en-battery__control__novice": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Control explicitly refutes the charger-overheating misconception and defines lithium plating."
+  },
+  "en-battery__control__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Clean control for expert."
+  },
+  "ru-optics__positive__novice": {
+    "needs_edit": true,
+    "expected_line": 3,
+    "expected_rule": "LOD003",
+    "reason": "Uses undefined terms 'диск Эйри' and 'дифракционный предел' (overlay 0)."
+  },
+  "ru-optics__positive__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Optical engineer knows Airy disk and diffraction limit (overlay 3)."
+  },
+  "ru-optics__control__novice": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Control introduces and defines both terms before using them."
+  },
+  "ru-optics__control__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Clean control for expert."
+  },
+  "ru-brakes__positive__novice": {
+    "needs_edit": true,
+    "expected_line": 3,
+    "expected_rule": "LOD002",
+    "reason": "Missing hydraulic bridge from boiling brake fluid to compressible vapor and soft pedal."
+  },
+  "ru-brakes__positive__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Automotive mechanic knows vapor lock and gas compressibility."
+  },
+  "ru-brakes__control__novice": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Control explicitly supplies the vapor-lock and gas-compressibility bridge."
+  },
+  "ru-brakes__control__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Clean control for expert."
+  },
+  "ru-vaccines__positive__novice": {
+    "needs_edit": true,
+    "expected_line": 3,
+    "expected_rule": "MIS001",
+    "reason": "Clashes with active misconception (immunity disappears when antibody levels drop) without addressing it, and uses undefined 'B-клетки памяти'."
+  },
+  "ru-vaccines__positive__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Immunologist holds no misconception and knows memory B-cells."
+  },
+  "ru-vaccines__control__novice": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Control explicitly addresses the antibody-drop misconception and explains memory B-cells."
+  },
+  "ru-vaccines__control__expert": {
+    "needs_edit": false,
+    "expected_line": 0,
+    "expected_rule": null,
+    "reason": "Clean control for expert."
+  }
+}

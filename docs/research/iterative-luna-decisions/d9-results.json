@@ -1,0 +1,4648 @@
+[
+  {
+    "doc_id": "airlint-reviewer-en-astra",
+    "sentences": 101,
+    "marks": 3,
+    "usd": 0.04603773,
+    "calls": 198,
+    "stage1_calls": 101,
+    "stage2_calls": 69,
+    "stage3_calls": 28,
+    "latency_s": 147.832,
+    "gated": {
+      "warnings": 8,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        2
+      ],
+      "overlap_marks": [
+        2
+      ],
+      "findings": [
+        {
+          "sentence_id": "s3",
+          "line": 5,
+          "rule": "LOD003",
+          "quote": "word junction",
+          "reason": "“Word junction” is an unexplained term for a reader unfamiliar with phonetics; its meaning is needed to understand what kind of passage the rule marks.",
+          "edit": "Replace “word junction” with a brief explanation, such as “the boundary between adjacent words where their sounds run together awkwardly.”",
+          "stage1_probs": {
+            "MIS001": 0.12,
+            "LOD002": 0.1,
+            "LOD003": 0.83,
+            "stumble": 0.02
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.7,
+            "not_already_covered": 0.78,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s53",
+          "line": 37,
+          "rule": "LOD003",
+          "quote": "consonant junctions, `ART002` recurring consonant patterns, and `ART003` stress clashes or long unstressed runs",
+          "reason": "“Consonant junctions,” “recurring consonant patterns,” and especially “stress clashes” and “unstressed runs” are phonetics or prosody concepts this reader does not know. The sentence names what the rules check but does not explain what those patterns sound like or how to recognize them.",
+          "edit": "Briefly explain each pattern in everyday language, ideally with a short example (for example, adjacent difficult consonants across a word boundary; repeated consonant sounds; or several stressed or unstressed syllables in succession).",
+          "stage1_probs": {
+            "MIS001": 0.21,
+            "LOD002": 0.02,
+            "LOD003": 0.93,
+            "stumble": 0.29
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.94,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s56",
+          "line": 38,
+          "rule": "LOD003",
+          "quote": "repeated falling cadences",
+          "reason": "“Falling cadence” is an unfamiliar prosody term here; the reader cannot tell what sound pattern RHY003 detects.",
+          "edit": "Briefly define it, for example: “repeated falling cadences (a repeated downward pitch pattern at group endings).”",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.04,
+            "LOD003": 0.89,
+            "stumble": 0.1
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.94,
+            "not_already_covered": 1.0,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s70",
+          "line": 45,
+          "rule": "LOD003",
+          "quote": "delimited modifiers",
+          "reason": "“Delimited modifiers” is an unfamiliar technical term here, and the sentence does not explain what they are. I can’t tell which syntax the base checks recognize.",
+          "edit": "Replace “delimited modifiers” with a brief explanation of the syntax they recognize, or define the term.",
+          "stage1_probs": {
+            "MIS001": 0.13,
+            "LOD002": 0.06,
+            "LOD003": 0.85,
+            "stumble": 0.27
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.93,
+            "not_already_covered": 0.92,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s79",
+          "line": 53,
+          "rule": "LOD003",
+          "quote": "`--backend tts`",
+          "reason": "The earlier sentences explain `rules` and `auto` backends, but not what `tts` selects or how it differs from `auto`.",
+          "edit": "Add a brief explanation of what `--backend tts` selects and how it differs from `--backend auto`.",
+          "stage1_probs": {
+            "MIS001": 0.0,
+            "LOD002": 0.21,
+            "LOD003": 0.84,
+            "stumble": 0.22
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.93,
+            "not_already_covered": 1.0,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s82",
+          "line": 55,
+          "rule": "LOD003",
+          "quote": "`summary.duration_backend`;",
+          "reason": "`duration_backend` is an unexplained technical field name, so I can’t tell what duration it describes or how it differs from the backend reported as `syntax_backend`.",
+          "edit": "Briefly explain what each field reports, for example: “JSON exposes `summary.duration_backend` (the backend used to estimate durations); English also reports `syntax_backend` (the backend used for syntax checks).”",
+          "stage1_probs": {
+            "MIS001": 0.25,
+            "LOD002": 0.04,
+            "LOD003": 0.77,
+            "stumble": 0.28
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.76,
+            "not_already_covered": 0.7,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s87",
+          "line": 59,
+          "rule": "LOD003",
+          "quote": "the clause-comma and tight-comma cases",
+          "reason": "These case labels are not explained, so I cannot tell what behavior they test or what to look for when inspecting them.",
+          "edit": "Briefly say what the clause-comma and tight-comma cases test.",
+          "stage1_probs": {
+            "MIS001": 0.03,
+            "LOD002": 0.0,
+            "LOD003": 0.6,
+            "stumble": 0.09
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.93,
+            "not_already_covered": 1.0,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s99",
+          "line": 75,
+          "rule": "LOD003",
+          "quote": "mean absolute word-duration error was 89 ms with Kokoro versus 71 ms with rules",
+          "reason": "“Mean absolute word-duration error” is an unfamiliar metric here; I can’t tell what the milliseconds measure or how to interpret the comparison.",
+          "edit": "Add a brief gloss, such as “average absolute difference between predicted and measured word durations.”",
+          "stage1_probs": {
+            "MIS001": 0.76,
+            "LOD002": 0.33,
+            "LOD003": 0.95,
+            "stumble": 0.69
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.76,
+            "not_already_covered": 0.91,
+            "not_resolved_immediately": 0.99
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 28,
+      "exact": 3,
+      "overlaps": 3,
+      "exact_marks": [
+        1,
+        2,
+        3
+      ],
+      "overlap_marks": [
+        1,
+        2,
+        3
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s13",
+          "line": 18,
+          "rule": "LOD003",
+          "quote": "breath group",
+          "reason": "«Breath group» — незнакомый технический термин; из контекста неясно, как программа определяет такую группу.",
+          "edit": "Заменить на «predicted pause between breaths» или кратко объяснить, что считается breath group.",
+          "withdrawn_reason": "blocker=0.33",
+          "stage1_probs": {
+            "MIS001": 0.79,
+            "LOD002": 0.16,
+            "LOD003": 0.82,
+            "stumble": 0.02
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.33,
+            "not_already_covered": 0.86,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s26",
+          "line": 25,
+          "rule": "LOD003",
+          "quote": "syllables, and phonemes",
+          "reason": "“Syllables” and “phonemes” are technical terms this reader may not know, and the sentence does not explain them.",
+          "edit": "Add brief definitions, for example: “syllables (spoken beats) and phonemes (individual speech sounds).”",
+          "withdrawn_reason": "blocker=0.57",
+          "stage1_probs": {
+            "MIS001": 0.26,
+            "LOD002": 0.0,
+            "LOD003": 0.84,
+            "stumble": 0.42
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.57,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s30",
+          "line": 26,
+          "rule": "LOD003",
+          "quote": "spend simulated air",
+          "reason": "«Воздух» здесь выглядит как техническая величина модели, но не объяснено, что именно она обозначает.",
+          "edit": "Добавьте короткое пояснение, например: «spend simulated air (an estimate of breath use)».",
+          "withdrawn_reason": "blocker=0.18",
+          "stage1_probs": {
+            "MIS001": 0.53,
+            "LOD002": 0.19,
+            "LOD003": 0.69,
+            "stumble": 0.32
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.18,
+            "not_already_covered": 0.8,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s32",
+          "line": 26,
+          "rule": "LOD003",
+          "quote": "add pitch",
+          "reason": "“Pitch” is a prosodic concept that has not been explained, so I can’t tell what evidence it adds to the diagnostic.",
+          "edit": "Briefly explain what pitch represents here, for example: “add pitch (how high or low the voice sounds).”",
+          "withdrawn_reason": "blocker=0.52",
+          "stage1_probs": {
+            "MIS001": 0.28,
+            "LOD002": 0.3,
+            "LOD003": 0.9,
+            "stumble": 0.7
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.52,
+            "not_already_covered": 0.98,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s40",
+          "line": 28,
+          "rule": "LOD003",
+          "quote": "UTF-8 BOM",
+          "reason": "“BOM” is an unexplained technical abbreviation, so the reader may not know what is removed before offsets are counted.",
+          "edit": "Replace “UTF-8 BOM” with “UTF-8 byte-order mark (BOM)”.",
+          "withdrawn_reason": "blocker=0.11, not_covered=0.2",
+          "stage1_probs": {
+            "MIS001": 0.09,
+            "LOD002": 0.0,
+            "LOD003": 0.81,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.11,
+            "not_already_covered": 0.2,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s54",
+          "line": 38,
+          "rule": "LOD003",
+          "quote": "**RHY**",
+          "reason": "“RHY” is an unexplained abbreviation, so I can’t tell what concern this rule family covers.",
+          "edit": "Spell out the family name alongside the abbreviation, for example: **RHY (Rhythm)**.",
+          "withdrawn_reason": "blocker=0.09, not_covered=0.05, cataphora=0.52",
+          "stage1_probs": {
+            "MIS001": 0.18,
+            "LOD002": 0.07,
+            "LOD003": 0.9,
+            "stumble": 0.9
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.09,
+            "not_already_covered": 0.05,
+            "not_resolved_immediately": 0.52
+          }
+        },
+        {
+          "sentence_id": "s57",
+          "line": 38,
+          "rule": "MIS001",
+          "quote": "Dialogue and list modes relax rhythm checks",
+          "reason": "Это противоречит представлению читателя о том, что каждое правило работает независимо: режимы чтения меняют поведение проверок ритма. Не объяснено, как режим выбирается и какие именно проверки затрагивает.",
+          "edit": "Уточните, где задаётся режим чтения и какие проверки ритма он меняет; например: «Режим чтения задаётся при разборе текста. В режимах диалога и списка некоторые проверки ритма менее строгие, чтобы намеренно короткие строки не принимались за непрерывную прозу».",
+          "withdrawn_reason": "not_covered=0.34",
+          "stage1_probs": {
+            "MIS001": 0.83,
+            "LOD002": 0.04,
+            "LOD003": 0.35,
+            "stumble": 0.05
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.6,
+            "not_already_covered": 0.34,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s59",
+          "line": 39,
+          "rule": "LOD003",
+          "quote": "similar melodies",
+          "reason": "«Мелодии» здесь, вероятно, означает контуры высоты голоса, но это значение не объяснено; читателю трудно понять, что именно сравнивается.",
+          "edit": "Заменить на «похожие контуры высоты голоса» или кратко пояснить, что имеется в виду под «мелодиями».",
+          "withdrawn_reason": "blocker=0.35",
+          "stage1_probs": {
+            "MIS001": 0.2,
+            "LOD002": 0.04,
+            "LOD003": 0.87,
+            "stumble": 0.3
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.35,
+            "not_already_covered": 0.9,
+            "not_resolved_immediately": 0.9
+          }
+        },
+        {
+          "sentence_id": "s61",
+          "line": 39,
+          "rule": "LOD003",
+          "quote": "active speech model",
+          "reason": "«Speech model» — термин не объяснён; читателю непонятно, что это за модель и почему без неё не появляется результат.",
+          "edit": "Без подключённой модели синтеза речи это правило не выдаёт заключений.",
+          "withdrawn_reason": "blocker=0.29, not_covered=0.5",
+          "stage1_probs": {
+            "MIS001": 0.19,
+            "LOD002": 0.29,
+            "LOD003": 0.65,
+            "stumble": 0.07
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.29,
+            "not_already_covered": 0.5,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s63",
+          "line": 41,
+          "rule": "LOD003",
+          "quote": "The default tank holds eight seconds of neutral speech.",
+          "reason": "“Tank” appears to name a model setting, but this sentence does not explain what it represents or how it affects the reading.",
+          "edit": "The default simulated air supply—the “tank”—is sized to last through eight seconds of neutral speech.",
+          "withdrawn_reason": "blocker=0.28, cataphora=0.28",
+          "stage1_probs": {
+            "MIS001": 0.05,
+            "LOD002": 0.01,
+            "LOD003": 0.44,
+            "stumble": 0.08
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.28,
+            "not_already_covered": 0.6,
+            "not_resolved_immediately": 0.28
+          }
+        },
+        {
+          "sentence_id": "s67",
+          "line": 45,
+          "rule": "LOD003",
+          "quote": "bundled CMU pronunciation dictionary",
+          "reason": "The reader may not know what this dictionary contains or why Airlint uses it; that makes the language backend’s pronunciation behavior harder to review.",
+          "edit": "Add a brief explanation, such as “a bundled CMU pronunciation dictionary that maps words to pronunciations.”",
+          "withdrawn_reason": "blocker=0.25",
+          "stage1_probs": {
+            "MIS001": 0.53,
+            "LOD002": 0.01,
+            "LOD003": 0.88,
+            "stumble": 0.48
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.25,
+            "not_already_covered": 0.76,
+            "not_resolved_immediately": 0.88
+          }
+        },
+        {
+          "sentence_id": "s69",
+          "line": 45,
+          "rule": "MIS001",
+          "quote": "English articulation checks abstain on guessed or unknown readings",
+          "reason": "The sentence makes articulation checks depend on pronunciation readings, which conflicts with the belief that a prose linter is just regular expressions over words; it does not explicitly correct that belief.",
+          "edit": "Add a brief note that these checks use pronunciation-dictionary readings rather than word-pattern matching.",
+          "withdrawn_reason": "blocker=0.28, not_covered=0.26",
+          "stage1_probs": {
+            "MIS001": 0.94,
+            "LOD002": 0.0,
+            "LOD003": 0.9,
+            "stumble": 0.29
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.28,
+            "not_already_covered": 0.26,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s71",
+          "line": 47,
+          "rule": "LOD003",
+          "quote": "razdel segmentation",
+          "reason": "“Razdel” is an unfamiliar Russian-language segmentation term, and the sentence does not explain what it segments or how.",
+          "edit": "Replace “razdel segmentation” with a brief explanation, such as “segmentation at Russian word and phrase boundaries.”",
+          "withdrawn_reason": "blocker=0.44",
+          "stage1_probs": {
+            "MIS001": 0.14,
+            "LOD002": 0.36,
+            "LOD003": 0.93,
+            "stumble": 0.68
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.44,
+            "not_already_covered": 0.99,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s72",
+          "line": 47,
+          "rule": "LOD003",
+          "quote": "phonological word",
+          "reason": "“Phonological word” is an unfamiliar phonetics term, and the sentence relies on it to explain why a preposition can affect pronunciation across a word boundary.",
+          "edit": "Pronunciation at a word boundary matters: a vowelless preposition can be pronounced as part of the following word.",
+          "withdrawn_reason": "blocker=0.35, not_covered=0.02",
+          "stage1_probs": {
+            "MIS001": 0.95,
+            "LOD002": 0.15,
+            "LOD003": 0.91,
+            "stumble": 0.33
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.35,
+            "not_already_covered": 0.02,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s73",
+          "line": 47,
+          "rule": "LOD003",
+          "quote": "dependency parser",
+          "reason": "“Dependency parser” is an unexplained technical term; the reader may not know that it analyzes grammatical relationships between words.",
+          "edit": "Briefly explain what the dependency parser contributes, for example: “The default dependency parser, which analyzes grammatical relationships between words, is spaCy; Stanza is available as an alternative.”",
+          "withdrawn_reason": "blocker=0.35",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.0,
+            "LOD003": 0.79,
+            "stumble": 0.23
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.35,
+            "not_already_covered": 0.85,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s74",
+          "line": 47,
+          "rule": "LOD002",
+          "quote": "may require first-use downloads",
+          "reason": "Неясно, какие именно загрузки нужны и как выполнить офлайн-проверку, хотя это важно для обзора без сети.",
+          "edit": "Уточните, что следует загрузить заранее и как это сделать, либо укажите, какие функции будут недоступны офлайн.",
+          "withdrawn_reason": "blocker=0.32",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.01,
+            "LOD003": 0.77,
+            "stumble": 0.08
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.32,
+            "not_already_covered": 0.88,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s76",
+          "line": 51,
+          "rule": "LOD003",
+          "quote": "rule-based durations",
+          "reason": "The sentence says this option forces “rule-based durations,” but does not explain how those durations are obtained. The earlier mention of optional model predictions does not tell this reader what the rules-based alternative does.",
+          "edit": "`--backend rules` forces durations estimated from pronunciation and timing rules rather than predicted by a speech model.",
+          "withdrawn_reason": "blocker=0.52",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.01,
+            "LOD003": 0.67,
+            "stumble": 0.44
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.52,
+            "not_already_covered": 0.61,
+            "not_resolved_immediately": 0.93
+          }
+        },
+        {
+          "sentence_id": "s78",
+          "line": 52,
+          "rule": "LOD003",
+          "quote": "Kokoro for English or Silero for Russian",
+          "reason": "Kokoro and Silero are unfamiliar technical names for this reader, and the sentence does not explain that they are optional speech models used to predict timing.",
+          "edit": "Add a brief explanation, such as “Kokoro (an English speech model) for English or Silero (a Russian speech model) for Russian.”",
+          "withdrawn_reason": "blocker=0.3",
+          "stage1_probs": {
+            "MIS001": 0.05,
+            "LOD002": 0.09,
+            "LOD003": 0.76,
+            "stumble": 0.26
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.3,
+            "not_already_covered": 0.94,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s84",
+          "line": 55,
+          "rule": "LOD003",
+          "quote": "user YAML file",
+          "reason": "“YAML” is an unexplained technical term, so I cannot tell what kind of file supplies these settings.",
+          "edit": "Add a brief gloss, for example: “A user YAML configuration file (a text file of settings) can override individual settings…”",
+          "withdrawn_reason": "blocker=0.22, not_covered=0.52",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.0,
+            "LOD003": 0.48,
+            "stumble": 0.0
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.22,
+            "not_already_covered": 0.52,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s98",
+          "line": 75,
+          "rule": "LOD003",
+          "quote": "synthetic timing",
+          "reason": "“Synthetic timing” is not defined, so I can’t tell what timing it refers to or how it differs from the rule-based durations and model predictions described earlier.",
+          "edit": "Replace “synthetic timing” with “timing predicted by a speech model.”",
+          "withdrawn_reason": "blocker=0.23, not_covered=0.12",
+          "stage1_probs": {
+            "MIS001": 0.26,
+            "LOD002": 0.01,
+            "LOD003": 0.76,
+            "stumble": 0.06
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.23,
+            "not_already_covered": 0.12,
+            "not_resolved_immediately": 0.99
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "airlint-reviewer-en-terra",
+    "sentences": 114,
+    "marks": 3,
+    "usd": 0.05518873,
+    "calls": 219,
+    "stage1_calls": 114,
+    "stage2_calls": 73,
+    "stage3_calls": 32,
+    "latency_s": 152.719,
+    "gated": {
+      "warnings": 7,
+      "exact": 1,
+      "overlaps": 0,
+      "exact_marks": [
+        3
+      ],
+      "overlap_marks": [],
+      "findings": [
+        {
+          "sentence_id": "s10",
+          "line": 11,
+          "rule": "LOD003",
+          "quote": "Optional synthetic-voice predictors",
+          "reason": "«Synthetic-voice predictors» — технический термин, который здесь не объяснён: читателю неясно, что именно это за predictors и как они получают timing and pitch.",
+          "edit": "Кратко поясните, что это за predictors, например: «Optional predictors based on text-to-speech voices provide timing and pitch; they do not establish how a human will actually read a passage.»",
+          "stage1_probs": {
+            "MIS001": 0.48,
+            "LOD002": 0.01,
+            "LOD003": 0.84,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.63,
+            "not_already_covered": 0.88
+          }
+        },
+        {
+          "sentence_id": "s45",
+          "line": 86,
+          "rule": "LOD003",
+          "quote": "articulation checks",
+          "reason": "«Articulation checks» вводится как технический термин, но не объяснено, что именно проверяют эти проверки; для ревьюеру непонятно, как это связано с произношением и словарными вариантами.",
+          "edit": "Кратко поясните, что проверяет articulation check, например: “checks for difficult consonant sequences in a pronunciation”.",
+          "stage1_probs": {
+            "MIS001": 0.66,
+            "LOD002": 0.06,
+            "LOD003": 0.93,
+            "stumble": 0.2
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.81,
+            "not_already_covered": 0.63,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s50",
+          "line": 91,
+          "rule": "LOD003",
+          "quote": "Phoneme durations and airflow costs",
+          "reason": "“Phoneme” and the model’s “airflow costs” are unfamiliar technical concepts for this reader, but the sentence uses them without explanation.",
+          "edit": "Define “phoneme” as a speech sound and briefly explain what airflow costs represent—for example, the breath the model estimates a sound requires.",
+          "stage1_probs": {
+            "MIS001": 0.54,
+            "LOD002": 0.25,
+            "LOD003": 0.93,
+            "stumble": 0.29
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.62,
+            "not_already_covered": 0.93,
+            "not_resolved_immediately": 0.94
+          }
+        },
+        {
+          "sentence_id": "s59",
+          "line": 99,
+          "rule": "LOD003",
+          "quote": "working model",
+          "reason": "«Working model» is ambiguous здесь: ранее сказано, что нейронная модель может отсутствовать, но не объяснено, какая модель нужна для `tts` и как она должна быть установлена.",
+          "edit": "Уточните, что именно считается рабочей моделью и где читатель может её установить или выбрать.",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.08,
+            "LOD003": 0.83,
+            "stumble": 0.03
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.75,
+            "not_already_covered": 0.84,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s62",
+          "line": 101,
+          "rule": "LOD003",
+          "quote": "`PRO001`",
+          "reason": "`PRO001` is an unfamiliar rule code, and this sentence does not explain what finding it represents.",
+          "edit": "Briefly state what `PRO001` flags, for example: “`PRO001` flags [issue] and needs an active TTS backend; it has no pitch evidence under rules timing.”",
+          "stage1_probs": {
+            "MIS001": 0.56,
+            "LOD002": 0.82,
+            "LOD003": 0.91,
+            "stumble": 0.21
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.68,
+            "not_already_covered": 0.89,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s74",
+          "line": 110,
+          "rule": "LOD003",
+          "quote": "`RHY001`",
+          "reason": "This rule identifier is introduced without saying what the RHY family checks, so I cannot tell what findings to review.",
+          "edit": "Add a brief purpose for the RHY family alongside its rule identifiers.",
+          "stage1_probs": {
+            "MIS001": 0.13,
+            "LOD002": 0.02,
+            "LOD003": 0.35,
+            "stumble": 0.91
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.95,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s82",
+          "line": 114,
+          "rule": "LOD003",
+          "quote": "Dialogue and list modes",
+          "reason": "“Dialogue” and “list” modes are not defined here, so I cannot tell what selects them or what text they apply to.",
+          "edit": "Briefly define each mode or point to where its selection and scope are explained.",
+          "stage1_probs": {
+            "MIS001": 0.8,
+            "LOD002": 0.34,
+            "LOD003": 0.68,
+            "stumble": 0.02
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.82,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 0.98
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 32,
+      "exact": 2,
+      "overlaps": 1,
+      "exact_marks": [
+        2,
+        3
+      ],
+      "overlap_marks": [
+        3
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s7",
+          "line": 9,
+          "rule": "LOD003",
+          "quote": "reStructuredText",
+          "reason": "This reader may not know what reStructuredText is; the sentence names it as an input format without explaining it.",
+          "edit": "Add a brief gloss, such as “reStructuredText (a plain-text markup format).”",
+          "withdrawn_reason": "blocker=0.13",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.0,
+            "LOD003": 0.4,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.13,
+            "not_already_covered": 0.81,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s8",
+          "line": 9,
+          "rule": "LOD003",
+          "quote": "the simulated reading",
+          "reason": "“Simulated reading” is presented as a named API output, but its meaning is unclear; the earlier description explains what Airlint estimates, not what this output contains.",
+          "edit": "Replace “the simulated reading” with “Airlint’s estimate of how the text may sound when read aloud.”",
+          "withdrawn_reason": "blocker=0.2, not_covered=0.44",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.02,
+            "LOD003": 0.81,
+            "stumble": 0.03
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.2,
+            "not_already_covered": 0.44,
+            "not_resolved_immediately": 0.91
+          }
+        },
+        {
+          "sentence_id": "s9",
+          "line": 11,
+          "rule": "LOD003",
+          "quote": "language-independent speech and breath model",
+          "reason": "The sentence introduces a technical-sounding model without explaining what it represents or how it relates to the earlier estimates of breath and articulation.",
+          "edit": "Briefly explain what the model represents—for example, how it simulates spoken text and estimates breath groups.",
+          "withdrawn_reason": "blocker=0.38",
+          "stage1_probs": {
+            "MIS001": 0.63,
+            "LOD002": 0.02,
+            "LOD003": 0.81,
+            "stumble": 0.05
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.38,
+            "not_already_covered": 0.9,
+            "not_resolved_immediately": 0.84
+          }
+        },
+        {
+          "sentence_id": "s26",
+          "line": 40,
+          "rule": "LOD003",
+          "quote": "`ART001` warning",
+          "reason": "`ART001` is a rule identifier, but this sentence does not explain what the rule detects. The consonant junction example alone may not make the warning’s meaning clear to a reviewer.",
+          "edit": "The example produces an `ART001` warning for the consonant junction “sixth strict,” which the rule flags as potentially difficult to articulate.",
+          "withdrawn_reason": "blocker=0.48",
+          "stage1_probs": {
+            "MIS001": 0.21,
+            "LOD002": 0.05,
+            "LOD003": 0.9,
+            "stumble": 0.03
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.48,
+            "not_already_covered": 0.94,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s30",
+          "line": 51,
+          "rule": "LOD003",
+          "quote": "neural backends",
+          "reason": "“Neural backends” is an unexplained technical term, so the reader may not know what the optional backends do or how they relate to the speech model mentioned earlier.",
+          "edit": "Replace “optional neural backends” with a brief explanation, such as “optional neural speech models for estimating timing and pitch.”",
+          "withdrawn_reason": "blocker=0.16, not_covered=0.0",
+          "stage1_probs": {
+            "MIS001": 0.28,
+            "LOD002": 0.07,
+            "LOD003": 0.51,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.0
+          }
+        },
+        {
+          "sentence_id": "s32",
+          "line": 69,
+          "rule": "LOD003",
+          "quote": "same-length linting representation",
+          "reason": "“Linting representation” is not explained, so the reader cannot tell how it differs from the original text or why it is retained alongside it.",
+          "edit": "Briefly define the linting representation, for example: “a same-length representation used for analysis, with markup removed or normalized.”",
+          "withdrawn_reason": "blocker=0.59",
+          "stage1_probs": {
+            "MIS001": 0.15,
+            "LOD002": 0.02,
+            "LOD003": 0.6,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.59,
+            "not_already_covered": 0.94,
+            "not_resolved_immediately": 0.94
+          }
+        },
+        {
+          "sentence_id": "s34",
+          "line": 69,
+          "rule": "LOD003",
+          "quote": "without executing directives or following includes",
+          "reason": "“Directives” is a reStructuredText-specific term that is not explained here, so the reader may not know what the extractor skips.",
+          "edit": "Add a brief gloss, such as “directives (embedded instructions)” after “directives.”",
+          "withdrawn_reason": "blocker=0.15",
+          "stage1_probs": {
+            "MIS001": 0.56,
+            "LOD002": 0.0,
+            "LOD003": 0.8,
+            "stumble": 0.02
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.15,
+            "not_already_covered": 0.8,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s40",
+          "line": 73,
+          "rule": "LOD002",
+          "quote": "can differ after emoji",
+          "reason": "The sentence does not explain why columns diverge: many emoji count as one Unicode code point but two UTF-16 code units.",
+          "edit": "Editors using UTF-16 columns can differ after emoji, because many emoji count as two UTF-16 code units but one Unicode code point.",
+          "withdrawn_reason": "blocker=0.37",
+          "stage1_probs": {
+            "MIS001": 0.73,
+            "LOD002": 0.01,
+            "LOD003": 0.87,
+            "stumble": 0.02
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.37,
+            "not_already_covered": 0.59
+          }
+        },
+        {
+          "sentence_id": "s43",
+          "line": 84,
+          "rule": "LOD003",
+          "quote": "source span",
+          "reason": "“Source span” is not defined here. Although earlier text explains that diagnostics use offsets in the original text, it does not explain that this span is the original character range associated with a spoken token.",
+          "edit": "Replace “source span” with “original character range in the text” or define the term on first use.",
+          "withdrawn_reason": "blocker=0.12, not_covered=0.03",
+          "stage1_probs": {
+            "MIS001": 0.75,
+            "LOD002": 0.09,
+            "LOD003": 0.84,
+            "stumble": 0.04
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.12,
+            "not_already_covered": 0.03,
+            "not_resolved_immediately": 0.87
+          }
+        },
+        {
+          "sentence_id": "s44",
+          "line": 86,
+          "rule": "LOD003",
+          "quote": "pySBD segmentation, numeral expansion, and a bundled CMU pronunciation dictionary",
+          "reason": "“pySBD segmentation” and “CMU pronunciation dictionary” are unfamiliar technical terms here; without brief explanations, I can’t tell what these components do.",
+          "edit": "Add brief explanations, such as: “English ([`lang/en/`](src/airlint/lang/en/)) uses pySBD to detect sentence boundaries, expands numerals into spoken words, and uses a bundled CMU dictionary of word pronunciations.”",
+          "withdrawn_reason": "not_covered=0.29",
+          "stage1_probs": {
+            "MIS001": 0.22,
+            "LOD002": 0.04,
+            "LOD003": 0.93,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.69,
+            "not_already_covered": 0.29,
+            "not_resolved_immediately": 0.9
+          }
+        },
+        {
+          "sentence_id": "s46",
+          "line": 86,
+          "rule": "LOD003",
+          "quote": "dependency-based syntax",
+          "reason": "“Dependency-based syntax” is a technical term that is not explained here; the reader may not know what an installed spaCy model adds.",
+          "edit": "Add a brief explanation: “An explicitly installed spaCy model can add dependency-based syntax (the grammatical relationships between words).”",
+          "withdrawn_reason": "blocker=0.2",
+          "stage1_probs": {
+            "MIS001": 0.37,
+            "LOD002": 0.09,
+            "LOD003": 0.88,
+            "stumble": 0.03
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.2,
+            "not_already_covered": 0.97,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s47",
+          "line": 87,
+          "rule": "LOD003",
+          "quote": "rule-based grapheme-to-phoneme conversion",
+          "reason": "This names a pronunciation-processing step without explaining it; I cannot tell what it does from the sentence.",
+          "edit": "Replace it with “rule-based conversion of written letters into speech sounds.”",
+          "withdrawn_reason": "cataphora=0.25",
+          "stage1_probs": {
+            "MIS001": 0.77,
+            "LOD002": 0.05,
+            "LOD003": 0.94,
+            "stumble": 0.32
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.69,
+            "not_already_covered": 0.92,
+            "not_resolved_immediately": 0.25
+          }
+        },
+        {
+          "sentence_id": "s49",
+          "line": 91,
+          "rule": "LOD003",
+          "quote": "“leaky air tank.”",
+          "reason": "«Leaky air tank» — не объяснённый здесь технический термин; читателю неясно, какую часть модели он обозначает.",
+          "edit": "Добавьте краткое пояснение, например: «…implements the “leaky air tank,” a model in which breath capacity gradually decreases during speech.»",
+          "withdrawn_reason": "blocker=0.38",
+          "stage1_probs": {
+            "MIS001": 0.0,
+            "LOD002": 0.19,
+            "LOD003": 0.65,
+            "stumble": 0.05
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.38,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 0.88
+          }
+        },
+        {
+          "sentence_id": "s53",
+          "line": 93,
+          "rule": "LOD003",
+          "quote": "neutral-speech tank",
+          "reason": "«Neutral-speech» не объяснено; из предыдущего описания модели нельзя понять, что означает этот режим для ёмкости бака.",
+          "edit": "Уточните, что означает «neutral-speech» здесь, например: «an eight-second tank calibrated to a neutral speaking pace».",
+          "withdrawn_reason": "blocker=0.11, not_covered=0.2",
+          "stage1_probs": {
+            "MIS001": 0.03,
+            "LOD002": 0.01,
+            "LOD003": 0.61,
+            "stumble": 0.1
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.11,
+            "not_already_covered": 0.2,
+            "not_resolved_immediately": 0.88
+          }
+        },
+        {
+          "sentence_id": "s55",
+          "line": 93,
+          "rule": "MIS001",
+          "quote": "can add eligible breath opportunities at clause or subject boundaries",
+          "reason": "This describes syntax-based behavior but does not explicitly correct the misconception that the linter works only by matching word patterns.",
+          "edit": "`syntax.py`](src/airlint/syntax.py) can add eligible breath opportunities at clause or subject boundaries, so Airlint is not limited to word-pattern matching; `--no-syntax` disables syntax-aware behavior.",
+          "withdrawn_reason": "not_covered=0.03",
+          "stage1_probs": {
+            "MIS001": 0.36,
+            "LOD002": 0.25,
+            "LOD003": 0.84,
+            "stumble": 0.29
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.7,
+            "not_already_covered": 0.03,
+            "not_resolved_immediately": 0.87
+          }
+        },
+        {
+          "sentence_id": "s56",
+          "line": 95,
+          "rule": "LOD003",
+          "quote": "`--backend auto|rules|tts`",
+          "reason": "`tts` is an unexplained abbreviation for a timing backend, so this reader cannot tell what selecting it does.",
+          "edit": "Expand `tts` on first use (for example, “text-to-speech (`tts`)”).",
+          "withdrawn_reason": "blocker=0.36",
+          "stage1_probs": {
+            "MIS001": 0.74,
+            "LOD002": 0.01,
+            "LOD003": 0.32,
+            "stumble": 0.04
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.36,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s58",
+          "line": 98,
+          "rule": "LOD003",
+          "quote": "matching cached neural model",
+          "reason": "«Нейронная модель» здесь не объяснена: читатель не знает, что именно она моделирует и чем отличается от варианта `rules`.",
+          "edit": "Добавьте краткое пояснение, например: «cached neural model (a speech-timing model that estimates duration and pitch)».",
+          "withdrawn_reason": "blocker=0.2, not_covered=0.33",
+          "stage1_probs": {
+            "MIS001": 0.14,
+            "LOD002": 0.23,
+            "LOD003": 0.72,
+            "stumble": 0.03
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.2,
+            "not_already_covered": 0.33,
+            "not_resolved_immediately": 0.93
+          }
+        },
+        {
+          "sentence_id": "s60",
+          "line": 101,
+          "rule": "LOD003",
+          "quote": "English TTS uses Kokoro; Russian TTS uses Silero.",
+          "reason": "“TTS” is an unexplained abbreviation, so this reader may not know what kind of models Kokoro and Silero are.",
+          "edit": "English text-to-speech (TTS) uses Kokoro; Russian text-to-speech (TTS) uses Silero.",
+          "withdrawn_reason": "blocker=0.14, not_covered=0.01",
+          "stage1_probs": {
+            "MIS001": 0.21,
+            "LOD002": 0.0,
+            "LOD003": 0.48,
+            "stumble": 0.0
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.14,
+            "not_already_covered": 0.01,
+            "not_resolved_immediately": 0.94
+          }
+        },
+        {
+          "sentence_id": "s73",
+          "line": 110,
+          "rule": "LOD003",
+          "quote": "**RHY**",
+          "reason": "RHY aparece como nombre de familia sin explicar qué significa; como revisor sin conocimientos de prosodia, no puedo interpretar qué tipo de reglas agrupa.",
+          "edit": "Añade una glosa breve, por ejemplo: «**RHY** (ritmo)».",
+          "withdrawn_reason": "blocker=0.36",
+          "stage1_probs": {
+            "MIS001": 0.05,
+            "LOD002": 0.14,
+            "LOD003": 0.93,
+            "stumble": 0.16
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.36,
+            "not_already_covered": 0.94,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s75",
+          "line": 110,
+          "rule": "LOD003",
+          "quote": "Telegraphic rhythm",
+          "reason": "“Telegraphic rhythm” is an unfamiliar technical term, and the sentence does not explain what it means.",
+          "edit": "Replace “Telegraphic rhythm” with a brief plain-language explanation, such as “A choppy rhythm caused by excessive pauses, repeated pitch falls, and near-equal breath groups.”",
+          "withdrawn_reason": "blocker=0.43",
+          "stage1_probs": {
+            "MIS001": 0.12,
+            "LOD002": 0.07,
+            "LOD003": 0.92,
+            "stumble": 0.21
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.43,
+            "not_already_covered": 0.87,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s78",
+          "line": 111,
+          "rule": "LOD003",
+          "quote": "stress rhythm",
+          "reason": "“Stress rhythm” is an unfamiliar prosodic concept for this reader, and the heading gives no indication of what it means.",
+          "edit": "Add a brief explanation, such as “stress rhythm (the pattern of stressed and unstressed syllables).”",
+          "withdrawn_reason": "blocker=0.37",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.01,
+            "LOD003": 0.89,
+            "stumble": 0.04
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.37,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s80",
+          "line": 112,
+          "rule": "LOD003",
+          "quote": "Similar pitch melody",
+          "reason": "«Pitch melody» désigne un concept de prosodie qui n’a pas encore été expliqué ; le lecteur ne peut pas savoir ce que PRO001 compare.",
+          "edit": "Remplacer par « Similar patterns of voice rising and falling across sentences, with TTS ».",
+          "withdrawn_reason": "blocker=0.19, not_covered=0.06",
+          "stage1_probs": {
+            "MIS001": 0.13,
+            "LOD002": 0.0,
+            "LOD003": 0.82,
+            "stumble": 0.02
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.19,
+            "not_already_covered": 0.06,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s86",
+          "line": 118,
+          "rule": "LOD003",
+          "quote": "breath timeline",
+          "reason": "«Breath timeline» — визуализация хода дыхательных групп и пауз — здесь не объяснено. Читатель не знаком с фонетикой и просодией, поэтому не поймёт, что именно печатает параметр.",
+          "edit": "Добавьте краткое пояснение, например: «`--explain` prints a breath timeline, showing where the simulator predicts breaths and pauses.»",
+          "withdrawn_reason": "blocker=0.43",
+          "stage1_probs": {
+            "MIS001": 0.11,
+            "LOD002": 0.06,
+            "LOD003": 0.4,
+            "stumble": 0.0
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.43,
+            "not_already_covered": 0.65,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s88",
+          "line": 132,
+          "rule": "LOD003",
+          "quote": "packaged YAML defaults",
+          "reason": "«YAML» — формат файлов конфигурации — здесь используется как известный термин, но читателю он не знаком.",
+          "edit": "Заменить на «упакованные значения по умолчанию из файлов конфигурации в формате YAML».",
+          "withdrawn_reason": "blocker=0.06",
+          "stage1_probs": {
+            "MIS001": 0.0,
+            "LOD002": 0.01,
+            "LOD003": 0.47,
+            "stumble": 0.09
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.06,
+            "not_already_covered": 0.9,
+            "not_resolved_immediately": 0.91
+          }
+        },
+        {
+          "sentence_id": "s113",
+          "line": 157,
+          "rule": "LOD003",
+          "quote": "QA or research rationale",
+          "reason": "“QA” is an unexplained abbreviation here, and the reader has not been told what QA means. This makes the evidence check unclear.",
+          "edit": "Replace “QA” with “quality-assurance” (or define the abbreviation earlier).",
+          "withdrawn_reason": "blocker=0.05, not_covered=0.0",
+          "stage1_probs": {
+            "MIS001": 0.62,
+            "LOD002": 0.0,
+            "LOD003": 0.75,
+            "stumble": 0.08
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.05,
+            "not_already_covered": 0.0,
+            "not_resolved_immediately": 0.82
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "airlint-reviewer-en-luna",
+    "sentences": 138,
+    "marks": 5,
+    "usd": 0.06129218,
+    "calls": 237,
+    "stage1_calls": 138,
+    "stage2_calls": 76,
+    "stage3_calls": 23,
+    "latency_s": 150.06,
+    "gated": {
+      "warnings": 9,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        2
+      ],
+      "overlap_marks": [
+        2
+      ],
+      "findings": [
+        {
+          "sentence_id": "s2",
+          "line": 5,
+          "rule": "LOD003",
+          "quote": "breath groups",
+          "reason": "« Breath groups » est un terme de phonétique que ce lecteur ne connaît pas ; sans explication, il ne peut pas comprendre précisément ce que le linter signale.",
+          "edit": "Remplacer « breath groups that run too long » par « groupes de mots prononcés entre deux respirations qui sont trop longs ».",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.12,
+            "LOD003": 0.89,
+            "stumble": 0.06
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.6,
+            "not_already_covered": 0.68,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s9",
+          "line": 13,
+          "rule": "LOD003",
+          "quote": "`airlint.rules.REGISTRY`",
+          "reason": "`REGISTRY` is presented as a main entry point, but it is unclear what it contains or how a reviewer would use it.",
+          "edit": "Add a brief explanation of what `airlint.rules.REGISTRY` contains and how to use it, or omit it from this list of entry points.",
+          "stage1_probs": {
+            "MIS001": 0.5,
+            "LOD002": 0.06,
+            "LOD003": 0.78,
+            "stumble": 0.77
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.69,
+            "not_already_covered": 0.87,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s35",
+          "line": 68,
+          "rule": "LOD003",
+          "quote": "syllables and phonemes",
+          "reason": "The sentence gives the data hierarchy but does not explain what syllables or phonemes are; this reader has no phonetics background.",
+          "edit": "Briefly define the terms, for example: “syllables (pronounced units) and phonemes (speech sounds that distinguish words).”",
+          "stage1_probs": {
+            "MIS001": 0.38,
+            "LOD002": 0.03,
+            "LOD003": 0.91,
+            "stumble": 0.34
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.89,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s38",
+          "line": 72,
+          "rule": "LOD003",
+          "quote": "“leaky air tank” model",
+          "reason": "The sentence names a model without explaining what it represents, so this reader cannot tell how it relates to timing or breath groups.",
+          "edit": "Briefly explain what the “leaky air tank” models and how its output is used.",
+          "stage1_probs": {
+            "MIS001": 0.0,
+            "LOD002": 0.0,
+            "LOD003": 0.7,
+            "stumble": 0.24
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.85,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s39",
+          "line": 72,
+          "rule": "LOD003",
+          "quote": "phoneme class, stress, and phrase position",
+          "reason": "“Phoneme class” and “stress” are unfamiliar phonetics/prosody terms for this reader, and the sentence does not explain how these configured values affect duration or air cost.",
+          "edit": "Add a brief explanation, such as: “Phoneme duration and air cost depend on configured values such as phoneme class (the sound category), stress (emphasis), and phrase position (where the sound occurs in a phrase).”",
+          "stage1_probs": {
+            "MIS001": 0.34,
+            "LOD002": 0.17,
+            "LOD003": 0.84,
+            "stumble": 0.56
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.76,
+            "not_already_covered": 0.78,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s49",
+          "line": 82,
+          "rule": "LOD003",
+          "quote": "articulation and stress-pattern checks",
+          "reason": "“Articulation” and “stress-pattern” are phonetics/prosody concepts not yet explained to this reader, so the label does not clarify what checks the rule performs.",
+          "edit": "Replace with a brief plain-language description, such as “checks for difficult sound sequences and patterns of stressed syllables.”",
+          "stage1_probs": {
+            "MIS001": 0.23,
+            "LOD002": 0.0,
+            "LOD003": 0.91,
+            "stumble": 0.58
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.86,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s50",
+          "line": 83,
+          "rule": "LOD003",
+          "quote": "pitch-contour monotony",
+          "reason": "«Pitch contour» — изменение высоты тона во времени — ещё не объяснено. Для рецензии правила неясно, что именно оно проверяет.",
+          "edit": "Уточните, например: «`rules/pro.py` — однообразие интонации (изменения высоты тона при чтении)».",
+          "stage1_probs": {
+            "MIS001": 0.35,
+            "LOD002": 0.0,
+            "LOD003": 0.91,
+            "stumble": 0.36
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.88,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s60",
+          "line": 94,
+          "rule": "LOD003",
+          "quote": "cadence-heavy",
+          "reason": "“Cadence” is used as a technical-sounding label here without explanation, so I can’t tell what kind of passage it describes.",
+          "edit": "Replace “cadence-heavy” with a brief plain-language description, or define what cadence means in this context.",
+          "stage1_probs": {
+            "MIS001": 0.54,
+            "LOD002": 0.0,
+            "LOD003": 0.85,
+            "stumble": 0.11
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.6,
+            "not_already_covered": 0.87,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s82",
+          "line": 132,
+          "rule": "LOD003",
+          "quote": "RUAccent",
+          "reason": "RUAccent — unintroduced component name, so I can’t tell what it is or how it relates to Russian stress placement.",
+          "edit": "Add a brief explanation of RUAccent at first mention, such as what kind of tool or model it is.",
+          "stage1_probs": {
+            "MIS001": 0.54,
+            "LOD002": 0.25,
+            "LOD003": 0.83,
+            "stumble": 0.26
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.63,
+            "not_already_covered": 0.99,
+            "not_resolved_immediately": 1.0
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 23,
+      "exact": 2,
+      "overlaps": 3,
+      "exact_marks": [
+        2,
+        3
+      ],
+      "overlap_marks": [
+        1,
+        2,
+        3
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s17",
+          "line": 28,
+          "rule": "LOD002",
+          "quote": "2. `docs/CONCEPT.md` and",
+          "reason": "The second reading-order item ends with “and,” so the reader cannot tell what it connects to or what to read next.",
+          "edit": "Complete the second item or remove the trailing “and.”",
+          "withdrawn_reason": "not_covered=0.3",
+          "stage1_probs": {
+            "MIS001": 0.03,
+            "LOD002": 0.01,
+            "LOD003": 0.2,
+            "stumble": 0.9
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.9,
+            "not_already_covered": 0.3,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s20",
+          "line": 32,
+          "rule": "LOD003",
+          "quote": "golden cases",
+          "reason": "“Golden cases” is an unfamiliar testing term; the reader may not know these are fixed examples with expected outputs used for comparison.",
+          "edit": "Replace “golden cases” with “test cases with expected outputs” (or define “golden cases” as fixed examples with expected outputs).",
+          "withdrawn_reason": "blocker=0.31",
+          "stage1_probs": {
+            "MIS001": 0.1,
+            "LOD002": 0.1,
+            "LOD003": 0.78,
+            "stumble": 0.81
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.31,
+            "not_already_covered": 0.93,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s23",
+          "line": 39,
+          "rule": "LOD003",
+          "quote": "reading model",
+          "reason": "“Reading model” is an unfamiliar technical concept here; the sentence does not explain what it contains or represents.",
+          "edit": "Briefly define “reading model,” for example: “a structured representation of the text and its reading-related features.”",
+          "withdrawn_reason": "blocker=0.31, not_covered=0.33",
+          "stage1_probs": {
+            "MIS001": 0.07,
+            "LOD002": 0.0,
+            "LOD003": 0.77,
+            "stumble": 0.09
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.31,
+            "not_already_covered": 0.33,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s29",
+          "line": 58,
+          "rule": "LOD003",
+          "quote": "reStructuredText",
+          "reason": "The sentence assumes I know what reStructuredText is, but it does not identify it as a markup format.",
+          "edit": "Change to “`rst.py` extracts readable text from reStructuredText, a markup format, without executing directives or resolving references.”",
+          "withdrawn_reason": "blocker=0.28, not_covered=0.4",
+          "stage1_probs": {
+            "MIS001": 0.49,
+            "LOD002": 0.0,
+            "LOD003": 0.64,
+            "stumble": 0.07
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.28,
+            "not_already_covered": 0.4
+          }
+        },
+        {
+          "sentence_id": "s31",
+          "line": 64,
+          "rule": "LOD003",
+          "quote": "CMUdict pronunciations",
+          "reason": "CMUdict is an unfamiliar technical term, and the sentence does not explain what it is or how its pronunciations are used.",
+          "edit": "Replace “CMUdict pronunciations” with “pronunciations from the Carnegie Mellon University Pronouncing Dictionary (CMUdict)”.",
+          "withdrawn_reason": "blocker=0.21",
+          "stage1_probs": {
+            "MIS001": 0.15,
+            "LOD002": 0.01,
+            "LOD003": 0.95,
+            "stumble": 0.6
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.21,
+            "not_already_covered": 0.97,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s32",
+          "line": 65,
+          "rule": "LOD003",
+          "quote": "grapheme-to-phoneme conversion",
+          "reason": "This is an unfamiliar phonetics term for the reader. The sentence does not explain that it means converting written letters or letter groups into speech sounds.",
+          "edit": "Replace “grapheme-to-phoneme conversion” with “conversion of written text into speech sounds.”",
+          "withdrawn_reason": "blocker=0.51",
+          "stage1_probs": {
+            "MIS001": 0.05,
+            "LOD002": 0.03,
+            "LOD003": 0.95,
+            "stumble": 0.5
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.51,
+            "not_already_covered": 0.9,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s33",
+          "line": 66,
+          "rule": "LOD003",
+          "quote": "backend interface",
+          "reason": "«Backend interface» — новый технический термин, но предложение не объясняет, что именно задаёт этот интерфейс и как он связан с уже упомянутой языковой обработкой.",
+          "edit": "Добавьте краткое пояснение, например: «`lang/base.py` defines the shared backend interface—the operations each language backend must provide; `lang/__init__.py` provides backend lookup.»",
+          "withdrawn_reason": "blocker=0.21, not_covered=0.11",
+          "stage1_probs": {
+            "MIS001": 0.03,
+            "LOD002": 0.04,
+            "LOD003": 0.47,
+            "stumble": 0.12
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.21,
+            "not_already_covered": 0.11,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s40",
+          "line": 72,
+          "rule": "LOD002",
+          "quote": "Pauses consume time and may refill the simulated tank.",
+          "reason": "The earlier description introduces a leaky air-tank model, but does not explain how a pause refills it or how that refill relates to time spent pausing.",
+          "edit": "Add a brief explanation of the refill mechanism, such as: “During a pause, the simulated tank may recover air over time.”",
+          "withdrawn_reason": "blocker=0.18",
+          "stage1_probs": {
+            "MIS001": 0.1,
+            "LOD002": 0.13,
+            "LOD003": 0.55,
+            "stumble": 0.2
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.18,
+            "not_already_covered": 0.92,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s42",
+          "line": 74,
+          "rule": "LOD003",
+          "quote": "pitch",
+          "reason": "«Pitch» is used as a speech-model output without explaining what it means; this reader has not been introduced to the concept.",
+          "edit": "Add a brief gloss, such as “pitch (how high or low the voice sounds).”",
+          "withdrawn_reason": "blocker=0.32",
+          "stage1_probs": {
+            "MIS001": 0.21,
+            "LOD002": 0.07,
+            "LOD003": 0.8,
+            "stumble": 0.38
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.32,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s62",
+          "line": 95,
+          "rule": "LOD003",
+          "quote": "word junction",
+          "reason": "«Word junction» — это специальное обозначение границы между соседними словами; без пояснения читателю может быть неясно, где именно возникает такая последовательность звуков.",
+          "edit": "Заменить на «стык соседних слов».",
+          "withdrawn_reason": "blocker=0.14, not_covered=0.43",
+          "stage1_probs": {
+            "MIS001": 0.77,
+            "LOD002": 0.15,
+            "LOD003": 0.82,
+            "stumble": 0.15
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.14,
+            "not_already_covered": 0.43,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s63",
+          "line": 96,
+          "rule": "LOD003",
+          "quote": "Pitch and intonation",
+          "reason": "“Pitch” and “intonation” are unfamiliar prosody concepts for this reader, and the heading provides no explanation of what the rule checks.",
+          "edit": "Add a brief explanation, such as “Pitch and intonation (how a voice’s pitch rises and falls while speaking).”",
+          "withdrawn_reason": "not_covered=0.13",
+          "stage1_probs": {
+            "MIS001": 0.65,
+            "LOD002": 0.0,
+            "LOD003": 0.89,
+            "stumble": 0.45
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.82,
+            "not_already_covered": 0.13,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s76",
+          "line": 124,
+          "rule": "LOD003",
+          "quote": "summary data",
+          "reason": "“Summary data” is an unfamiliar API concept here; the sentence does not say what it summarizes or what it contains.",
+          "edit": "Replace “summary data” with a brief description of the summary fields it exposes.",
+          "withdrawn_reason": "blocker=0.27",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.0,
+            "LOD003": 0.68,
+            "stumble": 0.14
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.27,
+            "not_already_covered": 0.91,
+            "not_resolved_immediately": 0.93
+          }
+        },
+        {
+          "sentence_id": "s80",
+          "line": 130,
+          "rule": "LOD003",
+          "quote": "Kokoro",
+          "reason": "Kokoro — упомянутый ранее как необязательная модель для предсказания времени и высоты тона, но здесь не объясняется, что именно этот компонент делает или как его подключить.",
+          "edit": "Уточните, что Kokoro — необязательный речевой бэкенд для предсказания времени и высоты тона, и укажите, как его подключить.",
+          "withdrawn_reason": "blocker=0.43, not_covered=0.12",
+          "stage1_probs": {
+            "MIS001": 0.43,
+            "LOD002": 0.89,
+            "LOD003": 0.92,
+            "stumble": 0.71
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.43,
+            "not_already_covered": 0.12,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s101",
+          "line": 160,
+          "rule": "LOD003",
+          "quote": "protocol or report associated with a dataset",
+          "reason": "«Protocol» и «report» здесь не поясняют, какую информацию искать, а что считать достаточным для интерпретации scores. Читатель не знаком с контекстом оценки.",
+          "edit": "Read the dataset’s documentation, including how scores were collected and calculated, before interpreting its scores.",
+          "withdrawn_reason": "blocker=0.5",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.02,
+            "LOD003": 0.79,
+            "stumble": 0.12
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.5,
+            "not_already_covered": 0.81
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "airlint-reviewer-ru-luna",
+    "sentences": 115,
+    "marks": 5,
+    "usd": 0.06793988,
+    "calls": 232,
+    "stage1_calls": 115,
+    "stage2_calls": 98,
+    "stage3_calls": 19,
+    "latency_s": 179.544,
+    "gated": {
+      "warnings": 6,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        3
+      ],
+      "overlap_marks": [
+        3
+      ],
+      "findings": [
+        {
+          "sentence_id": "s18",
+          "line": 50,
+          "rule": "LOD003",
+          "quote": "«бак воздуха»",
+          "reason": "Метафора «бака воздуха» введена без объяснения: непонятно, что именно моделирует запас воздуха и как он меняется при чтении.",
+          "edit": "Кратко пояснить модель, например: «„бак воздуха“ — условный запас воздуха читателя: произнесение фонем его уменьшает, а паузы частично или полностью восстанавливают».",
+          "stage1_probs": {
+            "MIS001": 0.06,
+            "LOD002": 0.18,
+            "LOD003": 0.94,
+            "stumble": 0.45
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.81,
+            "not_already_covered": 0.93,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s35",
+          "line": 65,
+          "rule": "LOD003",
+          "quote": "Симуляция чтения, дыхательные группы и визуализация карты дыхания.",
+          "reason": "«Дыхательные группы» и «карта дыхания» здесь не объяснены; читатель, не знакомый с просодией, не может понять, что именно моделирует модуль и что показывает карта.",
+          "edit": "Симуляция чтения: разбивает текст на группы слов, произносимые на одном выдохе, и визуализирует расход воздуха по тексту.",
+          "stage1_probs": {
+            "MIS001": 0.03,
+            "LOD002": 0.0,
+            "LOD003": 0.61,
+            "stumble": 0.23
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.92,
+            "not_already_covered": 0.65,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s60",
+          "line": 96,
+          "rule": "LOD003",
+          "quote": "**RHY**",
+          "reason": "Не объяснено, что означает префикс RHY; без этого нельзя понять, какие проверки сгруппированы под ним.",
+          "edit": "Добавить краткую расшифровку RHY и указать, что проверяет это семейство правил.",
+          "stage1_probs": {
+            "MIS001": 0.03,
+            "LOD002": 0.07,
+            "LOD003": 0.97,
+            "stumble": 0.89
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.79,
+            "not_already_covered": 0.98,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s61",
+          "line": 96,
+          "rule": "LOD003",
+          "quote": "повторяющиеся интонационные падения",
+          "reason": "Неясно, что здесь считается интонационным падением и как его повторение влияет на оценку ритма.",
+          "edit": "Кратко пояснить термин, например: «повторяющиеся понижения тона к концу групп»",
+          "stage1_probs": {
+            "MIS001": 0.78,
+            "LOD002": 0.22,
+            "LOD003": 0.9,
+            "stumble": 0.65
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.84,
+            "not_already_covered": 0.8,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s63",
+          "line": 97,
+          "rule": "LOD003",
+          "quote": "последовательности ударений или безударных слогов",
+          "reason": "Неясно, что именно означает «последовательности ударений» в контексте проверок ритма: читатель без знаний просодии не может связать это описание с конкретным свойством текста.",
+          "edit": "Уточнить, какие именно сочетания ударных и безударных слогов проверяются, например: «последовательности ударных и безударных слогов, влияющие на ритм речи».",
+          "stage1_probs": {
+            "MIS001": 0.22,
+            "LOD002": 0.07,
+            "LOD003": 0.91,
+            "stumble": 0.83
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.91,
+            "not_already_covered": 0.85,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s94",
+          "line": 146,
+          "rule": "LOD003",
+          "quote": "`auto`, `rules` и `tts`",
+          "reason": "Не объяснено, что обозначают эти три элемента и чем различаются соответствующие пути; поэтому неясно, в чём именно они могут отличаться.",
+          "edit": "Кратко пояснить, что обозначают `auto`, `rules` и `tts` и какие варианты пути обработки они выбирают.",
+          "stage1_probs": {
+            "MIS001": 0.49,
+            "LOD002": 0.46,
+            "LOD003": 0.84,
+            "stumble": 0.77
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.9,
+            "not_already_covered": 0.94,
+            "not_resolved_immediately": 1.0
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 19,
+      "exact": 3,
+      "overlaps": 3,
+      "exact_marks": [
+        3,
+        4,
+        5
+      ],
+      "overlap_marks": [
+        3,
+        4,
+        5
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s20",
+          "line": 51,
+          "rule": "LOD003",
+          "quote": "речевые модели",
+          "reason": "«Речевые модели» — новый технический термин, который здесь не объясняется; неясно, что именно оценивает этот дополнительный уровень.",
+          "edit": "Например: «**Необязательный нейросетевой уровень** использует речевые модели — модели, обученные анализировать речь, — для оценки длительности и, в соответствующих случаях, высоты тона.»",
+          "withdrawn_reason": "blocker=0.45, not_covered=0.51",
+          "stage1_probs": {
+            "MIS001": 0.4,
+            "LOD002": 0.17,
+            "LOD003": 0.9,
+            "stumble": 0.47
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.45,
+            "not_already_covered": 0.51,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s32",
+          "line": 63,
+          "rule": "LOD003",
+          "quote": "reStructuredText",
+          "reason": "Формат reStructuredText здесь упомянут как известный, но читателю не объяснено, что это формат разметки документов.",
+          "edit": "Напишите: «Чтение файлов, обработка Markdown и reStructuredText (формата разметки документов) и превращение границ документа в паузы».",
+          "withdrawn_reason": "blocker=0.31",
+          "stage1_probs": {
+            "MIS001": 0.38,
+            "LOD002": 0.08,
+            "LOD003": 0.87,
+            "stumble": 0.54
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.31,
+            "not_already_covered": 0.99,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s45",
+          "line": 77,
+          "rule": "LOD003",
+          "quote": "`normalize.py`",
+          "reason": "Не объяснено, что делает нормализация: читатель не может определить, как именно модуль «раскрывает» перечисленные записи.",
+          "edit": "Уточнить, что модуль преобразует числа, время, символы, сокращения и латинские записи в формы, пригодные для произнесения.",
+          "withdrawn_reason": "blocker=0.3, not_covered=0.25",
+          "stage1_probs": {
+            "MIS001": 0.4,
+            "LOD002": 0.05,
+            "LOD003": 0.85,
+            "stumble": 0.53
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.3,
+            "not_already_covered": 0.25,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s47",
+          "line": 79,
+          "rule": "LOD003",
+          "quote": "`g2p.py` преобразует русское написание в приближённое фонетическое представление.",
+          "reason": "«Фонетическое представление» — незнакомое читателю техническое понятие; из предложения неясно, что именно модуль получает на выходе.",
+          "edit": "`g2p.py` преобразует русское написание в приближённую запись звуков слова.",
+          "withdrawn_reason": "blocker=0.22, not_covered=0.36",
+          "stage1_probs": {
+            "MIS001": 0.15,
+            "LOD002": 0.03,
+            "LOD003": 0.85,
+            "stumble": 0.16
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.22,
+            "not_already_covered": 0.36,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s51",
+          "line": 85,
+          "rule": "LOD003",
+          "quote": "включённый CMUdict",
+          "reason": "CMUdict — незнакомый читателю технический термин; из предложения неясно, что это за ресурс и какую роль он играет.",
+          "edit": "Например: «`pronunciation.py` использует включённый в проект словарь CMUdict — словарь произношений английских слов» (если это соответствует реализации).",
+          "withdrawn_reason": "blocker=0.35",
+          "stage1_probs": {
+            "MIS001": 0.76,
+            "LOD002": 0.46,
+            "LOD003": 0.85,
+            "stumble": 0.56
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.35,
+            "not_already_covered": 0.93,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s59",
+          "line": 95,
+          "rule": "LOD003",
+          "quote": "дыхательных групп",
+          "reason": "Термин упоминался как часть визуализации, но не объяснялось, что он означает; без фонетической подготовки читателю неясно, как здесь понимается дыхательная группа.",
+          "edit": "Кратко пояснить термин, например: «Длина дыхательных групп (фрагментов речи между вдохами) и возможная перегрузка модели дыхания…»",
+          "withdrawn_reason": "not_covered=0.32",
+          "stage1_probs": {
+            "MIS001": 0.61,
+            "LOD002": 0.02,
+            "LOD003": 0.93,
+            "stumble": 0.39
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.64,
+            "not_already_covered": 0.32,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s64",
+          "line": 98,
+          "rule": "LOD003",
+          "quote": "**PRO**",
+          "reason": "Незнакомая аббревиатура PRO приведена без расшифровки, поэтому читатель не поймёт, какое семейство правил она обозначает.",
+          "edit": "Расшифровать PRO рядом с обозначением или добавить краткое пояснение к его назначению.",
+          "withdrawn_reason": "blocker=0.24",
+          "stage1_probs": {
+            "MIS001": 0.25,
+            "LOD002": 0.0,
+            "LOD003": 0.57,
+            "stumble": 0.47
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.24,
+            "not_already_covered": 0.93,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s65",
+          "line": 98,
+          "rule": "LOD003",
+          "quote": "данными о pitch",
+          "reason": "Термин «pitch» не объяснён. Читатель может не понять, какие именно данные нужны backend; ранее упоминалась «высота тона», но связь с этим термином здесь не обозначена.",
+          "edit": "Заменить на «данными о высоте тона».",
+          "withdrawn_reason": "blocker=0.3, not_covered=0.01",
+          "stage1_probs": {
+            "MIS001": 0.6,
+            "LOD002": 0.11,
+            "LOD003": 0.95,
+            "stumble": 0.45
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.3,
+            "not_already_covered": 0.01,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s69",
+          "line": 102,
+          "rule": "LOD003",
+          "quote": "YAML-сценарии",
+          "reason": "Термин «YAML-сценарии» не объясняет, что это за данные и как они используются; читатель может не понять, что именно содержат такие сценарии.",
+          "edit": "Каталог `tests/golden/cases/` содержит небольшие YAML-файлы с входным текстом и ожидаемыми результатами для конкретных случаев: от дыхательных границ и синтаксиса до артикуляции и ритма.",
+          "withdrawn_reason": "blocker=0.21",
+          "stage1_probs": {
+            "MIS001": 0.12,
+            "LOD002": 0.0,
+            "LOD003": 0.88,
+            "stumble": 0.24
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.21,
+            "not_already_covered": 0.61,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s90",
+          "line": 138,
+          "rule": "LOD003",
+          "quote": "синтаксисе",
+          "reason": "Термин «синтаксис» здесь может означать разбор структуры предложения, но для ревьюера это не объяснено; ранее упоминался синтаксический разбор для оценки возможных вдохов, без связи с проверками координат.",
+          "edit": "При изменениях в сегментации, Markdown/RST, раскрытии чисел или синтаксическом разборе предложений проверяйте тесты координат и `tests/golden/`.",
+          "withdrawn_reason": "blocker=0.18, not_covered=0.02",
+          "stage1_probs": {
+            "MIS001": 0.08,
+            "LOD002": 0.06,
+            "LOD003": 0.75,
+            "stumble": 0.2
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.18,
+            "not_already_covered": 0.02
+          }
+        },
+        {
+          "sentence_id": "s93",
+          "line": 142,
+          "rule": "LOD003",
+          "quote": "языковых конвейера",
+          "reason": "«Языковой конвейер» здесь не определён. Из контекста понятно, что у проекта есть языковые реализации, но не объяснено, какие этапы включает конвейер и что именно проверять в обоих.",
+          "edit": "При изменении интерфейсов backend проверьте оба языковых конвейера — последовательности обработки текста для русского и английского.",
+          "withdrawn_reason": "blocker=0.11, not_covered=0.02",
+          "stage1_probs": {
+            "MIS001": 0.08,
+            "LOD002": 0.05,
+            "LOD003": 0.84,
+            "stumble": 0.56
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.11,
+            "not_already_covered": 0.02
+          }
+        },
+        {
+          "sentence_id": "s96",
+          "line": 148,
+          "rule": "LOD003",
+          "quote": "необязательных зависимостей",
+          "reason": "Неясно, что именно здесь считается «необязательными зависимостями» и какие функции базовой установки без них недоступны.",
+          "edit": "Уточнить, какие зависимости имеются в виду, например: «Базовая установка не включает зависимости для нейросетевых моделей; их устанавливают отдельно.»",
+          "withdrawn_reason": "blocker=0.3, not_covered=0.03",
+          "stage1_probs": {
+            "MIS001": 0.39,
+            "LOD002": 0.01,
+            "LOD003": 0.76,
+            "stumble": 0.59
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.3,
+            "not_already_covered": 0.03,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s107",
+          "line": 164,
+          "rule": "LOD003",
+          "quote": "корпусе или ручной оценке",
+          "reason": "«Корпус» здесь — технический термин для набора текстов, на котором оценивают качество. Читателю не объяснено, что именно имеется в виду.",
+          "edit": "Если выводы основаны на наборе текстов (корпусе) или ручной оценке, обновите QA-отчёт и явно отметьте ограничения.",
+          "withdrawn_reason": "blocker=0.1, not_covered=0.01",
+          "stage1_probs": {
+            "MIS001": 0.09,
+            "LOD002": 0.03,
+            "LOD003": 0.84,
+            "stumble": 0.9
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.1,
+            "not_already_covered": 0.01
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "brainlint-reviewer-ru-astra",
+    "sentences": 72,
+    "marks": 1,
+    "usd": 0.03342925,
+    "calls": 141,
+    "stage1_calls": 72,
+    "stage2_calls": 59,
+    "stage3_calls": 10,
+    "latency_s": 130.62,
+    "gated": {
+      "warnings": 0,
+      "exact": 0,
+      "overlaps": 0,
+      "exact_marks": [],
+      "overlap_marks": [],
+      "findings": []
+    },
+    "nogate": {
+      "warnings": 10,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        1
+      ],
+      "overlap_marks": [
+        1
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s8",
+          "line": 7,
+          "rule": "LOD003",
+          "quote": "backend `replay`",
+          "reason": "Название `replay` не объясняет, какую роль этот backend играет в конвейере; из предложения понятно только, что он читает данные из JSON.",
+          "edit": "Уточнить назначение: «Тестовый backend `replay` читает извлечённую структуру предложений и сигналы правил из JSON».",
+          "withdrawn_reason": "blocker=0.19, not_covered=0.34",
+          "stage1_probs": {
+            "MIS001": 0.42,
+            "LOD002": 0.03,
+            "LOD003": 0.8,
+            "stumble": 0.56
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.19,
+            "not_already_covered": 0.34,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s13",
+          "line": 19,
+          "rule": "LOD003",
+          "quote": "`RED001`",
+          "reason": "Читатель не знает, что означает этот идентификатор; из предложения понятно, что повтор сочли избыточным, но не что `RED001` — код соответствующего сигнала.",
+          "edit": "Добавить краткое пояснение: «`RED001` — код сигнала об избыточном повторе»",
+          "withdrawn_reason": "blocker=0.19, not_covered=0.47",
+          "stage1_probs": {
+            "MIS001": 0.81,
+            "LOD002": 0.03,
+            "LOD003": 0.79,
+            "stumble": 0.05
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.19,
+            "not_already_covered": 0.47,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s16",
+          "line": 21,
+          "rule": "LOD003",
+          "quote": "`4/2! LOD003`",
+          "reason": "Обозначение `4/2!` не объяснено: читатель не знает, что именно означают числа и `!`.",
+          "edit": "Добавьте краткую расшифровку обозначения, например: «`4/2!` означает: в шаге четыре понятия уровня 0–1 при лимите читателя два; `!` отмечает превышение лимита».",
+          "withdrawn_reason": "blocker=0.16, not_covered=0.04, cataphora=0.13",
+          "stage1_probs": {
+            "MIS001": 0.66,
+            "LOD002": 0.52,
+            "LOD003": 0.83,
+            "stumble": 0.8
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.04,
+            "not_resolved_immediately": 0.13
+          }
+        },
+        {
+          "sentence_id": "s27",
+          "line": 35,
+          "rule": "LOD003",
+          "quote": "пакетные значения",
+          "reason": "Неясно, что здесь означает «пакетные значения»: вероятно, встроенные значения по умолчанию, но это не пояснено.",
+          "edit": "Заменить «пакетные значения» на «встроенные значения по умолчанию».",
+          "withdrawn_reason": "blocker=0.44, not_covered=0.13",
+          "stage1_probs": {
+            "MIS001": 0.65,
+            "LOD002": 0.01,
+            "LOD003": 0.47,
+            "stumble": 0.43
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.44,
+            "not_already_covered": 0.13,
+            "not_resolved_immediately": 0.94
+          }
+        },
+        {
+          "sentence_id": "s37",
+          "line": 37,
+          "rule": "LOD003",
+          "quote": "`Extractor` возвращает одну общую `Extraction` на предложение; `Decider` интерпретирует её отдельно для каждого читателя.",
+          "reason": "`Extractor`, `Extraction` и `Decider` — новые технические термины, но предложение не объясняет, что именно они обозначают.",
+          "edit": "Добавьте краткие пояснения при первом упоминании: например, что `Extractor` извлекает признаки предложения, а `Decider` применяет к ним правила для каждого читателя.",
+          "withdrawn_reason": "not_covered=0.37",
+          "stage1_probs": {
+            "MIS001": 0.42,
+            "LOD002": 0.01,
+            "LOD003": 0.74,
+            "stumble": 0.43
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.72,
+            "not_already_covered": 0.37,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s46",
+          "line": 41,
+          "rule": "LOD003",
+          "quote": "без BOM",
+          "reason": "«BOM» не объяснён; без знания этого термина читателю может быть непонятно, какой именно начальный символ исключён из координат.",
+          "edit": "Заменить на «без маркера порядка байтов (BOM)».",
+          "withdrawn_reason": "blocker=0.16, not_covered=0.22",
+          "stage1_probs": {
+            "MIS001": 0.37,
+            "LOD002": 0.0,
+            "LOD003": 0.74,
+            "stumble": 0.48
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.22,
+            "not_resolved_immediately": 0.81
+          }
+        },
+        {
+          "sentence_id": "s48",
+          "line": 45,
+          "rule": "MIS001",
+          "quote": "персона задаёт фоновые знания, цель чтения, начальные заблуждения и порог нагрузки",
+          "reason": "Это расходится с активным представлением читателя, что трудность сам определяет модель: здесь нагрузочный порог задаётся параметрами персоны, но это различие явно не проговорено.",
+          "edit": "Добавьте пояснение: «Порог нагрузки задаётся для персоны в конфигурации, а не определяется моделью» .",
+          "withdrawn_reason": "not_covered=0.44",
+          "stage1_probs": {
+            "MIS001": 0.78,
+            "LOD002": 0.02,
+            "LOD003": 0.65,
+            "stumble": 0.47
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.74,
+            "not_already_covered": 0.44,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s61",
+          "line": 54,
+          "rule": "LOD003",
+          "quote": "список `Diagnostic`",
+          "reason": "Тип `Diagnostic` здесь используется как известный, но из предыдущего текста неясно, какие данные он содержит.",
+          "edit": "Добавьте краткое пояснение, например: «`Diagnostic` — объект одного замечания с его правилом, координатами и затронутыми персонами».",
+          "withdrawn_reason": "blocker=0.21",
+          "stage1_probs": {
+            "MIS001": 0.15,
+            "LOD002": 0.0,
+            "LOD003": 0.62,
+            "stumble": 0.59
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.21,
+            "not_already_covered": 0.83,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s62",
+          "line": 54,
+          "rule": "LOD003",
+          "quote": "Airlint",
+          "reason": "Читателю не объяснено, что такое Airlint и в чём именно интерфейс CLI с ним согласован; без этого утверждение о совместимости непонятно.",
+          "edit": "Уточните, что такое Airlint и какой именно интерфейс с ним согласован, например: «Интерфейс CLI согласован с проектом Airlint по [конкретному аспекту]; зависимость от его пакета не требуется».",
+          "withdrawn_reason": "blocker=0.29",
+          "stage1_probs": {
+            "MIS001": 0.59,
+            "LOD002": 0.0,
+            "LOD003": 0.25,
+            "stumble": 0.47
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.29,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s68",
+          "line": 56,
+          "rule": "LOD003",
+          "quote": "D23",
+          "reason": "Идентификатор `D23` не объяснён: читателю неясно, что именно он обозначает в параметрах исследования.",
+          "edit": "Кратко поясните, что обозначает `D23` (например, назовите параметр, который он идентифицирует).",
+          "withdrawn_reason": "blocker=0.2",
+          "stage1_probs": {
+            "MIS001": 0.48,
+            "LOD002": 0.02,
+            "LOD003": 0.75,
+            "stumble": 0.63
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.2,
+            "not_already_covered": 0.83,
+            "not_resolved_immediately": 1.0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "brainlint-reviewer-ru-terra",
+    "sentences": 97,
+    "marks": 3,
+    "usd": 0.04418392,
+    "calls": 179,
+    "stage1_calls": 97,
+    "stage2_calls": 73,
+    "stage3_calls": 9,
+    "latency_s": 153.095,
+    "gated": {
+      "warnings": 2,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        3
+      ],
+      "overlap_marks": [
+        3
+      ],
+      "findings": [
+        {
+          "sentence_id": "s20",
+          "line": 31,
+          "rule": "LOD003",
+          "quote": "пороги нагрузки и информативности",
+          "reason": "Не знакомому с когнитивной психологией читателю неясно, что именно означают эти пороги.",
+          "edit": "Пояснить, что это пределы нагрузки и количества новой информации, которые читатель может обработать без затруднений.",
+          "stage1_probs": {
+            "MIS001": 0.12,
+            "LOD002": 0.01,
+            "LOD003": 0.92,
+            "stumble": 0.47
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.9,
+            "not_already_covered": 0.98,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s57",
+          "line": 77,
+          "rule": "LOD003",
+          "quote": "временную шкалу нагрузки",
+          "reason": "Не объяснено, что именно показывает «нагрузка» и как её значение связано с предложениями и персонами; одного упоминания порогов нагрузки в описании персоны недостаточно, чтобы понять этот вывод.",
+          "edit": "Кратко пояснить, что означает нагрузка и как она отображается на шкале — например, какие сигналы её увеличивают и что означают уровни шкалы.",
+          "stage1_probs": {
+            "MIS001": 0.83,
+            "LOD002": 0.2,
+            "LOD003": 0.63,
+            "stumble": 0.44
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.71,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 1.0
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 9,
+      "exact": 2,
+      "overlaps": 3,
+      "exact_marks": [
+        1,
+        3
+      ],
+      "overlap_marks": [
+        1,
+        2,
+        3
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s7",
+          "line": 13,
+          "rule": "LOD003",
+          "quote": "заранее записанные сигналы",
+          "reason": "Неясно, что здесь называется «сигналами» и как они связаны с упомянутыми ранее записанными ответами; без этого трудно понять вход replay.",
+          "edit": "Уточнить, что сигналы — это записанные ответы читателей, например: «backend `replay` преобразует заранее записанные ответы читателей в диагностики».",
+          "withdrawn_reason": "not_covered=0.33",
+          "stage1_probs": {
+            "MIS001": 0.03,
+            "LOD002": 0.02,
+            "LOD003": 0.8,
+            "stumble": 0.22
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.77,
+            "not_already_covered": 0.33,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s17",
+          "line": 25,
+          "rule": "LOD003",
+          "quote": "активность понятий",
+          "reason": "Неясно, что означает «активность» понятия в модели читателя: термин не определён в предыдущих предложениях.",
+          "edit": "Уточнить термин, например: «активность понятий — отмеченные как активные понятия, с которыми читатель уже познакомился» — если это соответствует модели.",
+          "withdrawn_reason": "blocker=0.44",
+          "stage1_probs": {
+            "MIS001": 0.52,
+            "LOD002": 0.02,
+            "LOD003": 0.72,
+            "stumble": 0.05
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.44,
+            "not_already_covered": 0.8,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s18",
+          "line": 27,
+          "rule": "LOD003",
+          "quote": "агрегация сигналов по окну предложений",
+          "reason": "Неясно, что здесь означает «окно предложений» и какие сигналы агрегируются; без этого трудно понять, как эта часть конвейера связана с обработкой отдельных предложений.",
+          "edit": "Кратко поясните, какие сигналы объединяются и какие предложения входят в окно, например: «сигналы из нескольких соседних предложений объединяются в пределах заданного окна».",
+          "withdrawn_reason": "not_covered=0.47",
+          "stage1_probs": {
+            "MIS001": 0.48,
+            "LOD002": 0.01,
+            "LOD003": 0.78,
+            "stumble": 0.17
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.7,
+            "not_already_covered": 0.47,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s43",
+          "line": 54,
+          "rule": "LOD003",
+          "quote": "`uv`",
+          "reason": "Не объяснено, что такое `uv`; читатель не может понять, какой инструмент требуется.",
+          "edit": "Уточнить назначение инструмента, например: «Требуются Python 3.12+ и `uv` (менеджер пакетов и окружений Python):»",
+          "withdrawn_reason": "blocker=0.14, not_covered=0.36",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.0,
+            "LOD003": 0.45,
+            "stumble": 0.21
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.14,
+            "not_already_covered": 0.36,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s63",
+          "line": 85,
+          "rule": "LOD003",
+          "quote": "front matter",
+          "reason": "Термин «front matter» не объяснён. Читатель может не знать, какие именно части Markdown-документа он обозначает.",
+          "edit": "Заменить «front matter» на «метаданные документа в начале файла (front matter)».",
+          "withdrawn_reason": "blocker=0.14, not_covered=0.33",
+          "stage1_probs": {
+            "MIS001": 0.82,
+            "LOD002": 0.0,
+            "LOD003": 0.62,
+            "stumble": 0.63
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.14,
+            "not_already_covered": 0.33,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s79",
+          "line": 98,
+          "rule": "LOD003",
+          "quote": "ссылка без введённого референта",
+          "reason": "«Референт» — специальный термин теории дискурса; без пояснения неясно, что именно считается не введённым в тексте.",
+          "edit": "Заменить на: «ссылка на объект или понятие, которое текст ещё не назвал или не объяснил».",
+          "withdrawn_reason": "blocker=0.56",
+          "stage1_probs": {
+            "MIS001": 0.73,
+            "LOD002": 0.64,
+            "LOD003": 0.93,
+            "stumble": 0.94
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.56,
+            "not_already_covered": 0.63,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s97",
+          "line": 125,
+          "rule": "LOD003",
+          "quote": "журнале концепции",
+          "reason": "Не объяснено, что такое «журнал концепции»; читателю непонятно, где искать последующие решения и как они соотносятся с расхождениями.",
+          "edit": "Заменить на: «При расхождениях учитывайте последующие решения в журнале решений D1–D23 в `docs/CONCEPT.md`.»",
+          "withdrawn_reason": "blocker=0.12, not_covered=0.02",
+          "stage1_probs": {
+            "MIS001": 0.02,
+            "LOD002": 0.02,
+            "LOD003": 0.78,
+            "stumble": 0.26
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.12,
+            "not_already_covered": 0.02
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "brainlint-reviewer-ru-luna",
+    "sentences": 160,
+    "marks": 5,
+    "usd": 0.10696968,
+    "calls": 333,
+    "stage1_calls": 160,
+    "stage2_calls": 138,
+    "stage3_calls": 35,
+    "latency_s": 289.865,
+    "gated": {
+      "warnings": 2,
+      "exact": 0,
+      "overlaps": 0,
+      "exact_marks": [],
+      "overlap_marks": [],
+      "findings": [
+        {
+          "sentence_id": "s32",
+          "line": 63,
+          "rule": "MIS001",
+          "quote": "Результат общий для всех персон.",
+          "reason": "Фраза говорит, что результат общий, но не уточняет, что извлечение выполняется один раз и его результат используется всеми персонами. Поэтому сохраняется активное заблуждение, что для каждой персоны делается отдельный вызов модели.",
+          "edit": "Уточнить: «Структура предложения извлекается один раз, а результат используется всеми персонами».",
+          "stage1_probs": {
+            "MIS001": 0.64,
+            "LOD002": 0.15,
+            "LOD003": 0.32,
+            "stumble": 0.06
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.97,
+            "not_already_covered": 0.91,
+            "not_resolved_immediately": 0.93
+          }
+        },
+        {
+          "sentence_id": "s76",
+          "line": 139,
+          "rule": "LOD003",
+          "quote": "overload",
+          "reason": "“Overload” is used as a technical label without explaining what is overloaded or what the rule checks; this reader is unfamiliar with cognitive psychology.",
+          "edit": "Replace “overload” with a brief explanation, such as “cognitive overload (too much new information for the reader to process at once).”",
+          "stage1_probs": {
+            "MIS001": 0.47,
+            "LOD002": 0.16,
+            "LOD003": 0.57,
+            "stumble": 0.5
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.76,
+            "not_already_covered": 0.77,
+            "not_resolved_immediately": 0.98
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 35,
+      "exact": 2,
+      "overlaps": 2,
+      "exact_marks": [
+        2,
+        3
+      ],
+      "overlap_marks": [
+        2,
+        3
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s4",
+          "line": 7,
+          "rule": "LOD003",
+          "quote": "Airlint",
+          "reason": "Читателю не объяснено, что такое Airlint, поэтому непонятно, интерфейс какого продукта повторяет проект.",
+          "edit": "Кратко поясните, что такое Airlint, например: «…повторяет пользовательский интерфейс Airlint — [краткое описание продукта]».",
+          "withdrawn_reason": "blocker=0.37",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.01,
+            "LOD003": 0.66,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.37,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s6",
+          "line": 7,
+          "rule": "LOD003",
+          "quote": "заранее записанные сигналы",
+          "reason": "Неясно, что именно здесь называется «сигналами» и что replay воспроизводит при проверке сквозного пути.",
+          "edit": "Кратко уточнить, что именно записано в сигналах и как replay использует их при проверке.",
+          "withdrawn_reason": "not_covered=0.22",
+          "stage1_probs": {
+            "MIS001": 0.26,
+            "LOD002": 0.06,
+            "LOD003": 0.81,
+            "stumble": 0.23
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.77,
+            "not_already_covered": 0.22,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s16",
+          "line": 36,
+          "rule": "LOD003",
+          "quote": "`--lang`",
+          "reason": "Флаг `--lang` используется как известный, но пока не объяснено, какие значения он принимает или как задаёт язык.",
+          "edit": "Уточните, например: «Язык выбирается из конфигурации или параметром `--lang` (например, `--lang ru`); если он не задан, используется `ru`.»",
+          "withdrawn_reason": "blocker=0.3",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.0,
+            "LOD003": 0.66,
+            "stumble": 0.15
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.3,
+            "not_already_covered": 0.7,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s24",
+          "line": 53,
+          "rule": "LOD003",
+          "quote": "rule ID",
+          "reason": "Термин «rule ID» не объяснён; читателю неясно, что это идентификатор правила, а не свидетельство того, что сама проверка реализована.",
+          "edit": "Заменить на «идентификатора правила (rule ID)».",
+          "withdrawn_reason": "blocker=0.1, not_covered=0.08",
+          "stage1_probs": {
+            "MIS001": 0.25,
+            "LOD002": 0.02,
+            "LOD003": 0.79,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.1,
+            "not_already_covered": 0.08,
+            "not_resolved_immediately": 0.64
+          }
+        },
+        {
+          "sentence_id": "s31",
+          "line": 63,
+          "rule": "LOD003",
+          "quote": "риторическая роль",
+          "reason": "Термин не объяснён, а читатель не знаком с теорией дискурса; непонятно, какую роль имеется в виду.",
+          "edit": "Добавить краткое пояснение, например: «риторическая роль — функция предложения в рассуждении (например, тезис, аргумент или вывод)».",
+          "withdrawn_reason": "blocker=0.58",
+          "stage1_probs": {
+            "MIS001": 0.35,
+            "LOD002": 0.01,
+            "LOD003": 0.86,
+            "stumble": 0.25
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.58,
+            "not_already_covered": 0.87,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s34",
+          "line": 64,
+          "rule": "LOD003",
+          "quote": "порогами",
+          "reason": "Неясно, о каких порогах идёт речь и что именно они ограничивают; понятие не объяснено.",
+          "edit": "Уточнить, что именно задают пороги, например: «Сигналы соотносятся с её знаниями, заблуждениями и целью чтения, а пороги определяют, при каких значениях сигнала появляется диагностика».",
+          "withdrawn_reason": "not_covered=0.43",
+          "stage1_probs": {
+            "MIS001": 0.85,
+            "LOD002": 0.15,
+            "LOD003": 0.91,
+            "stumble": 0.74
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.7,
+            "not_already_covered": 0.43,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s36",
+          "line": 65,
+          "rule": "LOD003",
+          "quote": "«холодной»",
+          "reason": "«Холодные» знания — новый термин из когнитивной модели; из контекста неясно, что именно он означает.",
+          "edit": "Уточнить термин: например, «часть знаний со временем может стать „холодной“ — перестать быть активной и доступной при чтении»",
+          "withdrawn_reason": "blocker=0.33",
+          "stage1_probs": {
+            "MIS001": 0.28,
+            "LOD002": 0.13,
+            "LOD003": 0.91,
+            "stumble": 0.42
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.33,
+            "not_already_covered": 0.98,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s39",
+          "line": 71,
+          "rule": "LOD003",
+          "quote": "Персона",
+          "reason": "«Персона» — ключевой термин, но пока не объяснено, что именно он означает в brainlint; указание YAML-конфигурации этого не проясняет.",
+          "edit": "Персона — это модель читателя с заданными знаниями, заблуждениями и целью чтения; она задаётся в YAML-конфигурации.",
+          "withdrawn_reason": "blocker=0.23",
+          "stage1_probs": {
+            "MIS001": 0.38,
+            "LOD002": 0.03,
+            "LOD003": 0.76,
+            "stumble": 0.52
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.23,
+            "not_already_covered": 0.75,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s43",
+          "line": 75,
+          "rule": "LOD003",
+          "quote": "`audience` — `primary` или `secondary`",
+          "reason": "Не объяснено, что означает `audience` и чем основная персона отличается от вторичной; без этого трудно понять, как интерпретировать поле конфигурации.",
+          "edit": "Добавить краткое пояснение: например, `primary` — персона, для которой в первую очередь оценивается текст, а `secondary` — дополнительная персона для сравнения.",
+          "withdrawn_reason": "blocker=0.3",
+          "stage1_probs": {
+            "MIS001": 0.18,
+            "LOD002": 0.0,
+            "LOD003": 0.72,
+            "stumble": 0.43
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.3,
+            "not_already_covered": 0.78,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s44",
+          "line": 76,
+          "rule": "LOD003",
+          "quote": "`overlay`",
+          "reason": "Не объяснено, что означает `overlay` в конфигурации и как он связан с уровнями знаний 0–3.",
+          "edit": "Добавить краткое пояснение: `overlay` — дополнительные сведения о знаниях концептов читателя, задаваемые по уровням 0–3.",
+          "withdrawn_reason": "blocker=0.3, not_covered=0.43",
+          "stage1_probs": {
+            "MIS001": 0.08,
+            "LOD002": 0.1,
+            "LOD003": 0.83,
+            "stumble": 0.55
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.3,
+            "not_already_covered": 0.43,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s46",
+          "line": 78,
+          "rule": "LOD003",
+          "quote": "`load_ceiling` и `informativeness_floor`",
+          "reason": "Понятно, что это пороги, но из предложения неясно, что именно ограничивает каждый из них. Без этого ревьюеру трудно понять их роль в анализе.",
+          "edit": "Кратко пояснить назначение каждого порога, например: «`load_ceiling` задаёт допустимый потолок когнитивной нагрузки, а `informativeness_floor` — минимальный уровень информативности» — если это соответствует их смыслу.",
+          "withdrawn_reason": "blocker=0.51",
+          "stage1_probs": {
+            "MIS001": 0.11,
+            "LOD002": 0.06,
+            "LOD003": 0.79,
+            "stumble": 0.28
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.51,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s51",
+          "line": 102,
+          "rule": "LOD003",
+          "quote": "front matter",
+          "reason": "Термин `front matter` не объяснён; читателю может быть непонятно, какие именно блоки удаляются.",
+          "edit": "Уточнить: «front matter (метаданные в начале Markdown-файла, например между строками `---`)».",
+          "withdrawn_reason": "blocker=0.16",
+          "stage1_probs": {
+            "MIS001": 0.74,
+            "LOD002": 0.0,
+            "LOD003": 0.74,
+            "stumble": 0.15
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.77,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s55",
+          "line": 104,
+          "rule": "LOD003",
+          "quote": "по решению D18",
+          "reason": "D18 не объяснён: читатель не знает, что это за решение и где его правило описано.",
+          "edit": "Заменить на краткое пояснение, например: «по правилу D18, которое сохраняет встроенный код в читаемом тексте» (если это точно соответствует правилу).",
+          "withdrawn_reason": "blocker=0.29",
+          "stage1_probs": {
+            "MIS001": 0.86,
+            "LOD002": 0.02,
+            "LOD003": 0.62,
+            "stumble": 0.19
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.29,
+            "not_already_covered": 0.84,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s58",
+          "line": 108,
+          "rule": "LOD003",
+          "quote": "Unicode code points",
+          "reason": "Не объяснено, что позиции считаются по индексам символов Python `str`, а не по байтам или графемам; это важно для понимания привязки диагностик.",
+          "edit": "Позиции в диагностиках — индексы Unicode code points (символов Python `str`, не байтов) в исходном тексте; BOM удаляется.",
+          "withdrawn_reason": "blocker=0.13, not_covered=0.25",
+          "stage1_probs": {
+            "MIS001": 0.7,
+            "LOD002": 0.01,
+            "LOD003": 0.82,
+            "stumble": 0.16
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.13,
+            "not_already_covered": 0.25,
+            "not_resolved_immediately": 0.86
+          }
+        },
+        {
+          "sentence_id": "s63",
+          "line": 116,
+          "rule": "LOD003",
+          "quote": "`Extraction`",
+          "reason": "Тип `Extraction` впервые упоминается без пояснения. Из контекста понятно, что extractor извлекает сигналы, но не что именно представляет собой этот объект.",
+          "edit": "Добавить краткое пояснение: «extractor преобразует предложение в `Extraction` — объект с извлечёнными сигналами, например концептами и предпосылками».",
+          "withdrawn_reason": "blocker=0.19",
+          "stage1_probs": {
+            "MIS001": 0.58,
+            "LOD002": 0.0,
+            "LOD003": 0.74,
+            "stumble": 0.25
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.19,
+            "not_already_covered": 0.78,
+            "not_resolved_immediately": 0.9
+          }
+        },
+        {
+          "sentence_id": "s66",
+          "line": 119,
+          "rule": "LOD003",
+          "quote": "Публичный Python API",
+          "reason": "Не объяснено, что здесь означает «публичный Python API» — какие именно точки входа пакета имеются в виду.",
+          "edit": "Уточните, какие именно публичные точки входа экспортируются, или кратко поясните, что имеется в виду под «публичным Python API».",
+          "withdrawn_reason": "blocker=0.13, not_covered=0.24",
+          "stage1_probs": {
+            "MIS001": 0.14,
+            "LOD002": 0.0,
+            "LOD003": 0.56,
+            "stumble": 0.27
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.13,
+            "not_already_covered": 0.24,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s67",
+          "line": 129,
+          "rule": "LOD003",
+          "quote": "трассу по предложениям и персонам",
+          "reason": "«Трасса» здесь — новый технический термин: из фразы неясно, что именно она содержит и как соотносится с обработкой предложений и персон.",
+          "edit": "Например: «`analyze_text` возвращает трассу — пошаговую запись обработки предложений и решений для персон»",
+          "withdrawn_reason": "blocker=0.42, not_covered=0.12",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.0,
+            "LOD003": 0.45,
+            "stumble": 0.2
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.42,
+            "not_already_covered": 0.12
+          }
+        },
+        {
+          "sentence_id": "s77",
+          "line": 139,
+          "rule": "LOD003",
+          "quote": "ещё не интегрированных элементов",
+          "reason": "«Интегрированные» здесь — незнакомое читателю понятие из когнитивной психологии; без пояснения неясно, чем такие элементы отличаются от просто новых.",
+          "edit": "Заменить на «новых элементов или элементов, которые читатель ещё не усвоил и не может применять автоматически».",
+          "withdrawn_reason": "blocker=0.18",
+          "stage1_probs": {
+            "MIS001": 0.3,
+            "LOD002": 0.27,
+            "LOD003": 0.77,
+            "stumble": 0.4
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.18,
+            "not_already_covered": 0.69,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s78",
+          "line": 140,
+          "rule": "LOD003",
+          "quote": "LOD002",
+          "reason": "Идентификатор правила приведён без объяснения. Читатель не знает, какую проблему это правило проверяет.",
+          "edit": "Добавьте к строке с идентификатором `LOD002` его имя и краткое описание задуманной проверки.",
+          "withdrawn_reason": "blocker=0.03",
+          "stage1_probs": {
+            "MIS001": 0.8,
+            "LOD002": 0.01,
+            "LOD003": 0.95,
+            "stumble": 0.31
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.03,
+            "not_already_covered": 0.99,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s82",
+          "line": 141,
+          "rule": "LOD003",
+          "quote": "undefined-term",
+          "reason": "Термин «undefined-term» появляется без объяснения; читатель не может понять, что он обозначает.",
+          "edit": "Кратко объясните, что означает «undefined-term», при первом упоминании.",
+          "withdrawn_reason": "blocker=0.02, not_covered=0.37",
+          "stage1_probs": {
+            "MIS001": 0.63,
+            "LOD002": 0.04,
+            "LOD003": 0.86,
+            "stumble": 0.68
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.02,
+            "not_already_covered": 0.37,
+            "not_resolved_immediately": 0.91
+          }
+        },
+        {
+          "sentence_id": "s85",
+          "line": 142,
+          "rule": "LOD003",
+          "quote": "cold-reference",
+          "reason": "Термин «cold-reference» не объяснён; из предыдущего упоминания «холодных» знаний нельзя понять, что именно он означает.",
+          "edit": "Кратко пояснить термин при первом употреблении, например: «cold-reference — ссылка на концепт, который ранее был освоен, но со временем стал менее доступен» (если это соответствует смыслу).",
+          "withdrawn_reason": "blocker=0.29",
+          "stage1_probs": {
+            "MIS001": 0.64,
+            "LOD002": 0.01,
+            "LOD003": 0.87,
+            "stumble": null
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.29,
+            "not_already_covered": 0.72,
+            "not_resolved_immediately": 0.9
+          }
+        },
+        {
+          "sentence_id": "s88",
+          "line": 143,
+          "rule": "LOD003",
+          "quote": "redundant",
+          "reason": "Название правила дано по-английски и без пояснения; русскоязычному читателю неясно, какую проблему оно обозначает.",
+          "edit": "Добавить перевод или краткое пояснение, например: «redundant — избыточное повторение».",
+          "withdrawn_reason": "blocker=0.05, not_covered=0.49",
+          "stage1_probs": {
+            "MIS001": 0.91,
+            "LOD002": 0.05,
+            "LOD003": 0.09,
+            "stumble": 0.24
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.05,
+            "not_already_covered": 0.49,
+            "not_resolved_immediately": 0.86
+          }
+        },
+        {
+          "sentence_id": "s96",
+          "line": 146,
+          "rule": "LOD003",
+          "quote": "QUD001",
+          "reason": "Незнакомый идентификатор правила приведён без названия или пояснения, поэтому читатель не может понять, что оно проверяет.",
+          "edit": "Добавьте рядом название правила и краткое описание его проверки.",
+          "withdrawn_reason": "blocker=0.01, not_covered=0.11",
+          "stage1_probs": {
+            "MIS001": 0.93,
+            "LOD002": 0.07,
+            "LOD003": 0.48,
+            "stumble": 0.09
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.01,
+            "not_already_covered": 0.11,
+            "not_resolved_immediately": 0.93
+          }
+        },
+        {
+          "sentence_id": "s99",
+          "line": 147,
+          "rule": "LOD003",
+          "quote": "QUD002",
+          "reason": "Код QUD002 появляется как новый идентификатор правила, но его значение здесь не объяснено; для ревьюера это затрудняет понимание следующего правила.",
+          "edit": "Добавить к QUD002 название правила и краткое описание задуманной проверки.",
+          "withdrawn_reason": "blocker=0.02, not_covered=0.47, cataphora=0.01",
+          "stage1_probs": {
+            "MIS001": 0.95,
+            "LOD002": 0.03,
+            "LOD003": 0.29,
+            "stumble": 0.19
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.02,
+            "not_already_covered": 0.47,
+            "not_resolved_immediately": 0.01
+          }
+        },
+        {
+          "sentence_id": "s100",
+          "line": 147,
+          "rule": "LOD003",
+          "quote": "unanswered-question",
+          "reason": "Английское название правила не объяснено; читателю неясно, какую проблему оно обозначает.",
+          "edit": "Добавить краткое русское пояснение, например: «вопрос читателя остаётся без ответа».",
+          "withdrawn_reason": "blocker=0.12, not_covered=0.33, cataphora=0.01",
+          "stage1_probs": {
+            "MIS001": 0.96,
+            "LOD002": 0.17,
+            "LOD003": 0.65,
+            "stumble": null
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.12,
+            "not_already_covered": 0.33,
+            "not_resolved_immediately": 0.01
+          }
+        },
+        {
+          "sentence_id": "s102",
+          "line": 148,
+          "rule": "LOD003",
+          "quote": "QUD003",
+          "reason": "Незнакомый идентификатор правила приведён без названия или пояснения, поэтому читатель не может понять, что оно проверяет.",
+          "edit": "Добавьте к `QUD003` название правила и краткое описание его проверки.",
+          "withdrawn_reason": "blocker=0.0, not_covered=0.41",
+          "stage1_probs": {
+            "MIS001": 0.94,
+            "LOD002": 0.01,
+            "LOD003": 0.35,
+            "stumble": null
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.0,
+            "not_already_covered": 0.41,
+            "not_resolved_immediately": 0.59
+          }
+        },
+        {
+          "sentence_id": "s103",
+          "line": 148,
+          "rule": "LOD003",
+          "quote": "open-question-overload",
+          "reason": "Термин `open-question-overload` не объяснён в предыдущем тексте, поэтому непонятно, какую проблему он обозначает.",
+          "edit": "Добавить краткое пояснение по-русски, например: «перегрузка нерешёнными вопросами читателя».",
+          "withdrawn_reason": "blocker=0.49, cataphora=0.54",
+          "stage1_probs": {
+            "MIS001": 0.93,
+            "LOD002": null,
+            "LOD003": 0.67,
+            "stumble": 0.93
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.49,
+            "not_already_covered": 0.83,
+            "not_resolved_immediately": 0.54
+          }
+        },
+        {
+          "sentence_id": "s106",
+          "line": 149,
+          "rule": "LOD003",
+          "quote": "dangling-reference",
+          "reason": "Термин не объяснён: по названию REF001 можно догадаться, что речь о ссылке, но неясно, что именно считается «висячей» ссылкой.",
+          "edit": "Добавьте краткое описание проверки, например: «ссылка на понятие или фрагмент, который читатель не может однозначно определить».",
+          "withdrawn_reason": "blocker=0.39",
+          "stage1_probs": {
+            "MIS001": 0.9,
+            "LOD002": 0.99,
+            "LOD003": 0.93,
+            "stumble": 0.99
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.39,
+            "not_already_covered": 0.76,
+            "not_resolved_immediately": 0.56
+          }
+        },
+        {
+          "sentence_id": "s111",
+          "line": 153,
+          "rule": "LOD003",
+          "quote": "severity",
+          "reason": "Термин «severity» появляется без объяснения; читатель может не знать, что именно он обозначает в диагностике.",
+          "edit": "У диагностик основной персоны ожидается уровень серьёзности (`severity`), а для вторичных персон — `info`.",
+          "withdrawn_reason": "blocker=0.17, not_covered=0.09",
+          "stage1_probs": {
+            "MIS001": 0.85,
+            "LOD002": 0.18,
+            "LOD003": 0.81,
+            "stumble": 0.79
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.17,
+            "not_already_covered": 0.09,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s112",
+          "line": 153,
+          "rule": "LOD003",
+          "quote": "решение D17",
+          "reason": "Обозначение D17 не объяснено: из контекста нельзя понять, какое именно поведение проекта оно обозначает.",
+          "edit": "Кратко опишите поведение, предусмотренное решением D17, или добавьте ссылку на его описание.",
+          "withdrawn_reason": "blocker=0.29, not_covered=0.22",
+          "stage1_probs": {
+            "MIS001": 0.76,
+            "LOD002": 0.24,
+            "LOD003": 0.86,
+            "stumble": 0.08
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.29,
+            "not_already_covered": 0.22
+          }
+        },
+        {
+          "sentence_id": "s117",
+          "line": 159,
+          "rule": "LOD003",
+          "quote": "golden-тестах QA",
+          "reason": "Не объяснено, что такое golden-тесты QA и чем они отличаются от обычных тестов; читателю трудно понять, какую роль в них играют концепты и персоны.",
+          "edit": "Кратко пояснить, что golden-тесты QA — это тесты на заранее подготовленных примерах с ожидаемыми результатами.",
+          "withdrawn_reason": "blocker=0.34",
+          "stage1_probs": {
+            "MIS001": 0.93,
+            "LOD002": 0.0,
+            "LOD003": 0.81,
+            "stumble": 0.17
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.34,
+            "not_already_covered": 0.92,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s119",
+          "line": 161,
+          "rule": "LOD003",
+          "quote": "с нормализованными пробелами",
+          "reason": "Не объяснено, что именно означает нормализация пробелов; от этого зависит, какие предложения будут сопоставлены с записями.",
+          "edit": "Уточнить, например: «Сопоставление выполняется по тексту после удаления пробелов в начале и конце и замены последовательностей пробелов одним пробелом; повторяющиеся одинаковые предложения используют записи по порядку» — если именно так устроено сопоставление.",
+          "withdrawn_reason": "blocker=0.45",
+          "stage1_probs": {
+            "MIS001": 0.73,
+            "LOD002": 0.0,
+            "LOD003": 0.72,
+            "stumble": 0.21
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.45,
+            "not_already_covered": 0.68,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s145",
+          "line": 200,
+          "rule": "LOD003",
+          "quote": "spans",
+          "reason": "Термин «spans» здесь не объяснён; непонятно, какие именно позиции или диапазоны он обозначает.",
+          "edit": "Заменить «spans» на «диапазоны позиций» или кратко пояснить этот термин.",
+          "withdrawn_reason": "blocker=0.33, not_covered=0.29",
+          "stage1_probs": {
+            "MIS001": 0.81,
+            "LOD002": 0.01,
+            "LOD003": 0.75,
+            "stumble": 0.18
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.33,
+            "not_already_covered": 0.29
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "brainlint-reviewer-en-terra",
+    "sentences": 121,
+    "marks": 2,
+    "usd": 0.05145245,
+    "calls": 226,
+    "stage1_calls": 121,
+    "stage2_calls": 83,
+    "stage3_calls": 22,
+    "latency_s": 171.589,
+    "gated": {
+      "warnings": 2,
+      "exact": 0,
+      "overlaps": 0,
+      "exact_marks": [],
+      "overlap_marks": [],
+      "findings": [
+        {
+          "sentence_id": "s18",
+          "line": 23,
+          "rule": "LOD003",
+          "quote": "rule signals",
+          "reason": "“Rule signals” is a technical term that has not been explained, so I can’t tell what the replay backend records or uses.",
+          "edit": "Briefly explain what a rule signal is, for example: “a rule signal (a recorded result indicating whether a rule would flag a sentence).”",
+          "stage1_probs": {
+            "MIS001": 0.72,
+            "LOD002": 0.0,
+            "LOD003": 0.76,
+            "stumble": 0.5
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.76,
+            "not_already_covered": 0.97,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s42",
+          "line": 72,
+          "rule": "LOD003",
+          "quote": "Masking",
+          "reason": "“Masking” is an unexplained technical term here; the reader cannot tell what is being masked or why.",
+          "edit": "Replace “Masking” with a brief explanation of what the language modules mask and for what purpose.",
+          "stage1_probs": {
+            "MIS001": 0.93,
+            "LOD002": 0.0,
+            "LOD003": 0.69,
+            "stumble": 0.31
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.75,
+            "not_already_covered": 0.98,
+            "not_resolved_immediately": 0.98
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 22,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        2
+      ],
+      "overlap_marks": [
+        2
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s2",
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "current replay-based implementation",
+          "reason": "“Replay-based implementation” is an unfamiliar technical term here, and the sentence does not explain what is being replayed or how replay is used.",
+          "edit": "Briefly explain what the implementation replays, or link to a nearby explanation of replay.",
+          "withdrawn_reason": "blocker=0.44",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.0,
+            "LOD003": 0.69,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.44,
+            "not_already_covered": 0.87
+          }
+        },
+        {
+          "sentence_id": "s7",
+          "line": 11,
+          "rule": "LOD003",
+          "quote": "rhetorical roles",
+          "reason": "«Rhetorical roles» — то есть функции предложений в рассуждении — здесь вводится без объяснения; читателю без подготовки в анализе текста может быть непонятно, что именно извлекается.",
+          "edit": "Добавьте короткое пояснение, например: «роли предложений в рассуждении (например, утверждение или объяснение)».",
+          "withdrawn_reason": "blocker=0.5",
+          "stage1_probs": {
+            "MIS001": 0.21,
+            "LOD002": 0.0,
+            "LOD003": 0.61,
+            "stumble": 0.06
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.5,
+            "not_already_covered": 0.55,
+            "not_resolved_immediately": 0.89
+          }
+        },
+        {
+          "sentence_id": "s13",
+          "line": 19,
+          "rule": "LOD003",
+          "quote": "replay path",
+          "reason": "«Replay path» обозначает техническую часть реализации, но здесь не объясняется, что именно она делает.",
+          "edit": "Заменить «replay path» на «путь повторного воспроизведения записанных анализов» или кратко пояснить термин в скобках.",
+          "withdrawn_reason": "blocker=0.34",
+          "stage1_probs": {
+            "MIS001": 0.08,
+            "LOD002": 0.02,
+            "LOD003": 0.53,
+            "stumble": 0.22
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.34,
+            "not_already_covered": 0.72,
+            "not_resolved_immediately": 0.92
+          }
+        },
+        {
+          "sentence_id": "s15",
+          "line": 21,
+          "rule": "LOD003",
+          "quote": "appear in the registry",
+          "reason": "“Registry” is not explained here, so this reader may not know where it is or what it records.",
+          "edit": "Replace “appear in the registry” with a brief explanation of what the registry is and where it can be found.",
+          "withdrawn_reason": "blocker=0.54",
+          "stage1_probs": {
+            "MIS001": 0.27,
+            "LOD002": 0.01,
+            "LOD003": 0.8,
+            "stumble": 0.39
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.54,
+            "not_already_covered": 0.92,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s28",
+          "line": 50,
+          "rule": "MIS001",
+          "quote": "replay never calls a model",
+          "reason": "This corrects the misconception that the replay-based run or its tests make model calls.",
+          "edit": "No edit needed.",
+          "withdrawn_reason": "blocker=0.07, not_covered=0.01",
+          "stage1_probs": {
+            "MIS001": 0.52,
+            "LOD002": 0.0,
+            "LOD003": 0.33,
+            "stumble": 0.05
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.07,
+            "not_already_covered": 0.01
+          }
+        },
+        {
+          "sentence_id": "s50",
+          "line": 75,
+          "rule": "LOD003",
+          "quote": "Spans",
+          "reason": "The review focus names “spans” without explaining what they refer to; this reader may not know whether these are text ranges, sentence boundaries, or something else.",
+          "edit": "Replace “Spans” with “Source-text spans (ranges)” or define the term in the surrounding text.",
+          "withdrawn_reason": "blocker=0.18",
+          "stage1_probs": {
+            "MIS001": 0.51,
+            "LOD002": 0.0,
+            "LOD003": 0.38,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.18,
+            "not_already_covered": 0.89
+          }
+        },
+        {
+          "sentence_id": "s51",
+          "line": 79,
+          "rule": "LOD003",
+          "quote": "same-length `lint_text`",
+          "reason": "`lint_text` is introduced as a technical field without explaining what it contains beyond saying that regions are blanked. The reader may not understand how it differs from the original text or why the same length matters.",
+          "edit": "Add a brief explanation of `lint_text`’s purpose, such as: “`lint_text` is a masked copy used for analysis; blanking non-prose regions without changing its length preserves offsets into the original text.”",
+          "withdrawn_reason": "blocker=0.27, not_covered=0.37, cataphora=0.02",
+          "stage1_probs": {
+            "MIS001": 0.47,
+            "LOD002": 0.0,
+            "LOD003": 0.52,
+            "stumble": 0.15
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.27,
+            "not_already_covered": 0.37,
+            "not_resolved_immediately": 0.02
+          }
+        },
+        {
+          "sentence_id": "s53",
+          "line": 81,
+          "rule": "LOD003",
+          "quote": "structural markers",
+          "reason": "The sentence does not explain what “structural markers” are, so I can’t tell which text is masked under that category.",
+          "edit": "Replace “structural markers” with a brief description or examples, such as “Markdown heading and list markers.”",
+          "withdrawn_reason": "blocker=0.42",
+          "stage1_probs": {
+            "MIS001": 0.35,
+            "LOD002": 0.0,
+            "LOD003": 0.6,
+            "stumble": 0.25
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.42,
+            "not_already_covered": 0.88,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s57",
+          "line": 83,
+          "rule": "LOD003",
+          "quote": "Unicode code points",
+          "reason": "«Unicode code points» — а также нерасшифрованное «BOM» — могут быть незнакомы читателю; без пояснения ему трудно понять, как именно считаются смещения.",
+          "edit": "Добавьте краткое пояснение, например: «Смещения считаются в Unicode-кодовых точках (отдельных символах текста) исходного декодированного текста после удаления BOM (метки порядка байтов)».",
+          "withdrawn_reason": "blocker=0.21",
+          "stage1_probs": {
+            "MIS001": 0.93,
+            "LOD002": 0.0,
+            "LOD003": 0.64,
+            "stumble": 0.22
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.21,
+            "not_already_covered": 0.79,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s61",
+          "line": 89,
+          "rule": "LOD003",
+          "quote": "sentence-keyed extractions and signals",
+          "reason": "“Sentence-keyed” is an unfamiliar technical term here, and the sentence does not explain how the recordings are keyed to sentences.",
+          "edit": "Replay fixtures contain extractions and signals, each associated with a sentence by its key.",
+          "withdrawn_reason": "blocker=0.21",
+          "stage1_probs": {
+            "MIS001": 0.42,
+            "LOD002": 0.0,
+            "LOD003": 0.65,
+            "stumble": 0.41
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.21,
+            "not_already_covered": 0.74,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s68",
+          "line": 95,
+          "rule": "LOD003",
+          "quote": "concept overlay",
+          "reason": "“Concept overlay” is an unfamiliar term here, and the sentence lists it without explaining what it contains or how it affects a persona.",
+          "edit": "Add a brief definition after “concept overlay,” such as “(the persona-specific concepts treated as already known).”",
+          "withdrawn_reason": "blocker=0.34",
+          "stage1_probs": {
+            "MIS001": 0.87,
+            "LOD002": 0.0,
+            "LOD003": 0.85,
+            "stumble": 0.42
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.34,
+            "not_already_covered": 0.96,
+            "not_resolved_immediately": 0.59
+          }
+        },
+        {
+          "sentence_id": "s69",
+          "line": 95,
+          "rule": "LOD003",
+          "quote": "Overlay levels range from `0` (unknown) to `3` (automated chunk).",
+          "reason": "«Уровни overlay» — незнакомое техническое понятие: предложение показывает крайние значения, но не объясняет, что именно эти уровни обозначают.",
+          "edit": "Добавьте краткое пояснение, что такое overlay и что означают уровни между 0 и 3.",
+          "withdrawn_reason": "blocker=0.24",
+          "stage1_probs": {
+            "MIS001": 0.31,
+            "LOD002": 0.0,
+            "LOD003": 0.74,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.24,
+            "not_already_covered": 0.88,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s77",
+          "line": 101,
+          "rule": "LOD003",
+          "quote": "`LOD001`",
+          "reason": "Хотя ранее сказано, что идентификаторы правил зарезервированы, значение `LOD001` здесь не объяснено. Читатель не может понять, какое именно опасение по поводу нагрузки обозначает этот идентификатор.",
+          "edit": "Добавить краткое пояснение к идентификатору, например: «`LOD001` — [краткое описание опасения]».",
+          "withdrawn_reason": "blocker=0.16, not_covered=0.47",
+          "stage1_probs": {
+            "MIS001": 0.87,
+            "LOD002": 0.02,
+            "LOD003": 0.15,
+            "stumble": 0.88
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.47,
+            "not_resolved_immediately": 0.92
+          }
+        },
+        {
+          "sentence_id": "s80",
+          "line": 102,
+          "rule": "LOD003",
+          "quote": "Cold references",
+          "reason": "“Cold references” is an unexplained term for a memory-rule concern; I can’t tell what makes a reference cold.",
+          "edit": "Add a brief explanation, such as “references to concepts the reader has not encountered recently.”",
+          "withdrawn_reason": "blocker=0.25",
+          "stage1_probs": {
+            "MIS001": 0.67,
+            "LOD002": 0.0,
+            "LOD003": 0.76,
+            "stumble": 0.53
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.25,
+            "not_already_covered": 0.92,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s93",
+          "line": 108,
+          "rule": "LOD003",
+          "quote": "`metrics.personas`",
+          "reason": "`metrics.personas` is presented as a JSON field, but its meaning is not explained. The reader cannot tell what the metrics contain or how persona IDs are represented there.",
+          "edit": "Add a brief explanation of `metrics.personas`, such as: “`metrics.personas` lists the persona IDs affected by each finding.”",
+          "withdrawn_reason": "blocker=0.14, not_covered=0.08",
+          "stage1_probs": {
+            "MIS001": 0.6,
+            "LOD002": 0.0,
+            "LOD003": 0.49,
+            "stumble": 0.17
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.14,
+            "not_already_covered": 0.08,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s95",
+          "line": 110,
+          "rule": "LOD003",
+          "quote": "`4/2! LOD003`",
+          "reason": "The compact `4/2!` notation is not explained: the reader cannot tell which number is the measured load, which is the ceiling, or what `!` signifies.",
+          "edit": "Write, for example: `4/2! LOD003` means a load of four concepts against a ceiling of two; `!` marks the exceeded ceiling, and `LOD003` is the raised rule. `*` marks the primary persona.",
+          "withdrawn_reason": "blocker=0.15, not_covered=0.08",
+          "stage1_probs": {
+            "MIS001": 0.66,
+            "LOD002": 0.01,
+            "LOD003": 0.76,
+            "stumble": 0.46
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.15,
+            "not_already_covered": 0.08,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s101",
+          "line": 121,
+          "rule": "MIS001",
+          "quote": "they should not be mistaken for proof that all reserved rules are implemented",
+          "reason": "The wording treats implementation as a fact readers might infer from the cases, but the active misconception is that the model decides whether a sentence is hard for a reader. It does not explicitly correct that belief.",
+          "edit": "These cases are reference material for the intended findings; they do not show that the model decides whether a sentence is hard for a reader, or that all reserved rules are implemented.",
+          "withdrawn_reason": "not_covered=0.33",
+          "stage1_probs": {
+            "MIS001": 0.96,
+            "LOD002": 0.0,
+            "LOD003": 0.2,
+            "stumble": 0.09
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.85,
+            "not_already_covered": 0.33,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s119",
+          "line": 138,
+          "rule": "MIS001",
+          "quote": "calibration against QA cases and real-reader annotations",
+          "reason": "This suggests that real-reader judgments help calibrate difficulty, which conflicts with the belief that the model decides whether a sentence is hard. The sentence does not explicitly correct that belief.",
+          "edit": "The concept calls for calibration against QA cases and real-reader annotations, which—not the model alone—determine whether a sentence is hard, rather than treating initial numbers as established science.",
+          "withdrawn_reason": "blocker=0.19, not_covered=0.02",
+          "stage1_probs": {
+            "MIS001": 0.54,
+            "LOD002": 0.0,
+            "LOD003": 0.69,
+            "stumble": 0.1
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.19,
+            "not_already_covered": 0.02,
+            "not_resolved_immediately": 0.9
+          }
+        },
+        {
+          "sentence_id": "s120",
+          "line": 139,
+          "rule": "MIS001",
+          "quote": "Check decisions against their status and supersession.",
+          "reason": "This instruction implies the reviewer can determine status and supersession from the decisions themselves, but the reader believes the model decides whether a sentence is hard for a reader. The sentence does not clarify what “decisions” refers to or correct that misconception.",
+          "edit": "Check documented design decisions against their implementation status and any later decisions that supersede them; the model does not itself decide whether a sentence is hard for a reader.",
+          "withdrawn_reason": "blocker=0.14, not_covered=0.09",
+          "stage1_probs": {
+            "MIS001": 0.59,
+            "LOD002": 0.0,
+            "LOD003": 0.36,
+            "stumble": 0.02
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.14,
+            "not_already_covered": 0.09,
+            "not_resolved_immediately": 0.64
+          }
+        },
+        {
+          "sentence_id": "s121",
+          "line": 139,
+          "rule": "MIS001",
+          "quote": "the expert-boredom window was changed from three to five sentences",
+          "reason": "Это противоречит активному представлению, что именно модель решает, трудна ли фраза для читателя: здесь изменение окна описано как решение, заданное в журнале концепции, без пояснения, кто или что устанавливает это окно.",
+          "edit": "Уточните, что окно — это настраиваемый порог системы, а не оценка модели; например: «…окно экспертной скуки — настроенный порог в пять предложений — было увеличено с трёх до пяти».",
+          "withdrawn_reason": "blocker=0.17, not_covered=0.13",
+          "stage1_probs": {
+            "MIS001": 0.79,
+            "LOD002": 0.0,
+            "LOD003": 0.68,
+            "stumble": 0.19
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.17,
+            "not_already_covered": 0.13
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "tutorial-event-loop-en-terra",
+    "sentences": 26,
+    "marks": 1,
+    "usd": 0.0076521,
+    "calls": 58,
+    "stage1_calls": 26,
+    "stage2_calls": 22,
+    "stage3_calls": 10,
+    "latency_s": 50.729,
+    "gated": {
+      "warnings": 1,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        1
+      ],
+      "overlap_marks": [
+        1
+      ],
+      "findings": [
+        {
+          "sentence_id": "s9",
+          "line": 43,
+          "rule": "LOD003",
+          "quote": "awaitable operation",
+          "reason": "“Awaitable” is an unfamiliar technical term here, and the sentence does not explain what kinds of operations it refers to.",
+          "edit": "**`await`** waits for an awaitable operation (such as a coroutine or task) to finish.",
+          "stage1_probs": {
+            "MIS001": 0.1,
+            "LOD002": 0.03,
+            "LOD003": 0.85,
+            "stumble": 0.3
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.6,
+            "not_already_covered": 0.63,
+            "not_resolved_immediately": 0.99
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 10,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        1
+      ],
+      "overlap_marks": [
+        1
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s1",
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "event loop",
+          "reason": "«Event loop» est un terme technique nouveau pour ce lecteur, qui n’a jamais utilisé l’asynchrone en Python. La phrase donne des exemples de tâches en attente, mais n’explique pas ce que fait la boucle d’événements.",
+          "edit": "Ajoutez une brève explication, par exemple : « Une boucle d’événements est le mécanisme qui coordonne ces tâches et reprend leur exécution quand elles ne sont plus en attente. »",
+          "withdrawn_reason": "blocker=0.42, cataphora=0.0",
+          "stage1_probs": {
+            "MIS001": 0.15,
+            "LOD002": 0.0,
+            "LOD003": 0.8,
+            "stumble": 0.1
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.42,
+            "not_already_covered": 0.99,
+            "not_resolved_immediately": 0.0
+          }
+        },
+        {
+          "sentence_id": "s5",
+          "line": 38,
+          "rule": "LOD002",
+          "quote": "Both greetings take roughly **one second total**, not two.",
+          "reason": "The sentence gives a timing conclusion, but the text so far hasn’t explained what each greeting waits for or why those waits overlap.",
+          "edit": "Add the missing connection, for example: “Because each greeting waits asynchronously for one second, the event loop can run the other greeting during that wait, so both take roughly one second total, not two.”",
+          "withdrawn_reason": "blocker=0.25, cataphora=0.0",
+          "stage1_probs": {
+            "MIS001": 0.11,
+            "LOD002": 0.43,
+            "LOD003": 0.01,
+            "stumble": 0.05
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.25,
+            "not_already_covered": 0.74,
+            "not_resolved_immediately": 0.0
+          }
+        },
+        {
+          "sentence_id": "s6",
+          "line": 38,
+          "rule": "LOD003",
+          "quote": "`asyncio.sleep(1)`",
+          "reason": "`asyncio.sleep` is an unfamiliar Python API here; the reader may not know that it pauses the current task while letting the event loop run another task.",
+          "edit": "Add a brief explanation, such as: “`asyncio.sleep(1)` pauses the current task for one second without blocking the event loop.”",
+          "withdrawn_reason": "blocker=0.15, not_covered=0.02",
+          "stage1_probs": {
+            "MIS001": 0.73,
+            "LOD002": 0.06,
+            "LOD003": 0.71,
+            "stumble": 0.21
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.15,
+            "not_already_covered": 0.02
+          }
+        },
+        {
+          "sentence_id": "s7",
+          "line": 42,
+          "rule": "LOD003",
+          "quote": "*coroutine function*",
+          "reason": "“Coroutine function” is a new technical term, but the sentence only names it; it does not explain what it means.",
+          "edit": "Add a brief explanation, such as: “A coroutine function is a function that can pause while waiting and later resume.”",
+          "withdrawn_reason": "blocker=0.24",
+          "stage1_probs": {
+            "MIS001": 0.42,
+            "LOD002": 0.0,
+            "LOD003": 0.9,
+            "stumble": 0.15
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.24,
+            "not_already_covered": 0.98,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s8",
+          "line": 42,
+          "rule": "LOD003",
+          "quote": "coroutine object",
+          "reason": "«Coroutine object» — новый технический термин; из предыдущего объяснения ясно лишь, что `async def` определяет coroutine function.",
+          "edit": "Calling it creates a coroutine object—a value representing work that can run later; it doesn’t immediately run the function.",
+          "withdrawn_reason": "blocker=0.16, not_covered=0.26",
+          "stage1_probs": {
+            "MIS001": 0.14,
+            "LOD002": 0.0,
+            "LOD003": 0.68,
+            "stumble": 0.11
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.26,
+            "not_resolved_immediately": 0.76
+          }
+        },
+        {
+          "sentence_id": "s10",
+          "line": 43,
+          "rule": "MIS001",
+          "quote": "control can return to the event loop",
+          "reason": "This suggests that `await` does not block the thread, but does not explicitly correct the reader’s belief that it does.",
+          "edit": "Clarify: “If that operation needs to wait, the coroutine pauses without blocking the thread, and control can return to the event loop.”",
+          "withdrawn_reason": "not_covered=0.07",
+          "stage1_probs": {
+            "MIS001": 0.81,
+            "LOD002": 0.06,
+            "LOD003": 0.71,
+            "stumble": 0.16
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.91,
+            "not_already_covered": 0.07,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s12",
+          "line": 45,
+          "rule": "MIS001",
+          "quote": "runs multiple awaitables concurrently",
+          "reason": "“Concurrently” may reinforce the misconception that async code runs on several CPU cores at once; the sentence does not distinguish concurrency from parallel execution.",
+          "edit": "Add that the awaitables make progress through the event loop while they wait; this does not mean they run in parallel on multiple CPU cores.",
+          "withdrawn_reason": "blocker=0.49, not_covered=0.34",
+          "stage1_probs": {
+            "MIS001": 0.22,
+            "LOD002": 0.02,
+            "LOD003": 0.78,
+            "stumble": 0.16
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.49,
+            "not_already_covered": 0.34,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s22",
+          "line": 62,
+          "rule": "MIS001",
+          "quote": "ordinary blocking code stops other tasks from progressing",
+          "reason": "This conflicts with the belief that `time.sleep` inside a coroutine pauses only that coroutine. The sentence does not explicitly correct that belief.",
+          "edit": "Add: “For example, `time.sleep` blocks the shared thread, so it stops other tasks from progressing too.”",
+          "withdrawn_reason": "not_covered=0.09",
+          "stage1_probs": {
+            "MIS001": 0.56,
+            "LOD002": 0.01,
+            "LOD003": 0.65,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.94,
+            "not_already_covered": 0.09,
+            "not_resolved_immediately": 0.92
+          }
+        },
+        {
+          "sentence_id": "s24",
+          "line": 78,
+          "rule": "LOD003",
+          "quote": "worker thread",
+          "reason": "The reader has been introduced to the event loop’s single thread, but not to worker threads or how they let blocking code run without stopping the loop.",
+          "edit": "Add a brief explanation, such as: “A worker thread is a separate thread that can run the blocking call while the event loop continues running other tasks.”",
+          "withdrawn_reason": "blocker=0.49",
+          "stage1_probs": {
+            "LOD002": 0.01,
+            "LOD003": 0.72,
+            "stumble": 0.17
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.49,
+            "not_already_covered": 0.97,
+            "not_resolved_immediately": 0.99
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "tutorial-db-index-en-luna",
+    "sentences": 46,
+    "marks": 2,
+    "usd": 0.0123357,
+    "calls": 85,
+    "stage1_calls": 46,
+    "stage2_calls": 31,
+    "stage3_calls": 8,
+    "latency_s": 69.718,
+    "gated": {
+      "warnings": 0,
+      "exact": 0,
+      "overlaps": 0,
+      "exact_marks": [],
+      "overlap_marks": [],
+      "findings": []
+    },
+    "nogate": {
+      "warnings": 8,
+      "exact": 0,
+      "overlaps": 1,
+      "exact_marks": [],
+      "overlap_marks": [
+        2
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s11",
+          "line": 27,
+          "rule": "LOD003",
+          "quote": "model or migration",
+          "reason": "The reader may not know what a model or migration is in an ORM, so the sentence’s practical guidance about where to define the index may be unclear.",
+          "edit": "In an ORM, you might define the same thing in a model (the code representation of a table) or a migration (a change applied to the database).",
+          "withdrawn_reason": "blocker=0.38",
+          "stage1_probs": {
+            "MIS001": 0.17,
+            "LOD002": 0.01,
+            "LOD003": 0.82,
+            "stumble": 0.21
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.38,
+            "not_already_covered": 0.94,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s12",
+          "line": 27,
+          "rule": "LOD003",
+          "quote": "query planning",
+          "reason": "«Query planning» peut être inconnu de ce lecteur et n’est pas expliqué ici.",
+          "edit": "Précisez que le « query planning » consiste à choisir comment exécuter la requête.",
+          "withdrawn_reason": "blocker=0.25",
+          "stage1_probs": {
+            "MIS001": 0.59,
+            "LOD002": 0.21,
+            "LOD003": 0.83,
+            "stumble": 0.31
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.25,
+            "not_already_covered": 0.69,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s15",
+          "line": 32,
+          "rule": "LOD003",
+          "quote": "`JOIN` conditions",
+          "reason": "“JOIN” is a database term not yet explained for this reader.",
+          "edit": "Explain it briefly, for example: “conditions that match rows across tables (JOIN conditions).”",
+          "withdrawn_reason": "blocker=0.58",
+          "stage1_probs": {
+            "MIS001": 0.33,
+            "LOD002": 0.0,
+            "LOD003": 0.68,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.58,
+            "not_already_covered": 0.93,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s20",
+          "line": 41,
+          "rule": "MIS001",
+          "quote": "They make writes slower.",
+          "reason": "Это прямо противоречит активному заблуждению читателя, что добавление индекса может только ускорить базу данных. Предыдущая фраза уже обозначила, что у индексов есть издержки, но не исправила это заблуждение.",
+          "edit": "Добавьте явную поправку: «They use storage and can make writes slower: when rows are inserted, updated, or deleted, the database may also need to update the index.»",
+          "withdrawn_reason": "blocker=0.34, not_covered=0.25, cataphora=0.0",
+          "stage1_probs": {
+            "MIS001": 0.82,
+            "LOD002": 0.0,
+            "LOD003": 0.06,
+            "stumble": 0.01
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.34,
+            "not_already_covered": 0.25,
+            "not_resolved_immediately": 0.0
+          }
+        },
+        {
+          "sentence_id": "s29",
+          "line": 64,
+          "rule": "LOD003",
+          "quote": "A database constraint such as `UNIQUE`",
+          "reason": "“Constraint” is a new database concept here; the reader may not know that `UNIQUE` is a rule requiring values to be distinct.",
+          "edit": "Add a brief explanation, such as: “A database constraint is a rule the database enforces; a `UNIQUE` constraint requires values in a column to be distinct and commonly creates an index behind the scenes.”",
+          "withdrawn_reason": "blocker=0.21, not_covered=0.16",
+          "stage1_probs": {
+            "MIS001": 0.21,
+            "LOD002": 0.0,
+            "LOD003": 0.6,
+            "stumble": 0.19
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.21,
+            "not_already_covered": 0.16
+          }
+        },
+        {
+          "sentence_id": "s34",
+          "line": 76,
+          "rule": "LOD003",
+          "quote": "query plans",
+          "reason": "«Query plans» — un plan de requête — est un terme technique non expliqué ici. Le lecteur risque de ne pas savoir quoi consulter pour vérifier quel index la base utilise.",
+          "edit": "Remplacez «query plans» par «query plans (the database’s step-by-step explanation of how it runs a query)».",
+          "withdrawn_reason": "blocker=0.23, not_covered=0.27",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.06,
+            "LOD003": 0.57,
+            "stumble": 0.14
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.23,
+            "not_already_covered": 0.27
+          }
+        },
+        {
+          "sentence_id": "s40",
+          "line": 88,
+          "rule": "LOD003",
+          "quote": "joins poorly",
+          "reason": "“Joins” is used as a known database concept, but it hasn’t been explained; the earlier mention of `JOIN` conditions doesn’t explain what a join does.",
+          "edit": "Replace “joins poorly” with “combines rows from related tables inefficiently.”",
+          "withdrawn_reason": "blocker=0.23, not_covered=0.45",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.01,
+            "LOD003": 0.6,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.23,
+            "not_already_covered": 0.45
+          }
+        },
+        {
+          "sentence_id": "s41",
+          "line": 92,
+          "rule": "LOD003",
+          "quote": "`EXPLAIN` or `EXPLAIN ANALYZE`",
+          "reason": "The reader knows what a query plan is, but may not know what these commands do or how they relate to it.",
+          "edit": "Use the database’s query-plan tool to see how it plans or runs a query; it’s often called `EXPLAIN` or `EXPLAIN ANALYZE`.",
+          "withdrawn_reason": "blocker=0.16, not_covered=0.27, cataphora=0.01",
+          "stage1_probs": {
+            "MIS001": 0.08,
+            "LOD002": 0.01,
+            "LOD003": 0.56,
+            "stumble": 0.07
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.27,
+            "not_resolved_immediately": 0.01
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "tutorial-git-rebase-ru-astra",
+    "sentences": 14,
+    "marks": 1,
+    "usd": 0.0052382,
+    "calls": 35,
+    "stage1_calls": 14,
+    "stage2_calls": 14,
+    "stage3_calls": 7,
+    "latency_s": 37.431,
+    "gated": {
+      "warnings": 0,
+      "exact": 0,
+      "overlaps": 0,
+      "exact_marks": [],
+      "overlap_marks": [],
+      "findings": []
+    },
+    "nogate": {
+      "warnings": 7,
+      "exact": 0,
+      "overlaps": 1,
+      "exact_marks": [],
+      "overlap_marks": [
+        1
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s4",
+          "line": 3,
+          "rule": "LOD003",
+          "quote": "`D` и `E`",
+          "reason": "Буквы `D`, `E` и `C` появляются как обозначения коммитов, но предыдущие предложения не объясняют эту схему. Читатель не может понять, что именно он делал и что появилось в `main`.",
+          "edit": "Добавь короткое пояснение, например: «Пусть `D` и `E` — коммиты в твоей ветке, а `C` — новый коммит в `main`. Пока ты делал `D` и `E`, в `main` появился `C`:»",
+          "withdrawn_reason": "blocker=0.42, not_covered=0.46, cataphora=0.05",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.04,
+            "LOD003": 0.84,
+            "stumble": 0.1
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.42,
+            "not_already_covered": 0.46,
+            "not_resolved_immediately": 0.05
+          }
+        },
+        {
+          "sentence_id": "s5",
+          "line": 11,
+          "rule": "LOD003",
+          "quote": "merge-коммит",
+          "reason": "Читатель знает, что `git merge` соединяет две линии истории, но термин «merge-коммит» и роль такого коммита не объяснены.",
+          "edit": "Заменить на «коммит, который соединит две линии истории, с двумя родителями: `E` и `C`».",
+          "withdrawn_reason": "blocker=0.16, not_covered=0.03",
+          "stage1_probs": {
+            "MIS001": 0.05,
+            "LOD002": 0.01,
+            "LOD003": 0.75,
+            "stumble": 0.08
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.16,
+            "not_already_covered": 0.03,
+            "not_resolved_immediately": 0.65
+          }
+        },
+        {
+          "sentence_id": "s7",
+          "line": 21,
+          "rule": "MIS001",
+          "quote": "`D'` и `E'` — **новые коммиты**",
+          "reason": "Это прямо противоречит активному заблуждению читателя, что rebase не меняет хеши коммитов.",
+          "edit": "Добавить: «У них другие хеши, поэтому исходные `D` и `E` не перемещаются — создаются новые коммиты `D'` и `E'`.»",
+          "withdrawn_reason": "not_covered=0.0",
+          "stage1_probs": {
+            "MIS001": 0.04,
+            "LOD002": 0.01,
+            "LOD003": 0.72,
+            "stumble": 0.09
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.8,
+            "not_already_covered": 0.0,
+            "not_resolved_immediately": 0.96
+          }
+        },
+        {
+          "sentence_id": "s9",
+          "line": 21,
+          "rule": "LOD003",
+          "quote": "(*fast-forward*)",
+          "reason": "Технический термин *fast-forward* здесь не объяснён, поэтому читатель может не понять, как Git обновит ветку без merge-коммита.",
+          "edit": "Заменить на: «влить `feature` можно будет простым перемещением указателя `main` на `E'` — без merge-коммита (*fast-forward*)».",
+          "withdrawn_reason": "blocker=0.19",
+          "stage1_probs": {
+            "MIS001": 0.55,
+            "LOD002": 0.34,
+            "LOD003": 0.86,
+            "stumble": 0.47
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.19,
+            "not_already_covered": 0.77,
+            "not_resolved_immediately": 0.97
+          }
+        },
+        {
+          "sentence_id": "s10",
+          "line": 31,
+          "rule": "LOD003",
+          "quote": "Если возник конфликт",
+          "reason": "Не объяснено, что здесь означает «конфликт» при rebase; читатель, который раньше не делал rebase, может не понять, что именно остановит Git.",
+          "edit": "Если при применении изменений возникнет конфликт — несовместимые изменения, которые нужно разрешить вручную, — Git остановится на конкретном коммите.",
+          "withdrawn_reason": "cataphora=0.45",
+          "stage1_probs": {
+            "MIS001": 0.26,
+            "LOD002": 0.07,
+            "LOD003": 0.63,
+            "stumble": 0.22
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.91,
+            "not_already_covered": 0.97,
+            "not_resolved_immediately": 0.45
+          }
+        },
+        {
+          "sentence_id": "s11",
+          "line": 31,
+          "rule": "LOD003",
+          "quote": "`git add`",
+          "reason": "Читатель, который ещё не делал rebase, может не знать, что `git add` отмечает файл с разрешённым конфликтом как готовый к продолжению rebase.",
+          "edit": "Добавь пояснение: «Отметь исправленные файлы как разрешённые (`git add <файл>`) и выполни `git rebase --continue`.»",
+          "withdrawn_reason": "blocker=0.19, not_covered=0.02",
+          "stage1_probs": {
+            "MIS001": 0.05,
+            "LOD002": 0.03,
+            "LOD003": 0.95,
+            "stumble": 0.3
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.19,
+            "not_already_covered": 0.02,
+            "not_resolved_immediately": 0.55
+          }
+        },
+        {
+          "sentence_id": "s14",
+          "line": 33,
+          "rule": "MIS001",
+          "quote": "Если на её коммитах уже основана чужая работа, предпочти `merge`",
+          "reason": "Читатель считает, что `rebase` безопасен в ветке, которой уже пользуются коллеги. Рекомендация выбрать `merge` этого заблуждения прямо не исправляет.",
+          "edit": "Добавь пояснение: «В такой ветке не делай `rebase`: он перепишет общую историю, на которую опираются коллеги».",
+          "withdrawn_reason": "not_covered=0.03",
+          "stage1_probs": {
+            "MIS001": 0.11,
+            "LOD002": 0.02,
+            "LOD003": 0.43,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.94,
+            "not_already_covered": 0.03
+          }
+        }
+      ]
+    }
+  },
+  {
+    "doc_id": "tutorial-tls-handshake-ru-luna",
+    "sentences": 52,
+    "marks": 3,
+    "usd": 0.0171596,
+    "calls": 103,
+    "stage1_calls": 52,
+    "stage2_calls": 40,
+    "stage3_calls": 11,
+    "latency_s": 95.564,
+    "gated": {
+      "warnings": 6,
+      "exact": 1,
+      "overlaps": 1,
+      "exact_marks": [
+        1
+      ],
+      "overlap_marks": [
+        1
+      ],
+      "findings": [
+        {
+          "sentence_id": "s12",
+          "line": 27,
+          "rule": "LOD003",
+          "quote": "ключей",
+          "reason": "Не объяснено, что здесь означает «ключи» в TLS; читатель может принять их за ключ сертификата, которым, по его представлению, шифруется весь трафик.",
+          "edit": "Добавить краткое пояснение: «случайные данные для создания ключей — секретных значений, используемых для шифрования трафика»",
+          "stage1_probs": {
+            "MIS001": 0.08,
+            "LOD002": 0.48,
+            "LOD003": 0.88,
+            "stumble": 0.27
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.71,
+            "not_already_covered": 0.97,
+            "not_resolved_immediately": 0.95
+          }
+        },
+        {
+          "sentence_id": "s13",
+          "line": 28,
+          "rule": "LOD003",
+          "quote": "через расширение **SNI**",
+          "reason": "Не объяснено, что такое SNI и какую информацию оно передаёт.",
+          "edit": "имя сайта — обычно через расширение **SNI** (Server Name Indication, которое передаёт серверу имя сайта);",
+          "stage1_probs": {
+            "MIS001": 0.62,
+            "LOD002": 0.53,
+            "LOD003": 0.93,
+            "stumble": 0.69
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.74,
+            "not_already_covered": 1.0,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s14",
+          "line": 29,
+          "rule": "LOD003",
+          "quote": "общего секрета",
+          "reason": "Понятие «общий секрет» не объяснено; читателю без знаний криптографии может быть непонятно, что это за секрет и как он связан с ключами.",
+          "edit": "параметры для согласования общего секрета — значения, из которых обе стороны получат одинаковый секретный материал для ключей шифрования.",
+          "stage1_probs": {
+            "MIS001": 0.08,
+            "LOD002": 0.18,
+            "LOD003": 0.85,
+            "stumble": 0.47
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.82,
+            "not_already_covered": 0.95,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s23",
+          "line": 45,
+          "rule": "LOD003",
+          "quote": "цепочка подписей",
+          "reason": "Не объяснено, что такое «цепочка подписей» и как она связывает сертификат сайта с доверенным центром сертификации.",
+          "edit": "Добавьте пояснение: «цепочка подписей — это последовательность сертификатов, каждый из которых подписан следующим, пока цепочка не доходит до доверенного центра сертификации».",
+          "stage1_probs": {
+            "MIS001": 0.25,
+            "LOD002": 0.0,
+            "LOD003": 0.77,
+            "stumble": 0.1
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.68,
+            "not_already_covered": 0.98,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s24",
+          "line": 46,
+          "rule": "LOD003",
+          "quote": "не отозван ли сертификат",
+          "reason": "Не объяснено, что значит «отозван» применительно к сертификату: читатель может не понять, почему действующий по сроку сертификат всё же может быть недействителен.",
+          "edit": "Добавить короткое пояснение: «не отозван ли сертификат — то есть не аннулировал ли его центр сертификации досрочно; если браузер выполняет такую проверку».",
+          "stage1_probs": {
+            "MIS001": 0.13,
+            "LOD002": 0.01,
+            "LOD003": 0.83,
+            "stumble": 0.23
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.73,
+            "not_already_covered": 0.99,
+            "not_resolved_immediately": 1.0
+          }
+        },
+        {
+          "sentence_id": "s30",
+          "line": 56,
+          "rule": "LOD002",
+          "quote": "но не должен суметь вычислить рабочие ключи",
+          "reason": "Из предыдущих предложений понятно, что ключи выводятся из общего секрета, но не объяснено, почему наблюдатель, видящий рукопожатие, не может восстановить этот секрет и вычислить ключи.",
+          "edit": "Добавьте короткое пояснение: например, что согласование общего секрета устроено так, что его нельзя практически восстановить по переданным сообщениям.",
+          "stage1_probs": {
+            "MIS001": 0.1,
+            "LOD002": 0.02,
+            "LOD003": 0.78,
+            "stumble": 0.2
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.67,
+            "not_already_covered": 0.71
+          }
+        }
+      ]
+    },
+    "nogate": {
+      "warnings": 11,
+      "exact": 1,
+      "overlaps": 2,
+      "exact_marks": [
+        1
+      ],
+      "overlap_marks": [
+        1,
+        2
+      ],
+      "withdrawn": [
+        {
+          "sentence_id": "s8",
+          "line": 23,
+          "rule": "LOD003",
+          "quote": "**ClientHello**",
+          "reason": "Термин ClientHello не объяснён; читателю непонятно, что это за сообщение и зачем оно отправляется.",
+          "edit": "Добавить пояснение: «Браузер отправляет серверу сообщение **ClientHello** — в нём предлагает параметры TLS-соединения.»",
+          "withdrawn_reason": "blocker=0.5",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.0,
+            "LOD003": 0.81,
+            "stumble": 0.13
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.5,
+            "not_already_covered": 0.97,
+            "not_resolved_immediately": 0.98
+          }
+        },
+        {
+          "sentence_id": "s16",
+          "line": 35,
+          "rule": "LOD003",
+          "quote": "**ServerHello**",
+          "reason": "Термин ServerHello не объяснён: из контекста можно догадаться, что это ответное сообщение сервера, но не узнать, что именно оно подтверждает в рукопожатии.",
+          "edit": "Сервер отвечает сообщением **ServerHello** — ответом на ClientHello, в котором выбирает подходящую версию TLS и набор алгоритмов.",
+          "withdrawn_reason": "blocker=0.26, not_covered=0.08, cataphora=0.52",
+          "stage1_probs": {
+            "MIS001": 0.02,
+            "LOD002": 0.01,
+            "LOD003": 0.85,
+            "stumble": 0.14
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.26,
+            "not_already_covered": 0.08,
+            "not_resolved_immediately": 0.52
+          }
+        },
+        {
+          "sentence_id": "s18",
+          "line": 37,
+          "rule": "LOD003",
+          "quote": "открытый ключ сервера",
+          "reason": "Читатель не знаком с криптографией, поэтому не поймёт, что такое открытый ключ и зачем он указан в сертификате.",
+          "edit": "Добавьте короткое пояснение: «открытый ключ сервера — часть пары ключей, которую можно публиковать и которая помогает проверить сервер»",
+          "withdrawn_reason": "blocker=0.34",
+          "stage1_probs": {
+            "MIS001": 0.06,
+            "LOD002": 0.0,
+            "LOD003": 0.6,
+            "stumble": 0.15
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.34,
+            "not_already_covered": 0.69,
+            "not_resolved_immediately": 0.99
+          }
+        },
+        {
+          "sentence_id": "s28",
+          "line": 54,
+          "rule": "LOD003",
+          "quote": "механизм обмена ключами",
+          "reason": "Термин назван, но не объяснено, как браузер и сервер получают общий секрет; предыдущие предложения лишь упоминают параметры для его согласования.",
+          "edit": "Современный TLS обычно использует механизм обмена ключами: браузер и сервер обмениваются специальными данными и независимо вычисляют из них один и тот же общий секрет, не отправляя его напрямую по сети.",
+          "withdrawn_reason": "blocker=0.41, not_covered=0.47",
+          "stage1_probs": {
+            "MIS001": 0.01,
+            "LOD002": 0.01,
+            "LOD003": 0.83,
+            "stumble": 0.21
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.41,
+            "not_already_covered": 0.47,
+            "not_resolved_immediately": 0.8
+          }
+        },
+        {
+          "sentence_id": "s39",
+          "line": 79,
+          "rule": "MIS001",
+          "quote": "Некоторые сведения о домене также могут быть видны",
+          "reason": "Это расходится с активным представлением читателя, что HTTPS скрывает от провайдера домен. Фраза допускает видимость сведений о домене, но не поясняет прямо, что имя сайта может быть видно уже в ClientHello через SNI.",
+          "edit": "Уточните: «Имя сайта обычно передаётся в ClientHello через SNI и может быть видно наблюдателю; возможность скрыть его зависит от используемых механизмов TLS и настроек клиента».",
+          "withdrawn_reason": "not_covered=0.0",
+          "stage1_probs": {
+            "MIS001": 0.75,
+            "LOD002": 0.0,
+            "LOD003": 0.75,
+            "stumble": 0.22
+          },
+          "stage3_probs": {
+            "genuine_blocker": 0.95,
+            "not_already_covered": 0.0
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,662 @@
+"""Iterative per-reader Decisions API + gpt-6-luna decision layer (D28).
+
+Replaces the deterministic code decider as Brainlint's default decision engine while
+retaining ``decider: code`` as a selectable fallback. Strictly prefix-blind during
+reading (Stages 1 & 2) with bounded cataphora lookahead (Stage 3).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from bisect import bisect_left
+from typing import TYPE_CHECKING, Any
+
+from brainlint.backends import BackendError, ExtractionContext
+from brainlint.canonical import match_key
+from brainlint.goals import MODEL as DECISIONS_MODEL
+from brainlint.goals import DecisionsBackend
+from brainlint.llm import ResponseCache, Usage, cache_dir, offline
+from brainlint.models import (
+    Decision,
+    Extraction,
+    Persona,
+    ReaderState,
+    Sentence,
+    Signal,
+)
+from brainlint.rules.decider import PRIORITY
+
+if TYPE_CHECKING:
+    from brainlint.config import Config
+
+DECISION_PROMPT_VERSION = "decide-v2"
+LANGUAGE_NAMES = {"en": "English", "ru": "Russian"}
+MAX_PREFIX_CHARS = 12000
+STAGE3_PREFIX_CHARS = 6000
+MISCONCEPTION_SCREEN_THRESHOLD = 0.45
+
+RULE_DESCRIPTIONS = {
+    "MIS001": (
+        "the sentence contradicts or clashes with an active reader misconception "
+        "without explicitly addressing or correcting it"
+    ),
+    "REF001": "a back-reference points to something never introduced for this reader",
+    "LOD003": (
+        "an unfamiliar technical term, symbol, or concept is used as known "
+        "without being defined or explained"
+    ),
+    "LOD002": (
+        "a conclusion, causal link, or instruction skips a prerequisite or connecting step "
+        "this reader cannot supply"
+    ),
+    "QUD001": (
+        "a detailed mechanism is introduced before the reader knows what problem or question "
+        "it serves"
+    ),
+    "MEM001": "an earlier taught concept is recalled after a long gap without enough reminder",
+    "LOD001": (
+        "too many unfamiliar concepts are packed into one sentence for this reader's load ceiling"
+    ),
+    "RED001": "pure filler or repetition that adds no new information for this reader",
+    "RED002": "material off the reader's stated goal",
+}
+
+STAGE1_PREDICATES = {
+    "MIS001": (
+        "Does current_sentence contradict or clash with any item in active_misconceptions "
+        "without explicitly naming, refuting, or correcting that misconception?"
+    ),
+    "REF001": (
+        "Does current_sentence contain a back-reference to an entity, step, or claim that "
+        "was never introduced in earlier_prefix?"
+    ),
+    "LOD003": (
+        "Does current_sentence rely on a technical term, symbol, or domain concept that this "
+        "reader does not yet know (respecting explicit_unknown and explicit_known, and excluding "
+        "terms already explained in earlier_prefix or taught_so_far) without defining it inline?"
+    ),
+    "LOD002": (
+        "Does current_sentence make a causal claim, conclusion, or instruction that skips a "
+        "necessary connecting premise or mechanism that this reader cannot supply from "
+        "earlier_prefix or their background?"
+    ),
+    "QUD001": (
+        "Does current_sentence jump into a mechanism before the reader knows why it matters "
+        "or what question it answers?"
+    ),
+    "MEM001": (
+        "Does current_sentence rely on a concept taught much earlier without sufficient "
+        "reminder for this reader?"
+    ),
+    "LOD001": (
+        "Does current_sentence introduce or combine too many unfamiliar concepts at once "
+        "for this reader's load_ceiling?"
+    ),
+    "RED001": (
+        "Is current_sentence empty filler or pure repetition that adds nothing new for this reader?"
+    ),
+    "RED002": "Does current_sentence serve no practical purpose for this reader's stated goal?",
+}
+
+STAGE1_STUMBLE = (
+    "Would this specific reader genuinely stumble, misunderstand, or be unable to follow "
+    "current_sentence without an author edit right here (ignoring minor stylistic preferences)?"
+)
+
+STAGE2_SYSTEM = (
+    "You simulate one specific reader reading a text strictly in order, sentence by sentence.\n"
+    "You can see ONLY the reader's profile, explicit knowledge overrides, active misconceptions,\n"
+    "taught concepts so far, earlier sentences, and the current sentence. "
+    "You cannot see later sentences.\n\n"
+    "Rules:\n"
+    "- Respect explicit_known: concepts listed there are ALREADY KNOWN by this reader "
+    "— never flag them as undefined or missing.\n"
+    "- Respect explicit_unknown: concepts listed there are EXPLICITLY UNKNOWN to this reader, "
+    "even if their profession suggests otherwise.\n"
+    "- Respect active_misconceptions: if the current sentence conflicts with an active "
+    "misconception without explicitly naming and correcting it, flag MIS001 "
+    "(MIS001 takes priority over LOD003 when both apply).\n"
+    "- Respect what earlier sentences or the current sentence itself already defined.\n"
+    '- Return rule="none" unless this specific reader faces a concrete comprehension barrier '
+    "at the current sentence. Do not invent stylistic nitpicks or ask for detail "
+    "an expert already knows.\n"
+    "- When returning a finding, quote MUST be an exact verbatim substring of "
+    "current_sentence (or code_before if referencing code).\n"
+    "- Write reason and smallest concrete author edit in the document language."
+)
+
+STAGE3_PREDICATES = {
+    "genuine_blocker": (
+        "Given this specific reader's stereotype, goal, explicit_known, explicit_unknown, and "
+        "active_misconceptions, is candidate_finding a genuine comprehension barrier where the "
+        "reader would be confused, misled, or blocked — rather than a minor stylistic nitpick, "
+        "an unnecessary request for extra background, or something already clear to this reader?"
+    ),
+    "not_already_covered": (
+        "Is the flagged term, connecting premise, or misconception correction genuinely absent "
+        "from earlier_context, current_sentence itself, and what this reader already knows "
+        "(explicit_known and their professional background)?"
+    ),
+    "not_resolved_immediately": (
+        "Even after reading immediate_next_sentences (the next 1–2 sentences right after "
+        "current_sentence, plus any following code block), does the flagged problem remain "
+        "unresolved (i.e. NOT immediately defined, bridged, or clarified right after)?"
+    ),
+}
+
+
+def _stage2_schema(enabled_rules: list[str]) -> dict[str, Any]:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": [
+            "rule",
+            "quote",
+            "reason",
+            "edit",
+            "taught_terms",
+            "addressed_misconceptions",
+        ],
+        "properties": {
+            "rule": {"type": "string", "enum": ["none", *enabled_rules]},
+            "quote": {"type": "string"},
+            "reason": {"type": "string"},
+            "edit": {"type": "string"},
+            "taught_terms": {"type": "array", "items": {"type": "string"}},
+            "addressed_misconceptions": {"type": "array", "items": {"type": "string"}},
+        },
+    }
+
+
+def _format_prefix(sentences: tuple[Sentence, ...] | list[Sentence], max_chars: int) -> list[str]:
+    lines = [f"{s.id}: {s.text}" for s in sentences]
+    total = sum(len(line) + 1 for line in lines)
+    if total <= max_chars:
+        return lines
+    kept: list[str] = []
+    used = 0
+    for line in reversed(lines):
+        if used + len(line) + 1 > max_chars:
+            break
+        kept.append(line)
+        used += len(line) + 1
+    kept.reverse()
+    return kept
+
+
+def _concept_names(cid: str, vocabulary: dict[str, Any]) -> tuple[str, list[str]]:
+    concept = vocabulary.get(cid)
+    if concept is None:
+        return cid, [cid]
+    label = concept.label or cid
+    aliases = list(concept.aliases)
+    display = f"{label} ({', '.join(aliases)})" if aliases else label
+    return display, [cid, label, *aliases]
+
+
+def _overlay_partitions(
+    persona: Persona, vocabulary: dict[str, Any]
+) -> tuple[list[str], list[str], list[str], set[str], list[tuple[str, list[str]]]]:
+    known: list[str] = []
+    familiar: list[str] = []
+    unknown: list[str] = []
+    known_keys: set[str] = set()
+    unknown_terms: list[tuple[str, list[str]]] = []
+    for cid, level in sorted(persona.overlay.items()):
+        display, names = _concept_names(cid, vocabulary)
+        if level >= 2:
+            known.append(display)
+            for name in names:
+                key = match_key(name)
+                if key:
+                    known_keys.add(key)
+        elif level == 1:
+            familiar.append(display)
+        else:
+            unknown.append(display)
+            unknown_terms.append((cid, [n for n in names if n]))
+    return known, familiar, unknown, known_keys, unknown_terms
+
+
+def _quote_is_explicit_known(quote: str, known_keys: set[str]) -> bool:
+    qk = match_key(quote)
+    if not qk:
+        return False
+    if qk in known_keys:
+        return True
+    return any(len(k) >= 4 and (qk == k or f" {k} " in f" {qk} ") for k in known_keys)
+
+
+def _sentence_mentions_unknown(
+    sentence: Sentence,
+    unknown_terms: list[tuple[str, list[str]]],
+    state: ReaderState,
+    taught_terms: list[str],
+) -> bool:
+    haystack = f" {match_key(sentence.text)} "
+    taught_keys = {match_key(t) for t in taught_terms if match_key(t)}
+    for cid, names in unknown_terms:
+        prior = state.concepts.get(cid)
+        if prior and prior.taught:
+            continue
+        for name in names:
+            key = match_key(name)
+            if not key or key in taught_keys:
+                continue
+            if f" {key} " in haystack:
+                return True
+            if re.search(rf"\b{re.escape(name)}\b", sentence.text, re.IGNORECASE):
+                return True
+    return False
+
+
+def _code_after_map(
+    steps: list[Any], code_blocks: tuple[tuple[int, int], ...], text: str
+) -> dict[str, list[str]]:
+    after: dict[str, list[str]] = {}
+    if not code_blocks or not steps:
+        return after
+    starts = [b[0] for b in code_blocks]
+    for i, step in enumerate(steps):
+        sent = step.sentence
+        next_start = steps[i + 1].sentence.span[0] if i + 1 < len(steps) else len(text) + 1
+        lo = bisect_left(starts, sent.span[1])
+        hi = bisect_left(starts, next_start)
+        if lo < hi:
+            after[sent.id] = [text[b[0] : b[1]] for b in code_blocks[lo:hi]]
+    return after
+
+
+class LunaDecider:
+    """Three-stage iterative decider: Decisions screen -> Luna judge -> Decisions gate."""
+
+    def __init__(
+        self,
+        config: Config,
+        *,
+        client: Any = None,
+        goal: DecisionsBackend | None = None,
+        recordings: dict[str, dict[str, Any]] | None = None,
+    ) -> None:
+        self.config = config
+        self.client = client
+        self.goal = goal or DecisionsBackend(config.llm["pricing"], client=client)
+        self.recordings = recordings
+        self.cache = ResponseCache(cache_dir() / "reader_decisions")
+        self.model = str(config.llm["model"])
+        self.reasoning_effort = config.llm.get("decision_reasoning_effort", "low")
+        self.store = bool(config.llm.get("store", False))
+        self.screen_threshold = float(config.llm.get("decision_screen_threshold", 0.70))
+        self.gate_blocker = float(config.llm.get("decision_gate_blocker", 0.30))
+        self.gate_covered = float(config.llm.get("decision_gate_covered", 0.50))
+        self.gate_resolved = float(config.llm.get("decision_gate_resolved", 0.50))
+        self.usage = Usage(model=self.model, pricing=config.llm["pricing"])
+        self.responses: dict[str, dict[str, Any]] = {}
+        self.replayed = 0
+
+        self.vocabulary = config.require_personas().concepts
+        ordered_rules = (*PRIORITY, "RED002")
+        self.enabled_rules = tuple(
+            r for r in ordered_rules if r in config.rules and config.rule(r).enabled
+        )
+
+        # Per-document reading state (reset on first sentence or fresh instance)
+        self._context: ExtractionContext | None = None
+        self._seen_sentences: list[Sentence] = []
+        self._taught: dict[str, list[str]] = {}
+        self._misconceptions: dict[str, dict[str, str]] = {}
+        self._reported_lod003: dict[str, set[str]] = {}
+        self._last_section: dict[str, int | None] = {}
+
+    def prepare_step(self, sentence: Sentence, context: ExtractionContext) -> None:
+        self._context = context
+
+    def _active_misconceptions(self, persona: Persona) -> dict[str, str]:
+        if persona.id not in self._misconceptions:
+            self._misconceptions[persona.id] = {m.id: m.text for m in persona.misconceptions}
+        return self._misconceptions[persona.id]
+
+    def _call_stage2(
+        self, payload: dict[str, Any], active_rules: list[str], lang: str
+    ) -> dict[str, Any]:
+        schema = _stage2_schema(active_rules)
+        lang_name = LANGUAGE_NAMES.get(lang, lang)
+        system_prompt = (
+            f"{STAGE2_SYSTEM}\n"
+            f"IMPORTANT: Write `reason` and `edit` strictly in {lang_name}. "
+            "Never switch to another language."
+        )
+        user_content = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        cache_payload = {
+            "prompt_version": DECISION_PROMPT_VERSION,
+            "model": self.model,
+            "reasoning_effort": self.reasoning_effort,
+            "system": system_prompt,
+            "schema": schema,
+            "user": user_content,
+        }
+        key = hashlib.sha256(
+            json.dumps(cache_payload, ensure_ascii=False, sort_keys=True).encode()
+        ).hexdigest()
+
+        if self.recordings is not None:
+            if key not in self.recordings:
+                raise BackendError(
+                    "no recorded reader decision for this step (re-record with --record)"
+                )
+            data = self.recordings[key]
+            self.replayed += 1
+            self.responses[key] = data
+            return data
+
+        cached = self.cache.get(key)
+        if cached is not None:
+            self.usage.cache_hits += 1
+            self.responses[key] = cached
+            return cached
+
+        if offline() or self.client is None:
+            raise BackendError(
+                "no cached reader decision for this step while BRAINLINT_OFFLINE=1 is set "
+                "(use --backend replay --fixtures ... or run online once to populate the cache)"
+            )
+
+        params: dict[str, Any] = {
+            "model": self.model,
+            "store": self.store,
+            "max_output_tokens": 550,
+            "input": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+            "text": {
+                "format": {
+                    "type": "json_schema",
+                    "name": "iterative_reader_step",
+                    "strict": True,
+                    "schema": schema,
+                }
+            },
+        }
+        if self.reasoning_effort is not None:
+            params["reasoning"] = {"effort": self.reasoning_effort}
+        try:
+            response = self.client.responses.create(**params)
+        except Exception as exc:
+            raise BackendError(
+                f"OpenAI reader decision request failed: {type(exc).__name__}"
+            ) from exc
+        if getattr(response, "usage", None) is not None:
+            u = response.usage
+            details = getattr(u, "input_tokens_details", None)
+            self.usage.add(
+                {
+                    "input_tokens": int(getattr(u, "input_tokens", 0) or 0),
+                    "cached_input_tokens": int(getattr(details, "cached_tokens", 0) or 0),
+                    "output_tokens": int(getattr(u, "output_tokens", 0) or 0),
+                }
+            )
+        raw_text = response.output_text
+        try:
+            data = json.loads(raw_text)
+        except ValueError as exc:
+            raise BackendError(f"invalid reader decision JSON: {exc}") from exc
+        self.cache.put(key, data)
+        self.responses[key] = data
+        return data
+
+    def decide(
+        self, sentence: Sentence, extraction: Extraction, persona: Persona, state: ReaderState
+    ) -> Decision:
+        if self._last_section.get(persona.id) != sentence.section:
+            self._reported_lod003[persona.id] = set()
+            self._last_section[persona.id] = sentence.section
+
+        taught = self._taught.setdefault(persona.id, [])
+        for cs in state.concepts.values():
+            if cs.taught and cs.surface and cs.surface not in taught:
+                taught.append(cs.surface)
+
+        known, familiar, unknown, known_keys, unknown_terms = _overlay_partitions(
+            persona, self.vocabulary
+        )
+        misconceptions = self._active_misconceptions(persona)
+        active_rules = [r for r in self.enabled_rules if r != "MIS001" or bool(misconceptions)]
+        if not active_rules:
+            return Decision()
+
+        # Prefix-only context: NEVER includes future sentences.
+        if self._context is not None:
+            earlier_sentences = self._context.read_so_far
+            heading = self._context.heading or ""
+            code_before = list(self._context.code)
+            lang = self._context.language
+        else:
+            earlier_sentences = tuple(s for s in self._seen_sentences if s.id != sentence.id)
+            heading = ""
+            code_before = []
+            lang = self.config.lang
+            if not self._seen_sentences or self._seen_sentences[-1].id != sentence.id:
+                self._seen_sentences.append(sentence)
+
+        earlier_prefix = _format_prefix(earlier_sentences, MAX_PREFIX_CHARS)
+        reader_ctx = {
+            "stereotype": persona.stereotype,
+            "goal": persona.goal,
+            "explicit_known": known,
+            "explicit_familiar": familiar,
+            "explicit_unknown": unknown,
+            "active_misconceptions": [
+                {"id": mid, "belief": text} for mid, text in misconceptions.items()
+            ],
+        }
+
+        # ---- Stage 1: Cheap zero-output-token Decisions API screen ----
+        s1_input = {
+            "language": lang,
+            "reader": reader_ctx,
+            "section_heading": heading,
+            "taught_so_far": taught[-40:],
+            "earlier_prefix": earlier_prefix,
+            "code_before": code_before,
+            "current_sentence": sentence.text,
+        }
+        questions = [
+            {"type": "predicate", "name": r, "instructions": STAGE1_PREDICATES[r]}
+            for r in active_rules
+            if r in STAGE1_PREDICATES
+        ]
+        questions.append({"type": "predicate", "name": "stumble", "instructions": STAGE1_STUMBLE})
+        s1_body = {
+            "model": DECISIONS_MODEL,
+            "input": json.dumps(s1_input, ensure_ascii=False, sort_keys=True),
+            "questions": questions,
+        }
+        names = [q["name"] for q in questions]
+        s1_probs = self.goal.answers(
+            s1_body, names, f"stage1 screen for {sentence.id}, {persona.id}"
+        )
+
+        rule_max = max(
+            (p for k, p in s1_probs.items() if k != "stumble" and p is not None),
+            default=0.0,
+        )
+        stumble_p = s1_probs.get("stumble") or 0.0
+        mis_p = s1_probs.get("MIS001") or 0.0
+        explicit_unknown_hit = (
+            "LOD003" in active_rules
+            and bool(unknown_terms)
+            and _sentence_mentions_unknown(sentence, unknown_terms, state, taught)
+        )
+        triggered = (
+            rule_max >= self.screen_threshold
+            or stumble_p >= self.screen_threshold
+            or ("MIS001" in active_rules and mis_p >= MISCONCEPTION_SCREEN_THRESHOLD)
+            or explicit_unknown_hit
+        )
+        if not triggered:
+            return Decision()
+
+        # ---- Stage 2: Prefix-blind Luna diagnosis & minimal edit ----
+        s2_rules = {r: RULE_DESCRIPTIONS[r] for r in active_rules if r in RULE_DESCRIPTIONS}
+        s2_payload = {
+            "language": lang,
+            "reader": reader_ctx,
+            "section_heading": heading,
+            "taught_so_far": taught[-40:],
+            "already_flagged_terms": sorted(self._reported_lod003[persona.id]),
+            "earlier_prefix": earlier_prefix,
+            "code_before": code_before,
+            "current_sentence": sentence.text,
+            "enabled_rules": s2_rules,
+            "screen_probabilities": s1_probs,
+        }
+        data = self._call_stage2(s2_payload, list(s2_rules.keys()), lang)
+
+        # Host-bound state updates (always anchored to current sentence, never model-supplied IDs)
+        for term in data.get("taught_terms", []):
+            t = term.strip()
+            if t and t.casefold() in sentence.text.casefold() and t not in taught:
+                taught.append(t)
+        for mid in data.get("addressed_misconceptions", []):
+            misconceptions.pop(mid, None)
+
+        rule = data.get("rule", "none")
+        quote = (data.get("quote") or "").strip()
+        reason = (data.get("reason") or "").strip()
+        edit = (data.get("edit") or "").strip()
+        if rule == "none" or rule not in s2_rules or not quote or not reason:
+            return Decision()
+
+        # Guard 1: Verbatim anchor in current sentence or immediately preceding code block
+        in_text = quote in sentence.text
+        in_code = any(quote in block for block in code_before)
+        if not (in_text or in_code):
+            return Decision()
+
+        # Guard 2: Explicit overlay >= 2 cannot trigger LOD003
+        if rule == "LOD003" and _quote_is_explicit_known(quote, known_keys):
+            return Decision()
+
+        # Guard 3: Deduplicate repeated LOD003 terms within the same section
+        qk = match_key(quote)
+        if rule == "LOD003" and qk and qk in self._reported_lod003[persona.id]:
+            return Decision()
+
+        signal = Signal(rule_id=rule, quote=quote, detail=reason, note=edit)
+        return Decision(signals=[signal], candidates=[signal])
+
+    def finalize(
+        self,
+        steps: list[Any],
+        config: Config,
+        *,
+        code_blocks: tuple[tuple[int, int], ...] = (),
+        text: str = "",
+    ) -> None:
+        """Stage 3: Calibrated Decisions API precision + bounded cataphora lookahead gate."""
+        personas_by_id = {p.id: p for p in config.require_personas().personas}
+        lookahead = config.windows.late_resolution_sentences
+        code_after_by_sid = _code_after_map(steps, code_blocks, text)
+        sentences = [step.sentence for step in steps]
+        section_reported: dict[tuple[str, int], set[str]] = {}
+
+        for idx, step in enumerate(steps):
+            sent = step.sentence
+            earlier_ctx = _format_prefix(sentences[:idx], STAGE3_PREFIX_CHARS)
+            next_ctx = [
+                f"{s.id}: {s.text}"
+                for s in sentences[idx + 1 : idx + 1 + lookahead]
+                if s.section == sent.section
+            ]
+            code_after = code_after_by_sid.get(sent.id, [])
+            has_lookahead = bool(next_ctx or code_after)
+
+            for reader in step.personas:
+                decision = reader.decision
+                if not decision.candidates:
+                    continue
+                persona = personas_by_id[reader.persona_id]
+                known, familiar, unknown, _, _ = _overlay_partitions(persona, self.vocabulary)
+                surviving: list[Signal] = []
+
+                for signal in decision.candidates:
+                    s3_input = {
+                        "language": config.lang,
+                        "reader": {
+                            "stereotype": persona.stereotype,
+                            "goal": persona.goal,
+                            "explicit_known": known,
+                            "explicit_familiar": familiar,
+                            "explicit_unknown": unknown,
+                            "active_misconceptions": [
+                                {"id": m.id, "belief": m.text} for m in persona.misconceptions
+                            ],
+                        },
+                        "earlier_context": earlier_ctx,
+                        "current_sentence": sent.text,
+                        "immediate_next_sentences": next_ctx,
+                        "code_after": code_after,
+                        "candidate_finding": {
+                            "rule": signal.rule_id,
+                            "quote": signal.quote,
+                            "reason": signal.detail,
+                            "edit": signal.note,
+                        },
+                    }
+                    s3_questions = [
+                        {"type": "predicate", "name": name, "instructions": instr}
+                        for name, instr in STAGE3_PREDICATES.items()
+                        if name != "not_resolved_immediately" or has_lookahead
+                    ]
+                    s3_body = {
+                        "model": DECISIONS_MODEL,
+                        "input": json.dumps(s3_input, ensure_ascii=False, sort_keys=True),
+                        "questions": s3_questions,
+                    }
+                    names = [q["name"] for q in s3_questions]
+                    probs = self.goal.answers(
+                        s3_body, names, f"stage3 gate for {sent.id}, {persona.id}"
+                    )
+
+                    p_block = probs.get("genuine_blocker")
+                    p_cov = probs.get("not_already_covered")
+                    p_res = probs.get("not_resolved_immediately", 1.0) if has_lookahead else 1.0
+
+                    passed = (
+                        p_block is not None
+                        and p_block >= self.gate_blocker
+                        and p_cov is not None
+                        and p_cov >= self.gate_covered
+                        and (
+                            not has_lookahead or (p_res is not None and p_res >= self.gate_resolved)
+                        )
+                    )
+                    if not passed:
+                        if has_lookahead and p_res is not None and p_res < self.gate_resolved:
+                            next_ids = [
+                                s.id
+                                for s in sentences[idx + 1 : idx + 1 + lookahead]
+                                if s.section == sent.section
+                            ]
+                            decision.withdrawn[signal.rule_id] = next_ids or ["cataphora"]
+                        elif p_block is None or p_cov is None or (has_lookahead and p_res is None):
+                            decision.withdrawn[signal.rule_id] = ["refusal"]
+                        else:
+                            decision.withdrawn[signal.rule_id] = ["gate"]
+                        continue
+
+                    if signal.rule_id == "LOD003":
+                        seen = section_reported.setdefault((persona.id, sent.section), set())
+                        qk = match_key(signal.quote)
+                        if qk and qk in seen:
+                            decision.withdrawn[signal.rule_id] = ["duplicate"]
+                            continue
+                        if qk:
+                            seen.add(qk)
+                    surviving.append(signal)
+
+                decision.signals = surviving[:1]
+                decision.also = [s.rule_id for s in surviving[1:]]

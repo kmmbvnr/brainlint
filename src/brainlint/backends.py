@@ -132,6 +132,7 @@ class ReplayFixture(BaseModel):
     """Provenance, e.g. ``{"model": "...", "date": "..."}`` or ``{"model": "hand-written"}``."""
     extractions: list[RecordedExtraction] = Field(default_factory=list)
     goal_responses: dict[str, dict] = Field(default_factory=dict)
+    reader_decisions: dict[str, dict] = Field(default_factory=dict)
     signals: list[RecordedSignal] = Field(default_factory=list)
 
     @classmethod
@@ -154,6 +155,9 @@ class ReplayFixture(BaseModel):
             fixture = cls.load(file)
             merged.extractions.extend(fixture.extractions)
             merged.goal_responses.update(fixture.goal_responses)
+            merged.reader_decisions.update(fixture.reader_decisions)
+            if fixture.recorded_with.get("decider") == "luna":
+                merged.recorded_with["decider"] = "luna"
             merged.signals.extend(fixture.signals)
         return merged
 
@@ -237,8 +241,15 @@ def save_recording(
     source: str,
     config: Config,
     goal_responses: dict | None = None,
+    reader_decisions: dict | None = None,
+    decider_kind: str | None = None,
 ) -> None:
-    provenance = {"backend": config.backend, "lang": config.lang, "date": date.today().isoformat()}
+    provenance = {
+        "backend": config.backend,
+        "decider": decider_kind or config.decider,
+        "lang": config.lang,
+        "date": date.today().isoformat(),
+    }
     if config.backend == "openai":
         from brainlint.llm import offline_version, version_label
         from brainlint.prompts import PROMPT_VERSION
@@ -254,15 +265,27 @@ def save_recording(
         recorded_with=provenance,
         extractions=records,
         goal_responses=goal_responses or {},
+        reader_decisions=reader_decisions or {},
     )
     Path(path).write_text(
         fixture.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8"
     )
 
 
-def build_decider(config: Config) -> Decider:
-    """Use recorded decisions when present, otherwise compute them from the extraction."""
+def build_decider(config: Config, *, extractor: Extractor | None = None) -> Decider:
+    """Use recorded decisions when present, otherwise compute them via the configured decider."""
     if config.backend == "replay":
+        return build_backends(config)[1]
+    if config.decider == "luna":
+        client = getattr(extractor, "client", None)
+        if extractor is not None and client is None and not config.decider_explicit:
+            return RuleDecider(config)
+        if client is not None:
+            from brainlint.goals import DecisionsBackend
+            from brainlint.reader_decider import LunaDecider
+
+            goal = DecisionsBackend(config.llm["pricing"], client=client)
+            return LunaDecider(config, client=client, goal=goal)
         return build_backends(config)[1]
     if config.uses_decisions:
         return build_backends(config)[1]
@@ -270,8 +293,9 @@ def build_decider(config: Config) -> Decider:
 
 
 def build_backends(config: Config, *, source: str | None = None) -> tuple[Extractor, Decider]:
-    """The extractor and decider selected by ``llm.backend``."""
+    """The extractor and decider selected by ``llm.backend`` and ``decider``."""
     from brainlint.goals import DecisionsBackend
+    from brainlint.reader_decider import LunaDecider
 
     enabled = config.uses_decisions
     pricing = config.llm["pricing"]
@@ -279,6 +303,9 @@ def build_backends(config: Config, *, source: str | None = None) -> tuple[Extrac
         from brainlint.llm import make_openai_extractor
 
         extractor = make_openai_extractor(config.llm)
+        if config.decider == "luna":
+            goal = DecisionsBackend(pricing, client=extractor.client)
+            return extractor, LunaDecider(config, client=extractor.client, goal=goal)
         goal = DecisionsBackend(pricing, client=extractor.client) if enabled else None
         return extractor, RuleDecider(config, goal)
     if config.backend == "replay":
@@ -289,6 +316,18 @@ def build_backends(config: Config, *, source: str | None = None) -> tuple[Extrac
                 "or pass --fixtures DIR"
             )
         fixture = ReplayFixture.load_all(fixtures)
+        has_luna = bool(fixture.reader_decisions) or fixture.recorded_with.get("decider") == "luna"
+        if config.decider == "luna":
+            if has_luna:
+                goal = DecisionsBackend(pricing, recordings=fixture.goal_responses)
+                return ReplayExtractor(fixture, source), LunaDecider(
+                    config, goal=goal, recordings=fixture.reader_decisions
+                )
+            if config.decider_explicit:
+                raise BackendError(
+                    "replay fixture has no recorded luna decisions: re-record with --record "
+                    "or pass --decider code"
+                )
         if enabled:
             goal = DecisionsBackend(pricing, recordings=fixture.goal_responses)
             return ReplayExtractor(fixture, source), RuleDecider(config, goal)

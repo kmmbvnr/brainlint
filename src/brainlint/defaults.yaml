@@ -4,6 +4,7 @@
 # placeholders until research (#1) and the QA reference cases (#4) calibrate them (D6).
 
 lang: en          # en | ru: one language per run (D19)
+decider: luna     # luna (default: iterative Decisions API + gpt-6-luna, D28) | code (legacy deterministic rules)
 
 # Shared concept vocabulary (D11): concept id -> label, or {label, aliases}. When set, every
 # persona overlay may only use these ids.
@@ -38,7 +39,12 @@ llm:
   backend: openai           # openai | replay (recorded responses, offline)
   # Extraction model, Responses API with a strict JSON schema (D24, research #2).
   model: gpt-6-luna
-  reasoning_effort: none    # reasoning.effort; null to omit
+  reasoning_effort: none    # reasoning.effort for Layer 1 extraction; null to omit
+  decision_reasoning_effort: low   # reasoning.effort for per-reader Luna step judgment (D28)
+  decision_screen_threshold: 0.70  # Stage 1 Decisions API recall screen threshold (D28)
+  decision_gate_blocker: 0.30      # Stage 3 Decisions API genuine_blocker threshold (D28)
+  decision_gate_covered: 0.50      # Stage 3 Decisions API not_already_covered threshold (D28)
+  decision_gate_resolved: 0.50     # Stage 3 Decisions API cataphora lookahead threshold (D28)
   store: false              # D24: users' texts are not stored at OpenAI
   api_key_env: OPENAI_API_KEY  # environment variable holding the key; never put a key here (D10)
   max_retries: 3            # SDK retries on rate limits, timeouts and 5xx

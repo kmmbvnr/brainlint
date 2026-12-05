@@ -18,7 +18,7 @@ from brainlint.backends import (
     recording_source,
     save_recording,
 )
-from brainlint.config import BACKENDS, ConfigError, load_config
+from brainlint.config import BACKENDS, DECIDERS, ConfigError, load_config
 from brainlint.init import CONFIG_NAME, initialize
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
@@ -67,6 +67,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="openai (#5) or replay (recorded responses, offline)",
     )
     check.add_argument(
+        "--decider",
+        choices=DECIDERS,
+        help="luna (default: Decisions + gpt-6-luna, D28) or code (legacy rules)",
+    )
+    check.add_argument(
         "--fixtures", metavar="PATH", help="replay fixture file or directory (llm.fixtures)"
     )
     check.add_argument(
@@ -106,6 +111,7 @@ def run_check(args: argparse.Namespace) -> int:
             known_rules=set(REGISTRY),
             overrides={
                 "lang": args.lang,
+                "decider": args.decider,
                 "llm": {"backend": args.backend, "fixtures": args.fixtures},
             },
         )
@@ -128,6 +134,8 @@ def run_check(args: argparse.Namespace) -> int:
     results: list[LintResult] = []
     records: list[RecordedExtraction] = []
     goal_responses = {}
+    reader_decisions = {}
+    recorded_decider = None
     had_error = False
     for path in paths:
         try:
@@ -149,6 +157,11 @@ def run_check(args: argparse.Namespace) -> int:
                 records.extend(file_records)
                 if getattr(decider, "goal", None) is not None:
                     goal_responses.update(decider.goal.responses)
+                if getattr(decider, "responses", None) is not None:
+                    reader_decisions.update(decider.responses)
+                    recorded_decider = "luna"
+                elif recorded_decider is None:
+                    recorded_decider = "code"
         except SourceError as exc:
             _error(str(exc))
             had_error = True
@@ -163,6 +176,8 @@ def run_check(args: argparse.Namespace) -> int:
             source=", ".join(r.path for r in results),
             config=config,
             goal_responses=goal_responses,
+            reader_decisions=reader_decisions,
+            decider_kind=recorded_decider,
         )
     if args.format == "json":
         sys.stdout.write(format_json(results))

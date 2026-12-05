@@ -10,7 +10,7 @@ From this checkout, use Python 3.12 or later and [uv](https://docs.astral.sh/uv/
 uv run brainlint check article.md
 ```
 
-No configuration is required. The default profile represents a general reader. Brainlint sends the draft to OpenAI a sentence at a time. Your API account pays for new requests. Repeating an unchanged check can reuse cached responses.
+No configuration is required. The default profile represents a general reader. Brainlint reads the draft strictly in order using its iterative `Decisions API + gpt-6-luna` decider (`decider: luna`, D28) with bounded lookahead for immediate definitions, returning grounded quotes and minimal edits (pass `--decider code` for the legacy deterministic rule decider). Your API account pays for new requests. Repeating an unchanged check reuses cached responses on disk.
 
 Check Markdown, plain text or reStructuredText. For Russian, add `--lang ru`. To describe what your own audience already knows, run `uv run brainlint init`. If you keep your key in a local `.env` file, use `uv run --env-file .env brainlint check article.md`.
 
