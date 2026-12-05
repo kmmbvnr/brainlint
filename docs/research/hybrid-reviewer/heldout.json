@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "families": [
+    {
+      "id": "en-stepper",
+      "lang": "en",
+      "concepts": {
+        "wafer": "wafer",
+        "overlay": "overlay alignment",
+        "thermal_drift": "thermal expansion drift"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "New process technician who knows basic semiconductor wafers but has not calibrated optical steppers.",
+          "goal": "Understand why the alignment shifts during a long run so they can check the right subsystem.",
+          "overlay": {"wafer": 2, "overlay": 0, "thermal_drift": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Senior lithography engineer who calibrates immersion steppers daily and knows thermal lens heating shifts overlay alignment.",
+          "goal": "Verify the shift-handover note is accurate.",
+          "overlay": {"wafer": 3, "overlay": 3, "thermal_drift": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "The stepper runs continuously for six hours during batch production.\n\nTherefore, the operator must re-zero the overlay alignment before starting the seventh wafer lot.\n\nRecord the new offset in the shift log.\n",
+        "control": "The stepper runs continuously for six hours during batch production.\n\nContinuous illumination heats the projection lens, causing thermal expansion drift that shifts overlay alignment (the layer-to-layer pattern position on the wafer).\n\nTherefore, the operator must re-zero the overlay alignment before starting the seventh wafer lot.\n\nRecord the new offset in the shift log.\n"
+      }
+    },
+    {
+      "id": "en-bilge",
+      "lang": "en",
+      "concepts": {
+        "bilge_pump": "bilge pump",
+        "duckbill_baffle": "duckbill baffle",
+        "backflow": "backflow"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "First-time sailboat owner who knows what a bilge pump does but has never disassembled marine check valves.",
+          "goal": "Inspect the pump line safely before launching the boat.",
+          "overlay": {"bilge_pump": 2, "backflow": 2, "duckbill_baffle": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Marine mechanic who services bilge pumps and rubber duckbill check valves regularly.",
+          "goal": "Check whether the pre-launch checklist covers the valve inspection.",
+          "overlay": {"bilge_pump": 3, "backflow": 3, "duckbill_baffle": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Disconnect power to the bilge pump before opening the discharge hose.\n\nSqueeze the duckbill baffle gently to confirm that salt crust has not pinned it open.\n\nReattach the hose clamp tightly after inspection.\n",
+        "control": "Disconnect power to the bilge pump before opening the discharge hose.\n\nInside the outlet sits a duckbill baffle—a soft rubber sleeve pinched flat at one end so water exits one way and cannot cause backflow.\n\nSqueeze the duckbill baffle gently to confirm that salt crust has not pinned it open.\n\nReattach the hose clamp tightly after inspection.\n"
+      }
+    },
+    {
+      "id": "ru-siphon",
+      "lang": "ru",
+      "concepts": {
+        "pressure_gauge": "манометр",
+        "bourdon_tube": "трубчатая пружина",
+        "siphon_seal": "водяной затвор в сифонной трубке"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Начинающий слесарь КИПиА, знает устройство простого манометра, но впервые обслуживает паровые котлы.",
+          "goal": "Понять порядок пуска манометра, чтобы не вывести прибор из строя.",
+          "overlay": {"pressure_gauge": 2, "bourdon_tube": 1, "siphon_seal": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Опытный инженер котельной, который ежедневно обслуживает паровые манометры и знает назначение водяного затвора в сифонной трубке.",
+          "goal": "Проверить памятку перед выдачей стажёрам.",
+          "overlay": {"pressure_gauge": 3, "bourdon_tube": 3, "siphon_seal": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Перед запуском котла кран перед манометром держат закрытым до заполнения линии.\n\nПоэтому подавать горячий пар напрямую в сухую сифонную трубку запрещено.\n\nПосле проверки показаний запишите давление в сменный журнал.\n",
+        "control": "Перед запуском котла кран перед манометром держат закрытым до заполнения линии.\n\nВ изогнутой сифонной трубке должен стоять водяной затвор: охлаждённый конденсат отделяет горячий пар от тонкой трубчатой пружины манометра и защищает её от перегрева.\n\nПоэтому подавать горячий пар напрямую в сухую сифонную трубку запрещено.\n\nПосле проверки показаний запишите давление в сменный журнал.\n"
+      }
+    },
+    {
+      "id": "ru-caliper",
+      "lang": "ru",
+      "concepts": {
+        "disc_brake": "дисковый тормоз",
+        "rotor": "ротор",
+        "caliper": "калипер"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Велосипедист-любитель, который катается на велосипеде с дисковыми тормозами, но никогда сам их не настраивал и не знает названий узлов.",
+          "goal": "Устранить чирканье диска дома по инструкции.",
+          "overlay": {"disc_brake": 2, "rotor": 1, "caliper": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Веломеханик, который каждый день настраивает калиперы и роторы гидравлических тормозов.",
+          "goal": "Проверить, нет ли грубых ошибок в краткой памятке.",
+          "overlay": {"disc_brake": 3, "rotor": 3, "caliper": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Поставьте велосипед на ровную поверхность и проверьте свободное вращение колеса.\n\nОслабьте два крепёжных болта калипера на пол-оборота, чтобы корпус мог смещаться вбок.\n\nЗажмите тормозную ручку и затяните болты поочерёдно.\n",
+        "control": "Поставьте велосипед на ровную поверхность и проверьте свободное вращение колеса.\n\nКалипер — это неподвижный корпус с тормозными колодками, который обхватывает металлический диск колеса (ротор) и крепится к раме двумя болтами.\n\nОслабьте два крепёжных болта калипера на пол-оборота, чтобы корпус мог смещаться вбок.\n\nЗажмите тормозную ручку и затяните болты поочерёдно.\n"
+      }
+    }
+  ]
+}

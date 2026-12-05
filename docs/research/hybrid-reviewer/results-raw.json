@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "en-stepper__positive__novice",
+    "split": "held_out",
+    "family": "en-stepper",
+    "variant": "positive",
+    "lang": "en",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 1,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD002: For novice and expert readers, check whether the conclusion at “the operator must re-zero the overlay alignment before starting the seventh wafer lot” relies on “The stepper's overlay alignment drifts during six hours of continuous operation, making re-zeroing necessary before the next lot”. Explain the link or qualify the conclusion.",
+          "edit": "For novice and expert readers, check whether the conclusion at “the operator must re-zero the overlay alignment before starting the seventh wafer lot” relies on “The stepper's overlay alignment drifts during six hours of continuous operation, making re-zeroing necessary before the next lot”. Explain the link or qualify the conclusion."
+        },
+        "seconds": 4.687,
+        "lint_usd": 0.00054
+      },
+      "B": {
+        "card": {
+          "line": 3,
+          "reason": "“Therefore” skips the link between prolonged operation and alignment shifts. This reader also needs a brief explanation of overlay alignment and re-zeroing to understand what to check and reset.",
+          "edit": "Replace line 3 with: “During a long run, heating can expand stepper components and shift the alignment between wafer layers (overlay alignment). Check for this thermal expansion drift and reset the alignment reference (re-zero) before starting the seventh wafer lot.”"
+        },
+        "seconds": 8.578,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 3,
+          "reason": "“Therefore” skips the explanation of what overlay alignment is and how continuous operation could shift it. Six hours of operation alone also does not establish that re-zeroing is required before the seventh lot.",
+          "edit": "Replace line 3 with: “Heat buildup during continuous operation can expand tool components, shifting the new pattern relative to existing wafer features (overlay alignment). Check for this thermal expansion drift and follow the tool’s procedure to determine whether re-zeroing is needed before the next lot.”"
+        },
+        "seconds": 7.436,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "The text jumps from six hours of operation to a required re-zero without explaining why alignment changes, so the technician cannot identify the likely cause.",
+          "edit": "Therefore, as the stepper warms, thermal expansion can shift its alignment; the operator must re-zero the overlay alignment before starting the seventh wafer lot."
+        },
+        "seconds": 1.78,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "en-stepper__positive__expert",
+    "split": "held_out",
+    "family": "en-stepper",
+    "variant": "positive",
+    "lang": "en",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 1,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD002: For novice and expert readers, check whether the conclusion at “the operator must re-zero the overlay alignment before starting the seventh wafer lot” relies on “The stepper's overlay alignment drifts during six hours of continuous operation, making re-zeroing necessary before the next lot”. Explain the link or qualify the conclusion.",
+          "edit": "For novice and expert readers, check whether the conclusion at “the operator must re-zero the overlay alignment before starting the seventh wafer lot” relies on “The stepper's overlay alignment drifts during six hours of continuous operation, making re-zeroing necessary before the next lot”. Explain the link or qualify the conclusion."
+        },
+        "seconds": 4.687,
+        "lint_usd": 0.00054
+      },
+      "B": {
+        "card": {
+          "line": 3,
+          "reason": "Six hours of continuous operation does not establish that the seventh lot is next or that re-zeroing is required. The note needs a measured thermal-drift condition or a documented calibration interval to justify this instruction.",
+          "edit": "Replace with: \"Check overlay alignment after six hours of continuous operation and re-zero if required by the calibration procedure before starting the next wafer lot.\""
+        },
+        "seconds": 5.127,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 3,
+          "reason": "Six hours of operation does not establish that six lots have run or that overlay drift requires re-zeroing. The expert reader needs a verified trigger, not an unconditional conclusion from elapsed time.",
+          "edit": "Before starting the next wafer lot, check overlay alignment and re-zero if drift exceeds the specified tolerance."
+        },
+        "seconds": 4.512,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "Six hours of continuous operation can cause thermal expansion drift, but that alone does not establish that re-zeroing is mandatory; the decision depends on measured drift and the applicable overlay tolerance.",
+          "edit": "Therefore, if measured thermal expansion drift exceeds the overlay tolerance, the operator must re-zero the overlay alignment before starting the seventh wafer lot."
+        },
+        "seconds": 2.519,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "en-stepper__control__novice",
+    "split": "held_out",
+    "family": "en-stepper",
+    "variant": "control",
+    "lang": "en",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 2,
+      "open_questions": 0,
+      "unstated_premises": 3
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD002: For novice and expert readers, check whether the conclusion at “thermal expansion drift” relies on “The stepper provides continuous illumination to the projection lens”. Explain the link or qualify the conclusion.",
+          "edit": "For novice and expert readers, check whether the conclusion at “thermal expansion drift” relies on “The stepper provides continuous illumination to the projection lens”. Explain the link or qualify the conclusion."
+        },
+        "seconds": 5.315,
+        "lint_usd": 0.00045
+      },
+      "B": {
+        "card": {
+          "line": 3,
+          "reason": "The reader does not know thermal expansion drift. Explain how lens heating moves the pattern so they can connect the alignment shift to the projection lens.",
+          "edit": "Replace “causing thermal expansion drift that shifts overlay alignment” with “making the lens expand and shift the projected pattern—a change called thermal expansion drift—which shifts overlay alignment”."
+        },
+        "seconds": 5.696,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 3,
+          "reason": "The reader does not know “thermal expansion drift.” Naming it without explaining what expands leaves a gap between lens heating and alignment shifts.",
+          "edit": "Replace “causing thermal expansion drift that shifts overlay alignment” with “causing the lens to expand and gradually shift the projected pattern (thermal expansion drift), changing overlay alignment”."
+        },
+        "seconds": 5.075,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "The text says illumination heats the lens and shifts alignment, but does not explain how that shift occurs. A novice may not see why lens heating moves the pattern position.",
+          "edit": "Add that lens expansion changes the projection optics’ position or magnification, shifting the pattern on the wafer."
+        },
+        "seconds": 1.207,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "en-stepper__control__expert",
+    "split": "held_out",
+    "family": "en-stepper",
+    "variant": "control",
+    "lang": "en",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 2,
+      "open_questions": 0,
+      "unstated_premises": 3
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD002: For novice and expert readers, check whether the conclusion at “thermal expansion drift” relies on “The stepper provides continuous illumination to the projection lens”. Explain the link or qualify the conclusion.",
+          "edit": "For novice and expert readers, check whether the conclusion at “thermal expansion drift” relies on “The stepper provides continuous illumination to the projection lens”. Explain the link or qualify the conclusion."
+        },
+        "seconds": 5.315,
+        "lint_usd": 0.00045
+      },
+      "B": {
+        "card": {
+          "line": 5,
+          "reason": "Six hours of operation does not establish that six wafer lots have run, and lens heating alone does not establish that re-zeroing is required.",
+          "edit": "Therefore, check overlay alignment after the six-hour run and re-zero if required by the calibration procedure before starting the next wafer lot."
+        },
+        "seconds": 6.335,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 5,
+          "reason": "Six hours of operation does not establish that six lots have run, and lens heating alone does not establish that re-zeroing is required. The instruction needs a verified correction criterion rather than an unsupported seventh-lot deadline.",
+          "edit": "Before starting the next wafer lot, check overlay alignment and re-zero if required by the tool’s calibration procedure."
+        },
+        "seconds": 4.911,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 5,
+          "reason": "A shift in overlay alignment does not by itself establish that re-zeroing is necessary before the next lot; the note gives no tolerance or calibration criterion.",
+          "edit": "Therefore, if the measured shift exceeds the overlay tolerance, the operator must re-zero the overlay alignment before starting the seventh wafer lot."
+        },
+        "seconds": 2.023,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "en-bilge__positive__novice",
+    "split": "held_out",
+    "family": "en-bilge",
+    "variant": "positive",
+    "lang": "en",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 1,
+      "open_questions": 0,
+      "unstated_premises": 0
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD003: For novice readers, “duckbill baffle” appears without an explanation. Define the term at its first use.",
+          "edit": "For novice readers, “duckbill baffle” appears without an explanation. Define the term at its first use."
+        },
+        "seconds": 3.385,
+        "lint_usd": 0.000208
+      },
+      "B": {
+        "card": {
+          "line": 3,
+          "reason": "The reader does not know what a duckbill baffle is and needs to identify it before squeezing it.",
+          "edit": "Squeeze the duckbill baffle—the flexible, beak-shaped rubber insert inside the check valve—gently to confirm that salt crust has not pinned it open."
+        },
+        "seconds": 2.632,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 3,
+          "reason": "This reader has never disassembled a check valve and will not know which part the “duckbill baffle” refers to.",
+          "edit": "Replace “the duckbill baffle” with “the duckbill baffle—the flexible, beak-shaped valve insert that prevents backflow—”."
+        },
+        "seconds": 2.791,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "“Duckbill baffle” is unfamiliar to this reader, so they may not know which part to squeeze.",
+          "edit": "Replace “duckbill baffle” with “duckbill-shaped one-way valve.”"
+        },
+        "seconds": 1.528,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "en-bilge__positive__expert",
+    "split": "held_out",
+    "family": "en-bilge",
+    "variant": "positive",
+    "lang": "en",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 0,
+      "open_questions": 0,
+      "unstated_premises": 0
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 3.385,
+        "lint_usd": 0.000208
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 1.759,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 1.824,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 1.028,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "en-bilge__control__novice",
+    "split": "held_out",
+    "family": "en-bilge",
+    "variant": "control",
+    "lang": "en",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 0,
+      "open_questions": 0,
+      "unstated_premises": 0
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 3.642,
+        "lint_usd": 0.000305
+      },
+      "B": {
+        "card": {
+          "line": 5,
+          "reason": "A first-time inspector needs to know what to look for after squeezing; the instruction does not explain how to tell whether the baffle is stuck open.",
+          "edit": "Squeeze the duckbill baffle gently, then release it and check that the flattened end closes fully rather than staying open because of salt crust."
+        },
+        "seconds": 5.027,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 5,
+          "reason": "A first-time owner needs to know what to look for; squeezing alone does not explain how to confirm that the valve is not stuck open.",
+          "edit": "Squeeze the duckbill baffle gently, then release it and check that the flattened end closes fully rather than remaining open with salt crust between its edges."
+        },
+        "seconds": 5.031,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 5,
+          "reason": "The reader may not know how to tell whether the baffle is pinned open; the line names the problem but not the observable check.",
+          "edit": "Squeeze the duckbill baffle gently; it should flex and close again, not stay open from salt crust."
+        },
+        "seconds": 3.276,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "en-bilge__control__expert",
+    "split": "held_out",
+    "family": "en-bilge",
+    "variant": "control",
+    "lang": "en",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 0,
+      "open_questions": 0,
+      "unstated_premises": 0
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 3.642,
+        "lint_usd": 0.000305
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 2.154,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 1.328,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 1.742,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-siphon__positive__novice",
+    "split": "held_out",
+    "family": "ru-siphon",
+    "variant": "positive",
+    "lang": "ru",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 1,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD002: Для читателей novice и expert проверьте, опирается ли вывод в предложении со словами «сифонную трубку» на предположение «Линия должна быть заполнена до подачи пара в сифонную трубку». Обоснуйте связь или уточните вывод.",
+          "edit": "Для читателей novice и expert проверьте, опирается ли вывод в предложении со словами «сифонную трубку» на предположение «Линия должна быть заполнена до подачи пара в сифонную трубку». Обоснуйте связь или уточните вывод."
+        },
+        "seconds": 3.72,
+        "lint_usd": 0.000613
+      },
+      "B": {
+        "card": {
+          "line": 1,
+          "reason": "Не объяснено, чем заполняют линию и зачем. Новичок может принять заполнение паром за нужное условие и открыть кран, подвергнув манометр воздействию горячего пара.",
+          "edit": "Уточните: линию заполняют водой, чтобы в сифонной трубке образовался водяной затвор, защищающий манометр от прямого воздействия горячего пара."
+        },
+        "seconds": 4.608,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 1,
+          "reason": "Новичку неясно, какую линию и чем заполняют. Он ещё не знает, что вода в сифонной трубке образует затвор, защищающий манометр от горячего пара.",
+          "edit": "Уточнить «до заполнения линии»: «до заполнения сифонной трубки водой, образующей водяной затвор для защиты манометра от горячего пара»."
+        },
+        "seconds": 3.261,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "Читатель впервые обслуживает паровой котёл и может не знать, что сифонная трубка должна удерживать воду. Без этого пояснения запрет и связь с заполнением линии неочевидны.",
+          "edit": "Кратко пояснить, что сифонная трубка служит водяным затвором между паром и манометром, и уточнить, что её заполняют водой до подачи пара."
+        },
+        "seconds": 2.477,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-siphon__positive__expert",
+    "split": "held_out",
+    "family": "ru-siphon",
+    "variant": "positive",
+    "lang": "ru",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 1,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD002: Для читателей novice и expert проверьте, опирается ли вывод в предложении со словами «сифонную трубку» на предположение «Линия должна быть заполнена до подачи пара в сифонную трубку». Обоснуйте связь или уточните вывод.",
+          "edit": "Для читателей novice и expert проверьте, опирается ли вывод в предложении со словами «сифонную трубку» на предположение «Линия должна быть заполнена до подачи пара в сифонную трубку». Обоснуйте связь или уточните вывод."
+        },
+        "seconds": 3.72,
+        "lint_usd": 0.000613
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 4.937,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 4.275,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 1.94,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-siphon__control__novice",
+    "split": "held_out",
+    "family": "ru-siphon",
+    "variant": "control",
+    "lang": "ru",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 2,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD003: Для читателей novice выражение «трубчатой пружины» появляется без объяснения. Определите термин при первом упоминании.",
+          "edit": "Для читателей novice выражение «трубчатой пружины» появляется без объяснения. Определите термин при первом упоминании."
+        },
+        "seconds": 4.961,
+        "lint_usd": 0.000445
+      },
+      "B": {
+        "card": {
+          "line": 1,
+          "reason": "Новичку непонятно, какую линию и чем нужно заполнить перед открытием крана. Он может принять заполнение паром за условие готовности и подать горячий пар на незащищённый манометр.",
+          "edit": "Заменить «до заполнения линии» на «до заполнения сифонной трубки водой для создания водяного затвора»."
+        },
+        "seconds": 6.439,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 1,
+          "reason": "Не уточнено, какую линию и чем нужно заполнить. Новичок может принять заполнение паром за условие открытия крана, хотя для защиты манометра нужен водяной затвор.",
+          "edit": "Заменить «до заполнения линии» на «до заполнения сифонной трубки водой и образования в ней водяного затвора»."
+        },
+        "seconds": 3.488,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 1,
+          "reason": "Читатель понимает, что кран нужно держать закрытым, но не узнаёт, какую именно линию заполнять и как это связано с последующим запретом подавать пар в сухую сифонную трубку. Без этого порядок пуска остаётся неясным.",
+          "edit": "Уточнить, что до открытия крана нужно заполнить сифонную трубку и обеспечить в ней водяной затвор."
+        },
+        "seconds": 3.796,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-siphon__control__expert",
+    "split": "held_out",
+    "family": "ru-siphon",
+    "variant": "control",
+    "lang": "ru",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 0,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 4.961,
+        "lint_usd": 0.000445
+      },
+      "B": {
+        "card": {
+          "line": 1,
+          "reason": "Не уточнено, какую линию и чем заполняют. В памятке для стажёров это допускает ошибочное понимание: заполнение паром вместо создания водяного затвора.",
+          "edit": "Заменить «до заполнения линии» на «до заполнения сифонной трубки водой»."
+        },
+        "seconds": 4.584,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 2.296,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 1.621,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-caliper__positive__novice",
+    "split": "held_out",
+    "family": "ru-caliper",
+    "variant": "positive",
+    "lang": "ru",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 1,
+      "open_questions": 0,
+      "unstated_premises": 0
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 3,
+          "reason": "LOD003: Для читателей novice выражение «калипера» появляется без объяснения. Определите термин при первом упоминании.",
+          "edit": "Для читателей novice выражение «калипера» появляется без объяснения. Определите термин при первом упоминании."
+        },
+        "seconds": 4.021,
+        "lint_usd": 0.000315
+      },
+      "B": {
+        "card": {
+          "line": 3,
+          "reason": "Читатель не знает, что такое калипер, поэтому не сможет определить, какие болты нужно ослабить.",
+          "edit": "Перед указанием ослабить болты поясните: «Калипер — корпус с тормозными колодками, охватывающий диск. Найдите два болта, которыми он крепится к раме или вилке, иногда через переходник»."
+        },
+        "seconds": 4.535,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 1,
+          "reason": "Чтобы проверить свободное вращение колеса, его нужно оторвать от земли. Новичку не объяснено, как выполнить проверку, если велосипед стоит на поверхности.",
+          "edit": "Перед проверкой добавьте: «Приподнимите проверяемое колесо над землёй, надёжно удерживая велосипед, и прокрутите его рукой»."
+        },
+        "seconds": 5.498,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "Читатель не знает, что такое калипер, а без этого не сможет найти нужные болты.",
+          "edit": "При первом упоминании кратко поясните, что калипер — это корпус тормоза, в котором находятся колодки."
+        },
+        "seconds": 0.966,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-caliper__positive__expert",
+    "split": "held_out",
+    "family": "ru-caliper",
+    "variant": "positive",
+    "lang": "ru",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 0,
+      "open_questions": 0,
+      "unstated_premises": 0
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 4.021,
+        "lint_usd": 0.000315
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 2.365,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 2.782,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "Пол-оборота может чрезмерно ослабить болты и оставить калипер незафиксированным; для этой регулировки достаточно ослабить их настолько, чтобы калипер мог смещаться.",
+          "edit": "Заменить «на пол-оборота» на «слегка»."
+        },
+        "seconds": 1.049,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-caliper__control__novice",
+    "split": "held_out",
+    "family": "ru-caliper",
+    "variant": "control",
+    "lang": "ru",
+    "reader": "novice",
+    "trace_counts": {
+      "findings": 1,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 5,
+          "reason": "LOD002: Для читателей novice проверьте, опирается ли вывод в предложении со словами «калипера» на предположение «Боковое смещение калипера позволяет перемещать его корпус». Обоснуйте связь или уточните вывод.",
+          "edit": "Для читателей novice проверьте, опирается ли вывод в предложении со словами «калипера» на предположение «Боковое смещение калипера позволяет перемещать его корпус». Обоснуйте связь или уточните вывод."
+        },
+        "seconds": 3.817,
+        "lint_usd": 0.000369
+      },
+      "B": {
+        "card": {
+          "line": 1,
+          "reason": "Новичку неясно, как проверить свободное вращение: у велосипеда, стоящего колёсами на поверхности, колесо нельзя свободно прокрутить.",
+          "edit": "Уточнить: «Надёжно зафиксируйте велосипед так, чтобы проверяемое колесо не касалось земли, и прокрутите его рукой»."
+        },
+        "seconds": 5.11,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 1,
+          "reason": "Новичку не сказано, что для проверки свободного вращения нужно поднять колесо: на ровной поверхности оно остаётся на земле.",
+          "edit": "Перед проверкой вращения добавьте: «Приподнимите проверяемое колесо над землёй и прокрутите его рукой»."
+        },
+        "seconds": 3.283,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "«Неподвижный» может сбить с толку: ниже инструкция предлагает сдвинуть корпус калипера.",
+          "edit": "Уточните, что калипер обычно закреплён неподвижно, но при ослабленных болтах может смещаться вбок."
+        },
+        "seconds": 2.819,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "ru-caliper__control__expert",
+    "split": "held_out",
+    "family": "ru-caliper",
+    "variant": "control",
+    "lang": "ru",
+    "reader": "expert",
+    "trace_counts": {
+      "findings": 0,
+      "open_questions": 0,
+      "unstated_premises": 1
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 3.817,
+        "lint_usd": 0.000369
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 3.425,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 3.025,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 3,
+          "reason": "Калипер переднего тормоза обычно крепится к вилке, а не к раме; формулировка неверна для переднего колеса.",
+          "edit": "Заменить «крепится к раме» на «крепится к раме или вилке»."
+        },
+        "seconds": 2.637,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "airlint-reviewer-en-astra",
+    "split": "d9",
+    "family": "airlint-reviewer-en-astra",
+    "variant": "full_doc",
+    "lang": "en",
+    "reader": "airlint-reviewer-en-astra",
+    "trace_counts": {
+      "findings": 7,
+      "open_questions": 9,
+      "unstated_premises": 8
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 30,
+          "reason": "MIS001: For airlint-reviewer-en-astra readers, “an unexpected boundary upstream can change the result even when the rhythm detector is working as designed” conflicts with this expectation: Each rule runs alone, so a change to one cannot affect another rule's findings. Explain why the observed result differs.",
+          "edit": "For airlint-reviewer-en-astra readers, “an unexpected boundary upstream can change the result even when the rhythm detector is working as designed” conflicts with this expectation: Each rule runs alone, so a change to one cannot affect another rule's findings. Explain why the observed result differs."
+        },
+        "seconds": 0.038,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 18,
+          "reason": "“Breath group” is introduced before it is defined. This reader needs to know what unit the timeline measures and that its air use is simulated, not measured from a speaker.",
+          "edit": "Replace “each predicted breath group’s duration and air use” with “the duration and simulated air use of each breath group (speech between two simulated breath refills)”."
+        },
+        "seconds": 3.928,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 18,
+          "reason": "“Breath group” and “air use” introduce an unfamiliar simulation model before it is explained. This reader needs a brief gloss to understand what the timeline reports rather than interpreting it as measured speech.",
+          "edit": "Replace “The timeline shows each predicted breath group’s duration and air use.” with “The timeline shows the predicted duration and simulated air use of each breath group—a stretch of speech between simulated breaths.”"
+        },
+        "seconds": 4.058,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 25,
+          "reason": "“Phonemes” is specialized terminology the reader may not know, and the pipeline description depends on understanding what it produces.",
+          "edit": "Replace “phonemes” with “speech sounds.”"
+        },
+        "seconds": 2.84,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "airlint-reviewer-en-terra",
+    "split": "d9",
+    "family": "airlint-reviewer-en-terra",
+    "variant": "full_doc",
+    "lang": "en",
+    "reader": "airlint-reviewer-en-terra",
+    "trace_counts": {
+      "findings": 9,
+      "open_questions": 13,
+      "unstated_premises": 4
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 73,
+          "reason": "LOD002: For airlint-reviewer-en-terra readers, check whether the conclusion at “UTF-16 columns” relies on “Unicode code points and UTF-16 code units can count characters differently after emoji”. Explain the link or qualify the conclusion.",
+          "edit": "For airlint-reviewer-en-terra readers, check whether the conclusion at “UTF-16 columns” relies on “Unicode code points and UTF-16 code units can count characters differently after emoji”. Explain the link or qualify the conclusion."
+        },
+        "seconds": 0.027,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 81,
+          "reason": "The reader knows token-based linting but not phonetics. This hierarchy introduces “Phoneme” without explanation and could leave them treating spoken units as spelling-derived units.",
+          "edit": "Add after the diagram: “A syllable is a spoken beat; a phoneme is an individual speech sound, not a letter. These units come from pronunciation analysis, not simply from spelling.”"
+        },
+        "seconds": 6.294,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 81,
+          "reason": "“Phoneme” is unexplained for this reader, who may interpret the hierarchy as spelling-based rather than pronunciation-based. That distinction is needed to understand the later timing and articulation checks.",
+          "edit": "Change to: `Token → Syllable → Phoneme (a speech sound, not a written letter)`."
+        },
+        "seconds": 5.319,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 81,
+          "reason": "“Syllable” and “phoneme” introduce phonetics terms without explanation, which may make the language-processing model hard to follow for a reviewer unfamiliar with phonetics.",
+          "edit": "Token → Syllable (spoken beat) → Phoneme (speech sound)"
+        },
+        "seconds": 2.497,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "airlint-reviewer-en-luna",
+    "split": "d9",
+    "family": "airlint-reviewer-en-luna",
+    "variant": "full_doc",
+    "lang": "en",
+    "reader": "airlint-reviewer-en-luna",
+    "trace_counts": {
+      "findings": 5,
+      "open_questions": 15,
+      "unstated_premises": 3
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 13,
+          "reason": "LOD003: For airlint-reviewer-en-luna readers, “`airlint.rules.REGISTRY`” appears without an explanation. Define the term at its first use.",
+          "edit": "For airlint-reviewer-en-luna readers, “`airlint.rules.REGISTRY`” appears without an explanation. Define the term at its first use."
+        },
+        "seconds": 0.037,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 5,
+          "reason": "“Breath groups” is an unfamiliar technical term for this reviewer and introduces a core analysis unit without explaining it.",
+          "edit": "Replace “breath groups that run too long” with “breath groups (stretches of speech between breaths) that run too long”."
+        },
+        "seconds": 3.814,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 5,
+          "reason": "“Breath groups” is an unfamiliar technical term for this reader and names a central kind of finding without explaining what is being measured.",
+          "edit": "Replace “breath groups that run too long” with “breath groups (stretches of speech between breaths) that run too long”."
+        },
+        "seconds": 2.956,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 13,
+          "reason": "The registry is a key entry point for reviewing rules, but its purpose is not clear from the name alone.",
+          "edit": "Rules registry: `airlint.rules.REGISTRY` (the collection of registered rules)"
+        },
+        "seconds": 1.104,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "airlint-reviewer-ru-luna",
+    "split": "d9",
+    "family": "airlint-reviewer-ru-luna",
+    "variant": "full_doc",
+    "lang": "ru",
+    "reader": "airlint-reviewer-ru-luna",
+    "trace_counts": {
+      "findings": 3,
+      "open_questions": 1,
+      "unstated_premises": 4
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 70,
+          "reason": "MIS001: Для читателей airlint-reviewer-ru-luna результат «общий контекст анализа» расходится с ожиданием «Правила работают независимо, и правка одного не меняет находки другого». Объясните причину расхождения.",
+          "edit": "Для читателей airlint-reviewer-ru-luna результат «общий контекст анализа» расходится с ожиданием «Правила работают независимо, и правка одного не меняет находки другого». Объясните причину расхождения."
+        },
+        "seconds": 0.022,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 43,
+          "reason": "Читатель знает структуры данных, но не фонетику: без пояснения Syllable и Phoneme он не сможет связать эту иерархию с последующим расчётом длительности и расхода воздуха.",
+          "edit": "Сразу после схемы добавить: «Syllable — слог, Phoneme — единица звукового представления речи, а не буква; модель использует эти единицы для оценки длительности произнесения и расхода воздуха»."
+        },
+        "seconds": 7.991,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 43,
+          "reason": "Читатель без подготовки в фонетике здесь впервые встречает Phoneme без пояснения и может принять фонемы за буквы. Это затруднит понимание следующего шага — расчёта длительности и расхода воздуха по фонемам.",
+          "edit": "После схемы добавить краткое пояснение: «Syllable — слог, Phoneme — фонема, звуковая единица языка, а не буква; модель описывает произношение, а не только написание»."
+        },
+        "seconds": 5.366,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 70,
+          "reason": "Утверждение о том, что правила используют общий контекст анализа, не поясняет, как это влияет на ревью: изменение общей логики может поменять входные данные и срабатывания нескольких правил. Это важно для читателя, который считает правила независимыми.",
+          "edit": "Добавьте короткое уточнение: поскольку правила используют общий контекст, изменение общей логики может повлиять на результаты нескольких проверок."
+        },
+        "seconds": 1.263,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "brainlint-reviewer-ru-astra",
+    "split": "d9",
+    "family": "brainlint-reviewer-ru-astra",
+    "variant": "full_doc",
+    "lang": "ru",
+    "reader": "brainlint-reviewer-ru-astra",
+    "trace_counts": {
+      "findings": 8,
+      "open_questions": 7,
+      "unstated_premises": 4
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 7,
+          "reason": "LOD002: Для читателей brainlint-reviewer-ru-astra проверьте, опирается ли вывод в предложении со словами «ревью этого коммита» на предположение «Путь от Markdown-файла до диагностики с координатами и списком затронутых читателей уже можно проследить». Обоснуйте связь или уточните вывод.",
+          "edit": "Для читателей brainlint-reviewer-ru-astra проверьте, опирается ли вывод в предложении со словами «ревью этого коммита» на предположение «Путь от Markdown-файла до диагностики с координатами и списком затронутых читателей уже можно проследить». Обоснуйте связь или уточните вывод."
+        },
+        "seconds": 0.019,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 21,
+          "reason": "Пример вывода опирается на ещё не объяснённые «шаг» и уровни знания 0–1. Читателю трудно связать числа 4/2 с анализом предложения и знаниями конкретной персоны.",
+          "edit": "В пояснении 4/2 замените «в шаге четыре понятия, которые читатель знает на уровне 0–1» на «в предложении четыре понятия, которых читатель не знает (уровень 0) или лишь узнаёт (уровень 1)»."
+        },
+        "seconds": 6.394,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 21,
+          "reason": "Шкала знаний ещё не введена: читатель не знает, что означают уровни 0–1, поэтому не сможет уверенно интерпретировать пример вывода `4/2!`.",
+          "edit": "После «на уровне 0–1» добавить «(не знает или лишь узнаёт)»."
+        },
+        "seconds": 6.517,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 7,
+          "reason": "В выводе сказано, что путь от Markdown до диагностики уже можно проследить, но не объяснено, почему это важно для ревью коммита и что именно этот путь позволяет проверить.",
+          "edit": "Уточните связь: например, добавьте, что этот путь позволяет проверить передачу и координаты диагностики, но сам по себе не подтверждает правильность сигнала."
+        },
+        "seconds": 1.154,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "brainlint-reviewer-ru-terra",
+    "split": "d9",
+    "family": "brainlint-reviewer-ru-terra",
+    "variant": "full_doc",
+    "lang": "ru",
+    "reader": "brainlint-reviewer-ru-terra",
+    "trace_counts": {
+      "findings": 10,
+      "open_questions": 2,
+      "unstated_premises": 3
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 8,
+          "reason": "MIS001: Для читателей brainlint-reviewer-ru-terra результат «моделирует нескольких читателей с разными знаниями и целями» расходится с ожиданием «Модель сама решает, трудно ли предложение для читателя». Объясните причину расхождения.",
+          "edit": "Для читателей brainlint-reviewer-ru-terra результат «моделирует нескольких читателей с разными знаниями и целями» расходится с ожиданием «Модель сама решает, трудно ли предложение для читателя». Объясните причину расхождения."
+        },
+        "seconds": 0.017,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 23,
+          "reason": "«Риторическая роль» — термин теории дискурса, с которой читатель не знаком. Без пояснения непонятно, какое именно сведение должно возвращать извлечение и что проверять при его ревью.",
+          "edit": "После «риторическую роль» добавить «(например, определение, пример или возражение)»."
+        },
+        "seconds": 4.362,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9206 + 0.1057)",
+        "seconds": 0.0
+      },
+      "D": {
+        "card": {
+          "line": 8,
+          "reason": "Профиль читателя указывает на заблуждение, что модель сама оценивает трудность предложения; здесь сказано лишь, что система моделирует разных читателей, поэтому устройство оценки остаётся неясным. Это первое место, где читатель может потерять нить.",
+          "edit": "Кратко уточните, что модель не оценивает трудность сама: общие сведения о предложении сопоставляются с состоянием и целью каждой персоны."
+        },
+        "seconds": 1.291,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "brainlint-reviewer-ru-luna",
+    "split": "d9",
+    "family": "brainlint-reviewer-ru-luna",
+    "variant": "full_doc",
+    "lang": "ru",
+    "reader": "brainlint-reviewer-ru-luna",
+    "trace_counts": {
+      "findings": 7,
+      "open_questions": 3,
+      "unstated_premises": 3
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 5,
+          "reason": "MIS001: Для читателей brainlint-reviewer-ru-luna результат «Его» расходится с ожиданием «Модель сама решает, трудно ли предложение для читателя». Объясните причину расхождения.",
+          "edit": "Для читателей brainlint-reviewer-ru-luna результат «Его» расходится с ожиданием «Модель сама решает, трудно ли предложение для читателя». Объясните причину расхождения."
+        },
+        "seconds": 0.027,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9045 + 0.1165)",
+        "seconds": 0.0
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9045 + 0.1329)",
+        "seconds": 0.0
+      },
+      "D": {
+        "card": {
+          "line": 5,
+          "reason": "Формулировка «моделировать чтение» может создать впечатление, что сама модель решает, трудно ли предложение читателю. Ниже описан другой механизм: извлечённые сигналы соотносятся с заранее заданными знаниями и порогами персоны.",
+          "edit": "Уточнить, что трудность оценивается по сигналам анализа и заданному профилю читателя, а не определяется моделью самостоятельно."
+        },
+        "seconds": 1.806,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "brainlint-reviewer-en-terra",
+    "split": "d9",
+    "family": "brainlint-reviewer-en-terra",
+    "variant": "full_doc",
+    "lang": "en",
+    "reader": "brainlint-reviewer-en-terra",
+    "trace_counts": {
+      "findings": 6,
+      "open_questions": 2,
+      "unstated_premises": 4
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 12,
+          "reason": "LOD002: For brainlint-reviewer-en-terra readers, check whether the conclusion at “that extraction” relies on “Each persona has knowledge and thresholds that can be used for comparison”. Explain the link or qualify the conclusion.",
+          "edit": "For brainlint-reviewer-en-terra readers, check whether the conclusion at “that extraction” relies on “Each persona has knowledge and thresholds that can be used for comparison”. Explain the link or qualify the conclusion."
+        },
+        "seconds": 0.021,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9654 + 0.0697)",
+        "seconds": 0.0
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9654 + 0.0815)",
+        "seconds": 0.0
+      },
+      "D": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "seconds": 0.66,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "tutorial-event-loop-en-terra",
+    "split": "d9",
+    "family": "tutorial-event-loop-en-terra",
+    "variant": "full_doc",
+    "lang": "en",
+    "reader": "tutorial-event-loop-en-terra",
+    "trace_counts": {
+      "findings": 6,
+      "open_questions": 0,
+      "unstated_premises": 5
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 38,
+          "reason": "MIS001: For tutorial-event-loop-en-terra readers, “each task” conflicts with this expectation: await blocks the thread until the result arrives. Explain why the observed result differs.",
+          "edit": "For tutorial-event-loop-en-terra readers, “each task” conflicts with this expectation: await blocks the thread until the result arrives. Explain why the observed result differs."
+        },
+        "seconds": 0.006,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 5,
+          "reason": "“Until it … can’t proceed without waiting” suggests that any wait automatically hands control back to the loop. A synchronous Django developer could therefore assume that blocking HTTP calls or time.sleep also let other tasks run.",
+          "edit": "Replace the last two sentences with: “A task gives control back to the event loop when it uses `await` on an operation that needs to wait, allowing another ready task to run. Ordinary blocking calls do not hand control back.”"
+        },
+        "seconds": 6.58,
+        "model": "gpt-6-astra"
+      },
+      "C": {
+        "card": {
+          "line": 5,
+          "reason": "This suggests that any operation that waits automatically hands control back to the loop. A synchronous Django developer could therefore assume that time.sleep or a blocking HTTP call also lets other tasks run.",
+          "edit": "Replace “a task runs until it reaches a point where it can’t proceed without waiting” with “a task runs until it explicitly yields control, typically by using `await` on an async operation that needs to wait; ordinary blocking calls do not yield control”."
+        },
+        "seconds": 3.819,
+        "model": "gpt-6-astra"
+      },
+      "D": {
+        "card": {
+          "line": 43,
+          "reason": "A synchronous Django developer may read “await waits” as meaning the whole thread is blocked, a misconception that would obscure how async helps with slow HTTP calls. Clarify that the task pauses while the event loop can run other tasks.",
+          "edit": "- **`await`** pauses the current task until an awaitable operation finishes; while it waits, control can return to the event loop, which can run other tasks."
+        },
+        "seconds": 1.179,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "tutorial-db-index-en-luna",
+    "split": "d9",
+    "family": "tutorial-db-index-en-luna",
+    "variant": "full_doc",
+    "lang": "en",
+    "reader": "tutorial-db-index-en-luna",
+    "trace_counts": {
+      "findings": 7,
+      "open_questions": 4,
+      "unstated_premises": 6
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 27,
+          "reason": "MIS001: For tutorial-db-index-en-luna readers, “ORM” conflicts with this expectation: The ORM creates the indexes a query needs automatically. Explain why the observed result differs.",
+          "edit": "For tutorial-db-index-en-luna readers, “ORM” conflicts with this expectation: The ORM creates the indexes a query needs automatically. Explain why the observed result differs."
+        },
+        "seconds": 0.007,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9655 + 0.0487)",
+        "seconds": 0.0
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9655 + 0.0637)",
+        "seconds": 0.0
+      },
+      "D": {
+        "card": {
+          "line": 27,
+          "reason": "The reader may assume that defining an index in an ORM model automatically creates it in the database. Clarify that the definition must be applied through a migration or equivalent database change.",
+          "edit": "In an ORM, you might define the same thing in a model or migration; the definition only takes effect in the database when it’s applied. The database does the indexing and query planning."
+        },
+        "seconds": 1.235,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "tutorial-git-rebase-ru-astra",
+    "split": "d9",
+    "family": "tutorial-git-rebase-ru-astra",
+    "variant": "full_doc",
+    "lang": "ru",
+    "reader": "tutorial-git-rebase-ru-astra",
+    "trace_counts": {
+      "findings": 3,
+      "open_questions": 0,
+      "unstated_premises": 4
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 11,
+          "reason": "MIS001: Для читателей tutorial-git-rebase-ru-astra результат «merge-коммит» расходится с ожиданием «rebase удаляет изменения, которых нет в основной ветке». Объясните причину расхождения.",
+          "edit": "Для читателей tutorial-git-rebase-ru-astra результат «merge-коммит» расходится с ожиданием «rebase удаляет изменения, которых нет в основной ветке». Объясните причину расхождения."
+        },
+        "seconds": 0.002,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9656 + 0.0431)",
+        "seconds": 0.0
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9656 + 0.0541)",
+        "seconds": 0.0
+      },
+      "D": {
+        "card": {
+          "line": 1,
+          "reason": "Для читателя, который ещё не делал rebase, неясно, что именно означает «новая база» и откуда она берётся. Дальше пример показывает это на `main`, но в определении полезно сразу связать перенос с выбранной целевой веткой.",
+          "edit": "Уточни, что при `git rebase main` коммиты ветки переносятся поверх последнего коммита `main`."
+        },
+        "seconds": 1.27,
+        "model": "gpt-6-luna"
+      }
+    }
+  },
+  {
+    "id": "tutorial-tls-handshake-ru-luna",
+    "split": "d9",
+    "family": "tutorial-tls-handshake-ru-luna",
+    "variant": "full_doc",
+    "lang": "ru",
+    "reader": "tutorial-tls-handshake-ru-luna",
+    "trace_counts": {
+      "findings": 8,
+      "open_questions": 1,
+      "unstated_premises": 3
+    },
+    "arms": {
+      "A": {
+        "card": {
+          "line": 12,
+          "reason": "MIS001: Для читателей tutorial-tls-handshake-ru-luna результат «Проверяет сервер» расходится с ожиданием «Замочек в браузере означает, что сайт безопасен». Объясните причину расхождения.",
+          "edit": "Для читателей tutorial-tls-handshake-ru-luna результат «Проверяет сервер» расходится с ожиданием «Замочек в браузере означает, что сайт безопасен». Объясните причину расхождения."
+        },
+        "seconds": 0.007,
+        "lint_usd": 0.0
+      },
+      "B": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9658 + 0.0609)",
+        "seconds": 0.0
+      },
+      "C": {
+        "card": {
+          "line": 0,
+          "reason": "",
+          "edit": ""
+        },
+        "error": "RuntimeError: Budget cap 1.0 would be exceeded (0.9658 + 0.0790)",
+        "seconds": 0.0
+      },
+      "D": {
+        "card": {
+          "line": 50,
+          "reason": "Читатель может решить, что сертификат и правда не участвует в шифровании: здесь сказано лишь, что он не шифрует каждый запрос, но не объяснено, что содержащийся в нём открытый ключ помогает проверить сервер, а ключи трафика стороны выводят отдельно.",
+          "edit": "Уточнить, что открытый ключ из сертификата не служит ключом для шифрования HTTP-трафика; рабочие ключи стороны выводят отдельно при рукопожатии."
+        },
+        "seconds": 1.336,
+        "model": "gpt-6-luna"
+      }
+    }
+  }
+]
