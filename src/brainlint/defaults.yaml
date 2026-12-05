@@ -55,9 +55,12 @@ llm:
     gpt-4.1-mini: {input: 0.40, cached_input: 0.10, output: 1.60}
 
 # Rule severity applies when the primary persona is affected. Other findings use info (D17).
+# Enabled by default (#312): only rules with measured helpful findings on D9 and golden hits
+# (MIS001, LOD002, LOD003). Experimental rules default to enabled: false and can be opted into
+# via `rules: {ID: {enabled: true}}`.
 rules:
-  LOD001:   # overload: concepts introduced or used in one step exceed the load ceiling (D14)
-    enabled: true
+  LOD001:   # experimental (#312): overload — concepts introduced or used in one step exceed load_ceiling (D14)
+    enabled: false
     params: {}
   LOD002:   # missing-bridge
     enabled: true
@@ -65,11 +68,11 @@ rules:
   LOD003:   # undefined-term: a level 0-1 concept used as known without introduction (D14)
     enabled: true
     params: {method: code, threshold: 0.90}
-  MEM001:   # cold-reference (D13)
-    enabled: true
+  MEM001:   # experimental (#312): cold-reference (D13)
+    enabled: false
     params: {}
-  RED001:   # redundant (D16)
-    enabled: true
+  RED001:   # experimental (#312): redundant (D16)
+    enabled: false
     params: {method: code, threshold: 0.50}
   RED002:   # experimental per-reader Decisions predicate (#32), explicitly opt in
     enabled: false
@@ -78,16 +81,16 @@ rules:
   MIS001:   # misconception-clash (D11)
     enabled: true
     params: {method: code, threshold: 0.99}
-  QUD001:   # unmotivated
-    enabled: true
+  QUD001:   # experimental (#312): unmotivated
+    enabled: false
     params: {}
-  QUD002:   # unanswered-question: raised and not answered by the end of the section (D9)
-    enabled: true
+  QUD002:   # experimental (#312): unanswered-question (D9)
+    enabled: false
     params: {}
-  QUD003:   # open-question-overload: too many open questions for a persona (D21)
-    enabled: true
+  QUD003:   # experimental (#312): open-question-overload (D21)
+    enabled: false
     params:
       max_open_questions: 3      # assumption (D21), to be sourced by research
-  REF001:   # dangling-reference (D9)
-    enabled: true
+  REF001:   # experimental (#312): dangling-reference (D9)
+    enabled: false
     params: {}

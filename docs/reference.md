@@ -73,19 +73,21 @@ Live and extraction-only replay runs use the same decider. Fixtures containing e
 signals replay those decisions. Run `uv run python -m tests.golden_runner` for the offline
 comparison with the annotated English and Russian cases.
 
-| Id | Name | What it flags |
-|---|---|---|
-| LOD001 | overload | Too many new or not-yet-integrated elements in one step |
-| LOD002 | missing-bridge | A step that needs an unstated prerequisite or inference |
-| LOD003 | undefined-term | Uses a term the persona does not know as if it were known |
-| MEM001 | cold-reference | A concept reused after it went cold, without a reminder |
-| RED001 | redundant | Adds nothing for this persona |
-| RED002 | off-goal | Content irrelevant to the persona's reading goal |
-| MIS001 | misconception-clash | Contradicts the persona's misconception without addressing it |
-| QUD001 | unmotivated | Answers a question the reader does not have yet |
-| QUD002 | unanswered-question | Raises a question the section never answers |
-| QUD003 | open-question-overload | More open questions pending than the reader can hold |
-| REF001 | dangling-reference | Refers to something the text never introduced |
+| Id | Name | Default | What it flags |
+|---|---|---|---|
+| LOD001 | overload | experimental (`enabled: false`) | Too many new or not-yet-integrated elements in one step |
+| LOD002 | missing-bridge | enabled | A step that needs an unstated prerequisite or inference |
+| LOD003 | undefined-term | enabled | Uses a term the persona does not know as if it were known |
+| MEM001 | cold-reference | experimental (`enabled: false`) | A concept reused after it went cold, without a reminder |
+| RED001 | redundant | experimental (`enabled: false`) | Adds nothing for this persona |
+| RED002 | off-goal | experimental (`enabled: false`) | Content irrelevant to the persona's reading goal |
+| MIS001 | misconception-clash | enabled | Contradicts the persona's misconception without addressing it |
+| QUD001 | unmotivated | experimental (`enabled: false`) | Answers a question the reader does not have yet |
+| QUD002 | unanswered-question | experimental (`enabled: false`) | Raises a question the section never answers |
+| QUD003 | open-question-overload | experimental (`enabled: false`) | More open questions pending than the reader can hold |
+| REF001 | dangling-reference | experimental (`enabled: false`) | Refers to something the text never introduced |
+
+By default only `LOD002`, `LOD003` and `MIS001` are enabled (#312). Experimental rules stay available via `rules: {ID: {enabled: true}}` in your config; promoting a rule to default requires passing the quality gate (#307) and independent evaluation (#263).
 
 ### Experimental per-rule Decisions
 

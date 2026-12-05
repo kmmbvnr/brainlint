@@ -61,6 +61,7 @@ def test_sentence_cuts_require_redundant_content(lang, claim, filler, repeat, ma
     config = load_config(
         overrides={
             "lang": lang,
+            "rules": {"RED001": {"enabled": True}},
             "personas": [
                 {
                     "id": "target",

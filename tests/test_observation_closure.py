@@ -192,6 +192,7 @@ def test_grounded_command_answer_in_code_block_closes_question(lang, question, c
     cfg = load_config(
         overrides={
             "lang": lang,
+            "rules": {"QUD002": {"enabled": True}},
             "personas": [
                 {
                     "id": "target",
@@ -310,6 +311,7 @@ def test_recorded_extract_v5_independent_controls_offline(name, lang, expect_qud
     cfg = load_config(
         overrides={
             "lang": lang,
+            "rules": {"QUD002": {"enabled": True}},
             "personas": [
                 {
                     "id": "target",

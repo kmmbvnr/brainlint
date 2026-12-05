@@ -39,7 +39,10 @@ def test_only_related_fence_supports_example_and_following_mechanism(code, rules
         }
     )
     source = make_source("tiles.md", f"{cue}\n\n~~~\n{code}\n~~~\n\n{explanation}", "markdown")
-    result = lint(source, load_config(), ReplayExtractor(fixture))
+    config = load_config(
+        overrides={"rules": {"RED001": {"enabled": True}, "QUD001": {"enabled": True}}}
+    )
+    result = lint(source, config, ReplayExtractor(fixture))
     assert [d.rule_id for d in result.diagnostics] == rules
 
 

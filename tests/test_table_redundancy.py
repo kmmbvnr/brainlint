@@ -41,7 +41,7 @@ def test_lookup_cells_survive_redundancy_advice(
     config = load_config(
         overrides={
             "lang": lang,
-            "rules": {"RED001": {"params": {"method": method}}},
+            "rules": {"RED001": {"enabled": True, "params": {"method": method}}},
             "personas": [
                 {
                     "id": "target",

@@ -63,3 +63,7 @@ personas:
 llm:
   backend: replay
   fixtures: fixtures   # hand-written responses, relative to this file
+
+rules:
+  LOD001: {enabled: true}  # opt-in experimental rule for this multi-rule example
+  RED001: {enabled: true}  # opt-in experimental rule for this multi-rule example

@@ -66,7 +66,18 @@ Plain paragraph.
             }
         )
     )
-    args = ["check", str(path), "--backend", "replay", "--fixtures", str(fixture)]
+    cfg = tmp_path / "brainlint.yaml"
+    cfg.write_text("rules:\n  QUD002:\n    enabled: true\n", encoding="utf-8")
+    args = [
+        "check",
+        str(path),
+        "--config",
+        str(cfg),
+        "--backend",
+        "replay",
+        "--fixtures",
+        str(fixture),
+    ]
     assert cli.main([*args, "--format", "json"]) == 1
     result = json.loads(capsys.readouterr().out)
     gap = next(d for d in result["diagnostics"] if d["rule_id"] == "QUD002")
