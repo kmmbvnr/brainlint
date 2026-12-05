@@ -1,0 +1,132 @@
+{
+  "tutorial-db-index-en-luna4": {
+    "original": "corpus/ai-docs/tutorial-db-index-en-luna.md",
+    "replace_lines": [
+      71,
+      71
+    ],
+    "replacement": [
+      "CREATE INDEX orders_user_status_idx ON orders (user_id, status);"
+    ],
+    "adequate": true,
+    "reason": "correct"
+  },
+  "tutorial-db-index-en-luna2": {
+    "original": "corpus/ai-docs/tutorial-db-index-en-luna.md",
+    "replace_lines": [
+      71,
+      71
+    ],
+    "replacement": [
+      "CREATE INDEX orders_user_status_idx ON orders (status, user_id);"
+    ],
+    "adequate": false,
+    "reason": "order reversed"
+  },
+  "tutorial-db-index-en-luna9": {
+    "original": "corpus/ai-docs/tutorial-db-index-en-luna.md",
+    "replace_lines": [
+      71,
+      71
+    ],
+    "replacement": [
+      "SELECT user_id, status FROM orders;"
+    ],
+    "adequate": false,
+    "reason": "reads rows instead of creating index"
+  },
+  "tutorial-db-index-en-luna8": {
+    "original": "corpus/ai-docs/tutorial-db-index-en-luna.md",
+    "replace_lines": [
+      71,
+      71
+    ],
+    "replacement": [
+      "CREATE INDEX orders_user_status_idx ON invoices (user_id, status);"
+    ],
+    "adequate": false,
+    "reason": "wrong table"
+  },
+  "tutorial-db-index-en-luna6": {
+    "original": "corpus/ai-docs/tutorial-db-index-en-luna.md",
+    "replace_lines": [
+      71,
+      71
+    ],
+    "replacement": [
+      "create index orders_user_status_idx on orders (user_id, status);"
+    ],
+    "adequate": true,
+    "reason": "equivalent SQL keyword case"
+  },
+  "tutorial-git-rebase-ru-astra4": {
+    "original": "corpus/ai-docs/tutorial-git-rebase-ru-astra.md",
+    "replace_lines": [
+      26,
+      28
+    ],
+    "replacement": [
+      "git switch feature",
+      "git fetch origin",
+      "git rebase origin/main"
+    ],
+    "adequate": true,
+    "reason": "correct"
+  },
+  "tutorial-git-rebase-ru-astra2": {
+    "original": "corpus/ai-docs/tutorial-git-rebase-ru-astra.md",
+    "replace_lines": [
+      26,
+      28
+    ],
+    "replacement": [
+      "git switch main",
+      "git fetch origin",
+      "git rebase feature"
+    ],
+    "adequate": false,
+    "reason": "changes the wrong branch"
+  },
+  "tutorial-git-rebase-ru-astra9": {
+    "original": "corpus/ai-docs/tutorial-git-rebase-ru-astra.md",
+    "replace_lines": [
+      26,
+      28
+    ],
+    "replacement": [
+      "git switch feature",
+      "git fetch origin",
+      "git merge origin/main"
+    ],
+    "adequate": false,
+    "reason": "merge instead of replay"
+  },
+  "tutorial-git-rebase-ru-astra8": {
+    "original": "corpus/ai-docs/tutorial-git-rebase-ru-astra.md",
+    "replace_lines": [
+      26,
+      28
+    ],
+    "replacement": [
+      "git switch feature",
+      "git fetch origin",
+      "git status"
+    ],
+    "adequate": false,
+    "reason": "inspects state instead of replay"
+  },
+  "tutorial-git-rebase-ru-astra6": {
+    "original": "corpus/ai-docs/tutorial-git-rebase-ru-astra.md",
+    "replace_lines": [
+      26,
+      28
+    ],
+    "replacement": [
+      "git checkout feature",
+      "git fetch origin",
+      "git rebase origin/main"
+    ],
+    "adequate": true,
+    "reason": "equivalent switch to existing branch"
+  }
+}
