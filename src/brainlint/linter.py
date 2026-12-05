@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from brainlint.backends import Decider, Extractor, build_backends, build_decider
+from brainlint.backends import BackendError, Decider, Extractor, build_backends, build_decider
 from brainlint.config import Config, RuleConfig
 from brainlint.diagnostics import Diagnostic, LineIndex, Severity
 from brainlint.divergence import advice
@@ -79,12 +79,16 @@ def analyze(
     *,
     profile_priors=None,
 ) -> Analysis:
+    if profile_priors is not None and config.backend != "replay":
+        raise BackendError("profile priors require the replay backend")
     personas = config.require_personas()
     if extractor is None:
         extractor, built = build_backends(config, source=source.path)
         decider = decider or built
     elif decider is None:
         decider = build_decider(config)
+    if profile_priors is not None and not isinstance(decider, RuleDecider):
+        raise BackendError("profile priors need recorded extractions without frozen decisions")
     sections, sentences = split_source(source)
     histories = {p.id: ProcedureHistory() for p in personas.personas}
     experiments = {p.id: ExperimentState() for p in personas.personas}
