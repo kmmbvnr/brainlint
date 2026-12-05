@@ -206,11 +206,14 @@ class RuleDecider:
             concepts["LOD001"] = [r.concept for r in loaded]
             evidence["LOD001"] = dense[0]
             detail["LOD001"] = ", ".join(dict.fromkeys(dense))
+        repeated_claims = bool(extraction.claims) and state.claims.issuperset(extraction.claims)
+        empty_filler = extraction.role == Role.FILLER and not extraction.claims and not refs
         if (
-            not sentence.protected_table_entry
+            not sentence.protected_sentence_cut
+            and not sentence.protected_table_entry
             and extraction.role in (Role.FILLER, Role.PARAPHRASE)
             and not introduced
-            and not set(extraction.claims) - state.claims
+            and (empty_filler or repeated_claims)
         ):
             evidence["RED001"] = sentence.text
         for rule, threshold in self.semantic.items():
