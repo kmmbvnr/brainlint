@@ -28,6 +28,14 @@ One synthetic counter passage and its Russian translation ask how to clear the c
 
 A supplied matching closure at 3 changes subsequent counts. With exact evidence present, the explanatory readers receive a useful first QUD location at 5, but the operators' first need is 7. In the different/absent variants only the operator unfamiliar with the procedure receives the correct first location. With a correct command and the closure withheld, no profile gets its first useful QUD location. Across the four conditions, first location agreed in 4/16 profile-condition slots in each language. Translations, prefixes, and paired profiles are repeated measurements of one setting. The position score excludes the quality of the proposed edit. Each of the four author questions remains legitimate to track as a feature of the text even when it does not block a reader.
 
+## Independent QA
+
+QA froze eight English/Russian passages about working copies, with four combinations of goal and prior per passage. We ran the ordinary CLI on all 32 before receiving the key. Four readings needed an edit: the operator lacked the command and saw a wrong or missing example. All four missed their first useful warning. The other 28 correctly stayed quiet. No QUD warning fired, so warning precision is undefined. The command section contained only four prose sentences, below the default five-sentence threshold. Silence had very different consequences for the 28 and the four.
+
+The command question stayed in the final reader summary in 24/24 readings, including eight with the correct command. The explicit prose answer in the explanatory contrast closed in 8/8. On the real README, independent QA located the first QUD warning at line 9 on all six runs. Later, the line-57 edit was useful to a practical reader lacking the command on the help and empty variants, and redundant on the intact page. QA judgments describe simulated readers; the panels share a translated setting, and all non-README extractions here were supplied. [QA protocol](https://github.com/kmmbvnr/brainlint/issues/278#issuecomment-7431024188) · [Independent verdict](https://github.com/kmmbvnr/brainlint/issues/278#issuecomment-7431064503)
+
+QA Codex supplied the original panel, configurations, records and judgments under CC0 on 2026-12-05. The bundled panel reproduced all 32 originally delivered CLI ledgers. The adjudication key is byte-identical to the frozen SHA-256 87034ec33e1e4186013b94069058ab03fa5f9f5ad5398c8e0cfa7a5d63caa8ae. [Inputs](qa-panel.json) · [Released key](qa-key.json)
+
 ## Where the behavior originates
 
 1. `_TextState.advance` opens and closes questions for the text. `_grounded_answer` requires more than a bare close ID, but a shared topic reference or a supplied prerequisite can satisfy the guard. It does not establish which operation or result answers this reader. [Pipeline](../../../src/brainlint/pipeline.py)
@@ -42,4 +50,4 @@ Separately test whether a question is needed for the reader's next step. A candi
 
 ## Reproduce
 
-From the repository root with the project interpreter active, run `PYTHONPATH=src python docs/research/question-ownership/replay.py > ledger.json`. The script uses Git to read the historical public README and launches the ordinary CLI in offline replay mode. It emits the QUD warnings and each reader's open list for six README runs and all 48 prefixes of the controlled passages. Review the per-reader lists and the evidence lines together. All captures used runtime a76543c, with zero model calls.
+From the repository root with the project interpreter active, run `PYTHONPATH=src python docs/research/question-ownership/replay.py > ledger.json`. The script uses Git to read the historical public README and launches the ordinary CLI in offline replay mode. It emits the QUD warnings and each reader's open list for six README runs, all 48 prefixes of the controlled passages and 32 independent QA runs. Review the per-reader lists and the evidence lines together. All captures used runtime a76543c, with zero model calls.
