@@ -4,7 +4,7 @@ from brainlint.models import Role
 from brainlint.rules.messages import message
 
 
-def paired_edit(step, reader, primary, profile, steps_by_id, repairs, index):
+def paired_edit(step, reader, primary, profile, steps_by_id, repairs):
     if primary.rule_id not in ("LOD002", "LOD003"):
         return None
     if step.extraction.role not in (Role.INSTRUCTION, Role.CLAIM):
@@ -36,13 +36,12 @@ def paired_edit(step, reader, primary, profile, steps_by_id, repairs, index):
         ):
             definition = other.sentence
 
-    reason_line = repairs.get((reader.persona_id, step.sentence.id, reason.detail))
-    definition_line = index.position(definition.span[0])[0] if definition else None
+    reason_source = repairs.get((reader.persona_id, step.sentence.id, reason.detail))
     # Separately sourced evidence distinguishes two changes from two labels
     # for one edit. A single later sentence can itself provide both.
-    if definition_line and definition_line == reason_line:
+    if definition is not None and definition.id == reason_source:
         return None
-    if not reason_line and not definition:
+    if not reason_source and not definition:
         # Distinct, explicitly configured prior needs are stronger evidence than
         # two model-generated IDs. A proposed gloss of the very term can itself
         # be the missing premise, so leave that ambiguous case as one edit.
@@ -54,9 +53,9 @@ def paired_edit(step, reader, primary, profile, steps_by_id, repairs, index):
         if not independent:
             return None
     if primary.rule_id == "LOD003":
-        return ("LOD002", reason.quote, reason.detail, reason_line)
+        return ("LOD002", reason.quote, reason.detail, reason_source)
     if definition is not None:
-        return ("LOD003", term.quote, definition.text, definition_line)
+        return ("LOD003", term.quote, definition.text, definition.id)
     return None
 
 

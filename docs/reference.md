@@ -48,7 +48,11 @@ the rules with their `implemented` flag.
 
 The per-sentence decider implements LOD001–003, MEM001, MIS001, QUD001 and RED001.
 It reports the highest-priority enabled finding for each reader. Lower-priority matches
-appear in JSON under `metrics.also`, keyed by persona. Definitions and examples update
+appear in JSON under `metrics.also`, keyed by persona. When identifying a term and justifying a
+conclusion require separate edits for that reader, the ordinary and explained reports show both.
+An additional edit in the same diagnostic appears in `metrics.additional_edits`, with the affected
+readers and any later source span. A later use of the same term is a source to compare; a linked
+causal repair can support moving a specific explanation. Definitions and examples update
 mastery after the sentence is scored. Once the article is complete, the post-pass checks
 late explanations, dangling references (REF001), example coverage, sustained familiar
 passages (RED001), unanswered section questions (QUD002) and open-question overload

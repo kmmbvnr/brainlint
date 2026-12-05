@@ -71,6 +71,8 @@ def test_a_definition_in_another_context_is_only_a_source_to_compare():
     (diagnostic,) = r.diagnostics
     (addition,) = diagnostic.metrics["additional_edits"]
     assert addition["source_line"] == 3 and addition["detail"] == other
+    start, end = addition["source_span"]
+    assert r.source_text[start:end] == other
     assert "identify what" in diagnostic.message and "move" not in diagnostic.message
     assert "Compare its use on line 3" in diagnostic.message
 

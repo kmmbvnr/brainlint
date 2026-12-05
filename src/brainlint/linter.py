@@ -209,8 +209,8 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
     The affected personas are merged into ``metrics.personas`` and named in the message.
     """
     order = ctx.analysis.personas.ids
-    repair_lines = {
-        (reader.persona_id, event["earlier"], event["premise"].rstrip(".")): event["line"]
+    repair_sources = {
+        (reader.persona_id, event["earlier"], event["premise"].rstrip(".")): event["sentence"]
         for step in ctx.analysis.steps
         for reader in step.personas
         for event in reader.reading_events
@@ -234,12 +234,11 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     signal,
                     profiles[reader.persona_id],
                     steps_by_id,
-                    repair_lines,
-                    ctx.index,
+                    repair_sources,
                 )
                 if not extra:
                     continue
-                rule, quote, detail, line = extra
+                rule, quote, detail, source = extra
                 group_key = (rule, signal.span or step.sentence.span, "")
                 existing = groups.get(group_key, {})
                 # Share the same move across audiences when another reader already
@@ -247,7 +246,7 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 if rule == "LOD002" and any(
                     other.quote == quote
                     and other.detail == detail
-                    and repair_lines.get((rid, step.sentence.id, detail)) == line
+                    and repair_sources.get((rid, step.sentence.id, detail)) == source
                     for rid, signals in existing.items()
                     for other in signals
                 ):
@@ -307,8 +306,10 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     evidence.setdefault(reader, []).append(item)
                     repaired_at = None
                     if rule_id == "LOD002" and not variant:
-                        repaired_at = repair_lines.get((reader, step.sentence.id, signal.detail))
-                        if repaired_at:
+                        repair_id = repair_sources.get((reader, step.sentence.id, signal.detail))
+                        if repair_id:
+                            repair = steps_by_id[repair_id].sentence
+                            repaired_at = ctx.index.position(repair.span[0])[0]
                             item["repair_line"] = repaired_at
                     key = (
                         signal.quote,
@@ -341,7 +342,9 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
             companion_audiences = additions.get((rule_id, span, variant), {})
             if companion_audiences:
                 edits = []
-                for (rule, quote, detail, line), ids in companion_audiences.items():
+                for (rule, quote, detail, source_id), ids in companion_audiences.items():
+                    source = steps_by_id[source_id].sentence if source_id else None
+                    line = ctx.index.position(source.span[0])[0] if source else None
                     action = edit_message(ctx.config.lang, rule, ids, quote, detail, line)
                     edits.append(
                         dict(
@@ -350,6 +353,7 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                             quote=quote,
                             detail=detail,
                             source_line=line,
+                            source_span=source.span if source else None,
                             message=action,
                         )
                     )
