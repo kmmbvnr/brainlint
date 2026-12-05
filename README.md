@@ -37,7 +37,23 @@ Restore the sentence about spin and orbit just before that conclusion. The edite
 uv run brainlint check "$sample/intact.md" --backend replay --fixtures "$sample/intact.json"
 ```
 
-By default, Brainlint runs the rules with measured helpful findings (`LOD002`, `LOD003`, `MIS001`). Experimental rules (`LOD001`, `MEM001`, `RED001`, `RED002`, `QUD001`, `QUD002`, `QUD003`, `REF001`) are off by default and can be opted into in your config with `rules: {ID: {enabled: true}}`.
+## Rules
+
+By default, Brainlint enables the rules with measured helpful findings (`LOD002`, `LOD003`, `MIS001`). Experimental rules default to `enabled: false` and can be turned on in config with `rules: {ID: {enabled: true}}`.
+
+| Id | Name | Default | What it flags |
+|---|---|---|---|
+| LOD002 | missing-bridge | enabled | A step that needs an unstated prerequisite or inference |
+| LOD003 | undefined-term | enabled | Uses a term the persona does not know as if it were known |
+| MIS001 | misconception-clash | enabled | Contradicts the persona's misconception without addressing it |
+| LOD001 | overload | experimental | Too many new or not-yet-integrated elements in one step |
+| MEM001 | cold-reference | experimental | A concept reused after it went cold, without a reminder |
+| RED001 | redundant | experimental | Adds nothing for this persona: filler, repeat, or over-explained for an expert |
+| RED002 | off-goal | experimental | Content irrelevant to the persona's reading goal |
+| QUD001 | unmotivated | experimental | Answers a question the reader does not have yet |
+| QUD002 | unanswered-question | experimental | Raises a question the text never answers by the end of the section |
+| QUD003 | open-question-overload | experimental | More open questions pending than the reader can hold; the reader loses the goal |
+| REF001 | dangling-reference | experimental | Refers to something the text never introduced: "these things", "the earlier renames" |
 
 Use `--explain` to see suggested edits in reading order. Use `--reader-summary` to see what the simulated reader takes away and which questions remain open. You decide which findings fit your readers.
 
