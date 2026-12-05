@@ -1,75 +1,42 @@
 # brainlint
 
-Brainlint helps you find the sentence where a reader may lose the thread of a tutorial. It reads English or Russian one sentence at a time and tracks what the text has explained so far.
+Find the sentence where a reader may lose the thread of your draft. Brainlint reads one sentence at a time and points to explanations your audience may need earlier.
 
-Consider a JavaScript tutorial that sets a timer with a delay of zero, then prints a message. The next sentence says:
+## Check your draft
 
-> This prints "now" first.
-
-A reader who expects the timer to run immediately can see the result and still wonder why it happened.
-
-## Try the example without an API key
-
-From a checkout of this repository, use Python 3.12 or later and uv. The first command installs the dependencies. The check itself runs offline using the example's recorded responses.
-
-```sh
-uv sync
-uv run brainlint check examples/en/event-loop.md --config examples/en/brainlint.yaml \
-  --fixtures examples/en/fixtures/event-loop.json
-```
-
-One line of the output refers to the sentence above:
-
-```text
-examples/en/event-loop.md:17:1: LOD002 [warning] For target and expert readers, “This” depends on an unstated step: The callback passed to setTimeout runs after the current synchronous code, even when the delay is 0 ms. Supply the missing inference.
-```
-
-Open line 17, column 1. The next sentence already explains that the timer waits in the queue. You could keep the original order, or bring the reason forward:
-
-> A delay of zero schedules the timer. JavaScript finishes the current script before it runs the timer callback, so "now" prints first.
-
-You may decide your readers already know this. Each warning is a suggestion to check against your audience. In particular, the word “expert” here names one configured profile. A warning for that profile tells you little about what an actual expert would find difficult.
-
-## Check your own article
-
-Save your draft as `article.md`. Brainlint reads your OpenAI key from a shell environment variable named `OPENAI_API_KEY`. Once you have set it, run:
+From this checkout, use Python 3.12 or later and [uv](https://docs.astral.sh/uv/). Set `OPENAI_API_KEY` in your shell, then run:
 
 ```sh
 uv run brainlint check article.md
 ```
 
-The default backend sends the article to OpenAI a sentence at a time and bills new requests to your API account. To load the key from a local file, use `uv run --env-file .env brainlint check article.md`. Keep `.env` out of version control.
+No configuration is required. The default profile represents a general reader. Brainlint sends the draft to OpenAI a sentence at a time. Your API account pays for new requests. Repeating an unchanged check can reuse cached responses.
 
-You can start without a config. Brainlint uses a general reader unless the current directory contains `brainlint.yaml`. To describe your audience, run `uv run brainlint init`. Enter the reader's goal and the concepts they already know. For example, a JavaScript programmer may know what a callback is but still need an explanation of the task queue. You can compare several readers in one check. [English example profile](examples/en/brainlint.yaml) · [Russian example profile](examples/ru/brainlint.yaml)
+Check Markdown, plain text or reStructuredText. For Russian, add `--lang ru`. To describe what your own audience already knows, run `uv run brainlint init`. If you keep your key in a local `.env` file, use `uv run --env-file .env brainlint check article.md`.
 
-## Read the report
+## See what an edit changes
 
-- Use `--explain` to see the findings in reading order and the suggested edits for each audience.
-- Use `--reader-summary` to see what readers may take away and which questions remain open. Add `--explain` for every recorded gap, repair and source quotation. Both views use the same extraction.
-- Use `--format json` for diagnostics with paths, lines and columns. The command exits with 0 for a clean run, 1 for findings and 2 for an error.
+An astronomy passage starts with the conclusion that the Moon always shows Earth the same face. A reader needs one fact first. The Moon spins once in the time it takes to orbit Earth once.
 
-Brainlint can miss a missing premise or flag a passage that readers understand. The evaluation shows examples of both. [Tutorial evaluation](qa/reports/integrated-extraction-cli.md)
-
-## Inputs, recordings and settings
-
-Pass a Markdown, plain text or reStructuredText file, or a directory to search recursively. For piped input, use `-` and select its format with `--stdin-format md` or `--stdin-format rst`. Brainlint checks one language per run. Add `--lang ru` for Russian.
-
-For a repeatable review, add `--record review.json` when checking an article. To review that version offline, run:
+Try the passage without an API key. These commands use recorded OpenAI extractions from two versions of an OpenStax paragraph. The current rules compute the findings on each run. [Source and recording details](qa/samples/published-bridges/README.md)
 
 ```sh
-uv run brainlint check article.md --backend replay --fixtures review.json
+sample=qa/samples/published-bridges/en
+uv run brainlint check "$sample/deleted.md" --backend replay --fixtures "$sample/deleted.json"
 ```
 
-The recording must cover the sentences you check. After an edit, use the OpenAI backend to extract the new text. It caches responses by model, prompt version and reader context in `~/.cache/brainlint`. Set `BRAINLINT_CACHE` to choose another directory.
+The first finding points to the conclusion:
 
-Use `BRAINLINT_OFFLINE=1` for a cache-only run. Recovery requires a complete recording of the article. If you have one in the older format, you can select it when a partial newer recording causes a miss:
+```text
+qa/samples/published-bridges/en/deleted.md:3:1: LOD002 [warning] For target readers, add this before the sentence containing “Moon”. The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth.
+```
+
+Restore the sentence about spin and orbit just before that conclusion. The edited passage produces no findings:
 
 ```sh
-BRAINLINT_OFFLINE=1 BRAINLINT_OFFLINE_VERSION=extract-v2 uv run brainlint check article.md
+uv run brainlint check "$sample/intact.md" --backend replay --fixtures "$sample/intact.json"
 ```
 
-Use `extract-v3` to select that version instead. Without a selector, Brainlint looks for the current version first and falls back to the older one on a miss. Each hit must match the full request context.
+Use `--explain` to see suggested edits in reading order. Use `--reader-summary` to see what the simulated reader takes away and which questions remain open. You decide which findings fit your readers.
 
-The reference explains each rule, the Python API and the recording format. Optional checks can add model requests. [Configuration and rule reference](docs/reference.md) · [Default settings](src/brainlint/defaults.yaml) · [Decision-layer comparison](docs/research/decider-comparison.md) · [Decision on optional rules](https://github.com/kmmbvnr/brainlint/issues/24#issuecomment-7410897357)
-
-For the reader model and its assumptions, see the concept and methodology. Contributors can find the test and review process in the team workflow. [Concept](docs/CONCEPT.md) · [Methodology](docs/METHODOLOGY.md) · [Team workflow](docs/WORKFLOW.md) · [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data)
+[CLI, settings and Python API](docs/reference.md) · [How the reader model works](docs/CONCEPT.md)

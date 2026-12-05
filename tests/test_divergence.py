@@ -180,9 +180,12 @@ def test_shared_conclusion_requires_agreement_on_premise(lang, distinct):
     advice = matrix_row(result, "s1")["advice"]
     assert advice.count("LOD002") == (2 if distinct else 1)
     assert "The old name is an alias of the new name." in advice
-    advice = advice.replace(" недостающую предпосылку", "")
+    actions = advice.split("LOD002: ")[1:]
     if distinct:
-        assert "reviewer: The path is stable." in advice
-        assert "operator, student: The old name" in advice
+        assert any("reviewer" in a and "The path is stable." in a for a in actions)
+        group = "operator and student" if lang == "en" else "operator и student"
     else:
-        assert "reviewer, operator, student: The old name" in advice
+        group = (
+            "reviewer, operator, and student" if lang == "en" else "reviewer, operator и student"
+        )
+    assert any(group in a and "The old name is an alias" in a for a in actions)

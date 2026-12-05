@@ -167,6 +167,18 @@ rules:
 
 ### Replay fixtures
 
+Save an article's extraction and run the same version again offline:
+
+```sh
+uv run brainlint check article.md --record review.json
+uv run brainlint check article.md --backend replay --fixtures review.json
+```
+
+After editing the article, run the default backend again. A later sentence may need a new
+extraction when the edit changes what the reader has already seen. The command exits with
+0 for no findings, 1 for findings, and 2 for an error. Use `--format json` for machine-readable
+output.
+
 ```json
 {
   "format": "brainlint-replay/2",
@@ -191,6 +203,7 @@ extractions in `examples/*/fixtures/` and `tests/fixtures/golden/` were recorded
 `recorded_with`; `scripts/record_golden.py` re-records the golden cases). The separate
 `signals.json` files supply the illustrated findings. Extraction-only replay computes findings
 from the recorded evidence and the configured reader profiles.
+The [tutorial evaluation](../qa/reports/integrated-extraction-cli.md) includes false warnings and missed connections.
 The [decision-layer comparison](research/decider-comparison.md) measures accuracy by rule.
 The [PM decision](https://github.com/kmmbvnr/brainlint/issues/24#issuecomment-7410897357)
 records which methods to use or evaluate next.

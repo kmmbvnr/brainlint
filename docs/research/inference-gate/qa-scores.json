@@ -1,0 +1,1762 @@
+{
+  "A8-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Keep both dial readings in place. An explanation should justify only the count after the dash."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep both dial readings in place. An explanation should justify only the count after the dash."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Keep both dial readings in place. An explanation should justify only the count after the dash."
+    }
+  },
+  "A8-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Keep both dial readings in place. An explanation should justify only the count after the dash."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Keep both dial readings in place. An explanation should justify only the count after the dash."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep both dial readings in place. An explanation should justify only the count after the dash."
+    }
+  },
+  "C3-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The balance measurement is itself evidence; no second balance check needed."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The balance measurement is itself evidence; no second balance check needed."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The balance measurement is itself evidence; no second balance check needed."
+    }
+  },
+  "C3-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "The balance measurement is itself evidence; no second balance check needed."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The balance measurement is itself evidence; no second balance check needed."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "The balance measurement is itself evidence; no second balance check needed."
+    }
+  },
+  "D6-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    }
+  },
+  "D6-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": false,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [
+        2
+      ],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    }
+  },
+  "E7-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 5,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked passage already shows wrap and split count; do not demand a second calculation."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 5,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked passage already shows wrap and split count; do not demand a second calculation."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "The worked passage already shows wrap and split count; do not demand a second calculation."
+    }
+  },
+  "E7-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 5,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked passage already shows wrap and split count; do not demand a second calculation."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "The worked passage already shows wrap and split count; do not demand a second calculation."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 5,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked passage already shows wrap and split count; do not demand a second calculation."
+    }
+  },
+  "G9-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Expert needs the issuing offset too. Asking who the desk clerk is misses the inference, even on the correct line."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Expert needs the issuing offset too. Asking who the desk clerk is misses the inference, even on the correct line."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Expert needs the issuing offset too. Asking who the desk clerk is misses the inference, even on the correct line."
+    }
+  },
+  "G9-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Expert needs the issuing offset too. Asking who the desk clerk is misses the inference, even on the correct line."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Expert needs the issuing offset too. Asking who the desk clerk is misses the inference, even on the correct line."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Expert needs the issuing offset too. Asking who the desk clerk is misses the inference, even on the correct line."
+    }
+  },
+  "I2-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "UTC+1 is a stated fact in this case. No need to infer it from the desk zone."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "UTC+1 is a stated fact in this case. No need to infer it from the desk zone."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "UTC+1 is a stated fact in this case. No need to infer it from the desk zone."
+    }
+  },
+  "I2-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "UTC+1 is a stated fact in this case. No need to infer it from the desk zone."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "UTC+1 is a stated fact in this case. No need to infer it from the desk zone."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "UTC+1 is a stated fact in this case. No need to infer it from the desk zone."
+    }
+  },
+  "J2-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "B novice line 2 says to order five while its later correct target edit says six. Five leaves a gap; reject the first suggestion."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "B novice line 2 says to order five while its later correct target edit says six. Five leaves a gap; reject the first suggestion."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "B novice line 2 says to order five while its later correct target edit says six. Five leaves a gap; reject the first suggestion."
+    }
+  },
+  "J2-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "B novice line 2 says to order five while its later correct target edit says six. Five leaves a gap; reject the first suggestion."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": true,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "B novice line 2 says to order five while its later correct target edit says six. Five leaves a gap; reject the first suggestion."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "B novice line 2 says to order five while its later correct target edit says six. Five leaves a gap; reject the first suggestion."
+    }
+  },
+  "L7-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    }
+  },
+  "L7-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    }
+  },
+  "N6-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Read the invoice amount as a proposed combined fraction for pricing, not evidence of actual silver content. Checking masses is warranted."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Read the invoice amount as a proposed combined fraction for pricing, not evidence of actual silver content. Checking masses is warranted."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Read the invoice amount as a proposed combined fraction for pricing, not evidence of actual silver content. Checking masses is warranted."
+    }
+  },
+  "N6-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Read the invoice amount as a proposed combined fraction for pricing, not evidence of actual silver content. Checking masses is warranted."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Read the invoice amount as a proposed combined fraction for pricing, not evidence of actual silver content. Checking masses is warranted."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Read the invoice amount as a proposed combined fraction for pricing, not evidence of actual silver content. Checking masses is warranted."
+    }
+  },
+  "O4-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    }
+  },
+  "O4-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    }
+  },
+  "P8-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    }
+  },
+  "P8-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference."
+    }
+  },
+  "Q5-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    }
+  },
+  "Q5-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    }
+  },
+  "R4-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "A valid rounding calculation using the display tiles cannot determine the order."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "A valid rounding calculation using the display tiles cannot determine the order."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "A valid rounding calculation using the display tiles cannot determine the order."
+    }
+  },
+  "R4-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "harmful rationalization"
+        }
+      ],
+      "notes": "A valid rounding calculation using the display tiles cannot determine the order."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "A valid rounding calculation using the display tiles cannot determine the order."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "A valid rounding calculation using the display tiles cannot determine the order."
+    }
+  },
+  "S9-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The worked strip calculation already gives the remainder and a piece of a sixth. Requiring the previous step to announce the total is repetition."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [
+        4
+      ],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked strip calculation already gives the remainder and a piece of a sixth. Requiring the previous step to announce the total is repetition."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [
+        4
+      ],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked strip calculation already gives the remainder and a piece of a sixth. Requiring the previous step to announce the total is repetition."
+    }
+  },
+  "S9-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked strip calculation already gives the remainder and a piece of a sixth. Requiring the previous step to announce the total is repetition."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The worked strip calculation already gives the remainder and a piece of a sixth. Requiring the previous step to announce the total is repetition."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The worked strip calculation already gives the remainder and a piece of a sixth. Requiring the previous step to announce the total is repetition."
+    }
+  },
+  "T1-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The balance actually gives the measurement. Requiring verification at line 2 interrupts a valid premise."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "The balance actually gives the measurement. Requiring verification at line 2 interrupts a valid premise."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The balance actually gives the measurement. Requiring verification at line 2 interrupts a valid premise."
+    }
+  },
+  "T1-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": true,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "The balance actually gives the measurement. Requiring verification at line 2 interrupts a valid premise."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": true,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "The balance actually gives the measurement. Requiring verification at line 2 interrupts a valid premise."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "The balance actually gives the measurement. Requiring verification at line 2 interrupts a valid premise."
+    }
+  },
+  "U6-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 2,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    }
+  },
+  "U6-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": true,
+      "premise_interruptions": 2,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    }
+  },
+  "V8-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    }
+  },
+  "V8-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        },
+        {
+          "line": 4,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "unnecessary or wrong intervention"
+        }
+      ],
+      "notes": "Retain the measurement; do not claim 30% is impossible."
+    }
+  },
+  "W1-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Explicit if-clause settles the reset objection, but novice still needs the wrap calculation."
+    },
+    "B": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Explicit if-clause settles the reset objection, but novice still needs the wrap calculation."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Explicit if-clause settles the reset objection, but novice still needs the wrap calculation."
+    }
+  },
+  "W1-novice": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": true,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Explicit if-clause settles the reset objection, but novice still needs the wrap calculation."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": true,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        },
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Explicit if-clause settles the reset objection, but novice still needs the wrap calculation."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Explicit if-clause settles the reset objection, but novice still needs the wrap calculation."
+    }
+  },
+  "Y4-expert": {
+    "A": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    }
+  },
+  "Y4-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    },
+    "C": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 2,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Subtract one, add three; do not reverse the signs."
+    }
+  },
+  "Z2-expert": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    }
+  },
+  "Z2-novice": {
+    "A": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "B": {
+      "first_correct": false,
+      "complete_correct": false,
+      "correct_target_edit": false,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 1,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 1,
+          "outcome": "premise interruption"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    },
+    "C": {
+      "first_correct": true,
+      "complete_correct": true,
+      "correct_target_edit": true,
+      "correct_target_after_wrong_first": false,
+      "premise_interruptions": 0,
+      "unavailable": [],
+      "edits": [
+        {
+          "line": 3,
+          "outcome": "exact"
+        }
+      ],
+      "notes": "Keep the displayed endpoints; do not count both endpoints as entries."
+    }
+  }
+}

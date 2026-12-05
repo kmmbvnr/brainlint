@@ -93,9 +93,10 @@ def test_recorded_explanation_does_not_require_its_own_assertion():
     assert [g["line"] for g in gaps] == [3]
     repairs = [e for e in result.analysis.reader_outcomes[0]["history"] if e["kind"] == "repair"]
     assert [(e["line"], e["earlier"]) for e in repairs] == [(4, gaps[0]["sentence"])]
-    assert "Move that explanation" in next(
+    assert "move the explanation from line 4" in next(
         d.message for d in result.diagnostics if d.rule_id == "LOD002"
     )
+    assert "move the explanation from line 4" in result.summary["personas"]["matrix"][0]["advice"]
     assert [(d.rule_id, d.line) for d in result.diagnostics if d.rule_id == "LOD002"] == [
         ("LOD002", 3)
     ]

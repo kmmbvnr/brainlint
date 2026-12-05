@@ -201,6 +201,25 @@ All 17 findings of [qa/reports/concept-review.md](../qa/reports/concept-review.m
 | D24 | Decision layer and models | Narrows D4 after research #2: the decision layer is code (a rule-based `Decider` over extraction + state). The OpenAI Decisions API is an optional backend for semantic predicates (RED002 goal relevance first; second opinions on MIS001, QUD closing, paraphrase later). Extraction default: `gpt-6-luna`, Responses API, strict JSON schema, `reasoning.effort: none`, **`store: false`** (users' texts are not stored at OpenAI). Measured on the live probe: extraction ~1.8 s and ~$0.0001 per sentence, Decisions ~0.5 s; first run of a 200-sentence article ≈ 6 min sequential, so dev should look at batching or parallelism within D2/D11 constraints. | #2, #5 |
 | D25 | Default language and inline code | Correction from QA's parity check (#14): Airlint's default language is **`en`**, so brainlint's default is `en` too; this supersedes "default `ru`" in D8 and D19. D8's "skip inline code" is refined by D18: inline code is masked from sentence splitting but kept as read text inside the sentence. Severity overrides apply only to findings that include the primary persona (D17); this must be documented. | #17, #18 |
 
+### Reader knowledge and generalization
+
+D26 authorizes experimental alternatives to D1 and D2. In the shipped model,
+declared concept levels initialize the reader state. A study may infer a prior
+from the reader's description and judge each new sentence against that reader's
+goal and state. Explicit levels override inferred levels, including an explicit
+zero. Keep the origin of each judgment visible. A reader may recognize a term
+and still need evidence for a particular conclusion. Later sentences cannot
+supply earlier knowledge. Evaluate priors, per-reader judgment and typed
+relations separately before selecting a default.
+[Research decision](https://github.com/kmmbvnr/brainlint/issues/265) · [Prototype](https://github.com/kmmbvnr/brainlint/issues/268)
+
+D27 prohibits tuning production behavior to individual passages. A repair link,
+for example, needs evidence that a later statement supplies the earlier missing
+premise with the same participants and direction. Changing a fixture's nouns
+must preserve that judgment, while reversing the relation can change it. When
+evidence is insufficient the model can leave the gap unresolved.
+[Implementation audit](https://github.com/kmmbvnr/brainlint/issues/269)
+
 ### Interface (D8)
 
 Mirror [Airlint](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md) unless a line below says otherwise.
