@@ -88,15 +88,15 @@ English and Russian cases.
 | LOD002 | missing-bridge | enabled | A step that needs an unstated prerequisite or inference |
 | LOD003 | undefined-term | enabled | Uses a term the persona does not know as if it were known |
 | MEM001 | cold-reference | experimental (`enabled: false`) | A concept reused after it went cold, without a reminder |
-| RED001 | redundant | experimental (`enabled: false`) | Adds nothing for this persona |
+| RED001 | redundant | enabled | Adds nothing for this persona: empty filler or pure repetition |
 | RED002 | off-goal | experimental (`enabled: false`) | Content irrelevant to the persona's reading goal |
 | MIS001 | misconception-clash | enabled | Contradicts the persona's misconception without addressing it |
 | QUD001 | unmotivated | experimental (`enabled: false`) | Answers a question the reader does not have yet |
 | QUD002 | unanswered-question | experimental (`enabled: false`) | Raises a question the section never answers |
 | QUD003 | open-question-overload | experimental (`enabled: false`) | More open questions pending than the reader can hold |
-| REF001 | dangling-reference | experimental (`enabled: false`) | Refers to something the text never introduced |
+| REF001 | dangling-reference | enabled | Refers to something the text never introduced |
 
-By default only `LOD002`, `LOD003` and `MIS001` are enabled (#312). Experimental rules stay available via `rules: {ID: {enabled: true}}` in your config; promoting a rule to default requires passing the quality gate (#307) and independent evaluation (#263).
+By default `LOD002`, `LOD003`, `MIS001`, `REF001` and `RED001` are enabled (#312, #360). Experimental rules stay available via `rules: {ID: {enabled: true}}` in your config; promoting a rule to default requires passing the quality gate (#307) and independent evaluation (#263).
 
 ### Experimental per-rule Decisions
 

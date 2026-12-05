@@ -46,16 +46,20 @@ def test_defaults() -> None:
     assert config.require_personas().ids == ["target"]
     assert config.require_personas().primary.overlay == {}
     assert config.llm["api_key_env"] == "OPENAI_API_KEY"
-    assert {r for r in RULE_IDS if config.rule(r).enabled} == {"MIS001", "LOD002", "LOD003"}
+    assert {r for r in RULE_IDS if config.rule(r).enabled} == {
+        "MIS001",
+        "LOD002",
+        "LOD003",
+        "REF001",
+        "RED001",
+    }
     assert {r for r in RULE_IDS if not config.rule(r).enabled} == {
         "LOD001",
         "MEM001",
-        "RED001",
         "RED002",
         "QUD001",
         "QUD002",
         "QUD003",
-        "REF001",
     }
     with pytest.raises(ConfigError, match="no personas configured"):
         load_config(overrides={"personas": []}).require_personas()
@@ -115,7 +119,7 @@ def test_unreadable_config(tmp_path) -> None:
 
 @pytest.mark.parametrize(
     "rule_id",
-    ["LOD001", "MEM001", "RED001", "RED002", "QUD001", "QUD002", "QUD003", "REF001"],
+    ["LOD001", "MEM001", "RED002", "QUD001", "QUD002", "QUD003"],
 )
 def test_config_enabled_true_restores_each_experimental_rule(tmp_path, rule_id: str) -> None:
     assert not load_config().rule(rule_id).enabled
@@ -132,11 +136,9 @@ def test_config_enabled_true_restores_each_experimental_rule(tmp_path, rule_id: 
     other_experimental = {
         "LOD001",
         "MEM001",
-        "RED001",
         "RED002",
         "QUD001",
         "QUD002",
         "QUD003",
-        "REF001",
     } - {rule_id}
     assert all(not restored.rule(r).enabled for r in other_experimental)

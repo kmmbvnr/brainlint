@@ -39,21 +39,21 @@ uv run brainlint check "$sample/intact.md" --backend replay --fixtures "$sample/
 
 ## Rules
 
-By default, Brainlint enables the rules with measured helpful findings (`LOD002`, `LOD003`, `MIS001`). Experimental rules default to `enabled: false` and can be turned on in config with `rules: {ID: {enabled: true}}`.
+By default, Brainlint enables the rules with measured recall and clean control silence under `decider: luna` (`LOD002`, `LOD003`, `MIS001`, `REF001`, `RED001`). Experimental rules default to `enabled: false` and can be turned on in config with `rules: {ID: {enabled: true}}`.
 
 | Id | Name | Default | What it flags |
 |---|---|---|---|
 | LOD002 | missing-bridge | enabled | A step that needs an unstated prerequisite or inference |
 | LOD003 | undefined-term | enabled | Uses a term the persona does not know as if it were known |
 | MIS001 | misconception-clash | enabled | Contradicts the persona's misconception without addressing it |
+| REF001 | dangling-reference | enabled | Refers to something the text never introduced: "these things", "the earlier renames" |
+| RED001 | redundant | enabled | Adds nothing for this persona: empty filler or pure repetition |
 | LOD001 | overload | experimental | Too many new or not-yet-integrated elements in one step |
 | MEM001 | cold-reference | experimental | A concept reused after it went cold, without a reminder |
-| RED001 | redundant | experimental | Adds nothing for this persona: filler, repeat, or over-explained for an expert |
 | RED002 | off-goal | experimental | Content irrelevant to the persona's reading goal |
 | QUD001 | unmotivated | experimental | Answers a question the reader does not have yet |
 | QUD002 | unanswered-question | experimental | Raises a question the text never answers by the end of the section |
 | QUD003 | open-question-overload | experimental | More open questions pending than the reader can hold; the reader loses the goal |
-| REF001 | dangling-reference | experimental | Refers to something the text never introduced: "these things", "the earlier renames" |
 
 Use `--explain` to see suggested edits in reading order. Use `--reader-summary` to see what the simulated reader takes away and which questions remain open. You decide which findings fit your readers.
 

@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "rules": {
+    "REF001": [
+      {
+        "id": "ref001-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Operations engineer reading a deployment runbook for the first time.",
+          "goal": "Roll out a service update safely.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Pull the release artifact from the container registry and verify its checksum.\n\nUpdate those two earlier timeout values before restarting the worker pool.\n\nWatch the error dashboard for five minutes after rollout.\n",
+        "control": "Pull the release artifact from the container registry and verify its checksum.\n\nSet the read timeout to five seconds and the connect timeout to two seconds in config.toml.\n\nUpdate those two earlier timeout values before restarting the worker pool.\n\nWatch the error dashboard for five minutes after rollout.\n"
+      },
+      {
+        "id": "ref001-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Инженер поддержки, впервые читающий инструкцию по миграции базы.",
+          "goal": "Безопасно выполнить миграцию таблицы.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Сделайте резервную копию базы и проверьте свободное место на диске.\n\nЗатем примените те самые три скрипта, о которых говорилось выше, в строгом порядке.\n\nПосле завершения проверьте журнал ошибок.\n",
+        "control": "Сделайте резервную копию базы и проверьте свободное место на диске.\n\nПодготовьте три скрипта миграции: 01_add_col.sql, 02_backfill.sql и 03_index.sql.\n\nЗатем примените те самые три скрипта, о которых говорилось выше, в строгом порядке.\n\nПосле завершения проверьте журнал ошибок.\n"
+      }
+    ],
+    "QUD002": [
+      {
+        "id": "qud002-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "New backend developer configuring background job retries.",
+          "goal": "Set safe retry intervals for webhook delivery.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "# Retry behavior\n\nWhy does the queue cap retry delays at ten minutes instead of growing forever?\n\nEach failed delivery increments an attempt counter stored on the job row.\n\nThe scheduler scans the retry table every thirty seconds.\n\nWorkers pick up ready jobs in timestamp order.\n\nCompleted jobs are archived after twenty-four hours.\n",
+        "control": "# Retry behavior\n\nWhy does the queue cap retry delays at ten minutes instead of growing forever?\n\nWithout a cap, transient partner outages would push retries days into the future and break delivery SLAs.\n\nEach failed delivery increments an attempt counter stored on the job row.\n\nThe scheduler scans the retry table every thirty seconds.\n\nCompleted jobs are archived after twenty-four hours.\n"
+      },
+      {
+        "id": "qud002-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Разработчик, настраивающий кеширование страниц на сайте.",
+          "goal": "Выбрать правильное время жизни кеша.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "# Инвалидация кеша\n\nПочему при обновлении цены товара нельзя просто ждать истечения часового кеша?\n\nСервер хранит готовые HTML-страницы в оперативной памяти по ключу URL.\n\nПри каждом запросе прокси сначала проверяет наличие записи в памяти.\n\nЕсли записи нет, запрос отправляется в основное приложение.\n\nГотовый ответ записывается обратно в кеш с меткой времени.\n",
+        "control": "# Инвалидация кеша\n\nПочему при обновлении цены товара нельзя просто ждать истечения часового кеша?\n\nПокупатель увидит в корзине устаревшую цену, которая не совпадёт со счётом при оплате, поэтому кеш карточки нужно сбрасывать сразу при изменении цены.\n\nСервер хранит готовые HTML-страницы в оперативной памяти по ключу URL.\n\nПри каждом запросе прокси сначала проверяет наличие записи в памяти.\n\nГотовый ответ записывается обратно в кеш с меткой времени.\n"
+      }
+    ],
+    "QUD003": [
+      {
+        "id": "qud003-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Junior analyst learning about data warehouses.",
+          "goal": "Understand how query partitioning works.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Why do daily partitions speed up dashboard queries?\n\nHow does the planner skip files outside the date range?\n\nWhat happens when late events arrive two days after midnight?\n\nWhich column should serve as the cluster key?\n\nKeep the partition size near one gigabyte.\n",
+        "control": "Why do daily partitions speed up dashboard queries?\n\nThey let the database read only the requested dates instead of scanning the entire table.\n\nHow does the planner skip files outside the date range?\n\nEach file stores its minimum and maximum timestamp in metadata, so out-of-range files are never opened.\n\nKeep the partition size near one gigabyte.\n"
+      },
+      {
+        "id": "qud003-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Начинающий аналитик, изучающий шардирование таблиц.",
+          "goal": "Понять, как выбрать ключ шардирования.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Почему выбор даты в качестве ключа создаёт горячий шард?\n\nКак перенести данные при добавлении нового сервера?\n\nЧто происходит с транзакциями между двумя шардами?\n\nКакой запас по диску нужен для перебалансировки?\n\nПроверьте распределение нагрузки на тестовом стенде.\n",
+        "control": "Почему выбор даты в качестве ключа создаёт горячий шард?\n\nВсе новые записи за сегодняшний день попадают на один и тот же сервер, перегружая его.\n\nКак перенести данные при добавлении нового сервера?\n\nДиапазон ключей делят пополам и копируют половину записей на новый узел в фоне.\n\nПроверьте распределение нагрузки на тестовом стенде.\n"
+      }
+    ],
+    "RED002": [
+      {
+        "id": "red002-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Site reliability engineer troubleshooting a stalled database backup.",
+          "goal": "Diagnose and restart a stuck nightly PostgreSQL backup job.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Check whether the backup worker process is still running on the replica host.\n\nOur company switched its brand logo from dark green to royal blue during the 2023 office rebranding campaign.\n\nIf the worker is hung on a lock, cancel the stale backup session and re-trigger the nightly job.\n",
+        "control": "Check whether the backup worker process is still running on the replica host.\n\nInspect the backup log for lock-wait timeouts or disk-full errors on the archive volume.\n\nIf the worker is hung on a lock, cancel the stale backup session and re-trigger the nightly job.\n"
+      },
+      {
+        "id": "red002-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Разработчик, который хочет быстро настроить двухфакторную аутентификацию в CLI.",
+          "goal": "Включить 2FA и войти в утилиту командной строки.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Откройте настройки безопасности профиля и включите вход по одноразовому коду.\n\nВ прошлом квартале команда маркетинга провела редизайн фирменных стикеров и обновила шаблон презентаций для конференций.\n\nПосле активации выполните команду входа и введите шестизначный код из приложения.\n",
+        "control": "Откройте настройки безопасности профиля и включите вход по одноразовому коду.\n\nСохраните резервные коды восстановления в менеджере паролей на случай потери телефона.\n\nПосле активации выполните команду входа и введите шестизначный код из приложения.\n"
+      }
+    ],
+    "QUD001": [
+      {
+        "id": "qud001-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Developer learning about bloom filters for the first time.",
+          "goal": "Understand what problem bloom filters solve and when to use one.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Compute three independent 32-bit hash functions on the key, take each modulo the bit-array length, and set those three bits to one.\n\nThis compact bit array lets a database quickly reject missing keys before touching slow disk storage.\n",
+        "control": "Databases often waste slow disk reads checking for keys that do not exist, so they need a tiny in-memory filter that quickly rules out absent keys.\n\nTo record a present key, the filter computes three independent hash positions in a bit array and sets those three bits to one.\n"
+      },
+      {
+        "id": "qud001-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Разработчик, впервые читающий про экспоненциальный бэкофф.",
+          "goal": "Понять, зачем нужен случайный джиттер при повторах запросов.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Умножьте базовую задержку на два в степени номера попытки и выберите случайное число от нуля до полученного значения.\n\nТакая пауза не даёт тысячам клиентов одновременно обрушить только что восстановившийся сервер.\n",
+        "control": "Если после сбоя тысячи клиентов повторят запрос в одну и ту же секунду, они снова обрушат восстановившийся сервер.\n\nЧтобы развести повторы по времени, базовую задержку умножают на два в степени попытки и выбирают случайную паузу в этом интервале.\n"
+      }
+    ],
+    "RED001": [
+      {
+        "id": "red001-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Engineer reading a concise API migration note.",
+          "goal": "Migrate endpoints from v1 to v2 quickly.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Replace the /v1/orders path with /v2/orders in your client configuration.\n\nIn today's fast-paced digital world, keeping software up to date is truly important for everyone involved.\n\nUpdate the pagination cursor parameter from page to after_id.\n",
+        "control": "Replace the /v1/orders path with /v2/orders in your client configuration.\n\nThe v2 endpoint returns ISO-8601 UTC timestamps instead of Unix seconds.\n\nUpdate the pagination cursor parameter from page to after_id.\n"
+      },
+      {
+        "id": "red001-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Разработчик, читающий краткий гайд по обновлению SDK.",
+          "goal": "Перевести проект на новую версию библиотеки.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Замените вызов client.fetch() на client.request() во всех модулях проекта.\n\nВ современном быстро меняющемся мире технологий важно идти в ногу со временем и использовать актуальные решения.\n\nПередайте таймаут в миллисекундах вместо секунд.\n",
+        "control": "Замените вызов client.fetch() на client.request() во всех модулях проекта.\n\nНовый метод возвращает структурированный объект ответа вместо сырого словаря.\n\nПередайте таймаут в миллисекундах вместо секунд.\n"
+      }
+    ],
+    "MEM001": [
+      {
+        "id": "mem001-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Student learning distributed consensus for the first time.",
+          "goal": "Follow how a cluster elects a leader.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Each server tracks a monotonically increasing term number that acts like a logical clock for leadership epochs.\n\nServers communicate over standard TCP connections with periodic heartbeat packets.\n\nEvery log entry stores a client command alongside its index position.\n\nDisk writes are flushed sequentially to avoid random seek overhead.\n\nSnapshots periodically compact old entries so restarts finish within seconds.\n\nNetwork partitions can temporarily split a five-node cluster into two groups.\n\nWhen a node receives a message carrying a higher epoch counter than its own, it immediately steps down to follower.\n",
+        "control": "Each server tracks a monotonically increasing term number that acts like a logical clock for leadership epochs.\n\nServers communicate over standard TCP connections with periodic heartbeat packets.\n\nEvery log entry stores a client command alongside its index position.\n\nDisk writes are flushed sequentially to avoid random seek overhead.\n\nSnapshots periodically compact old entries so restarts finish within seconds.\n\nNetwork partitions can temporarily split a five-node cluster into two groups.\n\nWhen a node receives a message carrying a higher term number (the logical leadership clock introduced earlier), it immediately steps down to follower.\n"
+      },
+      {
+        "id": "mem001-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Студент, впервые изучающий планировщик задач в ОС.",
+          "goal": "Понять, как ядро распределяет время процессора.",
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        "positive": "Каждому потоку ядро назначает виртуальное время выполнения (vruntime) — счётчик накопленной процессорной работы.\n\nПотоки хранятся в памяти вместе со своим стеком и набором регистров.\n\nТаймер процессора регулярно генерирует аппаратные прерывания.\n\nПри обращении к диску поток переводится в состояние ожидания ввода-вывода.\n\nПосле завершения операции контроллер диска отправляет сигнал ядру.\n\nГотовые потоки ожидают своей очереди на запуск на свободном ядре.\n\nПланировщик всегда выбирает поток с минимальным значением этого счётчика.\n",
+        "control": "Каждому потоку ядро назначает виртуальное время выполнения (vruntime) — счётчик накопленной процессорной работы.\n\nПотоки хранятся в памяти вместе со своим стеком и набором регистров.\n\nТаймер процессора регулярно генерирует аппаратные прерывания.\n\nПри обращении к диску поток переводится в состояние ожидания ввода-вывода.\n\nПосле завершения операции контроллер диска отправляет сигнал ядру.\n\nГотовые потоки ожидают своей очереди на запуск на свободном ядре.\n\nПланировщик всегда выбирает поток с минимальным виртуальным временем выполнения (vruntime).\n"
+      }
+    ],
+    "LOD001": [
+      {
+        "id": "lod001-en",
+        "lang": "en",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Web developer with no prior systems programming experience.",
+          "goal": "Learn how virtual memory maps process addresses.",
+          "load_ceiling": 2,
+          "informativeness_floor": 0
+        },
+        "positive": "During a context switch, the MMU flushes non-global TLB entries using the ASID register while walking the four-level PML4 page table to resolve a dirty PTE flag.\n",
+        "control": "Each running program uses virtual addresses that the hardware translates into physical memory addresses.\n\nThe processor keeps a small lookup table of recent translations so it does not have to read memory twice on every access.\n"
+      },
+      {
+        "id": "lod001-ru",
+        "lang": "ru",
+        "persona": {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Веб-разработчик без опыта системного программирования.",
+          "goal": "Понять, как работает виртуальная память процесса.",
+          "load_ceiling": 2,
+          "informativeness_floor": 0
+        },
+        "positive": "При переключении контекста блок MMU сбрасывает записи буфера TLB по идентификатору ASID и обходит четырёхуровневую таблицу PML4, проверяя бит модификации PTE.\n",
+        "control": "Каждая запущенная программа работает с виртуальными адресами, которые процессор переводит в физические адреса оперативной памяти.\n\nЧтобы не читать таблицы перевода на каждом обращении, процессор хранит небольшой быстрый кеш недавних адресов.\n"
+      }
+    ]
+  }
+}
