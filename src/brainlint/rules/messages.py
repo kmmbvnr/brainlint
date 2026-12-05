@@ -10,7 +10,7 @@ EN = {
     "QUD003": "{q} brings the open count to {n}. Answer “{c}” first.",
     "MIS001": "{q} conflicts with this expectation: {c}. Explain why the observed result differs.",
     "LOD003": "{q} appears without an explanation. Define the term at its first use.",
-    "LOD002": "{q} depends on an unstated step: {c}. Supply the missing inference.",
+    "LOD002": "add this before the sentence containing {q}. {c}.",
     "QUD001": "{q} explains a mechanism before its purpose. Open with the problem it solves.",
     "MEM001": "{q} points back to {c}{r}. Name the earlier concept here.",
     "LOD001": "{q} brings several concepts together ({c}). Introduce one before the others.",
@@ -24,7 +24,7 @@ RU = {
     "QUD003": "вопрос {q} увеличивает число открытых вопросов до {n}. Сначала ответьте на «{c}».",
     "MIS001": "результат {q} расходится с ожиданием «{c}». Объясните причину расхождения.",
     "LOD003": "выражение {q} появляется без объяснения. Определите термин при первом упоминании.",
-    "LOD002": "переход {q} опирается на пропущенный шаг: {c}. Поясните связь с выводом.",
+    "LOD002": "добавьте пояснение перед предложением со словами {q}. {c}.",
     "QUD001": "фрагмент {q} описывает механизм до объяснения цели. Начните с постановки задачи.",
     "MEM001": "за словами {q} нужно вспомнить «{c}»{r}. Назовите это понятие ещё раз.",
     "LOD001": "фрагмент {q} соединяет несколько понятий ({c}). Введите их по очереди.",
@@ -46,11 +46,9 @@ def message(lang, rule, readers, quote, detail, related, count=0, repair_line=No
     template = (RU if ru else EN)[rule]
     if rule == "LOD002" and repair_line:
         template = (
-            "переход {q} опирается на пропущенный шаг: {c}. "
-            "Перенесите пояснение из строки {line} перед выводом."
+            "перенесите пояснение из строки {line} перед предложением со словами {q}. {c}."
             if ru
-            else "{q} depends on a step explained at line {line}: {c}. "
-            "Move that explanation before the conclusion."
+            else "move the explanation from line {line} before the sentence containing {q}. {c}."
         )
     if rule == "LOD002" and detail.endswith("?"):
         return (
