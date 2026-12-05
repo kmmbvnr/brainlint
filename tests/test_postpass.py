@@ -127,6 +127,7 @@ def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path)
         "lang": "en",
         "personas": case["personas"],
         "concepts": case["concepts"],
+        "rules": {"QUD003": {"enabled": True}},
         "llm": {"backend": "replay", "fixtures": str(FIXTURES / (case["id"] + ".json"))},
     }
     path = tmp_path / "config.yaml"

@@ -8,6 +8,22 @@ from brainlint.linter import lint
 from brainlint.rules.decider import RuleDecider
 from brainlint.sources import make_source
 
+ALL_CODE_RULES = {
+    r: {"enabled": True}
+    for r in (
+        "LOD001",
+        "LOD002",
+        "LOD003",
+        "MEM001",
+        "RED001",
+        "MIS001",
+        "QUD001",
+        "QUD002",
+        "QUD003",
+        "REF001",
+    )
+}
+
 
 def evaluate(extractions, *, overrides=None, heading=""):
     persona = {
@@ -18,7 +34,13 @@ def evaluate(extractions, *, overrides=None, heading=""):
         "informativeness_floor": 0,
         "misconceptions": [{"id": "bug", "text": "Keys are permanent."}],
     }
-    config = load_config(overrides={"lang": "en", "personas": [persona], **(overrides or {})})
+    ov = dict(overrides or {})
+    extra_rules = ov.pop("rules", None) or {}
+    rules = {
+        rule: {**ALL_CODE_RULES.get(rule, {}), **extra_rules.get(rule, {})}
+        for rule in set(ALL_CODE_RULES) | set(extra_rules)
+    }
+    config = load_config(overrides={"lang": "en", "personas": [persona], "rules": rules, **ov})
     text = heading + "\n\n".join(t for t, _ in extractions)
     fixture = ReplayFixture.model_validate(
         {"extractions": [{"text": t, "extraction": e} for t, e in extractions]}

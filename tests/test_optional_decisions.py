@@ -37,7 +37,11 @@ def test_joint_cli_api_replay_uses_the_measured_layouts(tmp_path, capsys):
         "concepts": case["concepts"],
         "personas": case["personas"],
         "llm": {"backend": "replay", "fixtures": str(fixtures)},
-        "rules": {**METHODS, "RED002": {"enabled": True}},
+        "rules": {
+            **METHODS,
+            "RED001": {**METHODS["RED001"], "enabled": True},
+            "RED002": {"enabled": True},
+        },
     }
     config_path = tmp_path / "config.yaml"
     config_path.write_text(yaml.safe_dump(settings))
@@ -91,7 +95,7 @@ def test_confirmation_and_refusal_controls():
 
     settings = {
         "lang": "en",
-        "rules": METHODS,
+        "rules": {**METHODS, "RED001": {**METHODS["RED001"], "enabled": True}},
         "concepts": {"token": "token"},
         "personas": [
             {
@@ -167,7 +171,11 @@ def test_recorded_scraper_introduction_survives_mixed_decisions():
             "personas": case["personas"],
             "concepts": case["concepts"],
             "llm": {"backend": "replay", "fixtures": str(FIXTURES / (case_id + ".json"))},
-            "rules": {**METHODS, "RED002": {"enabled": True}},
+            "rules": {
+                **METHODS,
+                "RED001": {**METHODS["RED001"], "enabled": True},
+                "RED002": {"enabled": True},
+            },
         }
     )
     historical = Historical(case_id, records)

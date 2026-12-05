@@ -52,6 +52,7 @@ def test_grounded_name_exposure_is_distinct_from_learning(
             "lang": lang,
             "concepts": {"tool": name},
             "memory": {f"reading_rate_wpm_{lang}": 1, "hot_window_clauses": 1},
+            "rules": {"MEM001": {"enabled": True}},
             "personas": [
                 {
                     "id": "target",

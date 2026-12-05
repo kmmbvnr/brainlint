@@ -29,11 +29,14 @@ def report(rules, lang="en", disabled=None):
             ],
         }
     )
+    all_rules = {r: {"enabled": True} for r in set(rules.values())}
+    if disabled:
+        all_rules[disabled] = {"enabled": False}
     config = load_config(
         overrides={
             "lang": lang,
             "personas": [p | {"stereotype": p["id"]} for p in READERS],
-            "rules": {disabled: {"enabled": False}} if disabled else {},
+            "rules": all_rules,
         }
     )
     return lint(

@@ -31,11 +31,13 @@ The first finding points to the conclusion:
 qa/samples/published-bridges/en/deleted.md:3:1: LOD002 [warning] For target readers, check whether the conclusion at “Moon” relies on “The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth”. Explain the link or qualify the conclusion.
 ```
 
-Restore the sentence about spin and orbit just before that conclusion. The edited passage clears the missing-step warning. A separate question about a later chapter is still flagged:
+Restore the sentence about spin and orbit just before that conclusion. The edited passage clears the missing-step warning and exits 0:
 
 ```sh
 uv run brainlint check "$sample/intact.md" --backend replay --fixtures "$sample/intact.json"
 ```
+
+By default, Brainlint runs the rules with measured helpful findings (`LOD002`, `LOD003`, `MIS001`). Experimental rules (`LOD001`, `MEM001`, `RED001`, `RED002`, `QUD001`, `QUD002`, `QUD003`, `REF001`) are off by default and can be opted into in your config with `rules: {ID: {enabled: true}}`.
 
 Use `--explain` to see suggested edits in reading order. Use `--reader-summary` to see what the simulated reader takes away and which questions remain open. You decide which findings fit your readers.
 
