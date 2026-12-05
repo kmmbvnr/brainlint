@@ -23,6 +23,7 @@ from brainlint.init import CONFIG_NAME, initialize
 from brainlint.lang import available_languages
 from brainlint.linter import LintResult, lint
 from brainlint.passage import format_passage_review, passage_review, review_status
+from brainlint.profile_priors import ProfileCache
 from brainlint.report import format_explain, format_json, format_reader_summary, format_text
 from brainlint.rules import REGISTRY
 from brainlint.sources import STDIN, STDIN_NAME, SourceError, expand_paths, read_source
@@ -39,6 +40,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="set up a reader interactively in ./brainlint.yaml")
     check = sub.add_parser("check", help="lint .txt/.md/.rst files, directories, or stdin (-)")
+    check.add_argument(
+        "--profile-priors",
+        metavar="FILE",
+        help="replay experimental reader priors from a separate JSON cache",
+    )
     check.add_argument("paths", nargs="+", metavar="PATH")
     check.add_argument("--format", choices=("text", "json"), default="text")
     check.add_argument(
@@ -104,6 +110,11 @@ def run_check(args: argparse.Namespace) -> int:
             },
         )
         config.require_personas()
+        profile_priors = None
+        if args.profile_priors:
+            if config.backend != "replay":
+                raise ConfigError("--profile-priors requires --backend replay")
+            profile_priors = ProfileCache.load(args.profile_priors)
         build_backends(config)  # fail once, before any file, on a missing key or fixture
     except (ConfigError, BackendError) as exc:
         _error(str(exc))
@@ -125,7 +136,7 @@ def run_check(args: argparse.Namespace) -> int:
             if args.record:
                 file_records = []
                 extractor = Recorder(extractor, file_records)
-            result = lint(source, config, extractor, decider)
+            result = lint(source, config, extractor, decider, profile_priors=profile_priors)
             if args.passage_review:
                 result.summary["passage_review"] = passage_review(result)
                 result.summary["passage_review_status"] = review_status(result, config, decider)

@@ -76,6 +76,8 @@ def analyze(
     config: Config,
     extractor: Extractor | None = None,
     decider: Decider | None = None,
+    *,
+    profile_priors=None,
 ) -> Analysis:
     personas = config.require_personas()
     if extractor is None:
@@ -96,6 +98,7 @@ def analyze(
             config.lang,
             memory=config.memory,
             final_states=final_states,
+            profile_priors=profile_priors,
             histories=histories,
             experiments=experiments,
             sections=sections,
@@ -116,6 +119,15 @@ def analyze(
         amounts = (summary.get("estimated_cost_usd", 0), decisions["estimated_cost_usd"])
         summary["estimated_cost_usd"] = round(sum(amounts), 6) if None not in amounts else None
         summary["decisions"] = decisions
+    outcomes = reader_outcomes(
+        personas, final_states, steps, sections, LineIndex(source.text), histories, experiments
+    )
+    if profile_priors is not None:
+        for row in outcomes:
+            row["profile_priors"] = {
+                "arm": profile_priors.arm,
+                "events": final_states[row["reader"]].trace,
+            }
     return Analysis(
         path=source.path,
         lang=config.lang,
@@ -124,9 +136,7 @@ def analyze(
         sections=sections,
         steps=steps,
         usage=summary,
-        reader_outcomes=reader_outcomes(
-            personas, final_states, steps, sections, LineIndex(source.text), histories, experiments
-        ),
+        reader_outcomes=outcomes,
     )
 
 
@@ -370,8 +380,10 @@ def lint(
     config: Config,
     extractor: Extractor | None = None,
     decider: Decider | None = None,
+    *,
+    profile_priors=None,
 ) -> LintResult:
-    analysis = analyze(source, config, extractor, decider)
+    analysis = analyze(source, config, extractor, decider, profile_priors=profile_priors)
     index = LineIndex(source.text)
     ctx = LintContext(source=source, config=config, analysis=analysis, index=index, summary={})
     diagnostics = _signal_diagnostics(ctx)
