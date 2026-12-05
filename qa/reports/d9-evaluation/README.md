@@ -58,12 +58,13 @@ The live run used ordinary Brainlint at `efb0d312ed812c3d4fdbe6c6bb283eb7b1459c7
 
 All 1,056 extraction requests completed. Estimated spend from returned API usage was USD 0.33165104 against the USD 1.50 cap. The first-run bundle contains the complete ordered JSON, recordings, configurations, source hashes, per-run usage and verifier. QA independently reproduced all twelve ordered diagnostic arrays offline. Verification uses the full documents and their recorded extractions. No isolated fixture result contributes to these counts.
 
-From the repository root in the locked environment:
+Run from the repository root with the locked dependencies installed. The verifier compares complete diagnostic objects, including message text. Extract the frozen source and put it first on the Python import path so later wording changes on main cannot affect the replay.
 
 ```sh
 D9=$(mktemp -d)
 tar -xzf qa/reports/d9-evaluation/runtime.tar.gz -C "$D9"
-BRAINLINT_OFFLINE=1 .venv/bin/python "$D9/verify.py" "$D9"
+git archive efb0d312ed812c3d4fdbe6c6bb283eb7b1459c7b src | tar -x -C "$D9"
+PYTHONPATH="$D9/src" BRAINLINT_OFFLINE=1 .venv/bin/python "$D9/verify.py" "$D9"
 .venv/bin/python qa/reports/d9-evaluation/score.py
 ```
 

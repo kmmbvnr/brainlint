@@ -66,17 +66,23 @@ def measure(document, warnings, editorial):
     choices = {m: [] for m in ("rule_line", "overlap", "meaning")}
     for i, mark in enumerate(document["marks"], 1):
         lo, hi = quote_span(source, mark)
-        choices["rule_line"].append([
-            n for n, w in enumerate(warnings, 1)
-            if w["rule_id"] == mark["rule"] and w["line"] == mark["line"]
-        ])
-        choices["overlap"].append([
-            n for n, (spans, _) in enumerate(anchors, 1)
-            if any(s < hi and lo < e for s, e in spans)
-        ])
-        choices["meaning"].append([
-            n for n, row in enumerate(editorial, 1) if i in row.get("answers_marks", [])
-        ])
+        choices["rule_line"].append(
+            [
+                n
+                for n, w in enumerate(warnings, 1)
+                if w["rule_id"] == mark["rule"] and w["line"] == mark["line"]
+            ]
+        )
+        choices["overlap"].append(
+            [
+                n
+                for n, (spans, _) in enumerate(anchors, 1)
+                if any(s < hi and lo < e for s, e in spans)
+            ]
+        )
+        choices["meaning"].append(
+            [n for n, row in enumerate(editorial, 1) if i in row.get("answers_marks", [])]
+        )
     return {k: assign(v) for k, v in choices.items()}, [
         n for n, (_, fallback) in enumerate(anchors, 1) if fallback
     ]
@@ -86,7 +92,8 @@ def main():
     with tarfile.open(HERE / "runtime.tar.gz") as archive:
         runtime = {
             Path(member.name).stem: json.load(archive.extractfile(member))["diagnostics"]
-            for member in archive if member.name.startswith("outputs/") and member.isfile()
+            for member in archive
+            if member.name.startswith("outputs/") and member.isfile()
         }
     opinions = json.loads((HERE / "adjudication.json").read_bytes())
     summary = {}
@@ -98,7 +105,9 @@ def main():
             raise ValueError(f"Unjudged findings for {path.stem}")
         matches, fallback = measure(doc, ws, rows)
         summary[path.stem] = {
-            "marks": len(doc["marks"]), "findings": len(ws), **matches,
+            "marks": len(doc["marks"]),
+            "findings": len(ws),
+            **matches,
             "line_fallback_findings": fallback,
             "editorial": dict(Counter(row["verdict"] for row in rows)),
         }
