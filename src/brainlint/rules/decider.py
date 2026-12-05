@@ -16,7 +16,6 @@ from brainlint.models import (
     Sentence,
     Signal,
 )
-from brainlint.rules.purpose import serves_purpose
 from brainlint.terms import TermEvidence
 
 PRIORITY = ("MIS001", "REF001", "LOD003", "LOD002", "QUD001", "MEM001", "LOD001", "RED001")
@@ -58,14 +57,12 @@ class RuleDecider:
             for rid in ("LOD003", "RED001", "MIS001")
             if config.rule(rid).enabled and config.rule(rid).params["method"] == "decisions"
         }
-        self.purpose_link = False
         self.scores = {}
         self.vocabulary = config.require_personas().concepts
         self.terms = TermEvidence(config.require_personas().vocabulary())
         self.enabled = {rule for rule in PRIORITY if config.rule(rule).enabled}
 
-    def prepare_predicates(self, sentence, extraction, personas, states, previous=None):
-        self.purpose_link = serves_purpose(previous, sentence, extraction)
+    def prepare_predicates(self, sentence, extraction, personas, states):
         self.scores = {}
         if not self.semantic or self.goal is None:
             return
@@ -194,7 +191,6 @@ class RuleDecider:
         unmotivated = (
             extraction.role == Role.MECHANISM
             and any(state.level(c) < 2 for c in introduced)
-            and not self.purpose_link
             and not linked
             and state.previous_role != Role.MOTIVATION
         )

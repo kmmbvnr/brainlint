@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from brainlint.backends import ExtractionContext
     from brainlint.models import Sentence
 
-PROMPT_VERSION = "extract-v3"
+PROMPT_VERSION = "extract-v4"
 RECENT_SENTENCES = 3
 MAX_CODE_CHARS = 2000
 
@@ -95,7 +95,8 @@ for _field in ("target", "given"):
     _premise["required"].append(_field)
     _premise["properties"][_field] = {"type": "string"}
 
-REPAIR_VERSION = f"{PROMPT_VERSION}-repair-3"
+V3_SCHEMA = deepcopy(SCHEMA)
+REPAIR_VERSION = f"{PROMPT_VERSION}-repair"
 REPAIR_SCHEMA = deepcopy(SCHEMA)
 REPAIR_SCHEMA["required"].append("repairs")
 REPAIR_SCHEMA["properties"]["repairs"] = {
@@ -112,6 +113,27 @@ REPAIR_SCHEMA["properties"]["repairs"] = {
         },
     },
 }
+V3_REPAIR_SCHEMA = deepcopy(REPAIR_SCHEMA)
+for _schema in (SCHEMA, REPAIR_SCHEMA):
+    _schema["required"].append("experiment")
+    _schema["properties"]["experiment"] = {
+        "anyOf": [
+            {"type": "null"},
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["stage", "quote"],
+                "properties": {
+                    "stage": {
+                        "type": "string",
+                        "enum": ["evaluation", "method", "observations", "limits", "proposal"],
+                    },
+                    "quote": {"type": "string"},
+                },
+            },
+        ]
+    }
+
 REPAIR_INSTRUCTION = (
     "Assess EVERY numbered earlier premise against the current sentence; return one record per "
     "number. The earlier sentence is context, never evidence for itself. Check that all relevant "
@@ -144,8 +166,8 @@ sentence is easy, hard, good or bad, and do not guess what a reader knows: recor
 only.
 
 Concepts
-- A concept is a term, idea, mechanism or entity the reader must hold in mind ("event loop", \
-"hash function"). Ignore everyday words.
+- A concept is a term, idea, mechanism or entity the reader must hold in mind. \
+Ignore everyday words.
 - When the sentence refers to a VOCABULARY concept, use its id, also for synonyms, translations, \
 inflected forms and anaphora ("this mechanism", "it"). Otherwise use "new:<id>" with a short \
 English snake_case id, and reuse an id from NEW CONCEPTS SO FAR when it is the same concept.
@@ -199,8 +221,8 @@ language of the text with pronouns resolved. Empty for questions and filler.""",
 схеме.
 
 Понятия
-- Понятие — термин, идея, механизм или сущность, которую читатель должен удерживать в голове \
-(«цикл событий», «хеш-функция»). Обычные слова не учитывай.
+- Понятие — термин, идея, механизм или сущность, которую читатель должен удерживать в голове. \
+Обычные слова не учитывай.
 - Если предложение ссылается на понятие из VOCABULARY, используй его id, в том числе для \
 синонимов, переводов, падежных форм и анафоры («этот механизм», «она»). Иначе используй \
 "new:<id>" с коротким английским snake_case id и повторяй id из NEW CONCEPTS SO FAR, если это \
@@ -250,6 +272,32 @@ claims: атомарные утверждения предложения, каж
 }
 
 
+EXPERIMENT = {
+    "en": "If this sentence explicitly describes an empirical evaluation, label its aim "
+    "(evaluation), actual method, observation, limit on the evidence or future proposal. "
+    "Quote the exact current text supporting the label. Otherwise return null for experiment.",
+    "ru": "Если предложение прямо описывает эмпирическую проверку, укажи её цель (evaluation), "
+    "применённый метод, наблюдение, ограничение данных или план. Процитируй точные слова "
+    "текущего предложения, подтверждающие метку. В остальных случаях experiment равен null.",
+}
+
+
+def offline_system(content, version):
+    """Reconstruct historical system text solely to compute local cache keys."""
+    for suffix in EXPERIMENT.values():
+        content = content.removesuffix("\n\n" + suffix)
+    content = content.replace(
+        "must hold in mind.", 'must hold in mind ("event loop", "hash function").'
+    )
+    content = content.replace(
+        "удерживать в голове.", "удерживать в голове («цикл событий», «хеш-функция»)."
+    )
+    if version == "extract-v2":
+        for suffix in INFERENCE.values():
+            content = content.removesuffix("\n\n" + suffix)
+    return content
+
+
 def _section(title: str, lines: list[str]) -> str:
     return f"{title}:\n" + ("\n".join(lines) if lines else "(none)")
 
@@ -293,4 +341,5 @@ def build_messages(context: ExtractionContext, sentence: Sentence) -> list[dict[
     )
     system = SYSTEM.get(context.language, SYSTEM["en"])
     system += "\n\n" + INFERENCE.get(context.language, INFERENCE["en"])
+    system += "\n\n" + EXPERIMENT.get(context.language, EXPERIMENT["en"])
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]

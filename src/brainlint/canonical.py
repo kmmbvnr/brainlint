@@ -17,6 +17,7 @@ word stems, so Russian case forms match ("корзина", "корзину", "к
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Any
 
 from brainlint.models import (
@@ -75,6 +76,24 @@ def match_key(text: str) -> str:
     return " ".join(_stem(w) for w in words)
 
 
+def reverses_source_order(first: str, second: str) -> bool:
+    """Reject an assertion made by permuting the same normalized words.
+
+    Changing order can also be a legitimate paraphrase. This guard abstains in
+    that case; preserved order alone does not establish a semantic relationship.
+    """
+    left = match_key(first).split()
+    right = match_key(second).split()
+    # A contextual preface may add words to an otherwise identical assertion.
+    # Preserve every occurrence and its order when one assertion contains all
+    # the words of the other. A match only rejects conflicts; it cannot prove a repair.
+    short, long = (left, right) if len(left) <= len(right) else (right, left)
+    if not short or Counter(short) - Counter(long):
+        return False
+    remaining = iter(long)
+    return not all(word in remaining for word in short)
+
+
 class Canonicalizer:
     """Resolves references for one text; remembers the new concepts it has seen."""
 
@@ -104,6 +123,10 @@ class Canonicalizer:
     def resolve(self, concept: str, surface: str = "", named: bool = True) -> str:
         raw = concept.strip()
         raw = raw.removeprefix(NEW_PREFIX).removeprefix("new_")
+        if not re.search(r"[a-zа-яё0-9]", raw, re.I):
+            if not named or not re.search(r"[a-zа-яё0-9]", surface, re.I):
+                raise ValueError("concept needs an identifiable id or a named surface")
+            raw = surface
         cid = snake_id(raw)
         if cid in self.vocabulary:
             return cid
@@ -150,7 +173,10 @@ class Canonicalizer:
             for item in items:
                 surface = str(item.get("surface", "")).strip()
                 claimed = bool(item.get("named", True))
-                cid = self.resolve(str(item.get("concept", "")), surface, claimed)
+                try:
+                    cid = self.resolve(str(item.get("concept", "")), surface, claimed)
+                except ValueError:
+                    continue
                 # D11: "named" means the name or an alias appears; code checks it when it can.
                 named = self.names(cid, surface)
                 named = claimed if named is None else named
@@ -164,9 +190,13 @@ class Canonicalizer:
         used = refs(raw.get("used", []))
         prerequisites = []
         for item in raw.get("prerequisites", []):
+            try:
+                cid = self.resolve(str(item.get("concept", "")))
+            except ValueError:
+                continue
             prerequisites.append(
                 Prerequisite(
-                    concept=self.resolve(str(item.get("concept", ""))),
+                    concept=cid,
                     target=item.get("target"),
                     given=item.get("given"),
                     proposition=str(item.get("proposition", "")).strip(),
@@ -193,6 +223,7 @@ class Canonicalizer:
         role = raw.get("role")
         return Extraction(
             role=Role(role) if role in Role._value2member_map_ else None,
+            experiment=raw.get("experiment"),
             introduced=introduced,
             used=used,
             prerequisites=prerequisites,

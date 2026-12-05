@@ -294,7 +294,8 @@ def test_offline_version_pins_every_lookup(monkeypatch):
         make_openai_extractor(config().llm)
 
 
-def test_repair_observations_validate_reference_and_quote_in_current_prefix(monkeypatch):
+@pytest.mark.parametrize("pinned", [False, True])
+def test_repair_observations_validate_reference_and_quote_in_current_prefix(monkeypatch, pinned):
     from brainlint.backends import EarlierPremise, ExtractionContext
     from brainlint.models import Sentence
     from brainlint.prompts import REPAIR_VERSION
@@ -324,6 +325,8 @@ def test_repair_observations_validate_reference_and_quote_in_current_prefix(monk
     assert request["input"][1]["content"].endswith("CURRENT SENTENCE:\n" + current.text)
     assert extractor.usage.calls == 1 and extractor.last_prompt_version == REPAIR_VERSION
     monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
+    if pinned:
+        monkeypatch.setenv("BRAINLINT_OFFLINE_VERSION", PROMPT_VERSION)
     offline = make_openai_extractor(config().llm)
     assert offline.extract(current, context) == result
     assert offline.usage.calls == 0
