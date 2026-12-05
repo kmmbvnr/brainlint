@@ -157,6 +157,9 @@ def _redundancy(section, config):
     for index, persona in enumerate(config.require_personas().personas):
 
         def below_floor(step, i=index, floor=persona.informativeness_floor):
+            # A cell can supply the key or value another cell needs.
+            if step.sentence.protected_table_entry:
+                return False
             reader = step.personas[i]
             return reader.load < floor and not any(
                 s.rule_id != "RED001" for s in reader.decision.signals

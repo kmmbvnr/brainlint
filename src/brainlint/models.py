@@ -51,6 +51,7 @@ class Sentence(_Model):
     """The original text of the sentence, whitespace collapsed, quote markers removed."""
     span: Span
     section: int
+    protected_table_entry: bool = Field(default=False, exclude=True)
 
 
 # --- Reader persona -------------------------------------------------------------------------
