@@ -1,0 +1,22 @@
+concepts:
+  await_keyword: await keyword
+  blocking_code: blocking code
+  cooperative_multitasking: cooperative multitasking
+  event_loop: event loop
+  task: task
+  thread: thread
+personas:
+- audience: primary
+  goal: Decide whether to use asyncio for a service that calls many slow HTTP APIs.
+  id: tutorial-event-loop-en-terra
+  informativeness_floor: 0
+  load_ceiling: 3
+  misconceptions: []
+  overlay:
+    await_keyword: 3
+    blocking_code: 3
+    cooperative_multitasking: 3
+    event_loop: 3
+    task: 3
+    thread: 3
+  stereotype: Experienced practitioner
