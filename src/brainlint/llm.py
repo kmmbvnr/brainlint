@@ -26,17 +26,19 @@ from pathlib import Path
 from typing import Any
 
 from brainlint.backends import BackendError, ExtractionContext
-from brainlint.canonical import Canonicalizer
+from brainlint.canonical import Canonicalizer, reverses_source_order
 from brainlint.models import Extraction, PremiseRepair, Sentence
 from brainlint.prompts import (
-    INFERENCE,
     PROMPT_VERSION,
     REPAIR_INSTRUCTION,
     REPAIR_SCHEMA,
     REPAIR_VERSION,
     SCHEMA,
     V2_SCHEMA,
+    V3_REPAIR_SCHEMA,
+    V3_SCHEMA,
     build_messages,
+    offline_system,
 )
 
 OFFLINE_ENV = "BRAINLINT_OFFLINE"
@@ -53,8 +55,8 @@ def offline_version() -> str | None:
     if version is not None:
         if not offline():
             raise BackendError(f"{VERSION_ENV} requires {OFFLINE_ENV}=1")
-        if version not in ("extract-v2", PROMPT_VERSION):
-            raise BackendError(f"{VERSION_ENV} must be extract-v2 or {PROMPT_VERSION}")
+        if version not in ("extract-v2", "extract-v3", PROMPT_VERSION):
+            raise BackendError(f"{VERSION_ENV} must be extract-v2, extract-v3 or {PROMPT_VERSION}")
     return version
 
 
@@ -212,6 +214,8 @@ class OpenAIExtractor:
         self.offline_only = offline_only
         self.offline_version = offline_version
         self.canonicalizer: Canonicalizer | None = None
+        self._offline_questions = ()
+        self._offline_closed = set()
         self.last_raw: dict[str, Any] | None = None
         self.last_prompt_version: str | None = None
 
@@ -264,7 +268,7 @@ class OpenAIExtractor:
     ) -> dict[str, Any]:
         version, schema = PROMPT_VERSION, SCHEMA
         original = messages
-        if premises and self.offline_version is None:
+        if premises and self.offline_version != "extract-v2":
             version, schema = REPAIR_VERSION, REPAIR_SCHEMA
             options = [
                 f"{i}. Earlier sentence: {p.sentence.text}\n   Required premise: {p.proposition}"
@@ -282,20 +286,32 @@ class OpenAIExtractor:
                 + current
             )
         key = self.cache.key(self.model, messages, self._options(), version=version, schema=schema)
-        entry = None if self.offline_version == "extract-v2" else self.cache.get(key)
-        if entry is None and self.offline_only and version == REPAIR_VERSION:
-            # A cache from before repair observations remains replayable.
-            return self.raw_response(original, sentence)
+        entry = self.cache.get(key) if self.offline_version in (None, PROMPT_VERSION) else None
         if entry is None and self.offline_only and self.offline_version != PROMPT_VERSION:
-            # Keep pre-v3 local recordings available for offline validation.
-            legacy = [dict(message) for message in messages]
-            for suffix in INFERENCE.values():
-                legacy[0]["content"] = legacy[0]["content"].removesuffix("\n\n" + suffix)
-            old_key = self.cache.key(
-                self.model, legacy, self._options(), version="extract-v2", schema=V2_SCHEMA
-            )
-            entry = self.cache.get(old_key)
-            version = "extract-v2"
+            for legacy_version, legacy_schema in (
+                [("extract-v3-repair-3", V3_REPAIR_SCHEMA)]
+                if version == REPAIR_VERSION
+                else [("extract-v3", V3_SCHEMA), ("extract-v2", V2_SCHEMA)]
+            ):
+                if self.offline_version and not legacy_version.startswith(self.offline_version):
+                    continue
+                content = offline_system(original[0]["content"], legacy_version)
+                if version == REPAIR_VERSION:
+                    content += "\n\n" + REPAIR_INSTRUCTION
+                legacy = [messages[0] | {"content": content}, messages[1]]
+                old_key = self.cache.key(
+                    self.model,
+                    legacy,
+                    self._options(),
+                    version=legacy_version,
+                    schema=legacy_schema,
+                )
+                entry = self.cache.get(old_key)
+                if entry is not None:
+                    version = legacy_version
+                    break
+        if entry is None and self.offline_only and version == REPAIR_VERSION:
+            return self.raw_response(original, sentence)
         if entry is not None:
             self.usage.cache_hits += 1
             self._record_version(version)
@@ -334,20 +350,38 @@ class OpenAIExtractor:
         if self.canonicalizer is None:
             self.canonicalizer = Canonicalizer(context.vocabulary)
         context = context.with_new_concepts(self.canonicalizer.new_concepts())
-        recorded_context = context
-        try:
-            raw = self.raw_response(
-                build_messages(context, sentence), sentence, context.prior_premises
-            )
-        except BackendError:
-            if not self.offline_only or context.legacy_questions is None:
-                raise
-            recorded_context = replace(context, open_questions=context.legacy_questions)
-            raw = self.raw_response(
-                build_messages(recorded_context, sentence),
-                sentence,
-                recorded_context.prior_premises,
-            )
+        candidates = [context.open_questions]
+        if self.offline_only:
+            if context.legacy_questions is not None:
+                candidates.append(context.legacy_questions)
+            # Continue the historical prefix whose exact key matched at the previous
+            # step. A historical reader might accept or reject the last observer closure.
+            # These alternatives affect local lookup only; they never close reader questions.
+            if context.read_so_far:
+                previous_id = context.read_so_far[-1].id
+                new_ids = {previous_id}
+                if context.section_start:
+                    new_ids.add(f"heading-{sentence.section}")
+                new_questions = tuple(q for q in context.open_questions if q.opened_at in new_ids)
+                for removed in (self._offline_closed, set()):
+                    candidates.append(
+                        tuple(q for q in self._offline_questions if q.id not in removed)
+                        + new_questions
+                    )
+        for questions in candidates:
+            recorded_context = replace(context, open_questions=questions)
+            try:
+                raw = self.raw_response(
+                    build_messages(recorded_context, sentence), sentence, context.prior_premises
+                )
+                break
+            except BackendError as exc:
+                error = exc
+        else:
+            raise error
+        if self.offline_only:
+            self._offline_questions = questions
+            self._offline_closed = set(raw.get("questions_closed", ()))
         self.last_raw = raw
         extraction = self.canonicalizer.extraction(
             raw,
@@ -356,7 +390,7 @@ class OpenAIExtractor:
             watch_list={m.id for m in context.misconceptions},
         )
 
-        if self.last_prompt_version == REPAIR_VERSION:
+        if self.last_prompt_version in (REPAIR_VERSION, "extract-v3-repair-3"):
             repairs = []
             for item in raw.get("repairs", []):
                 number, evidence = item.get("number"), item.get("evidence")
@@ -370,6 +404,8 @@ class OpenAIExtractor:
                     and evidence in sentence.text
                 ):
                     p = context.prior_premises[number - 1]
+                    if reverses_source_order(p.proposition, evidence):
+                        continue
                     repairs.append(
                         PremiseRepair(
                             earlier=p.sentence.id, premise=p.proposition, evidence=evidence

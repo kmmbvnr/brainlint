@@ -3,8 +3,8 @@
 import re
 from dataclasses import dataclass, field
 
+from brainlint.canonical import reverses_source_order
 from brainlint.models import Role, TaskMapping
-from brainlint.repair import grounded_repair
 
 
 @dataclass
@@ -78,16 +78,14 @@ class ProcedureHistory:
                 matched = key == text.strip(" .").casefold()
             else:
                 exact = any(c.strip(" .").casefold() == key for c in extraction.claims)
-                if extraction.repairs is None:
-                    semantic = grounded_repair(gap, text, extraction)
-                else:
-                    semantic = any(
-                        r.earlier == gap["sentence"]
-                        and r.premise == gap["premise"]
-                        and r.evidence.strip()
-                        and r.evidence in text
-                        for r in extraction.repairs
-                    )
+                semantic = any(
+                    r.earlier == gap["sentence"]
+                    and r.premise == gap["premise"]
+                    and r.evidence.strip()
+                    and r.evidence in text
+                    and not reverses_source_order(r.premise, r.evidence)
+                    for r in extraction.repairs or ()
+                )
                 matched = exact or semantic
             if matched:
                 event(
@@ -101,7 +99,7 @@ class ProcedureHistory:
             key = premise.strip(" .").casefold()
             if isinstance(pre, TaskMapping) and pre.candidate_claim:
                 key = pre.candidate_claim
-            known = pre.prior_level(state) >= 2
+            known = state.premise_level(pre) >= 2
             earlier = None if isinstance(pre, TaskMapping) else previous_claims.get(key)
             if pre.stated_in_text or known or earlier:
                 support = earlier
@@ -110,8 +108,7 @@ class ProcedureHistory:
                 elif pre.stated_in_text:
                     basis = "stated_in_text"
                 else:
-                    support = state.concepts[pre.concept].operational_at
-                    basis = "example_assumption" if support else "configured_prior"
+                    basis, support = state.premise_basis(pre)
                 connection = event(
                     "connection",
                     premise=premise,
@@ -186,46 +183,13 @@ class ProcedureHistory:
         elif self.actions and extraction.claims:
             last = self.actions[-1]
             adjacent = int(sentence.id[1:]) == int(last["sentence"][1:]) + 1
-            shared = set(ids).intersection(last["concepts"])
             if (
                 adjacent
                 and last["section"] == sentence.section
-                and (
-                    extraction.role == Role.MOTIVATION
-                    or (
-                        shared
-                        and re.search(
-                            r"\b(?:want|helps?|prevents?|ensures?|because|so that|"
-                            r"чтобы|помогает|позволяет)\b",
-                            text,
-                            re.I,
-                        )
-                    )
-                )
+                and extraction.role == Role.MOTIVATION
             ):
                 self.reasons.append(
                     event("purpose", earlier=last["sentence"], text=extraction.claims[0])
-                )
-            elif (
-                len(self.actions) > 1
-                and extraction.role == Role.MECHANISM
-                and re.search(
-                    r"\b(?:prompts|steps|directions|инструкции|шаги|подсказки)\b",
-                    extraction.claims[-1],
-                    re.I,
-                )
-                and self.reasons
-            ):
-                # A later explanation refers back to the sequence whose purpose
-                # has already been stated; do not attach it to an incidental later step.
-                self.reasons.append(
-                    event("purpose", earlier=self.reasons[0]["earlier"], text=extraction.claims[-1])
-                )
-            elif shared and re.search(
-                r"\b(?:repeatab\w*|reproducib\w*|повторяем\w*|воспроизводим\w*)\b", text, re.I
-            ):
-                self.reasons.append(
-                    event("purpose", earlier=last["sentence"], text=extraction.claims[-1])
                 )
 
     def compact(self):

@@ -234,12 +234,11 @@ class ObservationBridge(Prerequisite):
 class TaskMapping(Prerequisite):
     """An unverified operation for a named result, derived after extraction."""
 
-    ambiguous_result: bool = Field(default=False, exclude=True)
     candidate_claim: str = Field(default="", exclude=True)
 
     def prior_level(self, state: ReaderState) -> Mastery:
         item = state.concepts.get(self.concept)
-        if self.ambiguous_result or (item and item.operational_at):
+        if item and item.operational_at:
             # Example exposure alone does not establish this particular mapping.
             return Mastery.UNKNOWN
         return state.level(self.concept)
@@ -264,6 +263,11 @@ class PremiseRepair(_Model):
     evidence: str
 
 
+class ExperimentObservation(_Model):
+    stage: Literal["evaluation", "method", "observations", "limits", "proposal"]
+    quote: str
+
+
 class Extraction(_Model):
     """Structure of one sentence, read against the text so far. No difficulty judgement (D1).
 
@@ -273,6 +277,7 @@ class Extraction(_Model):
     """
 
     role: Role | None = None
+    experiment: ExperimentObservation | None = None
     introduced: list[Reference] = Field(default_factory=list)
     used: list[Reference] = Field(default_factory=list)
     prerequisites: list[Prerequisite] = Field(default_factory=list)
@@ -344,6 +349,13 @@ class ReaderState(_Model):
             beliefs={item.id for item in persona.misconceptions},
             concepts={cid: ConceptState(level=level) for cid, level in persona.overlay.items()},
         )
+
+    def premise_level(self, pre: Prerequisite) -> Mastery:
+        return pre.prior_level(self)
+
+    def premise_basis(self, pre: Prerequisite):
+        source = self.concepts[pre.concept].operational_at
+        return ("example_assumption" if source else "configured_prior"), source
 
     def load(self, extraction: Extraction) -> int:
         return sum(self.level(c) < 2 or self.concepts[c].cold for c in extraction.concept_ids())

@@ -200,6 +200,12 @@ def _connection_basis(item, ru):
             if ru
             else f"The text states this premise on line {line}."
         )
+    if basis == "profile_proposition":
+        return (
+            "Модель предполагает знание этой предпосылки по описанию читателя."
+            if ru
+            else "The profile prediction supports this particular premise."
+        )
     if basis == "configured_prior":
         return (
             "Понятие входит в заданные начальные знания читателя."

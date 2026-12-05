@@ -184,7 +184,9 @@ def reader_outcomes(personas, states, steps, sections, index, histories, experim
         prior = []
         learned = []
         for cid, loc in first_seen.items():
-            start = p.overlay.get(cid, Mastery.UNKNOWN)
+            start = p.overlay.get(
+                cid, getattr(state, "initial_levels", {}).get(cid, Mastery.UNKNOWN)
+            )
             end = state.level(cid)
             if start >= Mastery.OPERATIONAL:
                 prior.append(concept_item(cid, loc) | {"level": int(start)})
