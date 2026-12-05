@@ -18,6 +18,7 @@ from brainlint.rules import REGISTRY, Rule, all_rules
 from brainlint.rules.decider import RuleDecider
 from brainlint.rules.messages import message as reader_message
 from brainlint.rules.messages import replay_message
+from brainlint.rules.paired_edits import edit_message, paired_edit
 from brainlint.rules.postpass import finalize
 from brainlint.sources import SourceText
 from brainlint.splitter import split_source
@@ -216,6 +217,8 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
         if event["kind"] == "repair"
     }
     diagnostics = []
+    steps_by_id = {s.sentence.id: s for s in ctx.analysis.steps}
+    profiles = {p.id: p for p in ctx.analysis.personas.personas}
     for step in ctx.analysis.steps:
         groups = {}
         for reader in step.personas:
@@ -304,6 +307,39 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                     )
                     for (quote, detail, refs, count, repair_line), readers in audiences.items()
                 )
+            companion_audiences = {}
+            for reader_step in step.personas:
+                reader = reader_step.persona_id
+                if reader not in group:
+                    continue
+                primary = group[reader][0]
+                addition = paired_edit(
+                    step,
+                    reader_step,
+                    primary,
+                    profiles[reader],
+                    steps_by_id,
+                    repair_lines,
+                    ctx.index,
+                )
+                if addition:
+                    companion_audiences.setdefault(addition, []).append(reader)
+            if companion_audiences:
+                edits = []
+                for (rule, quote, detail, line), ids in companion_audiences.items():
+                    action = edit_message(ctx.config.lang, rule, ids, quote, detail, line)
+                    edits.append(
+                        dict(
+                            rule=rule,
+                            readers=ids,
+                            quote=quote,
+                            detail=detail,
+                            source_line=line,
+                            message=action,
+                        )
+                    )
+                    message += " " + action
+                metrics["additional_edits"] = edits
             diagnostics.append(
                 ctx.diagnostic(
                     *span,
