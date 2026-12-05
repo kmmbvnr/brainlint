@@ -9,6 +9,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import openai
 import yaml
 from decisions import RULES, apply_updates, request, validate_advice
 from meter import Meter
@@ -99,7 +100,11 @@ def invoke(meter, component, params):
     try:
         response = meter.call(component, params)
         return json.loads(response.output_text)
-    except (ValueError, KeyError, TypeError):
+    except openai.BadRequestError:
+        return {"request_rejected": True}
+    except ValueError as error:
+        return {"request_rejected": True} if str(error) == "BadRequestError" else {}
+    except (KeyError, TypeError):
         return {}
 
 
@@ -107,9 +112,19 @@ def decision_chain(meter, arm, reader, case, per_step):
     state = {}
     prefix = []
     out = []
+    blocked = False
     profile = {**context(reader, case["lang"]), "overlay": reader.get("overlay", {})}
     for j, row in enumerate(case["rows"]):
         current = {"id": f"s{j + 1}", "text": row["text"]}
+        if blocked:
+            out.append(
+                {
+                    "sentence": current["id"],
+                    "error": "dependent on rejected request",
+                    "prediction": [],
+                }
+            )
+            continue
         inferred = {f"p{i + 1}": item for i, item in enumerate(per_step[j])}
         params = request(
             arm,
@@ -123,6 +138,7 @@ def decision_chain(meter, arm, reader, case, per_step):
             j + 1 == len(case["rows"]),
         )
         ans = invoke(meter, arm, params)
+        blocked = bool(ans.get("request_rejected"))
         outrow = {"sentence": current["id"], "answer": ans, "prediction": []}
         if {"rule", "quote", "reason", "edit", "updates"} <= ans.keys():
             error = validate_advice(ans, current, prefix, ENABLED, inferred)
@@ -131,7 +147,7 @@ def decision_chain(meter, arm, reader, case, per_step):
             if not error and ans["rule"] != "none":
                 outrow["prediction"] = [ans["rule"]]
         else:
-            outrow["error"] = "unavailable"
+            outrow["error"] = "request rejected" if blocked else "unavailable"
         prefix.append(current)
         out.append(outrow)
     return out
