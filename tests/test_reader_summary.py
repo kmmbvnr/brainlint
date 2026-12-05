@@ -15,7 +15,7 @@ from tests.test_rule_decider import evaluate
             True,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#269: expiration claim does not answer the identity question",
+                reason="#308: identity is answered; expiration does not settle reuse",
             ),
         ),
     ],
@@ -65,7 +65,7 @@ def test_terminal_state_and_evidence(check_closure):
         }
     ]
     if check_closure:
-        assert model["open_questions"] == []
+        assert [q["text"] for q in model["open_questions"]] == ["Can we reuse a token?"]
         return
     assert model["addressed"][0]["line"] == 9
     assert model["prior"][0]["concept"] == "known"
@@ -366,20 +366,7 @@ def test_explicit_fenced_prompt_is_read_before_next_prose():
         ),
     ],
 )
-@pytest.mark.parametrize(
-    "typed",
-    [
-        True,
-        pytest.param(
-            False,
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=(KeyError, IndexError),
-                reason="#269: legacy extraction has no quoted experiment stage",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("typed", [False, True])
 def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, monkeypatch, typed):
     monkeypatch.setenv("COLUMNS", "48")
     rows = [
@@ -399,6 +386,10 @@ def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, mon
             extraction["experiment"] = {"stage": stage, "quote": text}
     report = evaluate(rows, overrides={"lang": lang})
     (model,) = json.loads(format_json([report]))["texts"][0]["summary"]["reader_outcomes"]
+    if not typed:
+        assert model["experiment"] == {}
+        assert model["experiment_history"] == []
+        return
     evidence = model["experiment"]
     for key, expected, line in [
         ("evaluation", aim, 1),
@@ -413,20 +404,7 @@ def test_grounded_experiment_outcome(lang, aim, method, result, limit, plan, mon
     assert result in " ".join(text.split()) and plan not in " ".join(text.split())
 
 
-@pytest.mark.parametrize(
-    "typed",
-    [
-        True,
-        pytest.param(
-            False,
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=(KeyError, IndexError),
-                reason="#269: legacy extraction has no quoted experiment stage",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("typed", [False, True])
 def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions(typed):
     def claim(text):
         return text, {"role": "claim", "claims": [text]}
@@ -457,26 +435,18 @@ def test_inconclusive_experiment_does_not_promote_plan_or_inferred_questions(typ
             extraction["experiment"] = {"stage": stage, "quote": text}
     report = evaluate(rows)
     (model,) = report.analysis.reader_outcomes
+    if not typed:
+        assert model["experiment"] == {}
+        assert model["experiment_history"] == []
+        assert question in [q["text"] for q in model["open_questions"]]
+        return
     assert model["experiment"]["observations"] == []
     assert model["experiment"]["limits"][0]["line"] == 5
     assert model["open_questions"][0]["text"] == question
     assert len(model["open_questions"]) == 5 and question in format_reader_summary([report])
 
 
-@pytest.mark.parametrize(
-    "typed",
-    [
-        True,
-        pytest.param(
-            False,
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=(KeyError, IndexError),
-                reason="#269: legacy extraction has no quoted experiment stage",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("typed", [False, True])
 def test_experiment_retains_prefix_gap_when_method_arrives_later(typed):
     rows = [
         (s, {"role": "claim", "claims": [s]})
@@ -496,6 +466,10 @@ def test_experiment_retains_prefix_gap_when_method_arrives_later(typed):
     (full,) = evaluate(rows).analysis.reader_outcomes
     history = full["experiment_history"]
     assert prefix["experiment_history"] == history[:2]
+    if not typed:
+        assert history == []
+        assert full["experiment"] == {}
+        return
     assert history[1]["methods_read"] == []
     assert history[1]["source"] == rows[1][0] and history[1]["line"] == 3
     assert history[3]["kind"] == "later_method_context" and history[3]["earlier"] == ["s2"]
