@@ -137,11 +137,11 @@ class ProfileReader(ReaderState):
             return self.ordinary.premise_basis(pre)
         return "profile_proposition", None
 
-    def learn(self, persona, sentence, extraction, end_time, number, line):
+    def learn(self, persona, sentence, extraction, end_time, number, line, named_uses):
         before = {cid: self.level(cid) for cid in extraction.concept_ids()}
         if self.ordinary is not None:
-            advance(self.ordinary, persona, sentence, extraction, end_time, number)
-        exposures = advance(self, persona, sentence, extraction, end_time, number)
+            advance(self.ordinary, persona, sentence, extraction, end_time, number, named_uses)
+        exposures = advance(self, persona, sentence, extraction, end_time, number, named_uses)
         for cid, previous in before.items():
             if self.level(cid) != previous:
                 self.trace.append(

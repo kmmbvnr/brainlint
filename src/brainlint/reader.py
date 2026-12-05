@@ -48,9 +48,9 @@ def advance(
     extraction: Extraction,
     end_time: float,
     number: int,
+    named_uses: dict[str, Reference] | None = None,
 ) -> list[Reference]:
     """Return the named uses that refreshed recognition without teaching the term."""
-    named_uses = {r.concept: r for r in reversed(extraction.used) if r.named and r.span}
     exposures = []
     defined = {r.concept for r in extraction.introduced}
     for cid in extraction.concept_ids():
@@ -69,7 +69,7 @@ def advance(
                 # Seeing the name earlier did not rehearse this explanation.
                 concept.mentions.clear()
             concept.mentions.append(end_time)
-        elif concept.level == Mastery.HEARD_OF and cid in named_uses:
+        elif concept.level == Mastery.HEARD_OF and named_uses and cid in named_uses:
             concept.mentions.append(end_time)
             concept.last_named_step = number
             exposures.append(named_uses[cid])

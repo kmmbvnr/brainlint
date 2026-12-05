@@ -120,3 +120,43 @@ def test_grounded_name_exposure_is_distinct_from_learning(
     else:
         assert not states[-1].mentions
         assert all(d.rule_id != "MEM001" for d in result.diagnostics)
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("Inspect the compartment. Inspect the compartment and the part.", "part"),
+        ("Проверьте бортовой отсек. Проверьте бортовой отсек и борт.", "борт"),
+    ],
+)
+def test_name_must_match_whole_source_words(text, name):
+    config = load_config(
+        overrides={
+            "concepts": {"tool": name},
+            "personas": [
+                {
+                    "id": "target",
+                    "stereotype": "reader",
+                    "load_ceiling": 3,
+                    "informativeness_floor": 0,
+                    "overlay": {"tool": 1},
+                }
+            ],
+        }
+    )
+    first, second = text.split(". ", 1)
+    fixture = ReplayFixture.model_validate(
+        {
+            "extractions": [
+                {"text": s, "extraction": {"used": [{"concept": "tool", "surface": name}]}}
+                for s in [first + ".", second]
+            ]
+        }
+    )
+    result = lint(make_source("article", text, "text"), config, ReplayExtractor(fixture))
+    events = [
+        e for e in result.analysis.reader_outcomes[0]["history"] if e["kind"] == "named_exposure"
+    ]
+    assert [(e["sentence"], e["start"], e["source"]) for e in events] == [
+        ("s2", text.rindex(name), name)
+    ]
