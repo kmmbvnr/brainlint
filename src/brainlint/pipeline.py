@@ -519,29 +519,20 @@ def run(
                             }
                         )
                 history.observe(sentence, extraction, state, index, text, previous_claims)
-                reading_events = tuple(history.events[start:])
-            steps.append(
-                PersonaStep(
-                    persona_id=persona.id,
-                    load=load,
-                    reading_events=reading_events,
-                    load_ceiling=persona.load_ceiling,
-                    reactivated=tuple(
-                        cid
-                        for cid in extraction.concept_ids()
-                        if cid in state.concepts and state.concepts[cid].cold
-                    ),
-                    decision=decider.decide(sentence, extraction, persona, state),
-                )
+            reactivated = tuple(
+                cid
+                for cid in extraction.concept_ids()
+                if cid in state.concepts and state.concepts[cid].cold and state.concepts[cid].taught
             )
+            decision = decider.decide(sentence, extraction, persona, state)
             if experiments:
                 experiments[persona.id].observe(
                     sentence, extraction, state, index.position(sentence.span[0])[0]
                 )
             if profile_priors is None:
-                advance(state, persona, sentence, extraction, end_time, number)
+                exposures = advance(state, persona, sentence, extraction, end_time, number)
             else:
-                state.learn(
+                exposures = state.learn(
                     persona,
                     sentence,
                     extraction,
@@ -549,6 +540,32 @@ def run(
                     number,
                     index.position(sentence.span[0])[0],
                 )
+            if histories:
+                for ref in exposures:
+                    a, b = ref.span
+                    history.events.append(
+                        {
+                            "kind": "named_exposure",
+                            "concept": ref.concept,
+                            "sentence": sentence.id,
+                            "line": index.position(a)[0],
+                            "start": a,
+                            "end": b,
+                            "source": text[a:b],
+                            "end_seconds": end_time,
+                        }
+                    )
+                reading_events = tuple(history.events[start:])
+            steps.append(
+                PersonaStep(
+                    persona_id=persona.id,
+                    load=load,
+                    load_ceiling=persona.load_ceiling,
+                    decision=decision,
+                    reactivated=reactivated,
+                    reading_events=reading_events,
+                )
+            )
         for claim in extraction.claims:
             previous_claims[claim.strip(" .").casefold()] = sentence
         previous_step = (sentence, extraction)

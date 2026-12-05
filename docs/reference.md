@@ -53,7 +53,15 @@ mastery after the sentence is scored. Once the article is complete, the post-pas
 late explanations, dangling references (REF001), example coverage, sustained familiar
 passages (RED001), unanswered section questions (QUD002) and open-question overload
 (QUD003). The `windows` settings control lookahead and minimum run lengths. The analysis
-trace records withdrawn rules with their evidence sentence IDs. The `memory` settings control reading speed and decay.
+trace records withdrawn rules with their evidence sentence IDs. The `memory` settings control reading speed and decay. The existing `hot_window_clauses`
+option counts splitter sentences. A value of 1 keeps a reference warm in the immediately
+following sentence. The simulated clock timestamps exposure at sentence end.
+
+When a reader starts at HEARD_OF, a named use with a matching source span refreshes recognition.
+The JSON reading history records its source, line and elapsed seconds as `named_exposure`.
+Recognition alone leaves mastery at level 1 and contributes the usual one element to the load.
+Only a concept previously taught in the text can trigger a MEM001 reminder. Teaching starts
+its own timing history. Explicit levels 0 and 2 retain their existing treatment.
 
 Live and extraction-only replay runs use the same decider. Fixtures containing explicit
 signals replay those decisions. Run `uv run python -m tests.golden_runner` for the offline

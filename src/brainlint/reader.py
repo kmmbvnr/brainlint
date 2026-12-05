@@ -6,7 +6,16 @@ import math
 import re
 
 from brainlint.config import MemoryParameters
-from brainlint.models import ConceptState, Extraction, Mastery, Persona, ReaderState, Role, Sentence
+from brainlint.models import (
+    ConceptState,
+    Extraction,
+    Mastery,
+    Persona,
+    ReaderState,
+    Reference,
+    Role,
+    Sentence,
+)
 
 
 def word_count(text: str) -> int:
@@ -21,7 +30,8 @@ def prepare(
         concept = state.concepts.get(cid)
         if not concept or not concept.mentions:
             continue
-        if number - concept.last_step <= memory.hot_window_clauses:
+        last_timed_step = concept.last_step if concept.taught else concept.last_named_step
+        if number - last_timed_step <= memory.hot_window_clauses:
             concept.activation = 1.0
             concept.cold = False
             continue
@@ -38,10 +48,14 @@ def advance(
     extraction: Extraction,
     end_time: float,
     number: int,
-) -> None:
+) -> list[Reference]:
+    """Return the named uses that refreshed recognition without teaching the term."""
+    named_uses = {r.concept: r for r in reversed(extraction.used) if r.named and r.span}
+    exposures = []
     defined = {r.concept for r in extraction.introduced}
     for cid in extraction.concept_ids():
         concept = state.concepts.setdefault(cid, ConceptState(level=Mastery.UNKNOWN))
+        was_taught = concept.taught
         if extraction.role == Role.EXAMPLE:
             if concept.level < Mastery.OPERATIONAL:
                 concept.operational_at = sentence
@@ -51,7 +65,14 @@ def advance(
             concept.level = max(concept.level, Mastery.HEARD_OF)
             concept.taught = True
         if concept.taught and persona.overlay.get(cid, Mastery.UNKNOWN) < Mastery.OPERATIONAL:
+            if not was_taught:
+                # Seeing the name earlier did not rehearse this explanation.
+                concept.mentions.clear()
             concept.mentions.append(end_time)
+        elif concept.level == Mastery.HEARD_OF and cid in named_uses:
+            concept.mentions.append(end_time)
+            concept.last_named_step = number
+            exposures.append(named_uses[cid])
         concept.last_seen = sentence.id
         concept.last_step = number
         concept.cold = False
@@ -63,3 +84,4 @@ def advance(
     )
     state.claims.update(extraction.claims)
     state.previous_role = extraction.role
+    return exposures

@@ -141,7 +141,7 @@ class ProfileReader(ReaderState):
         before = {cid: self.level(cid) for cid in extraction.concept_ids()}
         if self.ordinary is not None:
             advance(self.ordinary, persona, sentence, extraction, end_time, number)
-        advance(self, persona, sentence, extraction, end_time, number)
+        exposures = advance(self, persona, sentence, extraction, end_time, number)
         for cid, previous in before.items():
             if self.level(cid) != previous:
                 self.trace.append(
@@ -155,3 +155,4 @@ class ProfileReader(ReaderState):
                         previous=int(previous),
                     )
                 )
+        return exposures
