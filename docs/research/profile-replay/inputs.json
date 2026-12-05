@@ -1,0 +1,218 @@
+{
+  "A7": {
+    "lang": "en",
+    "text": "Read the leftmost switch in the bank.",
+    "concepts": {
+      "bank": "a bank of switches, the front panel row"
+    },
+    "overlay": {
+      "bank": 0
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Read the leftmost switch in the bank."
+      ],
+      "used": [
+        {
+          "concept": "bank",
+          "surface": "bank"
+        }
+      ]
+    }
+  },
+  "B2": {
+    "lang": "en",
+    "text": "Read the leftmost switch in the bank.",
+    "concepts": {
+      "bank": "a bank of switches, the front panel row"
+    },
+    "overlay": {
+      "bank": 3
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Read the leftmost switch in the bank."
+      ],
+      "used": [
+        {
+          "concept": "bank",
+          "surface": "bank"
+        }
+      ]
+    }
+  },
+  "Q4": {
+    "lang": "en",
+    "text": "Turn the spindle until the white dot appears.",
+    "concepts": {
+      "bank": "a bank of switches, the front panel row"
+    },
+    "overlay": {
+      "bank": 3
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Turn the spindle until the white dot appears."
+      ],
+      "used": [
+        {
+          "concept": "new:spindle",
+          "surface": "spindle"
+        }
+      ]
+    }
+  },
+  "E8": {
+    "lang": "en",
+    "text": "Read the leftmost switch in the bank.",
+    "concepts": {},
+    "overlay": {},
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Read the leftmost switch in the bank."
+      ],
+      "used": [
+        {
+          "concept": "new:bank",
+          "surface": "bank"
+        }
+      ]
+    }
+  },
+  "R3": {
+    "lang": "en",
+    "text": "Follow the bank until the stream bends.",
+    "concepts": {
+      "second": "a river bank, the edge of a stream",
+      "bank": "a bank of switches, the front panel row"
+    },
+    "overlay": {
+      "second": 0,
+      "bank": 3
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Follow the bank until the stream bends."
+      ],
+      "used": [
+        {
+          "concept": "second",
+          "surface": "bank"
+        }
+      ]
+    }
+  },
+  "Y2": {
+    "lang": "ru",
+    "text": "Поверните гайку, используя ключ.",
+    "concepts": {
+      "key": "ключ для поворота гайки"
+    },
+    "overlay": {
+      "key": 0
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Поверните гайку, используя ключ."
+      ],
+      "used": [
+        {
+          "concept": "key",
+          "surface": "ключ"
+        }
+      ]
+    }
+  },
+  "G8": {
+    "lang": "ru",
+    "text": "Поверните гайку, используя ключ.",
+    "concepts": {
+      "key": "ключ для поворота гайки"
+    },
+    "overlay": {
+      "key": 3
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Поверните гайку, используя ключ."
+      ],
+      "used": [
+        {
+          "concept": "key",
+          "surface": "ключ"
+        }
+      ]
+    }
+  },
+  "S3": {
+    "lang": "ru",
+    "text": "Прочитайте номер, который показывает гребёнка.",
+    "concepts": {
+      "key": "ключ для поворота гайки"
+    },
+    "overlay": {
+      "key": 3
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Прочитайте номер, который показывает гребёнка."
+      ],
+      "used": [
+        {
+          "concept": "new:comb",
+          "surface": "гребёнка"
+        }
+      ]
+    }
+  },
+  "D5": {
+    "lang": "ru",
+    "text": "Поверните гайку, используя ключ.",
+    "concepts": {},
+    "overlay": {},
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Поверните гайку, используя ключ."
+      ],
+      "used": [
+        {
+          "concept": "new:key",
+          "surface": "ключ"
+        }
+      ]
+    }
+  },
+  "N4": {
+    "lang": "ru",
+    "text": "Найдите ключ, из которого берёт начало ручей.",
+    "concepts": {
+      "second": "ключ, из которого вытекает ручей",
+      "key": "ключ для поворота гайки"
+    },
+    "overlay": {
+      "second": 0,
+      "key": 3
+    },
+    "observation": {
+      "role": "instruction",
+      "claims": [
+        "Найдите ключ, из которого берёт начало ручей."
+      ],
+      "used": [
+        {
+          "concept": "second",
+          "surface": "ключ"
+        }
+      ]
+    }
+  }
+}
