@@ -28,6 +28,8 @@ _INITIAL = re.compile(r"(?<!\w)\w\.\Z")
 _PREVIOUS_INITIAL = re.compile(r"(?<!\w)[^\W\d_]\.\s+\Z")
 _NL = r"(?:\r\n|\r(?!\n)|\n)"  # a lone "\r" only when it is not the start of "\r\n"
 _BLANK_LINE = re.compile(rf"{_NL}(?:[ \t]*{_NL})+")
+# A standalone metadata field has a label and a compact value, e.g. a revision or date.
+_FIELD = re.compile(r"[^\W\d_][\w -]*:[ \t]+\S+\Z")
 _ATX = re.compile(r"[ \t]{0,3}(#{1,6})")
 _LINE_BREAK = re.compile(r"\r\n|\r|\n")
 
@@ -171,7 +173,11 @@ class _Builder:
                     section=section,
                     # Keep an anchor in each cell and preserve inline links and code.
                     protected_table_entry=kind == "table_cell" and (a == start or has_reference),
-                    protected_sentence_cut=has_reference or (kind == "list_item" and a == start),
+                    protected_sentence_cut=(
+                        has_reference
+                        or (kind == "list_item" and a == start)
+                        or (a == start and b == end and bool(_FIELD.fullmatch(reader.text[s:e])))
+                    ),
                 )
             )
 

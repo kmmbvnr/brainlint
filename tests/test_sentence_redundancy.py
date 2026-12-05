@@ -35,7 +35,7 @@ def test_sentence_cuts_require_redundant_content(lang, claim, filler, repeat, ma
     source = make_source(
         "notes.md",
         f"{claim}\n\n{filler}\n\n{repeat}\n\n{extra}\n\n{extra}\n\n"
-        f"[{marker}](archive)\n\n1. {item}. {filler}",
+        f"{marker}: 12-B.\n\n[{marker}](archive)\n\n1. {item}. {filler}",
         "markdown",
     )
     _, sentences = split_source(source)
@@ -45,6 +45,7 @@ def test_sentence_cuts_require_redundant_content(lang, claim, filler, repeat, ma
         ("paraphrase", [claim]),
         ("paraphrase", []),
         ("paraphrase", [claim, extra]),
+        ("filler", []),
         ("filler", []),
         ("filler", []),
         ("filler", []),
