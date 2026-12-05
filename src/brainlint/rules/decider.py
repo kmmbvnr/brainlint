@@ -160,6 +160,7 @@ class RuleDecider:
             if (
                 prior
                 and prior.cold
+                and prior.taught
                 and ref.concept not in introduced
                 and extraction.role != Role.RECAP
                 and "MEM001" not in evidence

@@ -235,14 +235,28 @@ class _TextState:
             )
 
 
-def locate(text: str, span: Span, surface: str) -> Span | None:
+def locate(text: str, span: Span, surface: str, *, whole: bool = False) -> Span | None:
     """Offsets of ``surface`` inside ``text[span]``, ignoring case and line breaks."""
     words = surface.split()
     if not text or not words:
         return None
     pattern = r"\s+".join(map(re.escape, words))
+    if whole:
+        pattern = rf"(?<!\w){pattern}(?!\w)"
     match = re.compile(pattern, re.IGNORECASE).search(text, span[0], span[1])
     return (match.start(), match.end()) if match else None
+
+
+def _named_uses(extraction, text, sentence):
+    """First grounded name per concept, excluding substrings of other words."""
+    names = {}
+    for ref in extraction.used:
+        if ref.concept in names or not ref.named or not ref.span:
+            continue
+        span = locate(text, sentence.span, ref.surface, whole=True)
+        if span:
+            names[ref.concept] = ref.model_copy(update={"span": span})
+    return names
 
 
 def _bibliography_span(text, span, question):
@@ -476,6 +490,7 @@ def run(
                 update={"questions_closed": list(dict.fromkeys(closed))}
             )
         steps = []
+        names = _named_uses(extraction, text, sentence)
         for persona in personas.personas:
             state = states[persona.id]
             state.open_questions = [q for q in context.open_questions if not q.bibliography_span]
@@ -519,36 +534,54 @@ def run(
                             }
                         )
                 history.observe(sentence, extraction, state, index, text, previous_claims)
-                reading_events = tuple(history.events[start:])
-            steps.append(
-                PersonaStep(
-                    persona_id=persona.id,
-                    load=load,
-                    reading_events=reading_events,
-                    load_ceiling=persona.load_ceiling,
-                    reactivated=tuple(
-                        cid
-                        for cid in extraction.concept_ids()
-                        if cid in state.concepts and state.concepts[cid].cold
-                    ),
-                    decision=decider.decide(sentence, extraction, persona, state),
-                )
+            reactivated = tuple(
+                cid
+                for cid in extraction.concept_ids()
+                if cid in state.concepts and state.concepts[cid].cold and state.concepts[cid].taught
             )
+            decision = decider.decide(sentence, extraction, persona, state)
             if experiments:
                 experiments[persona.id].observe(
                     sentence, extraction, state, index.position(sentence.span[0])[0]
                 )
             if profile_priors is None:
-                advance(state, persona, sentence, extraction, end_time, number)
+                exposures = advance(state, persona, sentence, extraction, end_time, number, names)
             else:
-                state.learn(
+                exposures = state.learn(
                     persona,
                     sentence,
                     extraction,
                     end_time,
                     number,
                     index.position(sentence.span[0])[0],
+                    names,
                 )
+            if histories:
+                for ref in exposures:
+                    a, b = ref.span
+                    history.events.append(
+                        {
+                            "kind": "named_exposure",
+                            "concept": ref.concept,
+                            "sentence": sentence.id,
+                            "line": index.position(a)[0],
+                            "start": a,
+                            "end": b,
+                            "source": text[a:b],
+                            "end_seconds": end_time,
+                        }
+                    )
+                reading_events = tuple(history.events[start:])
+            steps.append(
+                PersonaStep(
+                    persona_id=persona.id,
+                    load=load,
+                    load_ceiling=persona.load_ceiling,
+                    decision=decision,
+                    reactivated=reactivated,
+                    reading_events=reading_events,
+                )
+            )
         for claim in extraction.claims:
             previous_claims[claim.strip(" .").casefold()] = sentence
         previous_step = (sentence, extraction)

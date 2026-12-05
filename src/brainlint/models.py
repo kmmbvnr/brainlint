@@ -312,6 +312,8 @@ class ConceptState(_Model):
     surface: str = ""
     taught: bool = False
     last_step: int = 0
+    last_named_step: int = Field(default=0, exclude=True)
+    """Step of the last grounded name exposure before this term was taught."""
     mentions: list[float] = Field(default_factory=list)
     operational_at: Sentence | None = Field(default=None, exclude=True)
     """First example that raised mastery to operational. Reporting only, outside model inputs."""
