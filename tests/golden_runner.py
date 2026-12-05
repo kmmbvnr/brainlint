@@ -67,17 +67,8 @@ def score(case, result):
     return counts, disagreements
 
 
-def main():
+def evaluate(cases, *, verbose=False):
     totals = defaultdict(Counter)
-    cases = sorted((ROOT / "golden").glob("*.yaml"))
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cases", nargs="*", metavar="CASE_ID", help="case IDs (default: all)")
-    requested = set(parser.parse_args().cases)
-    unknown = requested - {path.stem for path in cases}
-    if unknown:
-        parser.error("unknown case IDs: " + ", ".join(sorted(unknown)))
-    if requested:
-        cases = [path for path in cases if path.stem in requested]
     for path in cases:
         case = yaml.safe_load(path.read_text(encoding="utf-8"))
         fixture = ROOT / "fixtures/golden" / (path.stem + ".json")
@@ -97,8 +88,23 @@ def main():
         counts, details = score(case, result)
         for rule, row in counts.items():
             totals[rule].update(row)
-        for line in details:
-            print(line)
+        if verbose:
+            for line in details:
+                print(line)
+    return totals
+
+
+def main():
+    cases = sorted((ROOT / "golden").glob("*.yaml"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cases", nargs="*", metavar="CASE_ID", help="case IDs (default: all)")
+    requested = set(parser.parse_args().cases)
+    unknown = requested - {path.stem for path in cases}
+    if unknown:
+        parser.error("unknown case IDs: " + ", ".join(sorted(unknown)))
+    if requested:
+        cases = [path for path in cases if path.stem in requested]
+    totals = evaluate(cases, verbose=True)
     print(f"\n{len(cases)} cases\n")
     print("| Rule | Hard hits | Hard misses | False positives | Soft disagreements |")
     print("|---|---:|---:|---:|---:|")

@@ -1,0 +1,25 @@
+name: Quality
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Score recorded goldens and D9 documents
+        run: env -u OPENAI_API_KEY BRAINLINT_OFFLINE=1 uv run --offline --no-sync python -m tests.quality_gate
