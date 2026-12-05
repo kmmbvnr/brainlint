@@ -1,0 +1,373 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "en_lod003_and_expert_silence.md",
+  "recorded_with": {
+    "backend": "openai",
+    "decider": "luna",
+    "lang": "en",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Let the kiln cool naturally before opening the lid.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:kiln",
+            "surface": "kiln",
+            "named": true
+          },
+          {
+            "concept": "new:lid",
+            "surface": "lid",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Let the kiln cool naturally before opening the lid."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:kiln",
+            "surface": "kiln",
+            "named": true
+          },
+          {
+            "concept": "new:lid",
+            "surface": "lid",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Let the kiln cool naturally before opening the lid."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "If you see crazing on the test tile, raise the silica ratio in the stoneware glaze.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "crazing",
+            "surface": "crazing",
+            "named": true
+          },
+          {
+            "concept": "new:test_tile",
+            "surface": "test tile",
+            "named": true
+          },
+          {
+            "concept": "glaze",
+            "surface": "stoneware glaze",
+            "named": true
+          },
+          {
+            "concept": "new:silica_ratio",
+            "surface": "silica ratio",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:crazing_indicates_low_silica_ratio",
+            "target": "raise the silica ratio in the stoneware glaze",
+            "given": "If you see crazing on the test tile",
+            "proposition": "Crazing on a test tile indicates that the glaze's silica ratio should be raised.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If crazing is visible on the test tile, raise the silica ratio in the stoneware glaze."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "crazing",
+            "surface": "crazing",
+            "named": true
+          },
+          {
+            "concept": "new:test_tile",
+            "surface": "test tile",
+            "named": true
+          },
+          {
+            "concept": "stoneware glaze",
+            "surface": "stoneware glaze",
+            "named": true
+          },
+          {
+            "concept": "new:silica_ratio",
+            "surface": "silica ratio",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:crazing_indicates_low_silica_ratio",
+            "proposition": "Crazing on a test tile indicates that the glaze's silica ratio should be raised.",
+            "stated_in_text": false,
+            "target": "raise the silica ratio in the stoneware glaze",
+            "given": "If you see crazing on the test tile"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "If crazing is visible on the test tile, raise the silica ratio in the stoneware glaze."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    }
+  ],
+  "goal_responses": {
+    "50cc1d98bd631babd48203cb93726f0469069ec5a294d7666e93e206e9f4d16c": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.7
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.01
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.44
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 996,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 996
+      }
+    },
+    "3d2ca021587b54e4c42c06679109cf23a323b9f130f2ee45062f95ee4db350de": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.62
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.03
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 1000,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1000
+      }
+    },
+    "92954ae3a3a0c5506cbfa85bd9784941f55fd60a2e015227ea62e2c16c466233": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.47
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.03
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.03
+        }
+      ],
+      "usage": {
+        "input_tokens": 1020,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1020
+      }
+    },
+    "65b180ef28c61d1a1923ec8719d206c41e8e8fada92108505affd7e8f7b4d392": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.62
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.99
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.57
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.77
+        }
+      ],
+      "usage": {
+        "input_tokens": 1024,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1024
+      }
+    },
+    "0159a2c159f65e155ba97828ca296d4baac0d652d93eeed17e7dcbbf3343c557": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "genuine_blocker",
+          "probability": 0.95
+        },
+        {
+          "type": "predicate",
+          "name": "not_already_covered",
+          "probability": 0.97
+        }
+      ],
+      "usage": {
+        "input_tokens": 614,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 614
+      }
+    }
+  },
+  "reader_decisions": {
+    "572a92411124a851b5a5a84878aea32822c337cb9db805130f113f6dc12a45fa": {
+      "rule": "none",
+      "quote": "",
+      "reason": "",
+      "edit": "",
+      "taught_terms": [],
+      "addressed_misconceptions": []
+    },
+    "29dc49322d7425b61632139eea2e215868a4d79cb61dde02f1b00e1230b28c5d": {
+      "rule": "LOD003",
+      "quote": "crazing",
+      "reason": "“Crazing” is unfamiliar to this reader and is used without explanation, so they may not know what to look for on the test tile.",
+      "edit": "Briefly define “crazing,” for example: “a network of fine cracks in the glaze.”",
+      "taught_terms": [],
+      "addressed_misconceptions": []
+    }
+  },
+  "signals": []
+}

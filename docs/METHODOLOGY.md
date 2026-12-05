@@ -77,6 +77,20 @@ the default rules. The task-operation study likewise scored the first useful
 warning, since a later correct remark can follow an earlier harmful instruction.
 [Calibration comparison](https://github.com/kmmbvnr/brainlint/issues/254) · [Task-operation study](https://github.com/kmmbvnr/brainlint/issues/228)
 
+#### Numeric promotion bar and sealed-panel lifecycle (#361)
+
+Promoting a rule or decider change to default (`enabled: true` or `decider:`) requires:
+
+1. **Sealed non-mirrored panel:** At least **8 genuinely distinct topics** across both supported languages (`en` and `ru`, e.g., 4 EN + 4 RU) — mirror translations count as a single topic, never two. Freeze the panel, ground-truth key, and runner with SHA-256 *before* making any live API call. Once unsealed and scored, retire the panel from future gating and publish it.
+2. **End-to-end production path:** Promotion gates must run the shipped CLI/pipeline end-to-end (`decider: luna`). Studies using hand-written or substituted extractions are labeled diagnostic-only and cannot close a product promotion issue.
+3. **Mandatory standalone LLM baseline:** Every promotion benchmark includes whole-document standalone flagship (`gpt-6-astra`) and base (`gpt-6-luna`) baselines on the exact same sealed panel.
+4. **Separate metrics (never hide 0% recall behind silence):** Always report **positive recall**, **expert silence**, **clean-control silence**, **helpful share (precision of emitted findings)**, **harmful edits**, **cost (USD)**, and **latency (s)** separately.
+5. **Numeric bar & `k=3` variance check:**
+   - **0 harmful edits** across the panel;
+   - **Helpful share ≥ 50%** on emitted findings;
+   - Real-world long-document stress check (D9) showing bounded warning volume without false-alarm spam;
+   - **`k=3` independent uncached runs** reporting mean ± SD to expose run-to-run variance before locking defaults.
+
 ### Accepting work and publishing a release
 
 The PM can accept a packaging or documentation PR after checking the artifacts. Uploading a package or publishing an announcement requires the owner's direction. If the owner directly authorizes a release, the PM records the target, scope and authorization in its issue before execution. For Airlint 0.1.0, research checked the primary citations, built the wheel and source distribution, rendered the packaged README, fetched its demo anonymously, and installed the wheel in a clean environment. A live install from the index belongs to the publication step. The same distinction applies to reviewing marketing copy and sending it to an external audience. [Release preparation, #211](https://github.com/kmmbvnr/airlint/issues/211) · [GitHub release](https://github.com/kmmbvnr/airlint/releases/tag/v0.1.0) · [PyPI release](https://pypi.org/project/airlint/0.1.0/)

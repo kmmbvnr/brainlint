@@ -45,7 +45,7 @@ def _observed(given, target, context):
             False,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#271: unquoted anaphoric property has no grounded owner relation",
+                reason="#365 (legacy code, orig #271): unquoted property has no owner relation",
             ),
         ),
     ],
@@ -81,7 +81,8 @@ def test_observed_property_stays_bound_to_its_local_object(literal):
             "Inspect the mark on the gauge.",
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#271: anaphoric attachment needs quoted observation evidence"
+                strict=True,
+                reason="#365 (legacy code, orig #271): attachment needs quoted observation",
             ),
         ),
         ("Inspect the mark on the box.", False),
@@ -109,7 +110,8 @@ def test_attention_to_a_single_owner(intro, grounded):
         pytest.param(
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#281: legacy lunar record has no directed repair evidence"
+                strict=True,
+                reason="#365 (legacy code, orig #281): legacy record has no repair evidence",
             ),
         ),
     ],
@@ -215,7 +217,8 @@ def test_shelf_operation_is_a_question_for_the_novice_on_the_recorded_task():
             "rule",
             ["s2"],
             marks=pytest.mark.xfail(
-                strict=True, reason="#271: missing task gap prevents the required repair"
+                strict=True,
+                reason="#365 (legacy code, orig #271): missing task gap prevents repair",
             ),
         ),
     ],
@@ -228,7 +231,7 @@ def test_shelf_operation_is_a_question_for_the_novice_on_the_recorded_task():
             True,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#271: no independent evidence identifies the output of a self-quoted task",
+                reason="#365 (legacy code, orig #271): no independent evidence for task output",
             ),
         ),
     ],
@@ -291,7 +294,7 @@ def test_neighbor_claim_is_neither_the_requested_rule_nor_its_repair(
             True,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#271: missing output selection is untyped in the legacy request",
+                reason="#365 (legacy code, orig #271): output selection untyped in legacy record",
             ),
         ),
     ],

@@ -15,7 +15,7 @@ from tests.test_rule_decider import evaluate
             True,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#308: identity is answered; expiration does not settle reuse",
+                reason="#365 (legacy code, orig #308): expiration does not settle reuse",
             ),
         ),
     ],

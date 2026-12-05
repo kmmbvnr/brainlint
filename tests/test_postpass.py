@@ -180,7 +180,8 @@ def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path)
         pytest.param(
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#315: deferral is not explicit in the question record"
+                strict=True,
+                reason="#365 (legacy code, orig #315): deferral not explicit in question record",
             ),
         ),
     ],
@@ -219,7 +220,7 @@ def test_only_deferred_comparison_is_exempt(
             True,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#315: untyped preview does not resolve which owner was deferred",
+                reason="#365 (legacy code, orig #315): untyped preview lacks deferred owner",
             ),
         ),
     ],

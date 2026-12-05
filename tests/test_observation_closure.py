@@ -12,7 +12,8 @@ from tests.test_rule_decider import evaluate
             "A red indicator means the filter is blocked.",
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#308: legacy record has no quoted question-to-answer link"
+                strict=True,
+                reason="#365 (legacy code, orig #308): legacy record lacks quoted answer link",
             ),
         ),
         (
@@ -25,7 +26,8 @@ from tests.test_rule_decider import evaluate
             "Blockage means the filter resists flow.",
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#308: legacy record has no grounded subject or relation"
+                strict=True,
+                reason="#365 (legacy code, orig #308): legacy record lacks grounded subject",
             ),
         ),
         pytest.param(
@@ -33,7 +35,8 @@ from tests.test_rule_decider import evaluate
             "Индикатор мигает, если фильтр забит.",
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#308: legacy record has no grounded subject or relation"
+                strict=True,
+                reason="#365 (legacy code, orig #308): legacy record lacks grounded subject",
             ),
         ),
     ],
@@ -59,7 +62,8 @@ def test_definition_answers_requested_information(question, answer, closed):
             "A yellow light flashes only when the tray is seated.",
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#308: legacy record has no grounded subject or relation"
+                strict=True,
+                reason="#365 (legacy code, orig #308): legacy record lacks grounded subject",
             ),
         ),
     ],

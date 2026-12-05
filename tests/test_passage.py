@@ -160,7 +160,7 @@ def test_single_new_marker_in_return_instruction(tmp_path, capsys):
             "history",
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#319: no structured evidence identifies an optional historical aside",
+                reason="#365 (legacy code, orig #319): no structured evidence for historical aside",
             ),
         ),
     ],
