@@ -96,30 +96,20 @@ def test_redundancy_window_preserves_examples_and_uses_original_offsets():
     assert d.metrics["related"] == ["s2", "s3", "s4", "s5"]
 
 
-@pytest.mark.parametrize(
-    "check_crossings",
-    [
-        False,
-        pytest.param(
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#269: bare closure id no longer resets a repeated stack crossing",
-            ),
-        ),
-    ],
-)
-def test_question_heading_at_section_end_and_repeated_stack_crossings(check_crossings):
+def test_question_heading_at_section_end_and_repeated_stack_crossings():
     rows = [(f"Шаг {i}.", {}) for i in range(5)]
+    rows[1] = ("Где лежит ключ?", {})
     for n in (0, 1, 3):
-        rows[n][1]["questions_opened"] = [{"id": f"q{n}", "text": f"Вопрос {n}?"}]
-    rows[2][1]["questions_closed"] = ["q1"]
+        question = rows[n][0] if n == 1 else f"Вопрос {n}?"
+        rows[n][1]["questions_opened"] = [{"id": f"q{n}", "text": question}]
+    rows[2] = (
+        "Запасной ключ лежит в шкафу.",
+        {"questions_closed": ["q1"], "used": [{"concept": "key", "surface": "ключ"}]},
+    )
     overrides = {"lang": "ru", "rules": {"QUD003": {"params": {"max_open_questions": 2}}}}
     result = evaluate(rows, heading="## Куда идти?\n\n", overrides=overrides)
     crossings = [d for d in result.diagnostics if d.rule_id == "QUD003"]
-    if check_crossings:
-        assert [d.metrics["sentence"] for d in crossings] == ["s2", "s4"]
-        return
+    assert [d.metrics["sentence"] for d in crossings] == ["s2", "s4"]
     unresolved = [d for d in result.diagnostics if d.rule_id == "QUD002"]
     assert all(d.line >= 3 for d in unresolved)
     assert any("Куда идти?" in d.message for d in unresolved)
@@ -189,7 +179,7 @@ def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path)
         pytest.param(
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#269: deferral is not explicit in the question record"
+                strict=True, reason="#315: deferral is not explicit in the question record"
             ),
         ),
     ],
@@ -228,7 +218,7 @@ def test_only_deferred_comparison_is_exempt(
             True,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#269: untyped preview does not resolve which owner was deferred",
+                reason="#315: untyped preview does not resolve which owner was deferred",
             ),
         ),
     ],

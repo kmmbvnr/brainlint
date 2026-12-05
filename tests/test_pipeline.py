@@ -114,20 +114,8 @@ def test_fixture_format_and_rule_ids_are_checked() -> None:
         fixture(signals=[{"text": "x", "persona_id": "target", "rule_id": "overload"}])
 
 
-@pytest.mark.parametrize(
-    "check_closure",
-    [
-        False,
-        pytest.param(
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#269: placeholder question has no subject or evidence for its close",
-            ),
-        ),
-    ],
-)
-def test_extractor_sees_only_text_read_so_far(check_closure) -> None:
+@pytest.mark.parametrize("grounded", [False, True])
+def test_extractor_sees_only_text_read_so_far(grounded) -> None:
     seen = []
 
     class Spy:
@@ -136,24 +124,26 @@ def test_extractor_sees_only_text_read_so_far(check_closure) -> None:
             if sentence.id == "s1":
                 return Extraction.model_validate(
                     {
-                        "introduced": [{"concept": "loop"}],
-                        "questions_opened": [{"id": "q", "text": "?"}],
+                        "questions_opened": [{"id": "q", "text": "Where is the ledger?"}],
                     }
                 )
-            return Extraction(questions_closed=["q"])
+            answer = {"questions_closed": ["q"]}
+            if grounded and sentence.id == "s2":
+                answer["used"] = [{"concept": "ledger", "surface": "ledger"}]
+            return Extraction.model_validate(answer)
 
     class Ok:
         def decide(self, *args):
             return Decision()
 
-    list(run(sentences("One. Two. Three."), PERSONAS, Spy(), Ok(), "en"))
+    text = "Where is the ledger? The ledger is upstairs. Go upstairs."
+    list(run(sentences(text), PERSONAS, Spy(), Ok(), "en", text=text))
     assert [(sid, read) for sid, read, _ in seen] == [
         ("s1", []),
         ("s2", ["s1"]),
         ("s3", ["s1", "s2"]),
     ]
-    if check_closure:
-        assert [len(questions) for _, _, questions in seen] == [0, 1, 0]
+    assert [len(questions) for _, _, questions in seen] == [0, 1, 0 if grounded else 1]
 
 
 def test_fixture_directory_is_merged(tmp_path) -> None:

@@ -124,7 +124,7 @@ def test_window_alternative_and_strictness():
             False,
             marks=pytest.mark.xfail(
                 strict=True,
-                reason="#269: no typed observation links an occurrence to the stated goal",
+                reason="#271: no typed observation links an occurrence to the stated goal",
             ),
         ),
         ("first overheating relay in rack one", True),
@@ -157,7 +157,7 @@ def test_first_location_requires_the_reported_event_and_its_owner(result, expect
             "destination",
             False,
             marks=pytest.mark.xfail(
-                strict=True, reason="#269: the old record supplies no purpose-to-operation relation"
+                strict=True, reason="#271: the old record supplies no purpose-to-operation relation"
             ),
         ),
         ("temperature", True),

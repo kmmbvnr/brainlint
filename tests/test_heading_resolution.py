@@ -14,7 +14,7 @@ from tests.test_rule_decider import evaluate
         pytest.param(
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#269: missing explicit closure on a legacy heading answer"
+                strict=True, reason="#308: missing explicit closure on a legacy heading answer"
             ),
         ),
     ],

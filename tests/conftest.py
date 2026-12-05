@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import socket
 from pathlib import Path
 
@@ -9,6 +10,21 @@ ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = ROOT / "examples"
 EN_CONFIG = EXAMPLES / "en" / "brainlint.yaml"
 RU_CONFIG = EXAMPLES / "ru" / "brainlint.yaml"
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    for item in items:
+        for mark in item.iter_markers("xfail"):
+            reason = mark.kwargs.get("reason")
+            if (
+                mark.kwargs.get("strict") is not True
+                or not isinstance(reason, str)
+                or not re.search(r"(?<!\w)#[1-9]\d*\b", reason)
+            ):
+                raise pytest.UsageError(
+                    f"{item.nodeid}: xfail requires explicit strict=True and an issue "
+                    "reference such as #123 in its reason"
+                )
 
 
 class NetworkBlocked(RuntimeError):
