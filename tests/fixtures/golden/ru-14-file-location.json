@@ -4,9 +4,9 @@
   "recorded_with": {
     "backend": "openai",
     "lang": "ru",
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v2",
+    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -20,6 +20,11 @@
             "concept": "restore",
             "surface": "возвращает",
             "named": false
+          },
+          {
+            "concept": "backup",
+            "surface": "файл",
+            "named": false
           }
         ],
         "prerequisites": [],
@@ -31,8 +36,10 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
@@ -40,6 +47,11 @@
           {
             "concept": "restore",
             "surface": "возвращает",
+            "named": true
+          },
+          {
+            "concept": "backup",
+            "surface": "файл",
             "named": false
           }
         ],
@@ -51,7 +63,9 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -59,38 +73,30 @@
       "extraction": {
         "role": "instruction",
         "introduced": [],
-        "used": [
-          {
-            "concept": "backup",
-            "surface": "копирования",
-            "named": false
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "Откройте панель копирования."
-        ]
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
-        "used": [
-          {
-            "concept": "backup",
-            "surface": "копирования",
-            "named": true
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
           "Откройте панель копирования."
-        ]
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -98,50 +104,30 @@
       "extraction": {
         "role": "instruction",
         "introduced": [],
-        "used": [
-          {
-            "concept": "restore",
-            "surface": "рабочей версии",
-            "named": false
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "restore",
-            "proposition": "Для восстановления нужно выбрать дату версии, к которой следует вернуться.",
-            "stated_in_text": false
-          }
-        ],
+        "used": [],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Пользователь должен указать дату последней рабочей версии."
-        ]
+          "Укажите дату последней рабочей версии."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
-        "used": [
-          {
-            "concept": "restore",
-            "surface": "рабочей версии",
-            "named": false
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "restore",
-            "proposition": "Для восстановления нужно выбрать дату версии, к которой следует вернуться.",
-            "stated_in_text": false
-          }
-        ],
+        "used": [],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Пользователь должен указать дату последней рабочей версии."
-        ]
+          "Укажите дату последней рабочей версии."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -156,20 +142,16 @@
             "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "backup",
-            "proposition": "Файл отображается в списке.",
-            "stated_in_text": false
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Пользователь должен выбрать имя файла в списке."
-        ]
+          "Выберите имя файла в списке."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
@@ -180,19 +162,15 @@
             "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "backup",
-            "proposition": "Файл отображается в списке.",
-            "stated_in_text": false
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Пользователь должен выбрать имя файла в списке."
-        ]
+          "Выберите имя файла в списке."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -212,9 +190,11 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Пользователь должен нажать кнопку восстановления."
-        ]
+          "Нажмите кнопку восстановления."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "instruction",
         "introduced": [],
@@ -230,8 +210,10 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Пользователь должен нажать кнопку восстановления."
-        ]
+          "Нажмите кнопку восстановления."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -252,8 +234,10 @@
         "misconceptions": [],
         "claims": [
           "Зелёная галочка означает, что копирование завершено."
-        ]
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -270,9 +254,12 @@
         "misconceptions": [],
         "claims": [
           "Зелёная галочка означает, что копирование завершено."
-        ]
+        ],
+        "experiment": null,
+        "answers": []
       }
     }
   ],
+  "goal_responses": {},
   "signals": []
 }

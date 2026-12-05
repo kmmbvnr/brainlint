@@ -264,6 +264,11 @@ class PremiseRepair(_Model):
     evidence: str
 
 
+class QuestionAnswer(_Model):
+    question_id: str = Field(min_length=1)
+    evidence: str
+
+
 class ExperimentObservation(_Model):
     stage: Literal["evaluation", "method", "observations", "limits", "proposal"]
     quote: str
@@ -290,12 +295,15 @@ class Extraction(_Model):
     """Short canonical propositions the sentence asserts (D20)."""
 
     repairs: list[PremiseRepair] | None = None
+    answers: list[QuestionAnswer] | None = None
 
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
         data = handler(self)
         if self.repairs is None:
             data.pop("repairs", None)  # Preserve the original replay format for legacy rows.
+        if self.answers is None:
+            data.pop("answers", None)
         return data
 
     def concept_ids(self) -> list[str]:

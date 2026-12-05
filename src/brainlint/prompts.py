@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from brainlint.backends import ExtractionContext
     from brainlint.models import Sentence
 
-PROMPT_VERSION = "extract-v4"
+PROMPT_VERSION = "extract-v5"
 RECENT_SENTENCES = 3
 MAX_CODE_CHARS = 2000
 
@@ -133,6 +133,27 @@ for _schema in (SCHEMA, REPAIR_SCHEMA):
             },
         ]
     }
+V4_SCHEMA = deepcopy(SCHEMA)
+V4_REPAIR_SCHEMA = deepcopy(REPAIR_SCHEMA)
+_ANSWER = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": [
+        "question_id",
+        "same_subject_and_scope",
+        "answers_requested_info",
+        "evidence",
+    ],
+    "properties": {
+        "question_id": {"type": "string"},
+        "same_subject_and_scope": {"type": "boolean"},
+        "answers_requested_info": {"type": "boolean"},
+        "evidence": {"type": "string"},
+    },
+}
+for _schema in (SCHEMA, REPAIR_SCHEMA):
+    _schema["required"].append("answers")
+    _schema["properties"]["answers"] = {"type": "array", "items": _ANSWER}
 
 REPAIR_INSTRUCTION = (
     "Assess EVERY numbered earlier premise against the current sentence; return one record per "
@@ -281,9 +302,34 @@ EXPERIMENT = {
     "текущего предложения, подтверждающие метку. В остальных случаях experiment равен null.",
 }
 
+ANSWER = {
+    "en": "For each item in OPEN QUESTIONS that this sentence or CODE SHOWN JUST BEFORE THE "
+    "CURRENT SENTENCE resolves, add a record to answers with its question_id. Set "
+    "same_subject_and_scope to true only if it addresses the same object, participants, "
+    "argument order and conditions as the question (a different owner, field or reversed order "
+    "is false). Set answers_requested_info to true only if it supplies the specific information "
+    "asked for (not merely mentioning the topic, giving an unrelated property, or describing "
+    "syntax without a requested runnable command). Copy the exact continuous substring from "
+    "CURRENT SENTENCE or CODE SHOWN JUST BEFORE THE CURRENT SENTENCE that supplies the answer "
+    "into evidence; leave evidence empty if either check is false.",
+    "ru": "Для каждого вопроса из OPEN QUESTIONS, на который отвечает текущее предложение или "
+    "CODE SHOWN JUST BEFORE THE CURRENT SENTENCE, добавь запись в answers с его question_id. "
+    "Укажи same_subject_and_scope: true, только если речь о том же объекте, участниках, "
+    "порядке аргументов и условиях, что и в вопросе (другой объект, поле или обратный порядок "
+    "— false). Укажи answers_requested_info: true, только если приведена именно запрошенная "
+    "информация (а не просто упомянута тема, другое свойство или описание синтаксиса без "
+    "запрошенной команды). Скопируй в evidence точный непрерывный фрагмент ТЕКУЩЕГО "
+    "ПРЕДЛОЖЕНИЯ или CODE SHOWN JUST BEFORE THE CURRENT SENTENCE, дающий ответ; если хотя бы "
+    "одна проверка false, оставь evidence пустым.",
+}
+
 
 def offline_system(content, version):
     """Reconstruct historical system text solely to compute local cache keys."""
+    for suffix in ANSWER.values():
+        content = content.removesuffix("\n\n" + suffix)
+    if version in ("extract-v4", "extract-v4-repair"):
+        return content
     for suffix in EXPERIMENT.values():
         content = content.removesuffix("\n\n" + suffix)
     content = content.replace(
@@ -342,4 +388,5 @@ def build_messages(context: ExtractionContext, sentence: Sentence) -> list[dict[
     system = SYSTEM.get(context.language, SYSTEM["en"])
     system += "\n\n" + INFERENCE.get(context.language, INFERENCE["en"])
     system += "\n\n" + EXPERIMENT.get(context.language, EXPERIMENT["en"])
+    system += "\n\n" + ANSWER.get(context.language, ANSWER["en"])
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]

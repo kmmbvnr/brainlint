@@ -4,9 +4,9 @@
   "recorded_with": {
     "backend": "openai",
     "lang": "ru",
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v2",
+    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -31,8 +31,10 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
@@ -51,7 +53,9 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -74,8 +78,15 @@
         "misconceptions": [],
         "claims": [
           "Файл попадает в папку «Возвращённые»."
+        ],
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "evidence": "в папку «Возвращённые»"
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -94,6 +105,15 @@
         "misconceptions": [],
         "claims": [
           "Файл попадает в папку «Возвращённые»."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "в папку «Возвращённые»"
+          }
         ]
       }
     },
@@ -109,23 +129,19 @@
             "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:returned_folder",
-            "proposition": "Файл попадает в папку «Возвращённые».",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [
           {
             "id": "s3.q1",
-            "text": "Кто может открыть папку «Возвращённые»?"
+            "text": "Кто может открыть эту папку?"
           }
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
@@ -136,21 +152,17 @@
             "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:returned_folder",
-            "proposition": "Файл попадает в папку «Возвращённые».",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [
           {
-            "text": "Кто может открыть папку «Возвращённые»?"
+            "text": "Кто может открыть эту папку?"
           }
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -165,13 +177,7 @@
             "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:returned_folder",
-            "proposition": "Файл попадает в папку «Возвращённые».",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s3.q1"
@@ -179,8 +185,15 @@
         "misconceptions": [],
         "claims": [
           "Папка «Возвращённые» доступна только владельцу запроса."
+        ],
+        "answers": [
+          {
+            "question_id": "s3.q1",
+            "evidence": "доступна только владельцу запроса"
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -191,13 +204,7 @@
             "named": false
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:returned_folder",
-            "proposition": "Файл попадает в папку «Возвращённые».",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s3.q1"
@@ -205,6 +212,15 @@
         "misconceptions": [],
         "claims": [
           "Папка «Возвращённые» доступна только владельцу запроса."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s3.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "доступна только владельцу запроса"
+          }
         ]
       }
     },
@@ -229,8 +245,10 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
@@ -249,7 +267,9 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -262,15 +282,14 @@
             "concept": "backup",
             "surface": "Копия",
             "named": false
-          }
-        ],
-        "prerequisites": [
+          },
           {
             "concept": "new:returned_folder",
-            "proposition": "Копия хранится в папке «Возвращённые».",
-            "stated_in_text": false
+            "surface": "хранится",
+            "named": false
           }
         ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s5.q1"
@@ -278,8 +297,15 @@
         "misconceptions": [],
         "claims": [
           "Копия хранится семь дней."
+        ],
+        "answers": [
+          {
+            "question_id": "s5.q1",
+            "evidence": "Копия хранится семь дней."
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -288,15 +314,14 @@
             "concept": "backup",
             "surface": "Копия",
             "named": true
-          }
-        ],
-        "prerequisites": [
+          },
           {
             "concept": "new:returned_folder",
-            "proposition": "Копия хранится в папке «Возвращённые».",
-            "stated_in_text": false
+            "surface": "хранится",
+            "named": false
           }
         ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s5.q1"
@@ -304,6 +329,15 @@
         "misconceptions": [],
         "claims": [
           "Копия хранится семь дней."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s5.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "Копия хранится семь дней."
+          }
         ]
       }
     },
@@ -312,18 +346,7 @@
       "extraction": {
         "role": "open_question",
         "introduced": [],
-        "used": [
-          {
-            "concept": "backup",
-            "surface": "Копия",
-            "named": false
-          },
-          {
-            "concept": "new:returned_folder",
-            "surface": "там",
-            "named": false
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [
           {
@@ -333,23 +356,14 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "open_question",
         "introduced": [],
-        "used": [
-          {
-            "concept": "backup",
-            "surface": "Копия",
-            "named": true
-          },
-          {
-            "concept": "new:returned_folder",
-            "surface": "там",
-            "named": false
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [
           {
@@ -358,7 +372,9 @@
         ],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": []
+        "claims": [],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -373,13 +389,7 @@
             "named": true
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:returned_folder",
-            "proposition": "Папка «Возвращённые» доступна только владельцу запроса.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s7.q1"
@@ -387,8 +397,15 @@
         "misconceptions": [],
         "claims": [
           "Сервер отправит письмо владельцу запроса."
+        ],
+        "answers": [
+          {
+            "question_id": "s7.q1",
+            "evidence": "Сервер отправит письмо владельцу запроса."
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "claim",
         "introduced": [],
@@ -399,13 +416,7 @@
             "named": true
           }
         ],
-        "prerequisites": [
-          {
-            "concept": "new:returned_folder",
-            "proposition": "Папка «Возвращённые» доступна только владельцу запроса.",
-            "stated_in_text": true
-          }
-        ],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [
           "s7.q1"
@@ -413,9 +424,19 @@
         "misconceptions": [],
         "claims": [
           "Сервер отправит письмо владельцу запроса."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s7.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "Сервер отправит письмо владельцу запроса."
+          }
         ]
       }
     }
   ],
+  "goal_responses": {},
   "signals": []
 }

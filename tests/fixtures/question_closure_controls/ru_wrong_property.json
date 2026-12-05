@@ -1,0 +1,260 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "ru_wrong_property.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Сколько времени действует тестовый токен?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "тестовый токен",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Сколько времени действует тестовый токен?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "тестовый токен",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Сколько времени действует тестовый токен?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Сервис выпускает отдельные токены для теста и продакшена.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "токены",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Сервис выпускает отдельные токены для теста и продакшена."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "токены",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Сервис выпускает отдельные токены для теста и продакшена."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Токены подписываются ключом на эллиптической кривой.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:elliptic_curve_key",
+            "surface": "ключом на эллиптической кривой",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "Токены",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Токены подписываются ключом на эллиптической кривой."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:elliptic_curve_key",
+            "surface": "ключом на эллиптической кривой",
+            "named": true
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "Токены",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Токены подписываются ключом на эллиптической кривой."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "У каждого токена есть уникальный идентификатор.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "токена",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "У каждого токена есть уникальный идентификатор."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:test_token",
+            "surface": "токена",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "У каждого токена есть уникальный идентификатор."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Боевой токен кодируется в base64 и занимает 180 байт.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:production_token",
+            "surface": "Боевой токен",
+            "named": true
+          },
+          {
+            "concept": "new:base64_encoding",
+            "surface": "base64",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Боевой токен кодируется в base64.",
+          "Боевой токен занимает 180 байт."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:production_token",
+            "surface": "Боевой токен",
+            "named": true
+          },
+          {
+            "concept": "new:base64_encoding",
+            "surface": "base64",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Боевой токен кодируется в base64.",
+          "Боевой токен занимает 180 байт."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

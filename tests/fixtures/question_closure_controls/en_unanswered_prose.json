@@ -1,0 +1,297 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "en_unanswered_prose.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "How does the archive tool detect a truncated backup?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "the archive tool",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_backup",
+            "surface": "a truncated backup",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "How does the archive tool detect a truncated backup?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "the archive tool",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_backup",
+            "surface": "a truncated backup",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "How does the archive tool detect a truncated backup?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Every archive begins with a short header.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "archive",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Every archive begins with a short header."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "archive",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Every archive begins with a short header."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": false,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "The header records the creation timestamp.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "The header",
+            "named": false
+          },
+          {
+            "concept": "new:truncated_backup",
+            "surface": "The header",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The header records the creation timestamp."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "The header",
+            "named": false
+          },
+          {
+            "concept": "new:truncated_backup",
+            "surface": "The header",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The header records the creation timestamp."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "It also stores the operator name.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "new:archive_header",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "new:operator_name",
+            "surface": "the operator name",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The header also stores the operator name."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_tool",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "new:archive_header",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "new:operator_name",
+            "surface": "the operator name",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The header also stores the operator name."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Backups are moved to cold storage every Sunday evening.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:truncated_backup",
+            "surface": "Backups",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Backups are moved to cold storage every Sunday evening."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:truncated_backup",
+            "surface": "Backups",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Backups are moved to cold storage every Sunday evening."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": false,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

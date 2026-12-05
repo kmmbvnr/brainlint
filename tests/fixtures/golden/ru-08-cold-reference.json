@@ -4,9 +4,9 @@
   "recorded_with": {
     "backend": "openai",
     "lang": "ru",
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v2",
+    "prompt_version": "mixed",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -43,10 +43,12 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Инструмент миграций хранит в базе служебную таблицу `schema_migrations`.",
-          "В служебной таблице `schema_migrations` записаны номера уже применённых миграций."
-        ]
+          "Инструмент миграций хранит в базе служебную таблицу schema_migrations.",
+          "В служебной таблице schema_migrations записаны номера уже применённых миграций."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "mechanism",
         "introduced": [
@@ -77,9 +79,11 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Инструмент миграций хранит в базе служебную таблицу `schema_migrations`.",
-          "В служебной таблице `schema_migrations` записаны номера уже применённых миграций."
-        ]
+          "Инструмент миграций хранит в базе служебную таблицу schema_migrations.",
+          "В служебной таблице schema_migrations записаны номера уже применённых миграций."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -93,15 +97,31 @@
             "named": false
           }
         ],
-        "used": [],
+        "used": [
+          {
+            "concept": "new:migration_tool",
+            "surface": "Сама",
+            "named": false
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
         "misconceptions": [],
         "claims": [
-          "Миграция — это файл с номером в имени."
+          "Миграция — это файл с номером в имени.",
+          "Пример файла миграции — `0042_add_email.sql`."
+        ],
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "evidence": "это файл с номером в имени"
+          }
         ]
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "definition",
         "introduced": [
@@ -111,13 +131,31 @@
             "named": true
           }
         ],
-        "used": [],
+        "used": [
+          {
+            "concept": "new:migration_tool",
+            "surface": "Сама",
+            "named": false
+          }
+        ],
         "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
         "misconceptions": [],
         "claims": [
-          "Миграция — это файл с номером в имени."
+          "Миграция — это файл с номером в имени.",
+          "Пример файла миграции — `0042_add_email.sql`."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "это файл с номером в имени"
+          }
         ]
       }
     },
@@ -137,31 +175,23 @@
             "concept": "migration_file",
             "surface": "файле",
             "named": false
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "migration_file",
-            "proposition": "Файл миграции содержит части `up` и `down`.",
-            "stated_in_text": false
           },
           {
-            "concept": "up_down",
-            "proposition": "Часть `up` вносит изменение, а часть `down` откатывает его.",
-            "stated_in_text": true
+            "concept": "rollback",
+            "surface": "откатывает",
+            "named": false
           }
         ],
+        "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": [
-          "s1.q1"
-        ],
+        "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Файл миграции содержит две части: `up` и `down`.",
-          "Часть `up` вносит изменение.",
-          "Часть `down` откатывает это изменение."
-        ]
+          "Файл миграции содержит две части: `up` вносит изменение, а `down` его откатывает."
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "mechanism",
         "introduced": [
@@ -176,55 +206,55 @@
             "concept": "migration_file",
             "surface": "файле",
             "named": true
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "migration_file",
-            "proposition": "Файл миграции содержит части `up` и `down`.",
-            "stated_in_text": false
           },
           {
-            "concept": "up_down",
-            "proposition": "Часть `up` вносит изменение, а часть `down` откатывает его.",
-            "stated_in_text": true
+            "concept": "rollback",
+            "surface": "откатывает",
+            "named": true
           }
         ],
+        "prerequisites": [],
         "questions_opened": [],
-        "questions_closed": [
-          "s1.q1"
-        ],
+        "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Файл миграции содержит две части: `up` и `down`.",
-          "Часть `up` вносит изменение.",
-          "Часть `down` откатывает это изменение."
-        ]
+          "Файл миграции содержит две части: `up` вносит изменение, а `down` его откатывает."
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
       "text": "Часть `down` нужна, чтобы вернуть схему назад, если после выкладки нашлась ошибка.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [
+        "introduced": [],
+        "used": [
+          {
+            "concept": "up_down",
+            "surface": "Часть `down`",
+            "named": false
+          },
           {
             "concept": "rollback",
             "surface": "вернуть схему назад",
             "named": false
           }
         ],
-        "used": [
-          {
-            "concept": "up_down",
-            "surface": "Часть `down`",
-            "named": false
-          }
-        ],
         "prerequisites": [
           {
-            "concept": "rollback",
-            "proposition": "Откат схемы может понадобиться, если после выкладки обнаружена ошибка.",
+            "concept": "up_down",
+            "target": "",
+            "given": "",
+            "proposition": "Часть `down` отменяет изменение, внесённое частью `up`.",
             "stated_in_text": true
+          },
+          {
+            "concept": "rollback",
+            "target": "Часть `down` нужна, чтобы вернуть схему назад",
+            "given": "если после выкладки нашлась ошибка",
+            "proposition": "Ошибка, найденная после выкладки, может потребовать вернуть схему к прежнему состоянию.",
+            "stated_in_text": false
           }
         ],
         "questions_opened": [],
@@ -232,29 +262,39 @@
         "misconceptions": [],
         "claims": [
           "Часть `down` нужна, чтобы вернуть схему назад, если после выкладки нашлась ошибка."
-        ]
+        ],
+        "answers": []
       },
+      "prompt_version": "extract-v5",
       "raw": {
         "role": "mechanism",
-        "introduced": [
-          {
-            "concept": "rollback",
-            "surface": "вернуть схему назад",
-            "named": false
-          }
-        ],
+        "introduced": [],
         "used": [
           {
             "concept": "up_down",
             "surface": "Часть `down`",
             "named": true
+          },
+          {
+            "concept": "rollback",
+            "surface": "вернуть схему назад",
+            "named": false
           }
         ],
         "prerequisites": [
           {
+            "concept": "up_down",
+            "proposition": "Часть `down` отменяет изменение, внесённое частью `up`.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          },
+          {
             "concept": "rollback",
-            "proposition": "Откат схемы может понадобиться, если после выкладки обнаружена ошибка.",
-            "stated_in_text": true
+            "proposition": "Ошибка, найденная после выкладки, может потребовать вернуть схему к прежнему состоянию.",
+            "stated_in_text": false,
+            "target": "Часть `down` нужна, чтобы вернуть схему назад",
+            "given": "если после выкладки нашлась ошибка"
           }
         ],
         "questions_opened": [],
@@ -262,7 +302,9 @@
         "misconceptions": [],
         "claims": [
           "Часть `down` нужна, чтобы вернуть схему назад, если после выкладки нашлась ошибка."
-        ]
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -273,7 +315,7 @@
         "used": [
           {
             "concept": "data_migration",
-            "surface": "миграцию",
+            "surface": "отдельную миграцию",
             "named": false
           }
         ],
@@ -283,15 +325,18 @@
         "misconceptions": [],
         "claims": [
           "Большие изменения данных лучше выносить в отдельную миграцию."
-        ]
+        ],
+        "repairs": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5-repair",
       "raw": {
         "role": "claim",
         "introduced": [],
         "used": [
           {
             "concept": "data_migration",
-            "surface": "миграцию",
+            "surface": "отдельную миграцию",
             "named": true
           }
         ],
@@ -301,7 +346,17 @@
         "misconceptions": [],
         "claims": [
           "Большие изменения данных лучше выносить в отдельную миграцию."
-        ]
+        ],
+        "repairs": [
+          {
+            "number": 1,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          }
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -312,7 +367,7 @@
         "used": [
           {
             "concept": "data_migration",
-            "surface": "отдельную миграцию",
+            "surface": "долгая транзакция",
             "named": false
           },
           {
@@ -324,13 +379,10 @@
         "prerequisites": [
           {
             "concept": "data_migration",
-            "proposition": "Большие изменения данных выносят в отдельную миграцию, чтобы избежать долгой транзакции.",
+            "target": "одна долгая транзакция заблокирует таблицу на минуты",
+            "given": "Большие изменения данных лучше выносить в отдельную миграцию.",
+            "proposition": "Если большие изменения данных не вынести в отдельную миграцию, они могут выполняться в одной долгой транзакции.",
             "stated_in_text": false
-          },
-          {
-            "concept": "table_lock",
-            "proposition": "Долгая транзакция может заблокировать таблицу на минуты.",
-            "stated_in_text": true
           }
         ],
         "questions_opened": [],
@@ -338,15 +390,18 @@
         "misconceptions": [],
         "claims": [
           "Если большие изменения данных не вынести в отдельную миграцию, одна долгая транзакция заблокирует таблицу на минуты."
-        ]
+        ],
+        "repairs": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5-repair",
       "raw": {
         "role": "claim",
         "introduced": [],
         "used": [
           {
-            "concept": "data_migration",
-            "surface": "отдельную миграцию",
+            "concept": "new:data_migration",
+            "surface": "долгая транзакция",
             "named": true
           },
           {
@@ -357,14 +412,11 @@
         ],
         "prerequisites": [
           {
-            "concept": "data_migration",
-            "proposition": "Большие изменения данных выносят в отдельную миграцию, чтобы избежать долгой транзакции.",
-            "stated_in_text": false
-          },
-          {
-            "concept": "table_lock",
-            "proposition": "Долгая транзакция может заблокировать таблицу на минуты.",
-            "stated_in_text": true
+            "concept": "new:data_migration",
+            "proposition": "Если большие изменения данных не вынести в отдельную миграцию, они могут выполняться в одной долгой транзакции.",
+            "stated_in_text": false,
+            "target": "одна долгая транзакция заблокирует таблицу на минуты",
+            "given": "Большие изменения данных лучше выносить в отдельную миграцию."
           }
         ],
         "questions_opened": [],
@@ -372,7 +424,17 @@
         "misconceptions": [],
         "claims": [
           "Если большие изменения данных не вынести в отдельную миграцию, одна долгая транзакция заблокирует таблицу на минуты."
-        ]
+        ],
+        "repairs": [
+          {
+            "number": 1,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          }
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -381,22 +443,29 @@
         "role": "instruction",
         "introduced": [
           {
-            "concept": "expand_contract",
-            "surface": "переименовать, сначала добавьте новую, перенесите в неё данные и только потом удалите старую",
+            "concept": "new:column_rename_three_steps",
+            "surface": "сначала добавьте новую, перенесите в неё данные и только потом удалите старую",
             "named": false
           }
         ],
         "used": [
           {
-            "concept": "new:migration_tool",
+            "concept": "expand_contract",
             "surface": "переименовать",
+            "named": false
+          },
+          {
+            "concept": "data_migration",
+            "surface": "перенесите в неё данные",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "expand_contract",
-            "proposition": "Переименование колонки выполняется в три шага: добавить новую колонку, перенести в неё данные, удалить старую колонку.",
+            "concept": "new:column_rename_three_steps",
+            "target": "",
+            "given": "",
+            "proposition": "Переименование колонки поэтапно сохраняет данные: сначала добавляется новая колонка, затем в неё переносятся данные, и лишь потом удаляется старая.",
             "stated_in_text": true
           }
         ],
@@ -404,42 +473,64 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Чтобы переименовать колонку, сначала нужно добавить новую колонку.",
-          "После добавления новой колонки нужно перенести в неё данные.",
-          "Старую колонку нужно удалить только после переноса данных в новую колонку."
-        ]
+          "Если колонку нужно переименовать, сначала добавьте новую колонку, перенесите в неё данные и только потом удалите старую колонку."
+        ],
+        "repairs": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5-repair",
       "raw": {
         "role": "instruction",
         "introduced": [
           {
-            "concept": "expand_contract",
-            "surface": "переименовать, сначала добавьте новую, перенесите в неё данные и только потом удалите старую",
+            "concept": "new:column_rename_three_steps",
+            "surface": "сначала добавьте новую, перенесите в неё данные и только потом удалите старую",
             "named": false
           }
         ],
         "used": [
           {
-            "concept": "new:migration_tool",
+            "concept": "expand_contract",
             "surface": "переименовать",
+            "named": false
+          },
+          {
+            "concept": "data_migration",
+            "surface": "перенесите в неё данные",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "expand_contract",
-            "proposition": "Переименование колонки выполняется в три шага: добавить новую колонку, перенести в неё данные, удалить старую колонку.",
-            "stated_in_text": true
+            "concept": "new:column_rename_three_steps",
+            "proposition": "Переименование колонки поэтапно сохраняет данные: сначала добавляется новая колонка, затем в неё переносятся данные, и лишь потом удаляется старая.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Чтобы переименовать колонку, сначала нужно добавить новую колонку.",
-          "После добавления новой колонки нужно перенести в неё данные.",
-          "Старую колонку нужно удалить только после переноса данных в новую колонку."
-        ]
+          "Если колонку нужно переименовать, сначала добавьте новую колонку, перенесите в неё данные и только потом удалите старую колонку."
+        ],
+        "repairs": [
+          {
+            "number": 1,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          },
+          {
+            "number": 2,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          }
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
@@ -450,19 +541,16 @@
         "used": [
           {
             "concept": "rolling_deploy",
-            "surface": "приложение старой версии",
+            "surface": "приложение старой версии продолжит работать, пока выкатывается новая",
             "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "expand_contract",
-            "proposition": "Старую колонку удаляют только после того, как данные перенесены в новую колонку.",
-            "stated_in_text": true
-          },
-          {
             "concept": "rolling_deploy",
-            "proposition": "Приложение старой версии продолжает работать во время выкладки новой версии.",
+            "target": "Так приложение старой версии продолжит работать, пока выкатывается новая.",
+            "given": "Если колонку нужно переименовать, сначала добавьте новую, перенесите в неё данные и только потом удалите старую.",
+            "proposition": "Старое приложение продолжает работать во время выкладки новой версии.",
             "stated_in_text": true
           }
         ],
@@ -470,51 +558,66 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Приложение старой версии продолжит работать, пока выкладывается новая версия."
-        ]
+          "Приложение старой версии продолжит работать, пока выкатывается новая."
+        ],
+        "repairs": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5-repair",
       "raw": {
         "role": "claim",
         "introduced": [],
         "used": [
           {
             "concept": "rolling_deploy",
-            "surface": "приложение старой версии",
-            "named": true
+            "surface": "приложение старой версии продолжит работать, пока выкатывается новая",
+            "named": false
           }
         ],
         "prerequisites": [
           {
-            "concept": "expand_contract",
-            "proposition": "Старую колонку удаляют только после того, как данные перенесены в новую колонку.",
-            "stated_in_text": true
-          },
-          {
             "concept": "rolling_deploy",
-            "proposition": "Приложение старой версии продолжает работать во время выкладки новой версии.",
-            "stated_in_text": true
+            "proposition": "Старое приложение продолжает работать во время выкладки новой версии.",
+            "stated_in_text": true,
+            "target": "Так приложение старой версии продолжит работать, пока выкатывается новая.",
+            "given": "Если колонку нужно переименовать, сначала добавьте новую, перенесите в неё данные и только потом удалите старую."
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "Приложение старой версии продолжит работать, пока выкладывается новая версия."
-        ]
+          "Приложение старой версии продолжит работать, пока выкатывается новая."
+        ],
+        "repairs": [
+          {
+            "number": 1,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          },
+          {
+            "number": 2,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          }
+        ],
+        "experiment": null,
+        "answers": []
       }
     },
     {
       "text": "При запуске инструмент сверяется с этой таблицей и применяет только те файлы, номеров которых в ней ещё нет.",
       "extraction": {
         "role": "mechanism",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "new:migration_tool",
             "surface": "инструмент",
             "named": true
-          }
-        ],
-        "used": [
+          },
           {
             "concept": "migration_table",
             "surface": "этой таблицей",
@@ -528,13 +631,10 @@
         ],
         "prerequisites": [
           {
-            "concept": "migration_table",
-            "proposition": "В служебной таблице записаны номера уже применённых миграций.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "migration_file",
-            "proposition": "У файла миграции есть номер.",
+            "concept": "new:migration_tool",
+            "target": "",
+            "given": "",
+            "proposition": "Инструмент сверяется со служебной таблицей миграций и применяет только файлы с номерами, которых в ней нет.",
             "stated_in_text": true
           }
         ],
@@ -542,20 +642,22 @@
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "При запуске инструмент сверяется со служебной таблицей миграций.",
-          "Инструмент применяет только файлы миграций, номера которых ещё не записаны в служебной таблице миграций."
-        ]
+          "При запуске инструмент миграций сверяется со служебной таблицей миграций.",
+          "Инструмент миграций применяет только файлы миграций, номера которых ещё не записаны в служебной таблице миграций."
+        ],
+        "repairs": [],
+        "answers": []
       },
+      "prompt_version": "extract-v5-repair",
       "raw": {
         "role": "mechanism",
-        "introduced": [
+        "introduced": [],
+        "used": [
           {
             "concept": "new:migration_tool",
             "surface": "инструмент",
             "named": true
-          }
-        ],
-        "used": [
+          },
           {
             "concept": "migration_table",
             "surface": "этой таблицей",
@@ -569,25 +671,39 @@
         ],
         "prerequisites": [
           {
-            "concept": "migration_table",
-            "proposition": "В служебной таблице записаны номера уже применённых миграций.",
-            "stated_in_text": true
-          },
-          {
-            "concept": "migration_file",
-            "proposition": "У файла миграции есть номер.",
-            "stated_in_text": true
+            "concept": "migration_tool",
+            "proposition": "Инструмент сверяется со служебной таблицей миграций и применяет только файлы с номерами, которых в ней нет.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
           }
         ],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
         "claims": [
-          "При запуске инструмент сверяется со служебной таблицей миграций.",
-          "Инструмент применяет только файлы миграций, номера которых ещё не записаны в служебной таблице миграций."
-        ]
+          "При запуске инструмент миграций сверяется со служебной таблицей миграций.",
+          "Инструмент миграций применяет только файлы миграций, номера которых ещё не записаны в служебной таблице миграций."
+        ],
+        "repairs": [
+          {
+            "number": 1,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          },
+          {
+            "number": 2,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          }
+        ],
+        "experiment": null,
+        "answers": []
       }
     }
   ],
+  "goal_responses": {},
   "signals": []
 }

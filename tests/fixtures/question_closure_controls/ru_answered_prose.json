@@ -1,0 +1,336 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "ru_answered_prose.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "mixed",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Как утилита архивации распознаёт обрезанную копию?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "утилита архивации",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_copy",
+            "surface": "обрезанную копию",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Как утилита архивации распознаёт обрезанную копию?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "утилита архивации",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_copy",
+            "surface": "обрезанную копию",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Как утилита архивации распознаёт обрезанную копию?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Каждый архив начинается с короткого заголовка.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "архив",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждый архив начинается с короткого заголовка."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "архив",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждый архив начинается с короткого заголовка."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "В заголовке записано время создания.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "заголовке",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке записано время создания."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "заголовке",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке записано время создания."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": false,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "Там же хранится имя оператора.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "Там же",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:archive_utility",
+            "target": "Там же",
+            "given": "В заголовке записано время создания.",
+            "proposition": "Имя оператора хранится в заголовке архива.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке архива хранится имя оператора."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "Там же",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:archive_utility",
+            "proposition": "Имя оператора хранится в заголовке архива.",
+            "stated_in_text": false,
+            "target": "Там же",
+            "given": "В заголовке записано время создания."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке архива хранится имя оператора."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Утилита сравнивает итоговый размер файла с длиной из заголовка и отклоняет архив при расхождении.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "Утилита",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_copy",
+            "surface": "архив",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:archive_utility",
+            "target": "сравнивает итоговый размер файла с длиной из заголовка",
+            "given": "Утилита сравнивает итоговый размер файла с длиной из заголовка",
+            "proposition": "Утилита может прочитать длину, записанную в заголовке архива.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:archive_utility",
+            "target": "отклоняет архив при расхождении",
+            "given": "Утилита сравнивает итоговый размер файла с длиной из заголовка и отклоняет архив при расхождении",
+            "proposition": "Расхождение между размером файла и длиной из заголовка означает, что архив обрезан.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Утилита сравнивает итоговый размер файла с длиной из заголовка.",
+          "Утилита отклоняет архив, если итоговый размер файла отличается от длины, указанной в заголовке."
+        ],
+        "repairs": [],
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "evidence": "Утилита сравнивает итоговый размер файла с длиной из заголовка и отклоняет архив при расхождении"
+          }
+        ]
+      },
+      "prompt_version": "extract-v5-repair",
+      "raw": {
+        "role": "mechanism",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "Утилита",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_copy",
+            "surface": "архив",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:archive_utility",
+            "proposition": "Утилита может прочитать длину, записанную в заголовке архива.",
+            "stated_in_text": false,
+            "target": "сравнивает итоговый размер файла с длиной из заголовка",
+            "given": "Утилита сравнивает итоговый размер файла с длиной из заголовка"
+          },
+          {
+            "concept": "new:archive_utility",
+            "proposition": "Расхождение между размером файла и длиной из заголовка означает, что архив обрезан.",
+            "stated_in_text": false,
+            "target": "отклоняет архив при расхождении",
+            "given": "Утилита сравнивает итоговый размер файла с длиной из заголовка и отклоняет архив при расхождении"
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [
+          "s1.q1"
+        ],
+        "misconceptions": [],
+        "claims": [
+          "Утилита сравнивает итоговый размер файла с длиной из заголовка.",
+          "Утилита отклоняет архив, если итоговый размер файла отличается от длины, указанной в заголовке."
+        ],
+        "repairs": [
+          {
+            "number": 1,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          }
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": true,
+            "evidence": "Утилита сравнивает итоговый размер файла с длиной из заголовка и отклоняет архив при расхождении"
+          }
+        ]
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

@@ -1,0 +1,272 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "en_wrong_property.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "How long does the staging token remain valid?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "the staging token",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "How long does the staging token remain valid?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "the staging token",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "How long does the staging token remain valid?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "The service issues separate tokens for staging and production.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "tokens",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The service issues separate tokens for staging and production."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "tokens",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "The service issues separate tokens for staging and production."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": true,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "Tokens are signed with an elliptic-curve key.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "Tokens",
+            "named": true
+          },
+          {
+            "concept": "new:elliptic_curve_key",
+            "surface": "elliptic-curve key",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Tokens are signed with an elliptic-curve key."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "Tokens",
+            "named": true
+          },
+          {
+            "concept": "new:elliptic_curve_key",
+            "surface": "elliptic-curve key",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Tokens are signed with an elliptic-curve key."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Each token carries a unique identifier.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "Each token",
+            "named": true
+          },
+          {
+            "concept": "new:unique_identifier",
+            "surface": "a unique identifier",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Each token carries a unique identifier."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "Each token",
+            "named": true
+          },
+          {
+            "concept": "new:unique_identifier",
+            "surface": "a unique identifier",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Each token carries a unique identifier."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": false,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "A production token is encoded in base64 and weighs 180 bytes.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "A production token",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A production token is encoded in base64.",
+          "A production token weighs 180 bytes."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:staging_token",
+            "surface": "A production token",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "A production token is encoded in base64.",
+          "A production token weighs 180 bytes."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

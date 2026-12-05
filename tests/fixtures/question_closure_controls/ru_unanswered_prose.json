@@ -1,0 +1,278 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "ru_unanswered_prose.md",
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "ru",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "mixed",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Как утилита архивации распознаёт обрезанную копию?",
+      "extraction": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "утилита архивации",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_copy",
+            "surface": "обрезанную копию",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "id": "s1.q1",
+            "text": "Как утилита архивации распознаёт обрезанную копию?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "open_question",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "утилита архивации",
+            "named": true
+          },
+          {
+            "concept": "new:truncated_copy",
+            "surface": "обрезанную копию",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [
+          {
+            "text": "Как утилита архивации распознаёт обрезанную копию?"
+          }
+        ],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Каждый архив начинается с короткого заголовка.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "архив",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждый архив начинается с короткого заголовка."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "архив",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Каждый архив начинается с короткого заголовка."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "В заголовке записано время создания.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "заголовке",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке записано время создания."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "заголовке",
+            "named": false
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке записано время создания."
+        ],
+        "experiment": null,
+        "answers": [
+          {
+            "question_id": "s1.q1",
+            "same_subject_and_scope": false,
+            "answers_requested_info": false,
+            "evidence": ""
+          }
+        ]
+      }
+    },
+    {
+      "text": "Там же хранится имя оператора.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "Там же",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:archive_utility",
+            "target": "Там же",
+            "given": "В заголовке записано время создания.",
+            "proposition": "Имя оператора хранится в заголовке архива.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке архива хранится имя оператора."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "Там же",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:archive_utility",
+            "proposition": "Имя оператора хранится в заголовке архива.",
+            "stated_in_text": false,
+            "target": "Там же",
+            "given": "В заголовке записано время создания."
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В заголовке архива хранится имя оператора."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "По воскресеньям архивы переносят в холодное хранилище.",
+      "extraction": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "архивы",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "По воскресеньям архивы переносят в холодное хранилище."
+        ],
+        "repairs": [],
+        "answers": []
+      },
+      "prompt_version": "extract-v5-repair",
+      "raw": {
+        "role": "claim",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:archive_utility",
+            "surface": "архивы",
+            "named": true
+          }
+        ],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "По воскресеньям архивы переносят в холодное хранилище."
+        ],
+        "repairs": [
+          {
+            "number": 1,
+            "same_participants": false,
+            "same_relation": false,
+            "evidence": ""
+          }
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    }
+  ],
+  "goal_responses": {},
+  "signals": []
+}

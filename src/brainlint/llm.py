@@ -27,7 +27,7 @@ from typing import Any
 
 from brainlint.backends import BackendError, ExtractionContext
 from brainlint.canonical import Canonicalizer, reverses_source_order
-from brainlint.models import Extraction, PremiseRepair, Sentence
+from brainlint.models import Extraction, PremiseRepair, QuestionAnswer, Sentence
 from brainlint.prompts import (
     PROMPT_VERSION,
     REPAIR_INSTRUCTION,
@@ -37,6 +37,8 @@ from brainlint.prompts import (
     V2_SCHEMA,
     V3_REPAIR_SCHEMA,
     V3_SCHEMA,
+    V4_REPAIR_SCHEMA,
+    V4_SCHEMA,
     build_messages,
     offline_system,
 )
@@ -55,8 +57,10 @@ def offline_version() -> str | None:
     if version is not None:
         if not offline():
             raise BackendError(f"{VERSION_ENV} requires {OFFLINE_ENV}=1")
-        if version not in ("extract-v2", "extract-v3", PROMPT_VERSION):
-            raise BackendError(f"{VERSION_ENV} must be extract-v2, extract-v3 or {PROMPT_VERSION}")
+        if version not in ("extract-v2", "extract-v3", "extract-v4", PROMPT_VERSION):
+            raise BackendError(
+                f"{VERSION_ENV} must be extract-v2, extract-v3, extract-v4 or {PROMPT_VERSION}"
+            )
     return version
 
 
@@ -289,9 +293,16 @@ class OpenAIExtractor:
         entry = self.cache.get(key) if self.offline_version in (None, PROMPT_VERSION) else None
         if entry is None and self.offline_only and self.offline_version != PROMPT_VERSION:
             for legacy_version, legacy_schema in (
-                [("extract-v3-repair-3", V3_REPAIR_SCHEMA)]
+                [
+                    ("extract-v4-repair", V4_REPAIR_SCHEMA),
+                    ("extract-v3-repair-3", V3_REPAIR_SCHEMA),
+                ]
                 if version == REPAIR_VERSION
-                else [("extract-v3", V3_SCHEMA), ("extract-v2", V2_SCHEMA)]
+                else [
+                    ("extract-v4", V4_SCHEMA),
+                    ("extract-v3", V3_SCHEMA),
+                    ("extract-v2", V2_SCHEMA),
+                ]
             ):
                 if self.offline_version and not legacy_version.startswith(self.offline_version):
                     continue
@@ -390,7 +401,7 @@ class OpenAIExtractor:
             watch_list={m.id for m in context.misconceptions},
         )
 
-        if self.last_prompt_version in (REPAIR_VERSION, "extract-v3-repair-3"):
+        if self.last_prompt_version in (REPAIR_VERSION, "extract-v4-repair", "extract-v3-repair-3"):
             repairs = []
             for item in raw.get("repairs", []):
                 number, evidence = item.get("number"), item.get("evidence")
@@ -412,6 +423,34 @@ class OpenAIExtractor:
                         )
                     )
             extraction.repairs = repairs
+        if self.last_prompt_version in (PROMPT_VERSION, REPAIR_VERSION):
+            open_by_id = {q.id: q for q in recorded_context.open_questions}
+            answers = []
+            seen_answers = set()
+            for item in raw.get("answers", []):
+                qid, evidence = item.get("question_id"), item.get("evidence")
+                if (
+                    isinstance(qid, str)
+                    and qid in open_by_id
+                    and qid not in seen_answers
+                    and item.get("same_subject_and_scope") is True
+                    and item.get("answers_requested_info") is True
+                    and isinstance(evidence, str)
+                    and evidence.strip()
+                    and (
+                        evidence in sentence.text
+                        or any(evidence in block for block in context.code)
+                    )
+                ):
+                    if reverses_source_order(open_by_id[qid].text, evidence):
+                        continue
+                    seen_answers.add(qid)
+                    answers.append(QuestionAnswer(question_id=qid, evidence=evidence))
+            extraction.answers = answers
+            if answers:
+                extraction.questions_closed = list(
+                    dict.fromkeys([*extraction.questions_closed, *(a.question_id for a in answers)])
+                )
         return extraction
 
 
