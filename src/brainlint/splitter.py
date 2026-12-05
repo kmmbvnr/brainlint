@@ -122,6 +122,7 @@ class _Builder:
     def __init__(self, source: SourceText, profile: LanguageProfile) -> None:
         self.reader = _Reader(source)
         self.profile = profile
+        self.link_spans = source.link_spans
         self.sections = [Section(id=0)]
         self.sentences: list[Sentence] = []
 
@@ -145,7 +146,7 @@ class _Builder:
             )
         )
 
-    def block(self, start: int, end: int) -> None:
+    def block(self, start: int, end: int, *, in_table_cell: bool = False) -> None:
         reader = self.reader
         section = self.sections[-1].id
         cuts = [start, *_cuts(reader, start, end, self.profile), end]
@@ -165,6 +166,13 @@ class _Builder:
                     text=_sentence_text(reader, s, e),
                     span=(s, e),
                     section=section,
+                    # Keep an anchor in each cell and preserve inline links and code.
+                    protected_table_entry=in_table_cell
+                    and (
+                        a == start
+                        or reader.code.find(b"\x01", s, e) != -1
+                        or any(lo < e and s < hi for lo, hi in self.link_spans)
+                    ),
                 )
             )
 
@@ -180,7 +188,9 @@ def split_source(
             if boundary.kind == "heading":
                 builder.heading(previous, boundary.offset)
             else:
-                builder.block(previous, boundary.offset)
+                builder.block(
+                    previous, boundary.offset, in_table_cell=boundary.kind == "table_cell"
+                )
             previous = boundary.offset
         builder.block(previous, len(source.text))
     else:

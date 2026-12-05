@@ -206,7 +206,8 @@ class RuleDecider:
             evidence["LOD001"] = dense[0]
             detail["LOD001"] = ", ".join(dict.fromkeys(dense))
         if (
-            extraction.role in (Role.FILLER, Role.PARAPHRASE)
+            not sentence.protected_table_entry
+            and extraction.role in (Role.FILLER, Role.PARAPHRASE)
             and not introduced
             and not set(extraction.claims) - state.claims
         ):

@@ -64,6 +64,7 @@ class SourceText:
     code_spans: tuple[tuple[int, int], ...] = field(default=())
     # Fenced and indented code blocks: never sentences, but read before the next sentence (D18).
     code_blocks: tuple[tuple[int, int], ...] = field(default=())
+    link_spans: tuple[tuple[int, int], ...] = field(default=())
 
 
 # Inline spans to blank inside paragraphs and headings: an HTML comment, or a code span
@@ -124,6 +125,7 @@ def _mask_inline(
     env: dict,
     citations: set[str],
     code_spans: list[tuple[int, int]],
+    link_spans: list[tuple[int, int]],
 ):
     """Use markdown-it's link rules on the original spelling, preserving label offsets."""
     for match in _INLINE_SKIP.finditer(text, start, end):
@@ -154,6 +156,7 @@ def _mask_inline(
         state.pos = pos
         rule = image if marker == "![" else link
         if rule(state, silent=True):
+            link_spans.append((start + pos, start + state.pos))
             close = md.helpers.parseLinkLabel(state, bracket, marker == "[")
             label = source[bracket + 1 : close]
             if (
@@ -177,6 +180,7 @@ class SourceLayout:
     list_spans: list[tuple[int, int]]
     code_spans: list[tuple[int, int]] = field(default_factory=list)
     code_blocks: list[tuple[int, int]] = field(default_factory=list)
+    link_spans: list[tuple[int, int]] = field(default_factory=list)
 
 
 _ATX_CLOSE = re.compile(r"[ \t]+#+[ \t]*$")
@@ -234,6 +238,7 @@ def markdown_layout(text: str) -> SourceLayout:
     ranges = {tuple(t.map) for t in tokens if t.map and t.type in ("inline", "html_block")}
     citations: set[str] = set()
     code_spans: list[tuple[int, int]] = []
+    link_spans: list[tuple[int, int]] = []
     code_blocks: list[tuple[int, int]] = []
     for token in tokens:
         if token.type == "inline" and token.map:
@@ -244,7 +249,7 @@ def markdown_layout(text: str) -> SourceLayout:
             if _NOTES_POINTER.fullmatch(text[start:end].strip()):
                 _blank(chars, start, end)
     for lines in sorted(ranges):
-        _mask_inline(text, chars, *line_span(*lines), md, env, citations, code_spans)
+        _mask_inline(text, chars, *line_span(*lines), md, env, citations, code_spans, link_spans)
     # Mask bare URLs after Markdown links so destinations cannot consume adjacent prose.
     chars = list(mask_identifiers("".join(chars)))
     for token in tokens:
@@ -337,6 +342,7 @@ def markdown_layout(text: str) -> SourceLayout:
         sorted(list_spans),
         sorted(set(code_spans)),
         sorted(code_blocks),
+        sorted(set(link_spans)),
     )
 
 
@@ -418,6 +424,7 @@ def make_source(path: str, text: str, kind: str) -> SourceText:
         list_spans=tuple(layout.list_spans),
         code_spans=tuple(layout.code_spans),
         code_blocks=tuple(layout.code_blocks),
+        link_spans=tuple(layout.link_spans),
     )
 
 
