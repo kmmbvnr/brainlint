@@ -69,9 +69,18 @@ Recognition alone leaves mastery at level 1 and contributes the usual one elemen
 Only a concept previously taught in the text can trigger a MEM001 reminder. Teaching starts
 its own timing history. Explicit levels 0 and 2 retain their existing treatment.
 
-Live and extraction-only replay runs use the same decider. Fixtures containing explicit
-signals replay those decisions. Run `uv run python -m tests.golden_runner` for the offline
-comparison with the annotated English and Russian cases.
+Live runs default to `decider: luna` (D28): a three-stage iterative per-reader
+decider that screens each sentence strictly prefix-blind with the OpenAI Decisions API
+(`gpt-6-luna`, zero output tokens), diagnoses flagged candidates with `gpt-6-luna`
+(`reasoning.effort: low`, `store: false`, host-bound sentence IDs, verbatim quote
+verification and hard explicit-`overlay` guards), and gates surviving candidates with
+a calibrated Decisions API precision and bounded cataphora lookahead check. Pass
+`--decider code` or set `decider: code` in config to use the legacy deterministic rule
+decider. Replay fixtures recorded with `decider: luna` replay both `goal_responses`
+and `reader_decisions` offline; legacy extraction-only fixtures automatically use
+legacy replay unless `--decider luna` is passed explicitly. Run
+`uv run python -m tests.golden_runner` for the offline comparison with the annotated
+English and Russian cases.
 
 | Id | Name | Default | What it flags |
 |---|---|---|---|
@@ -149,6 +158,7 @@ See [examples/en/brainlint.yaml](../examples/en/brainlint.yaml) and
 
 ```yaml
 lang: en                          # en | ru (default en)
+decider: luna                     # luna (default, D28) | code (legacy deterministic rules)
 
 concepts:                         # shared vocabulary: id -> label, or {label, aliases}
   callback: callback

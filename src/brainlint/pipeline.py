@@ -531,6 +531,9 @@ def run(
                     previous_claims,
                 )
             prepare(state, extraction, seconds, number, memory)
+        prepare_step = getattr(decider, "prepare_step", None)
+        if prepare_step is not None:
+            prepare_step(sentence, context)
         prepare_predicates = getattr(decider, "prepare_predicates", None)
         if prepare_predicates is not None:
             prepare_predicates(sentence, extraction, personas.personas, states)

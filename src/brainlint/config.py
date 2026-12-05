@@ -21,6 +21,7 @@ from brainlint.models import PersonaSet
 from brainlint.personas import PersonaError, parse_persona_set
 
 BACKENDS = ("openai", "replay")
+DECIDERS = ("luna", "code")
 
 
 class MemoryParameters(BaseModel):
@@ -54,6 +55,8 @@ class RuleConfig:
 @dataclass(frozen=True, slots=True)
 class Config:
     lang: str
+    decider: str
+    decider_explicit: bool
     memory: MemoryParameters
     windows: WindowParameters
     personas: PersonaSet | None  # None when the config defines no personas
@@ -133,6 +136,9 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         raise ConfigError(
             f"lang must be one of {', '.join(sorted(LANGUAGES))}, got {raw.get('lang')!r}"
         )
+    decider = raw.get("decider")
+    if decider not in DECIDERS:
+        raise ConfigError(f"decider must be one of {', '.join(DECIDERS)}, got {decider!r}")
     llm = raw.get("llm")
     if not isinstance(llm, dict):
         raise ConfigError("llm must be a mapping")
@@ -141,6 +147,15 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         raise ConfigError(
             f"llm.backend must be one of {', '.join(BACKENDS)}, got {llm.get('backend')!r}"
         )
+    for key in (
+        "decision_screen_threshold",
+        "decision_gate_blocker",
+        "decision_gate_covered",
+        "decision_gate_resolved",
+    ):
+        value = llm.get(key)
+        if type(value) not in (int, float) or not 0 <= value <= 1:
+            raise ConfigError(f"llm.{key} must be a number between 0 and 1")
     personas = None
     if raw.get("personas"):
         try:
@@ -204,6 +219,8 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         windows=windows,
         memory=memory,
         lang=raw["lang"],
+        decider=decider,
+        decider_explicit="decider" in settings,
         personas=personas,
         llm=llm,
         rules=rules,

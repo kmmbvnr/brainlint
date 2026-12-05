@@ -14,6 +14,7 @@ from brainlint.models import PersonaSet, Section, Sentence
 from brainlint.outcomes import reader_outcomes
 from brainlint.pipeline import SentenceStep, run
 from brainlint.procedure import ProcedureHistory
+from brainlint.reader_decider import LunaDecider
 from brainlint.rules import REGISTRY, Rule, all_rules
 from brainlint.rules.decider import RuleDecider
 from brainlint.rules.messages import message as reader_message
@@ -87,7 +88,7 @@ def analyze(
         extractor, built = build_backends(config, source=source.path)
         decider = decider or built
     elif decider is None:
-        decider = build_decider(config)
+        decider = build_decider(config, extractor=extractor)
     if profile_priors is not None and not isinstance(decider, RuleDecider):
         raise BackendError("profile priors need recorded extractions without frozen decisions")
     sections, sentences = split_source(source)
@@ -113,8 +114,19 @@ def analyze(
     )
     if isinstance(decider, RuleDecider):
         finalize(steps, config, decider)
+    elif isinstance(decider, LunaDecider):
+        decider.finalize(steps, config, code_blocks=source.code_blocks, text=source.text)
     usage = getattr(extractor, "usage", None)
     summary = usage.to_dict() if usage is not None else None
+    decider_usage = getattr(decider, "usage", None)
+    if decider_usage is not None:
+        du = decider_usage.to_dict()
+        summary = dict(summary or {})
+        for key in ("calls", "cache_hits", "input_tokens", "cached_input_tokens", "output_tokens"):
+            summary[key] = summary.get(key, 0) + du[key]
+        amounts = (summary.get("estimated_cost_usd", 0), du["estimated_cost_usd"])
+        summary["estimated_cost_usd"] = round(sum(amounts), 6) if None not in amounts else None
+        summary["reader_decisions"] = du
     goal = getattr(decider, "goal", None)
     if goal is not None:
         decisions = goal.summary()
@@ -297,6 +309,8 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                         "detail": signal.detail,
                         "related": signal.related,
                     }
+                    if signal.note:
+                        item["edit"] = signal.note
                     if signal.object_id:
                         item["object_id"] = signal.object_id
                     if signal.concepts:
@@ -317,6 +331,7 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                         tuple(signal.related),
                         signal.count,
                         repaired_at,
+                        signal.note,
                     )
                     audience = audiences.setdefault(key, [])
                     if reader not in audience:
@@ -326,19 +341,38 @@ def _signal_diagnostics(ctx: LintContext) -> list[Diagnostic]:
                 metrics["related"] = list(dict.fromkeys(related))
             if evidence:
                 metrics["evidence"] = evidence
-                message = " ".join(
-                    reader_message(
-                        ctx.config.lang,
-                        variant or rule_id,
-                        readers,
-                        quote,
-                        detail,
-                        refs,
-                        count,
-                        repair_line,
-                    )
-                    for (quote, detail, refs, count, repair_line), readers in audiences.items()
-                )
+                parts = []
+                for (quote, detail, refs, count, repair_line, edit), readers in audiences.items():
+                    if edit:
+                        ru = ctx.config.lang == "ru"
+                        conj = " и " if ru else " and "
+                        aud = (
+                            ", ".join(readers[:-1]) + conj + readers[-1]
+                            if len(readers) > 1
+                            else readers[0]
+                        )
+                        q_fmt = f"«{quote}»" if ru else f"“{quote}”"
+                        prefix = (
+                            f"Для читателей {aud}, {q_fmt}: "
+                            if ru
+                            else f"For {aud} readers, {q_fmt}: "
+                        )
+                        edit_lbl = " Правка: " if ru else " Edit: "
+                        parts.append(f"{prefix}{detail}{edit_lbl}{edit}")
+                    else:
+                        parts.append(
+                            reader_message(
+                                ctx.config.lang,
+                                variant or rule_id,
+                                readers,
+                                quote,
+                                detail,
+                                refs,
+                                count,
+                                repair_line,
+                            )
+                        )
+                message = " ".join(parts)
             companion_audiences = additions.get((rule_id, span, variant), {})
             if companion_audiences:
                 edits = []

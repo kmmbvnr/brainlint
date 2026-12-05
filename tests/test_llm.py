@@ -69,7 +69,9 @@ def fake_client(answer=None) -> SimpleNamespace:
 
 
 def config(**llm):
-    return load_config(str(EN_CONFIG), overrides={"llm": {"backend": "openai", **llm}})
+    return load_config(
+        str(EN_CONFIG), overrides={"decider": "code", "llm": {"backend": "openai", **llm}}
+    )
 
 
 def run_once(client, cfg=None):

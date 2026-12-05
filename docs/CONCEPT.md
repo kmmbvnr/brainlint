@@ -220,6 +220,21 @@ must preserve that judgment, while reversing the relation can change it. When
 evidence is insufficient the model can leave the gap unresolved.
 [Implementation audit](https://github.com/kmmbvnr/brainlint/issues/269)
 
+D28 supersedes D1, D2 and D24 for the decision layer: Brainlint's primary default
+decider (`decider: luna`) is a three-stage iterative per-reader engine combining
+cheap OpenAI Decisions API classification with prefix-blind `gpt-6-luna` judgment.
+Stage 1 screens each sentence strictly prefix-blind (`s_1..s_t`, zero output tokens)
+against the reader's stereotype, goal, explicit `overlay` (hard-enforcing explicit
+`0` unknowns and `>= 2` knowns) and active misconceptions. Stage 2 invokes
+`gpt-6-luna` (`reasoning.effort: low`, `store: false`) only on screened candidates
+with host-bound sentence IDs and verbatim quote verification in the current sentence
+or immediately preceding code block. Stage 3 runs a calibrated Decisions API
+precision and bounded cataphora lookahead gate (`s_{t+1..t+2}` + following code)
+to withdraw nitpicks, already-covered items, immediate cataphora and refusals.
+The legacy deterministic rule engine remains selectable via `decider: code` (or
+`--decider code`) for offline compatibility and benchmarking.
+[Decision & benchmark](https://github.com/kmmbvnr/brainlint/issues/356) · [Study](research/iterative-luna-decisions/README.md)
+
 ### Interface (D8)
 
 Mirror [Airlint](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md) unless a line below says otherwise.

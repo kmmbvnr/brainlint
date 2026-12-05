@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "families": [
+    {
+      "id": "en-kiln",
+      "lang": "en",
+      "concepts": {
+        "stoneware_glaze": "stoneware glaze",
+        "crazing": "crazing",
+        "thermal_contraction": "thermal contraction"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Hobby potter firing stoneware mugs for the first time who knows basic glaze application but has not studied glaze defects.",
+          "goal": "Adjust the glaze firing schedule so finished mugs stay watertight.",
+          "overlay": {
+            "stoneware_glaze": 2,
+            "crazing": 0,
+            "thermal_contraction": 1
+          },
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Studio ceramicist who formulates stoneware glazes and diagnoses firing defects daily.",
+          "goal": "Check the glaze adjustment reminder before loading today's kiln.",
+          "overlay": {
+            "stoneware_glaze": 3,
+            "crazing": 3,
+            "thermal_contraction": 3
+          },
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Let the kiln cool naturally to room temperature before opening the lid.\n\nIf you see crazing on the test tile, raise the silica ratio in the stoneware glaze before dipping the next batch.\n\nLog the revised glaze batch number on the studio sheet.\n",
+        "control": "Let the kiln cool naturally to room temperature before opening the lid.\n\nCheck the test tile for crazing before dipping the next batch.\n\nCrazing is a fine network of hairline cracks that forms when the glaze shrinks faster than the clay body during cooling.\n\nIf those cracks appear, raise the silica ratio in the stoneware glaze and log the revised batch number on the studio sheet.\n"
+      }
+    },
+    {
+      "id": "en-ferment",
+      "lang": "en",
+      "concepts": {
+        "brine": "salt brine",
+        "lactobacillus": "lactic acid bacteria",
+        "spoilage_microbes": "spoilage microbes"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Home cook making fermented cabbage for the first time who knows basic kitchen hygiene but not fermentation microbiology.",
+          "goal": "Understand why the salt percentage matters so the jar ferments safely.",
+          "overlay": {
+            "brine": 2,
+            "lactobacillus": 0,
+            "spoilage_microbes": 1
+          },
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Food microbiologist who runs controlled vegetable lacto-fermentations and knows how salinity selects for salt-tolerant lactic acid bacteria.",
+          "goal": "Follow the standard batch recipe for today's trial jar.",
+          "overlay": {
+            "brine": 3,
+            "lactobacillus": 3,
+            "spoilage_microbes": 3
+          },
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Weigh the shredded cabbage and mix in two percent salt by weight until a clear brine covers the leaves.\n\nBecause the salt level is two percent, the jar turns pleasantly sour instead of rotting.\n\nKeep the cabbage submerged under a clean weight for five days at room temperature.\n",
+        "control": "Weigh the shredded cabbage and mix in two percent salt by weight until a clear brine covers the leaves.\n\nAt two percent salinity, common spoilage microbes cannot multiply, while salt-tolerant lactic acid bacteria thrive and convert cabbage sugars into protective lactic acid.\n\nAs a result, the jar turns pleasantly sour instead of rotting.\n\nKeep the cabbage submerged under a clean weight for five days at room temperature.\n"
+      }
+    },
+    {
+      "id": "en-battery",
+      "lang": "en",
+      "concepts": {
+        "fast_charging": "fast charging",
+        "lithium_plating": "lithium plating",
+        "constant_voltage": "constant-voltage taper"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "New electric vehicle driver who plugs in at public DC chargers and wants to plan highway stops.",
+          "goal": "Understand why charging speed drops sharply past eighty percent.",
+          "overlay": {
+            "fast_charging": 2,
+            "lithium_plating": 0,
+            "constant_voltage": 0
+          },
+          "misconceptions": [
+            {
+              "id": "charger_overheat",
+              "text": "Charging slows down above eighty percent because the roadside charger unit overheats and throttles power."
+            }
+          ],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Battery management systems engineer who designs CC-CV lithium-ion charge curves.",
+          "goal": "Review the driver summary for technical consistency.",
+          "overlay": {
+            "fast_charging": 3,
+            "lithium_plating": 3,
+            "constant_voltage": 3
+          },
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "A highway fast charger can take an empty pack from ten to eighty percent in about twenty-five minutes.\n\nPast eighty percent, the car's battery controller deliberately tapers the current down to a trickle to protect the cells from lithium plating.\n\nUnplugging near eighty percent therefore saves time on long road trips.\n",
+        "control": "A highway fast charger can take an empty pack from ten to eighty percent in about twenty-five minutes.\n\nThe slowdown above eighty percent is not caused by the roadside charger overheating; instead, the car's battery controller deliberately tapers current as the cells fill so lithium ions can settle safely into the electrode rather than forming damaging metallic deposits (lithium plating).\n\nUnplugging near eighty percent therefore saves time on long road trips.\n"
+      }
+    },
+    {
+      "id": "ru-optics",
+      "lang": "ru",
+      "concepts": {
+        "aperture": "диафрагма",
+        "diffraction_limit": "дифракционный предел",
+        "airy_disk": "диск Эйри"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Начинающий фотограф, который умеет менять диафрагму на камере, но ещё не изучал волновую оптику объектива.",
+          "goal": "Выбрать диафрагму для резкого пейзажного снимка.",
+          "overlay": {
+            "aperture": 2,
+            "diffraction_limit": 0,
+            "airy_disk": 0
+          },
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Инженер-оптик, проектирующий фотообъективы и рассчитывающий дифракционные ограничения сенсоров.",
+          "goal": "Свериться с рекомендацией по рабочему диапазону диафрагмы для съёмки.",
+          "overlay": {
+            "aperture": 3,
+            "diffraction_limit": 3,
+            "airy_disk": 3
+          },
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Чтобы передний и задний план пейзажа попали в фокус, фотографы часто закрывают диафрагму.\n\nОднако за значением f/16 картинка теряет резкость, потому что диск Эйри превышает шаг пикселя и наступает дифракционный предел.\n\nДля большинства камер оптимальная резкость по всему кадру достигается в районе f/8–f/11.\n",
+        "control": "Чтобы передний и задний план пейзажа попали в фокус, фотографы часто закрывают диафрагму.\n\nНо когда отверстие становится слишком узким, световые волны огибают его края и размывают каждую точку в светлое пятно (диск Эйри); момент, когда это пятно становится шире одного пикселя матрицы, называют дифракционным пределом.\n\nПоэтому за значением f/16 кадр теряет резкость, а для большинства камер оптимум лежит в районе f/8–f/11.\n"
+      }
+    },
+    {
+      "id": "ru-brakes",
+      "lang": "ru",
+      "concepts": {
+        "brake_fluid": "тормозная жидкость",
+        "vapor_lock": "паровая пробка",
+        "compressibility": "сжимаемость газа"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Начинающий водитель, который знает, где находится бачок тормозной жидкости, но не разбирается в гидравлике тормозов.",
+          "goal": "Понять, почему старую тормозную жидкость нужно менять перед поездкой в горы.",
+          "overlay": {
+            "brake_fluid": 2,
+            "vapor_lock": 0,
+            "compressibility": 1
+          },
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Опытный автомеханик, который регулярно обслуживает гидравлические тормозные системы и знает физику закипания жидкости и паровых пробок.",
+          "goal": "Пройти по памятке предрейсовой проверки тормозов перед горным маршрутом.",
+          "overlay": {
+            "brake_fluid": 3,
+            "vapor_lock": 3,
+            "compressibility": 3
+          },
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "На затяжном горном спуске тормозные колодки и суппорты сильно нагреваются, а старая тормозная жидкость закипает раньше новой.\n\nИз-за этого педаль тормоза внезапно проваливается в пол и машина почти не замедляется.\n\nМеняйте тормозную жидкость каждые два года, даже если её уровень в бачке в норме.\n",
+        "control": "На затяжном горном спуске тормозные колодки и суппорты сильно нагреваются, а старая тормозная жидкость впитывает влагу и закипает раньше новой.\n\nПри кипении в магистрали образуются пузырьки пара (паровая пробка); в отличие от жидкости, пар легко сжимается, поэтому усилие с педали уходит на сжатие газа вместо прижима колодок.\n\nИз-за этого педаль тормоза внезапно проваливается в пол и машина почти не замедляется.\n\nМеняйте тормозную жидкость каждые два года, даже если её уровень в бачке в норме.\n"
+      }
+    },
+    {
+      "id": "ru-vaccines",
+      "lang": "ru",
+      "concepts": {
+        "antibodies": "антитела",
+        "memory_b_cells": "B-клетки памяти",
+        "booster": "ревакцинация"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Взрослый пациент без медицинского образования, который читал научно-популярные статьи о прививках.",
+          "goal": "Понять, остаётся ли иммунная защита после того, как уровень антител в крови снизился.",
+          "overlay": {
+            "antibodies": 2,
+            "memory_b_cells": 0,
+            "booster": 2
+          },
+          "misconceptions": [
+            {
+              "id": "antibodies_forever",
+              "text": "Защита после прививки работает только пока сами антитела постоянно плавают в крови, а когда их уровень падает, иммунитет исчезает полностью."
+            }
+          ],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Врач-иммунолог, специализирующийся на поствакцинальном иммунитете и кинетике B-клеток памяти.",
+          "goal": "Просмотреть краткую заметку о сроках ревакцинации для сверки фактов.",
+          "overlay": {
+            "antibodies": 3,
+            "memory_b_cells": 3,
+            "booster": 3
+          },
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Через несколько месяцев после прививки концентрация антител в анализе крови закономерно снижается.\n\nПри повторной встрече с вирусом организм всё равно быстро запускает выработку защиты за счёт B-клеток памяти.\n\nПлановая ревакцинация дополнительно обновляет этот ответ для быстро меняющихся штаммов.\n",
+        "control": "Через несколько месяцев после прививки концентрация антител в анализе крови закономерно снижается.\n\nСнижение антител в крови не означает, что иммунитет исчез: защита держится не только на постоянно циркулирующих антителах, но и на долгоживущих B-клетках памяти, которые сохраняют схему нужного антитела и при встрече с вирусом быстро запускают массовую выработку новых антител.\n\nПлановая ревакцинация дополнительно обновляет этот ответ для быстро меняющихся штаммов.\n"
+      }
+    }
+  ]
+}
