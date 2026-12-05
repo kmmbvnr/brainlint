@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import threading
 
 from brainlint.backends import BackendError
 from brainlint.llm import ResponseCache, Usage, cache_dir, offline
@@ -87,6 +88,7 @@ class DecisionsBackend:
         self.replayed = 0
         self.refusals = 0
         self.written = 0
+        self._lock = threading.Lock()
 
     def evaluate(self, sentence, extraction, persona, state):
         body = layout_body(sentence, extraction, [(persona, state)], ["RED002"])
@@ -99,9 +101,11 @@ class DecisionsBackend:
             if key not in self.recordings:
                 raise BackendError(f"no recorded {description}")
             response = self.recordings[key]
-            self.replayed += 1
+            with self._lock:
+                self.replayed += 1
         elif (response := self.cache.get(key)) is not None:
-            self.usage.cache_hits += 1
+            with self._lock:
+                self.usage.cache_hits += 1
         else:
             if offline() or self.client is None:
                 raise BackendError(f"no cached {description}")
@@ -113,14 +117,16 @@ class DecisionsBackend:
                 ) from exc
             usage = response.get("usage", {})
             details = usage.get("input_tokens_details", {})
-            self.written += details.get("cache_write_tokens", 0)
-            self.usage.add({**usage, "cached_input_tokens": details.get("cached_tokens", 0)})
             for name in names:
                 probability(response, name)
             self.cache.put(key, response)
+            with self._lock:
+                self.written += details.get("cache_write_tokens", 0)
+                self.usage.add({**usage, "cached_input_tokens": details.get("cached_tokens", 0)})
         answers = {name: probability(response, name) for name in names}
-        self.responses[key] = response
-        self.refusals += sum(p is None for p in answers.values())
+        with self._lock:
+            self.responses[key] = response
+            self.refusals += sum(p is None for p in answers.values())
         return answers
 
     def summary(self):

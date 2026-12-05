@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -189,7 +190,7 @@ class ResponseCache:
     def put(self, key: str, entry: dict[str, Any]) -> None:
         path = self._path(key)
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".tmp")
+        tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(entry, ensure_ascii=False), encoding="utf-8")
         tmp.replace(path)
 
@@ -454,6 +455,19 @@ class OpenAIExtractor:
         return extraction
 
 
+def make_openai_client(llm: dict[str, Any], client: Any | None = None) -> Any | None:
+    """Create an OpenAI SDK client unless running in offline mode or given an explicit client."""
+    if client is not None or offline():
+        return client
+    from openai import OpenAI
+
+    return OpenAI(
+        api_key=read_api_key(llm.get("api_key_env") or "OPENAI_API_KEY"),
+        max_retries=int(llm.get("max_retries", 3)),
+        timeout=float(llm.get("timeout_seconds", 60)),
+    )
+
+
 def make_openai_extractor(llm: dict[str, Any], client: Any | None = None) -> OpenAIExtractor:
     """Build the extractor from the ``llm`` config. Without a key it raises :class:`BackendError`
     unless ``BRAINLINT_OFFLINE=1`` (cached responses only)."""
@@ -462,14 +476,7 @@ def make_openai_extractor(llm: dict[str, Any], client: Any | None = None) -> Ope
         raise BackendError("llm.model is not set")
     offline_only = offline()
     version = offline_version()
-    if client is None and not offline_only:
-        from openai import OpenAI
-
-        client = OpenAI(
-            api_key=read_api_key(llm.get("api_key_env") or "OPENAI_API_KEY"),
-            max_retries=int(llm.get("max_retries", 3)),
-            timeout=float(llm.get("timeout_seconds", 60)),
-        )
+    client = make_openai_client(llm, client=client)
     return OpenAIExtractor(
         model=model,
         client=client,

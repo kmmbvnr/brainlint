@@ -10,7 +10,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import threading
 from bisect import bisect_left
+from concurrent.futures import ThreadPoolExecutor
 from typing import TYPE_CHECKING, Any
 
 from brainlint.backends import BackendError, ExtractionContext
@@ -31,11 +33,12 @@ from brainlint.rules.decider import PRIORITY
 if TYPE_CHECKING:
     from brainlint.config import Config
 
-DECISION_PROMPT_VERSION = "decide-v2"
+DECISION_PROMPT_VERSION = "decide-v3"
 LANGUAGE_NAMES = {"en": "English", "ru": "Russian"}
 MAX_PREFIX_CHARS = 12000
 STAGE3_PREFIX_CHARS = 6000
 MISCONCEPTION_SCREEN_THRESHOLD = 0.45
+MAX_WORKERS = 4
 
 RULE_DESCRIPTIONS = {
     "MIS001": (
@@ -147,7 +150,12 @@ STAGE3_PREDICATES = {
 }
 
 
-def _stage2_schema(enabled_rules: list[str]) -> dict[str, Any]:
+def _stage2_schema(
+    enabled_rules: list[str], misconception_ids: list[str] | None = None
+) -> dict[str, Any]:
+    mis_item: dict[str, Any] = {"type": "string"}
+    if misconception_ids:
+        mis_item["enum"] = sorted(misconception_ids)
     return {
         "type": "object",
         "additionalProperties": False,
@@ -165,7 +173,7 @@ def _stage2_schema(enabled_rules: list[str]) -> dict[str, Any]:
             "reason": {"type": "string"},
             "edit": {"type": "string"},
             "taught_terms": {"type": "array", "items": {"type": "string"}},
-            "addressed_misconceptions": {"type": "array", "items": {"type": "string"}},
+            "addressed_misconceptions": {"type": "array", "items": mis_item},
         },
     }
 
@@ -295,6 +303,8 @@ class LunaDecider:
         self.usage = Usage(model=self.model, pricing=config.llm["pricing"])
         self.responses: dict[str, dict[str, Any]] = {}
         self.replayed = 0
+        self.abstentions = 0
+        self._lock = threading.Lock()
 
         self.vocabulary = config.require_personas().concepts
         ordered_rules = (*PRIORITY, "RED002")
@@ -307,6 +317,7 @@ class LunaDecider:
         self._seen_sentences: list[Sentence] = []
         self._taught: dict[str, list[str]] = {}
         self._misconceptions: dict[str, dict[str, str]] = {}
+        self._stumbles: dict[str, list[dict[str, str]]] = {}
         self._reported_lod003: dict[str, set[str]] = {}
         self._last_section: dict[str, int | None] = {}
 
@@ -318,10 +329,27 @@ class LunaDecider:
             self._misconceptions[persona.id] = {m.id: m.text for m in persona.misconceptions}
         return self._misconceptions[persona.id]
 
+    def _record_usage(self, response: Any) -> None:
+        u = getattr(response, "usage", None)
+        if u is None:
+            return
+        details = getattr(u, "input_tokens_details", None)
+        entry = {
+            "input_tokens": int(getattr(u, "input_tokens", 0) or 0),
+            "cached_input_tokens": int(getattr(details, "cached_tokens", 0) or 0),
+            "output_tokens": int(getattr(u, "output_tokens", 0) or 0),
+        }
+        with self._lock:
+            self.usage.add(entry)
+
     def _call_stage2(
-        self, payload: dict[str, Any], active_rules: list[str], lang: str
-    ) -> dict[str, Any]:
-        schema = _stage2_schema(active_rules)
+        self,
+        payload: dict[str, Any],
+        active_rules: list[str],
+        lang: str,
+        misconception_ids: list[str],
+    ) -> dict[str, Any] | None:
+        schema = _stage2_schema(active_rules, misconception_ids)
         lang_name = LANGUAGE_NAMES.get(lang, lang)
         system_prompt = (
             f"{STAGE2_SYSTEM}\n"
@@ -347,14 +375,16 @@ class LunaDecider:
                     "no recorded reader decision for this step (re-record with --record)"
                 )
             data = self.recordings[key]
-            self.replayed += 1
-            self.responses[key] = data
+            with self._lock:
+                self.replayed += 1
+                self.responses[key] = data
             return data
 
         cached = self.cache.get(key)
         if cached is not None:
-            self.usage.cache_hits += 1
-            self.responses[key] = cached
+            with self._lock:
+                self.usage.cache_hits += 1
+                self.responses[key] = cached
             return cached
 
         if offline() or self.client is None:
@@ -382,30 +412,58 @@ class LunaDecider:
         }
         if self.reasoning_effort is not None:
             params["reasoning"] = {"effort": self.reasoning_effort}
-        try:
-            response = self.client.responses.create(**params)
-        except Exception as exc:
-            raise BackendError(
-                f"OpenAI reader decision request failed: {type(exc).__name__}"
-            ) from exc
-        if getattr(response, "usage", None) is not None:
-            u = response.usage
-            details = getattr(u, "input_tokens_details", None)
-            self.usage.add(
-                {
-                    "input_tokens": int(getattr(u, "input_tokens", 0) or 0),
-                    "cached_input_tokens": int(getattr(details, "cached_tokens", 0) or 0),
-                    "output_tokens": int(getattr(u, "output_tokens", 0) or 0),
-                }
-            )
-        raw_text = response.output_text
-        try:
-            data = json.loads(raw_text)
-        except ValueError as exc:
-            raise BackendError(f"invalid reader decision JSON: {exc}") from exc
+
+        # Retry once on malformed JSON or refusal; abstain cleanly rather than aborting the run.
+        data: dict[str, Any] | None = None
+        for _attempt in range(2):
+            try:
+                response = self.client.responses.create(**params)
+            except Exception as exc:
+                raise BackendError(
+                    f"OpenAI reader decision request failed: {type(exc).__name__}"
+                ) from exc
+            self._record_usage(response)
+            raw_text = getattr(response, "output_text", None) or ""
+            try:
+                parsed = json.loads(raw_text)
+            except ValueError:
+                continue
+            if isinstance(parsed, dict) and "rule" in parsed:
+                data = parsed
+                break
+        if data is None:
+            with self._lock:
+                self.abstentions += 1
+            return None
+
         self.cache.put(key, data)
-        self.responses[key] = data
+        with self._lock:
+            self.responses[key] = data
         return data
+
+    def decide_batch(
+        self,
+        sentence: Sentence,
+        extraction: Extraction,
+        personas: tuple[Persona, ...] | list[Persona],
+        states: dict[str, ReaderState],
+    ) -> dict[str, Decision]:
+        """Evaluate all personas for one sentence concurrently in deterministic order."""
+        if len(personas) <= 1:
+            return {p.id: self.decide(sentence, extraction, p, states[p.id]) for p in personas}
+        # Pre-initialize per-persona buckets before spawning worker threads.
+        for p in personas:
+            self._taught.setdefault(p.id, [])
+            self._stumbles.setdefault(p.id, [])
+            self._reported_lod003.setdefault(p.id, set())
+            self._active_misconceptions(p)
+        workers = min(MAX_WORKERS, len(personas))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [
+                (p.id, pool.submit(self.decide, sentence, extraction, p, states[p.id]))
+                for p in personas
+            ]
+            return {pid: fut.result() for pid, fut in futures}
 
     def decide(
         self, sentence: Sentence, extraction: Extraction, persona: Persona, state: ReaderState
@@ -415,6 +473,7 @@ class LunaDecider:
             self._last_section[persona.id] = sentence.section
 
         taught = self._taught.setdefault(persona.id, [])
+        stumbles = self._stumbles.setdefault(persona.id, [])
         for cs in state.concepts.values():
             if cs.taught and cs.surface and cs.surface not in taught:
                 taught.append(cs.surface)
@@ -438,8 +497,9 @@ class LunaDecider:
             heading = ""
             code_before = []
             lang = self.config.lang
-            if not self._seen_sentences or self._seen_sentences[-1].id != sentence.id:
-                self._seen_sentences.append(sentence)
+            with self._lock:
+                if not self._seen_sentences or self._seen_sentences[-1].id != sentence.id:
+                    self._seen_sentences.append(sentence)
 
         earlier_prefix = _format_prefix(earlier_sentences, MAX_PREFIX_CHARS)
         reader_ctx = {
@@ -459,6 +519,7 @@ class LunaDecider:
             "reader": reader_ctx,
             "section_heading": heading,
             "taught_so_far": taught[-40:],
+            "recent_stumbles": stumbles[-8:],
             "earlier_prefix": earlier_prefix,
             "code_before": code_before,
             "current_sentence": sentence.text,
@@ -506,6 +567,7 @@ class LunaDecider:
             "reader": reader_ctx,
             "section_heading": heading,
             "taught_so_far": taught[-40:],
+            "recent_stumbles": stumbles[-8:],
             "already_flagged_terms": sorted(self._reported_lod003[persona.id]),
             "earlier_prefix": earlier_prefix,
             "code_before": code_before,
@@ -513,31 +575,39 @@ class LunaDecider:
             "enabled_rules": s2_rules,
             "screen_probabilities": s1_probs,
         }
-        data = self._call_stage2(s2_payload, list(s2_rules.keys()), lang)
+        data = self._call_stage2(s2_payload, list(s2_rules.keys()), lang, list(misconceptions))
+        if data is None:
+            return Decision()
 
-        # Host-bound state updates (always anchored to current sentence, never model-supplied IDs)
-        for term in data.get("taught_terms", []):
-            t = term.strip()
-            if t and t.casefold() in sentence.text.casefold() and t not in taught:
-                taught.append(t)
         for mid in data.get("addressed_misconceptions", []):
-            misconceptions.pop(mid, None)
+            if mid in misconceptions:
+                misconceptions.pop(mid, None)
 
         rule = data.get("rule", "none")
         quote = (data.get("quote") or "").strip()
         reason = (data.get("reason") or "").strip()
         edit = (data.get("edit") or "").strip()
+
+        def _learn_terms() -> None:
+            for term in data.get("taught_terms", []):
+                t = term.strip()
+                if t and t.casefold() in sentence.text.casefold() and t not in taught:
+                    taught.append(t)
+
         if rule == "none" or rule not in s2_rules or not quote or not reason:
+            _learn_terms()
             return Decision()
 
         # Guard 1: Verbatim anchor in current sentence or immediately preceding code block
         in_text = quote in sentence.text
         in_code = any(quote in block for block in code_before)
         if not (in_text or in_code):
+            _learn_terms()
             return Decision()
 
         # Guard 2: Explicit overlay >= 2 cannot trigger LOD003
         if rule == "LOD003" and _quote_is_explicit_known(quote, known_keys):
+            _learn_terms()
             return Decision()
 
         # Guard 3: Deduplicate repeated LOD003 terms within the same section
@@ -545,6 +615,8 @@ class LunaDecider:
         if rule == "LOD003" and qk and qk in self._reported_lod003[persona.id]:
             return Decision()
 
+        # Failure-aware state (#310): a broken step does not teach its terms; record stumble.
+        stumbles.append({"sentence": sentence.id, "rule": rule, "quote": quote})
         signal = Signal(rule_id=rule, quote=quote, detail=reason, note=edit)
         return Decision(signals=[signal], candidates=[signal])
 
@@ -561,16 +633,17 @@ class LunaDecider:
         lookahead = config.windows.late_resolution_sentences
         code_after_by_sid = _code_after_map(steps, code_blocks, text)
         sentences = [step.sentence for step in steps]
-        section_reported: dict[tuple[str, int], set[str]] = {}
 
+        # Build all Stage 3 verification jobs in deterministic reading order.
+        jobs: list[tuple[Any, Any, Signal, dict[str, Any], list[str], bool, list[str]]] = []
         for idx, step in enumerate(steps):
             sent = step.sentence
             earlier_ctx = _format_prefix(sentences[:idx], STAGE3_PREFIX_CHARS)
-            next_ctx = [
-                f"{s.id}: {s.text}"
-                for s in sentences[idx + 1 : idx + 1 + lookahead]
-                if s.section == sent.section
+            next_sents = [
+                s for s in sentences[idx + 1 : idx + 1 + lookahead] if s.section == sent.section
             ]
+            next_ctx = [f"{s.id}: {s.text}" for s in next_sents]
+            next_ids = [s.id for s in next_sents]
             code_after = code_after_by_sid.get(sent.id, [])
             has_lookahead = bool(next_ctx or code_after)
 
@@ -580,8 +653,6 @@ class LunaDecider:
                     continue
                 persona = personas_by_id[reader.persona_id]
                 known, familiar, unknown, _, _ = _overlay_partitions(persona, self.vocabulary)
-                surviving: list[Signal] = []
-
                 for signal in decision.candidates:
                     s3_input = {
                         "language": config.lang,
@@ -617,46 +688,72 @@ class LunaDecider:
                         "questions": s3_questions,
                     }
                     names = [q["name"] for q in s3_questions]
-                    probs = self.goal.answers(
-                        s3_body, names, f"stage3 gate for {sent.id}, {persona.id}"
-                    )
+                    jobs.append((step, reader, signal, s3_body, names, has_lookahead, next_ids))
 
-                    p_block = probs.get("genuine_blocker")
-                    p_cov = probs.get("not_already_covered")
-                    p_res = probs.get("not_resolved_immediately", 1.0) if has_lookahead else 1.0
+        if not jobs:
+            return
 
-                    passed = (
-                        p_block is not None
-                        and p_block >= self.gate_blocker
-                        and p_cov is not None
-                        and p_cov >= self.gate_covered
-                        and (
-                            not has_lookahead or (p_res is not None and p_res >= self.gate_resolved)
-                        )
-                    )
-                    if not passed:
-                        if has_lookahead and p_res is not None and p_res < self.gate_resolved:
-                            next_ids = [
-                                s.id
-                                for s in sentences[idx + 1 : idx + 1 + lookahead]
-                                if s.section == sent.section
-                            ]
-                            decision.withdrawn[signal.rule_id] = next_ids or ["cataphora"]
-                        elif p_block is None or p_cov is None or (has_lookahead and p_res is None):
-                            decision.withdrawn[signal.rule_id] = ["refusal"]
-                        else:
-                            decision.withdrawn[signal.rule_id] = ["gate"]
-                        continue
+        # Execute independent Stage 3 Decisions calls concurrently.
+        def _eval(job):
+            step, reader, _sig, s3_body, names, _hl, _nids = job
+            return self.goal.answers(
+                s3_body, names, f"stage3 gate for {step.sentence.id}, {reader.persona_id}"
+            )
 
-                    if signal.rule_id == "LOD003":
-                        seen = section_reported.setdefault((persona.id, sent.section), set())
-                        qk = match_key(signal.quote)
-                        if qk and qk in seen:
-                            decision.withdrawn[signal.rule_id] = ["duplicate"]
-                            continue
-                        if qk:
-                            seen.add(qk)
-                    surviving.append(signal)
+        if len(jobs) == 1:
+            results = [_eval(jobs[0])]
+        else:
+            with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(jobs))) as pool:
+                results = list(pool.map(_eval, jobs))
 
-                decision.signals = surviving[:1]
-                decision.also = [s.rule_id for s in surviving[1:]]
+        # Apply Stage 3 decisions in strict reading order for deterministic deduplication.
+        section_reported: dict[tuple[str, int], set[str]] = {}
+        surviving_by_reader: dict[tuple[str, str], list[Signal]] = {}
+        touched: list[tuple[str, Any]] = []
+        seen_touched: set[tuple[str, str]] = set()
+
+        for (step, reader, signal, _b, _n, has_lookahead, next_ids), probs in zip(
+            jobs, results, strict=True
+        ):
+            sent = step.sentence
+            decision = reader.decision
+            key = (sent.id, reader.persona_id)
+            if key not in seen_touched:
+                seen_touched.add(key)
+                touched.append((sent.id, reader))
+            surviving = surviving_by_reader.setdefault(key, [])
+
+            p_block = probs.get("genuine_blocker")
+            p_cov = probs.get("not_already_covered")
+            p_res = probs.get("not_resolved_immediately", 1.0) if has_lookahead else 1.0
+
+            passed = (
+                p_block is not None
+                and p_block >= self.gate_blocker
+                and p_cov is not None
+                and p_cov >= self.gate_covered
+                and (not has_lookahead or (p_res is not None and p_res >= self.gate_resolved))
+            )
+            if not passed:
+                if has_lookahead and p_res is not None and p_res < self.gate_resolved:
+                    decision.withdrawn[signal.rule_id] = next_ids or ["cataphora"]
+                elif p_block is None or p_cov is None or (has_lookahead and p_res is None):
+                    decision.withdrawn[signal.rule_id] = ["refusal"]
+                else:
+                    decision.withdrawn[signal.rule_id] = ["gate"]
+                continue
+
+            if signal.rule_id == "LOD003":
+                seen = section_reported.setdefault((reader.persona_id, sent.section), set())
+                qk = match_key(signal.quote)
+                if qk and qk in seen:
+                    decision.withdrawn[signal.rule_id] = ["duplicate"]
+                    continue
+                if qk:
+                    seen.add(qk)
+            surviving.append(signal)
+
+        for sid, reader in touched:
+            surviving = surviving_by_reader[(sid, reader.persona_id)]
+            reader.decision.signals = surviving[:1]
+            reader.decision.also = [s.rule_id for s in surviving[1:]]
