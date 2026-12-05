@@ -311,7 +311,7 @@ def _question_key(text):
     return ("cause", match_key(body))
 
 
-def _grounded_answer(question, extraction, opener_refs, source):
+def _grounded_answer(question, extraction):
     refs = [ref for ref in (*extraction.used, *extraction.introduced) if ref.named and ref.span]
     question_order = []
     for ref in sorted(refs, key=lambda r: r.span):
@@ -323,34 +323,8 @@ def _grounded_answer(question, extraction, opener_refs, source):
         return False
     # The claimed answer must have support beyond a bare closure id. Require
     # a source-bound topic or a quoted observation and conclusion.
-    if question_order or any(
+    return bool(question_order) or any(
         p.target and p.given and p.target != p.given for p in extraction.prerequisites
-    ):
-        return True
-    # A legacy response can identify a referent without repeating its name
-    # (for example when an answer uses a pronoun). Both references need
-    # source spans; a candidate closure ID is not evidence on its own.
-    positions = {ref.concept: ref.span[0] for ref in opener_refs if ref.span}
-    matches = [
-        positions[ref.concept]
-        for ref in sorted(
-            (*extraction.used, *extraction.introduced), key=lambda r: r.span or (0, 0)
-        )
-        if ref.span and ref.concept in positions
-    ]
-    if not extraction.claims or not matches or matches != sorted(matches):
-        return False
-    # An assertion about the same object can concern a different property.
-    # Look for corroboration in the source independent of that coreference.
-    subject = {ref.concept for ref in (*extraction.introduced, *extraction.used) if ref.span}
-    subject_words = {
-        word
-        for ref in (*opener_refs, *extraction.used, *extraction.introduced)
-        if ref.span and ref.concept in positions and ref.concept in subject
-        for word in match_key(ref.surface).split()
-    }
-    return bool(
-        (set(match_key(question.text).split()) & set(match_key(source).split())) - subject_words
     )
 
 
@@ -389,7 +363,6 @@ def run(
     heading_lines = {s.id: index.position(s.span[0])[0] for s in sections if s.span}
     titles = {s.id: s.title for s in sections}
     text_state = _TextState()
-    opener_refs = {}
     legacy_questions = {}
     equivalents = {}
     reader_type = ProfileReader if profile_priors is not None else ReaderState
@@ -470,7 +443,6 @@ def run(
             legacy_questions.pop(qid, None)
         links = []
         for question in extraction.questions_opened:
-            opener_refs[question.id] = (*extraction.used, *extraction.introduced)
             legacy_questions[question.id] = OpenQuestion(
                 id=question.id, text=question.text, opened_at=sentence.id
             )
@@ -497,9 +469,7 @@ def run(
         closed = []
         for qid in extraction.questions_closed:
             question = text_state.questions.get(qid)
-            if not question or not _grounded_answer(
-                question, extraction, opener_refs.get(qid, ()), sentence.text
-            ):
+            if not question or not _grounded_answer(question, extraction):
                 continue
             closed.append(qid)
             for other in sorted(equivalents.get(qid, ())):
