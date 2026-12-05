@@ -127,7 +127,25 @@ def _sentence_findings(steps, config, decider):
         previous = current
 
 
-def _redundancy(section, config):
+def _given_source_ranges(steps):
+    """First and last earlier source of each grounded prerequisite quote."""
+    sources = []
+    ranges = set()
+    for step in steps:
+        current = step.sentence.text.casefold()
+        for premise in step.extraction.prerequisites:
+            given = (premise.given or "").strip().casefold()
+            target = (premise.target or "").strip().casefold()
+            if not given or not target or given == target or target not in current:
+                continue
+            matches = [start for start, text in sources if given in text]
+            if matches:
+                ranges.add((matches[0], matches[-1]))
+        sources.append((step.sentence.span[0], current))
+    return ranges
+
+
+def _redundancy(section, config, source_ranges):
     if not config.rule("RED001").enabled:
         return
     for index, persona in enumerate(config.require_personas().personas):
@@ -150,12 +168,11 @@ def _redundancy(section, config):
             if any(s.extraction.questions_opened or s.extraction.questions_closed for s in run):
                 continue
             first, last = run[0], run[-1]
+            # Folding is unsafe if all prior occurrences of an input to a later
+            # inference would be hidden, even when the inference is in this run.
             if any(
-                p.given and p.given.casefold() in s.sentence.text.casefold()
-                for later in section
-                if later.sentence.span[0] >= last.sentence.span[1]
-                for p in later.extraction.prerequisites
-                for s in run
+                first.sentence.span[0] <= earliest and latest < last.sentence.span[1]
+                for earliest, latest in source_ranges
             ):
                 continue
             first.personas[index].decision.signals.append(
@@ -195,9 +212,14 @@ def finalize(steps, config, decider):
             )
 
     _sentence_findings(steps, config, decider)
+    source_ranges = set()
+    if config.rule("RED001").enabled and any(
+        persona.informativeness_floor > 0 for persona in config.require_personas().personas
+    ):
+        source_ranges = _given_source_ranges(steps)
     for _, group in groupby(steps, key=lambda s: s.sentence.section):
         section = list(group)
-        _redundancy(section, config)
+        _redundancy(section, config, source_ranges)
         for step in section:
             e = step.extraction
 

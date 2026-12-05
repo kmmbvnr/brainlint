@@ -257,3 +257,46 @@ def test_named_preview_does_not_absorb_another_owner_or_question(deferred):
         return
     assert all(q in finding.message for q in questions[1:])
     assert all(item["quote"] == source for item in finding.metrics["evidence"]["target"])
+
+
+@pytest.mark.parametrize(
+    "when,given,target,expected_window",
+    [
+        (3, "The pin moved.", "Close the cover.", False),
+        (5, "The pin moved.", "Close the cover.", False),
+        (0, "The pin moved.", "Close the cover.", True),
+        (3, "The cover moved.", "Close the cover.", True),
+        (3, "The pin moved.", "Close the tray.", True),
+        (3, "Close the cover.", "Close the cover.", True),
+    ],
+)
+def test_window_requires_an_ordered_quoted_dependency(when, given, target, expected_window):
+    rows = [
+        (text, {"role": "claim"})
+        for text in (
+            "Everything is ready.",
+            "The pin moved.",
+            "Everything is ready.",
+            "Everything is ready.",
+            "Everything is ready.",
+        )
+    ]
+    dependency = {
+        "concept": "known",
+        "proposition": "Movement indicates readiness.",
+        "given": given,
+        "target": target,
+        "stated_in_text": True,
+    }
+    consumer = ("Close the cover.", {"role": "instruction", "prerequisites": [dependency]})
+    rows.insert(when, consumer)
+    if when == 5:
+        # A new concept ends the low-load run before the consumer.
+        consumer[1]["introduced"] = [ref("new:cover", "cover")]
+    config = {
+        "personas": [
+            {"id": "target", "stereotype": "reader", "load_ceiling": 3, "informativeness_floor": 1}
+        ]
+    }
+    findings = evaluate(rows, overrides=config).diagnostics
+    assert any(d.metrics.get("variant") == "window" for d in findings) == expected_window
