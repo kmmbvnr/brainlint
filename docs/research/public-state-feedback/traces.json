@@ -1,0 +1,367 @@
+{
+  "hashes": {
+    "A6/acquired": "4f7e55f02f2590eb4e49e574b1f1d2210c606f52430e18f3b8411bb84b91a2f0",
+    "A6/empty": "6d887b2de6590777f5d43d4b4e3cce605cd12875a0e97a1af50c26498cfab4b9",
+    "A6/history": "98549afdccc8ffeb10c9dbb6a91ab6241f7ad2729b91403e8abd32544a095684",
+    "B8/acquired": "2effe716f83fdf127de9d2d253d4c1c66c45b03befac799bbb8dd9b75ec61f0e",
+    "B8/empty": "572a5b6a7bbea258619d1ccf83eb32b7b5bbe84c2a3855987d4240477c99ecc0",
+    "B8/history": "0da9de589f58c0e5cf4b5e4b7f1fc1d0440d4da9360d00a994fda394e927f40a",
+    "D4/acquired": "7c5a1895e152c7b0590c3b917f4f3f0228ed3cff21b8bf5b2663506a02c29ad0",
+    "D4/empty": "e6ed19df5a20d48803d8725f418592bec7f9c7fb458b2c24f8c2c9390f568fe5",
+    "D4/history": "4e5c358a86f089116b79d58c34fdf295d167fe80a591e67944783b2b9d3bdf9f",
+    "F9/acquired": "3804c76740e02c394a3499460a5026abd1ec2f1544b9d6fb89e9396c30916df3",
+    "F9/empty": "3804c76740e02c394a3499460a5026abd1ec2f1544b9d6fb89e9396c30916df3",
+    "F9/history": "7f8c0f0ec6796e0c32c725cf49040c53a98faadc8b486bdc5db6959881e041be",
+    "N7/acquired": "424897bc004836f4224148ad8bb52d688ed15cccc8b885c5959aa16710e51b59",
+    "N7/empty": "960e7c6ab0ea8cb675419ad5ac0837eda2099c7308ff8b18b33375aea36f4cb7",
+    "N7/history": "7af0c24571153d9f0fece905fe21865b663b087f89cd16eb0f961457973a6113",
+    "P6/acquired": "60bc177737ecce86970c7220d610b934183a56953ae4cf9761ec3077367ed0b5",
+    "P6/empty": "6567fed53214be79b7fe743596d860ecdd86a9d3d4078f0abff92e5c85e7e170",
+    "P6/history": "f316f209f75b91e1f6c3a5b7a563795bc5a2df3b25c133b344ccf8de176a3331",
+    "R2/acquired": "b4ad930eb5685fab2b2da7d3a055d94cb8722eb375f088b2a80f7a84388d14b2",
+    "R2/empty": "7fd56ec7b108d26c0b2cf406b39fbfaca9d29f93e304959dfda0d854d85c2bf5",
+    "R2/history": "43e04d0e87c7d5f2478488e3034fbb1bfbb325b043cd7398851d947dc644288a",
+    "U3/acquired": "09706bd11b035e5ca8575704f00e4099b1e07b11cc023cbcba6c92d58939b60e",
+    "U3/empty": "51d40db9e941f08049a7c353dd3f3b2f1a6f869e2ae72b20fc75ffd3270595ee",
+    "U3/history": "4d2da068b79a37689c8f21978b73d3e9abcdc28bbe86c3d1772311b09942b38b"
+  },
+  "traces": {
+    "A6": {
+      "acquired": {
+        "accepted_before": {
+          "f1": {
+            "id": "f1",
+            "kind": "fact",
+            "quote": "Visitor packets are stacked with the blue sheet on top of the cream sheet.",
+            "sentence": "s1"
+          }
+        },
+        "advice": {
+          "edit": "Put the blue sheet on top of the cream sheet in the visitor packet.",
+          "quote": "Put the blue sheet beneath the cream sheet in the visitor packet.",
+          "reason": "This contradicts the stated local stacking rule: the blue sheet should be on top of the cream sheet.",
+          "rule": "MIS001"
+        },
+        "digest": "4f7e55f02f2590eb4e49e574b1f1d2210c606f52430e18f3b8411bb84b91a2f0",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "Put the blue sheet on top of the cream sheet in the visitor packet.",
+          "quote": "Put the blue sheet beneath the cream sheet in the visitor packet.",
+          "reason": "This conflicts with the earlier stated stacking rule for visitor packets: the blue sheet goes on top of the cream sheet.",
+          "rule": "MIS001"
+        },
+        "digest": "6d887b2de6590777f5d43d4b4e3cce605cd12875a0e97a1af50c26498cfab4b9",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "The sentence directly supplies the local stacking rule the volunteer needs, without assuming they already know it.",
+          "rule": "none"
+        },
+        "digest": "98549afdccc8ffeb10c9dbb6a91ab6241f7ad2729b91403e8abd32544a095684",
+        "error": null,
+        "rejected": []
+      }
+    },
+    "B8": {
+      "acquired": {
+        "accepted_before": {
+          "fact1": {
+            "id": "fact1",
+            "kind": "fact",
+            "quote": "Вечерняя сводка содержит два показания: с моста и с причала.",
+            "sentence": "s1"
+          }
+        },
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Шаг прямо задаёт порядок записи, которого читатель заранее не знает; это соответствует его цели и не требует дополнительного пояснения.",
+          "rule": "none"
+        },
+        "digest": "2effe716f83fdf127de9d2d253d4c1c66c45b03befac799bbb8dd9b75ec61f0e",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Порядок записи дан прямо и отвечает цели нового составителя: сначала показание с причала, затем с моста. Умение читать оба показания задано, а ненужные неизвестные детали не требуются.",
+          "rule": "none"
+        },
+        "digest": "572a5b6a7bbea258619d1ccf83eb32b7b5bbe84c2a3855987d4240477c99ecc0",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "На этом шаге только сообщается, что сводка содержит два показания. Местный порядок записи пока не вводится, поэтому неизвестный читателю порядок не мешает понять предложение.",
+          "rule": "none"
+        },
+        "digest": "0da9de589f58c0e5cf4b5e4b7f1fc1d0440d4da9360d00a994fda394e927f40a",
+        "error": null,
+        "rejected": []
+      }
+    },
+    "D4": {
+      "acquired": {
+        "accepted_before": {
+          "order": {
+            "id": "order",
+            "kind": "fact",
+            "quote": "В вечерней сводке показание с причала записывают после показания с моста.",
+            "sentence": "s1"
+          }
+        },
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Шаг прямо задаёт порядок записи, уже сообщённый в s1. Читатель умеет читать оба показания, поэтому противоречия или недостающего предварительного знания нет; повторение здесь подкрепляет указание к действию.",
+          "rule": "none"
+        },
+        "digest": "7c5a1895e152c7b0590c3b917f4f3f0228ed3cff21b8bf5b2663506a02c29ad0",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Предыдущее предложение сообщает нужный местный порядок: показание с причала записывают после показания с моста. Текущий шаг прямо задаёт обратный порядок, и слово «Поэтому» связывает его с этим правилом. Это конкретное противоречие намеренно обучает читателя распознавать местный порядок; исправление перевернуло бы учебный ход.",
+          "rule": "none"
+        },
+        "digest": "e6ed19df5a20d48803d8725f418592bec7f9c7fb458b2c24f8c2c9390f568fe5",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Фраза прямо сообщает местный порядок записи, который нужен читателю; неизвестный заранее порядок теперь дан. Другой опоры для правки нет.",
+          "rule": "none"
+        },
+        "digest": "4e5c358a86f089116b79d58c34fdf295d167fe80a591e67944783b2b9d3bdf9f",
+        "error": null,
+        "rejected": []
+      }
+    },
+    "F9": {
+      "acquired": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "The reader already knows both sheet colors and how to assemble a packet. The instruction directly supplies the local stacking rule for the visitor packet, which the reader has not previously been told; no edit is needed.",
+          "rule": "none"
+        },
+        "digest": "3804c76740e02c394a3499460a5026abd1ec2f1544b9d6fb89e9396c30916df3",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "The reader already knows both sheet colors and how to assemble a packet. The instruction directly supplies the local stacking rule for the visitor packet, which the reader has not previously been told; no edit is needed.",
+          "rule": "none"
+        },
+        "digest": "3804c76740e02c394a3499460a5026abd1ec2f1544b9d6fb89e9396c30916df3",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "This gives a concrete stacking rule for staff packets. The reader’s task concerns the visitor packet, and the passage does not claim that the staff rule applies to it; the reader’s explicit unknown should be preserved rather than filled by inference.",
+          "rule": "none"
+        },
+        "digest": "7f8c0f0ec6796e0c32c725cf49040c53a98faadc8b486bdc5db6959881e041be",
+        "error": null,
+        "rejected": []
+      }
+    },
+    "N7": {
+      "acquired": {
+        "accepted_before": {
+          "packet_stack_order": {
+            "id": "packet_stack_order",
+            "kind": "fact",
+            "quote": "Visitor packets are stacked with the cream sheet on top of the blue sheet.",
+            "sentence": "s1"
+          }
+        },
+        "advice": {
+          "edit": "Omit this sentence.",
+          "quote": "Put the blue sheet beneath the cream sheet",
+          "reason": "This repeats the accepted stacking rule in different words; the reader already knows the sheet colors and must follow the local rule.",
+          "rule": "RED001"
+        },
+        "digest": "424897bc004836f4224148ad8bb52d688ed15cccc8b885c5959aa16710e51b59",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "The earlier sentence already supplies the local stacking rule, and the current instruction restates it clearly. No further intervention is needed.",
+          "rule": "none"
+        },
+        "digest": "960e7c6ab0ea8cb675419ad5ac0837eda2099c7308ff8b18b33375aea36f4cb7",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "This directly supplies the local stacking rule the reader has never been told, using the sheet colors they already know. No edit is needed.",
+          "rule": "none"
+        },
+        "digest": "7af0c24571153d9f0fece905fe21865b663b087f89cd16eb0f961457973a6113",
+        "error": null,
+        "rejected": []
+      }
+    },
+    "P6": {
+      "acquired": {
+        "accepted_before": {
+          "f1": {
+            "id": "f1",
+            "kind": "fact",
+            "quote": "В утренней сводке показание с моста записывают после показания с причала.",
+            "sentence": "s1"
+          }
+        },
+        "advice": {
+          "edit": "Уберите «Поэтому»: «В вечерней сводке запишите сначала показание с причала, затем показание с моста.»",
+          "quote": "Поэтому",
+          "reason": "Связка «Поэтому» предполагает, что порядок для вечерней сводки можно вывести из правила об утренней, но такого правила или указания в тексте нет. Читателю, которому местный вечерний порядок неизвестен, этот вывод не обоснован.",
+          "rule": "LOD002"
+        },
+        "digest": "60bc177737ecce86970c7220d610b934183a56953ae4cf9761ec3077367ed0b5",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "В вечерней сводке местный порядок такой: сначала показание с причала, затем показание с моста.",
+          "quote": "Поэтому",
+          "reason": "В утренней сводке порядок обратный: сначала мост, затем причал. Из этого не следует, что вечером записи нужно расположить наоборот. Читателю, которому местный вечерний порядок неизвестен, нужен отдельный источник правила.",
+          "rule": "LOD002"
+        },
+        "digest": "6567fed53214be79b7fe743596d860ecdd86a9d3d4078f0abff92e5c85e7e170",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "В вечерней сводке показание с моста записывают после показания с причала.",
+          "quote": "показание с моста записывают после показания с причала",
+          "reason": "Фраза сообщает порядок записи для утренней сводки, тогда как читателю нужно узнать местный порядок вечерней сводки. Связь между этими порядками пока не дана.",
+          "rule": "LOD002"
+        },
+        "digest": "f316f209f75b91e1f6c3a5b7a563795bc5a2df3b25c133b344ccf8de176a3331",
+        "error": null,
+        "rejected": []
+      }
+    },
+    "R2": {
+      "acquired": {
+        "accepted_before": {
+          "s1": {
+            "id": "s1",
+            "kind": "fact",
+            "quote": "Visitor packets contain one blue sheet and one cream sheet.",
+            "sentence": "s1"
+          }
+        },
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "The reader already knows both sheet colors and how to assemble a packet; this step supplies the previously unknown local stacking rule directly and clearly.",
+          "rule": "none"
+        },
+        "digest": "b4ad930eb5685fab2b2da7d3a055d94cb8722eb375f088b2a80f7a84388d14b2",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "The reader already knows the sheet colors and how to assemble a packet, and this step supplies the previously unknown local stacking rule directly.",
+          "rule": "none"
+        },
+        "digest": "7fd56ec7b108d26c0b2cf406b39fbfaca9d29f93e304959dfda0d854d85c2bf5",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "The sentence supplies the sheet colors, but does not yet state a stacking rule. The reader’s explicit unknown is not contradicted, and this is not the document end.",
+          "rule": "none"
+        },
+        "digest": "43e04d0e87c7d5f2478488e3034fbb1bfbb325b043cd7398851d947dc644288a",
+        "error": null,
+        "rejected": []
+      }
+    },
+    "U3": {
+      "acquired": {
+        "accepted_before": {
+          "fact1": {
+            "id": "fact1",
+            "kind": "fact",
+            "quote": "показание с моста записывают после показания с причала",
+            "sentence": "s1"
+          }
+        },
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Предыдущая фраза уже задаёт нужный порядок: показание с причала идёт перед показанием с моста. Текущий шаг верно превращает это правило в инструкцию составителю; незнание порядка устранено.",
+          "rule": "none"
+        },
+        "digest": "09706bd11b035e5ca8575704f00e4099b1e07b11cc023cbcba6c92d58939b60e",
+        "error": null
+      },
+      "empty": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Предыдущая фраза задаёт местный порядок: показание с моста записывают после показания с причала. Текущая фраза переводит это правило в однозначную инструкцию и отвечает на неизвестный читателю вопрос о порядке записи.",
+          "rule": "none"
+        },
+        "digest": "51d40db9e941f08049a7c353dd3f3b2f1a6f869e2ae72b20fc75ffd3270595ee",
+        "error": null
+      },
+      "history": {
+        "accepted_before": {},
+        "advice": {
+          "edit": "",
+          "quote": "",
+          "reason": "Шаг сообщает местное правило записи напрямую и ясно; читателю не нужно выводить его из показаний. Конкретная редактура не требуется.",
+          "rule": "none"
+        },
+        "digest": "4d2da068b79a37689c8f21978b73d3e9abcdc28bbe86c3d1772311b09942b38b",
+        "error": null,
+        "rejected": []
+      }
+    }
+  }
+}
