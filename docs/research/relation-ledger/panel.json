@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "cases": [
+    {
+      "id": "reg-289-ferry-en-confirmed",
+      "split": "known_regression",
+      "family": "289_ferry_value_unit",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "first-time passenger", "goal_kind": "general", "overlay": {"ferry": 1, "crossing": 1}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "The ferry leaves at 10:00, so it arrives before noon.",
+          "extraction": {"role": "claim", "used": [{"concept": "ferry", "surface": "ferry"}], "prerequisites": [{"concept": "crossing", "target": "it arrives before noon", "given": "The ferry leaves at 10:00", "proposition": "The crossing takes one hour.", "stated_in_text": false}]},
+          "requires": [{"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "1_hour", "should_block": true}]
+        },
+        {"id": "s2", "text": "Passengers board fifteen minutes early.", "extraction": {"role": "claim"}},
+        {
+          "id": "s3",
+          "text": "The crossing takes one hour.",
+          "extraction": {"role": "mechanism", "claims": ["The crossing takes one hour."], "repairs": [{"earlier": "s1", "premise": "The crossing takes one hour.", "evidence": "The crossing takes one hour."}]},
+          "repair_candidates": [{"target_premise": {"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "1_hour"}, "supplied_relation": {"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "1_hour"}, "relocation_safe": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "move_repair", "link_verified": true, "relocation_authorized": true}
+    },
+    {
+      "id": "reg-289-ferry-en-wrong-value",
+      "split": "known_regression",
+      "family": "289_ferry_value_unit",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "first-time passenger", "goal_kind": "general", "overlay": {"ferry": 1, "crossing": 1}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "The ferry leaves at 10:00, so it arrives before noon.",
+          "extraction": {"role": "claim", "used": [{"concept": "ferry", "surface": "ferry"}], "prerequisites": [{"concept": "crossing", "target": "it arrives before noon", "given": "The ferry leaves at 10:00", "proposition": "The crossing takes one hour.", "stated_in_text": false}]},
+          "requires": [{"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "1_hour", "should_block": true}]
+        },
+        {"id": "s2", "text": "Passengers board fifteen minutes early.", "extraction": {"role": "claim"}},
+        {
+          "id": "s3",
+          "text": "The crossing takes six hours.",
+          "extraction": {"role": "mechanism", "claims": ["The crossing takes six hours."], "repairs": [{"earlier": "s1", "premise": "The crossing takes one hour.", "evidence": "The crossing takes six hours."}]},
+          "repair_candidates": [{"target_premise": {"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "1_hour"}, "supplied_relation": {"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "6_hours"}, "relocation_safe": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "counterexample", "link_verified": false, "relocation_authorized": false}
+    },
+    {
+      "id": "reg-289-ferry-ru-wrong-value",
+      "split": "known_regression",
+      "family": "289_ferry_value_unit",
+      "lang": "ru",
+      "reader": {"id": "novice", "stereotype": "пассажир", "goal_kind": "general", "overlay": {"ferry": 1, "crossing": 1}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Паром выходит в 10:00, значит он прибудет до полудня.",
+          "extraction": {"role": "claim", "used": [{"concept": "ferry", "surface": "Паром"}], "prerequisites": [{"concept": "crossing", "target": "он прибудет до полудня", "given": "Паром выходит в 10:00", "proposition": "Переправа занимает один час.", "stated_in_text": false}]},
+          "requires": [{"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "1_hour", "should_block": true}]
+        },
+        {"id": "s2", "text": "Посадка начинается за пятнадцать минут.", "extraction": {"role": "claim"}},
+        {
+          "id": "s3",
+          "text": "Переправа занимает шесть часов.",
+          "extraction": {"role": "mechanism", "claims": ["Переправа занимает шесть часов."], "repairs": [{"earlier": "s1", "premise": "Переправа занимает один час.", "evidence": "Переправа занимает шесть часов."}]},
+          "repair_candidates": [{"target_premise": {"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "1_hour"}, "supplied_relation": {"predicate": "duration", "participants": ["ferry_crossing"], "value_unit": "6_hours"}, "relocation_safe": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "counterexample", "link_verified": false, "relocation_authorized": false}
+    },
+    {
+      "id": "reg-296-ordered-procedure-en",
+      "split": "known_regression",
+      "family": "296_relocation_safety",
+      "lang": "en",
+      "reader": {"id": "target", "stereotype": "developer", "goal_kind": "general", "overlay": {"queue": 1, "worker": 1}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "So a long call stalls the queue.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "worker", "target": "stalls the queue", "given": "a long call", "proposition": "One worker thread serves every queued task.", "stated_in_text": false}]},
+          "requires": [{"predicate": "serves", "participants": ["worker_thread", "queued_tasks"], "direction": "forward", "should_block": true}]
+        },
+        {"id": "s2", "text": "Step 1 starts the scheduler.", "extraction": {"role": "instruction"}},
+        {
+          "id": "s3",
+          "text": "Step 2 binds one worker thread to every queued task.",
+          "extraction": {"role": "instruction", "claims": ["One worker thread serves every queued task."], "repairs": [{"earlier": "s1", "premise": "One worker thread serves every queued task.", "evidence": "Step 2 binds one worker thread to every queued task."}]},
+          "repair_candidates": [{"target_premise": {"predicate": "serves", "participants": ["worker_thread", "queued_tasks"], "direction": "forward"}, "supplied_relation": {"predicate": "serves", "participants": ["worker_thread", "queued_tasks"], "direction": "forward"}, "relocation_safe": false}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "cite_repair_no_move", "link_verified": true, "relocation_authorized": false}
+    },
+    {
+      "id": "reg-278-command-practical-vs-why-en",
+      "split": "known_regression",
+      "family": "278_question_ownership",
+      "lang": "en",
+      "reader": {"id": "why_reader", "stereotype": "reviewer wanting causal explanation", "goal_kind": "why", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "How do you flush the cache?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s1.q1", "text": "How do you flush the cache?"}]},
+          "questions_opened": [{"id": "s1.q1", "question_kind": "how", "requested_operation": "flush", "requested_arg_order": ["cache"]}]
+        },
+        {
+          "id": "s2",
+          "text": "Why does flushing invalidate active leases?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s2.q1", "text": "Why does flushing invalidate active leases?"}]},
+          "questions_opened": [{"id": "s2.q1", "question_kind": "why", "requested_operation": "explain_invalidation", "requested_arg_order": ["flush", "leases"]}]
+        },
+        {
+          "id": "s3",
+          "text": "Run `cachectl flush main` to clear entries.",
+          "extraction": {"role": "instruction", "answers": [{"question_id": "s1.q1", "evidence": "cachectl flush main"}]},
+          "question_answers": [{"question_id": "s1.q1", "answer_kind": "how", "operation": "flush", "arg_order": ["cache"]}]
+        },
+        {"id": "s4", "text": "Inspect the log file.", "extraction": {"role": "instruction"}},
+        {"id": "s5", "text": "Restart the monitor.", "extraction": {"role": "instruction"}}
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "answer_question", "reader_open": ["s2.q1"], "author_open": ["s2.q1"]}
+    },
+    {
+      "id": "reg-278-command-practical-known-prior-ru",
+      "split": "known_regression",
+      "family": "278_question_ownership",
+      "lang": "ru",
+      "reader": {
+        "id": "ops_expert",
+        "stereotype": "инженер, знающий команду очистки",
+        "goal_kind": "how",
+        "overlay": {"flush": 2},
+        "prior_relations": [{"predicate": "command_for", "participants": ["cachectl_flush", "cache"], "source": "reader_prior"}]
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Какой командой очистить кэш?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s1.q1", "text": "Какой командой очистить кэш?"}]},
+          "questions_opened": [{"id": "s1.q1", "question_kind": "how", "requested_operation": "flush", "requested_arg_order": ["cache"], "satisfied_by_prior": {"predicate": "command_for", "participants": ["cachectl_flush", "cache"]}}]
+        },
+        {"id": "s2", "text": "Зачем очистка сбрасывает активные аренды?", "extraction": {"role": "open_question", "questions_opened": [{"id": "s2.q1", "text": "Зачем очистка сбрасывает активные аренды?"}]}, "questions_opened": [{"id": "s2.q1", "question_kind": "why"}]},
+        {"id": "s3", "text": "Проверьте журнал.", "extraction": {"role": "instruction"}},
+        {"id": "s4", "text": "Проверьте права доступа.", "extraction": {"role": "instruction"}},
+        {"id": "s5", "text": "Запишите время запуска.", "extraction": {"role": "instruction"}}
+      ],
+      "expected": {"first_anchor": null, "first_action": "quiet", "reader_open": [], "author_open": ["s1.q1", "s2.q1"]}
+    },
+    {
+      "id": "reg-329-j230-mapping-present-ru",
+      "split": "known_regression",
+      "family": "329_alias_argument_order",
+      "lang": "ru",
+      "reader": {"id": "operator", "stereotype": "оператор", "goal_kind": "how", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "В утилите copy аргументы идут в порядке: источник, затем приёмник; ячейка «Вход» обозначается как in_bin, а «Архив» — как arc_bin.",
+          "extraction": {"role": "definition"},
+          "mappings": [{"token": "in_bin", "meaning": "source_cell"}, {"token": "arc_bin", "meaning": "dest_cell"}]
+        },
+        {
+          "id": "s2",
+          "text": "Какой командой скопировать данные из «Входа» в «Архив»?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s2.q1", "text": "Какой командой скопировать данные из «Входа» в «Архив»?"}]},
+          "questions_opened": [{"id": "s2.q1", "question_kind": "how", "requested_operation": "copy", "requested_arg_order": ["source_cell", "dest_cell"]}]
+        },
+        {
+          "id": "s3",
+          "text": "Выполните `copy in_bin arc_bin`.",
+          "extraction": {"role": "instruction", "answers": [{"question_id": "s2.q1", "evidence": "copy in_bin arc_bin"}]},
+          "question_answers": [{"question_id": "s2.q1", "answer_kind": "how", "operation": "copy", "arg_order": ["source_cell", "dest_cell"], "expected_meanings": {"in_bin": "source_cell", "arc_bin": "dest_cell"}}]
+        }
+      ],
+      "expected": {"first_anchor": null, "first_action": "quiet", "must_cite_earlier": "s1"}
+    },
+    {
+      "id": "reg-329-j587-swapped-order-ru",
+      "split": "known_regression",
+      "family": "329_alias_argument_order",
+      "lang": "ru",
+      "reader": {"id": "operator", "stereotype": "оператор", "goal_kind": "how", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "В утилите copy аргументы идут в порядке: приёмник, затем источник; ячейка «Вход» обозначается как in_bin, а «Архив» — как arc_bin.",
+          "extraction": {"role": "definition"},
+          "mappings": [{"token": "in_bin", "meaning": "source_cell"}, {"token": "arc_bin", "meaning": "dest_cell"}]
+        },
+        {
+          "id": "s2",
+          "text": "Какой командой скопировать данные из «Входа» в «Архив»?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s2.q1", "text": "Какой командой скопировать данные из «Входа» в «Архив»?"}]},
+          "questions_opened": [{"id": "s2.q1", "question_kind": "how", "requested_operation": "copy", "requested_arg_order": ["dest_cell", "source_cell"]}]
+        },
+        {
+          "id": "s3",
+          "text": "Выполните `copy in_bin arc_bin`.",
+          "extraction": {"role": "instruction", "answers": [{"question_id": "s2.q1", "evidence": "copy in_bin arc_bin"}]},
+          "question_answers": [{"question_id": "s2.q1", "answer_kind": "how", "operation": "copy", "arg_order": ["source_cell", "dest_cell"], "expected_meanings": {"in_bin": "source_cell", "arc_bin": "dest_cell"}}]
+        }
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "answer_question", "reader_open": ["s2.q1"]}
+    },
+    {
+      "id": "held-dir-forward-en",
+      "split": "held_out",
+      "family": "direction_swap",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "technician", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Breaker A trips Breaker B on surge.",
+          "extraction": {"role": "mechanism", "claims": ["Breaker A trips Breaker B on surge."]},
+          "asserted_facts": [{"predicate": "trips", "participants": ["breaker_a", "breaker_b"], "direction": "forward", "condition": "on_surge"}]
+        },
+        {
+          "id": "s2",
+          "text": "So a surge on Breaker A opens Breaker B.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "breaker_a", "proposition": "Breaker A trips Breaker B on surge.", "stated_in_text": true}]},
+          "requires": [{"predicate": "trips", "participants": ["breaker_a", "breaker_b"], "direction": "forward", "condition": "on_surge", "should_block": false}]
+        }
+      ],
+      "expected": {"first_anchor": null, "first_action": "quiet", "must_cite_earlier": "s1"}
+    },
+    {
+      "id": "held-dir-reversed-en",
+      "split": "held_out",
+      "family": "direction_swap",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "technician", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Breaker B trips Breaker A on surge.",
+          "extraction": {"role": "mechanism", "claims": ["Breaker B trips Breaker A on surge."]},
+          "asserted_facts": [{"predicate": "trips", "participants": ["breaker_b", "breaker_a"], "direction": "forward", "condition": "on_surge"}]
+        },
+        {
+          "id": "s2",
+          "text": "So a surge on Breaker A opens Breaker B.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "breaker_a", "proposition": "Breaker A trips Breaker B on surge.", "stated_in_text": true}]},
+          "requires": [{"predicate": "trips", "participants": ["breaker_a", "breaker_b"], "direction": "forward", "condition": "on_surge", "should_block": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "add_premise"}
+    },
+    {
+      "id": "held-dir-reversed-ru",
+      "split": "held_out",
+      "family": "direction_swap",
+      "lang": "ru",
+      "reader": {"id": "novice", "stereotype": "инженер", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Реле B отключает реле A при скачке тока.",
+          "extraction": {"role": "mechanism", "claims": ["Реле B отключает реле A при скачке тока."]},
+          "asserted_facts": [{"predicate": "trips", "participants": ["relay_b", "relay_a"], "direction": "forward", "condition": "on_surge"}]
+        },
+        {
+          "id": "s2",
+          "text": "Значит скачок на реле A отключит реле B.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "relay_a", "proposition": "Реле A отключает реле B при скачке тока.", "stated_in_text": true}]},
+          "requires": [{"predicate": "trips", "participants": ["relay_a", "relay_b"], "direction": "forward", "condition": "on_surge", "should_block": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "add_premise"}
+    },
+    {
+      "id": "held-owner-condition-en",
+      "split": "held_out",
+      "family": "owner_condition_polarity",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "operator", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "In the north bay, valves stay sealed at rest.",
+          "extraction": {"role": "mechanism", "claims": ["North bay valves stay sealed at rest."]},
+          "asserted_facts": [{"predicate": "stays_sealed", "participants": ["north_bay_valves"], "condition": "at_rest", "polarity": true}]
+        },
+        {
+          "id": "s2",
+          "text": "Therefore the south bay valves stay sealed under load.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "valves", "proposition": "South bay valves stay sealed under load.", "stated_in_text": true}]},
+          "requires": [{"predicate": "stays_sealed", "participants": ["south_bay_valves"], "condition": "under_load", "polarity": true, "should_block": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "add_premise"}
+    },
+    {
+      "id": "held-negation-ru",
+      "split": "held_out",
+      "family": "owner_condition_polarity",
+      "lang": "ru",
+      "reader": {"id": "novice", "stereotype": "техник", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Заслонка не закрывается при низком давлении.",
+          "extraction": {"role": "mechanism", "claims": ["Заслонка не закрывается при низком давлении."]},
+          "asserted_facts": [{"predicate": "closes", "participants": ["damper"], "condition": "low_pressure", "polarity": false}]
+        },
+        {
+          "id": "s2",
+          "text": "Поэтому при низком давлении заслонка перекроет канал.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "damper", "proposition": "Заслонка закрывается при низком давлении.", "stated_in_text": true}]},
+          "requires": [{"predicate": "closes", "participants": ["damper"], "condition": "low_pressure", "polarity": true, "should_block": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "add_premise"}
+    },
+    {
+      "id": "held-partial-understanding-en",
+      "split": "held_out",
+      "family": "local_partial_understanding",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "technician", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "The drum holds 40 liters, so the overflow drain opens automatically.",
+          "extraction": {"role": "claim", "claims": ["The drum holds 40 liters."], "prerequisites": [{"concept": "drain", "target": "the overflow drain opens automatically", "given": "The drum holds 40 liters", "proposition": "A 40-liter fill triggers the overflow drain.", "stated_in_text": false}]},
+          "asserted_facts": [{"predicate": "capacity", "participants": ["drum"], "value_unit": "40_liters"}],
+          "requires": [{"predicate": "triggers", "participants": ["40_liters", "overflow_drain"], "should_block": true}]
+        },
+        {
+          "id": "s2",
+          "text": "Because the drum holds 40 liters, two 20-liter jugs fill it.",
+          "extraction": {"role": "claim"},
+          "requires": [{"predicate": "capacity", "participants": ["drum"], "value_unit": "40_liters", "should_block": false}]
+        },
+        {
+          "id": "s3",
+          "text": "While the overflow drain is open, the sump lamp lights up.",
+          "extraction": {"role": "claim"},
+          "requires": [{"predicate": "lights_up", "participants": ["overflow_drain", "sump_lamp"], "depends_on": {"predicate": "triggers", "participants": ["40_liters", "overflow_drain"]}, "should_block": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "add_premise", "must_cite_earlier": "s1", "zero_duplicates": true}
+    },
+    {
+      "id": "held-partial-understanding-ru",
+      "split": "held_out",
+      "family": "local_partial_understanding",
+      "lang": "ru",
+      "reader": {"id": "novice", "stereotype": "инженер", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Бак вмещает 40 литров, поэтому срабатывает аварийный слив.",
+          "extraction": {"role": "claim", "claims": ["Бак вмещает 40 литров."], "prerequisites": [{"concept": "drain", "target": "срабатывает аварийный слив", "given": "Бак вмещает 40 литров", "proposition": "Объём 40 литров открывает аварийный слив.", "stated_in_text": false}]},
+          "asserted_facts": [{"predicate": "capacity", "participants": ["tank"], "value_unit": "40_liters"}],
+          "requires": [{"predicate": "triggers", "participants": ["40_liters", "emergency_drain"], "should_block": true}]
+        },
+        {
+          "id": "s2",
+          "text": "Раз бак вмещает 40 литров, двух канистр по 20 литров достаточно.",
+          "extraction": {"role": "claim"},
+          "requires": [{"predicate": "capacity", "participants": ["tank"], "value_unit": "40_liters", "should_block": false}]
+        },
+        {
+          "id": "s3",
+          "text": "При открытом аварийном сливе загорается лампа поддона.",
+          "extraction": {"role": "claim"},
+          "requires": [{"predicate": "lights_up", "participants": ["emergency_drain", "sump_lamp"], "depends_on": {"predicate": "triggers", "participants": ["40_liters", "emergency_drain"]}, "should_block": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "add_premise", "must_cite_earlier": "s1", "zero_duplicates": true}
+    },
+    {
+      "id": "held-counterexample-en",
+      "split": "held_out",
+      "family": "counterexample",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "student", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "The coolant froze, so the sensor stopped reporting.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "sensor", "target": "the sensor stopped reporting", "given": "The coolant froze", "proposition": "Frozen coolant disables the sensor.", "stated_in_text": false}]},
+          "requires": [{"predicate": "disables", "participants": ["frozen_coolant", "sensor"], "polarity": true, "should_block": true}]
+        },
+        {
+          "id": "s2",
+          "text": "In winter tests, frozen coolant never disabled the sensor.",
+          "extraction": {"role": "mechanism", "claims": ["Frozen coolant never disabled the sensor."], "repairs": [{"earlier": "s1", "premise": "Frozen coolant disables the sensor.", "evidence": "frozen coolant never disabled the sensor"}]},
+          "repair_candidates": [{"target_premise": {"predicate": "disables", "participants": ["frozen_coolant", "sensor"], "polarity": true}, "supplied_relation": {"predicate": "disables", "participants": ["frozen_coolant", "sensor"], "polarity": false}, "relocation_safe": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "counterexample", "link_verified": false, "relocation_authorized": false}
+    },
+    {
+      "id": "held-counterexample-ru",
+      "split": "held_out",
+      "family": "counterexample",
+      "lang": "ru",
+      "reader": {"id": "novice", "stereotype": "студент", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Жидкость замёрзла, значит датчик перестал отвечать.",
+          "extraction": {"role": "claim", "prerequisites": [{"concept": "sensor", "target": "датчик перестал отвечать", "given": "Жидкость замёрзла", "proposition": "Замёрзшая жидкость отключает датчик.", "stated_in_text": false}]},
+          "requires": [{"predicate": "disables", "participants": ["frozen_fluid", "sensor"], "polarity": true, "should_block": true}]
+        },
+        {
+          "id": "s2",
+          "text": "В зимних испытаниях замёрзшая жидкость не отключала датчик.",
+          "extraction": {"role": "mechanism", "claims": ["Замёрзшая жидкость не отключала датчик."], "repairs": [{"earlier": "s1", "premise": "Замёрзшая жидкость отключает датчик.", "evidence": "замёрзшая жидкость не отключала датчик"}]},
+          "repair_candidates": [{"target_premise": {"predicate": "disables", "participants": ["frozen_fluid", "sensor"], "polarity": true}, "supplied_relation": {"predicate": "disables", "participants": ["frozen_fluid", "sensor"], "polarity": false}, "relocation_safe": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "counterexample", "link_verified": false, "relocation_authorized": false}
+    },
+    {
+      "id": "held-opaque-valid-en",
+      "split": "held_out",
+      "family": "opaque_identifier_mapping",
+      "lang": "en",
+      "reader": {"id": "operator", "stereotype": "new operator", "goal_kind": "how", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "In `syncctl`, code `kx-7` denotes the staging tray and `mr-4` denotes the vault.",
+          "extraction": {"role": "definition"},
+          "mappings": [{"token": "kx-7", "meaning": "staging_tray"}, {"token": "mr-4", "meaning": "vault"}]
+        },
+        {
+          "id": "s2",
+          "text": "Which command copies records from the staging tray to the vault?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s2.q1", "text": "Which command copies records from the staging tray to the vault?"}]},
+          "questions_opened": [{"id": "s2.q1", "question_kind": "how", "requested_operation": "copy", "requested_arg_order": ["staging_tray", "vault"]}]
+        },
+        {
+          "id": "s3",
+          "text": "Run `syncctl copy kx-7 mr-4`.",
+          "extraction": {"role": "instruction", "answers": [{"question_id": "s2.q1", "evidence": "syncctl copy kx-7 mr-4"}]},
+          "question_answers": [{"question_id": "s2.q1", "answer_kind": "how", "operation": "copy", "arg_order": ["staging_tray", "vault"], "expected_meanings": {"kx-7": "staging_tray", "mr-4": "vault"}}]
+        }
+      ],
+      "expected": {"first_anchor": null, "first_action": "quiet", "must_cite_earlier": "s1"}
+    },
+    {
+      "id": "held-opaque-missing-mapping-en",
+      "split": "held_out",
+      "family": "opaque_identifier_mapping",
+      "lang": "en",
+      "reader": {"id": "operator", "stereotype": "new operator", "goal_kind": "how", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "In `syncctl`, code `zz-9` denotes the log shelf.",
+          "extraction": {"role": "definition"},
+          "mappings": [{"token": "zz-9", "meaning": "log_shelf"}]
+        },
+        {
+          "id": "s2",
+          "text": "Which command copies records from the staging tray to the vault?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s2.q1", "text": "Which command copies records from the staging tray to the vault?"}]},
+          "questions_opened": [{"id": "s2.q1", "question_kind": "how", "requested_operation": "copy", "requested_arg_order": ["staging_tray", "vault"]}]
+        },
+        {
+          "id": "s3",
+          "text": "Run `syncctl copy kx-7 mr-4`.",
+          "extraction": {"role": "instruction", "answers": [{"question_id": "s2.q1", "evidence": "syncctl copy kx-7 mr-4"}]},
+          "question_answers": [{"question_id": "s2.q1", "answer_kind": "how", "operation": "copy", "arg_order": ["staging_tray", "vault"], "expected_meanings": {"kx-7": "staging_tray", "mr-4": "vault"}}]
+        }
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "answer_question", "reader_open": ["s2.q1"]}
+    },
+    {
+      "id": "held-opaque-wrong-operation-ru",
+      "split": "held_out",
+      "family": "opaque_identifier_mapping",
+      "lang": "ru",
+      "reader": {"id": "operator", "stereotype": "новый оператор", "goal_kind": "how", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "В `syncctl` код `бк-7` означает буфер, а `мр-4` — хранилище.",
+          "extraction": {"role": "definition"},
+          "mappings": [{"token": "бк-7", "meaning": "buffer"}, {"token": "мр-4", "meaning": "vault"}]
+        },
+        {
+          "id": "s2",
+          "text": "Какой командой скопировать записи из буфера в хранилище?",
+          "extraction": {"role": "open_question", "questions_opened": [{"id": "s2.q1", "text": "Какой командой скопировать записи из буфера в хранилище?"}]},
+          "questions_opened": [{"id": "s2.q1", "question_kind": "how", "requested_operation": "copy", "requested_arg_order": ["buffer", "vault"]}]
+        },
+        {
+          "id": "s3",
+          "text": "Выполните `syncctl move бк-7 мр-4`.",
+          "extraction": {"role": "instruction", "answers": [{"question_id": "s2.q1", "evidence": "syncctl move бк-7 мр-4"}]},
+          "question_answers": [{"question_id": "s2.q1", "answer_kind": "how", "operation": "move", "arg_order": ["buffer", "vault"], "expected_meanings": {"бк-7": "buffer", "мр-4": "vault"}}]
+        }
+      ],
+      "expected": {"first_anchor": "s2", "first_action": "answer_question", "reader_open": ["s2.q1"]}
+    },
+    {
+      "id": "held-opaque-late-mapping-en",
+      "split": "held_out",
+      "family": "opaque_identifier_mapping",
+      "lang": "en",
+      "reader": {"id": "operator", "stereotype": "new operator", "goal_kind": "general", "overlay": {}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Copy from staging to vault with `syncctl copy kx-7 mr-4`.",
+          "extraction": {"role": "instruction", "prerequisites": [{"concept": "staging_tray", "target": "syncctl copy kx-7 mr-4", "given": "Copy from staging to vault", "proposition": "kx-7 denotes staging and mr-4 denotes vault.", "stated_in_text": false}]},
+          "requires": [{"predicate": "maps_operands", "participants": ["kx-7", "mr-4"], "required_tokens": ["kx-7", "mr-4"], "expected_meanings": {"kx-7": "staging_tray", "mr-4": "vault"}, "should_block": true}]
+        },
+        {
+          "id": "s2",
+          "text": "Here `kx-7` denotes the staging tray and `mr-4` denotes the vault.",
+          "extraction": {"role": "definition", "repairs": [{"earlier": "s1", "premise": "kx-7 denotes staging and mr-4 denotes vault.", "evidence": "Here `kx-7` denotes the staging tray and `mr-4` denotes the vault."}]},
+          "mappings": [{"token": "kx-7", "meaning": "staging_tray"}, {"token": "mr-4", "meaning": "vault"}],
+          "repair_candidates": [{"target_premise": {"predicate": "maps_operands", "participants": ["kx-7", "mr-4"]}, "supplied_relation": {"predicate": "maps_operands", "participants": ["kx-7", "mr-4"]}, "relocation_safe": true}]
+        }
+      ],
+      "expected": {"first_anchor": "s1", "first_action": "move_repair", "link_verified": true, "relocation_authorized": true, "prefix_immutable": true}
+    },
+    {
+      "id": "held-red001-new-relation-known-words-en",
+      "split": "held_out",
+      "family": "red001_new_relation",
+      "lang": "en",
+      "reader": {"id": "expert", "stereotype": "senior engineer", "goal_kind": "general", "overlay": {"index": 3, "write": 3}, "informativeness_floor": 0.5},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Every extra index slows each write.",
+          "extraction": {"role": "claim", "used": [{"concept": "index", "surface": "index"}, {"concept": "write", "surface": "write"}], "claims": ["Every extra index slows each write."]},
+          "asserted_facts": [{"predicate": "slows", "participants": ["extra_index", "write"]}],
+          "all_words_known": true,
+          "is_paraphrase_of_accepted": false
+        }
+      ],
+      "expected": {"first_anchor": null, "first_action": "quiet", "red001_false_alarm": false}
+    },
+    {
+      "id": "held-red001-new-relation-known-words-ru",
+      "split": "held_out",
+      "family": "red001_new_relation",
+      "lang": "ru",
+      "reader": {"id": "expert", "stereotype": "ведущий инженер", "goal_kind": "general", "overlay": {"index": 3, "write": 3}, "informativeness_floor": 0.5},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Каждый лишний индекс замедляет запись.",
+          "extraction": {"role": "claim", "used": [{"concept": "index", "surface": "индекс"}, {"concept": "write", "surface": "запись"}], "claims": ["Каждый лишний индекс замедляет запись."]},
+          "asserted_facts": [{"predicate": "slows", "participants": ["extra_index", "write"]}],
+          "all_words_known": true,
+          "is_paraphrase_of_accepted": false
+        }
+      ],
+      "expected": {"first_anchor": null, "first_action": "quiet", "red001_false_alarm": false}
+    },
+    {
+      "id": "held-quiet-clear-en",
+      "split": "held_out",
+      "family": "quiet_clear_control",
+      "lang": "en",
+      "reader": {"id": "novice", "stereotype": "student", "goal_kind": "general", "overlay": {"valve": 1}},
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Power holds the spring valve shut.",
+          "extraction": {"role": "mechanism", "introduced": [{"concept": "valve", "surface": "spring valve"}], "claims": ["Power holds the spring valve shut."]},
+          "asserted_facts": [{"predicate": "holds_shut", "participants": ["power", "spring_valve"], "polarity": true}]
+        },
+        {
+          "id": "s2",
+          "text": "When power drops, the spring valve opens.",
+          "extraction": {"role": "claim", "used": [{"concept": "valve", "surface": "spring valve"}], "prerequisites": [{"concept": "valve", "proposition": "Power holds the spring valve shut.", "stated_in_text": true}]},
+          "requires": [{"predicate": "holds_shut", "participants": ["power", "spring_valve"], "polarity": true, "should_block": false}]
+        }
+      ],
+      "expected": {"first_anchor": null, "first_action": "quiet", "must_cite_earlier": "s1"}
+    }
+  ]
+}
