@@ -1,0 +1,1580 @@
+{
+  "recorded_with": {
+    "backend": "openai",
+    "lang": "en",
+    "date": "2026-12-04",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v3",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "Brainlint helps you find the sentence where a reader may lose the thread of a tutorial.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "Brainlint"
+          },
+          {
+            "concept": "new:tutorial",
+            "surface": "a tutorial"
+          },
+          {
+            "concept": "new:reader",
+            "surface": "a reader"
+          }
+        ],
+        "claims": [
+          "Brainlint helps you find the sentence where a reader may lose the thread of a tutorial."
+        ]
+      }
+    },
+    {
+      "text": "It reads English or Russian one sentence at a time and tracks what the text has explained so far.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:sentence_by_sentence_processing",
+            "surface": "one sentence at a time",
+            "named": false
+          },
+          {
+            "concept": "new:explained_content_tracking",
+            "surface": "tracks what the text has explained so far",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "new:english_language",
+            "surface": "English"
+          },
+          {
+            "concept": "new:russian_language",
+            "surface": "Russian"
+          },
+          {
+            "concept": "new:tutorial",
+            "surface": "the text",
+            "named": false
+          }
+        ],
+        "claims": [
+          "Brainlint reads English or Russian one sentence at a time.",
+          "Brainlint tracks what the text has explained so far."
+        ]
+      }
+    },
+    {
+      "text": "Consider a JavaScript tutorial that sets a timer with a delay of zero, then prints a message.",
+      "extraction": {
+        "role": "example",
+        "introduced": [
+          {
+            "concept": "new:javascript",
+            "surface": "JavaScript"
+          },
+          {
+            "concept": "new:timer",
+            "surface": "a timer"
+          },
+          {
+            "concept": "new:zero_delay",
+            "surface": "a delay of zero"
+          },
+          {
+            "concept": "new:message",
+            "surface": "a message"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:tutorial",
+            "surface": "a JavaScript tutorial"
+          }
+        ],
+        "claims": [
+          "A JavaScript tutorial sets a timer with a delay of zero and then prints a message."
+        ]
+      }
+    },
+    {
+      "text": "The next sentence says:",
+      "extraction": {
+        "role": "transition",
+        "used": [
+          {
+            "concept": "new:sentence_by_sentence_processing",
+            "surface": "The next sentence",
+            "named": false
+          }
+        ]
+      }
+    },
+    {
+      "text": "This prints \"now\" first.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:message",
+            "surface": "This",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:timer",
+            "target": "This prints \"now\" first.",
+            "given": "A JavaScript tutorial sets a timer with a delay of zero and then prints a message.",
+            "proposition": "The zero-delay timer's callback prints \"now\" after the current synchronous code, so the message printed by the next statement appears first.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "The next statement prints \"now\" first."
+        ]
+      }
+    },
+    {
+      "text": "A reader who expects the timer to run immediately can see the result and still wonder why it happened.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "A reader"
+          },
+          {
+            "concept": "new:timer",
+            "surface": "the timer"
+          },
+          {
+            "concept": "new:zero_delay",
+            "surface": "immediately"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:zero_delay",
+            "target": "A reader can see the result and still wonder why it happened.",
+            "given": "The timer has a delay of zero and prints a message.",
+            "proposition": "A timer with a delay of zero is expected to run immediately.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_opened": [
+          {
+            "id": "s6.q1",
+            "text": "Why does the result happen?"
+          }
+        ],
+        "claims": [
+          "A reader who expects the timer to run immediately can see the result and still wonder why it happened."
+        ]
+      }
+    },
+    {
+      "text": "From a checkout of this repository, use Python 3.12 or later and uv.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:repository_checkout",
+            "surface": "a checkout of this repository"
+          },
+          {
+            "concept": "new:python",
+            "surface": "Python"
+          },
+          {
+            "concept": "new:uv",
+            "surface": "uv"
+          }
+        ],
+        "claims": [
+          "To try the example, use a checkout of this repository, Python 3.12 or later, and uv."
+        ]
+      }
+    },
+    {
+      "text": "The first command installs the dependencies.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "command"
+          },
+          {
+            "concept": "new:dependencies",
+            "surface": "dependencies"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:command",
+            "target": "The first command installs the dependencies.",
+            "given": "To try the example, use a checkout of this repository, Python 3.12 or later, and uv.",
+            "proposition": "The first command is one of the commands in the instructions for trying the example.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "The first command installs the dependencies."
+        ]
+      }
+    },
+    {
+      "text": "The check itself runs offline using the example's recorded responses.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:check",
+            "surface": "The check"
+          },
+          {
+            "concept": "new:offline_execution",
+            "surface": "runs offline"
+          },
+          {
+            "concept": "new:recorded_responses",
+            "surface": "the example's recorded responses"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:offline_execution",
+            "target": "The check itself runs offline",
+            "given": "The check uses the example's recorded responses.",
+            "proposition": "The check can run without an internet connection because it uses recorded responses.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "The check runs offline using the example's recorded responses."
+        ]
+      }
+    },
+    {
+      "text": "One line of the output refers to the sentence above:",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:output",
+            "surface": "the output"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "the sentence above"
+          }
+        ],
+        "claims": [
+          "One line of the output refers to the sentence above."
+        ]
+      }
+    },
+    {
+      "text": "Open line 17, column 1.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:sentence",
+            "surface": "line 17, column 1",
+            "named": false
+          }
+        ],
+        "claims": [
+          "Open line 17, column 1."
+        ]
+      }
+    },
+    {
+      "text": "The next sentence already explains that the timer waits in the queue.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:sentence",
+            "surface": "sentence"
+          },
+          {
+            "concept": "new:timer",
+            "surface": "timer"
+          },
+          {
+            "concept": "new:queue",
+            "surface": "queue"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:timer",
+            "target": "",
+            "given": "",
+            "proposition": "The timer waits in the queue.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_closed": [
+          "s6.q1"
+        ],
+        "claims": [
+          "The next sentence explains that the timer waits in the queue."
+        ]
+      }
+    },
+    {
+      "text": "You could keep the original order, or bring the reason forward:",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:sentence",
+            "surface": "the reason"
+          },
+          {
+            "concept": "new:sentence_order",
+            "surface": "the original order"
+          }
+        ],
+        "claims": [
+          "You could keep the original order.",
+          "You could bring the reason forward."
+        ]
+      }
+    },
+    {
+      "text": "A delay of zero schedules the timer.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:zero_delay",
+            "surface": "A delay of zero"
+          },
+          {
+            "concept": "new:timer",
+            "surface": "the timer"
+          },
+          {
+            "concept": "new:scheduling",
+            "surface": "schedules"
+          }
+        ],
+        "claims": [
+          "A delay of zero schedules the timer."
+        ]
+      }
+    },
+    {
+      "text": "JavaScript finishes the current script before it runs the timer callback, so \"now\" prints first.",
+      "extraction": {
+        "role": "mechanism",
+        "used": [
+          {
+            "concept": "new:javascript",
+            "surface": "JavaScript"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "the current script"
+          },
+          {
+            "concept": "new:timer",
+            "surface": "the timer callback"
+          },
+          {
+            "concept": "new:output",
+            "surface": "\"now\" prints first"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:sentence_order",
+            "target": "",
+            "given": "",
+            "proposition": "The current script runs before the timer callback.",
+            "stated_in_text": true
+          }
+        ],
+        "claims": [
+          "JavaScript finishes the current script before it runs the timer callback.",
+          "\"now\" prints first."
+        ]
+      }
+    },
+    {
+      "text": "You may decide your readers already know this.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "your readers"
+          }
+        ],
+        "claims": [
+          "You may decide that your readers already know this."
+        ]
+      }
+    },
+    {
+      "text": "Each warning is a suggestion to check against your audience.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "your audience"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "Each warning"
+          }
+        ],
+        "claims": [
+          "Each warning is a suggestion to check against your audience."
+        ]
+      }
+    },
+    {
+      "text": "In particular, the word “expert” here names one configured profile.",
+      "extraction": {
+        "role": "definition",
+        "introduced": [
+          {
+            "concept": "new:configured_profile",
+            "surface": "one configured profile"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:word_expert",
+            "surface": "the word “expert”"
+          }
+        ],
+        "claims": [
+          "Here, the word “expert” names one configured profile."
+        ]
+      }
+    },
+    {
+      "text": "A warning for that profile tells you little about what an actual expert would find difficult.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:configured_profile",
+            "surface": "that profile",
+            "named": false
+          },
+          {
+            "concept": "new:word_expert",
+            "surface": "expert"
+          },
+          {
+            "concept": "new:reader",
+            "surface": "you"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:configured_profile",
+            "target": "A warning for that profile tells you little about what an actual expert would find difficult.",
+            "given": "“expert” names one configured profile.",
+            "proposition": "A warning associated with a configured profile does not necessarily reveal what an actual expert would find difficult.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "A warning for the configured profile tells you little about what an actual expert would find difficult."
+        ]
+      }
+    },
+    {
+      "text": "Save your draft as `article.md`.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "your",
+            "named": false
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "draft"
+          }
+        ],
+        "claims": [
+          "The reader should save their draft as `article.md`."
+        ]
+      }
+    },
+    {
+      "text": "Brainlint reads your OpenAI key from a shell environment variable named `OPENAI_API_KEY`.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:openai_api_key",
+            "surface": "your OpenAI key"
+          },
+          {
+            "concept": "new:shell_environment_variable",
+            "surface": "a shell environment variable"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "Brainlint"
+          }
+        ],
+        "claims": [
+          "Brainlint reads your OpenAI key from a shell environment variable named `OPENAI_API_KEY`."
+        ]
+      }
+    },
+    {
+      "text": "Once you have set it, run:",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:openai_api_key",
+            "surface": "it",
+            "named": false
+          },
+          {
+            "concept": "new:command",
+            "surface": "run"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:openai_api_key",
+            "target": "Once you have set it",
+            "given": "Brainlint reads your OpenAI key from a shell environment variable named `OPENAI_API_KEY`.",
+            "proposition": "The reader has set the OpenAI key in the shell environment variable.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "After setting the OpenAI key, run the following command."
+        ]
+      }
+    },
+    {
+      "text": "The default backend sends the article to OpenAI a sentence at a time and bills new requests to your API account.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:default_backend",
+            "surface": "The default backend"
+          },
+          {
+            "concept": "new:article_submission_to_openai",
+            "surface": "sends the article to OpenAI a sentence at a time"
+          },
+          {
+            "concept": "new:api_billing",
+            "surface": "bills new requests to your API account"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:sentence",
+            "surface": "sentence"
+          },
+          {
+            "concept": "new:openai_api_key",
+            "surface": "your API account"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:openai_api_key",
+            "target": "bills new requests to your API account",
+            "given": "Brainlint reads your OpenAI key from a shell environment variable named `OPENAI_API_KEY`.",
+            "proposition": "The API account is associated with the OpenAI key that Brainlint reads from the shell environment variable.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "The default backend sends the article to OpenAI one sentence at a time.",
+          "The default backend bills new requests to the user's API account."
+        ]
+      }
+    },
+    {
+      "text": "To load the key from a local file, use `uv run --env-file .env brainlint check article.md`.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:openai_api_key",
+            "surface": "the key",
+            "named": false
+          },
+          {
+            "concept": "new:command",
+            "surface": "use"
+          },
+          {
+            "concept": "new:uv",
+            "surface": "uv"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "article.md"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:openai_api_key",
+            "target": "To load the key from a local file, use the given command.",
+            "given": "Brainlint reads your OpenAI key from a shell environment variable named `OPENAI_API_KEY`.",
+            "proposition": "The key is stored in a local file that the command can load.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "To load the key from a local file, run `uv run --env-file .env brainlint check article.md`."
+        ]
+      }
+    },
+    {
+      "text": "Keep `.env` out of version control.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:repository_checkout",
+            "surface": "version control"
+          },
+          {
+            "concept": "new:shell_environment_variable",
+            "surface": ".env"
+          }
+        ],
+        "claims": [
+          "Keep `.env` out of version control."
+        ]
+      }
+    },
+    {
+      "text": "You can start without a config.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:configured_profile",
+            "surface": "config"
+          }
+        ],
+        "claims": [
+          "You can start without a config."
+        ]
+      }
+    },
+    {
+      "text": "Brainlint uses a general reader unless the current directory contains `brainlint.yaml`.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "Brainlint"
+          },
+          {
+            "concept": "new:configured_profile",
+            "surface": "a general reader"
+          }
+        ],
+        "claims": [
+          "Brainlint uses a general reader unless the current directory contains `brainlint.yaml`."
+        ]
+      }
+    },
+    {
+      "text": "To describe your audience, run `uv run brainlint init`.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "your audience"
+          },
+          {
+            "concept": "new:command",
+            "surface": "run"
+          },
+          {
+            "concept": "new:brainlint",
+            "surface": "brainlint"
+          }
+        ],
+        "claims": [
+          "To describe your audience, run `uv run brainlint init`."
+        ]
+      }
+    },
+    {
+      "text": "Enter the reader's goal and the concepts they already know.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "the reader"
+          },
+          {
+            "concept": "new:configured_profile",
+            "surface": "the concepts they already know",
+            "named": false
+          }
+        ],
+        "claims": [
+          "Enter the reader's goal and the concepts the reader already knows."
+        ]
+      }
+    },
+    {
+      "text": "For example, a JavaScript programmer may know what a callback is but still need an explanation of the task queue.",
+      "extraction": {
+        "role": "example",
+        "used": [
+          {
+            "concept": "new:javascript",
+            "surface": "JavaScript"
+          },
+          {
+            "concept": "new:reader",
+            "surface": "a JavaScript programmer"
+          },
+          {
+            "concept": "new:queue",
+            "surface": "the task queue"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "an explanation"
+          }
+        ],
+        "claims": [
+          "A JavaScript programmer may know what a callback is but still need an explanation of the task queue."
+        ]
+      }
+    },
+    {
+      "text": "You can compare several readers in one check.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "readers"
+          },
+          {
+            "concept": "new:check",
+            "surface": "one check"
+          }
+        ],
+        "claims": [
+          "You can compare several readers in one check."
+        ]
+      }
+    },
+    {
+      "text": "English example profile](examples/en/brainlint.yaml) · [Russian example profile",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:configured_profile",
+            "surface": "example profile"
+          },
+          {
+            "concept": "new:english_language",
+            "surface": "English"
+          },
+          {
+            "concept": "new:russian_language",
+            "surface": "Russian"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Use `--explain` to see the findings in reading order and the suggested edits for each audience.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "Use `--explain`"
+          },
+          {
+            "concept": "new:check",
+            "surface": "the findings",
+            "named": false
+          },
+          {
+            "concept": "new:sentence_order",
+            "surface": "reading order"
+          },
+          {
+            "concept": "new:configured_profile",
+            "surface": "each audience",
+            "named": false
+          }
+        ],
+        "claims": [
+          "Using `--explain` shows the findings in reading order and the suggested edits for each audience."
+        ]
+      }
+    },
+    {
+      "text": "Use `--reader-summary` to see what readers may take away and which questions remain open.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "Use `--reader-summary`"
+          },
+          {
+            "concept": "new:reader",
+            "surface": "readers"
+          }
+        ],
+        "questions_opened": [
+          {
+            "id": "s34.q1",
+            "text": "What may readers take away?"
+          },
+          {
+            "id": "s34.q2",
+            "text": "Which questions remain open?"
+          }
+        ],
+        "claims": [
+          "The `--reader-summary` option shows what readers may take away and which questions remain open."
+        ]
+      }
+    },
+    {
+      "text": "Add `--explain` for every recorded gap, repair and source quotation.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "`--explain`"
+          },
+          {
+            "concept": "new:recorded_responses",
+            "surface": "recorded"
+          }
+        ],
+        "claims": [
+          "Adding `--explain` displays every recorded gap, repair, and source quotation."
+        ]
+      }
+    },
+    {
+      "text": "Both views use the same extraction.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:extraction",
+            "surface": "extraction"
+          },
+          {
+            "concept": "new:reader_summary_view",
+            "surface": "Both views",
+            "named": false
+          },
+          {
+            "concept": "new:explain_view",
+            "surface": "Both views",
+            "named": false
+          }
+        ],
+        "claims": [
+          "The reader-summary view and the explain view use the same extraction."
+        ]
+      }
+    },
+    {
+      "text": "Use `--format json` for diagnostics with paths, lines and columns.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "`--format json`"
+          },
+          {
+            "concept": "new:diagnostics",
+            "surface": "diagnostics"
+          },
+          {
+            "concept": "new:paths",
+            "surface": "paths"
+          },
+          {
+            "concept": "new:lines",
+            "surface": "lines"
+          },
+          {
+            "concept": "new:columns",
+            "surface": "columns"
+          }
+        ],
+        "claims": [
+          "Use `--format json` to get diagnostics with paths, lines, and columns."
+        ]
+      }
+    },
+    {
+      "text": "The command exits with 0 for a clean run, 1 for findings and 2 for an error.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "The command"
+          },
+          {
+            "concept": "new:check",
+            "surface": "a clean run",
+            "named": false
+          },
+          {
+            "concept": "new:diagnostics",
+            "surface": "findings",
+            "named": false
+          }
+        ],
+        "claims": [
+          "The command exits with 0 for a clean run, 1 for findings, and 2 for an error."
+        ]
+      }
+    },
+    {
+      "text": "Brainlint can miss a missing premise or flag a passage that readers understand.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "Brainlint"
+          },
+          {
+            "concept": "new:reader",
+            "surface": "readers"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "a missing premise"
+          }
+        ],
+        "claims": [
+          "Brainlint can miss a missing premise.",
+          "Brainlint can flag a passage that readers understand."
+        ]
+      }
+    },
+    {
+      "text": "The evaluation shows examples of both.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:sentence",
+            "surface": "examples"
+          }
+        ],
+        "claims": [
+          "The evaluation shows examples of both cases: Brainlint can miss a missing premise and flag a passage that readers understand."
+        ]
+      }
+    },
+    {
+      "text": "Tutorial evaluation",
+      "extraction": {
+        "role": "transition",
+        "used": [
+          {
+            "concept": "new:tutorial",
+            "surface": "Tutorial"
+          },
+          {
+            "concept": "new:evaluation",
+            "surface": "evaluation"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Pass a Markdown, plain text or reStructuredText file, or a directory to search recursively.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "Pass"
+          },
+          {
+            "concept": "new:paths",
+            "surface": "a Markdown, plain text or reStructuredText file, or a directory"
+          }
+        ],
+        "claims": [
+          "Pass a Markdown, plain text, or reStructuredText file, or a directory, to search recursively."
+        ]
+      }
+    },
+    {
+      "text": "For piped input, use `-` and select its format with `--stdin-format md` or `--stdin-format rst`.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "use"
+          },
+          {
+            "concept": "new:paths",
+            "surface": "piped input"
+          }
+        ],
+        "claims": [
+          "For piped input, use `-` and select its format with `--stdin-format md` or `--stdin-format rst`."
+        ]
+      }
+    },
+    {
+      "text": "Brainlint checks one language per run.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "Brainlint"
+          },
+          {
+            "concept": "new:english_language",
+            "surface": "language"
+          }
+        ],
+        "claims": [
+          "Brainlint checks one language per run."
+        ]
+      }
+    },
+    {
+      "text": "Add `--lang ru` for Russian.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "Add `--lang ru`"
+          },
+          {
+            "concept": "new:russian_language",
+            "surface": "Russian"
+          }
+        ],
+        "claims": [
+          "Add the `--lang ru` option to select Russian."
+        ]
+      }
+    },
+    {
+      "text": "For a repeatable review, add `--record review.json` when checking an article.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "add `--record review.json`"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "an article"
+          }
+        ],
+        "claims": [
+          "To make a review repeatable, add `--record review.json` when checking an article."
+        ]
+      }
+    },
+    {
+      "text": "To review that version offline, run:",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:offline_execution",
+            "surface": "offline"
+          },
+          {
+            "concept": "new:command",
+            "surface": "run"
+          },
+          {
+            "concept": "new:recorded_responses",
+            "surface": "that version",
+            "named": false
+          }
+        ],
+        "questions_opened": [
+          {
+            "id": "s47.q1",
+            "text": "How do you review that version offline?"
+          }
+        ]
+      }
+    },
+    {
+      "text": "The recording must cover the sentences you check.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:recorded_responses",
+            "surface": "The recording"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "sentences"
+          },
+          {
+            "concept": "new:check",
+            "surface": "check"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:recorded_responses",
+            "target": "The recording must cover the sentences you check.",
+            "given": "The command uses `review.json` as a fixture to review the recorded version offline.",
+            "proposition": "The recording contains responses corresponding to the sentences being checked.",
+            "stated_in_text": false
+          }
+        ],
+        "questions_closed": [
+          "s47.q1"
+        ],
+        "claims": [
+          "The recording must cover the sentences being checked."
+        ]
+      }
+    },
+    {
+      "text": "After an edit, use the OpenAI backend to extract the new text.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:command",
+            "surface": "use"
+          },
+          {
+            "concept": "new:default_backend",
+            "surface": "the OpenAI backend"
+          },
+          {
+            "concept": "new:extraction",
+            "surface": "extract"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "the new text",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:extraction",
+            "target": "",
+            "given": "",
+            "proposition": "The OpenAI backend extracts the new text after an edit.",
+            "stated_in_text": true
+          }
+        ],
+        "claims": [
+          "After an edit, use the OpenAI backend to extract the new text."
+        ]
+      }
+    },
+    {
+      "text": "It caches responses by model, prompt version and reader context in `~/.cache/brainlint`.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:response_cache",
+            "surface": "It caches responses by model, prompt version and reader context in `~/.cache/brainlint`"
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:recorded_responses",
+            "surface": "responses"
+          },
+          {
+            "concept": "new:brainlint",
+            "surface": "It",
+            "named": false
+          },
+          {
+            "concept": "new:configured_profile",
+            "surface": "reader context"
+          }
+        ],
+        "claims": [
+          "Brainlint caches responses by model, prompt version, and reader context in `~/.cache/brainlint`."
+        ]
+      }
+    },
+    {
+      "text": "Set `BRAINLINT_CACHE` to choose another directory.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:shell_environment_variable",
+            "surface": "`BRAINLINT_CACHE`"
+          },
+          {
+            "concept": "new:response_cache",
+            "surface": "another directory",
+            "named": false
+          }
+        ],
+        "claims": [
+          "Set `BRAINLINT_CACHE` to choose another directory for the response cache."
+        ]
+      }
+    },
+    {
+      "text": "Use `BRAINLINT_OFFLINE=1` for a cache-only run.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:shell_environment_variable",
+            "surface": "`BRAINLINT_OFFLINE=1`"
+          },
+          {
+            "concept": "new:response_cache",
+            "surface": "cache",
+            "named": false
+          },
+          {
+            "concept": "new:offline_execution",
+            "surface": "cache-only run"
+          }
+        ],
+        "claims": [
+          "Set `BRAINLINT_OFFLINE=1` to run using only the cache."
+        ]
+      }
+    },
+    {
+      "text": "Recovery requires a complete recording of the article.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:recorded_responses",
+            "surface": "recording"
+          },
+          {
+            "concept": "new:sentence",
+            "surface": "article"
+          }
+        ],
+        "claims": [
+          "Recovery requires a complete recording of the article."
+        ]
+      }
+    },
+    {
+      "text": "If you have one in the older format, you can select it when a partial newer recording causes a miss:",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:recorded_responses",
+            "surface": "one",
+            "named": false
+          },
+          {
+            "concept": "new:response_cache",
+            "surface": "a miss",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:recorded_responses",
+            "target": "",
+            "given": "",
+            "proposition": "A recording in the older format may be selected when a partial newer recording causes a cache miss.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [
+          {
+            "id": "s54.q1",
+            "text": "How can an older-format recording be selected?"
+          }
+        ],
+        "claims": [
+          "If you have a recording in the older format, you can select it when a partial newer recording causes a cache miss."
+        ]
+      }
+    },
+    {
+      "text": "Use `extract-v3` to select that version instead.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:extraction",
+            "surface": "extract-v3"
+          },
+          {
+            "concept": "new:recorded_responses",
+            "surface": "that version",
+            "named": false
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:recorded_responses",
+            "target": "",
+            "given": "",
+            "proposition": "An older-format recording can be selected by specifying its version.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_closed": [
+          "s54.q1"
+        ],
+        "claims": [
+          "Use `extract-v3` to select the older recording version instead."
+        ]
+      }
+    },
+    {
+      "text": "Without a selector, Brainlint looks for the current version first and falls back to the older one on a miss.",
+      "extraction": {
+        "role": "mechanism",
+        "introduced": [
+          {
+            "concept": "new:recording_version_selection",
+            "surface": "looks for the current version first and falls back to the older one on a miss",
+            "named": false
+          }
+        ],
+        "used": [
+          {
+            "concept": "new:brainlint",
+            "surface": "Brainlint"
+          },
+          {
+            "concept": "new:extraction",
+            "surface": "selector",
+            "named": false
+          },
+          {
+            "concept": "new:recorded_responses",
+            "surface": "the current version",
+            "named": false
+          }
+        ],
+        "claims": [
+          "Without a selector, Brainlint looks for the current version first and falls back to the older one if there is a cache miss."
+        ]
+      }
+    },
+    {
+      "text": "Each hit must match the full request context.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:recorded_responses",
+            "surface": "hit"
+          },
+          {
+            "concept": "new:extraction",
+            "surface": "request context"
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:recorded_responses",
+            "target": "Each hit must match the full request context.",
+            "given": "Brainlint looks for a cached response using the current or older recording version.",
+            "proposition": "A hit is a cached response associated with a request.",
+            "stated_in_text": false
+          }
+        ],
+        "claims": [
+          "Each hit must match the full request context."
+        ]
+      }
+    },
+    {
+      "text": "The reference explains each rule, the Python API and the recording format.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:reference",
+            "surface": "The reference"
+          },
+          {
+            "concept": "new:rule",
+            "surface": "each rule"
+          },
+          {
+            "concept": "new:python",
+            "surface": "Python"
+          },
+          {
+            "concept": "new:recording_version_selection",
+            "surface": "the recording format"
+          }
+        ],
+        "claims": [
+          "The reference explains each rule, the Python API, and the recording format."
+        ]
+      }
+    },
+    {
+      "text": "Optional checks can add model requests.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:check",
+            "surface": "checks"
+          },
+          {
+            "concept": "new:command",
+            "surface": "add"
+          },
+          {
+            "concept": "new:default_backend",
+            "surface": "model requests",
+            "named": false
+          }
+        ],
+        "claims": [
+          "Optional checks can add model requests."
+        ]
+      }
+    },
+    {
+      "text": "Configuration and rule reference](docs/reference.md) · [Default settings](src/brainlint/defaults.yaml) · [Decision-layer comparison](docs/research/decider-comparison.md) · [Decision on optional rules",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:reference",
+            "surface": "reference"
+          },
+          {
+            "concept": "new:configured_profile",
+            "surface": "Default settings"
+          },
+          {
+            "concept": "new:rule",
+            "surface": "rule"
+          }
+        ]
+      }
+    },
+    {
+      "text": "For the reader model and its assumptions, see the concept and methodology.",
+      "extraction": {
+        "role": "instruction",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "the reader"
+          },
+          {
+            "concept": "new:configured_profile",
+            "surface": "reader model"
+          },
+          {
+            "concept": "new:reference",
+            "surface": "the concept and methodology"
+          }
+        ],
+        "claims": [
+          "Readers can consult the concept and methodology for information about the reader model and its assumptions."
+        ]
+      }
+    },
+    {
+      "text": "Contributors can find the test and review process in the team workflow.",
+      "extraction": {
+        "role": "claim",
+        "used": [
+          {
+            "concept": "new:reader",
+            "surface": "Contributors"
+          },
+          {
+            "concept": "new:reference",
+            "surface": "the test and review process"
+          }
+        ],
+        "claims": [
+          "Contributors can find the test and review process in the team workflow."
+        ]
+      }
+    },
+    {
+      "text": "Concept](docs/CONCEPT.md) · [Methodology](docs/METHODOLOGY.md) · [Team workflow](docs/WORKFLOW.md) · [OpenAI data controls",
+      "extraction": {
+        "role": "transition",
+        "used": [
+          {
+            "concept": "new:reference",
+            "surface": "Concept](docs/CONCEPT.md) · [Methodology](docs/METHODOLOGY.md)"
+          },
+          {
+            "concept": "new:openai_data_controls",
+            "surface": "[OpenAI data controls"
+          }
+        ]
+      }
+    }
+  ]
+}

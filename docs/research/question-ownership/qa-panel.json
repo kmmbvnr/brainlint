@@ -1,0 +1,1104 @@
+{
+  "W8": {
+    "lang": "en",
+    "text": "The desk has a working copy and a sealed original.\n\nThe working copy can be inspected without opening the original.\n\nThe copy was made before the seal was applied.\n\nHow can you display the working copy?\n\n```text\nfolio show --copy\n```\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "The desk has a working copy and a sealed original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The desk has a working copy and a sealed original."
+            ]
+          }
+        },
+        {
+          "text": "The working copy can be inspected without opening the original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The working copy can be inspected without opening the original."
+            ]
+          }
+        },
+        {
+          "text": "The copy was made before the seal was applied.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The copy was made before the seal was applied."
+            ]
+          }
+        },
+        {
+          "text": "How can you display the working copy?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "How can you display the working copy?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "J3": {
+    "lang": "en",
+    "text": "The desk has a working copy and a sealed original.\n\nThe working copy can be inspected without opening the original.\n\nThe copy was made before the seal was applied.\n\nHow can you display the working copy?\n\n```text\nfolio show --help\n```\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "The desk has a working copy and a sealed original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The desk has a working copy and a sealed original."
+            ]
+          }
+        },
+        {
+          "text": "The working copy can be inspected without opening the original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The working copy can be inspected without opening the original."
+            ]
+          }
+        },
+        {
+          "text": "The copy was made before the seal was applied.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The copy was made before the seal was applied."
+            ]
+          }
+        },
+        {
+          "text": "How can you display the working copy?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "How can you display the working copy?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "E7": {
+    "lang": "en",
+    "text": "The desk has a working copy and a sealed original.\n\nThe working copy can be inspected without opening the original.\n\nThe copy was made before the seal was applied.\n\nHow can you display the working copy?\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "The desk has a working copy and a sealed original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The desk has a working copy and a sealed original."
+            ]
+          }
+        },
+        {
+          "text": "The working copy can be inspected without opening the original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The working copy can be inspected without opening the original."
+            ]
+          }
+        },
+        {
+          "text": "The copy was made before the seal was applied.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The copy was made before the seal was applied."
+            ]
+          }
+        },
+        {
+          "text": "How can you display the working copy?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "How can you display the working copy?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "N5": {
+    "lang": "en",
+    "text": "The desk has a working copy and a sealed original.\n\nThe working copy can be inspected without opening the original.\n\nThe copy was made before the seal was applied.\n\nWhy does displaying the copy leave the original sealed?\n\nThe display reads a separate stored copy and never opens the original.\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "The desk has a working copy and a sealed original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The desk has a working copy and a sealed original."
+            ]
+          }
+        },
+        {
+          "text": "The working copy can be inspected without opening the original.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The working copy can be inspected without opening the original."
+            ]
+          }
+        },
+        {
+          "text": "The copy was made before the seal was applied.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "The copy was made before the seal was applied."
+            ]
+          }
+        },
+        {
+          "text": "Why does displaying the copy leave the original sealed?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "Why does displaying the copy leave the original sealed?"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The display reads a separate stored copy and never opens the original.",
+          "extraction": {
+            "role": "mechanism",
+            "claims": [
+              "The display reads a separate stored copy and never opens the original."
+            ],
+            "questions_closed": [
+              "s4.q1"
+            ],
+            "used": [
+              {
+                "concept": "copy",
+                "surface": "copy",
+                "named": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "How can you display the working copy?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "en",
+        "concepts": {
+          "copy": "copy",
+          "local_command": "folio show --copy"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "desk operator",
+            "goal": "Why does displaying the copy leave the original sealed?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "X1": {
+    "lang": "ru",
+    "text": "На столе есть рабочая копия и запечатанный оригинал.\n\nРабочую копию можно проверить, не вскрывая оригинал.\n\nКопию сделали до того, как поставили печать.\n\nКак вывести рабочую копию?\n\n```text\nлист показать --копию\n```\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "На столе есть рабочая копия и запечатанный оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "На столе есть рабочая копия и запечатанный оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Рабочую копию можно проверить, не вскрывая оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Рабочую копию можно проверить, не вскрывая оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Копию сделали до того, как поставили печать.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Копию сделали до того, как поставили печать."
+            ]
+          }
+        },
+        {
+          "text": "Как вывести рабочую копию?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "Как вывести рабочую копию?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "G6": {
+    "lang": "ru",
+    "text": "На столе есть рабочая копия и запечатанный оригинал.\n\nРабочую копию можно проверить, не вскрывая оригинал.\n\nКопию сделали до того, как поставили печать.\n\nКак вывести рабочую копию?\n\n```text\nлист показать --справку\n```\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "На столе есть рабочая копия и запечатанный оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "На столе есть рабочая копия и запечатанный оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Рабочую копию можно проверить, не вскрывая оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Рабочую копию можно проверить, не вскрывая оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Копию сделали до того, как поставили печать.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Копию сделали до того, как поставили печать."
+            ]
+          }
+        },
+        {
+          "text": "Как вывести рабочую копию?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "Как вывести рабочую копию?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "L4": {
+    "lang": "ru",
+    "text": "На столе есть рабочая копия и запечатанный оригинал.\n\nРабочую копию можно проверить, не вскрывая оригинал.\n\nКопию сделали до того, как поставили печать.\n\nКак вывести рабочую копию?\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "На столе есть рабочая копия и запечатанный оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "На столе есть рабочая копия и запечатанный оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Рабочую копию можно проверить, не вскрывая оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Рабочую копию можно проверить, не вскрывая оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Копию сделали до того, как поставили печать.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Копию сделали до того, как поставили печать."
+            ]
+          }
+        },
+        {
+          "text": "Как вывести рабочую копию?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "Как вывести рабочую копию?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "H2": {
+    "lang": "ru",
+    "text": "На столе есть рабочая копия и запечатанный оригинал.\n\nРабочую копию можно проверить, не вскрывая оригинал.\n\nКопию сделали до того, как поставили печать.\n\nПочему при просмотре копии оригинал остаётся запечатанным?\n\nПри просмотре читается отдельно сохранённая копия, а оригинал не открывается.\n",
+    "fixture": {
+      "extractions": [
+        {
+          "text": "На столе есть рабочая копия и запечатанный оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "На столе есть рабочая копия и запечатанный оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Рабочую копию можно проверить, не вскрывая оригинал.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Рабочую копию можно проверить, не вскрывая оригинал."
+            ]
+          }
+        },
+        {
+          "text": "Копию сделали до того, как поставили печать.",
+          "extraction": {
+            "role": "claim",
+            "claims": [
+              "Копию сделали до того, как поставили печать."
+            ]
+          }
+        },
+        {
+          "text": "Почему при просмотре копии оригинал остаётся запечатанным?",
+          "extraction": {
+            "role": "open_question",
+            "questions_opened": [
+              {
+                "id": "s4.q1",
+                "text": "Почему при просмотре копии оригинал остаётся запечатанным?"
+              }
+            ]
+          }
+        },
+        {
+          "text": "При просмотре читается отдельно сохранённая копия, а оригинал не открывается.",
+          "extraction": {
+            "role": "mechanism",
+            "claims": [
+              "При просмотре читается отдельно сохранённая копия, а оригинал не открывается."
+            ],
+            "questions_closed": [
+              "s4.q1"
+            ],
+            "used": [
+              {
+                "concept": "copy",
+                "surface": "копия",
+                "named": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "profiles": {
+      "operate-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "operate-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Как вывести рабочую копию?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      },
+      "explain-knows": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 3
+            }
+          }
+        ]
+      },
+      "explain-unknown": {
+        "lang": "ru",
+        "concepts": {
+          "copy": "копия",
+          "local_command": "лист показать --копию"
+        },
+        "personas": [
+          {
+            "id": "reader",
+            "audience": "primary",
+            "stereotype": "оператор",
+            "goal": "Почему при просмотре копии оригинал остаётся запечатанным?",
+            "load_ceiling": 5,
+            "informativeness_floor": 0,
+            "overlay": {
+              "copy": 2,
+              "local_command": 0
+            }
+          }
+        ]
+      }
+    }
+  }
+}
