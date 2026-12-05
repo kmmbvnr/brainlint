@@ -193,6 +193,7 @@ class Canonicalizer:
         role = raw.get("role")
         return Extraction(
             role=Role(role) if role in Role._value2member_map_ else None,
+            experiment=raw.get("experiment"),
             introduced=introduced,
             used=used,
             prerequisites=prerequisites,

@@ -8,26 +8,6 @@ from brainlint.canonical import match_key
 from brainlint.diagnostics import LineIndex
 from brainlint.models import Role
 
-_SERVICE = re.compile(
-    r"\b(?:maint(?:ain|enance)\w*|servic(?:e|ing)\w*|repair\w*|обслуж\w*|ремонт\w*)\b", re.I
-)
-_CONDITION = re.compile(
-    r"\b(?:if|unless|except|only when|provided|however|indicates?|identifies|denotes?|"
-    r"если|кроме|только когда|однако|обозначает|указывает)\b",
-    re.I,
-)
-# With only off-goal votes, an unbound claim might still supply a prerequisite.
-# Explicit background framing gives additional evidence for treating it as an aside.
-_BACKGROUND = re.compile(
-    r"\b(?:formerly|historically|прежде|раньше|когда-то|прежн\w*)\b|"
-    r"^(?:the|our|their|a|an) (?:[\w-]+ ){1,5}(?:once|used to)\s",
-    re.I,
-)
-_PERMISSION = re.compile(
-    r"\b(?:authori[sz]\w*|permits?|permission|requires?|entitles?|valid only|"
-    r"разреш\w*|уполномоч\w*|необходим\w*|требуется|да[её]т право)\b",
-    re.I,
-)
 _PROTECTED = {Role.ANALOGY, Role.EXAMPLE, Role.MECHANISM, Role.DEFINITION, Role.INSTRUCTION}
 _WORDS = re.compile(r"[^\W\d_]{4,}", re.UNICODE)
 _COMMON = set(
@@ -39,22 +19,6 @@ _COMMON = set(
 def _terms(step):
     words = set(_WORDS.findall(match_key(step.sentence.text))) - _COMMON
     return {w.removesuffix("ed") if len(w) > 5 else w for w in words}
-
-
-def _supports_cut(step, following):
-    if step.extraction.role == Role.FILLER:
-        return True
-    if step.extraction.role != Role.CLAIM or following.extraction.role == Role.EXAMPLE:
-        return False
-    # An example can illustrate a general condition without repeating its vocabulary.
-    # For other claims, require positive evidence of an aside before recommending deletion.
-    texts = [step.sentence.text, *step.extraction.claims]
-    return (
-        bool(_BACKGROUND.search(step.sentence.text))
-        and not re.search(r"\b(?:is|are|was|were|be|been) used to\b", step.sentence.text, re.I)
-        and not any(_PERMISSION.search(t) for t in texts)
-        and not step.extraction.prerequisites
-    )
 
 
 def passage_review(result):
@@ -113,9 +77,8 @@ def passage_review(result):
             None,
         )
         prior_use = concepts & set(before.extraction.concept_ids())
-        service = _SERVICE.search(step.sentence.text)
         purpose = re.match(r"^(?:For|Для) ([^.,:;]{3,80})[,;:]", step.sentence.text, re.I)
-        protected = step.extraction.role in _PROTECTED or _CONDITION.search(step.sentence.text)
+        protected = step.extraction.role in _PROTECTED or step.extraction.prerequisites
         for reader in analysis.personas.personas:
             if reader.id not in flagged:
                 continue
@@ -131,11 +94,8 @@ def passage_review(result):
                     "Фрагмент поясняет задачу или условия её выполнения.",
                 )
                 action = "keep"
-            elif service or purpose:
-                relevant = (service and _SERVICE.search(reader.goal)) or (
-                    purpose
-                    and set(match_key(purpose[1]).split()) & set(match_key(reader.goal).split())
-                )
+            elif purpose:
+                relevant = set(match_key(purpose[1]).split()) & set(match_key(reader.goal).split())
                 action = "shorten" if relevant else "note"
                 reason = (
                     (
@@ -148,7 +108,7 @@ def passage_review(result):
                         "Примечание сохранит деталь, а читатель сможет продолжить задачу.",
                     )
                 )
-            elif len(flagged) == len(step.personas) and _supports_cut(step, later[0]):
+            elif len(flagged) == len(step.personas) and step.extraction.role == Role.FILLER:
                 action = "cut"
                 reason = (
                     "All reader profiles flagged this aside; no later use was identified.",

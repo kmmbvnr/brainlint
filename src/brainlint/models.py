@@ -263,6 +263,11 @@ class PremiseRepair(_Model):
     evidence: str
 
 
+class ExperimentObservation(_Model):
+    stage: Literal["evaluation", "method", "observations", "limits", "proposal"]
+    quote: str
+
+
 class Extraction(_Model):
     """Structure of one sentence, read against the text so far. No difficulty judgement (D1).
 
@@ -272,6 +277,7 @@ class Extraction(_Model):
     """
 
     role: Role | None = None
+    experiment: ExperimentObservation | None = None
     introduced: list[Reference] = Field(default_factory=list)
     used: list[Reference] = Field(default_factory=list)
     prerequisites: list[Prerequisite] = Field(default_factory=list)

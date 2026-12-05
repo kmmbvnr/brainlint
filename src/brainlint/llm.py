@@ -29,14 +29,16 @@ from brainlint.backends import BackendError, ExtractionContext
 from brainlint.canonical import Canonicalizer
 from brainlint.models import Extraction, PremiseRepair, Sentence
 from brainlint.prompts import (
-    INFERENCE,
     PROMPT_VERSION,
     REPAIR_INSTRUCTION,
     REPAIR_SCHEMA,
     REPAIR_VERSION,
     SCHEMA,
     V2_SCHEMA,
+    V3_REPAIR_SCHEMA,
+    V3_SCHEMA,
     build_messages,
+    offline_system,
 )
 
 OFFLINE_ENV = "BRAINLINT_OFFLINE"
@@ -53,8 +55,8 @@ def offline_version() -> str | None:
     if version is not None:
         if not offline():
             raise BackendError(f"{VERSION_ENV} requires {OFFLINE_ENV}=1")
-        if version not in ("extract-v2", PROMPT_VERSION):
-            raise BackendError(f"{VERSION_ENV} must be extract-v2 or {PROMPT_VERSION}")
+        if version not in ("extract-v2", "extract-v3", PROMPT_VERSION):
+            raise BackendError(f"{VERSION_ENV} must be extract-v2, extract-v3 or {PROMPT_VERSION}")
     return version
 
 
@@ -282,20 +284,32 @@ class OpenAIExtractor:
                 + current
             )
         key = self.cache.key(self.model, messages, self._options(), version=version, schema=schema)
-        entry = None if self.offline_version == "extract-v2" else self.cache.get(key)
-        if entry is None and self.offline_only and version == REPAIR_VERSION:
-            # A cache from before repair observations remains replayable.
-            return self.raw_response(original, sentence)
+        entry = self.cache.get(key) if self.offline_version in (None, PROMPT_VERSION) else None
         if entry is None and self.offline_only and self.offline_version != PROMPT_VERSION:
-            # Keep pre-v3 local recordings available for offline validation.
-            legacy = [dict(message) for message in messages]
-            for suffix in INFERENCE.values():
-                legacy[0]["content"] = legacy[0]["content"].removesuffix("\n\n" + suffix)
-            old_key = self.cache.key(
-                self.model, legacy, self._options(), version="extract-v2", schema=V2_SCHEMA
-            )
-            entry = self.cache.get(old_key)
-            version = "extract-v2"
+            for legacy_version, legacy_schema in (
+                [("extract-v3-repair-3", V3_REPAIR_SCHEMA)]
+                if version == REPAIR_VERSION
+                else [("extract-v3", V3_SCHEMA), ("extract-v2", V2_SCHEMA)]
+            ):
+                if self.offline_version and self.offline_version != legacy_version:
+                    continue
+                content = offline_system(original[0]["content"], legacy_version)
+                if version == REPAIR_VERSION:
+                    content += "\n\n" + REPAIR_INSTRUCTION
+                legacy = [messages[0] | {"content": content}, messages[1]]
+                old_key = self.cache.key(
+                    self.model,
+                    legacy,
+                    self._options(),
+                    version=legacy_version,
+                    schema=legacy_schema,
+                )
+                entry = self.cache.get(old_key)
+                if entry is not None:
+                    version = legacy_version
+                    break
+        if entry is None and self.offline_only and version == REPAIR_VERSION:
+            return self.raw_response(original, sentence)
         if entry is not None:
             self.usage.cache_hits += 1
             self._record_version(version)
@@ -356,7 +370,7 @@ class OpenAIExtractor:
             watch_list={m.id for m in context.misconceptions},
         )
 
-        if self.last_prompt_version == REPAIR_VERSION:
+        if self.last_prompt_version in (REPAIR_VERSION, "extract-v3-repair-3"):
             repairs = []
             for item in raw.get("repairs", []):
                 number, evidence = item.get("number"), item.get("evidence")
