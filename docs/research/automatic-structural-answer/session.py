@@ -42,7 +42,7 @@ def main(directory):
                 "--sandbox",
                 "read-only",
                 "-m",
-                "gpt-6",
+                "gpt-6.2-sol",
                 "-c",
                 'model_reasoning_effort="low"',
                 "-o",
