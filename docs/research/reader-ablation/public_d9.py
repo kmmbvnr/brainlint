@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 from decisions import apply_updates, request, validate_advice
-from meter import Meter
+from meter import CAPS, RATES, BudgetStop, Meter
 from priors import context, entries, first_encounters, make_request
 from public_golden import ENABLED, FIELDS, POLICY, blob, digest, invoke
 
@@ -101,8 +101,41 @@ def inventory():
     }
 
 
+def prior_batch(meter, prof, items):
+    if not items:
+        return [], None
+    response = invoke(meter, "d9-priors", make_request(prof, items))
+    try:
+        return entries(prof, items, response["items"]), None
+    except (KeyError, ValueError, TypeError):
+        return [], "unavailable"
+
+
+def materialize_priors(name, case, meter):
+    dest = WORK / "priors" / (name + ".json")
+    existing = WORK / (name + ".json")
+    records = json.loads(existing.read_bytes()) if existing.exists() else []
+    prof = context(case["reader"], case["lang"])
+    seen = set()
+    output = json.loads(dest.read_bytes()) if dest.exists() else []
+    for i, row in enumerate(case["positions"]):
+        items = first_encounters(row["obs"], row["text"], case["reader"], seen)
+        if i < len(output):
+            continue
+        if i < len(records):
+            pair = records[i]["entries"], records[i]["prior_error"]
+        else:
+            pair = prior_batch(meter, prof, items)
+        output.append(pair)
+        tmp = dest.with_suffix(".tmp")
+        tmp.write_text(json.dumps(output, ensure_ascii=False))
+        tmp.replace(dest)
+
+
 def run_case(name, case, meter, limit):
     path = WORK / (name + ".json")
+    cached = WORK / "priors" / (name + ".json")
+    batches = json.loads(cached.read_bytes()) if cached.exists() else None
     outputs = json.loads(path.read_bytes()) if path.exists() else []
     state = {arm: {} for arm in ARMS}
     blocked = set()
@@ -119,14 +152,10 @@ def run_case(name, case, meter, limit):
                 record = outputs[j]
                 accepted.extend(record["entries"])
             else:
-                new = []
-                prior_error = None
-                if items:
-                    response = invoke(meter, "d9-priors", make_request(prof, items))
-                    try:
-                        new = entries(prof, items, response["items"])
-                    except (KeyError, ValueError, TypeError):
-                        prior_error = "unavailable"
+                if batches is None:
+                    new, prior_error = prior_batch(meter, prof, items)
+                else:
+                    new, prior_error = batches[j]
                 accepted.extend(new)
                 inferred = {f"p{i + 1}": item for i, item in enumerate(accepted)}
                 jobs = {}
@@ -175,9 +204,103 @@ def run_case(name, case, meter, limit):
             prefix.append(current)
 
 
+class ExpandedMeter(Meter):
+    """Honor owner-approved expanded ceiling for full public D9 while keeping meter.py frozen."""
+
+    def __init__(self, folder, stage, *, stage_cap=8.50, total_cap=10.00):
+        super().__init__(folder, stage)
+        import threading
+
+        import openai
+
+        self.client = openai.OpenAI(max_retries=4, timeout=90)
+        self.stage_cap = stage_cap
+        self.total_cap = total_cap
+        self._lock = threading.Lock()
+
+    def call(self, component, params):
+        if params.get("store") is not False:
+            raise ValueError("study requires store false")
+        rate, discount, out_rate = RATES[params["model"]]
+        raw = json.dumps(params, ensure_ascii=False, sort_keys=True).encode()
+        key = digest(raw)
+        reserve = ((len(raw) + 1024) * rate + params["max_output_tokens"] * out_rate) / 1e6
+        with self._lock:
+            db = sqlite3.connect(self.db, timeout=30)
+            try:
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    row = db.execute(
+                        "SELECT status,response,error FROM calls WHERE digest=?", (key,)
+                    ).fetchone()
+                    if not row:
+                        totals = dict(db.execute("SELECT stage,SUM(usd) FROM calls GROUP BY stage"))
+                        cap = self.stage_cap if self.stage == "d9" else CAPS[self.stage]
+                        if (
+                            sum(totals.values()) + reserve > self.total_cap
+                            or totals.get(self.stage, 0) + reserve > cap
+                        ):
+                            raise BudgetStop(self.stage)
+                        db.execute(
+                            "INSERT INTO calls (digest,stage,component,status,usd)"
+                            " VALUES (?,?,?,?,?)",
+                            (key, self.stage, component, "pending", reserve),
+                        )
+            finally:
+                db.close()
+        if row:
+            if row[0] != "complete":
+                raise ValueError(row[2] or row[0])
+            from openai.types.responses import Response
+
+            return Response.model_validate_json(row[1])
+        import time
+
+        start = time.monotonic()
+        try:
+            response = self.client.responses.create(**params)
+            u = response.usage
+            i, c, o = u.input_tokens, u.input_tokens_details.cached_tokens, u.output_tokens
+            cost = ((i - c) * rate + c * discount + o * out_rate) / 1e6
+            with self._lock:
+                db = sqlite3.connect(self.db, timeout=30)
+                try:
+                    with db:
+                        db.execute(
+                            "UPDATE calls SET status=?,usd=?,seconds=?,input=?,cached=?,output=?,"
+                            "response=? WHERE digest=?",
+                            (
+                                "complete",
+                                cost,
+                                time.monotonic() - start,
+                                i,
+                                c,
+                                o,
+                                response.model_dump_json(),
+                                key,
+                            ),
+                        )
+                finally:
+                    db.close()
+            return response
+        except Exception as exc:
+            with self._lock:
+                db = sqlite3.connect(self.db, timeout=30)
+                try:
+                    with db:
+                        db.execute(
+                            "UPDATE calls SET status='error',error=?,seconds=? WHERE digest=?",
+                            (type(exc).__name__, time.monotonic() - start, key),
+                        )
+                finally:
+                    db.close()
+            raise
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=("inventory", "block", "remaining"))
+    p.add_argument("mode", choices=("inventory", "block", "priors", "remaining"))
+    p.add_argument("--documents", nargs="+")
     args = p.parse_args()
     cases, manifest = inventory()
     inventory_path = HERE / "public-d9-inventory.json"
@@ -195,14 +318,22 @@ if __name__ == "__main__":
                 db.execute("select sum(usd) from calls where stage='golden'").fetchone()[0] >= 0.318
             )
         WORK.mkdir(exist_ok=True)
-        meter = Meter(LEDGER, "d9")
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        meter = ExpandedMeter(LEDGER, "d9")
+        if args.mode == "priors":
+            (WORK / "priors").mkdir(exist_ok=True)
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                jobs = [pool.submit(materialize_priors, n, c, meter) for n, c in cases.items()]
+                for job in jobs:
+                    job.result()
+            raise SystemExit(0)
+        with ThreadPoolExecutor(max_workers=3) as pool:
             jobs = [
                 pool.submit(
                     run_case, n, c, meter, 4 if args.mode == "block" else len(c["positions"])
                 )
                 for n, c in cases.items()
-                if args.mode != "block" or n in BLOCK
+                if (args.mode != "block" or n in BLOCK)
+                and (not args.documents or n in args.documents)
             ]
             for job in jobs:
                 job.result()

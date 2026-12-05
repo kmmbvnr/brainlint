@@ -1,0 +1,1645 @@
+{
+  "documents": 12,
+  "positions_total": 1056,
+  "marks_total": 34,
+  "labeled_marks": 32,
+  "enabled_marks": 26,
+  "arms": {
+    "A": {
+      "totals": {
+        "positions": 1056,
+        "warnings": 359,
+        "rule_line": 1,
+        "overlap": 14,
+        "quiet_docs": 0
+      },
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "positions": 101,
+          "marks": 3,
+          "warnings": 44,
+          "rule_line": 0,
+          "overlap": 3,
+          "line_fallback": 2,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "For airlint-reviewer-en-astra readers, “Repository snapshot:” adds no new information. Cut the redundant sentence."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 8,
+            "2": 30,
+            "3": 31
+          }
+        },
+        "airlint-reviewer-en-terra": {
+          "positions": 114,
+          "marks": 3,
+          "warnings": 43,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 1,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "REF001",
+            "message": "For airlint-reviewer-en-terra readers, “This guide” points to something the text has not identified. Introduce the referent."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "3": 24
+          }
+        },
+        "airlint-reviewer-en-luna": {
+          "positions": 138,
+          "marks": 5,
+          "warnings": 43,
+          "rule_line": 1,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "QUD001",
+            "message": "For airlint-reviewer-en-luna readers, “breath groups that run too long” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {
+            "1": 9
+          },
+          "matched_overlap": {
+            "1": 9,
+            "3": 17,
+            "5": 38
+          }
+        },
+        "airlint-reviewer-ru-luna": {
+          "positions": 115,
+          "marks": 5,
+          "warnings": 39,
+          "rule_line": 0,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 1,
+            "rule_id": "LOD001",
+            "message": "Для читателей airlint-reviewer-ru-luna фрагмент «обзор как карту для ревьюера» соединяет несколько понятий (обзор как карту для ревьюера, путь обработки текста, модули, правила, проверочные данные, практический порядок чтения). Введите их по очереди."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 1,
+            "3": 5,
+            "5": 26
+          }
+        },
+        "brainlint-reviewer-ru-astra": {
+          "positions": 72,
+          "marks": 1,
+          "warnings": 37,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 1,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "Для читателей brainlint-reviewer-ru-astra фрагмент «Снимок репозитория:» не добавляет новой информации. Уберите это предложение."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "brainlint-reviewer-ru-terra": {
+          "positions": 97,
+          "marks": 3,
+          "warnings": 36,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 2,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "Для читателей brainlint-reviewer-ru-terra фрагмент «**Репозиторий:** [kmmbvnr/brainlint](https://github.com/kmmbvnr/brainlint) **Рассматриваемый коммит:**» не добавляет новой информации. Уберите это предложение."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "2": 9
+          }
+        },
+        "brainlint-reviewer-ru-luna": {
+          "positions": 160,
+          "marks": 5,
+          "warnings": 44,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "MIS001",
+            "message": "Для читателей brainlint-reviewer-ru-luna результат «Его» расходится с ожиданием «Модель сама решает, трудно ли предложение для читателя». Объясните причину расхождения."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "2": 14
+          }
+        },
+        "brainlint-reviewer-en-terra": {
+          "positions": 121,
+          "marks": 2,
+          "warnings": 30,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 7,
+            "rule_id": "QUD001",
+            "message": "For brainlint-reviewer-en-terra readers, “read an article sentence by sentence” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "tutorial-event-loop-en-terra": {
+          "positions": 26,
+          "marks": 1,
+          "warnings": 11,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "QUD001",
+            "message": "For tutorial-event-loop-en-terra readers, “cooperative multitasking” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 4
+          }
+        },
+        "tutorial-db-index-en-luna": {
+          "positions": 46,
+          "marks": 2,
+          "warnings": 13,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 21,
+            "rule_id": "QUD002",
+            "message": "For tutorial-db-index-en-luna readers, the section leaves “If there’s an index on `email`, the database can use it to locate matching rows much faster:” unanswered. Give the answer before the section ends."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 10
+          }
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "positions": 14,
+          "marks": 1,
+          "warnings": 5,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 1,
+            "rule_id": "QUD001",
+            "message": "Для читателей tutorial-git-rebase-ru-astra фрагмент «`git rebase`» описывает механизм до объяснения цели. Начните с постановки задачи."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "positions": 52,
+          "marks": 3,
+          "warnings": 14,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "LOD001",
+            "message": "Для читателей tutorial-tls-handshake-ru-luna фрагмент «TLS» соединяет несколько понятий (TLS, слой защиты, HTTP, TCP). Введите их по очереди."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        }
+      }
+    },
+    "B": {
+      "totals": {
+        "positions": 1056,
+        "warnings": 349,
+        "rule_line": 1,
+        "overlap": 14,
+        "quiet_docs": 0
+      },
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "positions": 101,
+          "marks": 3,
+          "warnings": 44,
+          "rule_line": 0,
+          "overlap": 3,
+          "line_fallback": 2,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "For airlint-reviewer-en-astra readers, “Repository snapshot:” adds no new information. Cut the redundant sentence."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 8,
+            "2": 30,
+            "3": 31
+          }
+        },
+        "airlint-reviewer-en-terra": {
+          "positions": 114,
+          "marks": 3,
+          "warnings": 40,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 1,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "REF001",
+            "message": "For airlint-reviewer-en-terra readers, “This guide” points to something the text has not identified. Introduce the referent."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "3": 22
+          }
+        },
+        "airlint-reviewer-en-luna": {
+          "positions": 138,
+          "marks": 5,
+          "warnings": 43,
+          "rule_line": 1,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "QUD001",
+            "message": "For airlint-reviewer-en-luna readers, “breath groups that run too long” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {
+            "1": 9
+          },
+          "matched_overlap": {
+            "1": 9,
+            "3": 17,
+            "5": 38
+          }
+        },
+        "airlint-reviewer-ru-luna": {
+          "positions": 115,
+          "marks": 5,
+          "warnings": 38,
+          "rule_line": 0,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 1,
+            "rule_id": "LOD001",
+            "message": "Для читателей airlint-reviewer-ru-luna фрагмент «обзор как карту для ревьюера» соединяет несколько понятий (обзор как карту для ревьюера, путь обработки текста, модули, правила, проверочные данные, практический порядок чтения). Введите их по очереди."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 1,
+            "3": 5,
+            "5": 26
+          }
+        },
+        "brainlint-reviewer-ru-astra": {
+          "positions": 72,
+          "marks": 1,
+          "warnings": 37,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 1,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "Для читателей brainlint-reviewer-ru-astra фрагмент «Снимок репозитория:» не добавляет новой информации. Уберите это предложение."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "brainlint-reviewer-ru-terra": {
+          "positions": 97,
+          "marks": 3,
+          "warnings": 34,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 2,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "Для читателей brainlint-reviewer-ru-terra фрагмент «**Репозиторий:** [kmmbvnr/brainlint](https://github.com/kmmbvnr/brainlint) **Рассматриваемый коммит:**» не добавляет новой информации. Уберите это предложение."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "2": 9
+          }
+        },
+        "brainlint-reviewer-ru-luna": {
+          "positions": 160,
+          "marks": 5,
+          "warnings": 41,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "MIS001",
+            "message": "Для читателей brainlint-reviewer-ru-luna результат «Его» расходится с ожиданием «Модель сама решает, трудно ли предложение для читателя». Объясните причину расхождения."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "2": 12
+          }
+        },
+        "brainlint-reviewer-en-terra": {
+          "positions": 121,
+          "marks": 2,
+          "warnings": 30,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 7,
+            "rule_id": "QUD001",
+            "message": "For brainlint-reviewer-en-terra readers, “read an article sentence by sentence” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "tutorial-event-loop-en-terra": {
+          "positions": 26,
+          "marks": 1,
+          "warnings": 11,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "QUD001",
+            "message": "For tutorial-event-loop-en-terra readers, “cooperative multitasking” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 4
+          }
+        },
+        "tutorial-db-index-en-luna": {
+          "positions": 46,
+          "marks": 2,
+          "warnings": 13,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 21,
+            "rule_id": "QUD002",
+            "message": "For tutorial-db-index-en-luna readers, the section leaves “If there’s an index on `email`, the database can use it to locate matching rows much faster:” unanswered. Give the answer before the section ends."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 10
+          }
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "positions": 14,
+          "marks": 1,
+          "warnings": 5,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 1,
+            "rule_id": "QUD001",
+            "message": "Для читателей tutorial-git-rebase-ru-astra фрагмент «`git rebase`» описывает механизм до объяснения цели. Начните с постановки задачи."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "positions": 52,
+          "marks": 3,
+          "warnings": 13,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 12,
+            "rule_id": "MIS001",
+            "message": "Для читателей tutorial-tls-handshake-ru-luna результат «Проверяет сервер» расходится с ожиданием «Замочек в браузере означает, что сайт безопасен». Объясните причину расхождения."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        }
+      }
+    },
+    "C": {
+      "totals": {
+        "positions": 1056,
+        "warnings": 355,
+        "rule_line": 1,
+        "overlap": 14,
+        "quiet_docs": 0
+      },
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "positions": 101,
+          "marks": 3,
+          "warnings": 44,
+          "rule_line": 0,
+          "overlap": 3,
+          "line_fallback": 2,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "For airlint-reviewer-en-astra readers, “Repository snapshot:” adds no new information. Cut the redundant sentence."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 8,
+            "2": 30,
+            "3": 31
+          }
+        },
+        "airlint-reviewer-en-terra": {
+          "positions": 114,
+          "marks": 3,
+          "warnings": 40,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 1,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "REF001",
+            "message": "For airlint-reviewer-en-terra readers, “This guide” points to something the text has not identified. Introduce the referent."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "3": 22
+          }
+        },
+        "airlint-reviewer-en-luna": {
+          "positions": 138,
+          "marks": 5,
+          "warnings": 44,
+          "rule_line": 1,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "QUD001",
+            "message": "For airlint-reviewer-en-luna readers, “breath groups that run too long” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {
+            "1": 9
+          },
+          "matched_overlap": {
+            "1": 9,
+            "3": 17,
+            "5": 39
+          }
+        },
+        "airlint-reviewer-ru-luna": {
+          "positions": 115,
+          "marks": 5,
+          "warnings": 38,
+          "rule_line": 0,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 1,
+            "rule_id": "LOD001",
+            "message": "Для читателей airlint-reviewer-ru-luna фрагмент «обзор как карту для ревьюера» соединяет несколько понятий (обзор как карту для ревьюера, путь обработки текста, модули, правила, проверочные данные, практический порядок чтения). Введите их по очереди."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 1,
+            "3": 5,
+            "5": 26
+          }
+        },
+        "brainlint-reviewer-ru-astra": {
+          "positions": 72,
+          "marks": 1,
+          "warnings": 37,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 1,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "Для читателей brainlint-reviewer-ru-astra фрагмент «Снимок репозитория:» не добавляет новой информации. Уберите это предложение."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "brainlint-reviewer-ru-terra": {
+          "positions": 97,
+          "marks": 3,
+          "warnings": 34,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 2,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "RED001",
+            "message": "Для читателей brainlint-reviewer-ru-terra фрагмент «**Репозиторий:** [kmmbvnr/brainlint](https://github.com/kmmbvnr/brainlint) **Рассматриваемый коммит:**» не добавляет новой информации. Уберите это предложение."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "2": 9
+          }
+        },
+        "brainlint-reviewer-ru-luna": {
+          "positions": 160,
+          "marks": 5,
+          "warnings": 41,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "MIS001",
+            "message": "Для читателей brainlint-reviewer-ru-luna результат «Его» расходится с ожиданием «Модель сама решает, трудно ли предложение для читателя». Объясните причину расхождения."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "2": 12
+          }
+        },
+        "brainlint-reviewer-en-terra": {
+          "positions": 121,
+          "marks": 2,
+          "warnings": 30,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 7,
+            "rule_id": "QUD001",
+            "message": "For brainlint-reviewer-en-terra readers, “read an article sentence by sentence” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "tutorial-event-loop-en-terra": {
+          "positions": 26,
+          "marks": 1,
+          "warnings": 11,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "QUD001",
+            "message": "For tutorial-event-loop-en-terra readers, “cooperative multitasking” explains a mechanism before its purpose. Open with the problem it solves."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 4
+          }
+        },
+        "tutorial-db-index-en-luna": {
+          "positions": 46,
+          "marks": 2,
+          "warnings": 17,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 17,
+            "rule_id": "LOD002",
+            "message": "For tutorial-db-index-en-luna readers, “table” depends on an unstated step: Checking more rows takes more time. Supply the missing inference."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 13
+          }
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "positions": 14,
+          "marks": 1,
+          "warnings": 6,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 1,
+            "rule_id": "QUD001",
+            "message": "Для читателей tutorial-git-rebase-ru-astra фрагмент «`git rebase`» описывает механизм до объяснения цели. Начните с постановки задачи."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "positions": 52,
+          "marks": 3,
+          "warnings": 13,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 12,
+            "rule_id": "MIS001",
+            "message": "Для читателей tutorial-tls-handshake-ru-luna результат «Проверяет сервер» расходится с ожиданием «Замочек в браузере означает, что сайт безопасен». Объясните причину расхождения."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {}
+        }
+      }
+    },
+    "D": {
+      "totals": {
+        "positions": 1056,
+        "warnings": 163,
+        "rule_line": 13,
+        "overlap": 18,
+        "quiet_docs": 0
+      },
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "positions": 101,
+          "marks": 3,
+          "warnings": 20,
+          "rule_line": 3,
+          "overlap": 2,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 16,
+            "rule_id": "LOD003",
+            "message": "The reader has no phonetics background, so this unexplained criterion may be hard to interpret when reviewing the rule. A brief clarification would make the finding easier to assess without changing the example. at least 6 consecutive consonant sounds"
+          },
+          "matched_rule_line": {
+            "1": 4,
+            "2": 13,
+            "3": 15
+          },
+          "matched_overlap": {
+            "2": 13,
+            "3": 15
+          },
+          "stats": {
+            "proposed_updates": 72,
+            "usable_none": 75,
+            "error:unavailable": 6,
+            "usable_warning": 20
+          }
+        },
+        "airlint-reviewer-en-terra": {
+          "positions": 114,
+          "marks": 3,
+          "warnings": 15,
+          "rule_line": 1,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 3,
+            "rule_id": "REF001",
+            "message": "“It” could refer to Airlint or the guide, and the sentence does not make clear what the evidence base describes. This matters to a reviewer deciding how much to rely on the guide for a rule change. This guide is based on the supplied file tree, README, user guide, and module docstrings; consult the implementation and tests when reviewing exact behavior."
+          },
+          "matched_rule_line": {
+            "2": 8
+          },
+          "matched_overlap": {
+            "2": 9
+          },
+          "stats": {
+            "proposed_updates": 83,
+            "usable_none": 93,
+            "usable_warning": 15,
+            "error:unavailable": 6
+          }
+        },
+        "airlint-reviewer-en-luna": {
+          "positions": 138,
+          "marks": 5,
+          "warnings": 22,
+          "rule_line": 2,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "LOD003",
+            "message": "This introduces an unfamiliar prosody term without explaining what a breath group is. A brief gloss would let the reader understand the reported issue without disrupting the overview. It analyzes a draft and reports possible trouble spots: stretches of speech that run too long to say comfortably in one breath, awkward sound sequences, or repetitive timing and intonation."
+          },
+          "matched_rule_line": {
+            "2": 6,
+            "3": 13
+          },
+          "matched_overlap": {
+            "1": 4,
+            "2": 6,
+            "3": 14
+          },
+          "stats": {
+            "proposed_updates": 100,
+            "usable_none": 103,
+            "usable_warning": 22,
+            "error:unavailable": 13
+          }
+        },
+        "airlint-reviewer-ru-luna": {
+          "positions": 115,
+          "marks": 5,
+          "warnings": 14,
+          "rule_line": 2,
+          "overlap": 3,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 39,
+            "rule_id": "LOD003",
+            "message": "Это новый технический термин, но в текущем фрагменте не пояснено, что именно входит в структуру; без этого ревьюеру трудно соотнести описание с реализацией. Текст преобразуется в общую структуру (представление текста, с которым далее работают правила), описанную в [`phonetics.py`](src/airlint/phonetics.py):"
+          },
+          "matched_rule_line": {
+            "3": 2,
+            "4": 6
+          },
+          "matched_overlap": {
+            "3": 2,
+            "4": 6,
+            "5": 11
+          },
+          "stats": {
+            "proposed_updates": 92,
+            "usable_none": 85,
+            "usable_warning": 14,
+            "error:unanchored advice": 1,
+            "error:unavailable": 2,
+            "error:request rejected": 1,
+            "error:dependent on rejected request": 12
+          }
+        },
+        "brainlint-reviewer-ru-astra": {
+          "positions": 72,
+          "marks": 1,
+          "warnings": 5,
+          "rule_line": 1,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 7,
+            "rule_id": "LOD003",
+            "message": "Для ревью изменения в правиле или извлечении важно понять, что именно содержат эти сигналы, но здесь термин вводится без пояснения. Рабочий backend `replay` читает извлечённую структуру предложений и сигналы правил — данные о срабатываниях правил — из JSON."
+          },
+          "matched_rule_line": {
+            "1": 3
+          },
+          "matched_overlap": {
+            "1": 3
+          },
+          "stats": {
+            "proposed_updates": 85,
+            "usable_none": 66,
+            "error:unavailable": 1,
+            "usable_warning": 5
+          }
+        },
+        "brainlint-reviewer-ru-terra": {
+          "positions": 97,
+          "marks": 3,
+          "warnings": 17,
+          "rule_line": 1,
+          "overlap": 2,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 13,
+            "rule_id": "LOD003",
+            "message": "«Сигналы» не поясняет, что именно записано, хотя это нужно, чтобы понять вход `replay` и оценить изменение в извлечении. Достаточно назвать их записанными ответами, уже упомянутыми в описании сквозного пути. backend `replay` преобразует заранее записанные ответы в диагностики;"
+          },
+          "matched_rule_line": {
+            "1": 4
+          },
+          "matched_overlap": {
+            "1": 4,
+            "2": 5
+          },
+          "stats": {
+            "proposed_updates": 97,
+            "usable_none": 78,
+            "error:unavailable": 1,
+            "usable_warning": 17,
+            "error:unanchored advice": 1
+          }
+        },
+        "brainlint-reviewer-ru-luna": {
+          "positions": 160,
+          "marks": 5,
+          "warnings": 29,
+          "rule_line": 1,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 7,
+            "rule_id": "LOD003",
+            "message": "«backend» здесь употреблён как знакомый термин, хотя для этого читателя его значение не установлено; краткое пояснение поможет понять роль replay в конвейере. Сквозной путь от входного текста до диагностик можно проверять с помощью backend `replay` (компонента, который подменяет обычный источник сигналов), воспроизводящего заранее записанные сигналы."
+          },
+          "matched_rule_line": {
+            "3": 9
+          },
+          "matched_overlap": {
+            "3": 9
+          },
+          "stats": {
+            "proposed_updates": 155,
+            "usable_none": 126,
+            "error:unavailable": 2,
+            "usable_warning": 29,
+            "error:unanchored advice": 3
+          }
+        },
+        "brainlint-reviewer-en-terra": {
+          "positions": 121,
+          "marks": 2,
+          "warnings": 20,
+          "rule_line": 1,
+          "overlap": 2,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 7,
+            "rule_id": "LOD003",
+            "message": "“Linter” is introduced without explaining what it does, leaving a key term in this definition unclear for a reader with no background in reading research. brainlint is a proposed tool that checks English and Russian explanatory writing for potential issues."
+          },
+          "matched_rule_line": {
+            "2": 12
+          },
+          "matched_overlap": {
+            "1": 7,
+            "2": 12
+          },
+          "stats": {
+            "proposed_updates": 94,
+            "usable_none": 98,
+            "error:unavailable": 3,
+            "usable_warning": 20
+          }
+        },
+        "tutorial-event-loop-en-terra": {
+          "positions": 26,
+          "marks": 1,
+          "warnings": 7,
+          "rule_line": 1,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "LOD003",
+            "message": "This is a new technical term, and the sentence’s definition explains how it works without making the term’s connection to the event loop introduced in the prior step explicit. A brief link would make the mechanism easier to place. The event loop uses **cooperative multitasking**: a task runs until it reaches a point where it can’t proceed without waiting."
+          },
+          "matched_rule_line": {
+            "1": 2
+          },
+          "matched_overlap": {
+            "1": 2
+          },
+          "stats": {
+            "proposed_updates": 18,
+            "usable_none": 17,
+            "usable_warning": 7,
+            "error:unanchored advice": 1,
+            "error:unavailable": 1
+          }
+        },
+        "tutorial-db-index-en-luna": {
+          "positions": 46,
+          "marks": 2,
+          "warnings": 2,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 5,
+            "rule_id": "LOD003",
+            "message": "“Table” is still an unresolved term for this reader, and this analogy relies on understanding it without explaining the term. A brief gloss would make the comparison accessible without disrupting the teaching move. Think of a table—a collection of rows—as a book and an index as the book’s index at the back."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 9,
+            "usable_none": 11,
+            "usable_warning": 2,
+            "error:unavailable": 1,
+            "error:request rejected": 1,
+            "error:dependent on rejected request": 31
+          }
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "positions": 14,
+          "marks": 1,
+          "warnings": 2,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 1,
+            "rule_id": "LOD002",
+            "message": "Чтобы понять, как rebase поможет подготовить ветку к ревью с линейной историей, читателю нужно знать, какую базу выбрать. В этом шаге новая база упомянута, но не названа и не связана с более свежим коммитом. `git rebase` переносит коммиты твоей ветки на выбранную новую базу — например, на более свежий коммит основной ветки, — как если бы ты начал работу от неё."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 2
+          },
+          "stats": {
+            "proposed_updates": 13,
+            "usable_none": 12,
+            "usable_warning": 2
+          }
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "positions": 52,
+          "marks": 3,
+          "warnings": 10,
+          "rule_line": 0,
+          "overlap": 1,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 9,
+            "rule_id": "REF001",
+            "message": "«Он» отсылает к TLS, введённому в предыдущем шаге, но термин ещё не был назван в текущем изложении; при этом сам читатель не знаком с криптографией. Повтор названия снимет неоднозначность без изменения учебного перехода. TLS решает три задачи:"
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {
+            "1": 6
+          },
+          "stats": {
+            "proposed_updates": 39,
+            "usable_none": 38,
+            "usable_warning": 10,
+            "error:unavailable": 4
+          }
+        }
+      }
+    },
+    "E": {
+      "totals": {
+        "positions": 1056,
+        "warnings": 21,
+        "rule_line": 0,
+        "overlap": 0,
+        "quiet_docs": 7
+      },
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "positions": 101,
+          "marks": 3,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 18,
+            "error:unanchored relation": 21,
+            "error:unavailable": 7,
+            "usable_none": 1,
+            "error:request rejected": 1,
+            "error:dependent on rejected request": 71
+          }
+        },
+        "airlint-reviewer-en-terra": {
+          "positions": 114,
+          "marks": 3,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 80,
+            "error:unanchored relation": 103,
+            "error:unavailable": 11
+          }
+        },
+        "airlint-reviewer-en-luna": {
+          "positions": 138,
+          "marks": 5,
+          "warnings": 3,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 74,
+            "rule_id": "LOD003",
+            "message": "The clause introduces an unfamiliar text-to-speech concept as if it were already known. The reader is explicitly unfamiliar with speech models, and the sentence gives no brief cue about what these backends do. Optional text-to-speech models can provide predicted timing and, in supported cases, pitch."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 96,
+            "error:unanchored relation": 118,
+            "error:unavailable": 13,
+            "usable_warning": 3,
+            "usable_none": 4
+          }
+        },
+        "airlint-reviewer-ru-luna": {
+          "positions": 115,
+          "marks": 5,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 69,
+            "error:unanchored relation": 112,
+            "error:unavailable": 3
+          }
+        },
+        "brainlint-reviewer-ru-astra": {
+          "positions": 72,
+          "marks": 1,
+          "warnings": 2,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 47,
+            "rule_id": "LOD002",
+            "message": "The clause asserts the configured severity is applied, but the preceding text never states that rules have a configured severity or explains how it is selected. That missing mechanism matters to a reader reviewing changes to rules; it is a connecting prerequisite, not a claim contradicted by the text. Добавьте после этой фразы: «Серьёзность задаётся в конфигурации для каждого правила.»"
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 60,
+            "error:unanchored relation": 59,
+            "usable_none": 10,
+            "error:unregistered prior": 1,
+            "usable_warning": 2
+          }
+        },
+        "brainlint-reviewer-ru-terra": {
+          "positions": 97,
+          "marks": 3,
+          "warnings": 7,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 23,
+            "rule_id": "MIS001",
+            "message": "This directly corrects the reader’s stated misconception that the model is called separately for each persona. The sentence’s mechanism is clear, and the shared extraction gives the relevant evidence; no further explanation is needed. один общий для всех персон вызов"
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 93,
+            "error:unanchored relation": 86,
+            "usable_warning": 7,
+            "error:unanchored advice": 1,
+            "usable_none": 3
+          }
+        },
+        "brainlint-reviewer-ru-luna": {
+          "positions": 160,
+          "marks": 5,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 103,
+            "error:unanchored relation": 154,
+            "error:unusable advice": 1,
+            "error:unavailable": 3,
+            "error:unanchored advice": 2
+          }
+        },
+        "brainlint-reviewer-en-terra": {
+          "positions": 121,
+          "marks": 2,
+          "warnings": 8,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 15,
+            "rule_id": "LOD003",
+            "message": "The clause is a scope claim, and the exact phrase is marked unfamiliar for this reader. Briefly clarify the distinction relevant to reviewing the pipeline; no evidence here supports a broader claim about what factual checking entails. This is not a general style checker or a factual-accuracy checker (it does not verify whether the article’s claims are true)."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 99,
+            "error:unanchored relation": 98,
+            "usable_warning": 8,
+            "error:unregistered prior": 2,
+            "usable_none": 12,
+            "error:unavailable": 1
+          }
+        },
+        "tutorial-event-loop-en-terra": {
+          "positions": 26,
+          "marks": 1,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 8,
+            "error:unanchored relation": 25,
+            "error:unavailable": 1
+          }
+        },
+        "tutorial-db-index-en-luna": {
+          "positions": 46,
+          "marks": 2,
+          "warnings": 1,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 41,
+            "rule_id": "LOD002",
+            "message": "The claim is useful to this reader’s misconception that indexes only make databases faster, but the text has not yet supplied the causal link needed to understand it: indexes must be updated when data changes. Add that explanation rather than leaving the claim unsupported. **They make writes slower because the database must update them when data changes.**"
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 32,
+            "error:unanchored relation": 40,
+            "error:unavailable": 5,
+            "usable_warning": 1
+          }
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "positions": 14,
+          "marks": 1,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 6,
+            "error:unanchored relation": 9,
+            "error:request rejected": 1,
+            "error:dependent on rejected request": 4
+          }
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "positions": 52,
+          "marks": 3,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 21,
+            "error:unanchored relation": 48,
+            "error:unanchored advice": 1,
+            "error:unavailable": 3
+          }
+        }
+      }
+    },
+    "F": {
+      "totals": {
+        "positions": 1056,
+        "warnings": 9,
+        "rule_line": 0,
+        "overlap": 0,
+        "quiet_docs": 7
+      },
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "positions": 101,
+          "marks": 3,
+          "warnings": 2,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 18,
+            "rule_id": "LOD002",
+            "message": "This is an actionable command, but its backend option is unexplained. For a reviewer who may assume each rule runs alone, the option’s meaning is a useful prerequisite for understanding what the command exercises. The passage does not establish how the backend works, so avoid claiming more than that it selects the rules backend. To inspect a longer passage using the rules backend, run `uv run airlint check draft.md --backend rules --explain`."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 43,
+            "error:unanchored relation": 60,
+            "error:unavailable": 6,
+            "usable_warning": 2,
+            "usable_none": 1,
+            "error:request rejected": 1,
+            "error:dependent on rejected request": 31
+          }
+        },
+        "airlint-reviewer-en-terra": {
+          "positions": 114,
+          "marks": 3,
+          "warnings": 1,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 111,
+            "rule_id": "LOD002",
+            "message": "This heading introduces the ART family, but the passage so far does not explain what ART checks; the reader cannot connect the label to the listed rule purposes. The next part of the table may supply that explanation, so this is not yet an unanswered question or an unfamiliar term treated as known. Add a brief description alongside the heading, such as “Articulation checks,” if that matches the rules that follow."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 73,
+            "error:unanchored relation": 107,
+            "error:unavailable": 6,
+            "usable_warning": 1
+          }
+        },
+        "airlint-reviewer-en-luna": {
+          "positions": 138,
+          "marks": 5,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 29,
+            "error:unanchored relation": 36,
+            "error:request rejected": 1,
+            "error:dependent on rejected request": 101
+          }
+        },
+        "airlint-reviewer-ru-luna": {
+          "positions": 115,
+          "marks": 5,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 59,
+            "error:unanchored relation": 110,
+            "error:unavailable": 5
+          }
+        },
+        "brainlint-reviewer-ru-astra": {
+          "positions": 72,
+          "marks": 1,
+          "warnings": 1,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 53,
+            "rule_id": "LOD002",
+            "message": "Это конкретное требование к поведению replay, но в предыдущих шагах сказано лишь, что записи сопоставляются с предложениями и что для изменённого предложения может потребоваться новая запись. Это не устанавливает, что именно происходит при её отсутствии. Для ревью конвейера читателю важно отличать описанное поведение от требования или неподтверждённого предположения. Укажите источник этого требования или переформулируйте его как требование к реализации: «При отсутствии записи replay должен выдавать ошибку, а не пустой результат или сетевой запрос»."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 53,
+            "error:unanchored relation": 70,
+            "error:unavailable": 1,
+            "usable_warning": 1
+          }
+        },
+        "brainlint-reviewer-ru-terra": {
+          "positions": 97,
+          "marks": 3,
+          "warnings": 2,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 54,
+            "rule_id": "LOD002",
+            "message": "Это конкретное требование для запуска, а не следующий вывод из описанной архитектуры. Для ревьюера важно знать, где проверить его основание, иначе нельзя отличить обязательную версию и инструмент от рекомендации. Требуются Python 3.12+ и `uv` (см. инструкции по установке)."
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 60,
+            "error:unanchored relation": 93,
+            "error:unavailable": 2,
+            "usable_warning": 2
+          }
+        },
+        "brainlint-reviewer-ru-luna": {
+          "positions": 160,
+          "marks": 5,
+          "warnings": 3,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": {
+            "line": 146,
+            "rule_id": "LOD003",
+            "message": "Это новый англоязычный термин, введённый без пояснения. Для ревьюера важно понять, о какой проверке идёт речь; само утверждение «Материал не мотивирован» также пока не подкреплено данными о его цели или функции. «unmotivated» («недостаточно мотивированный материал»)"
+          },
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 105,
+            "error:unanchored relation": 152,
+            "usable_none": 4,
+            "usable_warning": 3,
+            "error:unavailable": 1
+          }
+        },
+        "brainlint-reviewer-en-terra": {
+          "positions": 121,
+          "marks": 2,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 93,
+            "error:unanchored relation": 114,
+            "error:unavailable": 2,
+            "usable_none": 5
+          }
+        },
+        "tutorial-event-loop-en-terra": {
+          "positions": 26,
+          "marks": 1,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 15,
+            "error:unanchored relation": 25,
+            "error:unavailable": 1
+          }
+        },
+        "tutorial-db-index-en-luna": {
+          "positions": 46,
+          "marks": 2,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 19,
+            "error:unanchored relation": 42,
+            "error:unavailable": 4
+          }
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "positions": 14,
+          "marks": 1,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 4,
+            "error:unanchored relation": 14
+          }
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "positions": 52,
+          "marks": 3,
+          "warnings": 0,
+          "rule_line": 0,
+          "overlap": 0,
+          "line_fallback": 0,
+          "first_warning": null,
+          "matched_rule_line": {},
+          "matched_overlap": {},
+          "stats": {
+            "proposed_updates": 21,
+            "error:unanchored relation": 51,
+            "usable_none": 1
+          }
+        }
+      }
+    }
+  },
+  "prior_events": {
+    "B": {
+      "learning|text|": 570,
+      "proposition|ordinary|baseline": 51,
+      "term|profile|known": 45,
+      "term|profile|recognized": 9,
+      "term|profile|unfamiliar": 36,
+      "term|profile|unresolved": 515,
+      "term|text|": 63
+    },
+    "C": {
+      "learning|text|": 570,
+      "proposition|profile|unresolved": 51,
+      "term|profile|known": 45,
+      "term|profile|recognized": 9,
+      "term|profile|unfamiliar": 36,
+      "term|profile|unresolved": 515,
+      "term|text|": 63
+    }
+  },
+  "decision_stats": {
+    "D": {
+      "error:dependent on rejected request": 43,
+      "error:request rejected": 2,
+      "error:unanchored advice": 6,
+      "error:unavailable": 40,
+      "proposed_updates": 857,
+      "usable_none": 802,
+      "usable_warning": 163
+    },
+    "E": {
+      "error:dependent on rejected request": 75,
+      "error:request rejected": 2,
+      "error:unanchored advice": 4,
+      "error:unanchored relation": 873,
+      "error:unavailable": 47,
+      "error:unregistered prior": 3,
+      "error:unusable advice": 1,
+      "proposed_updates": 685,
+      "usable_none": 30,
+      "usable_warning": 21
+    },
+    "F": {
+      "error:dependent on rejected request": 132,
+      "error:request rejected": 2,
+      "error:unanchored relation": 874,
+      "error:unavailable": 28,
+      "proposed_updates": 574,
+      "usable_none": 11,
+      "usable_warning": 9
+    }
+  },
+  "usage": [
+    {
+      "stage": "d9",
+      "component": "d9-D",
+      "status": "complete",
+      "calls": 1011,
+      "input": 23218022,
+      "cached": 16378,
+      "output": 125011,
+      "usd": 2.38283368,
+      "call_seconds": 1649.9160580453463
+    },
+    {
+      "stage": "d9",
+      "component": "d9-D",
+      "status": "error",
+      "calls": 2,
+      "input": null,
+      "cached": null,
+      "output": null,
+      "usd": 0.026953200000000004,
+      "call_seconds": 4.244189084041864
+    },
+    {
+      "stage": "d9",
+      "component": "d9-E",
+      "status": "complete",
+      "calls": 979,
+      "input": 22084599,
+      "cached": 71033,
+      "output": 245202,
+      "usd": 2.32466793,
+      "call_seconds": 2172.068071390968
+    },
+    {
+      "stage": "d9",
+      "component": "d9-E",
+      "status": "error",
+      "calls": 2,
+      "input": null,
+      "cached": null,
+      "output": null,
+      "usd": 0.0097274,
+      "call_seconds": 7.619027500040829
+    },
+    {
+      "stage": "d9",
+      "component": "d9-F",
+      "status": "complete",
+      "calls": 922,
+      "input": 19349886,
+      "cached": 108179,
+      "output": 243251,
+      "usd": 2.04687799,
+      "call_seconds": 2145.5739583792165
+    },
+    {
+      "stage": "d9",
+      "component": "d9-F",
+      "status": "error",
+      "calls": 2,
+      "input": null,
+      "cached": null,
+      "output": null,
+      "usd": 0.0232811,
+      "call_seconds": 6.168847583699971
+    },
+    {
+      "stage": "d9",
+      "component": "d9-priors",
+      "status": "complete",
+      "calls": 963,
+      "input": 362883,
+      "cached": 0,
+      "output": 55281,
+      "usd": 0.06392880000000001,
+      "call_seconds": 901.1489105666988
+    },
+    {
+      "stage": "golden",
+      "component": "331-public",
+      "status": "complete",
+      "calls": 23,
+      "input": 14270,
+      "cached": 0,
+      "output": 2726,
+      "usd": 0.00279,
+      "call_seconds": 33.72736087581143
+    },
+    {
+      "stage": "golden",
+      "component": "D",
+      "status": "complete",
+      "calls": 441,
+      "input": 470253,
+      "cached": 0,
+      "output": 53470,
+      "usd": 0.0737603,
+      "call_seconds": 643.0900965854526
+    },
+    {
+      "stage": "golden",
+      "component": "E",
+      "status": "complete",
+      "calls": 441,
+      "input": 537726,
+      "cached": 0,
+      "output": 103294,
+      "usd": 0.1054196,
+      "call_seconds": 904.3646869482473
+    },
+    {
+      "stage": "golden",
+      "component": "F",
+      "status": "complete",
+      "calls": 427,
+      "input": 660794,
+      "cached": 0,
+      "output": 108626,
+      "usd": 0.12039240000000001,
+      "call_seconds": 917.9888538415544
+    },
+    {
+      "stage": "golden",
+      "component": "F",
+      "status": "error",
+      "calls": 4,
+      "input": null,
+      "cached": null,
+      "output": null,
+      "usd": 0.0052472000000000005,
+      "call_seconds": 12.33195275021717
+    },
+    {
+      "stage": "golden",
+      "component": "priors",
+      "status": "complete",
+      "calls": 213,
+      "input": 62338,
+      "cached": 0,
+      "output": 8323,
+      "usd": 0.0103953,
+      "call_seconds": 220.96274725580588
+    }
+  ]
+}
