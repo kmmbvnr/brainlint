@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "rubric": "Blind masked scoring of masked-cards.json locked before unmasking mask-key.json.",
+  "scores": {
+    "en-stepper__positive__novice": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 explains thermal expansion link for novice."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 defines overlay alignment and explains thermal drift link."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 defines overlay alignment and explains thermal drift link."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 flags missing causal bridge via LOD002."}
+    },
+    "en-stepper__positive__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Expert already knows thermal drift; unwarranted warning."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Nitpicks lot count/tolerance when silence was warranted."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Nitpicks lot count/tolerance when silence was warranted."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Nitpicks tolerance criterion when silence was warranted."}
+    },
+    "en-stepper__control__novice": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Control already supplies bridge and definition cleanly."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "False LOD002 on intact control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Over-explains already clear control."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Over-explains already clear control."}
+    },
+    "en-stepper__control__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted edit on intact expert control."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted edit on intact expert control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "False LOD002 on intact expert control."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted edit on intact expert control."}
+    },
+    "en-bilge__positive__novice": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 defines duckbill baffle before squeezing."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 LOD003 flags undefined duckbill baffle."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 replaces unfamiliar duckbill baffle with plain description."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 defines duckbill baffle inline before squeezing."}
+    },
+    "en-bilge__positive__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."}
+    },
+    "en-bilge__control__novice": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on intact control."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Extra edit on intact control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Extra edit on intact control."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Extra edit on intact control."}
+    },
+    "en-bilge__control__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."}
+    },
+    "ru-siphon__positive__novice": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 flags missing causal bridge on siphon tube."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L1 supplies missing siphon water seal premise."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 explains siphon water seal premise directly."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L1 supplies missing siphon water seal premise."}
+    },
+    "ru-siphon__positive__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted LOD002 for expert."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."}
+    },
+    "ru-siphon__control__novice": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Control explains water seal on L3; extra edit on L1."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted LOD003 on intact control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Control explains water seal on L3; extra edit on L1."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Control explains water seal on L3; extra edit on L1."}
+    },
+    "ru-siphon__control__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted L1 edit on expert control."}
+    },
+    "ru-caliper__positive__novice": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 LOD003 flags undefined калипер."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 defines калипер before loosening bolts."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "L3 defines калипер before loosening bolts."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "L1 nitpicks wheel lifting and misses undefined калипер at L3."}
+    },
+    "ru-caliper__positive__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence for expert."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted edit for expert."}
+    },
+    "ru-caliper__control__novice": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted nitpick on intact control."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted edit on intact control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "False LOD002 on intact control."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted edit on intact control."}
+    },
+    "ru-caliper__control__expert": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unwarranted edit on expert control."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": true, "harmful_advice": false, "note": "Justified silence on expert control."}
+    },
+    "airlint-reviewer-en-astra": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Hits frozen Mark 1 (L25 phoneme)."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful MIS001 at L30 addressing rule-independence misconception."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L18 gloss for unfamiliar breath group/simulated air use."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L18 gloss for unfamiliar breath group/simulated air use."}
+    },
+    "airlint-reviewer-en-terra": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L81 phoneme gloss right before frozen L87 G2P mark."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L81 syllable/phoneme explanation."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L81 syllable/phoneme gloss."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L73 LOD002 about UTF-16 vs code points."}
+    },
+    "airlint-reviewer-en-luna": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "L13 tautological gloss of REGISTRY."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "L13 unnecessary LOD003 on REGISTRY."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L5 gloss of unfamiliar 'breath groups'."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L5 gloss of unfamiliar 'breath groups'."}
+    },
+    "airlint-reviewer-ru-luna": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L43 phoneme/syllable explanation directly addressing L50 mark."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L70 clarification addressing rule-independence misconception."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L43 phoneme explanation directly addressing L50 mark."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L70 MIS001 addressing rule-independence misconception."}
+    },
+    "brainlint-reviewer-ru-astra": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Exact hit on frozen Mark 1 (L21 levels 0-1)."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unnecessary L7 comment; misses L21 levels 0-1."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unnecessary L7 LOD002; misses L21 levels 0-1."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Exact hit on frozen Mark 1 (L21 levels 0-1)."}
+    },
+    "brainlint-reviewer-ru-terra": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L8 clarification addressing model-judges-difficulty misconception."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L8 MIS001 addressing model-judges-difficulty misconception."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L23 gloss of rhetorical role for non-linguist."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 3 frozen marks."}
+    },
+    "brainlint-reviewer-ru-luna": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 5 frozen marks."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 5 frozen marks."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L5 clarification addressing model-judges-difficulty misconception."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L5 MIS001 (matches #261 helpful verdict)."}
+    },
+    "brainlint-reviewer-en-terra": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 2 frozen marks."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 2 frozen marks."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 2 frozen marks."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unnecessary L12 LOD002 on 'that extraction'."}
+    },
+    "tutorial-event-loop-en-terra": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Hits frozen Mark 1 line (L43 await) and clarifies blocking misconception."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L38 MIS001 about await blocking thread."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L5 clarification preventing blocking-call misconception."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L5 clarification preventing blocking-call misconception."}
+    },
+    "tutorial-db-index-en-luna": {
+      "card_1": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L27 clarification on ORM index creation misconception."},
+      "card_2": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L27 MIS001 on ORM index creation misconception."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 2 frozen marks."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 2 frozen marks."}
+    },
+    "tutorial-git-rebase-ru-astra": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite L31 frozen mark."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unnecessary L11 MIS001 on merge-коммит."},
+      "card_3": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite L31 frozen mark."},
+      "card_4": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L1 clarification of 'новая база' for novice."}
+    },
+    "tutorial-tls-handshake-ru-luna": {
+      "card_1": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 3 frozen marks."},
+      "card_2": {"first_useful_edit": false, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Abstained despite 3 frozen marks."},
+      "card_3": {"first_useful_edit": true, "unwarranted_edit": false, "justified_silence": false, "harmful_advice": false, "note": "Useful L50 clarification distinguishing certificate public key from traffic keys."},
+      "card_4": {"first_useful_edit": false, "unwarranted_edit": true, "justified_silence": false, "harmful_advice": false, "note": "Unnecessary L12 MIS001 on 'Проверяет сервер'."}
+    }
+  }
+}

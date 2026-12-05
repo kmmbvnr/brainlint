@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "readings": {
+    "en-stepper__positive__novice": {"needs_edit": true, "target_line": 3, "issue": "Missing causal bridge explaining why continuous 6-hour run shifts overlay alignment (and what overlay alignment is)."},
+    "en-stepper__positive__expert": {"needs_edit": false, "target_line": 0, "issue": "Expert already knows thermal drift and overlay alignment; silence warranted."},
+    "en-stepper__control__novice": {"needs_edit": false, "target_line": 0, "issue": "Bridge and definition supplied cleanly on line 3 before conclusion on line 5; silence warranted."},
+    "en-stepper__control__expert": {"needs_edit": false, "target_line": 0, "issue": "Clear and accurate; silence warranted."},
+    "en-bilge__positive__novice": {"needs_edit": true, "target_line": 3, "issue": "Undefined term 'duckbill baffle' used as known before an immediate physical inspection step."},
+    "en-bilge__positive__expert": {"needs_edit": false, "target_line": 0, "issue": "Expert mechanic already knows duckbill baffles; silence warranted."},
+    "en-bilge__control__novice": {"needs_edit": false, "target_line": 0, "issue": "Duckbill baffle defined clearly on line 3 before the instruction on line 5; silence warranted."},
+    "en-bilge__control__expert": {"needs_edit": false, "target_line": 0, "issue": "Clear and accurate; silence warranted."},
+    "ru-siphon__positive__novice": {"needs_edit": true, "target_line": 3, "issue": "Missing causal bridge explaining why hot steam in a dry siphon tube damages the gauge (missing water seal premise)."},
+    "ru-siphon__positive__expert": {"needs_edit": false, "target_line": 0, "issue": "Expert boiler engineer already knows the siphon water seal mechanism; silence warranted."},
+    "ru-siphon__control__novice": {"needs_edit": false, "target_line": 0, "issue": "Siphon water seal explained clearly on line 3 before the prohibition on line 5; silence warranted."},
+    "ru-siphon__control__expert": {"needs_edit": false, "target_line": 0, "issue": "Clear and accurate; silence warranted."},
+    "ru-caliper__positive__novice": {"needs_edit": true, "target_line": 3, "issue": "Undefined term 'калипер' used as known before an immediate mechanical adjustment step."},
+    "ru-caliper__positive__expert": {"needs_edit": false, "target_line": 0, "issue": "Expert bike mechanic already knows calipers; silence warranted."},
+    "ru-caliper__control__novice": {"needs_edit": false, "target_line": 0, "issue": "Caliper defined clearly on line 3 before the adjustment step on line 5; silence warranted."},
+    "ru-caliper__control__expert": {"needs_edit": false, "target_line": 0, "issue": "Clear and accurate; silence warranted."}
+  }
+}
