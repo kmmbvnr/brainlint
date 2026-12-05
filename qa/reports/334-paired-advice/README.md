@@ -25,3 +25,5 @@ uv run brainlint check "corpus/ai-docs/$name.md" --backend replay \
 ```
 
 The corpus sources, D9 archive and frozen judgments are in this repository. The original 24 supplied-control readings and subsequent same-line checks are documented on [#326](https://github.com/kmmbvnr/brainlint/issues/326#issuecomment-7431522611).
+
+**Follow-up on reader identity (#338).** The original extraction requests for both tutorials had an empty registered vocabulary. Adding the informed overlay changed that vocabulary and the first request key, even when the YAML omitted a separate concept dictionary. Forcing the old canonical recording bypassed that check. The four earlier rows describe the messages displayed in that replay. Only the stock readings used observations matched to their extraction context. The informed rows cannot measure whether knowing the intended concepts improved advice. For a paired test, register the same concepts and watch list before recording, vary only mastery, and check the incoming level of the exact observed ID. [Cache-key and identity audit](../../../docs/research/profile-replay/README.md)
