@@ -14,7 +14,7 @@ from tests.test_rule_decider import evaluate
             "rotate(tile)",
             [],
             marks=pytest.mark.xfail(
-                strict=True, reason="#269: a multiword reference needs an explicit link to the code"
+                strict=True, reason="#273: a multiword reference needs an explicit link to the code"
             ),
         ),
         ("measure(tile)", ["RED001", "QUD001"]),
