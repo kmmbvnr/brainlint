@@ -40,11 +40,11 @@ The practiced readers received the same advice in both arms. Six of eight practi
 
 At integrated `25ee1f9`, [the protocol](protocol.md) froze before scoring and [the transition](replay.py) froze at `6f458e4` before panel execution. It changes only per-reader claim and mastery updates. It preserves source state and existing rule decisions. The complete paired results reproduced on a second offline pass. Formal controls judge editorial advice for simulated readers, with no human participants, paid calls or production changes. Spend was **$0**.
 
-The locally retained QA archive contains original text, profiles, supplied extractions, manifest and the preregistered key. Input digest: `bb4986bdd933e67ef14bc989766f61e1ffb1335dfca71309674bfa9049a3c507`. Key digest: `7ff6de3dde721ec5fe275b14847bd258b0171b8ee735e36557996fc790888258`. Hash each original basename, NUL, file bytes and NUL in filename order. For the key use its original basename `key.json`. QA received 128 masked outputs, digest `e32d40bcb59ceb7749c14744fedef454ad34b06060a53d6e0585a5cc966278a8`, and locked scores before unmasking. The paired runner records actual messages, source claims, pre/post reader claims, mastery, pending steps and links. Run from the repository root:
+The [released QA archive](qa-panel.tar.gz) contains original text, profiles, supplied extractions, manifest and the preregistered key. Input digest: `bb4986bdd933e67ef14bc989766f61e1ffb1335dfca71309674bfa9049a3c507`. Key digest: `7ff6de3dde721ec5fe275b14847bd258b0171b8ee735e36557996fc790888258`. Hash each original basename, NUL, file bytes and NUL in filename order. For the key use its original basename `key.json`. QA received 128 masked outputs, digest `e32d40bcb59ceb7749c14744fedef454ad34b06060a53d6e0585a5cc966278a8`, and locked scores before unmasking. The paired runner records actual messages, source claims, pre/post reader claims, mastery, pending steps and links. Run from the repository root:
 
 ```sh
 panel=$(mktemp -d)
-tar -xzf "$LOCAL_QA_PANEL" -C "$panel"
+tar -xzf docs/research/reader-acceptance/qa-panel.tar.gz -C "$panel"
 uv run python docs/research/reader-acceptance/panel.py "$panel/inputs" "$panel/results.json"
 ```
 
