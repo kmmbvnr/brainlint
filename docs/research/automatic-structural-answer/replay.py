@@ -15,14 +15,11 @@ HERE = Path(__file__).resolve().parent
 README_RECORD = HERE.parent / "question-ownership/readme-record.json"
 
 
-def blob(ref, path):
-    return subprocess.check_output(["git", "show", f"{ref}:{path}"]).decode()
+PANEL_ROOT = HERE.parent / "question-answer-grounding"
 
 
 def inputs():
-    pilot = json.loads(
-        blob("2d61e01", "docs/research/question-answer-grounding/public-pilot/inputs.json")
-    )
+    pilot = json.loads((PANEL_ROOT / "public-pilot/inputs.json").read_bytes())
     rows = {
         f"P{i:02}": {
             "lang": row["lang"],
@@ -32,15 +29,15 @@ def inputs():
         }
         for i, row in enumerate(pilot)
     }
-    lines = blob("bec9a56", "README.md").splitlines(keepends=True)
+    lines = (
+        (HERE / "readme-through-line-69.txt").read_bytes().decode("utf-8").splitlines(keepends=True)
+    )
     for q, n in [
         ("How can I review this recorded version offline?", 61),
         ("How can I select the older recording format for an offline run?", 69),
     ]:
         rows[f"R{n}"] = {"lang": "en", "task": q, "question": q, "prefix": "".join(lines[:n])}
-    fresh = json.loads(
-        blob("1987097", "docs/research/question-answer-grounding/prefix-panel/inputs.json")
-    )
+    fresh = json.loads((PANEL_ROOT / "prefix-panel/inputs.json").read_bytes())
     assert not (rows.keys() & fresh.keys())
     return rows | fresh
 

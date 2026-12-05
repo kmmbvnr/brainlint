@@ -28,7 +28,7 @@ On the original README, the model found and cited the two actual executable comm
 
 ## Offline replay
 
-The 16 independent CC0 cases were authored by QA Codex (GPT-6 family) on 2026-12-05. They distinguish how-to commands from causal explanations and vary target, operation, document structure and whether a later answer has actually appeared. The earlier pilot's CC0 authorship and release are recorded in its manifest. The README is public project documentation at bec9a56. The [responses](responses.json) preserve the exact returned text from all 42 independent sessions. Results can be regenerated without model access:
+The 16 independent CC0 cases were authored by QA Codex (GPT-6 family) on 2026-12-05. They distinguish how-to commands from causal explanations and vary target, operation, document structure and whether a later answer has actually appeared. The earlier pilot's CC0 authorship and release are recorded in its manifest. The README is public project documentation at bec9a56. The [responses](responses.json) preserve the exact returned text from all 42 independent sessions. The replay reads the two public panels and the frozen first 69 README lines from this tree. Run it from the repository or archive root with the project dependencies installed. It needs neither Git history nor model access.
 
 ```sh
 PYTHONPATH=src python docs/research/automatic-structural-answer/replay.py /tmp/brainlint-308-results.json
