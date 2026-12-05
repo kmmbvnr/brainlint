@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "note": "8 distinct, non-mirrored EN/RU topics (4 EN + 4 RU), disjoint from goldens, D9, #265, #314, and #356.",
+  "topics": [
+    {
+      "id": "en-welding",
+      "lang": "en",
+      "concepts": {
+        "weld_pool": "molten weld pool",
+        "slag_inclusion": "slag inclusion",
+        "flux_coating": "flux coating"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Garage hobbyist learning stick welding who knows how to strike an arc but has not learned weld defect inspection.",
+          "goal": "Produce clean, strong multi-pass welds on mild steel brackets.",
+          "overlay": {"weld_pool": 2, "slag_inclusion": 0, "flux_coating": 1},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Certified structural welder who inspects multi-pass stick welds daily.",
+          "goal": "Review the shop checklist before starting a bracket run.",
+          "overlay": {"weld_pool": 3, "slag_inclusion": 3, "flux_coating": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Let the first weld bead cool slightly until the glow fades.\n\nChip and wire-brush every seam thoroughly before laying the second pass so you prevent slag inclusion.\n\nInspect the finished joint under bright side lighting.\n",
+        "control": "Let the first weld bead cool slightly until the glow fades.\n\nChip and wire-brush every seam thoroughly before laying the second pass to prevent slag inclusion.\n\nSlag inclusion occurs when bits of the brittle glass-like crust left behind by the melted flux get trapped inside fresh molten metal and weaken the joint.\n\nInspect the finished joint under bright side lighting.\n"
+      }
+    },
+    {
+      "id": "en-espresso",
+      "lang": "en",
+      "concepts": {
+        "grind_size": "grind size",
+        "channeling": "channeling",
+        "extraction": "coffee extraction"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Home coffee drinker who just bought their first espresso machine and knows how to weigh beans and tamp.",
+          "goal": "Fix sour, watery shots when dialing in a new bag of beans.",
+          "overlay": {"grind_size": 2, "channeling": 0, "extraction": 1},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Specialty head barista who dials in espresso grinders and diagnoses puck channeling daily.",
+          "goal": "Scan the morning dial-in note for the new roast.",
+          "overlay": {"grind_size": 3, "channeling": 3, "extraction": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Keep the coffee dose fixed at eighteen grams when troubleshooting a sour shot.\n\nGrinding much finer than normal often makes the espresso taste even more sour and thin instead of richer.\n\nTry stepping one click coarser and pulling a fresh test shot.\n",
+        "control": "Keep the coffee dose fixed at eighteen grams when troubleshooting a sour shot.\n\nIf you grind too fine, the dense coffee puck blocks even water flow, forcing pressurized water to bore narrow cracks (channeling) through the bed so most grounds stay under-extracted.\n\nAs a result, an overly fine grind can make the espresso taste sour and thin instead of richer.\n\nTry stepping one click coarser and pulling a fresh test shot.\n"
+      }
+    },
+    {
+      "id": "en-antibiotics",
+      "lang": "en",
+      "concepts": {
+        "antibiotic": "antibiotic",
+        "resistant_bacteria": "antibiotic-resistant bacteria",
+        "microbial_selection": "selective survival of tougher bacteria"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Adult patient prescribed oral antibiotics for a bacterial ear infection.",
+          "goal": "Understand why finishing the prescribed course prevents antibiotic resistance.",
+          "overlay": {"antibiotic": 2, "resistant_bacteria": 1, "microbial_selection": 0},
+          "misconceptions": [
+            {
+              "id": "body_becomes_immune",
+              "text": "Antibiotic resistance means a person's own body gets used to the pills so the medicine stops working on them."
+            }
+          ],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Infectious disease clinician who counsels patients on antimicrobial stewardship daily.",
+          "goal": "Check the clinic handout for patient accuracy.",
+          "overlay": {"antibiotic": 3, "resistant_bacteria": 3, "microbial_selection": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Symptoms often improve two or three days after starting an antibiotic course.\n\nStopping early leaves the hardiest bacterial cells alive to multiply and spread antibiotic-resistant strains.\n\nTake every prescribed dose unless your clinician tells you to stop.\n",
+        "control": "Symptoms often improve two or three days after starting an antibiotic course.\n\nResistance does not happen because your body becomes immune to the pills; rather, it is the bacteria themselves that survive and adapt.\n\nStopping early kills only the weakest bacteria and leaves the hardiest bacterial cells alive to multiply into resistant strains.\n\nTake every prescribed dose unless your clinician tells you to stop.\n"
+      }
+    },
+    {
+      "id": "en-sonar",
+      "lang": "en",
+      "concepts": {
+        "sonar_ping": "sonar pulse",
+        "thermocline": "thermocline",
+        "acoustic_refraction": "acoustic refraction"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Undergraduate oceanography student who knows how echo sounding measures depth but has not studied underwater acoustics.",
+          "goal": "Understand why shallow sonar misses targets hiding beneath a cold water layer.",
+          "overlay": {"sonar_ping": 2, "thermocline": 0, "acoustic_refraction": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Naval acoustician who models sound-speed profiles and ray tracing across ocean thermoclines.",
+          "goal": "Review the lab handout summary of shallow-layer shadow zones.",
+          "overlay": {"sonar_ping": 3, "thermocline": 3, "acoustic_refraction": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Surface ocean water warms in the sun while deeper water remains much colder.\n\nBecause of this sharp temperature drop, a shallow sonar pulse bends downward and leaves a blind shadow zone right below the boundary.\n\nOperators therefore lower a towed sensor below the warm surface layer.\n",
+        "control": "Surface ocean water warms in the sun while deeper water remains much colder, separated by a sharp temperature transition called a thermocline.\n\nSound travels faster in warm water than in cold water, so when a shallow sound wave crosses the thermocline at an angle, its wavefront tilts downward toward the slower cold layer (acoustic refraction).\n\nThat downward bending leaves a blind shadow zone just beneath the boundary, so operators lower a towed sensor below the warm surface layer.\n"
+      }
+    },
+    {
+      "id": "ru-concrete",
+      "lang": "ru",
+      "concepts": {
+        "cement": "цементный раствор",
+        "water_cement_ratio": "водоцементное отношение",
+        "hydration": "гидратация цемента"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Владелец дачи, который впервые заливает садовую дорожку и знает только базовый состав бетона (цемент, песок, щебень, вода).",
+          "goal": "Приготовить прочный бетон, который не раскрошится после зимы.",
+          "overlay": {"cement": 2, "water_cement_ratio": 0, "hydration": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Инженер-строитель технолог бетонных смесей, который рассчитывает водоцементное отношение и режимы твердения.",
+          "goal": "Просмотреть короткую памятку по замесу смеси на объекте.",
+          "overlay": {"cement": 3, "water_cement_ratio": 3, "hydration": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "При замесе бетона в бетономешалке часто хочется долить лишней воды, чтобы смесь легче укладывалась.\n\nОднако завышенное водоцементное отношение нарушает гидратацию и оставляет в камне поры, снижая прочность почти вдвое.\n\nДля повышения подвижности лучше добавить пластификатор, а не воду.\n",
+        "control": "При замесе бетона в бетономешалке часто хочется долить лишней воды, чтобы смесь легче укладывалась.\n\nНо цемент твердеет не от высыхания, а за счёт химической реакции с водой (гидратации), и для неё нужна строго ограниченная доля воды — соотношение массы воды к массе цемента (водоцементное отношение).\n\nЛишняя вода не вступает в реакцию, позже испаряется и оставляет в бетоне пустые поры, снижая прочность почти вдвое.\n\nДля повышения подвижности лучше добавить пластификатор, а не воду.\n"
+      }
+    },
+    {
+      "id": "ru-altitude",
+      "lang": "ru",
+      "concepts": {
+        "atmospheric_pressure": "атмосферное давление",
+        "boiling_point": "температура кипения воды",
+        "starch_gelatinization": "разваривание крахмала"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Турист, который впервые идёт в пеший поход на высоту 3000 метров и готовит еду на газовой горелке.",
+          "goal": "Понять, почему макароны в горах приходится варить дольше и брать больше газа.",
+          "overlay": {"atmospheric_pressure": 2, "boiling_point": 1, "starch_gelatinization": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Опытный горный гид с физическим образованием, который регулярно водит группы на 3000–5000 м и знает зависимость температуры кипения от давления.",
+          "goal": "Проверить памятку по расчёту топлива для похода.",
+          "overlay": {"atmospheric_pressure": 3, "boiling_point": 3, "starch_gelatinization": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "На стоянке на высоте три тысячи метров атмосферное давление заметно ниже, чем на уровне моря.\n\nПоэтому макароны и крупы приходится варить ощутимо дольше, даже если вода в котелке активно бурлит.\n\nБерите запас газа или используйте сублиматы, которые достаточно просто залить кипятком.\n",
+        "control": "На стоянке на высоте три тысячи метров атмосферное давление заметно ниже, чем на уровне моря.\n\nПри пониженном давлении вода закипает уже при 90 градусах вместо 100 и выше этой температуры в открытом котелке нагреться не может.\n\nПоскольку продукт готовится в более прохладной воде, макароны и крупы приходится варить ощутимо дольше, даже если вода активно бурлит.\n\nБерите запас газа или используйте сублиматы, которые достаточно просто залить кипятком.\n"
+      }
+    },
+    {
+      "id": "ru-git-gc",
+      "lang": "ru",
+      "concepts": {
+        "git_branch": "ветка Git",
+        "reflog": "журнал ссылок reflog",
+        "garbage_collection": "сборка мусора git gc"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Начинающий разработчик, который пользуется commit, branch и merge, но не знает внутреннее устройство хранилища Git.",
+          "goal": "Понять, можно ли восстановить коммиты после случайного удаления локальной ветки.",
+          "overlay": {"git_branch": 2, "reflog": 0, "garbage_collection": 0},
+          "misconceptions": [
+            {
+              "id": "delete_branch_erases_commits",
+              "text": "Команда удаления ветки git branch -D сразу и безвозвратно стирает все её коммиты с диска."
+            }
+          ],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Старший разработчик, который свободно пользуется git reflog и понимает модель объектов и сборку мусора Git.",
+          "goal": "Свериться с короткой шпаргалкой по восстановлению удалённой ветки.",
+          "overlay": {"git_branch": 3, "reflog": 3, "garbage_collection": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Если вы случайно удалили локальную ветку командой git branch -D, не спешите переписывать работу заново.\n\nВыполните git reflog, найдите хэш последнего коммита и создайте новую ветку на этом коммите.\n\nПосле восстановления проверьте историю через git log.\n",
+        "control": "Если вы случайно удалили локальную ветку командой git branch -D, не спешите переписывать работу заново.\n\nУдаление ветки не стирает сами коммиты с диска: ветка — это лишь указатель на коммит, а сами объекты хранятся в репозитории до плановой очистки (обычно несколько недель).\n\nОткройте журнал недавних позиций HEAD командой git reflog, найдите хэш нужного коммита и создайте на нём новую ветку.\n\nПосле восстановления проверьте историю через git log.\n"
+      }
+    },
+    {
+      "id": "ru-transformer",
+      "lang": "ru",
+      "concepts": {
+        "transformer_core": "сердечник трансформатора",
+        "eddy_currents": "вихревые токи Фуко",
+        "laminated_core": "шихтованный сердечник"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Студент-первокурсник, который знает, что трансформатор состоит из катушек и железного сердечника, но ещё не изучал электромагнитные потери.",
+          "goal": "Понять, почему сердечник силового трансформатора собирают из тонких пластин, а не отливают целиком.",
+          "overlay": {"transformer_core": 2, "eddy_currents": 0, "laminated_core": 0},
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "audience": "secondary",
+          "stereotype": "Инженер-электротехник, проектирующий силовые трансформаторы с шихтованными сердечниками из электротехнической стали.",
+          "goal": "Просмотреть краткое описание конструкции сердечника в учебном конспекте.",
+          "overlay": {"transformer_core": 3, "eddy_currents": 3, "laminated_core": 3},
+          "load_ceiling": 5,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": "Сердечник силового трансформатора почти никогда не делают из цельного куска стали.\n\nВместо этого применяют шихтованный сердечник, чтобы резко снизить вихревые токи Фуко и не перегревать прибор.\n\nМежду слоями дополнительно наносят тонкий слой лака или окалины.\n",
+        "control": "Сердечник силового трансформатора почти никогда не делают из цельного куска стали.\n\nВместо этого применяют шихтованный сердечник — пакет из тонких стальных пластин, изолированных друг от друга слоем лака.\n\nТакая конструкция разрывает путь для вихревых токов Фуко (замкнутых токов, которые переменное магнитное поле наводит прямо внутри металла и которые впустую нагревают сплошную сталь).\n\nВ результате трансформатор работает холоднее и теряет заметно меньше энергии.\n"
+      }
+    }
+  ]
+}

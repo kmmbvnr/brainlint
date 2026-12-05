@@ -152,6 +152,7 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         "decision_gate_blocker",
         "decision_gate_covered",
         "decision_gate_resolved",
+        "decision_gate_sound",
     ):
         value = llm.get(key)
         if type(value) not in (int, float) or not 0 <= value <= 1:

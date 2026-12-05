@@ -737,3 +737,73 @@ def test_multi_persona_batch_and_stage3_parallel_deterministic(monkeypatch, tmp_
         ["novice", "target"],
         ["novice", "target"],
     ]
+
+
+def test_lod002_unsound_edit_withdrawn_by_stage3_soundness_gate(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    text = (
+        "Glass windows thicken at the bottom over centuries because glass flows slowly.\n\n"
+        "Because pressure drops at altitude, pasta needs longer simmering.\n"
+    )
+    personas = [
+        {
+            "id": "novice",
+            "audience": "primary",
+            "stereotype": "Curious reader",
+            "goal": "Understand",
+        }
+    ]
+    cfg = _base_config(personas)
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            q = inp["candidate_finding"]["quote"]
+            if "Glass" in q:
+                # Unsound edit asking author to justify a false physical premise
+                return _preds(
+                    {
+                        "genuine_blocker": 0.70,
+                        "not_already_covered": 0.80,
+                        "not_resolved_immediately": 0.95,
+                        "edit_logically_sound": 0.12,
+                    },
+                    body,
+                )
+            return _preds(
+                {
+                    "genuine_blocker": 0.80,
+                    "not_already_covered": 0.90,
+                    "edit_logically_sound": 0.92,
+                },
+                body,
+            )
+        return _preds({"LOD002": 0.90}, body)
+
+    def stage2_fn(req):
+        cur = json.loads(req["input"][1]["content"])["current_sentence"]
+        if "Glass" in cur:
+            return {
+                "rule": "LOD002",
+                "quote": "Glass windows thicken",
+                "reason": "Explain why glass flows like a liquid over centuries.",
+                "edit": "Add proof that glass flows downward.",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            }
+        return {
+            "rule": "LOD002",
+            "quote": "pasta needs longer simmering",
+            "reason": "Missing bridge: lower pressure lowers the boiling point of water.",
+            "edit": "State that water boils at a lower temperature when air pressure drops.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    extractor = make_openai_extractor(cfg.llm, client=client)
+    result = lint(make_source("bridges.md", text, "md"), cfg, extractor)
+    assert len(result.diagnostics) == 1
+    assert result.diagnostics[0].metrics["sentence"] == "s2"
+    assert result.analysis.steps[0].personas[0].decision.withdrawn["LOD002"] == ["unsound_edit"]
