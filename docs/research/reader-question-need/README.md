@@ -37,7 +37,7 @@ The shared arm retained 92 extra personal question IDs. The personal arm retaine
 
 ## Replay and provenance
 
-QA Codex (GPT-6 family) authored six original passages on 2026-12-05, under CC0. The reconstructed prompt asked for English and Russian practical and explanatory tasks with a runnable answer, a causal answer or neither, plus an irrelevant maintenance question. It crossed exact, absent and unrelated knowledge while holding text constant and froze first edits and personal unanswered IDs separately from author questions. The frozen panel and researcher coding are held locally pending publication approval.
+QA Codex (GPT-6 family) authored six original passages on 2026-12-05, under CC0. The reconstructed prompt asked for English and Russian practical and explanatory tasks with a runnable answer, a causal answer or neither, plus an irrelevant maintenance question. It crossed exact, absent and unrelated knowledge while holding text constant and froze first edits and personal unanswered IDs separately from author questions. The frozen CC0 panel (`panel.json`) and researcher coding (`coding.json`) are published beside `replay.py`; the independent scoring key remains local.
 
 The 36 reading pairs were masked independently by reading. Visible stack histories made arm identity partly inferable. The QA key was frozen before scoring (SHA256 05acc721b340964f2e07701c277a3e570e1d4fb001651c3ea3e49d5a11cd592d), and the masked scores locked before unmasking (e8769d3eac4fec12b9ebc98e45dfb76d7359339277e97f1547be61794fe8c6e2). API spend was $0.
 
