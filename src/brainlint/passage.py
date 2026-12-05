@@ -82,7 +82,13 @@ def passage_review(result):
         for reader in analysis.personas.personas:
             if reader.id not in flagged:
                 continue
-            if dependency:
+            if step.sentence.protected_table_entry:
+                action = "keep"
+                reason = (
+                    "This entry preserves the table’s structure or a reference in the cell.",
+                    "Эта запись сохраняет структуру таблицы или ссылку в ячейке.",
+                )
+            elif dependency:
                 reason = (
                     "Later text returns to this detail.",
                     "Далее текст возвращается к этой детали.",

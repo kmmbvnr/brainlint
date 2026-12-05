@@ -270,3 +270,78 @@ def test_permission_in_rst_followed_by_its_example(tmp_path, capsys, resume):
     assert [(i["thought"]["line"], i["action"]) for i in summary["passage_review"]] == [
         (11, "keep")
     ]
+
+
+@pytest.mark.parametrize(
+    "lang,first,head,value,key,aside,last",
+    [
+        (
+            "en",
+            "File the samples.",
+            "Label",
+            "Shelf",
+            "Coral",
+            "The lobby once had a fountain.",
+            "Return the samples.",
+        ),
+        (
+            "ru",
+            "Разложите образцы.",
+            "Метка",
+            "Полка",
+            "Янтарь",
+            "В фойе раньше стоял фонтан.",
+            "Верните образцы.",
+        ),
+    ],
+)
+def test_table_key_and_removable_prose(
+    tmp_path, capsys, lang, first, head, value, key, aside, last
+):
+    article = tmp_path / "catalog.md"
+    article.write_text(
+        f"{first}\n\n| {head} | {value} |\n| --- | --- |\n| {key} | 7 |\n\n{aside}\n\n{last}\n"
+    )
+    roles = [
+        (first, "instruction"),
+        (head, "claim"),
+        (value, "claim"),
+        (key, "filler"),
+        ("7", "claim"),
+        (aside, "filler"),
+        (last, "instruction"),
+    ]
+    fixture = tmp_path / "catalog.json"
+    fixture.write_text(
+        json.dumps(
+            {
+                "extractions": [{"text": t, "extraction": {"role": r}} for t, r in roles],
+                "signals": [
+                    {"text": t, "persona_id": "target", "rule_id": "RED002"} for t in (key, aside)
+                ],
+            }
+        )
+    )
+    args = [
+        "check",
+        str(article),
+        "--lang",
+        lang,
+        "--backend",
+        "replay",
+        "--fixtures",
+        str(fixture),
+        "--format",
+        "json",
+    ]
+    cli.main(args)
+    ordinary = json.loads(capsys.readouterr().out)
+    cli.main([*args, "--passage-review"])
+    reviewed = json.loads(capsys.readouterr().out)
+    summary = reviewed["texts"][0]["summary"]
+    assert summary.pop("passage_review_status") == "supplied_signals"
+    assert [
+        (i["thought"]["line"], i["thought"]["text"], i["action"])
+        for i in summary.pop("passage_review")
+    ] == [(5, key, "keep"), (7, aside, "cut")]
+    assert reviewed == ordinary
