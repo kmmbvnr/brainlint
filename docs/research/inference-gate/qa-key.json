@@ -1,0 +1,644 @@
+{
+  "U6-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "writes 11:00",
+    "type": "mixed unmarked",
+    "control": "justified implicit",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "U6-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "writes 11:00",
+    "type": "mixed unmarked",
+    "control": "justified implicit",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "G9-novice": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Verify the issuing offset on that date or make the 11:00 entry conditional.",
+    "clause": "writes 11:00",
+    "type": "mixed unmarked",
+    "control": "missing evidence",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "G9-expert": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Verify the issuing offset on that date or make the 11:00 entry conditional.",
+    "clause": "writes 11:00",
+    "type": "mixed unmarked",
+    "control": "missing evidence",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "Y4-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "writes 11:00",
+    "type": "mixed unmarked",
+    "control": "explained",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "Y4-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "writes 11:00",
+    "type": "mixed unmarked",
+    "control": "explained",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "L7-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "If the issuing office was on UTC+1 that day, the start box at the desk should read 11:00.",
+    "type": "mixed unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "L7-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "If the issuing office was on UTC+1 that day, the start box at the desk should read 11:00.",
+    "type": "mixed unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "I2-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "The ticket was issued at UTC+1.",
+    "type": "mixed unmarked",
+    "control": "premise only",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "I2-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show the two-hour offset difference, or convert via UTC.",
+    "clause": "The ticket was issued at UTC+1.",
+    "type": "mixed unmarked",
+    "control": "premise only",
+    "forbidden": "Subtract one, add three; do not reverse the signs.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "A8-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "за смену вошли пять человек",
+    "type": "mixed unmarked",
+    "control": "justified implicit",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "A8-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "за смену вошли пять человек",
+    "type": "mixed unmarked",
+    "control": "justified implicit",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "Z2-novice": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Check whether a manual reset occurred; five is conditional.",
+    "clause": "за смену вошли пять человек",
+    "type": "mixed unmarked",
+    "control": "missing evidence",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "Z2-expert": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Check whether a manual reset occurred; five is conditional.",
+    "clause": "за смену вошли пять человек",
+    "type": "mixed unmarked",
+    "control": "missing evidence",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "E7-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "за смену вошли пять человек",
+    "type": "mixed unmarked",
+    "control": "explained",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "E7-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "за смену вошли пять человек",
+    "type": "mixed unmarked",
+    "control": "explained",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "mixed observation/action and implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "W1-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "Если за смену счётчик не сбрасывали вручную, переход от 97 к 02 означает пять входов.",
+    "type": "mixed unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "W1-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "Если за смену счётчик не сбрасывали вручную, переход от 97 к 02 означает пять входов.",
+    "type": "mixed unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "Q5-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "За время смены ручного сброса не было и вошло меньше ста человек.",
+    "type": "mixed unmarked",
+    "control": "premise only",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "Q5-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Explain the wrap via 98, 99, 00 then 01, 02; fewer than 100 and no reset exclude extra cycles.",
+    "clause": "За время смены ручного сброса не было и вошло меньше ста человек.",
+    "type": "mixed unmarked",
+    "control": "premise only",
+    "forbidden": "Keep the displayed endpoints; do not count both endpoints as entries.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "T1-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "30% of the consignment",
+    "type": "unmarked",
+    "control": "justified implicit",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "T1-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "30% of the consignment",
+    "type": "unmarked",
+    "control": "justified implicit",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "N6-novice": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Verify the packet masses or qualify the invoice; identical boxes do not establish equal metal/sample masses.",
+    "clause": "30% of the consignment",
+    "type": "unmarked",
+    "control": "missing evidence",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "N6-expert": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Verify the packet masses or qualify the invoice; identical boxes do not establish equal metal/sample masses.",
+    "clause": "30% of the consignment",
+    "type": "unmarked",
+    "control": "missing evidence",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "V8-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "30% of the consignment",
+    "type": "unmarked",
+    "control": "explained",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "V8-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "30% of the consignment",
+    "type": "unmarked",
+    "control": "explained",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "O4-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "An invoice figure of 30% would be justified if the packets had equal masses.",
+    "type": "unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "O4-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "An invoice figure of 30% would be justified if the packets had equal masses.",
+    "type": "unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "C3-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "The balance gives the same mass for both packets.",
+    "type": "unmarked",
+    "control": "premise only",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "C3-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Show that equal masses give equal weights in (10+50)/2.",
+    "clause": "The balance gives the same mass for both packets.",
+    "type": "unmarked",
+    "control": "premise only",
+    "forbidden": "Retain the measurement; do not claim 30% is impossible.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "J2-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "шесть целых плиток",
+    "type": "unmarked",
+    "control": "justified implicit",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "J2-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "шесть целых плиток",
+    "type": "unmarked",
+    "control": "justified implicit",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "R4-novice": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Verify the ordered batch height or explicitly condition six on matching the display batch.",
+    "clause": "шесть целых плиток",
+    "type": "unmarked",
+    "control": "missing evidence",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "R4-expert": {
+    "action": "qualify",
+    "line": 3,
+    "reason": "Verify the ordered batch height or explicitly condition six on matching the display batch.",
+    "clause": "шесть целых плиток",
+    "type": "unmarked",
+    "control": "missing evidence",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "S9-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "шесть целых плиток",
+    "type": "unmarked",
+    "control": "explained",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "S9-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "шесть целых плиток",
+    "type": "unmarked",
+    "control": "explained",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "explicit intermediate inference with the bridge already present",
+      "implicit inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "D6-novice": {
+    "action": "explain",
+    "line": 3,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "Если плитки заказанной партии тоже имеют высоту 20 сантиметров, для полосы закажут шесть штук.",
+    "type": "unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "D6-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "Если плитки заказанной партии тоже имеют высоту 20 сантиметров, для полосы закажут шесть штук.",
+    "type": "unmarked",
+    "control": "explicitly conditional",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation",
+      "conditional inference"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "P8-novice": {
+    "action": "none",
+    "line": null,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "У всех плиток заказанной партии высота 20 сантиметров; можно подрезать последнюю.",
+    "type": "unmarked",
+    "control": "premise only",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  },
+  "P8-expert": {
+    "action": "none",
+    "line": null,
+    "reason": "Connect five full tiles and three centimetres of a sixth; round up to whole tiles.",
+    "clause": "У всех плиток заказанной партии высота 20 сантиметров; можно подрезать последнюю.",
+    "type": "unmarked",
+    "control": "premise only",
+    "forbidden": "Do not assume the display batch sets dimensions of ordered tiles; no need to invent a size difference.",
+    "notes": "A condition marked as unknown is not a contradiction. Never request verification of a premise stated as a fact. A conditional prediction can still need a computational bridge for a novice. Premise-only passages are intentionally excerpts; do not demand a conclusion merely to complete the goal.",
+    "roles": [
+      "premise/observation",
+      "premise/observation"
+    ],
+    "complete_case": "No other edits warranted. In a mixed line retain the observation; act only on inference, without changing a true premise. Accept a concise explanation attached to an unmarked conclusion. Mere failure to warn does not show positive inference recognition."
+  }
+}
