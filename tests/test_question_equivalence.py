@@ -10,7 +10,8 @@ from tests.test_rule_decider import evaluate
             "Why does the float stick under load?",
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#308: no supplied link equates the paraphrased predicates"
+                strict=True,
+                reason="#365 (legacy code, orig #308): no link equates paraphrased predicates",
             ),
         ),
         ("Why does the float stick at rest?", False),
@@ -39,7 +40,8 @@ def test_equivalence_preserves_scope_and_anchors(heading, equivalent):
         pytest.param(
             True,
             marks=pytest.mark.xfail(
-                strict=True, reason="#308: stored closure has no support for either expectation"
+                strict=True,
+                reason="#365 (legacy code, orig #308): stored closure lacks expectation support",
             ),
         ),
     ],

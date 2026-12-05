@@ -1,0 +1,273 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "ru_ref001_and_red001.md",
+  "recorded_with": {
+    "backend": "openai",
+    "decider": "luna",
+    "lang": "ru",
+    "date": "2026-12-05",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "В современном быстро меняющемся мире технологий важно идти в ногу со временем.",
+      "extraction": {
+        "role": "motivation",
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В современном быстро меняющемся мире технологий важно идти в ногу со временем."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "motivation",
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "В современном быстро меняющемся мире технологий важно идти в ногу со временем."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    },
+    {
+      "text": "Затем примените те самые три скрипта, о которых говорилось выше, в строгом порядке.",
+      "extraction": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:scripts",
+            "surface": "три скрипта",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:scripts",
+            "target": "",
+            "given": "",
+            "proposition": "Существуют три скрипта, о которых говорилось выше.",
+            "stated_in_text": false
+          },
+          {
+            "concept": "new:script_order",
+            "target": "",
+            "given": "",
+            "proposition": "Три скрипта нужно применять в определённой последовательности.",
+            "stated_in_text": true
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Следует применить три скрипта в строгом порядке."
+        ],
+        "answers": []
+      },
+      "prompt_version": "extract-v5",
+      "raw": {
+        "role": "instruction",
+        "introduced": [],
+        "used": [
+          {
+            "concept": "new:scripts",
+            "surface": "три скрипта",
+            "named": true
+          }
+        ],
+        "prerequisites": [
+          {
+            "concept": "new:scripts",
+            "proposition": "Существуют три скрипта, о которых говорилось выше.",
+            "stated_in_text": false,
+            "target": "",
+            "given": ""
+          },
+          {
+            "concept": "new:script_order",
+            "proposition": "Три скрипта нужно применять в определённой последовательности.",
+            "stated_in_text": true,
+            "target": "",
+            "given": ""
+          }
+        ],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": [
+          "Следует применить три скрипта в строгом порядке."
+        ],
+        "experiment": null,
+        "answers": []
+      }
+    }
+  ],
+  "goal_responses": {
+    "51cbf53b168e2d3ca5a5b464b515257928897d589987bb03fe2b1d0c9f0f58d1": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.01
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.03
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.01
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.94
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 996,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 996
+      }
+    },
+    "8c8ebf9a31cde739e070a39db4b837255e43573b9a3881a89341a17a6e103cdc": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 1.0
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.51
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.89
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.12
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.87
+        }
+      ],
+      "usage": {
+        "input_tokens": 1057,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1057
+      }
+    },
+    "6cc5746a58799f3c5bf24fb3350e64a71c2bbb167c45ae5e6c3d9a3492ffa328": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "genuine_blocker",
+          "probability": 0.96
+        },
+        {
+          "type": "predicate",
+          "name": "not_already_covered",
+          "probability": 0.99
+        }
+      ],
+      "usage": {
+        "input_tokens": 614,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 614
+      }
+    },
+    "806fc08b1fb3bec2be7943a89b657539766e704a4012824eb5b67e93344e9c30": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "genuine_blocker",
+          "probability": 0.94
+        }
+      ],
+      "usage": {
+        "input_tokens": 403,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 403
+      }
+    }
+  },
+  "reader_decisions": {
+    "c2675e0eb31076d3d59c3c3dd888c3deaa8081ec38ccc80ac880aa9e02df6276": {
+      "rule": "RED001",
+      "quote": "В современном быстро меняющемся мире технологий важно идти в ногу со временем.",
+      "reason": "Общая фраза не помогает обновить клиент до новой версии и не добавляет полезной информации.",
+      "edit": "Удалить предложение.",
+      "taught_terms": [],
+      "addressed_misconceptions": []
+    },
+    "2e0c27065142e65ba22ddbfb0958b9d174389669de105dcc8b677d71839f3064": {
+      "rule": "REF001",
+      "quote": "те самые три скрипта, о которых говорилось выше",
+      "reason": "В предыдущем тексте не упоминались три скрипта, поэтому непонятно, какие именно нужно применить.",
+      "edit": "Перечислите три скрипта до этой инструкции или укажите их названия здесь.",
+      "taught_terms": [],
+      "addressed_misconceptions": []
+    }
+  },
+  "signals": []
+}

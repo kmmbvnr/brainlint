@@ -26,6 +26,83 @@ from replay import BUNDLE_SHA, REFERENCE, run  # noqa: E402
 from score import CORPUS, measure  # noqa: E402
 
 BASELINE = Path("qa/baseline/quality.json")
+LUNA_GATE_DIR = ROOT / "fixtures/luna_gate"
+
+
+def luna_gate():
+    """Replay recorded decider: luna regression cases offline (EN + RU, positive + silence)."""
+    from brainlint.config import load_config
+    from brainlint.linter import lint
+    from brainlint.sources import make_source
+
+    cases = json.loads((LUNA_GATE_DIR / "cases.json").read_text(encoding="utf-8"))
+    failures = []
+    for case in cases:
+        cfg = load_config(
+            overrides={
+                "lang": case["lang"],
+                "decider": "luna",
+                "concepts": case["concepts"],
+                "personas": case["personas"],
+                "llm": {
+                    "backend": "replay",
+                    "fixtures": str(LUNA_GATE_DIR / case["fixture"]),
+                },
+            }
+        )
+        res = lint(make_source(f"{case['id']}.md", case["text"], "md"), cfg)
+        by_persona: dict[str, set[str]] = {}
+        for d in res.diagnostics:
+            for pid in d.metrics.get("personas", []):
+                by_persona.setdefault(pid, set()).add(d.rule_id)
+        exp = case["expect"]
+        for k, val in exp.items():
+            if k.endswith("_has"):
+                pid = k.removesuffix("_has")
+                missing = set(val) - by_persona.get(pid, set())
+                if missing:
+                    failures.append(f"luna_gate {case['id']} ({pid}): missing {sorted(missing)}")
+            elif k.endswith("_silent") and val:
+                pid = k.removesuffix("_silent")
+                if by_persona.get(pid):
+                    got = sorted(by_persona[pid])
+                    failures.append(f"luna_gate {case['id']} ({pid}): expected silence, got {got}")
+            elif k.endswith("_nonempty") and val:
+                pid = k.removesuffix("_nonempty")
+                if not by_persona.get(pid):
+                    failures.append(
+                        f"luna_gate {case['id']} ({pid}): expected finding, got silence"
+                    )
+    return len(cases), failures
+
+
+def all_rules_smoke():
+    """Verify enabling all 11 rules together completes cleanly on replay without errors."""
+    from brainlint.config import load_config
+    from brainlint.linter import lint
+    from brainlint.rules import REGISTRY
+    from brainlint.rules.decider import RuleDecider
+    from brainlint.sources import read_source
+
+    case_path = sorted((ROOT / "golden").glob("*.yaml"))[0]
+    sample_case = yaml.safe_load(case_path.read_text(encoding="utf-8"))
+    cfg = load_config(
+        overrides={
+            "lang": sample_case["language"],
+            "decider": "code",
+            "personas": sample_case["personas"],
+            "concepts": sample_case["concepts"],
+            "rules": {rid: {"enabled": True} for rid in REGISTRY},
+            "llm": {
+                "backend": "replay",
+                "fixtures": str(ROOT / "fixtures/golden" / (case_path.stem + ".json")),
+            },
+        }
+    )
+    res = lint(
+        read_source(str(ROOT / "golden" / sample_case["text"])), cfg, decider=RuleDecider(cfg)
+    )
+    return len(res.diagnostics)
 
 
 def d9_metrics():
@@ -123,10 +200,16 @@ def main():
         for rule in sorted(set(PRIORITY) | totals.keys())
     }
     d9 = d9_metrics()
+    luna_count, luna_failures = luna_gate()
+    all_rules_diags = all_rules_smoke()
     current = {"golden": golden, "d9": d9}
     if args.write_baseline:
         BASELINE.write_text(json.dumps(current, indent=2) + "\n")
-    failures = regressions(json.loads(BASELINE.read_bytes()), current) + baseline_policy(current)
+    failures = (
+        regressions(json.loads(BASELINE.read_bytes()), current)
+        + baseline_policy(current)
+        + luna_failures
+    )
     lines = [
         "### Golden hard windows (30 cases)",
         "",
@@ -140,6 +223,8 @@ def main():
             "",
             f"D9 (12 documents): {d9['exact']}/32 exact rule + line, "
             f"{d9['overlaps']}/34 evidence overlaps, {d9['warnings']} warnings.",
+            f"LunaDecider offline gate: {luna_count - len(luna_failures)}/{luna_count} passed; "
+            f"all-11-rules smoke check ok ({all_rules_diags} diagnostics).",
             *failures,
         ]
     )

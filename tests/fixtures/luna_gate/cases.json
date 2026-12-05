@@ -1,0 +1,139 @@
+[
+  {
+    "id": "en_lod003_and_expert_silence",
+    "lang": "en",
+    "concepts": {
+      "crazing": "crazing",
+      "glaze": "stoneware glaze"
+    },
+    "personas": [
+      {
+        "id": "novice",
+        "audience": "primary",
+        "stereotype": "Hobby potter firing stoneware mugs for the first time who has not studied glaze defects.",
+        "goal": "Adjust the glaze schedule so mugs stay watertight.",
+        "overlay": {
+          "glaze": 2,
+          "crazing": 0
+        },
+        "load_ceiling": 3,
+        "informativeness_floor": 0
+      },
+      {
+        "id": "expert",
+        "audience": "secondary",
+        "stereotype": "Studio ceramicist who formulates stoneware glazes and diagnoses firing defects daily.",
+        "goal": "Check the glaze reminder before loading the kiln.",
+        "overlay": {
+          "glaze": 3,
+          "crazing": 3
+        },
+        "load_ceiling": 5,
+        "informativeness_floor": 0
+      }
+    ],
+    "text": "Let the kiln cool naturally before opening the lid.\n\nIf you see crazing on the test tile, raise the silica ratio in the stoneware glaze.\n",
+    "expect": {
+      "novice_has": [
+        "LOD003"
+      ],
+      "expert_silent": true
+    },
+    "fixture": "en_lod003_and_expert_silence.json"
+  },
+  {
+    "id": "en_cataphora_silence",
+    "lang": "en",
+    "concepts": {
+      "crazing": "crazing",
+      "glaze": "stoneware glaze"
+    },
+    "personas": [
+      {
+        "id": "novice",
+        "audience": "primary",
+        "stereotype": "Hobby potter firing stoneware mugs for the first time who has not studied glaze defects.",
+        "goal": "Adjust the glaze schedule so mugs stay watertight.",
+        "overlay": {
+          "glaze": 2,
+          "crazing": 0
+        },
+        "load_ceiling": 3,
+        "informativeness_floor": 0
+      }
+    ],
+    "text": "Check the test tile for crazing before dipping the next batch.\n\nCrazing is a fine network of hairline cracks that forms when the glaze shrinks faster than the clay body.\n",
+    "expect": {
+      "novice_silent": true
+    },
+    "fixture": "en_cataphora_silence.json"
+  },
+  {
+    "id": "ru_ref001_and_red001",
+    "lang": "ru",
+    "concepts": {},
+    "personas": [
+      {
+        "id": "target",
+        "audience": "primary",
+        "stereotype": "Разработчик, читающий краткую инструкцию по обновлению утилиты.",
+        "goal": "Быстро обновить клиент до новой версии.",
+        "load_ceiling": 3,
+        "informativeness_floor": 0
+      }
+    ],
+    "text": "В современном быстро меняющемся мире технологий важно идти в ногу со временем.\n\nЗатем примените те самые три скрипта, о которых говорилось выше, в строгом порядке.\n",
+    "expect": {
+      "target_has": [
+        "REF001"
+      ]
+    },
+    "fixture": "ru_ref001_and_red001.json"
+  },
+  {
+    "id": "ru_mis001_and_expert_silence",
+    "lang": "ru",
+    "concepts": {
+      "antibodies": "антитела",
+      "memory_b_cells": "B-клетки памяти"
+    },
+    "personas": [
+      {
+        "id": "novice",
+        "audience": "primary",
+        "stereotype": "Взрослый пациент без медицинского образования.",
+        "goal": "Понять, сохраняется ли защита после снижения уровня антител.",
+        "overlay": {
+          "antibodies": 2,
+          "memory_b_cells": 0
+        },
+        "misconceptions": [
+          {
+            "id": "antibodies_forever",
+            "text": "Защита после прививки работает только пока антитела постоянно плавают в крови, а при их снижении иммунитет исчезает полностью."
+          }
+        ],
+        "load_ceiling": 3,
+        "informativeness_floor": 0
+      },
+      {
+        "id": "expert",
+        "audience": "secondary",
+        "stereotype": "Врач-иммунолог, изучающий B-клетки памяти.",
+        "goal": "Сверить краткую заметку о ревакцинации.",
+        "overlay": {
+          "antibodies": 3,
+          "memory_b_cells": 3
+        },
+        "load_ceiling": 5,
+        "informativeness_floor": 0
+      }
+    ],
+    "text": "Через несколько месяцев после прививки концентрация антител в анализе крови снижается.\n\nПри повторной встрече с вирусом организм всё равно быстро запускает защиту за счёт B-клеток памяти.\n",
+    "expect": {
+      "novice_nonempty": true,
+      "expert_silent": true
+    },
+    "fixture": "ru_mis001_and_expert_silence.json"
+  }
+]

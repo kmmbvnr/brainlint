@@ -12,18 +12,23 @@ EN_CONFIG = EXAMPLES / "en" / "brainlint.yaml"
 RU_CONFIG = EXAMPLES / "ru" / "brainlint.yaml"
 
 
+RETIRED_XFAIL_ISSUES = {"#271", "#273", "#281", "#308", "#315", "#319"}
+
+
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     for item in items:
         for mark in item.iter_markers("xfail"):
             reason = mark.kwargs.get("reason")
-            if (
-                mark.kwargs.get("strict") is not True
-                or not isinstance(reason, str)
-                or not re.search(r"(?<!\w)#[1-9]\d*\b", reason)
-            ):
+            match = re.match(r"^\s*(#[1-9]\d*)\b", reason) if isinstance(reason, str) else None
+            if mark.kwargs.get("strict") is not True or match is None:
                 raise pytest.UsageError(
-                    f"{item.nodeid}: xfail requires explicit strict=True and an issue "
-                    "reference such as #123 in its reason"
+                    f"{item.nodeid}: xfail requires explicit strict=True and a leading open issue "
+                    "reference such as #365 in its reason"
+                )
+            if match.group(1) in RETIRED_XFAIL_ISSUES:
+                raise pytest.UsageError(
+                    f"{item.nodeid}: xfail primary issue {match.group(1)} is closed; "
+                    "re-point to an open tracker (e.g. #365 for legacy decider: code)"
                 )
 
 
