@@ -13,6 +13,8 @@ The prospective test covered eight two-sentence readings in two language familie
 | Harmful history edits | 1/8 | 1/8 |
 | Harmful target edits | 0/8 | 1/8 |
 
+Only 1/6 supported-to-changed contrasts was correct at both targets in each arm. Requiring correct first advice across both complete readings gave 1/6 with empty state and 0/6 with acquired state. [Independent QA verdict](https://github.com/kmmbvnr/brainlint/issues/331#issuecomment-7431541421)
+
 Six of eight readings had the same substantive target outcome across arms. In both languages, the empty arm stayed silent on the supported history and on two of the three histories requiring an edit. The acquired arm stayed silent in the same four required-edit cases. In English it also asked to cut the correct instruction. A warning on both sides of a contrast does not establish correct discrimination. Literal quotes located the interventions, but the reason still needed independent checking. QA noted that the English imperative could itself supply a local rule on F9 and R2, making the strict missing-evidence judgment debatable. The Russian target explicitly signals a conclusion. This is a small matched panel with one model draw per distinct request.
 
 The first step proposed seven facts, all accepted with a verbatim quote. The next request contained the accepted fact in 7/8 readings. The model proposed no update on F9 (staff packet versus visitor packet), so both target arms shared the same request and missed the scope problem. There were no proposed resolutions or rejected quotes at acquisition. The eight history decisions included one warning, on P6. Its suggested change transferred the morning rule to the evening report without evidence.
