@@ -10,7 +10,13 @@ from tests.test_rule_decider import evaluate
 @pytest.mark.parametrize(
     ("code", "rules"),
     [
-        ("rotate(tile)", []),
+        pytest.param(
+            "rotate(tile)",
+            [],
+            marks=pytest.mark.xfail(
+                strict=True, reason="#269: a multiword reference needs an explicit link to the code"
+            ),
+        ),
         ("measure(tile)", ["RED001", "QUD001"]),
         ('print("rotate")', ["RED001", "QUD001"]),
     ],

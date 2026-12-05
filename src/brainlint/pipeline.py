@@ -29,41 +29,6 @@ from brainlint.reader import advance, prepare, word_count
 from brainlint.terms import TermEvidence
 
 
-def _grounded_observation(given, target, context):
-    """Resolve a short observed property against its immediately preceding referent."""
-    if len(context.read_so_far) < 2:
-        return False
-    observed = re.fullmatch(
-        r"the (?P<feature>\w+) (?P<prep>on|in|of) the (?P<object>\w+) "
-        r"(?P<predicate>(?:is|was) [\w -]+)[.!]?",
-        given,
-    )
-    if not observed:
-        return False
-    feature, prep, owner, predicate = observed.groups()
-    # One observed object's property can ground a decision about that object.
-    # It does not establish a general rule about the entire population.
-    if not re.search(rf"\b(?:(?:this|that|the) {owner}|it)\b", target):
-        return False
-    introduction, observation = context.read_so_far[-2:]
-    if observation.text.casefold().strip(" .!") != f"the {feature} {predicate}":
-        return False
-    attachment = rf"\bthe {feature} {prep} the (?:\w+ of the )?{owner}\b"
-    instruction = introduction.text.strip(" .!")
-    attention = r"(?:look at|inspect|examine|check|observe|locate|find) "
-    if re.fullmatch(attention + attachment, instruction, re.I):
-        return True
-    # A local claim can resolve "the front" to "the front of the envelope".
-    # Require the short source relation and an independently mentioned owner.
-    relation = re.fullmatch(attention + rf"the {feature} {prep} the (\w+)", instruction, re.I)
-    if not relation or not any(
-        re.search(rf"\b{owner}\b", sentence.text, re.I) for sentence in context.read_so_far[-3:-2]
-    ):
-        return False
-    expanded = rf"\bthe {feature} {prep} the {re.escape(relation[1])} of the {owner}\b"
-    return any(re.search(expanded, claim, re.I) for claim in context.claims[-2:])
-
-
 def _supported_premise(pre, sentence, extraction, context):
     if pre.stated_in_text:
         return True
@@ -71,6 +36,9 @@ def _supported_premise(pre, sentence, extraction, context):
         target = (pre.target or "").strip().casefold()
         given = (pre.given or "").strip().casefold()
         if not target or not given or given == target or target not in sentence.text.casefold():
+            return False
+        if given.strip(" .") == pre.proposition.strip(" .").casefold():
+            # Repeating the supplied fact cannot explain its application to a new conclusion.
             return False
         # An explanation can introduce a relation and assert it in other words.
         # Requiring that same assertion as a premise would create a circular gap.
@@ -83,23 +51,9 @@ def _supported_premise(pre, sentence, extraction, context):
         ):
             return False
         sources = [sentence.text, *context.claims, *(s.text for s in context.read_so_far)]
-        return any(given in source.casefold() for source in sources) or _grounded_observation(
-            given, target, context
-        )
-    # Older recordings lack the two evidence fields. A signpost with a topic gloss
-    # supplies no inferential link. A transition can still draw a conclusion.
-    gloss = re.search(
-        r"\b(?:is (?:an? |the )?(?:field|discipline|branch|name|term)|"
-        r"means|называется|область знаний|раздел науки)\b",
-        pre.proposition,
-        re.I,
-    )
-    inference = re.search(
-        r"\b(?:therefore|because|thus|hence|so|следовательно|поэтому|поскольку)\b",
-        sentence.text,
-        re.I,
-    )
-    return not (gloss and extraction.role == Role.TRANSITION and not inference)
+        return any(given in source.casefold() for source in sources)
+    # A legacy observation supplies no source spans for a signpost's alleged inference.
+    return extraction.role != Role.TRANSITION
 
 
 def _observation_bridge(pre, extraction, previous, context, terms):
@@ -117,49 +71,24 @@ def _observation_bridge(pre, extraction, previous, context, terms):
     observed_ids = set()
     if previous and given in previous[0].text.casefold():
         observed_ids = set(previous[1].concept_ids())
-    questions = [
-        " " + match_key(q.text) + " "
-        for q in context.open_questions
-        if q.id in extraction.questions_closed
-    ]
-
-    # Legacy observations may have no concept annotations. Require a textual
-    # link as well as the question closure, allowing inflection in the quotation.
-    def stems(text):
-        return {
-            w[:4]
-            for w in match_key(text).split()
-            if len(w) >= 4
-            and w not in {"with", "that", "this", "from", "then", "when", "which", "есть", "этот"}
-        }
-
-    cited = bool(stems(given) & stems(pre.proposition))
-    explicit_outcomes = set()
-    question_outcomes = set()
-    for ref in extraction.used:
-        if (
-            not ref.span
-            or ref.surface.casefold() not in pre.target.casefold()
-            or ref.concept == pre.concept
-            or ref.concept in observed_ids
-        ):
-            continue
-        names = terms.term_names.get(ref.concept, ())
-        # Either the observation names the given concept and the premise names
-        # the inferred outcome, or an earlier question explicitly asks about
-        # that outcome and the premise relates it back to the observation.
-        adjacent = pre.concept in observed_ids and any(" " + n + " " in proposition for n in names)
-        asked = cited and any(
-            " " + n + " " in question
-            and any(len(w) > 3 and " " + w + " " in proposition for w in n.split())
-            for n in names
-            for question in questions
+    closed_questions = [q for q in context.open_questions if q.id in extraction.questions_closed]
+    outcomes = {
+        ref.concept
+        for ref in extraction.used
+        if ref.span
+        and ref.surface.casefold() in pre.target.casefold()
+        and ref.concept not in observed_ids
+        and (
+            (
+                pre.concept in observed_ids
+                and any(
+                    " " + name + " " in proposition
+                    for name in terms.term_names.get(ref.concept, ())
+                )
+            )
+            or any(ref.surface.casefold() in q.text.casefold() for q in closed_questions)
         )
-        if adjacent:
-            explicit_outcomes.add(ref.concept)
-        elif asked:
-            question_outcomes.add(ref.concept)
-    outcomes = explicit_outcomes or question_outcomes
+    }
     if len(outcomes) != 1:
         return pre
     outcome = next(iter(outcomes))
@@ -181,71 +110,23 @@ def _task_mapping(extraction, sentence, context, vocabulary):
     pre = extraction.prerequisites[0]
     if pre.stated_in_text or not pre.target or not pre.given:
         return None
-    task = sentence.text.strip()
-    parts = re.split(r"[;:—]", task)
-    introduction, instruction = " ".join(parts[:-1]), parts[-1]
-    match = re.match(
-        r"^(?:record|enter|write|fill|calculate|compute|determine|"
-        r"запишите|введите|заполните|вычислите|определите)\b\s*(.+)",
-        instruction.strip(),
-        re.I,
-    )
-    if not match or pre.target.casefold() not in task.casefold():
+    if not _supported_premise(pre, sentence, extraction, context):
         return None
-    rest = match_key(match[1])
+    # A requested result must be identified by a grounded reference, separately
+    # from the premises or the extractor's proposed operation.
+    task = sentence.text.strip()
     result = None
-    # A task quoted as its own evidence cannot prove a formula. Independently
-    # check that its direct object actually names the configured result.
-    if pre.given == pre.target == task:
-        label = vocabulary.get(pre.concept)
-        if not label:
-            return None
-        for name in (label.label, *label.aliases):
-            words = match_key(name).split()
-            if not words:
-                continue
-            forms = [" ".join(words)]
-            # "blue seal catalog mark" can be requested as "catalog mark for blue seal".
-            forms.extend(" ".join([*words[i:], "for", *words[:i]]) for i in range(1, len(words)))
-            if any(rest == form or rest.startswith(form + " ") for form in forms):
-                result = (pre.concept, name)
-                break
-        if result is None and introduction:
-            # Two named choices precede an instruction that only repeats their
-            # shared field and owner. Knowing both conventions cannot select one.
-            requested = set(rest.split())
-            listed = set(match_key(introduction).split())
-            choices = []
-            for concept in vocabulary.values():
-                words = set(match_key(concept.label).split())
-                omitted = words - requested
-                if omitted and omitted <= listed and words & requested:
-                    choices.append((words & requested, omitted, concept.label))
-            if len(choices) == 2:
-                (shared, first, left), (other, second, right) = choices
-                if len(shared) >= 2 and shared == other and first.isdisjoint(second):
-                    question = (
-                        f"Какой результат здесь нужен: «{left}» или «{right}»?"
-                        if context.language == "ru"
-                        else f"Which result is requested here: “{left}” or “{right}”?"
-                    )
-                    return TaskMapping(
-                        **pre.model_dump(exclude={"proposition"}),
-                        proposition=question,
-                        ambiguous_result=True,
-                    )
-    elif _supported_premise(pre, sentence, extraction, context):
-        refs = [r for r in extraction.used if r.named and r.span]
-        if len(refs) == 1 and pre.concept not in extraction.concept_ids():
-            ref = refs[0]
-            label = vocabulary.get(ref.concept)
-            if (
-                label
-                and ref.surface.casefold() in pre.target.casefold()
-                and pre.given.casefold() not in task.casefold()
-                and match_key(ref.surface) in {match_key(n) for n in (label.label, *label.aliases)}
-            ):
-                result = (ref.concept, ref.surface)
+    refs = [r for r in extraction.used if r.named and r.span]
+    if len(refs) == 1 and pre.concept not in extraction.concept_ids():
+        ref = refs[0]
+        label = vocabulary.get(ref.concept)
+        if (
+            label
+            and ref.surface.casefold() in pre.target.casefold()
+            and pre.given.casefold() not in task.casefold()
+            and match_key(ref.surface) in {match_key(n) for n in (label.label, *label.aliases)}
+        ):
+            result = (ref.concept, ref.surface)
     if not result:
         return None
     cid, name = result
@@ -412,96 +293,24 @@ def _question_key(text):
     body = re.sub(r"^(do|does|did)n't ((?:the |a |an )?\w+) ", r"\2 not ", body)
     body = re.sub(r"\b(?:do|does|did)n't\b", "not", body)
     body = re.sub(r"^(?:do|does|did)\s+", "", body)
-    body = re.sub(r"\b(?:jam|stick)s?\b", "jam", body)
     return ("cause", match_key(body))
 
 
-def _wrong_named_entity(question, answer):
-    asks_fault = re.search(
-        r"\b(?:name of (?:the |this )?(?:problem|fault)|"
-        r"(?:fault|problem) (?:called|named))\b",
-        question,
-        re.I,
+def _grounded_answer(question, extraction):
+    refs = [ref for ref in (*extraction.used, *extraction.introduced) if ref.named and ref.span]
+    question_order = []
+    for ref in sorted(refs, key=lambda r: r.span):
+        words = match_key(ref.surface)
+        where = (" " + match_key(question.text) + " ").find(" " + words + " ")
+        if words and where >= 0:
+            question_order.append(where)
+    if question_order != sorted(question_order):
+        return False
+    # The claimed answer must have support beyond a bare closure id. Require
+    # a source-bound topic or a quoted observation and conclusion.
+    return bool(question_order) or any(
+        p.target and p.given and p.target != p.given for p in extraction.prerequisites
     )
-    names_remedy = re.search(r"\b(?:procedure|remedy|method|approach|technique)\b", answer, re.I)
-    names_fault = re.search(
-        r"\b(?:calls? (?:the |this )?(?:fault|problem)|"
-        r"(?:fault|problem) (?:is |was )?(?:called|named))\b",
-        answer,
-        re.I,
-    )
-    return asks_fault and names_remedy and not names_fault
-
-
-_EVIDENCE_QUESTION = re.compile(
-    r"\b(?:how\b[^?]{0,60}?\b(?:tell|know|detect|recognize|verify|determine)|"
-    r"what (?:evidence|sign|reading|observation)|как\b[^?]{0,60}?\b"
-    r"(?:узнать|определить|заметить|проверить|понять)|по каким признакам)\b",
-    re.I,
-)
-_OBSERVATION = re.compile(
-    r"\b(?:visible|observe\w*|reading|display\w*|gauge|thermometer\w*|indicator|"
-    r"flag|light|flash\w*|sound\w*|hear\w*|click\w*|measur\w*|видн\w*|"
-    r"показани\w*|датчик\w*|индикатор\w*|термометр\w*|слыш\w*|мига\w*)\b",
-    re.I,
-)
-_CONDITION_LINK = re.compile(
-    r"\b(?:when|if|unless|indicat\w*|signal\w*|means?|shows?|confirm\w*|"
-    r"find out that|implies|при|если|когда|означа\w*|показыва\w*|указыв\w*)\b",
-    re.I,
-)
-
-
-def _answers_requested_question(question, sentence):
-    request = _EVIDENCE_QUESTION.search(question.text)
-    if not request:
-        return True
-    answer = sentence.text
-    relation = _CONDITION_LINK.search(answer)
-    if not (_OBSERVATION.search(answer) and relation):
-        return False
-    # Match the requested condition after the question stem. Short anaphoric
-    # questions have no explicit condition; the extractor supplies their referent.
-    stop = {"that", "there", "still", "this", "whether", "what", "from", "что", "этот"}
-    condition = {
-        w for w in match_key(question.text[request.end() :]).split() if len(w) > 2 and w not in stop
-    }
-    # The carrier of an indicator may be unrelated to what it indicates.
-    # Compare the condition clause with the request, excluding the carrier.
-    indicated = answer[relation.end() :]
-    if relation.group().lower() in {"when", "if", "когда", "если"}:
-        indicated = indicated.split(",", 1)[0]
-    observed_words = {w.removesuffix("ed") for w in match_key(indicated).split()}
-    return all(w.removesuffix("ed") in observed_words for w in condition)
-
-
-def _answers_why_heading(question, sentence, extraction, vocabulary):
-    """Recover an unrecorded closure from a stated cause and its explained outcome."""
-    if not re.match(r"^(why|почему)\b", question.text, re.I) or extraction.role != Role.MECHANISM:
-        return False
-    premises = {p.concept for p in extraction.prerequisites if p.stated_in_text}
-    if not any(ref.concept in premises for ref in extraction.used):
-        return False
-    # Match the requested outcome to the result clause, not merely to the heading's topic.
-    parts = re.split(
-        r"\b(?:so|therefore|consequently|поэтому|потому и)\b", sentence.text, maxsplit=1, flags=re.I
-    )
-    if len(parts) != 2:
-        return False
-    question_words = " " + match_key(question.text)
-    outcome = match_key(parts[1])
-    claims = [match_key(claim) for claim in extraction.claims]
-    for ref in extraction.introduced:
-        surface = match_key(ref.surface)
-        if not surface or surface not in outcome or not any(surface in claim for claim in claims):
-            continue
-        concept = vocabulary.get(ref.concept)
-        names = [ref.concept.removeprefix("new:"), ref.surface]
-        if concept:
-            names.extend([concept.label, *concept.aliases])
-        if any(question_words.endswith(" " + key) for name in names if (key := match_key(name))):
-            return True
-    return False
 
 
 def _fence_tokens(text):
@@ -610,14 +419,6 @@ def run(
             extraction = extraction.model_copy(update={"prerequisites": supported})
         heading_id = f"heading-{sentence.section}"
         pending = text_state.questions.get(heading_id)
-        if (
-            pending
-            and heading_id not in extraction.questions_closed
-            and _answers_why_heading(pending, sentence, extraction, concepts_by_id)
-        ):
-            extraction = extraction.model_copy(
-                update={"questions_closed": [*extraction.questions_closed, heading_id]}
-            )
         for qid in extraction.questions_closed:
             legacy_questions.pop(qid, None)
         links = []
@@ -648,11 +449,7 @@ def run(
         closed = []
         for qid in extraction.questions_closed:
             question = text_state.questions.get(qid)
-            if (
-                not question
-                or _wrong_named_entity(question.text, sentence.text)
-                or not _answers_requested_question(question, sentence)
-            ):
+            if not question or not _grounded_answer(question, extraction):
                 continue
             closed.append(qid)
             for other in sorted(equivalents.get(qid, ())):
@@ -682,13 +479,7 @@ def run(
             prepare(state, extraction, seconds, number, memory)
         prepare_predicates = getattr(decider, "prepare_predicates", None)
         if prepare_predicates is not None:
-            prepare_predicates(
-                sentence,
-                extraction,
-                personas.personas,
-                states,
-                previous=None if section_start or code else previous_step,
-            )
+            prepare_predicates(sentence, extraction, personas.personas, states)
         for persona in personas.personas:
             state = states[persona.id]
             load = len(terms.loaded_refs(sentence, extraction, state))
@@ -729,7 +520,7 @@ def run(
             )
             if experiments:
                 experiments[persona.id].observe(
-                    sentence, extraction, state, index.position(sentence.span[0])[0], heading
+                    sentence, extraction, state, index.position(sentence.span[0])[0]
                 )
             advance(state, persona, sentence, extraction, end_time, number)
         for claim in extraction.claims:

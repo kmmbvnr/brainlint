@@ -7,7 +7,6 @@ from brainlint.models import Reference
 
 
 def _name_keys(name):
-    # Legacy canonicalisation stems "promises" differently from "promise".
     # Index regular plural forms of configured English names as well.
     yield match_key(name)
     if re.fullmatch(r"[a-zA-Z_ -]+", name):
@@ -53,7 +52,7 @@ class TermEvidence:
         if not ref.named:
             return ""
 
-        # A more specific term can extend a configured name (e.g. "timer callback").
+        # A more specific term can extend a configured name.
         if any(
             key.endswith(" " + name) and match_key(ref.concept).endswith(" " + name)
             for names in self.term_names.values()
@@ -64,12 +63,12 @@ class TermEvidence:
 
         # Legacy extractions have no separate terminology annotation. Look for
         # notation in the named surface, or a local phrase explicitly naming a term.
-        # An initialism used as a technical modifier ("TLS-enabled connection").
+        # An initialism used as a technical modifier.
         if re.fullmatch(r"[A-ZА-ЯЁ]{2,}-[^\W\d_]+(?: [\w-]+){0,3}", surface) and (
             key == match_key(ref.concept.removeprefix("new:"))
         ):
             return surface
-        if re.fullmatch(r"(?:a |an |the )?`[\w.:-]+(?:\(\))?`(?: call)?", surface, re.I):
+        if re.fullmatch(r"(?:a |an |the )?`[\w.:-]+(?:\(\))?`(?: [\w-]+)?", surface, re.I):
             return surface
         if re.fullmatch(r"[\w.]+\(\)|[a-zA-Z]+_[a-zA-Z_0-9]+", surface):
             return surface
@@ -79,11 +78,13 @@ class TermEvidence:
             and text[match.end() :].startswith("`")
         ):
             return surface
-        if re.search(
-            r"\b(?:term|protocol|operator|термин(?:а|ом)?|протокол(?:а|ом)?|оператор(?:а|ом)?)"
-            r"\s+[«“\"]$",
-            text[: match.start()],
-            re.I,
+        # Quotation marks can explicitly name a single identifier. Require the
+        # extractor to name the same concept and both delimiters to be present.
+        if (
+            surface.isidentifier()
+            and key == match_key(ref.concept.removeprefix("new:"))
+            and (text[match.start() - 1 : match.start()], text[match.end() : match.end() + 1])
+            in {("«", "»"), ("“", "”"), ('"', '"')}
         ):
             return surface
         return ""

@@ -106,3 +106,15 @@ def test_unknown_role_becomes_none() -> None:
         .role
         is None
     )
+
+
+def test_invalid_identifiers_do_not_share_knowledge_across_named_objects():
+    can = Canonicalizer(())
+    assert can.resolve("", "spindle") != can.resolve("???", "housing")
+    facts = can.extraction(
+        {"used": [{"concept": "!!!", "surface": "it", "named": False}]},
+        sentence_id="s1",
+        open_questions=set(),
+        watch_list=set(),
+    )
+    assert facts.used == []
