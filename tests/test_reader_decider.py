@@ -807,3 +807,107 @@ def test_lod002_unsound_edit_withdrawn_by_stage3_soundness_gate(monkeypatch, tmp
     assert len(result.diagnostics) == 1
     assert result.diagnostics[0].metrics["sentence"] == "s2"
     assert result.analysis.steps[0].personas[0].decision.withdrawn["LOD002"] == ["unsound_edit"]
+
+
+def test_per_reader_qud002_and_qud003_in_luna_decider(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    text = (
+        "Why does the queue cap retry delays?\n\n"
+        "How does the worker track attempts?\n\n"
+        "What happens on disk full?\n\n"
+        "Which metric alerts the team?\n\n"
+        "Jobs are archived after one day.\n"
+    )
+    personas = [
+        {
+            "id": "novice",
+            "audience": "primary",
+            "stereotype": "New backend developer",
+            "goal": "Understand retries",
+        },
+        {
+            "id": "expert",
+            "audience": "secondary",
+            "stereotype": "Author of the queue service",
+            "goal": "Skim docs",
+        },
+    ]
+    cfg = _base_config(
+        personas,
+        rules={
+            "QUD002": {"enabled": True},
+            "QUD003": {"enabled": True, "params": {"max_open_questions": 3}},
+        },
+    )
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "question" in inp:
+            # Per-reader (#315): novice needs answers, expert already knows them!
+            is_expert = "Author" in inp["reader"]["stereotype"]
+            return _preds(
+                {
+                    "question_needs_answer": 0.10 if is_expert else 0.90,
+                    "unanswered_in_section": 0.95,
+                },
+                body,
+            )
+        return _preds({"LOD003": 0.05, "LOD002": 0.05, "stumble": 0.05}, body)
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=lambda r: {"rule": "none"})
+    extractor = make_openai_extractor(cfg.llm, client=client)
+    result = lint(make_source("queue.md", text, "md"), cfg, extractor)
+    qud2 = [d for d in result.diagnostics if d.rule_id == "QUD002"]
+    qud3 = [d for d in result.diagnostics if d.rule_id == "QUD003"]
+    # Novice gets QUD002 for unanswered questions and QUD003 when stack hits 4; expert stays silent!
+    assert len(qud2) == 4
+    assert all(d.metrics["personas"] == ["novice"] for d in qud2)
+    assert len(qud3) == 1
+    assert qud3[0].metrics["personas"] == ["novice"]
+    assert qud3[0].metrics["sentence"] == "s4"
+
+
+def test_red002_uses_relevance_stage3_gate(monkeypatch, tmp_path):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    text = (
+        "Check whether the backup worker is running.\n\n"
+        "Our company changed its office carpet color in 2022.\n"
+    )
+    personas = [
+        {
+            "id": "target",
+            "audience": "primary",
+            "stereotype": "SRE",
+            "goal": "Restart stuck PostgreSQL backup",
+        }
+    ]
+    cfg = _base_config(personas, rules={"RED002": {"enabled": True}})
+    s3_question_names = []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            s3_question_names.append([q["name"] for q in body["questions"]])
+            return _preds({"genuine_blocker": 0.90}, body)
+        is_carpet = "carpet" in inp["current_sentence"]
+        return _preds({"RED002": 0.95 if is_carpet else 0.05, "stumble": 0.05}, body)
+
+    def stage2_fn(req):
+        return {
+            "rule": "RED002",
+            "quote": "office carpet color",
+            "reason": "Irrelevant to restarting a database backup.",
+            "edit": "Remove the office carpet remark.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    extractor = make_openai_extractor(cfg.llm, client=client)
+    result = lint(make_source("runbook.md", text, "md"), cfg, extractor)
+    assert len(result.diagnostics) == 1
+    assert result.diagnostics[0].rule_id == "RED002"
+    # Relevance gate asks only genuine_blocker (not comprehension-oriented not_already_covered)
+    assert s3_question_names == [["genuine_blocker"]]

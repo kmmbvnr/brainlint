@@ -13,6 +13,7 @@ import re
 import threading
 from bisect import bisect_left
 from concurrent.futures import ThreadPoolExecutor
+from itertools import groupby
 from typing import TYPE_CHECKING, Any
 
 from brainlint.backends import BackendError, ExtractionContext
@@ -33,7 +34,7 @@ from brainlint.rules.decider import PRIORITY
 if TYPE_CHECKING:
     from brainlint.config import Config
 
-DECISION_PROMPT_VERSION = "decide-v3"
+DECISION_PROMPT_VERSION = "decide-v4"
 LANGUAGE_NAMES = {"en": "English", "ru": "Russian"}
 MAX_PREFIX_CHARS = 12000
 STAGE3_PREFIX_CHARS = 6000
@@ -122,9 +123,10 @@ STAGE2_SYSTEM = (
     "misconception without explicitly naming and correcting it, flag MIS001 "
     "(MIS001 takes priority over LOD003 when both apply).\n"
     "- Respect what earlier sentences or the current sentence itself already defined.\n"
-    '- Return rule="none" unless this specific reader faces a concrete comprehension barrier '
-    "at the current sentence. Do not invent stylistic nitpicks or ask for detail "
-    "an expert already knows.\n"
+    '- Return rule="none" unless this specific reader faces a concrete issue covered by '
+    "enabled_rules (a comprehension barrier, dangling back-reference, or—when enabled—material "
+    "clearly off their stated goal or pure empty filler). Do not invent stylistic nitpicks or "
+    "ask for detail an expert already knows.\n"
     "- When returning a finding, quote MUST be an exact verbatim substring of "
     "current_sentence (or code_before if referencing code).\n"
     "- Write reason and smallest concrete author edit in the document language."
@@ -153,6 +155,30 @@ STAGE3_PREDICATES = {
         "than asking the author to justify a factually wrong claim or supplying a non-sequitur?"
     ),
 }
+
+STAGE3_RELEVANCE_PREDICATES = {
+    "genuine_blocker": (
+        "Given this specific reader's stereotype and stated goal, is current_sentence genuinely "
+        "empty filler (RED001) or clearly irrelevant/off-goal material (RED002) that distracts "
+        "from their task — rather than useful context, setup, or a brief helpful aside?"
+    ),
+}
+
+QUD_PREDICATES = {
+    "question_needs_answer": (
+        "Given this specific reader's stereotype, goal, and explicit knowledge, is this a "
+        "substantive open question that this reader genuinely needs answered in this section "
+        "(rather than a rhetorical question, a question this reader already knows the answer to, "
+        "or a topic explicitly deferred to a later section)?"
+    ),
+    "unanswered_in_section": (
+        "Reading section_after_question (all remaining sentences and code blocks in this section "
+        "after the question), is this question genuinely left unanswered by the end of the section?"
+    ),
+}
+
+QUD_NEED_THRESHOLD = 0.55
+QUD_UNANSWERED_THRESHOLD = 0.65
 
 
 def _stage2_schema(
@@ -683,13 +709,20 @@ class LunaDecider:
                             "edit": signal.note,
                         },
                     }
+                    is_relevance = signal.rule_id in ("RED001", "RED002")
                     check_sound = signal.rule_id == "LOD002"
-                    s3_questions = [
-                        {"type": "predicate", "name": name, "instructions": instr}
-                        for name, instr in STAGE3_PREDICATES.items()
-                        if (name != "not_resolved_immediately" or has_lookahead)
-                        and (name != "edit_logically_sound" or check_sound)
-                    ]
+                    if is_relevance:
+                        s3_questions = [
+                            {"type": "predicate", "name": name, "instructions": instr}
+                            for name, instr in STAGE3_RELEVANCE_PREDICATES.items()
+                        ]
+                    else:
+                        s3_questions = [
+                            {"type": "predicate", "name": name, "instructions": instr}
+                            for name, instr in STAGE3_PREDICATES.items()
+                            if (name != "not_resolved_immediately" or has_lookahead)
+                            and (name != "edit_logically_sound" or check_sound)
+                        ]
                     s3_body = {
                         "model": DECISIONS_MODEL,
                         "input": json.dumps(s3_input, ensure_ascii=False, sort_keys=True),
@@ -698,80 +731,242 @@ class LunaDecider:
                     names = [q["name"] for q in s3_questions]
                     jobs.append((step, reader, signal, s3_body, names, has_lookahead, next_ids))
 
-        if not jobs:
+        if jobs:
+            # Execute independent Stage 3 Decisions calls concurrently.
+            def _eval(job):
+                step, reader, _sig, s3_body, names, _hl, _nids = job
+                return self.goal.answers(
+                    s3_body, names, f"stage3 gate for {step.sentence.id}, {reader.persona_id}"
+                )
+
+            if len(jobs) == 1:
+                results = [_eval(jobs[0])]
+            else:
+                with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(jobs))) as pool:
+                    results = list(pool.map(_eval, jobs))
+
+            # Apply Stage 3 decisions in strict reading order for deterministic deduplication.
+            section_reported: dict[tuple[str, int], set[str]] = {}
+            surviving_by_reader: dict[tuple[str, str], list[Signal]] = {}
+            touched: list[tuple[str, Any]] = []
+            seen_touched: set[tuple[str, str]] = set()
+
+            for (step, reader, signal, _b, _n, has_lookahead, next_ids), probs in zip(
+                jobs, results, strict=True
+            ):
+                sent = step.sentence
+                decision = reader.decision
+                key = (sent.id, reader.persona_id)
+                if key not in seen_touched:
+                    seen_touched.add(key)
+                    touched.append((sent.id, reader))
+                surviving = surviving_by_reader.setdefault(key, [])
+
+                is_relevance = signal.rule_id in ("RED001", "RED002")
+                p_block = probs.get("genuine_blocker")
+                p_cov = 1.0 if is_relevance else probs.get("not_already_covered")
+                p_res = (
+                    1.0
+                    if (is_relevance or not has_lookahead)
+                    else probs.get("not_resolved_immediately", 1.0)
+                )
+                check_sound = signal.rule_id == "LOD002"
+                p_sound = probs.get("edit_logically_sound", 1.0) if check_sound else 1.0
+
+                passed = (
+                    p_block is not None
+                    and p_block >= (self.gate_covered if is_relevance else self.gate_blocker)
+                    and p_cov is not None
+                    and p_cov >= self.gate_covered
+                    and (
+                        is_relevance
+                        or not has_lookahead
+                        or (p_res is not None and p_res >= self.gate_resolved)
+                    )
+                    and (not check_sound or (p_sound is not None and p_sound >= self.gate_sound))
+                )
+                if not passed:
+                    if (
+                        not is_relevance
+                        and has_lookahead
+                        and p_res is not None
+                        and p_res < self.gate_resolved
+                    ):
+                        decision.withdrawn[signal.rule_id] = next_ids or ["cataphora"]
+                    elif check_sound and p_sound is not None and p_sound < self.gate_sound:
+                        decision.withdrawn[signal.rule_id] = ["unsound_edit"]
+                    elif (
+                        p_block is None
+                        or p_cov is None
+                        or (not is_relevance and has_lookahead and p_res is None)
+                        or (check_sound and p_sound is None)
+                    ):
+                        decision.withdrawn[signal.rule_id] = ["refusal"]
+                    else:
+                        decision.withdrawn[signal.rule_id] = ["gate"]
+                    continue
+
+                if signal.rule_id == "LOD003":
+                    seen = section_reported.setdefault((reader.persona_id, sent.section), set())
+                    qk = match_key(signal.quote)
+                    if qk and qk in seen:
+                        decision.withdrawn[signal.rule_id] = ["duplicate"]
+                        continue
+                    if qk:
+                        seen.add(qk)
+                surviving.append(signal)
+
+            for sid, reader in touched:
+                surviving = surviving_by_reader[(sid, reader.persona_id)]
+                reader.decision.signals = surviving[:1]
+                reader.decision.also = [s.rule_id for s in surviving[1:]]
+
+        # Per-reader section-level QUD002 / QUD003 (#315, #360) when explicitly enabled.
+        qud2_on = "QUD002" in config.rules and config.rule("QUD002").enabled
+        qud3_on = "QUD003" in config.rules and config.rule("QUD003").enabled
+        if qud2_on or qud3_on:
+            self._finalize_questions(
+                steps,
+                config,
+                personas_by_id,
+                code_after_by_sid,
+                qud2_on=qud2_on,
+                qud3_on=qud3_on,
+            )
+
+    def _finalize_questions(
+        self,
+        steps: list[Any],
+        config: Config,
+        personas_by_id: dict[str, Persona],
+        code_after_by_sid: dict[str, list[str]],
+        *,
+        qud2_on: bool,
+        qud3_on: bool,
+    ) -> None:
+        """Per-reader QUD002 (section-end unanswered) and QUD003 (open-question stack)."""
+        min_sec = config.windows.min_section_sentences
+        max_open = config.rule("QUD003").params.get("max_open_questions", 3) if qud3_on else 3
+        ru = config.lang == "ru"
+
+        # Collect (section_steps, q_pos, step, q_text) for explicit questions & heading questions.
+        q_jobs: list[tuple[list[Any], int, Any, str, Persona, dict[str, Any], list[str]]] = []
+        sections = [list(g) for _, g in groupby(steps, key=lambda s: s.sentence.section)]
+        for sec_steps in sections:
+            questions_in_sec: list[tuple[int, Any, str]] = []
+            for pos, step in enumerate(sec_steps):
+                if step.heading_question:
+                    questions_in_sec.append((pos, step, step.heading_question.text))
+                if step.sentence.text.strip().endswith("?"):
+                    questions_in_sec.append((pos, step, step.sentence.text.strip()))
+            if not questions_in_sec:
+                continue
+            for pos, step, q_text in questions_in_sec:
+                after_lines = [f"{s.sentence.id}: {s.sentence.text}" for s in sec_steps[pos + 1 :]]
+                after_code: list[str] = []
+                for s in sec_steps[pos:]:
+                    after_code.extend(code_after_by_sid.get(s.sentence.id, []))
+                for reader in step.personas:
+                    persona = personas_by_id[reader.persona_id]
+                    known, familiar, unknown, _, _ = _overlay_partitions(persona, self.vocabulary)
+                    body_input = {
+                        "language": config.lang,
+                        "reader": {
+                            "stereotype": persona.stereotype,
+                            "goal": persona.goal,
+                            "explicit_known": known,
+                            "explicit_familiar": familiar,
+                            "explicit_unknown": unknown,
+                        },
+                        "question": q_text,
+                        "section_after_question": after_lines,
+                        "code_after_question": after_code,
+                    }
+                    questions = [
+                        {"type": "predicate", "name": name, "instructions": instr}
+                        for name, instr in QUD_PREDICATES.items()
+                    ]
+                    body = {
+                        "model": DECISIONS_MODEL,
+                        "input": json.dumps(body_input, ensure_ascii=False, sort_keys=True),
+                        "questions": questions,
+                    }
+                    names = [q["name"] for q in questions]
+                    q_jobs.append((sec_steps, pos, step, q_text, persona, body, names))
+
+        if not q_jobs:
             return
 
-        # Execute independent Stage 3 Decisions calls concurrently.
-        def _eval(job):
-            step, reader, _sig, s3_body, names, _hl, _nids = job
-            return self.goal.answers(
-                s3_body, names, f"stage3 gate for {step.sentence.id}, {reader.persona_id}"
-            )
+        def _eval_q(job):
+            _sec, _pos, step, _qt, persona, body, names = job
+            return self.goal.answers(body, names, f"qud gate for {step.sentence.id}, {persona.id}")
 
-        if len(jobs) == 1:
-            results = [_eval(jobs[0])]
+        if len(q_jobs) == 1:
+            q_results = [_eval_q(q_jobs[0])]
         else:
-            with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(jobs))) as pool:
-                results = list(pool.map(_eval, jobs))
+            with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, len(q_jobs))) as pool:
+                q_results = list(pool.map(_eval_q, q_jobs))
 
-        # Apply Stage 3 decisions in strict reading order for deterministic deduplication.
-        section_reported: dict[tuple[str, int], set[str]] = {}
-        surviving_by_reader: dict[tuple[str, str], list[Signal]] = {}
-        touched: list[tuple[str, Any]] = []
-        seen_touched: set[tuple[str, str]] = set()
-
-        for (step, reader, signal, _b, _n, has_lookahead, next_ids), probs in zip(
-            jobs, results, strict=True
+        # Apply QUD002 and per-reader QUD003 in deterministic reading order.
+        open_per_sec_reader: dict[tuple[int, str], list[tuple[Any, str]]] = {}
+        for (sec_steps, _pos, step, q_text, persona, _body, _names), probs in zip(
+            q_jobs, q_results, strict=True
         ):
-            sent = step.sentence
-            decision = reader.decision
-            key = (sent.id, reader.persona_id)
-            if key not in seen_touched:
-                seen_touched.add(key)
-                touched.append((sent.id, reader))
-            surviving = surviving_by_reader.setdefault(key, [])
-
-            p_block = probs.get("genuine_blocker")
-            p_cov = probs.get("not_already_covered")
-            p_res = probs.get("not_resolved_immediately", 1.0) if has_lookahead else 1.0
-            check_sound = signal.rule_id == "LOD002"
-            p_sound = probs.get("edit_logically_sound", 1.0) if check_sound else 1.0
-
-            passed = (
-                p_block is not None
-                and p_block >= self.gate_blocker
-                and p_cov is not None
-                and p_cov >= self.gate_covered
-                and (not has_lookahead or (p_res is not None and p_res >= self.gate_resolved))
-                and (not check_sound or (p_sound is not None and p_sound >= self.gate_sound))
-            )
-            if not passed:
-                if has_lookahead and p_res is not None and p_res < self.gate_resolved:
-                    decision.withdrawn[signal.rule_id] = next_ids or ["cataphora"]
-                elif check_sound and p_sound is not None and p_sound < self.gate_sound:
-                    decision.withdrawn[signal.rule_id] = ["unsound_edit"]
-                elif (
-                    p_block is None
-                    or p_cov is None
-                    or (has_lookahead and p_res is None)
-                    or (check_sound and p_sound is None)
-                ):
-                    decision.withdrawn[signal.rule_id] = ["refusal"]
-                else:
-                    decision.withdrawn[signal.rule_id] = ["gate"]
+            p_need = probs.get("question_needs_answer")
+            p_unans = probs.get("unanswered_in_section")
+            if p_need is None or p_need < QUD_NEED_THRESHOLD:
+                continue
+            if p_unans is None or p_unans < QUD_UNANSWERED_THRESHOLD:
                 continue
 
-            if signal.rule_id == "LOD003":
-                seen = section_reported.setdefault((reader.persona_id, sent.section), set())
-                qk = match_key(signal.quote)
-                if qk and qk in seen:
-                    decision.withdrawn[signal.rule_id] = ["duplicate"]
-                    continue
-                if qk:
-                    seen.add(qk)
-            surviving.append(signal)
+            sec_id = step.sentence.section
+            stack = open_per_sec_reader.setdefault((sec_id, persona.id), [])
+            before_count = len(stack)
+            stack.append((step, q_text))
+            reader_step = next(r for r in step.personas if r.persona_id == persona.id)
 
-        for sid, reader in touched:
-            surviving = surviving_by_reader[(sid, reader.persona_id)]
-            reader.decision.signals = surviving[:1]
-            reader.decision.also = [s.rule_id for s in surviving[1:]]
+            if qud3_on and before_count <= max_open < len(stack):
+                earlier_step, earlier_q = stack[0]
+                detail = (
+                    f"Одновременно открыто {len(stack)} вопросов для читателя, "
+                    f"начиная с «{earlier_q}»."
+                    if ru
+                    else f"{len(stack)} substantive questions remain open simultaneously, "
+                    f"starting with “{earlier_q}”."
+                )
+                edit = (
+                    f"Сначала ответьте на «{earlier_q}», прежде чем открывать новый вопрос."
+                    if ru
+                    else f"Answer “{earlier_q}” before opening another unresolved question."
+                )
+                reader_step.decision.signals.append(
+                    Signal(
+                        rule_id="QUD003",
+                        quote=q_text if q_text in step.sentence.text else step.sentence.text,
+                        detail=detail,
+                        note=edit,
+                        count=len(stack),
+                        related=[earlier_step.sentence.id],
+                    )
+                )
+
+            if qud2_on and len(sec_steps) >= min_sec:
+                detail = (
+                    "Вопрос остаётся без ответа до конца раздела для этого читателя."
+                    if ru
+                    else "This substantive question remains unanswered by the end of the section."
+                )
+                edit = (
+                    "Добавьте явный ответ до конца раздела или уберите лишний вопрос."
+                    if ru
+                    else "Add a direct answer before the section ends, or remove the question."
+                )
+                reader_step.decision.signals.append(
+                    Signal(
+                        rule_id="QUD002",
+                        quote=q_text if q_text in step.sentence.text else step.sentence.text,
+                        detail=detail,
+                        note=edit,
+                        related=[sec_steps[-1].sentence.id],
+                    )
+                )

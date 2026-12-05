@@ -1,0 +1,759 @@
+{
+  "part_a": {
+    "REF001": {
+      "pos_hit": 2,
+      "pos_any": 2,
+      "ctrl_sil_target": 2,
+      "ctrl_sil_all": 0,
+      "usd": 0.003275,
+      "cases": [
+        {
+          "id": "ref001-en",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "line": 3,
+              "message": "For target readers, “those two earlier timeout values”: The sentence refers to two earlier timeout values, but none have been introduced in the text available to this reader. Edit: Identify the two timeout values and where to find them before instructing the reader to update them."
+            }
+          ],
+          "usd": 0.000677
+        },
+        {
+          "id": "ref001-en",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "For target readers, “in config.toml”: The instruction gives timeout values but not the configuration keys or syntax needed to set them in this file. Edit: Show the exact configuration entries for both timeouts, using the application's required key names and format."
+            }
+          ],
+          "usd": 0.000988
+        },
+        {
+          "id": "ref001-ru",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "line": 3,
+              "message": "Для читателей target, «те самые три скрипта, о которых говорилось выше»: В предыдущем тексте скрипты не упоминались, поэтому читатель не может определить, какие именно три скрипта нужно применить. Правка: Перечислите три скрипта или добавьте выше описание, на которое ссылается эта фраза."
+            }
+          ],
+          "usd": 0.000591
+        },
+        {
+          "id": "ref001-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей target, «02_backfill.sql»: Термин «backfill» не объяснён, поэтому читатель не понимает, что должен делать этот скрипт. Правка: Добавьте пояснение: «02_backfill.sql — скрипт для заполнения новых столбцов данными в существующих строках» ."
+            }
+          ],
+          "usd": 0.001019
+        }
+      ]
+    },
+    "QUD002": {
+      "pos_hit": 2,
+      "pos_any": 2,
+      "ctrl_sil_target": 1,
+      "ctrl_sil_all": 1,
+      "usd": 0.002031,
+      "cases": [
+        {
+          "id": "qud002-en",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "QUD002",
+              "line": 3,
+              "message": "For target readers, “Why does the queue cap retry delays at ten minutes instead of growing forever?”: This substantive question remains unanswered by the end of the section. Edit: Add a direct answer before the section ends, or remove the dangling question."
+            }
+          ],
+          "usd": 0.000599
+        },
+        {
+          "id": "qud002-en",
+          "variant": "control",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "QUD002",
+              "line": 3,
+              "message": "For target readers, “Why does the queue cap retry delays at ten minutes instead of growing forever?”: This substantive question remains unanswered by the end of the section. Edit: Add a direct answer before the section ends, or remove the dangling question."
+            }
+          ],
+          "usd": 0.000529
+        },
+        {
+          "id": "qud002-ru",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "QUD002",
+              "line": 3,
+              "message": "Для читателей target, «Почему при обновлении цены товара нельзя просто ждать истечения часового кеша?»: Вопрос остаётся без ответа до конца раздела для этого читателя. Правка: Добавьте явный ответ на этот вопрос до конца раздела или уберите лишний вопрос."
+            }
+          ],
+          "usd": 0.000478
+        },
+        {
+          "id": "qud002-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": false,
+          "diagnostics": [],
+          "usd": 0.000425
+        }
+      ]
+    },
+    "QUD003": {
+      "pos_hit": 1,
+      "pos_any": 2,
+      "ctrl_sil_target": 2,
+      "ctrl_sil_all": 0,
+      "usd": 0.006129,
+      "cases": [
+        {
+          "id": "qud003-en",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For target readers, “planner”: “Planner” is an unfamiliar technical term here, and the sentence does not explain what it does. Edit: Define the planner briefly, for example: “How does the query planner—the component that chooses which data to read—skip files outside the date range?”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 7,
+              "message": "For target readers, “cluster key”: “Cluster key” is a technical term that has not been defined, so I cannot tell what role the column should play. Edit: Briefly define a cluster key before asking which column should serve as one."
+            },
+            {
+              "rule_id": "QUD003",
+              "line": 7,
+              "message": "For target readers, “Which column should serve as the cluster key?”: 4 substantive questions remain open simultaneously, starting with “Why do daily partitions speed up dashboard queries?”. Edit: Answer “Why do daily partitions speed up dashboard queries?” before opening another unresolved question."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 9,
+              "message": "For target readers, “partition size”: The sentence assumes you know what a partition is, but it has not been defined; without that, the size instruction is unclear. Edit: Briefly explain that a partition is a group of data stored together, then give the size recommendation."
+            }
+          ],
+          "usd": 0.001395
+        },
+        {
+          "id": "qud003-en",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For target readers, “They let the database read only the requested dates”: The sentence describes what daily partitions do, but does not explain what they are or how the table is divided by date. Edit: Replace “They” with “Daily partitions—separate table sections for each date—” to define the term."
+            }
+          ],
+          "usd": 0.001729
+        },
+        {
+          "id": "qud003-ru",
+          "variant": "positive",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 1,
+              "message": "Для читателей target, «горячий шард»: Термин «горячий шард» не объяснён, поэтому начинающему читателю неясно, что именно создаёт выбор даты в качестве ключа. Правка: Поясните термин: «горячий шард — шард, на который приходится непропорционально большая часть запросов или записей»."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "Для читателей target, «транзакциями между двумя шардами»: Не объяснено, что означает транзакция, затрагивающая данные в двух шардах; начинающему читателю неясно, в чём её особенность. Правка: Уточнить, что транзакция между шардами — это одна операция, которая изменяет данные сразу в двух шардах."
+            }
+          ],
+          "usd": 0.001498
+        },
+        {
+          "id": "qud003-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 7,
+              "message": "Для читателей target, «Диапазон ключей»: Неясно, что означает «диапазон ключей»: ранее ключ шардирования не объяснялся, поэтому читателю трудно представить, какую часть данных делят пополам. Правка: Уточните, что диапазон ключей — это часть возможных значений ключа шардирования, например: «Диапазон возможных значений ключа шардирования делят пополам…»"
+            }
+          ],
+          "usd": 0.001507
+        }
+      ]
+    },
+    "RED002": {
+      "pos_hit": 2,
+      "pos_any": 2,
+      "ctrl_sil_target": 2,
+      "ctrl_sil_all": 1,
+      "usd": 0.002156,
+      "cases": [
+        {
+          "id": "red002-en",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "RED002",
+              "line": 3,
+              "message": "For target readers, “Our company switched its brand logo from dark green to royal blue during the 2023 office rebranding campaign.”: This information about a company logo is unrelated to diagnosing or restarting the stuck PostgreSQL backup job. Edit: Remove this sentence."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "For target readers, “stale backup session”: This reader has not been told what makes a backup session stale or how to identify one, so the instruction to cancel it is unclear. Edit: Briefly explain how to identify a stale backup session before instructing the reader to cancel it."
+            }
+          ],
+          "usd": 0.000891
+        },
+        {
+          "id": "red002-en",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 5,
+              "message": "For target readers, “cancel the stale backup session”: The sentence does not explain how to identify which backup session is stale before canceling it, so the reader cannot safely complete this step. Edit: Add a criterion for identifying the stale session, such as confirming that it is the session holding the lock and is no longer making progress."
+            }
+          ],
+          "usd": 0.000686
+        },
+        {
+          "id": "red002-ru",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "RED002",
+              "line": 3,
+              "message": "Для читателей target, «В прошлом квартале команда маркетинга провела редизайн фирменных стикеров и обновила шаблон презентаций для конференций.»: Информация о работе маркетинга не помогает включить двухфакторную аутентификацию или войти в утилиту командной строки. Правка: Удалите это предложение."
+            },
+            {
+              "rule_id": "LOD002",
+              "line": 5,
+              "message": "Для читателей target, «команду входа»: Не указано, какую именно команду выполнить, поэтому читатель не может перейти к входу в CLI. Правка: Укажите точную команду входа, например `название-утилиты login`."
+            }
+          ],
+          "usd": 0.000579
+        },
+        {
+          "id": "red002-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": false,
+          "diagnostics": [],
+          "usd": 0.0
+        }
+      ]
+    },
+    "QUD001": {
+      "pos_hit": 0,
+      "pos_any": 1,
+      "ctrl_sil_target": 2,
+      "ctrl_sil_all": 1,
+      "usd": 0.002102,
+      "cases": [
+        {
+          "id": "qud001-en",
+          "variant": "positive",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For target readers, “compact bit array”: “Bit array” is used without explaining what it is, so a first-time reader may not understand what stores the key-checking information. Edit: Briefly explain that a bit array is a sequence of bits that can each be set to 0 or 1."
+            }
+          ],
+          "usd": 0.000691
+        },
+        {
+          "id": "qud001-en",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For target readers, “three independent hash positions”: A first-time reader may not know what a hash position is or how it is chosen, so the sentence’s recording step is unclear. Edit: Briefly explain that each hash function maps the key to an index in the bit array, and that the three functions choose separate indices."
+            }
+          ],
+          "usd": 0.000512
+        },
+        {
+          "id": "qud001-ru",
+          "variant": "positive",
+          "target_hit": false,
+          "any_hit": false,
+          "diagnostics": [],
+          "usd": 0.000445
+        },
+        {
+          "id": "qud001-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": false,
+          "diagnostics": [],
+          "usd": 0.000454
+        }
+      ]
+    },
+    "RED001": {
+      "pos_hit": 2,
+      "pos_any": 2,
+      "ctrl_sil_target": 2,
+      "ctrl_sil_all": 2,
+      "usd": 0.001124,
+      "cases": [
+        {
+          "id": "red001-en",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "line": 3,
+              "message": "For target readers, “In today's fast-paced digital world, keeping software up to date is truly important for everyone involved.”: This is generic filler and adds no information relevant to migrating the endpoints from v1 to v2. Edit: Delete this sentence."
+            }
+          ],
+          "usd": 0.000143
+        },
+        {
+          "id": "red001-en",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": false,
+          "diagnostics": [],
+          "usd": 0.000464
+        },
+        {
+          "id": "red001-ru",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "line": 3,
+              "message": "Для читателей target, «В современном быстро меняющемся мире технологий важно идти в ногу со временем и использовать актуальные решения.»: Общая фраза о важности актуальных решений не помогает перевести проект на новую версию библиотеки и не добавляет практической информации. Правка: Удалите предложение."
+            }
+          ],
+          "usd": 0.000301
+        },
+        {
+          "id": "red001-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": false,
+          "diagnostics": [],
+          "usd": 0.000216
+        }
+      ]
+    },
+    "MEM001": {
+      "pos_hit": 0,
+      "pos_any": 2,
+      "ctrl_sil_target": 2,
+      "ctrl_sil_all": 0,
+      "usd": 0.008947,
+      "cases": [
+        {
+          "id": "mem001-en",
+          "variant": "positive",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 1,
+              "message": "For target readers, “a monotonically increasing term number”: A first-time learner may not know what a term number is or what it means for it to increase monotonically; the comparison to a logical clock does not explain how the number is used. Edit: Add a brief definition, such as: “Each server tracks a term number—a counter it increases whenever a new leadership epoch begins.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For target readers, “periodic heartbeat packets”: The reader may not know what heartbeat packets are or how they relate to leader election. Edit: Briefly explain that heartbeat packets are periodic signals servers use to indicate they are still active."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "For target readers, “index position”: This introduces the log’s indexing concept without explaining what the position refers to or how it is used. Edit: Briefly explain that the index is the entry’s numbered position in the log."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 7,
+              "message": "For target readers, “random seek overhead”: A first-time learner may not know that this means the extra time spent locating different disk positions before writing. Edit: Briefly explain that random seeks add time because the disk must locate different positions before writing."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 9,
+              "message": "For target readers, “Snapshots periodically compact old entries”: “Snapshots” and “compact” are introduced as known concepts, but this reader has not been told what they mean in this context. Edit: Briefly explain that a snapshot saves the current state and lets the server discard older log entries."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 13,
+              "message": "For target readers, “steps down to follower”: The reader has not been told what a follower is or what stepping down entails in this leader-election process. Edit: Briefly explain that the node stops acting as leader and returns to the non-leader follower role."
+            }
+          ],
+          "usd": 0.002179
+        },
+        {
+          "id": "mem001-en",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 1,
+              "message": "For target readers, “a monotonically increasing term number”: A first-time learner may not know what a term number is or what it means for it to increase monotonically; the comparison to a logical clock does not explain how the number is used. Edit: Add a brief definition, such as: “Each server tracks a term number—a counter it increases whenever a new leadership epoch begins.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For target readers, “periodic heartbeat packets”: A first-time learner may not know what heartbeat packets are or what they signal in this cluster. Edit: Briefly explain that heartbeat packets are periodic messages servers send to indicate they are still running."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "For target readers, “index position”: The reader has not been introduced to the log or to what an index position means, so they may not understand how the position relates to the entry. Edit: Add a brief explanation, such as: “its index position—the entry’s place in the ordered log.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 7,
+              "message": "For target readers, “flushed sequentially”: The reader may not know that “flushed” means writing buffered data to disk, or what makes those writes sequential. Edit: Clarify the phrase, for example: “Buffered disk writes are sent to disk one after another, avoiding the extra time caused by jumping between disk locations.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 9,
+              "message": "For target readers, “Snapshots”: “Snapshots” is an unfamiliar technical term here, and the sentence does not explain what they are or how they compact old entries. Edit: Briefly explain that a snapshot is a saved summary of the server’s state that can replace older log entries."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 11,
+              "message": "For target readers, “Network partitions”: This technical term is used without explanation, so a first-time learner may not know that it means a communication failure that divides the cluster into groups unable to communicate with one another. Edit: Replace “Network partitions” with “Communication failures that prevent some servers from contacting others”."
+            }
+          ],
+          "usd": 0.001725
+        },
+        {
+          "id": "mem001-ru",
+          "variant": "positive",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 1,
+              "message": "Для читателей target, «потоку»: Для начинающего читателя не объяснено, что поток — это выполняемая ОС последовательность команд программы, которой планировщик выделяет процессорное время. Правка: Добавить краткое пояснение: «Каждому потоку — выполняемой последовательности команд программы — ядро назначает…»"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей target, «стеком и набором регистров»: Читатель впервые изучает планировщик и может не знать, что стек и регистры хранят состояние, необходимое потоку для выполнения. Правка: Добавить краткое пояснение: стек хранит данные вызовов функций, а регистры — текущее состояние процессора потока."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 7,
+              "message": "Для читателей target, «состояние ожидания ввода-вывода»: Не объяснено, что означает это состояние и что поток в нём ждёт завершения операции с диском. Правка: Добавьте краткое пояснение: «…поток переходит в состояние ожидания ввода-вывода — ждёт завершения операции с диском и пока не использует процессор»."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 9,
+              "message": "Для читателей target, «контроллер диска»: Не объяснено, что такое контроллер диска, поэтому читателю трудно понять, кто именно отправляет сигнал ядру. Правка: Добавить пояснение: «контроллер диска — устройство, управляющее обменом данными с диском»"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 11,
+              "message": "Для читателей target, «Готовые потоки»: Не объяснено, что значит состояние «готовности» потока и чем такой поток отличается от потока, ожидающего завершения ввода-вывода. Правка: Добавьте краткое пояснение: готовые потоки уже могут выполняться и ждут, пока освободится ядро."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 13,
+              "message": "Для читателей target, «Планировщик»: Не объяснено, что такое планировщик и какую роль он выполняет в ядре. Правка: Добавить краткое пояснение: «Планировщик — компонент ядра, который распределяет процессорное время между потоками»."
+            }
+          ],
+          "usd": 0.002634
+        },
+        {
+          "id": "mem001-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей target, «стеком и набором регистров»: Термины «стек» и «регистры» не объяснены, поэтому читателю пока неясно, какие данные потока хранятся в памяти. Правка: Добавить краткое пояснение: «стеком (областью памяти для временных данных и вызовов функций) и набором регистров (ячейками процессора, где хранятся текущие данные и состояние выполнения)»."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "Для читателей target, «аппаратные прерывания»: Термин «аппаратные прерывания» не объяснён, поэтому читателю может быть непонятно, что именно генерирует таймер. Правка: Кратко пояснить термин: «Таймер процессора регулярно генерирует аппаратные прерывания — сигналы, которые привлекают внимание процессора и позволяют ядру выполнить нужные действия»."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 7,
+              "message": "Для читателей target, «состояние ожидания ввода-вывода»: Не объяснено, что означает это состояние и как оно влияет на поток: начинающему читателю важно понять, что поток временно не может продолжать работу, пока диск не завершит операцию. Правка: Добавьте краткое пояснение: «В этом состоянии поток временно не выполняется и ждёт завершения операции с диском»."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 9,
+              "message": "Для читателей target, «контроллер диска»: Понятие «контроллер диска» не объяснено, поэтому читателю может быть непонятно, какое устройство отправляет сигнал ядру. Правка: Кратко поясните, что контроллер диска — это устройство, которое управляет обменом данными с диском."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 11,
+              "message": "Для читателей target, «Готовые потоки»: Неясно, что означает состояние «готовый» у потока: читатель не знает, чем такой поток отличается от потока, ожидающего ввод-вывод. Правка: Уточните термин: «Готовые потоки — те, которым больше не нужно ждать ввод-вывод, — ожидают своей очереди на запуск на свободном ядре»."
+            }
+          ],
+          "usd": 0.002409
+        }
+      ]
+    },
+    "LOD001": {
+      "pos_hit": 1,
+      "pos_any": 2,
+      "ctrl_sil_target": 2,
+      "ctrl_sil_all": 0,
+      "usd": 0.00209,
+      "cases": [
+        {
+          "id": "lod001-en",
+          "variant": "positive",
+          "target_hit": true,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD001",
+              "line": 1,
+              "message": "For target readers, “During a context switch, the MMU flushes non-global TLB entries using the ASID register while walking the four-level PML4 page table to resolve a dirty PTE flag.”: This sentence packs several unfamiliar systems concepts—MMU, TLB entries, ASID, PML4, and PTE—into one statement, making it difficult for a reader without systems experience to follow. Edit: Split this into shorter sentences and briefly define each term before explaining how the context switch affects address translation."
+            }
+          ],
+          "usd": 0.000349
+        },
+        {
+          "id": "lod001-en",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "For target readers, “so it does not have to read memory twice on every access”: The sentence assumes the reader knows that address translation may require a separate memory read to find the mapping, before the processor accesses the requested data. Edit: Add a brief explanation that the processor can look up a virtual-to-physical address mapping in memory, then reuse a recent mapping from this table to avoid that extra read."
+            }
+          ],
+          "usd": 0.000753
+        },
+        {
+          "id": "lod001-ru",
+          "variant": "positive",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 1,
+              "message": "Для читателей target, «блок MMU сбрасывает записи буфера TLB по идентификатору ASID и обходит четырёхуровневую таблицу PML4, проверяя бит модификации PTE»: Не объяснено, что означают MMU, TLB, ASID, PML4 и PTE. Без этих терминов трудно понять, какие записи сбрасываются и что именно проверяется. Правка: При первом упоминании поясните термины: MMU — блок управления памятью, TLB — кэш преобразований адресов, ASID — идентификатор адресного пространства процесса, PML4 — верхний уровень таблицы страниц, PTE — запись в этой таблице."
+            }
+          ],
+          "usd": 0.000366
+        },
+        {
+          "id": "lod001-ru",
+          "variant": "control",
+          "target_hit": false,
+          "any_hit": true,
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 1,
+              "message": "Для читателей target, «виртуальными адресами»: Термин «виртуальные адреса» введён без пояснения, поэтому пока непонятно, чем они отличаются от физических адресов. Правка: Добавьте краткое пояснение: «виртуальными адресами — адресами, которыми программа пользуется как будто это адреса памяти напрямую»."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей target, «таблицы перевода»: Читатель пока знает лишь, что процессор переводит виртуальные адреса в физические; не объяснено, что такое таблицы перевода. Правка: Добавить краткое пояснение: «таблицы перевода — данные, по которым процессор сопоставляет виртуальные адреса физическим»."
+            }
+          ],
+          "usd": 0.000622
+        }
+      ]
+    }
+  },
+  "part_b": {
+    "REF001": [
+      {
+        "rule": "REF001",
+        "doc_id": "airlint-reviewer-en-terra",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 23,
+        "usd": 0.063303,
+        "sample": []
+      },
+      {
+        "rule": "REF001",
+        "doc_id": "airlint-reviewer-ru-luna",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 16,
+        "usd": 0.061205,
+        "sample": []
+      },
+      {
+        "rule": "REF001",
+        "doc_id": "brainlint-reviewer-en-terra",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 7,
+        "usd": 0.055746,
+        "sample": []
+      },
+      {
+        "rule": "REF001",
+        "doc_id": "tutorial-tls-handshake-ru-luna",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 8,
+        "usd": 0.0209,
+        "sample": []
+      }
+    ],
+    "RED002": [
+      {
+        "rule": "RED002",
+        "doc_id": "airlint-reviewer-en-terra",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 20,
+        "usd": 0.06114,
+        "sample": []
+      },
+      {
+        "rule": "RED002",
+        "doc_id": "airlint-reviewer-ru-luna",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 18,
+        "usd": 0.061715,
+        "sample": []
+      },
+      {
+        "rule": "RED002",
+        "doc_id": "brainlint-reviewer-en-terra",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 15,
+        "usd": 0.051429,
+        "sample": []
+      },
+      {
+        "rule": "RED002",
+        "doc_id": "tutorial-tls-handshake-ru-luna",
+        "target_warnings": 9,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 17,
+        "usd": 0.02152,
+        "sample": [
+          {
+            "line": 56,
+            "message": "For tutorial-tls-handshake-ru-luna readers, “Из этого секрета обе стороны выводят ключи для шифрования соединения.”: This key-derivation det"
+          },
+          {
+            "line": 56,
+            "message": "For tutorial-tls-handshake-ru-luna readers, “Наблюдатель может видеть сообщения рукопожатия, но не должен суметь вычислить рабочие ключи.”: "
+          },
+          {
+            "line": 60,
+            "message": "For tutorial-tls-handshake-ru-luna readers, “Клиент и сервер обмениваются заключительными сообщениями, защищёнными с помощью выведенных ключ"
+          }
+        ]
+      }
+    ],
+    "RED001": [
+      {
+        "rule": "RED001",
+        "doc_id": "airlint-reviewer-en-terra",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 22,
+        "usd": 0.062969,
+        "sample": []
+      },
+      {
+        "rule": "RED001",
+        "doc_id": "airlint-reviewer-ru-luna",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 14,
+        "usd": 0.058228,
+        "sample": []
+      },
+      {
+        "rule": "RED001",
+        "doc_id": "brainlint-reviewer-en-terra",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 10,
+        "usd": 0.060268,
+        "sample": []
+      },
+      {
+        "rule": "RED001",
+        "doc_id": "tutorial-tls-handshake-ru-luna",
+        "target_warnings": 0,
+        "target_exact": 0,
+        "target_overlap": 0,
+        "total_warnings": 11,
+        "usd": 0.020995,
+        "sample": []
+      }
+    ]
+  }
+}

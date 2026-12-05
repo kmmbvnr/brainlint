@@ -62,9 +62,9 @@ llm:
     gpt-4.1-mini: {input: 0.40, cached_input: 0.10, output: 1.60}
 
 # Rule severity applies when the primary persona is affected. Other findings use info (D17).
-# Enabled by default (#312): only rules with measured helpful findings on D9 and golden hits
-# (MIS001, LOD002, LOD003). Experimental rules default to enabled: false and can be opted into
-# via `rules: {ID: {enabled: true}}`.
+# Enabled by default (#312, #360): rules with measured recall and clean control silence under
+# decider: luna (MIS001, LOD002, LOD003, REF001, RED001). Experimental rules default to
+# enabled: false and can be opted into via `rules: {ID: {enabled: true}}`.
 rules:
   LOD001:   # experimental (#312): overload — concepts introduced or used in one step exceed load_ceiling (D14)
     enabled: false
@@ -78,8 +78,8 @@ rules:
   MEM001:   # experimental (#312): cold-reference (D13)
     enabled: false
     params: {}
-  RED001:   # experimental (#312): redundant (D16)
-    enabled: false
+  RED001:   # redundant / empty filler (#360: promoted after 2/2 EN+RU recall, 0 FP on D9 under LunaDecider)
+    enabled: true
     params: {method: code, threshold: 0.50}
   RED002:   # experimental per-reader Decisions predicate (#32), explicitly opt in
     enabled: false
@@ -98,6 +98,6 @@ rules:
     enabled: false
     params:
       max_open_questions: 3      # assumption (D21), to be sourced by research
-  REF001:   # experimental (#312): dangling-reference (D9)
-    enabled: false
+  REF001:   # dangling-reference (#360: promoted after 2/2 EN+RU recall, 0 FP on D9 under LunaDecider)
+    enabled: true
     params: {}
