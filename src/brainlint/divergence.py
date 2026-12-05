@@ -18,8 +18,8 @@ ADVICE = {
         "Разбейте сложный шаг для читателей {readers}.",
     ),
     "LOD002": (
-        "Supply the missing inference for {readers}.",
-        "Объясните пропущенный шаг для {readers}.",
+        "Explain how the conclusion follows for {readers}.",
+        "Поясните читателям {readers}, откуда следует вывод.",
     ),
     "LOD003": (
         "Define the term at first use for {readers}.",
@@ -60,7 +60,11 @@ def _edit_object(rule, item):
         return item.get("object_id") or None
     if rule == "LOD002":
         if item.get("object_id") and item.get("detail"):
-            return item["object_id"], " ".join(item["detail"].casefold().split())
+            return (
+                item["object_id"],
+                " ".join(item["detail"].casefold().split()),
+                item.get("repair_line"),
+            )
         return None
     return (
         item["quote"],
@@ -107,14 +111,7 @@ def advice_items(diagnostic, personas, lang):
 
     for ids, item in groups.values():
         audience = ", ".join(ids)
-        if rule == "LOD002":
-            premise = item["detail"]
-            action = (
-                f"Объясните читателям {audience} недостающую предпосылку: {premise}."
-                if ru
-                else f"Before the conclusion, explain this premise for {audience}: {premise}."
-            )
-        elif (
+        if (
             rule == "LOD003"
             and primary.id in ids
             and (
@@ -143,6 +140,7 @@ def advice_items(diagnostic, personas, lang):
                 item["detail"],
                 item["related"],
                 item.get("count", 0),
+                item.get("repair_line"),
             )
         actions.append(f"{rule}: {action}")
     for quote, ids in uncertain.items():
