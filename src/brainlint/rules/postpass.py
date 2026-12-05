@@ -127,7 +127,23 @@ def _sentence_findings(steps, config, decider):
         previous = current
 
 
-def _redundancy(section, config):
+def _given_sources(steps):
+    """Earlier source locations for a prerequisite whose target is in the current sentence."""
+    sources = []
+    protected = set()
+    for step in steps:
+        current = step.sentence.text.casefold()
+        for premise in step.extraction.prerequisites:
+            given = (premise.given or "").strip().casefold()
+            target = (premise.target or "").strip().casefold()
+            if not given or not target or given == target or target not in current:
+                continue
+            protected.update(start for start, text in sources if given in text)
+        sources.append((step.sentence.span[0], current))
+    return protected
+
+
+def _redundancy(section, config, given_sources):
     if not config.rule("RED001").enabled:
         return
     for index, persona in enumerate(config.require_personas().personas):
@@ -150,13 +166,9 @@ def _redundancy(section, config):
             if any(s.extraction.questions_opened or s.extraction.questions_closed for s in run):
                 continue
             first, last = run[0], run[-1]
-            if any(
-                p.given and p.given.casefold() in s.sentence.text.casefold()
-                for later in section
-                if later.sentence.span[0] >= last.sentence.span[1]
-                for p in later.extraction.prerequisites
-                for s in run
-            ):
+            # Another occurrence of the same words can be a question or a quotation.
+            # It does not establish that this observation is dispensable.
+            if any(step.sentence.span[0] in given_sources for step in run):
                 continue
             first.personas[index].decision.signals.append(
                 Signal(
@@ -195,9 +207,14 @@ def finalize(steps, config, decider):
             )
 
     _sentence_findings(steps, config, decider)
+    given_sources = set()
+    if config.rule("RED001").enabled and any(
+        persona.informativeness_floor > 0 for persona in config.require_personas().personas
+    ):
+        given_sources = _given_sources(steps)
     for _, group in groupby(steps, key=lambda s: s.sentence.section):
         section = list(group)
-        _redundancy(section, config)
+        _redundancy(section, config, given_sources)
         for step in section:
             e = step.extraction
 

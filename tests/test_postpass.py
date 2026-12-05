@@ -257,3 +257,89 @@ def test_named_preview_does_not_absorb_another_owner_or_question(deferred):
         return
     assert all(q in finding.message for q in questions[1:])
     assert all(item["quote"] == source for item in finding.metrics["evidence"]["target"])
+
+
+@pytest.mark.parametrize(
+    "when,given,target,expected_window",
+    [
+        (3, "The pin moved.", "Close the cover.", False),
+        (5, "The pin moved.", "Close the cover.", False),
+        (0, "The pin moved.", "Close the cover.", True),
+        (3, "The cover moved.", "Close the cover.", True),
+        (3, "The pin moved.", "Close the tray.", True),
+        (3, "Close the cover.", "Close the cover.", True),
+    ],
+)
+def test_window_requires_an_ordered_quoted_dependency(when, given, target, expected_window):
+    rows = [
+        (text, {"role": "claim"})
+        for text in (
+            "Everything is ready.",
+            "The pin moved.",
+            "Everything is ready.",
+            "Everything is ready.",
+            "Everything is ready.",
+        )
+    ]
+    dependency = {
+        "concept": "known",
+        "proposition": "Movement indicates readiness.",
+        "given": given,
+        "target": target,
+        "stated_in_text": True,
+    }
+    consumer = ("Close the cover.", {"role": "instruction", "prerequisites": [dependency]})
+    rows.insert(when, consumer)
+    if when == 5:
+        # A new concept ends the low-load run before the consumer.
+        consumer[1]["introduced"] = [ref("new:cover", "cover")]
+    config = {
+        "personas": [
+            {"id": "target", "stereotype": "reader", "load_ceiling": 3, "informativeness_floor": 1}
+        ]
+    }
+    findings = evaluate(rows, overrides=config).diagnostics
+    assert any(d.metrics.get("variant") == "window" for d in findings) == expected_window
+
+
+def test_an_earlier_quotation_does_not_replace_the_actual_observation():
+    question = 'Was "the hinge shifted" the phrase you heard?'
+    move = "Move the case to the bench."
+    texts = [
+        question,
+        "The clamp is set.",
+        "The hinge shifted.",
+        "The case is level.",
+        "The bolts are dry.",
+        move,
+    ]
+    rows = [(text, {"role": "claim"}) for text in texts]
+    rows[0] = (
+        question,
+        {"role": "open_question", "questions_opened": [{"id": "q1", "text": question}]},
+    )
+    rows[-1][1]["prerequisites"] = [
+        {
+            "concept": "known",
+            "given": "the hinge shifted",
+            "target": move,
+            "proposition": "A shift permits moving the case.",
+            "stated_in_text": True,
+        }
+    ]
+    # Put the question outside the five-step low-load run.
+    rows[0][1]["introduced"] = [ref("new:phrase", "phrase")]
+    result = evaluate(
+        rows,
+        overrides={
+            "personas": [
+                {
+                    "id": "target",
+                    "stereotype": "mechanic",
+                    "load_ceiling": 4,
+                    "informativeness_floor": 1,
+                }
+            ]
+        },
+    )
+    assert not any(d.metrics.get("variant") == "window" for d in result.diagnostics)
