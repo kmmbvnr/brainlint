@@ -1,0 +1,13 @@
+Independent QA on c1066b4, eight supplied-observation passages, eight primary and four secondary reader views per arm. Ordinary default first advice: no findings on 8/8 documents; passage review disabled. Enabled without supplied votes: all 8 unavailable because the opening decision is missing. An unavailable run earns no silence credit.
+
+Against the frozen primary key, the vote and vote-plus-quoted-link arms each return 4/8 expected actions (2/4 per language): explicit keep on Q9/A7/T8/E9, silence on J6/R4/B3/N4. Both miss 2/2 requested cuts and 2/2 requested relocations. Neither proposes a harmful cut. All four secondary-reader views have no action; no vote was supplied for them. Each keep points to the actual later instruction, but its reason merely says that the text returns to the detail. The explicit task links change neither the output nor the edited text. All 12 reader texts per arm stay intact.
+
+Reading the actual deletions exposed two limitations of my frozen key. I kept the preregistered count above and report task utility separately:
+
+- J6/B3: the velvet-bag or cushion anecdote can be deleted without affecting filing or issuing. Both useful cuts are missed.
+- R4/N4: the operator can still file or issue after deletion. The archival reader loses the sole locator (Volume Nine or fund seven). Move the locator to an accessible source note; neither arm proposes this.
+- Q9/E9: deletion genuinely breaks the primary reader's decision. Q9 removes the only approval rule. E9 leaves the rule but removes the only mapping between the letter and the approving role. Keeping the sentence is useful in both. The E9 reader who already knows that mapping can still decide.
+- A7: the remaining instruction itself calls the initials the porter's, and the visible rule already limits approval to the registrar. The correct answer remains “do not file.” The keep cannot earn credit for preventing a blocked decision on this transfer.
+- T8: keeping the sentence preserves the master's approval requirement, but even the original does not say who signed a request marked П. The primary reader needs the letter-to-role mapping or a direction to verify the signature. A keep alone never establishes that the original task is solvable.
+
+Thus two demonstrated primary task failures caused by the forced deletion, one task still solvable despite a frozen keep, and one already underspecified original. Neither arm ever executed a cut. No evidence here justifies shipping a new cut policy. Key and CC0 original fixtures released at /private/tmp/qa319/held/key.json and /private/tmp/qa319/blind; QA approves packaging those, the scored traces, and the physical edited copies, including these qualifications. No live calls or observed human readers.
