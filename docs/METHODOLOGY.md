@@ -54,6 +54,29 @@ approved budget for paid model calls. Ordinary public web research is part of th
 
 When marketing rewrites the same file developers use for a regression test, identify the two inputs explicitly. For #215 QA captured the release README on commit `eb60ec7` and recorded its English rules and Kokoro findings. The #214 before/after comparison measures editorial changes on the actual Markdown. Freezing the first input lets the team attribute a change to the parser or to the wording. [Parser regression, #215](https://github.com/kmmbvnr/airlint/issues/215) · [README revision, #214](https://github.com/kmmbvnr/airlint/issues/214)
 
+### Testing whether a rule improves across documents
+
+Use the original 12 AI-written documents as a recurring check on the author's
+task. Run the ordinary CLI on whole documents in reading order. Compare its
+locations, reasons and proposed edits with the 34 QA annotations. Review extra
+warnings in context and check the passages QA recommended keeping. Report
+disabled rules and annotations outside the rule set separately. The annotations
+record QA's predictions about readers. [Original evaluation protocol](https://github.com/kmmbvnr/brainlint/issues/261)
+
+To claim a general improvement, freeze the candidate before independent QA
+reveals scores on fresh passages. Include multiple text families, a genuine
+gap and a clear passage where an edit would waste the author's time. Compare
+baseline and candidate on the first useful edit (location, reason and action),
+missed gaps and unnecessary edits. Give the number of distinct passages as
+well as the number of reader profiles tested. Publish known-case and fresh-case
+scores separately. Limit the acceptance decision to the behavior that transferred.
+
+For example, the calibration change helped both readers on one familiar passage
+and missed all eight fresh cases requiring a warning. The team kept it out of
+the default rules. The task-operation study likewise scored the first useful
+warning, since a later correct remark can follow an earlier harmful instruction.
+[Calibration comparison](https://github.com/kmmbvnr/brainlint/issues/254) · [Task-operation study](https://github.com/kmmbvnr/brainlint/issues/228)
+
 ### Accepting work and publishing a release
 
 The PM can accept a packaging or documentation PR after checking the artifacts. Uploading a package or publishing an announcement requires the owner's direction. If the owner directly authorizes a release, the PM records the target, scope and authorization in its issue before execution. For Airlint 0.1.0, research checked the primary citations, built the wheel and source distribution, rendered the packaged README, fetched its demo anonymously, and installed the wheel in a clean environment. A live install from the index belongs to the publication step. The same distinction applies to reviewing marketing copy and sending it to an external audience. [Release preparation, #211](https://github.com/kmmbvnr/airlint/issues/211) · [GitHub release](https://github.com/kmmbvnr/airlint/releases/tag/v0.1.0) · [PyPI release](https://pypi.org/project/airlint/0.1.0/)
