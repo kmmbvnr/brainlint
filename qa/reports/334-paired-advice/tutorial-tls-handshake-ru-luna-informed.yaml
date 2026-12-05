@@ -1,0 +1,18 @@
+concepts:
+  certificate: certificate
+  certificate_authority: certificate authority
+  certificate_contents: certificate contents
+  server_verification: server verification
+personas:
+- audience: primary
+  goal: Понять, почему сайт выдаёт ошибку сертификата, и что проверить в настройках.
+  id: tutorial-tls-handshake-ru-luna
+  informativeness_floor: 0
+  load_ceiling: 3
+  misconceptions: []
+  overlay:
+    certificate: 3
+    certificate_authority: 3
+    certificate_contents: 3
+    server_verification: 3
+  stereotype: Experienced practitioner
