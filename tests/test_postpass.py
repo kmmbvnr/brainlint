@@ -300,3 +300,46 @@ def test_window_requires_an_ordered_quoted_dependency(when, given, target, expec
     }
     findings = evaluate(rows, overrides=config).diagnostics
     assert any(d.metrics.get("variant") == "window" for d in findings) == expected_window
+
+
+def test_an_earlier_quotation_does_not_replace_the_actual_observation():
+    question = 'Was "the hinge shifted" the phrase you heard?'
+    move = "Move the case to the bench."
+    texts = [
+        question,
+        "The clamp is set.",
+        "The hinge shifted.",
+        "The case is level.",
+        "The bolts are dry.",
+        move,
+    ]
+    rows = [(text, {"role": "claim"}) for text in texts]
+    rows[0] = (
+        question,
+        {"role": "open_question", "questions_opened": [{"id": "q1", "text": question}]},
+    )
+    rows[-1][1]["prerequisites"] = [
+        {
+            "concept": "known",
+            "given": "the hinge shifted",
+            "target": move,
+            "proposition": "A shift permits moving the case.",
+            "stated_in_text": True,
+        }
+    ]
+    # Put the question outside the five-step low-load run.
+    rows[0][1]["introduced"] = [ref("new:phrase", "phrase")]
+    result = evaluate(
+        rows,
+        overrides={
+            "personas": [
+                {
+                    "id": "target",
+                    "stereotype": "mechanic",
+                    "load_ceiling": 4,
+                    "informativeness_floor": 1,
+                }
+            ]
+        },
+    )
+    assert not any(d.metrics.get("variant") == "window" for d in result.diagnostics)
