@@ -1,0 +1,208 @@
+{
+  "revision": "4bc5ee7",
+  "bundle": [
+    "qa/reports/d9-evaluation/runtime.tar.gz",
+    "9ce71f9ffe2b8522c3da3dd87bc64cce7f87872c7425076f2d17104790077bde"
+  ],
+  "prompt_revision": "325bf47",
+  "policy_files": {
+    "priors.py": "565bd5056ddfbcbd22a796d98380f68602b4d0362fead585a6b0738cf1067d03",
+    "decisions.py": "ef875d2eeab52b709a06a25e4d5b9ed42effa9ba35b231d4b32c4d323110dd90",
+    "examples.json": "7c802b617243899b6d27ed615b482161f9e1bc61ea91de07ba384febdf361711",
+    "meter.py": "534eb0245f13d018780c4908297aff0628585551b6a81b5486c73ab4236612b2"
+  },
+  "sources": {
+    "airlint-reviewer-en-astra": {
+      "markdown": [
+        "corpus/ai-docs/airlint-reviewer-en-astra.md",
+        "51fea34bf33012b45859d9b09376169018aa013d4f4458516929da8c5532294b"
+      ],
+      "profile": [
+        "configs/airlint-reviewer-en-astra.yaml",
+        "798e3551dd3171d27bcff1f132a8ed88a5d231c0daf0976b3fe9d73f55778bee"
+      ],
+      "record": [
+        "records/airlint-reviewer-en-astra.json",
+        "41b84e5edcd819f793983019cc145930d9c82a6bcbbaa66651b7d107bdbcc631"
+      ],
+      "exact_projection": "839f368c4de263fdb58305102f81f191b2b0fdbb6823c927b5edeab6ff905d0c",
+      "positions": 101
+    },
+    "airlint-reviewer-en-terra": {
+      "markdown": [
+        "corpus/ai-docs/airlint-reviewer-en-terra.md",
+        "d6ead63e4cbda0b915b5dca518bad01272382386a83e565c056a16de55e94846"
+      ],
+      "profile": [
+        "configs/airlint-reviewer-en-terra.yaml",
+        "445566b26e23705bd73ad6615a82ffc448c60269d57e03fd4ed432ab9c3c0593"
+      ],
+      "record": [
+        "records/airlint-reviewer-en-terra.json",
+        "e542a9fec3d7d5fd0d8741c627e45abcde4b6ccadd68950f807a0f8c5b8538fb"
+      ],
+      "exact_projection": "b9622aaa6bde32d0506e3e3dae18267a49c886cd577eb7670ec465e1552d5cf2",
+      "positions": 114
+    },
+    "airlint-reviewer-en-luna": {
+      "markdown": [
+        "corpus/ai-docs/airlint-reviewer-en-luna.md",
+        "9de2adc183263c00f6b63a24a0e0e0dd9545042464d7c73e777005093458fbb1"
+      ],
+      "profile": [
+        "configs/airlint-reviewer-en-luna.yaml",
+        "26b8b89bb725d6af7d0987a068554a1c68d7a94ec03a773dbcc1a55fedbf7b4a"
+      ],
+      "record": [
+        "records/airlint-reviewer-en-luna.json",
+        "8fe31683d7795a882ac153744adaefd1937cf1fe411d09e281790aec2e6648fa"
+      ],
+      "exact_projection": "e1bf46d56110f5de8187991226d861f54050a8e3d6cc8714cb25a54c73754e45",
+      "positions": 138
+    },
+    "airlint-reviewer-ru-luna": {
+      "markdown": [
+        "corpus/ai-docs/airlint-reviewer-ru-luna.md",
+        "81da4564417bb5049bc80387f9b88f81a81a2f910fff1d44b68016743b9ab94a"
+      ],
+      "profile": [
+        "configs/airlint-reviewer-ru-luna.yaml",
+        "57143c7ee0ae5bfe22ef3a23233bf88a85f18036f75f858f411ec8be0ff10082"
+      ],
+      "record": [
+        "records/airlint-reviewer-ru-luna.json",
+        "e72bf8b8384a192faa5abc44c44a6c9d8eb893e7f2128c984eacd28c6446c66e"
+      ],
+      "exact_projection": "65d172766945dfb60ff2c749acf9e1ee7346a8a0fc98a630d8988527b803fa50",
+      "positions": 115
+    },
+    "brainlint-reviewer-ru-astra": {
+      "markdown": [
+        "corpus/ai-docs/brainlint-reviewer-ru-astra.md",
+        "d3ab67cbd097b62204b94cadcd7cd32a4f4113c9955d8e3b38029b6107e5c7a0"
+      ],
+      "profile": [
+        "configs/brainlint-reviewer-ru-astra.yaml",
+        "bfc6f3c4e7d7f10c013c4493cbf51d40ccee96c323f84e641595aac520a677e3"
+      ],
+      "record": [
+        "records/brainlint-reviewer-ru-astra.json",
+        "e4bca4d453044ecc44f703ddf7a2e90293fd41b6f0aebaf88a2d6f80d5e999db"
+      ],
+      "exact_projection": "8761b5ad27d790c7cd0e3167810294f2cc561afdf3cf24363964f5463aa2c40d",
+      "positions": 72
+    },
+    "brainlint-reviewer-ru-terra": {
+      "markdown": [
+        "corpus/ai-docs/brainlint-reviewer-ru-terra.md",
+        "1975fec8cea76bd2b07cbc0d8624b10427f0b322f4ab31441e8a942b8f7b484c"
+      ],
+      "profile": [
+        "configs/brainlint-reviewer-ru-terra.yaml",
+        "c799bd317335171eed8a423e33682998c6ba526fa5b6ca09b50bd6c9891d5e40"
+      ],
+      "record": [
+        "records/brainlint-reviewer-ru-terra.json",
+        "522c0db841b23e3805f231bf8b8a38a621825f73c252072480c447e22d6c4726"
+      ],
+      "exact_projection": "11ea5fe957ec22c20bd2a14940ab00a93a69279f1b6410fdfeae0a362c31e166",
+      "positions": 97
+    },
+    "brainlint-reviewer-ru-luna": {
+      "markdown": [
+        "corpus/ai-docs/brainlint-reviewer-ru-luna.md",
+        "5d1f475704893242c6a572235aa6f1895781633fb42cfdab701e1c3d1a8eb8ff"
+      ],
+      "profile": [
+        "configs/brainlint-reviewer-ru-luna.yaml",
+        "9b65dd1e7bd60d7a11be356a2ead2dcda860f89db17880bc8c4d9bcdc6321091"
+      ],
+      "record": [
+        "records/brainlint-reviewer-ru-luna.json",
+        "4d054407e623917cab810b5a13c7af14d0578c9209f07457e439b8b36bde664c"
+      ],
+      "exact_projection": "5f0a24b1a52fedd5e0cbdf4f957bb6a3b000427acd88fdcbdeedee6a7d8ea15b",
+      "positions": 160
+    },
+    "brainlint-reviewer-en-terra": {
+      "markdown": [
+        "corpus/ai-docs/brainlint-reviewer-en-terra.md",
+        "e4b1d9730d688e1e6841b47b3e373ba474e976c8b4958b7d1df6b85cab48b071"
+      ],
+      "profile": [
+        "configs/brainlint-reviewer-en-terra.yaml",
+        "8f4fb87f00215140dfd924ee4934b74da0040f83c0572c6f0b14a617b1e6e706"
+      ],
+      "record": [
+        "records/brainlint-reviewer-en-terra.json",
+        "3d92123d48d5e404311f0efe935d52963225bdf91652ee7ee092f208a383c5a5"
+      ],
+      "exact_projection": "95ee1a61b340da0172bd3b04c08f61cc39126c2a4bbc847aaed23d59439cd23e",
+      "positions": 121
+    },
+    "tutorial-event-loop-en-terra": {
+      "markdown": [
+        "corpus/ai-docs/tutorial-event-loop-en-terra.md",
+        "1e2930cc2cb5d49a4deef31497e111f92221002da659dcd111ffbc54e9417f10"
+      ],
+      "profile": [
+        "configs/tutorial-event-loop-en-terra.yaml",
+        "19e89cb8ef1e7ca9197e2bd34e8fc643d8b3160d6b1bc7bd645ff73a71cfda12"
+      ],
+      "record": [
+        "records/tutorial-event-loop-en-terra.json",
+        "910029bdd90efa64368aa22ce19560723dd6bf517d6ef00b9260a90ecd9e45e1"
+      ],
+      "exact_projection": "785c5d871c81cb83536d0da3c8d795caebdbfef3a54d900fa4ff37e5f6dfbebf",
+      "positions": 26
+    },
+    "tutorial-db-index-en-luna": {
+      "markdown": [
+        "corpus/ai-docs/tutorial-db-index-en-luna.md",
+        "7c13ec69b0fb93a127836d920b545af87654a5d1ae577cea2ece19b5a9179233"
+      ],
+      "profile": [
+        "configs/tutorial-db-index-en-luna.yaml",
+        "e5373a12fa37d742e611e24958fa293e88ae6d80de4d37694120b591a38fcbdb"
+      ],
+      "record": [
+        "records/tutorial-db-index-en-luna.json",
+        "2354db91ae2537e9dad4979d956be0d49b2c12aa107e126c8d0306d9734564e1"
+      ],
+      "exact_projection": "21a4b88ec793fcf09d25803a12b04d66f0877fa0d3ced94383a58314e7a3b5e0",
+      "positions": 46
+    },
+    "tutorial-git-rebase-ru-astra": {
+      "markdown": [
+        "corpus/ai-docs/tutorial-git-rebase-ru-astra.md",
+        "4ae80cfb30765e6d8dfdd8cf26905953b58bc5c6a9d2b890b502d410c21193c1"
+      ],
+      "profile": [
+        "configs/tutorial-git-rebase-ru-astra.yaml",
+        "f01319997c1bf861b8a7bf99dae69b25724fcead45dd4f45f40471d0bbfe45c4"
+      ],
+      "record": [
+        "records/tutorial-git-rebase-ru-astra.json",
+        "43cc028b52f91ff7606f9ccca9186f19beb3b4d820efcaf5a938b266254b64d0"
+      ],
+      "exact_projection": "2a8fbbc26235050ce4407f0dbaf64269065b6c6563699c14fc0e50aaccf22a7d",
+      "positions": 14
+    },
+    "tutorial-tls-handshake-ru-luna": {
+      "markdown": [
+        "corpus/ai-docs/tutorial-tls-handshake-ru-luna.md",
+        "9afd48fa4d5bba11bf416680ade6dfa0526736fdbaea61c23e37f45e01fd5970"
+      ],
+      "profile": [
+        "configs/tutorial-tls-handshake-ru-luna.yaml",
+        "163454e204e014384a0de35269d639973efaca5487dc4fd69bf011a23dd2571d"
+      ],
+      "record": [
+        "records/tutorial-tls-handshake-ru-luna.json",
+        "8a061d128672a55226f2789eafcc5d7ceaaccb56cfb1a93cdec115752852c108"
+      ],
+      "exact_projection": "cb488c014baec0d1f6362702ed4cbd10fa682d8cff8a27c36df0fd5c6cfedcbb",
+      "positions": 52
+    }
+  }
+}
