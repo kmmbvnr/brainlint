@@ -63,7 +63,7 @@ def run(inputs, replies, live):
                         replies[key] = json.loads(response.output_text)
                     except ValueError:
                         replies[key] = {"failure": "unparseable"}
-                (ROOT / "replies.json").write_bytes(encoded(replies))
+                (ROOT / "replies.json").write_text(json.dumps(replies, ensure_ascii=False))
             result = replies[key]
             error = result.get("failure")
             if not error:

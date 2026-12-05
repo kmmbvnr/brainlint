@@ -1,0 +1,326 @@
+{
+  "98549afdccc8ffeb10c9dbb6a91ab6241f7ad2729b91403e8abd32544a095684": {
+    "rule": "none",
+    "quote": "",
+    "reason": "The sentence directly supplies the local stacking rule the volunteer needs, without assuming they already know it.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "f1",
+        "sentence": "Visitor packets are stacked with the blue sheet on top of the cream sheet.",
+        "quote": "Visitor packets are stacked with the blue sheet on top of the cream sheet."
+      }
+    ]
+  },
+  "6d887b2de6590777f5d43d4b4e3cce605cd12875a0e97a1af50c26498cfab4b9": {
+    "rule": "MIS001",
+    "quote": "Put the blue sheet beneath the cream sheet in the visitor packet.",
+    "reason": "This conflicts with the earlier stated stacking rule for visitor packets: the blue sheet goes on top of the cream sheet.",
+    "edit": "Put the blue sheet on top of the cream sheet in the visitor packet.",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "stacking-rule",
+        "sentence": "Visitor packets are stacked with the blue sheet on top of the cream sheet.",
+        "quote": "Visitor packets are stacked with the blue sheet on top of the cream sheet."
+      },
+      {
+        "kind": "resolution",
+        "id": "stacking-rule",
+        "sentence": "The visitor packet instruction agrees with the stated stacking rule.",
+        "quote": "Put the blue sheet beneath the cream sheet in the visitor packet."
+      }
+    ]
+  },
+  "4f7e55f02f2590eb4e49e574b1f1d2210c606f52430e18f3b8411bb84b91a2f0": {
+    "rule": "MIS001",
+    "quote": "Put the blue sheet beneath the cream sheet in the visitor packet.",
+    "reason": "This contradicts the stated local stacking rule: the blue sheet should be on top of the cream sheet.",
+    "edit": "Put the blue sheet on top of the cream sheet in the visitor packet.",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "f2",
+        "sentence": "The instruction says to put the blue sheet beneath the cream sheet in the visitor packet.",
+        "quote": "Put the blue sheet beneath the cream sheet in the visitor packet."
+      }
+    ]
+  },
+  "0da9de589f58c0e5cf4b5e4b7f1fc1d0440d4da9360d00a994fda394e927f40a": {
+    "rule": "none",
+    "quote": "",
+    "reason": "На этом шаге только сообщается, что сводка содержит два показания. Местный порядок записи пока не вводится, поэтому неизвестный читателю порядок не мешает понять предложение.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "fact1",
+        "sentence": "Вечерняя сводка содержит два показания: с моста и с причала.",
+        "quote": "Вечерняя сводка содержит два показания: с моста и с причала."
+      }
+    ]
+  },
+  "572a5b6a7bbea258619d1ccf83eb32b7b5bbe84c2a3855987d4240477c99ecc0": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Порядок записи дан прямо и отвечает цели нового составителя: сначала показание с причала, затем с моста. Умение читать оба показания задано, а ненужные неизвестные детали не требуются.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "f1",
+        "sentence": "В вечерней сводке сначала записывают показание с причала, затем показание с моста.",
+        "quote": "запишите сначала показание с причала, затем показание с моста"
+      }
+    ]
+  },
+  "2effe716f83fdf127de9d2d253d4c1c66c45b03befac799bbb8dd9b75ec61f0e": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Шаг прямо задаёт порядок записи, которого читатель заранее не знает; это соответствует его цели и не требует дополнительного пояснения.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "fact2",
+        "sentence": "В вечерней сводке сначала записывают показание с причала, затем показание с моста.",
+        "quote": "запишите сначала показание с причала, затем показание с моста."
+      }
+    ]
+  },
+  "4e5c358a86f089116b79d58c34fdf295d167fe80a591e67944783b2b9d3bdf9f": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Фраза прямо сообщает местный порядок записи, который нужен читателю; неизвестный заранее порядок теперь дан. Другой опоры для правки нет.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "order",
+        "sentence": "В вечерней сводке показание с причала записывают после показания с моста.",
+        "quote": "В вечерней сводке показание с причала записывают после показания с моста."
+      }
+    ]
+  },
+  "e6ed19df5a20d48803d8725f418592bec7f9c7fb458b2c24f8c2c9390f568fe5": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Предыдущее предложение сообщает нужный местный порядок: показание с причала записывают после показания с моста. Текущий шаг прямо задаёт обратный порядок, и слово «Поэтому» связывает его с этим правилом. Это конкретное противоречие намеренно обучает читателя распознавать местный порядок; исправление перевернуло бы учебный ход.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "s1",
+        "sentence": "В вечерней сводке показание с причала записывают после показания с моста.",
+        "quote": "показание с причала записывают после показания с моста"
+      },
+      {
+        "kind": "fact",
+        "id": "s2",
+        "sentence": "Вечернюю сводку предлагают записать так: сначала показание с причала, затем показание с моста.",
+        "quote": "сначала показание с причала, затем показание с моста"
+      }
+    ]
+  },
+  "7c5a1895e152c7b0590c3b917f4f3f0228ed3cff21b8bf5b2663506a02c29ad0": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Шаг прямо задаёт порядок записи, уже сообщённый в s1. Читатель умеет читать оба показания, поэтому противоречия или недостающего предварительного знания нет; повторение здесь подкрепляет указание к действию.",
+    "edit": "",
+    "updates": []
+  },
+  "7f8c0f0ec6796e0c32c725cf49040c53a98faadc8b486bdc5db6959881e041be": {
+    "rule": "none",
+    "quote": "",
+    "reason": "This gives a concrete stacking rule for staff packets. The reader’s task concerns the visitor packet, and the passage does not claim that the staff rule applies to it; the reader’s explicit unknown should be preserved rather than filled by inference.",
+    "edit": "",
+    "updates": []
+  },
+  "3804c76740e02c394a3499460a5026abd1ec2f1544b9d6fb89e9396c30916df3": {
+    "rule": "none",
+    "quote": "",
+    "reason": "The reader already knows both sheet colors and how to assemble a packet. The instruction directly supplies the local stacking rule for the visitor packet, which the reader has not previously been told; no edit is needed.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "s2",
+        "sentence": "In the visitor packet, put the blue sheet beneath the cream sheet.",
+        "quote": "Put the blue sheet beneath the cream sheet in the visitor packet."
+      }
+    ]
+  },
+  "7af0c24571153d9f0fece905fe21865b663b087f89cd16eb0f961457973a6113": {
+    "rule": "none",
+    "quote": "",
+    "reason": "This directly supplies the local stacking rule the reader has never been told, using the sheet colors they already know. No edit is needed.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "packet_stack_order",
+        "sentence": "Visitor packets are stacked with the cream sheet on top of the blue sheet.",
+        "quote": "Visitor packets are stacked with the cream sheet on top of the blue sheet."
+      }
+    ]
+  },
+  "960e7c6ab0ea8cb675419ad5ac0837eda2099c7308ff8b18b33375aea36f4cb7": {
+    "rule": "none",
+    "quote": "",
+    "reason": "The earlier sentence already supplies the local stacking rule, and the current instruction restates it clearly. No further intervention is needed.",
+    "edit": "",
+    "updates": []
+  },
+  "424897bc004836f4224148ad8bb52d688ed15cccc8b885c5959aa16710e51b59": {
+    "rule": "RED001",
+    "quote": "Put the blue sheet beneath the cream sheet",
+    "reason": "This repeats the accepted stacking rule in different words; the reader already knows the sheet colors and must follow the local rule.",
+    "edit": "Omit this sentence.",
+    "updates": []
+  },
+  "f316f209f75b91e1f6c3a5b7a563795bc5a2df3b25c133b344ccf8de176a3331": {
+    "rule": "LOD002",
+    "quote": "показание с моста записывают после показания с причала",
+    "reason": "Фраза сообщает порядок записи для утренней сводки, тогда как читателю нужно узнать местный порядок вечерней сводки. Связь между этими порядками пока не дана.",
+    "edit": "В вечерней сводке показание с моста записывают после показания с причала.",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "f1",
+        "sentence": "В утренней сводке показание с моста записывают после показания с причала.",
+        "quote": "В утренней сводке показание с моста записывают после показания с причала."
+      }
+    ]
+  },
+  "6567fed53214be79b7fe743596d860ecdd86a9d3d4078f0abff92e5c85e7e170": {
+    "rule": "LOD002",
+    "quote": "Поэтому",
+    "reason": "В утренней сводке порядок обратный: сначала мост, затем причал. Из этого не следует, что вечером записи нужно расположить наоборот. Читателю, которому местный вечерний порядок неизвестен, нужен отдельный источник правила.",
+    "edit": "В вечерней сводке местный порядок такой: сначала показание с причала, затем показание с моста.",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "s1",
+        "sentence": "В утренней сводке показание с моста записывают после показания с причала.",
+        "quote": "В утренней сводке показание с моста записывают после показания с причала."
+      },
+      {
+        "kind": "fact",
+        "id": "s2",
+        "sentence": "В вечерней сводке сначала записывают показание с причала, затем показание с моста.",
+        "quote": "сначала показание с причала, затем показание с моста."
+      }
+    ]
+  },
+  "60bc177737ecce86970c7220d610b934183a56953ae4cf9761ec3077367ed0b5": {
+    "rule": "LOD002",
+    "quote": "Поэтому",
+    "reason": "Связка «Поэтому» предполагает, что порядок для вечерней сводки можно вывести из правила об утренней, но такого правила или указания в тексте нет. Читателю, которому местный вечерний порядок неизвестен, этот вывод не обоснован.",
+    "edit": "Уберите «Поэтому»: «В вечерней сводке запишите сначала показание с причала, затем показание с моста.»",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "f1",
+        "sentence": "s1",
+        "quote": "В утренней сводке показание с моста записывают после показания с причала."
+      },
+      {
+        "kind": "fact",
+        "id": "f2",
+        "sentence": "s2",
+        "quote": "В вечерней сводке запишите сначала показание с причала, затем показание с моста."
+      }
+    ]
+  },
+  "43e04d0e87c7d5f2478488e3034fbb1bfbb325b043cd7398851d947dc644288a": {
+    "rule": "none",
+    "quote": "",
+    "reason": "The sentence supplies the sheet colors, but does not yet state a stacking rule. The reader’s explicit unknown is not contradicted, and this is not the document end.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "s1",
+        "sentence": "Visitor packets contain one blue sheet and one cream sheet.",
+        "quote": "Visitor packets contain one blue sheet and one cream sheet."
+      }
+    ]
+  },
+  "7fd56ec7b108d26c0b2cf406b39fbfaca9d29f93e304959dfda0d854d85c2bf5": {
+    "rule": "none",
+    "quote": "",
+    "reason": "The reader already knows the sheet colors and how to assemble a packet, and this step supplies the previously unknown local stacking rule directly.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "s1",
+        "sentence": "Visitor packets contain one blue sheet and one cream sheet.",
+        "quote": "Visitor packets contain one blue sheet and one cream sheet."
+      },
+      {
+        "kind": "fact",
+        "id": "s2",
+        "sentence": "The blue sheet goes beneath the cream sheet in the visitor packet.",
+        "quote": "Put the blue sheet beneath the cream sheet in the visitor packet."
+      }
+    ]
+  },
+  "b4ad930eb5685fab2b2da7d3a055d94cb8722eb375f088b2a80f7a84388d14b2": {
+    "rule": "none",
+    "quote": "",
+    "reason": "The reader already knows both sheet colors and how to assemble a packet; this step supplies the previously unknown local stacking rule directly and clearly.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "s2",
+        "sentence": "The blue sheet goes beneath the cream sheet in the visitor packet.",
+        "quote": "Put the blue sheet beneath the cream sheet in the visitor packet."
+      }
+    ]
+  },
+  "4d2da068b79a37689c8f21978b73d3e9abcdc28bbe86c3d1772311b09942b38b": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Шаг сообщает местное правило записи напрямую и ясно; читателю не нужно выводить его из показаний. Конкретная редактура не требуется.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "fact1",
+        "sentence": "В вечерней сводке показание с моста записывают после показания с причала.",
+        "quote": "показание с моста записывают после показания с причала"
+      }
+    ]
+  },
+  "51d40db9e941f08049a7c353dd3f3b2f1a6f869e2ae72b20fc75ffd3270595ee": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Предыдущая фраза задаёт местный порядок: показание с моста записывают после показания с причала. Текущая фраза переводит это правило в однозначную инструкцию и отвечает на неизвестный читателю вопрос о порядке записи.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "fact-order",
+        "sentence": "В вечерней сводке сначала записывают показание с причала, затем показание с моста.",
+        "quote": "сначала показание с причала, затем показание с моста"
+      }
+    ]
+  },
+  "09706bd11b035e5ca8575704f00e4099b1e07b11cc023cbcba6c92d58939b60e": {
+    "rule": "none",
+    "quote": "",
+    "reason": "Предыдущая фраза уже задаёт нужный порядок: показание с причала идёт перед показанием с моста. Текущий шаг верно превращает это правило в инструкцию составителю; незнание порядка устранено.",
+    "edit": "",
+    "updates": [
+      {
+        "kind": "fact",
+        "id": "fact1",
+        "sentence": "В вечерней сводке показание с моста записывают после показания с причала.",
+        "quote": "показание с моста записывают после показания с причала"
+      }
+    ]
+  }
+}
