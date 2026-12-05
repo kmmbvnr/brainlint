@@ -1,0 +1,28 @@
+{
+  "status": {
+    "prefix": "What status does card K7 have? Card K7 is pending.",
+    "request": {
+      "quote": "What status does card K7 have?",
+      "field": "status", "field_quote": "status",
+      "scope": {"card": {"value": "K7", "quote": "card K7"}}
+    },
+    "candidate": {
+      "quote": "Card K7 is pending.",
+      "field": "status", "field_quote": "pending", "value_quote": "pending",
+      "scope": {"card": {"value": "K7", "quote": "Card K7"}}
+    }
+  },
+  "weight": {
+    "prefix": "What status does card K7 have? Card K7 weighs two grams.",
+    "request": {
+      "quote": "What status does card K7 have?",
+      "field": "status", "field_quote": "status",
+      "scope": {"card": {"value": "K7", "quote": "card K7"}}
+    },
+    "candidate": {
+      "quote": "Card K7 weighs two grams.",
+      "field": "weight", "field_quote": "weighs", "value_quote": "two grams",
+      "scope": {"card": {"value": "K7", "quote": "Card K7"}}
+    }
+  }
+}
