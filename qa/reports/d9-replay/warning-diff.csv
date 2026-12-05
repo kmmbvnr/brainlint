@@ -1,0 +1,383 @@
+document,before,after,rule,line,status,changed_fields,old_verdict,current_verdict,editorial_reason
+airlint-reviewer-en-astra,1,1,RED001,3,same,,harmful,harmful,"Removing the snapshot label, column heading or family key makes its value harder to identify."
+airlint-reviewer-en-astra,2,2,REF001,18,same,,unnecessary,unnecessary,The command and outcome immediately above identify this example.
+airlint-reviewer-en-astra,3,3,LOD001,18,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,4,4,LOD001,18,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,5,5,QUD002,22,changed,"message,metrics",unnecessary,unnecessary,The pipeline table already pairs each stage with its review concern.
+airlint-reviewer-en-astra,6,6,QUD002,22,changed,"message,metrics",unnecessary,unnecessary,The pipeline table already pairs each stage with its review concern.
+airlint-reviewer-en-astra,7,7,QUD001,24,same,,unnecessary,unnecessary,"The annotated pipeline, rule table or preceding timing choice already tells the reviewer why the mechanism matters."
+airlint-reviewer-en-astra,8,8,QUD001,25,same,,unnecessary,unnecessary,"The annotated pipeline, rule table or preceding timing choice already tells the reviewer why the mechanism matters."
+airlint-reviewer-en-astra,9,9,QUD001,26,same,,unnecessary,unnecessary,"The annotated pipeline, rule table or preceding timing choice already tells the reviewer why the mechanism matters."
+airlint-reviewer-en-astra,10,10,LOD001,26,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,11,11,QUD001,27,same,,unnecessary,unnecessary,"The annotated pipeline, rule table or preceding timing choice already tells the reviewer why the mechanism matters."
+airlint-reviewer-en-astra,12,12,LOD001,28,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,13,13,LOD001,30,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,14,14,MIS001,30,same,,helpful,helpful,Linking the case to shared segmentation explains how a rule can change without its own code changing.
+airlint-reviewer-en-astra,15,,RED001,34,removed,,harmful,,"Removing the snapshot label, column heading or family key makes its value harder to identify."
+airlint-reviewer-en-astra,16,15,QUD002,34,changed,"message,metrics",unnecessary,unnecessary,The family row gives the checks that answer the editorial question in the neighboring column.
+airlint-reviewer-en-astra,17,,RED001,36,removed,,harmful,,"Removing the snapshot label, column heading or family key makes its value harder to identify."
+airlint-reviewer-en-astra,,16,QUD002,36,added,,,unnecessary,The family row gives the checks that answer the editorial question in the neighboring column.
+airlint-reviewer-en-astra,18,17,QUD003,36,same,,harmful,harmful,Answering the table heading “Stage” interrupts the rule comparison or the later control.
+airlint-reviewer-en-astra,19,18,LOD001,36,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,,19,QUD002,37,added,,,unnecessary,The family row gives the checks that answer the editorial question in the neighboring column.
+airlint-reviewer-en-astra,20,,QUD003,37,removed,,harmful,,Answering the table heading “Stage” interrupts the rule comparison or the later control.
+airlint-reviewer-en-astra,21,20,LOD003,37,same,,unnecessary,unnecessary,The same table cell explains the rule ID.
+airlint-reviewer-en-astra,,21,QUD002,38,added,,,unnecessary,The family row gives the checks that answer the editorial question in the neighboring column.
+airlint-reviewer-en-astra,22,,QUD003,38,removed,,harmful,,Answering the table heading “Stage” interrupts the rule comparison or the later control.
+airlint-reviewer-en-astra,23,22,LOD001,38,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,,23,QUD002,39,added,,,unnecessary,The family row gives the checks that answer the editorial question in the neighboring column.
+airlint-reviewer-en-astra,24,,QUD003,39,removed,,harmful,,Answering the table heading “Stage” interrupts the rule comparison or the later control.
+airlint-reviewer-en-astra,25,,MEM001,39,removed,,unnecessary,,The current noun already identifies the concept. The suggested backward reference adds no distinction.
+airlint-reviewer-en-astra,,24,QUD001,39,added,,,unnecessary,The pitch row explains both purpose and dependency on an active speech model.
+airlint-reviewer-en-astra,26,25,LOD002,39,changed,message,unnecessary,unnecessary,The pitch row explains both purpose and dependency on an active speech model.
+airlint-reviewer-en-astra,27,26,LOD001,41,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,28,27,QUD001,41,same,,unnecessary,unnecessary,"The annotated pipeline, rule table or preceding timing choice already tells the reviewer why the mechanism matters."
+airlint-reviewer-en-astra,29,28,LOD002,45,changed,message,unnecessary,unnecessary,Dictionary alternatives are stated in the same review instruction.
+airlint-reviewer-en-astra,30,29,QUD001,45,same,,unnecessary,unnecessary,"The annotated pipeline, rule table or preceding timing choice already tells the reviewer why the mechanism matters."
+airlint-reviewer-en-astra,31,30,LOD002,47,changed,message,unnecessary,unnecessary,Boundary pronunciation is named explicitly; a check on word boundaries does not explain how the preposition maps to tokens.
+airlint-reviewer-en-astra,32,31,MEM001,49,same,,unnecessary,unnecessary,The current noun already identifies the concept. The suggested backward reference adds no distinction.
+airlint-reviewer-en-astra,33,32,LOD002,51,changed,message,unnecessary,unnecessary,The stable rules backend and potentially cached model are the stated contrast.
+airlint-reviewer-en-astra,34,33,QUD001,52,same,,unnecessary,unnecessary,"The annotated pipeline, rule table or preceding timing choice already tells the reviewer why the mechanism matters."
+airlint-reviewer-en-astra,35,34,LOD001,53,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,36,35,LOD002,55,changed,message,helpful,helpful,Explaining a mode-dependent result gives a reviewer a reason to record mode. The suggested check is appropriately conditional.
+airlint-reviewer-en-astra,37,36,MEM001,55,same,,unnecessary,unnecessary,The current noun already identifies the concept. The suggested backward reference adds no distinction.
+airlint-reviewer-en-astra,38,37,MEM001,55,same,,unnecessary,unnecessary,The current noun already identifies the concept. The suggested backward reference adds no distinction.
+airlint-reviewer-en-astra,39,38,MEM001,59,same,,unnecessary,unnecessary,The current noun already identifies the concept. The suggested backward reference adds no distinction.
+airlint-reviewer-en-astra,40,39,QUD002,59,changed,"message,metrics",unnecessary,unnecessary,The reviewer is invited to run this controlled edit; its answer varies with the change.
+airlint-reviewer-en-astra,41,,QUD003,59,removed,,harmful,,Answering the table heading “Stage” interrupts the rule comparison or the later control.
+airlint-reviewer-en-astra,42,40,LOD001,59,same,,unnecessary,unnecessary,"These are fields, alternatives or paired mappings the reviewer needs together to interpret the result."
+airlint-reviewer-en-astra,43,41,LOD001,75,same,,helpful,helpful,Separate the population of recordings from the denominator of qualifying gaps so the two counts cannot be mistaken for competing sample sizes.
+airlint-reviewer-en-astra,44,42,QUD002,75,changed,"message,metrics",unnecessary,unnecessary,The conclusion explicitly identifies a question for future evaluation. The writer has no measurement to supply.
+airlint-reviewer-en-luna,1,1,QUD001,5,same,,unnecessary,unnecessary,"The local overview, section heading or adjacent explanation establishes what the module or stage is for."
+airlint-reviewer-en-luna,,2,QUD002,9,added,,,unnecessary,"The inventory, reading order and test section already supply the promised navigation."
+airlint-reviewer-en-luna,2,3,LOD003,13,same,,unnecessary,unnecessary,"A linked path, inventory entry or already illustrated function needs no separate definition."
+airlint-reviewer-en-luna,,4,QUD002,19,added,,,unnecessary,"The inventory, reading order and test section already supply the promised navigation."
+airlint-reviewer-en-luna,,5,QUD001,22,added,,,unnecessary,"The inventory, reading order and test section already supply the promised navigation."
+airlint-reviewer-en-luna,3,6,LOD001,23,same,,unnecessary,unnecessary,The list maps files to roles. Splitting the entry adds steps to lookup.
+airlint-reviewer-en-luna,4,7,LOD003,28,same,,unnecessary,unnecessary,"A linked path, inventory entry or already illustrated function needs no separate definition."
+airlint-reviewer-en-luna,5,8,QUD001,39,same,,unnecessary,unnecessary,"The local overview, section heading or adjacent explanation establishes what the module or stage is for."
+airlint-reviewer-en-luna,6,9,QUD001,56,same,,unnecessary,unnecessary,"The local overview, section heading or adjacent explanation establishes what the module or stage is for."
+airlint-reviewer-en-luna,7,10,LOD001,58,same,,unnecessary,unnecessary,The list maps files to roles. Splitting the entry adds steps to lookup.
+airlint-reviewer-en-luna,8,11,QUD001,62,same,,unnecessary,unnecessary,"The local overview, section heading or adjacent explanation establishes what the module or stage is for."
+airlint-reviewer-en-luna,9,12,LOD001,64,same,,helpful,helpful,Separating pronunciation from optional timing would clarify the two backends in this directory entry.
+airlint-reviewer-en-luna,10,13,LOD001,65,same,,helpful,helpful,Separating pronunciation from optional timing would clarify the two backends in this directory entry.
+airlint-reviewer-en-luna,11,14,QUD001,68,same,,helpful,helpful,Link the shared offsets to the single original number the reviewer will highlight.
+airlint-reviewer-en-luna,12,15,QUD001,72,same,,unnecessary,unnecessary,"The local overview, section heading or adjacent explanation establishes what the module or stage is for."
+airlint-reviewer-en-luna,13,16,MEM001,72,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,14,17,QUD001,78,same,,unnecessary,unnecessary,"The local overview, section heading or adjacent explanation establishes what the module or stage is for."
+airlint-reviewer-en-luna,15,18,QUD001,85,same,,unnecessary,unnecessary,"The local overview, section heading or adjacent explanation establishes what the module or stage is for."
+airlint-reviewer-en-luna,16,19,LOD001,85,same,,unnecessary,unnecessary,The list maps files to roles. Splitting the entry adds steps to lookup.
+airlint-reviewer-en-luna,17,20,MEM001,95,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,18,21,QUD002,115,changed,"message,metrics",unnecessary,unnecessary,The following example shows embedding in Python.
+airlint-reviewer-en-luna,19,22,LOD003,124,same,,unnecessary,unnecessary,"A linked path, inventory entry or already illustrated function needs no separate definition."
+airlint-reviewer-en-luna,20,23,MEM001,131,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,21,24,MEM001,132,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,22,25,MEM001,133,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,23,26,LOD002,148,changed,message,helpful,helpful,An example connecting normalization to a shifted location would help select the right test.
+airlint-reviewer-en-luna,24,27,MEM001,158,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,25,28,MEM001,160,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,26,29,MEM001,164,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,27,30,QUD002,187,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,,31,QUD003,187,added,,,harmful,Sending a reader back to the opening list of entry points interrupts the review checklist.
+airlint-reviewer-en-luna,28,32,LOD002,188,changed,message,unnecessary,unnecessary,The diagnostic-coordinate question already states the relevant transformations.
+airlint-reviewer-en-luna,29,33,QUD002,188,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,30,34,QUD002,189,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,31,,QUD003,189,removed,,harmful,,Interrupts a review checklist to answer a prior API section introduction.
+airlint-reviewer-en-luna,32,35,QUD002,189,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,33,36,QUD002,190,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,34,37,QUD002,190,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,35,38,QUD002,191,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,36,39,QUD002,192,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,37,40,QUD002,193,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,38,41,QUD002,193,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,39,42,MEM001,194,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-luna,40,43,QUD002,194,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,41,44,QUD002,195,changed,metrics,unnecessary,unnecessary,This question belongs to the review checklist. Its answer depends on the specific change.
+airlint-reviewer-en-luna,42,,RED001,199,removed,,harmful,,Cutting the path column heading removes the lookup key.
+airlint-reviewer-en-luna,43,45,MEM001,205,same,,unnecessary,unnecessary,The present wording already names the item. Repeating an earlier label would not explain the mechanism.
+airlint-reviewer-en-terra,1,1,REF001,3,same,,unnecessary,unnecessary,The opening refers to the guide the reader is holding.
+airlint-reviewer-en-terra,,2,QUD002,7,added,,,unnecessary,The opening already lists the speech problems this linter detects.
+airlint-reviewer-en-terra,2,,LOD001,7,removed,,unnecessary,,The sentence groups related options or dependencies for lookup. The relationship is already stated.
+airlint-reviewer-en-terra,,3,QUD001,7,added,,,unnecessary,The opening already lists the speech problems this linter detects.
+airlint-reviewer-en-terra,3,4,QUD001,11,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,4,,RED001,15,removed,,harmful,,Removal loses a column heading or family identifier needed to read the table.
+airlint-reviewer-en-terra,5,5,QUD002,15,changed,"message,metrics",unnecessary,unnecessary,The adjacent column explains why to read each project path.
+airlint-reviewer-en-terra,6,6,QUD001,69,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,7,7,LOD001,69,same,,unnecessary,unnecessary,The sentence groups related options or dependencies for lookup. The relationship is already stated.
+airlint-reviewer-en-terra,8,8,LOD002,73,changed,message,helpful,helpful,An example of one character occupying two editor units would clarify apparent column drift.
+airlint-reviewer-en-terra,9,9,QUD001,84,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,10,10,LOD001,86,same,,helpful,helpful,"Distinguishing segmentation, pronunciation and timing would help the reviewer select a module."
+airlint-reviewer-en-terra,11,11,LOD001,86,same,,unnecessary,unnecessary,The sentence groups related options or dependencies for lookup. The relationship is already stated.
+airlint-reviewer-en-terra,12,12,LOD002,86,changed,message,unnecessary,unnecessary,The same sentence identifies explicit model installation.
+airlint-reviewer-en-terra,13,13,QUD001,87,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,14,14,QUD001,91,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,15,15,QUD001,91,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,16,16,LOD002,93,changed,message,unnecessary,unnecessary,The paragraph already gives the eight-second tank and explains phoneme-dependent expenditure.
+airlint-reviewer-en-terra,17,17,LOD003,93,same,,unnecessary,unnecessary,"The line or nearby bullet directly describes this flag, backend or file."
+airlint-reviewer-en-terra,18,18,LOD003,99,same,,unnecessary,unnecessary,"The line or nearby bullet directly describes this flag, backend or file."
+airlint-reviewer-en-terra,19,19,QUD001,105,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,20,20,LOD001,105,same,,unnecessary,unnecessary,The sentence groups related options or dependencies for lookup. The relationship is already stated.
+airlint-reviewer-en-terra,21,21,LOD003,105,same,,unnecessary,unnecessary,"The line or nearby bullet directly describes this flag, backend or file."
+airlint-reviewer-en-terra,22,,RED001,109,removed,,harmful,,Removal loses a column heading or family identifier needed to read the table.
+airlint-reviewer-en-terra,23,,RED001,110,removed,,harmful,,Removal loses a column heading or family identifier needed to read the table.
+airlint-reviewer-en-terra,24,22,MEM001,110,same,,unnecessary,unnecessary,Repeating the earlier broad label would not explain the specific behavior.
+airlint-reviewer-en-terra,25,23,LOD002,114,changed,message,unnecessary,unnecessary,The paragraph explicitly names the two modes and which rhythm checks they relax.
+airlint-reviewer-en-terra,26,24,LOD003,118,same,,unnecessary,unnecessary,"The line or nearby bullet directly describes this flag, backend or file."
+airlint-reviewer-en-terra,27,25,LOD003,118,same,,unnecessary,unnecessary,"The line or nearby bullet directly describes this flag, backend or file."
+airlint-reviewer-en-terra,28,26,QUD002,120,changed,"message,metrics",unnecessary,unnecessary,The following Python example answers the interface question.
+airlint-reviewer-en-terra,29,27,QUD001,132,same,,unnecessary,unnecessary,The surrounding architecture description establishes the purpose or consequence.
+airlint-reviewer-en-terra,30,28,LOD001,138,same,,unnecessary,unnecessary,The sentence groups related options or dependencies for lookup. The relationship is already stated.
+airlint-reviewer-en-terra,31,29,QUD002,145,changed,"message,metrics",unnecessary,unnecessary,The empirical question is deliberately open and clearly identified.
+airlint-reviewer-en-terra,,30,QUD003,145,added,,,harmful,Returning to the already-stated linter purpose would interrupt the assessment of the evidence.
+airlint-reviewer-en-terra,32,31,QUD002,151,changed,metrics,unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-en-terra,33,,QUD003,151,removed,,harmful,,Answering an old table heading here diverts the reviewer from checking source spans.
+airlint-reviewer-en-terra,34,32,QUD002,152,changed,"message,metrics",unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-en-terra,35,33,QUD002,153,changed,metrics,unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-en-terra,36,34,MEM001,153,same,,unnecessary,unnecessary,Repeating the earlier broad label would not explain the specific behavior.
+airlint-reviewer-en-terra,37,35,QUD002,153,changed,metrics,unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-en-terra,38,36,MEM001,154,same,,unnecessary,unnecessary,Repeating the earlier broad label would not explain the specific behavior.
+airlint-reviewer-en-terra,39,37,QUD002,154,changed,metrics,unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-en-terra,40,38,MEM001,155,same,,unnecessary,unnecessary,Repeating the earlier broad label would not explain the specific behavior.
+airlint-reviewer-en-terra,41,39,QUD002,155,changed,metrics,unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-en-terra,42,40,QUD002,156,changed,metrics,unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-en-terra,43,41,QUD002,157,changed,metrics,unnecessary,unnecessary,These are inspection questions about a future change. The answer depends on the code under review.
+airlint-reviewer-ru-luna,1,1,LOD001,1,same,,harmful,harmful,Expanding a redundant promise would delay the actual opening further.
+airlint-reviewer-ru-luna,2,2,LOD001,3,same,,unnecessary,unnecessary,"This is a compact section overview, inventory or list of comparable properties. The reviewer can use it as written."
+airlint-reviewer-ru-luna,3,3,QUD001,6,same,,unnecessary,unnecessary,The goal of the stage is already established by the neighboring prose or table.
+airlint-reviewer-ru-luna,4,4,QUD001,39,same,,unnecessary,unnecessary,The goal of the stage is already established by the neighboring prose or table.
+airlint-reviewer-ru-luna,5,5,QUD001,50,same,,unnecessary,unnecessary,The goal of the stage is already established by the neighboring prose or table.
+airlint-reviewer-ru-luna,6,6,QUD001,51,same,,unnecessary,unnecessary,The goal of the stage is already established by the neighboring prose or table.
+airlint-reviewer-ru-luna,7,7,LOD001,53,same,,unnecessary,unnecessary,"This is a compact section overview, inventory or list of comparable properties. The reviewer can use it as written."
+airlint-reviewer-ru-luna,8,,RED001,59,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,9,,RED001,59,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,10,,RED001,61,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,11,,RED001,62,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,12,,RED001,63,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,13,,RED001,65,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,14,8,LOD001,65,same,,unnecessary,unnecessary,"This is a compact section overview, inventory or list of comparable properties. The reviewer can use it as written."
+airlint-reviewer-ru-luna,15,,RED001,66,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,16,,RED001,67,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,17,9,MIS001,70,same,,helpful,helpful,A concrete shared input would explain why rules can change together when code for one rule is untouched.
+airlint-reviewer-ru-luna,18,10,QUD001,76,same,,unnecessary,unnecessary,The goal of the stage is already established by the neighboring prose or table.
+airlint-reviewer-ru-luna,19,11,MEM001,89,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,20,12,LOD002,89,changed,message,helpful,helpful,Connecting backend selection to its installed dependencies would improve the instruction about checking configuration.
+airlint-reviewer-ru-luna,21,,RED001,93,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,22,13,QUD002,93,changed,"message,metrics",unnecessary,unnecessary,The row values answer the header about what is checked.
+airlint-reviewer-ru-luna,23,14,MEM001,95,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,24,15,MEM001,97,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,25,,RED001,98,removed,,harmful,,"The location is a table header, linked file or family key. Cutting it disconnects the explanation from the thing it describes."
+airlint-reviewer-ru-luna,26,16,QUD001,98,same,,unnecessary,unnecessary,The goal of the stage is already established by the neighboring prose or table.
+airlint-reviewer-ru-luna,27,17,LOD001,100,same,,unnecessary,unnecessary,"This is a compact section overview, inventory or list of comparable properties. The reviewer can use it as written."
+airlint-reviewer-ru-luna,28,18,LOD001,102,same,,unnecessary,unnecessary,"This is a compact section overview, inventory or list of comparable properties. The reviewer can use it as written."
+airlint-reviewer-ru-luna,29,19,MEM001,106,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,30,20,LOD001,110,same,,unnecessary,unnecessary,"This is a compact section overview, inventory or list of comparable properties. The reviewer can use it as written."
+airlint-reviewer-ru-luna,31,21,MEM001,114,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,32,22,MEM001,129,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,33,23,MEM001,138,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,34,24,QUD001,142,same,,unnecessary,unnecessary,The goal of the stage is already established by the neighboring prose or table.
+airlint-reviewer-ru-luna,35,25,MEM001,150,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,36,26,LOD002,159,changed,message,unnecessary,unnecessary,The instruction already tells the reviewer to locate a rule by ID.
+airlint-reviewer-ru-luna,37,27,MEM001,164,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,38,28,MEM001,177,same,,unnecessary,unnecessary,The current phrase identifies its role. Replacing it with the earlier label adds no mechanism and can conflate terms.
+airlint-reviewer-ru-luna,39,29,LOD001,177,same,,unnecessary,unnecessary,"This is a compact section overview, inventory or list of comparable properties. The reviewer can use it as written."
+brainlint-reviewer-en-terra,1,1,QUD001,7,same,,unnecessary,unnecessary,The surrounding architecture or source-handling description already supplies the purpose.
+brainlint-reviewer-en-terra,2,2,REF001,7,same,,unnecessary,unnecessary,The passage refers to the article just introduced.
+brainlint-reviewer-en-terra,3,3,QUD001,11,same,,unnecessary,unnecessary,The surrounding architecture or source-handling description already supplies the purpose.
+brainlint-reviewer-en-terra,4,4,LOD002,12,changed,message,unnecessary,unnecessary,The numbered stage explicitly compares shared extraction with each persona.
+brainlint-reviewer-en-terra,5,5,QUD001,13,same,,unnecessary,unnecessary,The surrounding architecture or source-handling description already supplies the purpose.
+brainlint-reviewer-en-terra,6,6,LOD001,15,same,,unnecessary,unnecessary,The inventory or pair of related properties belongs together for reference.
+brainlint-reviewer-en-terra,7,7,LOD001,19,same,,unnecessary,unnecessary,The inventory or pair of related properties belongs together for reference.
+brainlint-reviewer-en-terra,,8,QUD002,19,added,,,unnecessary,The limitations following the contrast explain which analysis is implemented.
+brainlint-reviewer-en-terra,8,9,QUD001,23,same,,unnecessary,unnecessary,The surrounding architecture or source-handling description already supplies the purpose.
+brainlint-reviewer-en-terra,9,10,MIS001,23,same,,unnecessary,unnecessary,The passage explicitly distinguishes fixtures and detection. Restating the misconception gives the reviewer no additional test.
+brainlint-reviewer-en-terra,10,11,LOD002,48,changed,message,unnecessary,unnecessary,The input-language limitation is already described for a directory.
+brainlint-reviewer-en-terra,,12,QUD002,66,added,,,unnecessary,The rows immediately following the heading supply the module map.
+brainlint-reviewer-en-terra,11,,RED001,68,removed,,harmful,,"A column header, area label or identifier range tells the reader what the table values refer to."
+brainlint-reviewer-en-terra,12,,RED001,73,removed,,harmful,,"A column header, area label or identifier range tells the reader what the table values refer to."
+brainlint-reviewer-en-terra,13,,RED001,75,removed,,harmful,,"A column header, area label or identifier range tells the reader what the table values refer to."
+brainlint-reviewer-en-terra,14,13,QUD001,79,same,,unnecessary,unnecessary,The surrounding architecture or source-handling description already supplies the purpose.
+brainlint-reviewer-en-terra,15,14,QUD001,81,same,,unnecessary,unnecessary,The surrounding architecture or source-handling description already supplies the purpose.
+brainlint-reviewer-en-terra,16,15,LOD001,83,same,,unnecessary,unnecessary,The inventory or pair of related properties belongs together for reference.
+brainlint-reviewer-en-terra,17,16,LOD001,87,same,,unnecessary,unnecessary,The inventory or pair of related properties belongs together for reference.
+brainlint-reviewer-en-terra,18,17,LOD001,89,same,,unnecessary,unnecessary,The inventory or pair of related properties belongs together for reference.
+brainlint-reviewer-en-terra,19,18,QUD001,89,same,,unnecessary,unnecessary,The surrounding architecture or source-handling description already supplies the purpose.
+brainlint-reviewer-en-terra,20,,RED001,99,removed,,harmful,,"A column header, area label or identifier range tells the reader what the table values refer to."
+brainlint-reviewer-en-terra,21,,RED001,101,removed,,harmful,,"A column header, area label or identifier range tells the reader what the table values refer to."
+brainlint-reviewer-en-terra,22,19,MEM001,101,same,,unnecessary,unnecessary,The terms are already named in place; no ambiguous back-reference was identified.
+brainlint-reviewer-en-terra,23,20,MEM001,105,same,,unnecessary,unnecessary,The terms are already named in place; no ambiguous back-reference was identified.
+brainlint-reviewer-en-terra,24,21,LOD001,108,same,,unnecessary,unnecessary,The inventory or pair of related properties belongs together for reference.
+brainlint-reviewer-en-terra,25,22,LOD001,108,same,,unnecessary,unnecessary,The inventory or pair of related properties belongs together for reference.
+brainlint-reviewer-en-terra,26,23,MEM001,112,same,,unnecessary,unnecessary,The terms are already named in place; no ambiguous back-reference was identified.
+brainlint-reviewer-en-terra,27,24,LOD002,121,changed,message,unnecessary,unnecessary,Line 121 states that the test suite runs offline.
+brainlint-reviewer-en-terra,28,25,LOD002,121,changed,message,unnecessary,unnecessary,The current same-line order introduces unit tests and then golden cases. Reordering adds no useful premise.
+brainlint-reviewer-en-terra,29,26,MIS001,135,same,,unnecessary,unnecessary,The passage explicitly distinguishes fixtures and detection. Restating the misconception gives the reviewer no additional test.
+brainlint-reviewer-en-terra,30,27,MEM001,137,same,,unnecessary,unnecessary,The terms are already named in place; no ambiguous back-reference was identified.
+brainlint-reviewer-ru-astra,1,1,RED001,3,same,,harmful,harmful,"Cutting the snapshot label, file link or stage label removes the key for the value or responsibility beside it."
+brainlint-reviewer-ru-astra,2,2,LOD002,7,changed,message,unnecessary,unnecessary,The opening already identifies which data path to review.
+brainlint-reviewer-ru-astra,3,3,QUD001,7,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,4,4,LOD003,19,same,,unnecessary,unnecessary,"The literal is a persona ID, filename or suffix within an already labeled example."
+brainlint-reviewer-ru-astra,5,5,QUD001,21,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,6,6,QUD002,23,changed,"message,metrics",unnecessary,unnecessary,The command block following the colon demonstrates the machine interface and second language.
+brainlint-reviewer-ru-astra,7,,RED001,33,removed,,harmful,,"Cutting the snapshot label, file link or stage label removes the key for the value or responsibility beside it."
+brainlint-reviewer-ru-astra,8,7,QUD002,33,changed,"message,metrics",unnecessary,unnecessary,The following table rows answer both navigation questions.
+brainlint-reviewer-ru-astra,9,8,QUD002,33,changed,"message,metrics",unnecessary,unnecessary,The following table rows answer both navigation questions.
+brainlint-reviewer-ru-astra,10,,RED001,35,removed,,harmful,,"Cutting the snapshot label, file link or stage label removes the key for the value or responsibility beside it."
+brainlint-reviewer-ru-astra,11,9,LOD003,35,same,,unnecessary,unnecessary,"The literal is a persona ID, filename or suffix within an already labeled example."
+brainlint-reviewer-ru-astra,12,10,QUD001,35,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,13,,RED001,36,removed,,harmful,,"Cutting the snapshot label, file link or stage label removes the key for the value or responsibility beside it."
+brainlint-reviewer-ru-astra,14,11,QUD001,36,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,15,12,QUD001,36,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,16,13,LOD003,37,changed,metrics,unnecessary,unnecessary,The linked module already has an assigned role. Removing a secondary RED001 flag leaves the same unnecessary primary definition request.
+brainlint-reviewer-ru-astra,17,14,QUD001,37,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,18,,RED001,38,removed,,harmful,,"Cutting the snapshot label, file link or stage label removes the key for the value or responsibility beside it."
+brainlint-reviewer-ru-astra,19,15,QUD001,38,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,20,,RED001,39,removed,,harmful,,"Cutting the snapshot label, file link or stage label removes the key for the value or responsibility beside it."
+brainlint-reviewer-ru-astra,21,16,QUD001,39,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,22,17,LOD001,41,same,,unnecessary,unnecessary,"The grouped properties belong to the same coordinate, rule-family or calibration comparison."
+brainlint-reviewer-ru-astra,23,18,LOD001,41,same,,unnecessary,unnecessary,"The grouped properties belong to the same coordinate, rule-family or calibration comparison."
+brainlint-reviewer-ru-astra,24,19,QUD001,45,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,25,20,QUD002,45,changed,"message,metrics",unnecessary,unnecessary,The persona fields and following explanation state what changes per reader.
+brainlint-reviewer-ru-astra,26,21,QUD003,45,same,,harmful,harmful,Returning to a launch instruction in the middle of the persona explanation would interrupt this distinction.
+brainlint-reviewer-ru-astra,27,22,QUD001,45,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,28,23,MEM001,47,same,,unnecessary,unnecessary,The primary reader is explicitly identified here.
+brainlint-reviewer-ru-astra,29,24,QUD001,47,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,30,25,LOD002,47,changed,message,unnecessary,unnecessary,The same paragraph explains why an expert-only concern can be informational.
+brainlint-reviewer-ru-astra,31,26,LOD001,49,same,,unnecessary,unnecessary,"The grouped properties belong to the same coordinate, rule-family or calibration comparison."
+brainlint-reviewer-ru-astra,32,27,QUD001,53,same,,unnecessary,unnecessary,"The command walk-through, surrounding explanation or table already describes what the mechanism is used for."
+brainlint-reviewer-ru-astra,,28,QUD002,53,added,,,unnecessary,"The bullets give concrete checks for fixture, interface, rule and threshold changes."
+brainlint-reviewer-ru-astra,33,29,LOD003,55,same,,unnecessary,unnecessary,"The literal is a persona ID, filename or suffix within an already labeled example."
+brainlint-reviewer-ru-astra,34,30,LOD002,55,changed,message,unnecessary,unnecessary,Line 55 already distinguishes replaying and detecting a signal.
+brainlint-reviewer-ru-astra,35,31,LOD001,56,same,,unnecessary,unnecessary,"The grouped properties belong to the same coordinate, rule-family or calibration comparison."
+brainlint-reviewer-ru-astra,36,32,LOD002,66,changed,message,unnecessary,harmful,Both the proposed source and target are on line 66. Moving the following distinction before the two questions would give the answers before the author frames them.
+brainlint-reviewer-ru-astra,37,33,QUD002,66,changed,"message,metrics",unnecessary,unnecessary,The next sentence states what the current code can verify for each of the two questions.
+brainlint-reviewer-ru-luna,1,1,MIS001,5,same,,helpful,helpful,Distinguishing extraction from the reader-relative decision at first mention would address the assigned misconception.
+brainlint-reviewer-ru-luna,2,2,QUD001,7,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,3,3,QUD002,9,changed,"message,metrics",unnecessary,unnecessary,The following list or commands answer the section’s introductory question.
+brainlint-reviewer-ru-luna,4,4,LOD003,17,same,,helpful,helpful,An installation or invocation hint for uv could get this reviewer to the first command.
+brainlint-reviewer-ru-luna,,5,QUD002,17,added,,,unnecessary,The following list or commands answer the section’s introductory question.
+brainlint-reviewer-ru-luna,5,6,QUD001,34,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,6,7,LOD003,42,same,,unnecessary,unnecessary,The exit status has its definition beside it; the linked splitter file already has a responsibility.
+brainlint-reviewer-ru-luna,7,8,MIS001,44,same,,unnecessary,unnecessary,"The offline tests, reserved IDs or persona-relative knowledge are already explained in place."
+brainlint-reviewer-ru-luna,8,9,LOD002,53,changed,message,unnecessary,harmful,Line 53 already explains the limit. Moving the explanation from line 133 would separate the recorded-signal example from its registry context.
+brainlint-reviewer-ru-luna,9,10,QUD001,55,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,10,11,LOD001,57,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,11,12,QUD001,63,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,12,13,MEM001,63,same,,unnecessary,unnecessary,The current reference is already identified; the proposed earlier term adds no missing step.
+brainlint-reviewer-ru-luna,13,14,QUD001,64,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,14,15,QUD001,65,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,15,16,LOD001,67,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,16,17,MEM001,73,same,,unnecessary,unnecessary,The current reference is already identified; the proposed earlier term adds no missing step.
+brainlint-reviewer-ru-luna,17,18,QUD001,80,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,18,19,QUD001,102,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,19,20,QUD001,104,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,20,21,LOD003,106,same,,unnecessary,unnecessary,The exit status has its definition beside it; the linked splitter file already has a responsibility.
+brainlint-reviewer-ru-luna,21,22,QUD001,112,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,22,23,QUD001,116,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,23,24,LOD001,117,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,24,25,QUD001,133,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,25,,RED001,137,removed,,harmful,,"Cutting a column heading, rule name or description breaks the reader’s ID-to-behavior lookup."
+brainlint-reviewer-ru-luna,26,26,MEM001,137,same,,unnecessary,unnecessary,The current reference is already identified; the proposed earlier term adds no missing step.
+brainlint-reviewer-ru-luna,27,,RED001,139,removed,,harmful,,"Cutting a column heading, rule name or description breaks the reader’s ID-to-behavior lookup."
+brainlint-reviewer-ru-luna,28,,RED001,140,removed,,harmful,,"Cutting a column heading, rule name or description breaks the reader’s ID-to-behavior lookup."
+brainlint-reviewer-ru-luna,29,,RED001,140,removed,,harmful,,"Cutting a column heading, rule name or description breaks the reader’s ID-to-behavior lookup."
+brainlint-reviewer-ru-luna,30,27,LOD002,141,changed,message,unnecessary,unnecessary,The table entry already names the persona against whose knowledge the term is assessed.
+brainlint-reviewer-ru-luna,31,,RED001,143,removed,,harmful,,"Cutting a column heading, rule name or description breaks the reader’s ID-to-behavior lookup."
+brainlint-reviewer-ru-luna,32,28,LOD001,151,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,33,29,QUD001,157,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,34,30,MEM001,159,same,,unnecessary,unnecessary,The current reference is already identified; the proposed earlier term adds no missing step.
+brainlint-reviewer-ru-luna,35,31,LOD001,161,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,36,32,QUD001,161,same,,unnecessary,unnecessary,The section or neighboring sentence already introduces the purpose. The edit would not explain a cold concept or the information threshold.
+brainlint-reviewer-ru-luna,37,33,LOD001,163,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,38,34,LOD001,171,same,,helpful,helpful,Decode the numerator and threshold before adding the separate rule marker in this example.
+brainlint-reviewer-ru-luna,39,35,MEM001,171,same,,unnecessary,unnecessary,The current reference is already identified; the proposed earlier term adds no missing step.
+brainlint-reviewer-ru-luna,40,36,MEM001,177,same,,unnecessary,unnecessary,The current reference is already identified; the proposed earlier term adds no missing step.
+brainlint-reviewer-ru-luna,41,37,LOD001,186,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,42,38,LOD001,196,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,43,39,MEM001,208,same,,unnecessary,unnecessary,The current reference is already identified; the proposed earlier term adds no missing step.
+brainlint-reviewer-ru-luna,44,40,LOD001,212,same,,unnecessary,unnecessary,"These related elements form a comparison, data structure or reviewer checklist which is usable together."
+brainlint-reviewer-ru-luna,,41,QUD002,220,added,,,unnecessary,The following list or commands answer the section’s introductory question.
+brainlint-reviewer-ru-terra,1,1,RED001,3,same,,harmful,harmful,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,2,2,MIS001,8,same,,helpful,helpful,An early clarification that extraction and reader-relative judgment are separate would resolve this misconception sooner.
+brainlint-reviewer-ru-terra,3,3,LOD001,10,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,4,4,QUD001,13,same,,unnecessary,unnecessary,The enclosing pipeline or source-mask section already states the purpose.
+brainlint-reviewer-ru-terra,5,5,MIS001,15,same,,unnecessary,unnecessary,The numbered stages and fixture explanation explicitly correct these expectations.
+brainlint-reviewer-ru-terra,6,6,MIS001,23,same,,unnecessary,unnecessary,The numbered stages and fixture explanation explicitly correct these expectations.
+brainlint-reviewer-ru-terra,7,7,MIS001,24,same,,unnecessary,unnecessary,The numbered stages and fixture explanation explicitly correct these expectations.
+brainlint-reviewer-ru-terra,8,8,QUD001,25,same,,unnecessary,unnecessary,The enclosing pipeline or source-mask section already states the purpose.
+brainlint-reviewer-ru-terra,9,9,LOD001,27,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,10,10,LOD002,31,changed,message,unnecessary,unnecessary,The text explicitly distinguishes findings per persona and individual state after shared extraction.
+brainlint-reviewer-ru-terra,11,,RED001,39,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,12,,RED001,40,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,13,,RED001,41,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,14,11,LOD001,41,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,15,,RED001,42,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,16,,RED001,43,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,17,,RED001,44,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,18,12,MIS001,46,same,,unnecessary,unnecessary,The numbered stages and fixture explanation explicitly correct these expectations.
+brainlint-reviewer-ru-terra,19,,RED001,48,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,20,13,LOD003,54,same,,helpful,helpful,A contributor unfamiliar with uv could use a short prerequisite before the first command.
+brainlint-reviewer-ru-terra,21,14,QUD001,71,same,,unnecessary,unnecessary,The enclosing pipeline or source-mask section already states the purpose.
+brainlint-reviewer-ru-terra,22,15,MEM001,77,same,,unnecessary,unnecessary,The current noun identifies what the reader should check.
+brainlint-reviewer-ru-terra,23,16,LOD001,79,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,24,17,LOD001,83,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,25,18,LOD003,83,same,,unnecessary,unnecessary,The linked filename identifies an implementation or documentation location.
+brainlint-reviewer-ru-terra,26,19,QUD001,85,same,,unnecessary,unnecessary,The enclosing pipeline or source-mask section already states the purpose.
+brainlint-reviewer-ru-terra,27,20,LOD001,85,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,28,,RED001,91,removed,,harmful,,"Removing the repository identifier, component link or column heading would damage provenance or lookup."
+brainlint-reviewer-ru-terra,29,21,LOD001,93,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,30,22,MEM001,109,same,,unnecessary,unnecessary,The current noun identifies what the reader should check.
+brainlint-reviewer-ru-terra,31,23,QUD002,113,changed,"message,metrics",unnecessary,unnecessary,This is the criterion for the reviewer to apply; the opening gives the status of the snapshot.
+brainlint-reviewer-ru-terra,32,24,LOD002,114,changed,message,unnecessary,unnecessary,The text explicitly distinguishes findings per persona and individual state after shared extraction.
+brainlint-reviewer-ru-terra,33,25,LOD001,117,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,34,26,LOD001,118,same,,unnecessary,unnecessary,The comparison or checklist groups properties used together. Sequencing alone does not explain the underlying relationship.
+brainlint-reviewer-ru-terra,35,27,LOD003,122,same,,unnecessary,unnecessary,The linked filename identifies an implementation or documentation location.
+brainlint-reviewer-ru-terra,36,28,QUD002,122,changed,"message,metrics",unnecessary,unnecessary,The linked entries immediately below identify what to read next.
+tutorial-db-index-en-luna,1,1,QUD002,21,changed,"message,metrics",unnecessary,unnecessary,Line 21 explains the lookup and immediately illustrates it with SQL.
+tutorial-db-index-en-luna,2,2,MIS001,27,same,,unnecessary,unnecessary,The same paragraph distinguishes the ORM instruction from database implementation.
+tutorial-db-index-en-luna,,3,QUD002,29,added,,,unnecessary,The following four bullets list the query clauses.
+tutorial-db-index-en-luna,,4,LOD003,31,added,,,helpful,A short explanation of WHERE as the SQL filter would connect ORM experience to query planning. The source marks are about column ordering.
+tutorial-db-index-en-luna,3,5,QUD002,34,changed,"message,metrics",unnecessary,duplicate,This repeats the already-answered index-change question in current warning 1.
+tutorial-db-index-en-luna,4,6,QUD001,41,same,,unnecessary,unnecessary,The heading or adjacent problem already gives the purpose of the mechanism.
+tutorial-db-index-en-luna,5,7,MIS001,42,same,,helpful,helpful,A selectivity example would connect the choice of scan to the persona’s belief that any index helps.
+tutorial-db-index-en-luna,6,8,LOD002,42,changed,message,unnecessary,unnecessary,The line explicitly says that scanning may be faster for some queries.
+tutorial-db-index-en-luna,7,9,QUD001,58,same,,unnecessary,unnecessary,The heading or adjacent problem already gives the purpose of the mechanism.
+tutorial-db-index-en-luna,8,10,MIS001,74,same,,helpful,helpful,"Explain why (user_id,status) groups records by user before status. This addresses the marked status-only limitation."
+tutorial-db-index-en-luna,9,11,MIS001,74,same,,duplicate,duplicate,Same column-order explanation as finding 8 on this paragraph. Apply it once.
+tutorial-db-index-en-luna,10,12,MIS001,74,same,,duplicate,duplicate,Same column-order explanation as finding 8 on this paragraph. Apply it once.
+tutorial-db-index-en-luna,,13,QUD002,80,added,,,unnecessary,"The ORM call, its SQL equivalent and the scan consequence answer the heading."
+tutorial-db-index-en-luna,,14,QUD003,80,added,,,harmful,Interrupting the ORM example to revisit the first lookup would separate the query from its consequence.
+tutorial-db-index-en-luna,11,15,QUD001,86,same,,unnecessary,unnecessary,The heading or adjacent problem already gives the purpose of the mechanism.
+tutorial-db-index-en-luna,12,16,QUD001,88,same,,unnecessary,unnecessary,The heading or adjacent problem already gives the purpose of the mechanism.
+tutorial-db-index-en-luna,13,,QUD001,92,removed,,unnecessary,,The heading or adjacent problem already gives the purpose of the mechanism.
+tutorial-event-loop-en-terra,1,1,QUD001,5,same,,unnecessary,unnecessary,The example already establishes why the reader needs this operation or distinction.
+tutorial-event-loop-en-terra,2,2,MIS001,38,same,,unnecessary,unnecessary,The timeline and explicit description of yielding directly address the mistaken blocking interpretation.
+tutorial-event-loop-en-terra,3,3,QUD001,42,same,,unnecessary,unnecessary,The example already establishes why the reader needs this operation or distinction.
+tutorial-event-loop-en-terra,4,4,MIS001,43,same,,unnecessary,unnecessary,The timeline and explicit description of yielding directly address the mistaken blocking interpretation.
+tutorial-event-loop-en-terra,5,5,LOD002,43,changed,message,unnecessary,harmful,Moving step 2 out of the ordered scheduling sequence would break the timeline and still would not teach how to identify an awaitable client call.
+tutorial-event-loop-en-terra,6,6,QUD001,44,same,,unnecessary,unnecessary,The example already establishes why the reader needs this operation or distinction.
+tutorial-event-loop-en-terra,7,7,LOD002,52,changed,message,unnecessary,unnecessary,Steps 3 and 4 explicitly connect completion to resuming the task.
+tutorial-event-loop-en-terra,8,8,LOD002,56,changed,message,unnecessary,unnecessary,The paragraph explicitly explains the single thread and absence of automatic multicore parallelism.
+tutorial-event-loop-en-terra,9,9,QUD001,62,same,,unnecessary,unnecessary,The example already establishes why the reader needs this operation or distinction.
+tutorial-event-loop-en-terra,10,10,LOD001,78,same,,unnecessary,unnecessary,"The function, thread and reason for using it form one directly actionable instruction."
+tutorial-event-loop-en-terra,11,11,LOD003,78,same,,helpful,helpful,A CPU-bound example would distinguish this caveat from a blocking network call.
+tutorial-git-rebase-ru-astra,1,1,QUD001,1,same,,unnecessary,unnecessary,The opening and stopped-commit paragraph explain the purpose. A goal reminder does not resolve how to reconcile the conflicting changes.
+tutorial-git-rebase-ru-astra,2,2,MIS001,11,same,,unnecessary,unnecessary,The diagrams and explanation already distinguish preserving changes from retaining commit identity.
+tutorial-git-rebase-ru-astra,3,3,MIS001,21,same,,unnecessary,unnecessary,The diagrams and explanation already distinguish preserving changes from retaining commit identity.
+tutorial-git-rebase-ru-astra,4,4,QUD001,31,same,,unnecessary,unnecessary,The opening and stopped-commit paragraph explain the purpose. A goal reminder does not resolve how to reconcile the conflicting changes.
+tutorial-git-rebase-ru-astra,5,5,LOD002,33,changed,message,unnecessary,unnecessary,Line 33 already explains that colleagues may depend on the old history. Qualifying the conclusion adds no missing step.
+tutorial-tls-handshake-ru-luna,1,1,LOD001,3,same,,unnecessary,unnecessary,The network layers or protocol alternatives belong in a compact comparison.
+tutorial-tls-handshake-ru-luna,2,2,MIS001,12,same,,helpful,helpful,Explain the difference between authentication and trustworthiness when introducing what the browser verifies.
+tutorial-tls-handshake-ru-luna,3,3,QUD001,23,same,,unnecessary,unnecessary,The headings and preceding handshake steps already supply the purpose.
+tutorial-tls-handshake-ru-luna,4,4,RED001,26,same,,harmful,harmful,Cutting the algorithms from ClientHello removes the proposals that ServerHello chooses among.
+tutorial-tls-handshake-ru-luna,5,5,MIS001,28,same,,helpful,helpful,Flagging the domain in ClientHello helps this reader ask when an observer can see it. The advice at line 28 does not resolve the separate setting question at line 79.
+tutorial-tls-handshake-ru-luna,6,6,LOD002,31,changed,message,unnecessary,unnecessary,The preceding order of operations and line 31 explicitly place HTTP after the negotiation.
+tutorial-tls-handshake-ru-luna,7,7,QUD001,35,same,,unnecessary,unnecessary,The headings and preceding handshake steps already supply the purpose.
+tutorial-tls-handshake-ru-luna,8,8,QUD001,48,same,,unnecessary,unnecessary,The headings and preceding handshake steps already supply the purpose.
+tutorial-tls-handshake-ru-luna,9,9,MIS001,50,same,,unnecessary,unnecessary,The sentence itself distinguishes identity from request encryption; the next step states where traffic keys come from.
+tutorial-tls-handshake-ru-luna,10,10,MIS001,54,same,,duplicate,duplicate,Same requested certificate-versus-traffic-key explanation as finding 9. Lines 54–60 already supply it.
+tutorial-tls-handshake-ru-luna,11,11,MIS001,56,same,,duplicate,duplicate,Same requested certificate-versus-traffic-key explanation as finding 9. Lines 54–60 already supply it.
+tutorial-tls-handshake-ru-luna,12,12,MIS001,60,same,,duplicate,duplicate,Same requested certificate-versus-traffic-key explanation as finding 9. Lines 54–60 already supply it.
+tutorial-tls-handshake-ru-luna,,13,QUD002,83,added,,,unnecessary,The six steps immediately unpack the closed-room analogy and identify the purpose of the shared key.
+tutorial-tls-handshake-ru-luna,,14,QUD001,88,added,,,unnecessary,The six steps immediately unpack the closed-room analogy and identify the purpose of the shared key.
+tutorial-tls-handshake-ru-luna,13,15,LOD002,90,changed,message,unnecessary,unnecessary,The preceding numbered step verifies agreement before communication; the relationship is explicit.
+tutorial-tls-handshake-ru-luna,14,16,LOD001,98,same,,unnecessary,unnecessary,The network layers or protocol alternatives belong in a compact comparison.
