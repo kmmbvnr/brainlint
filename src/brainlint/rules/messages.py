@@ -10,7 +10,10 @@ EN = {
     "QUD003": "{q} brings the open count to {n}. Answer “{c}” first.",
     "MIS001": "{q} conflicts with this expectation: {c}. Explain why the observed result differs.",
     "LOD003": "{q} appears without an explanation. Define the term at its first use.",
-    "LOD002": "add this before the sentence containing {q}. {c}.",
+    "LOD002": (
+        "check whether the conclusion at {q} relies on “{c}”. "
+        "Explain the link or qualify the conclusion."
+    ),
     "QUD001": "{q} explains a mechanism before its purpose. Open with the problem it solves.",
     "MEM001": "{q} points back to {c}{r}. Name the earlier concept here.",
     "LOD001": "{q} brings several concepts together ({c}). Introduce one before the others.",
@@ -24,7 +27,10 @@ RU = {
     "QUD003": "вопрос {q} увеличивает число открытых вопросов до {n}. Сначала ответьте на «{c}».",
     "MIS001": "результат {q} расходится с ожиданием «{c}». Объясните причину расхождения.",
     "LOD003": "выражение {q} появляется без объяснения. Определите термин при первом упоминании.",
-    "LOD002": "добавьте пояснение перед предложением со словами {q}. {c}.",
+    "LOD002": (
+        "проверьте, опирается ли вывод в предложении со словами {q} на предположение «{c}». "
+        "Обоснуйте связь или уточните вывод."
+    ),
     "QUD001": "фрагмент {q} описывает механизм до объяснения цели. Начните с постановки задачи.",
     "MEM001": "за словами {q} нужно вспомнить «{c}»{r}. Назовите это понятие ещё раз.",
     "LOD001": "фрагмент {q} соединяет несколько понятий ({c}). Введите их по очереди.",

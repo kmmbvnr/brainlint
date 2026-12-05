@@ -266,7 +266,7 @@ def format_reader_summary(results: list[LintResult], *, detailed=False) -> str:
                     items = []
                     for event in reader["history"]:
                         if event["kind"] == "gap":
-                            label = "Не хватает предпосылки" if ru else "Needed premise"
+                            label = "Возможная предпосылка" if ru else "Possible premise"
                         elif event["kind"] == "repair":
                             label = "Позднее пояснение" if ru else "Later clarification"
                         else:

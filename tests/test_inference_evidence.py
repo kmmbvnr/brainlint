@@ -352,3 +352,78 @@ def test_a_return_to_the_same_words_can_reverse_the_relation(prefix):
     required = "The author interviewed the editor."
     assert reverses_source_order(required, prefix + "the editor interviewed the author.")
     assert not reverses_source_order(required, prefix + "the author interviewed the editor.")
+
+
+@pytest.mark.parametrize(
+    "lang,conclusion,premise,alternative",
+    [
+        (
+            "en",
+            "So the ferry arrives before noon.",
+            "The crossing takes one hour.",
+            "The crossing takes six hours.",
+        ),
+        (
+            "ru",
+            "Поэтому паром прибудет до полудня.",
+            "Переправа занимает один час.",
+            "Переправа занимает шесть часов.",
+        ),
+    ],
+)
+@pytest.mark.parametrize("later", ["absent", "different", "confirmed"])
+def test_gap_advice_depends_on_verified_later_evidence(
+    lang, conclusion, premise, alternative, later
+):
+    from brainlint.report import format_explain, format_reader_summary, format_text
+    from tests.test_rule_decider import evaluate
+
+    rows = [
+        (
+            conclusion,
+            {
+                "role": "claim",
+                "claims": [conclusion],
+                "prerequisites": [
+                    {
+                        "concept": "new:duration",
+                        "given": conclusion.split()[0],
+                        "target": conclusion,
+                        "proposition": premise,
+                        "stated_in_text": False,
+                    }
+                ],
+            },
+        )
+    ]
+    if later != "absent":
+        statement = premise if later == "confirmed" else alternative
+        rows.append(
+            (
+                statement,
+                {
+                    "role": "mechanism",
+                    "claims": [statement],
+                    "introduced": [{"concept": "new:duration", "surface": statement}],
+                    "repairs": (
+                        [{"earlier": "s1", "premise": premise, "evidence": statement}]
+                        if later == "confirmed"
+                        else []
+                    ),
+                },
+            )
+        )
+    result = evaluate(rows, overrides={"lang": lang})
+    (finding,) = [d for d in result.diagnostics if d.rule_id == "LOD002"]
+    assert finding.line == 1
+    confirmed = later == "confirmed"
+    if lang == "en":
+        action = "move the explanation from line 3" if confirmed else "qualify the conclusion"
+        label, linked = "Possible premise", "Later clarification"
+    else:
+        action = "перенесите пояснение из строки 3" if confirmed else "уточните вывод"
+        label, linked = "Возможная предпосылка", "Позднее пояснение"
+    assert action in format_text([result])
+    assert action in " ".join(format_explain([result]).split())
+    summary = format_reader_summary([result], detailed=True)
+    assert label in summary and (linked in summary) == confirmed
