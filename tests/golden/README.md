@@ -187,3 +187,5 @@ purpose: inline code with dots and semicolons (`settings.timeout = 5000;`), an I
 code (`203.0.113.10`), the dash in "Диффи — Хеллмана", a heading (`## Итог`) right before a recap,
 a heading phrased as a question with inline code, and a fenced Python block between two prose
 sentences.
+
+From the repository root, run `uv run python -m tests.quality_gate` to score the 30 golden cases and replay the 12 D9 CLI recordings offline. CI fails if any golden rule loses hard hits or gains false positives, or if D9 loses exact rule-and-line matches or evidence overlaps. The warning count gives context. To accept a changed baseline, run the same command with `--write-baseline`, review the diff and explain it in the PR body on a line beginning with `Quality baseline reason:`. A gain on the familiar D9 documents alone cannot establish that a rule generalizes.
