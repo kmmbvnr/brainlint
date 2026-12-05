@@ -10,7 +10,8 @@ from unittest.mock import patch
 
 import golden
 import yaml
-from brainlint.profile_priors import CacheFile, ProfileCache
+
+from brainlint import profile_priors
 
 HERE = Path(__file__).resolve().parent
 
@@ -42,8 +43,10 @@ def evaluate(replies):
                 entries = []
                 for reader in config.require_personas().personas:
                     entries += replies[f"{case}_{reader.id}"]["entries"]
-                priors = ProfileCache(
-                    CacheFile.model_validate({"version": 1, "arm": arm, "entries": entries})
+                priors = profile_priors.ProfileCache(
+                    profile_priors.CacheFile.model_validate(
+                        {"version": 1, "arm": arm, "entries": entries}
+                    )
                 )
             result = source(src, config, profile_priors=priors)
             for person in result.summary["reader_outcomes"]:
