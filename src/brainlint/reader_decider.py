@@ -348,8 +348,11 @@ class LunaDecider:
         self._context: ExtractionContext | None = None
         self._seen_sentences: list[Sentence] = []
         self._taught: dict[str, list[str]] = {}
+        self._taught_records: dict[str, list[dict[str, Any]]] = {}
         self._misconceptions: dict[str, dict[str, str]] = {}
+        self._addressed_records: dict[str, list[dict[str, Any]]] = {}
         self._stumbles: dict[str, list[dict[str, str]]] = {}
+        self._open_questions_final: dict[str, list[dict[str, Any]]] = {}
         self._reported_lod003: dict[str, set[str]] = {}
         self._last_section: dict[str, int | None] = {}
 
@@ -505,10 +508,9 @@ class LunaDecider:
             self._last_section[persona.id] = sentence.section
 
         taught = self._taught.setdefault(persona.id, [])
+        taught_records = self._taught_records.setdefault(persona.id, [])
+        addressed_records = self._addressed_records.setdefault(persona.id, [])
         stumbles = self._stumbles.setdefault(persona.id, [])
-        for cs in state.concepts.values():
-            if cs.taught and cs.surface and cs.surface not in taught:
-                taught.append(cs.surface)
 
         known, familiar, unknown, known_keys, unknown_terms = _overlay_partitions(
             persona, self.vocabulary
@@ -613,7 +615,16 @@ class LunaDecider:
 
         for mid in data.get("addressed_misconceptions", []):
             if mid in misconceptions:
-                misconceptions.pop(mid, None)
+                belief_text = misconceptions.pop(mid)
+                addressed_records.append(
+                    {
+                        "id": mid,
+                        "text": belief_text,
+                        "sentence": sentence.id,
+                        "source": sentence.text,
+                        "span": sentence.span,
+                    }
+                )
 
         rule = data.get("rule", "none")
         quote = (data.get("quote") or "").strip()
@@ -625,6 +636,14 @@ class LunaDecider:
                 t = term.strip()
                 if t and t.casefold() in sentence.text.casefold() and t not in taught:
                     taught.append(t)
+                    taught_records.append(
+                        {
+                            "term": t,
+                            "sentence": sentence.id,
+                            "source": sentence.text,
+                            "span": sentence.span,
+                        }
+                    )
 
         if rule == "none" or rule not in s2_rules or not quote or not reason:
             _learn_terms()
@@ -923,6 +942,13 @@ class LunaDecider:
             stack = open_per_sec_reader.setdefault((sec_id, persona.id), [])
             before_count = len(stack)
             stack.append((step, q_text))
+            self._open_questions_final.setdefault(persona.id, []).append(
+                {
+                    "text": q_text,
+                    "sentence": step.sentence.id,
+                    "span": step.sentence.span,
+                }
+            )
             reader_step = next(r for r in step.personas if r.persona_id == persona.id)
 
             if qud3_on and before_count <= max_open < len(stack):
@@ -970,3 +996,106 @@ class LunaDecider:
                         related=[sec_steps[-1].sentence.id],
                     )
                 )
+
+    def reader_outcomes(
+        self, personas: Any, steps: list[Any], sections: list[Any], index: Any
+    ) -> list[dict[str, Any]]:
+        """Build reader outcomes directly from LunaDecider's own state and surviving signals."""
+        from brainlint.models import Mastery
+
+        outcomes: list[dict[str, Any]] = []
+        for p in sorted(personas.personas, key=lambda item: item.id != personas.primary.id):
+            prior: list[dict[str, Any]] = []
+            for cid, level in p.overlay.items():
+                if level < Mastery.OPERATIONAL:
+                    continue
+                entry = self.vocabulary.get(cid)
+                label = entry.label if entry and entry.label else cid.replace("_", " ")
+                candidates = [label, cid.replace("_", " "), *(entry.aliases if entry else ())]
+                first_loc = None
+                for step in steps:
+                    if any(
+                        name
+                        and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", step.sentence.text, re.I)
+                        for name in candidates
+                    ):
+                        first_loc = {
+                            "sentence": step.sentence.id,
+                            "line": index.position(step.sentence.span[0])[0],
+                        }
+                        break
+                if first_loc is not None:
+                    prior.append({"concept": cid, "text": label, "level": int(level), **first_loc})
+
+            learned = [
+                {
+                    "concept": "",
+                    "text": rec["term"],
+                    "sentence": rec["sentence"],
+                    "line": index.position(rec["span"][0])[0],
+                    "source": rec["source"],
+                    "from": 0,
+                    "to": 1,
+                    "evidence": "introduction",
+                }
+                for rec in self._taught_records.get(p.id, [])
+            ]
+            addressed = [
+                {
+                    "text": rec["text"],
+                    "sentence": rec["sentence"],
+                    "line": index.position(rec["span"][0])[0],
+                }
+                for rec in self._addressed_records.get(p.id, [])
+            ]
+            history: list[dict[str, Any]] = []
+            for step in steps:
+                reader_step = next((r for r in step.personas if r.persona_id == p.id), None)
+                if reader_step is None:
+                    continue
+                line = index.position(step.sentence.span[0])[0]
+                for sig in reader_step.decision.signals:
+                    if sig.rule_id in ("QUD002", "QUD003"):
+                        continue
+                    history.append(
+                        {
+                            "kind": "gap",
+                            "rule": sig.rule_id,
+                            "quote": sig.quote,
+                            "premise": sig.detail or sig.quote,
+                            "text": sig.detail or sig.quote,
+                            "sentence": step.sentence.id,
+                            "section": step.sentence.section,
+                            "source": step.sentence.text,
+                            "start": step.sentence.span[0],
+                            "end": step.sentence.span[1],
+                            "line": line,
+                        }
+                    )
+            open_questions = [
+                {
+                    "text": q["text"],
+                    "sentence": q["sentence"],
+                    "line": index.position(q["span"][0])[0],
+                }
+                for q in self._open_questions_final.get(p.id, [])
+            ]
+            outcomes.append(
+                {
+                    "reader": p.id,
+                    "primary": p.id == personas.primary.id,
+                    "state_source": "luna",
+                    "history": history,
+                    "instructions": [],
+                    "purpose": [],
+                    "takeaways": [],
+                    "experiment": {},
+                    "experiment_history": [],
+                    "prior": prior,
+                    "learned": learned,
+                    "addressed": addressed,
+                    "reactivated": [],
+                    "open_questions": open_questions,
+                }
+            )
+        return outcomes

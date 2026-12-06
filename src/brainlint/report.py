@@ -52,11 +52,10 @@ def format_explain(results: list[LintResult]) -> str:
         if analysis is None:
             continue
         personas = analysis.personas
-        out.extend(
-            textwrap.wrap(
-                f"== {r.path} (lang: {analysis.lang}, backend: {analysis.backend})", width=width
-            )
-        )
+        header_meta = f"lang: {analysis.lang}, backend: {analysis.backend}"
+        if analysis.decider == "luna":
+            header_meta += ", decider: luna"
+        out.extend(textwrap.wrap(f"== {r.path} ({header_meta})", width=width))
         index = LineIndex(r.source_text)
         matrix = r.summary["personas"]["matrix"]
         findings = {row["sentence"]: row["rules"] for row in matrix}
@@ -66,8 +65,11 @@ def format_explain(results: list[LintResult]) -> str:
             cells = []
             for p in step.personas:
                 rules = ",".join(findings.get(step.sentence.id, {}).get(p.persona_id, []))
-                over = "!" if rules else ""
-                cells.append(f"{p.load}/{p.load_ceiling}{over} {rules}".rstrip())
+                if analysis.decider == "luna":
+                    cells.append(f"! {rules}" if rules else "ok")
+                else:
+                    over = "!" if rules else ""
+                    cells.append(f"{p.load}/{p.load_ceiling}{over} {rules}".rstrip())
             rows.append((f"{line}:{column}", cells, step.sentence.text))
         headers = [p.id + ("*" if p.id == personas.primary.id else "") for p in personas.personas]
         widths = [max([len(h), *(len(row[1][i]) for row in rows)]) for i, h in enumerate(headers)]

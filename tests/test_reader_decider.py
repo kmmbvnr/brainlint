@@ -384,10 +384,10 @@ def test_cache_record_and_offline_replay_roundtrip(monkeypatch, tmp_path):
     client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
     import brainlint.llm as llm_mod
 
-    orig_make = llm_mod.make_openai_extractor
     monkeypatch.setattr(
-        llm_mod, "make_openai_extractor", lambda llm_cfg: orig_make(llm_cfg, client=client)
+        llm_mod, "make_openai_client", lambda llm_cfg, client=None: client or _client
     )
+    _client = client
 
     rec_path = tmp_path / "recording.json"
     code = cli.main(
@@ -911,3 +911,219 @@ def test_red002_uses_relevance_stage3_gate(monkeypatch, tmp_path):
     assert result.diagnostics[0].rule_id == "RED002"
     # Relevance gate asks only genuine_blocker (not comprehension-oriented not_already_covered)
     assert s3_question_names == [["genuine_blocker"]]
+
+
+def test_luna_decider_is_invariant_to_layer1_extraction_state(monkeypatch, tmp_path):
+    """LunaDecider must never ingest OpenAIExtractor state so --explain cannot alter verdicts."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    from brainlint.backends import NullExtractor, ReplayExtractor, ReplayFixture
+    from brainlint.goals import DecisionsBackend
+
+    text = "The rotor uses a spline.\n\nNext align the spline carefully.\n"
+    personas = [
+        {
+            "id": "novice",
+            "audience": "primary",
+            "stereotype": "New technician",
+            "goal": "Assemble shaft",
+        }
+    ]
+    cfg = _base_config(personas)
+    payloads_null: list[dict] = []
+    payloads_ext: list[dict] = []
+
+    def make_client(sink):
+        def decisions_fn(body):
+            inp = json.loads(body["input"])
+            if "candidate_finding" not in inp:
+                sink.append(inp)
+                return _preds({"LOD003": 0.90, "stumble": 0.10}, body)
+            return _preds(
+                {
+                    "genuine_blocker": 0.90,
+                    "not_already_covered": 0.90,
+                    "not_resolved_immediately": 0.90,
+                },
+                body,
+            )
+
+        def stage2_fn(req):
+            return {
+                "rule": "LOD003",
+                "quote": "spline",
+                "reason": "Spline is undefined.",
+                "edit": "Define spline.",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            }
+
+        return FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache1"))
+    c_null = make_client(payloads_null)
+    goal_null = DecisionsBackend(cfg.llm["pricing"], client=c_null)
+    res_null = lint(
+        make_source("shaft.md", text, "md"),
+        cfg,
+        NullExtractor(client=c_null),
+        LunaDecider(cfg, client=c_null, goal=goal_null),
+    )
+
+    # Layer 1 falsely claims "spline" was already introduced in sentence 1.
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache2"))
+    fixture = ReplayFixture.model_validate(
+        {
+            "extractions": [
+                {
+                    "text": "The rotor uses a spline.",
+                    "extraction": {
+                        "role": "definition",
+                        "introduced": [{"concept": "new:spline", "surface": "spline"}],
+                    },
+                },
+                {"text": "Next align the spline carefully.", "extraction": {"role": "instruction"}},
+            ]
+        }
+    )
+    c_ext = make_client(payloads_ext)
+    goal_ext = DecisionsBackend(cfg.llm["pricing"], client=c_ext)
+    res_ext = lint(
+        make_source("shaft.md", text, "md"),
+        cfg,
+        ReplayExtractor(fixture),
+        LunaDecider(cfg, client=c_ext, goal=goal_ext),
+    )
+
+    assert payloads_null == payloads_ext
+    assert [d.to_dict() for d in res_null.diagnostics] == [d.to_dict() for d in res_ext.diagnostics]
+
+
+def test_luna_unified_outcomes_explain_summary_and_zero_layer1_calls(monkeypatch, tmp_path, capsys):
+    """--explain, --reader-summary, and --format json all use LunaDecider state directly."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-used")
+    import brainlint.llm as llm_mod
+
+    text = (
+        "How does the interlock reset?\n\n"
+        "A collet is a slotted sleeve that grips the shaft.\n\n"
+        "The sleeve is locked by friction, not glue.\n\n"
+        "Check the runout before starting the motor.\n\n"
+        "Keep the guard closed during testing.\n"
+    )
+    doc = tmp_path / "manual.md"
+    doc.write_text(text, encoding="utf-8")
+    cfg_path = tmp_path / "brainlint.yaml"
+    cfg_path.write_text(
+        "lang: en\n"
+        "decider: luna\n"
+        "concepts:\n"
+        "  shaft: drive shaft\n"
+        "rules:\n"
+        "  QUD002:\n"
+        "    enabled: true\n"
+        "personas:\n"
+        "  - id: novice\n"
+        "    audience: primary\n"
+        "    stereotype: New machinist\n"
+        "    goal: Mount a bit safely\n"
+        "    overlay:\n"
+        "      shaft: 2\n"
+        "    misconceptions:\n"
+        "      - id: glue_lock\n"
+        "        text: The sleeve is held with glue.\n"
+        "    load_ceiling: 3\n"
+        "    informativeness_floor: 0\n",
+        encoding="utf-8",
+    )
+
+    def make_client():
+        def decisions_fn(body):
+            inp = json.loads(body["input"])
+            if "question" in inp:
+                return _preds({"question_needs_answer": 0.90, "unanswered_in_section": 0.90}, body)
+            if "candidate_finding" in inp:
+                return _preds(
+                    {
+                        "genuine_blocker": 0.90,
+                        "not_already_covered": 0.90,
+                        "not_resolved_immediately": 0.90,
+                    },
+                    body,
+                )
+            cur = inp["current_sentence"]
+            if "collet" in cur or "glue" in cur:
+                return _preds({"LOD003": 0.80, "MIS001": 0.80, "stumble": 0.10}, body)
+            if "runout" in cur:
+                return _preds({"LOD003": 0.90, "stumble": 0.10}, body)
+            return _preds({"LOD003": 0.05, "LOD002": 0.05, "MIS001": 0.05, "stumble": 0.05}, body)
+
+        def stage2_fn(req):
+            cur = json.loads(req["input"][1]["content"])["current_sentence"]
+            if "collet" in cur:
+                return {
+                    "rule": "none",
+                    "quote": "",
+                    "reason": "",
+                    "edit": "",
+                    "taught_terms": ["collet"],
+                    "addressed_misconceptions": [],
+                }
+            if "glue" in cur:
+                return {
+                    "rule": "none",
+                    "quote": "",
+                    "reason": "",
+                    "edit": "",
+                    "taught_terms": [],
+                    "addressed_misconceptions": ["glue_lock"],
+                }
+            return {
+                "rule": "LOD003",
+                "quote": "runout",
+                "reason": "Runout is used without definition.",
+                "edit": "Define runout in plain words.",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            }
+
+        return FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+
+    clients = []
+    monkeypatch.setattr(
+        llm_mod,
+        "make_openai_client",
+        lambda llm_cfg, client=None: client or (clients.append(make_client()) or clients[-1]),
+    )
+
+    assert cli.main(["check", str(doc), "--config", str(cfg_path), "--format", "json"]) == 1
+    json_out = json.loads(capsys.readouterr().out)
+    assert cli.main(["check", str(doc), "--config", str(cfg_path), "--explain"]) == 1
+    explain_out = capsys.readouterr().out
+    assert cli.main(["check", str(doc), "--config", str(cfg_path), "--reader-summary"]) == 1
+    summary_out = capsys.readouterr().out
+
+    # Zero Layer 1 OpenAIExtractor calls across all three modes!
+    assert all(len(c.extract_requests) == 0 for c in clients)
+
+    # JSON reader_outcomes reflects LunaDecider's actual tracked state.
+    outcome = json_out["texts"][0]["summary"]["reader_outcomes"][0]
+    assert outcome["state_source"] == "luna"
+    assert [x["text"] for x in outcome["learned"]] == ["collet"]
+    assert [x["text"] for x in outcome["addressed"]] == ["The sleeve is held with glue."]
+    assert [x["text"] for x in outcome["prior"]] == ["drive shaft"]
+    assert [x["text"] for x in outcome["open_questions"]] == ["How does the interlock reset?"]
+    assert [e["rule"] for e in outcome["history"]] == ["LOD003"]
+
+    # --explain reports decider: luna without fake Layer-1 0/3 load fractions.
+    assert "decider: luna" in explain_out
+    assert "0/3" not in explain_out
+    assert "! LOD003" in explain_out
+
+    # --reader-summary reflects Luna's learned term, addressed belief, gap, and open question.
+    assert "collet" in summary_out
+    assert "The sleeve is held with glue." in summary_out
+    assert "Runout is used without definition." in summary_out
+    assert "How does the interlock reset?" in summary_out

@@ -39,6 +39,7 @@ class Analysis:
     """LLM calls, cache hits, tokens and estimated cost, when a live backend ran."""
 
     reader_outcomes: list[dict] = field(default_factory=list)
+    decider: str = "code"
 
     @property
     def sentences(self) -> list[Sentence]:
@@ -49,6 +50,7 @@ class Analysis:
             "path": self.path,
             "lang": self.lang,
             "backend": self.backend,
+            "decider": self.decider,
             "personas": self.personas.ids,
             "primary": self.personas.primary.id,
             "reader_outcomes": self.reader_outcomes,
@@ -85,7 +87,10 @@ def analyze(
         raise BackendError("profile priors require the replay backend")
     personas = config.require_personas()
     if extractor is None:
-        extractor, built = build_backends(config, source=source.path)
+        need_extraction = config.decider != "luna" or config.backend != "openai"
+        extractor, built = build_backends(
+            config, source=source.path, need_extraction=need_extraction
+        )
         decider = decider or built
     elif decider is None:
         decider = build_decider(config, extractor=extractor)
@@ -136,9 +141,13 @@ def analyze(
         amounts = (summary.get("estimated_cost_usd", 0), decisions["estimated_cost_usd"])
         summary["estimated_cost_usd"] = round(sum(amounts), 6) if None not in amounts else None
         summary["decisions"] = decisions
-    outcomes = reader_outcomes(
-        personas, final_states, steps, sections, LineIndex(source.text), histories, experiments
-    )
+    index = LineIndex(source.text)
+    if isinstance(decider, LunaDecider):
+        outcomes = decider.reader_outcomes(personas, steps, sections, index)
+    else:
+        outcomes = reader_outcomes(
+            personas, final_states, steps, sections, index, histories, experiments
+        )
     if profile_priors is not None:
         for row in outcomes:
             row["profile_priors"] = {
@@ -154,6 +163,7 @@ def analyze(
         steps=steps,
         usage=summary,
         reader_outcomes=outcomes,
+        decider="luna" if isinstance(decider, LunaDecider) else "code",
     )
 
 
