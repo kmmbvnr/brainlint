@@ -78,7 +78,7 @@ rules:
   MEM001:   # experimental (#312): cold-reference (D13)
     enabled: false
     params: {}
-  RED001:   # redundant / empty filler (#360: promoted after 2/2 EN+RU recall, 0 FP on D9 under LunaDecider)
+  RED001:   # redundant / empty filler (#382 owner exception: 0 harmful cuts across 5 protected classes + 12 D9 docs, 100% rule precision, conservative 50% sealed / 2/18 golden recall; follow-up calibration pending)
     enabled: true
     params: {method: code, threshold: 0.50}
   RED002:   # experimental per-reader Decisions predicate (#32), explicitly opt in
@@ -98,6 +98,6 @@ rules:
     enabled: false
     params:
       max_open_questions: 3      # assumption (D21), to be sourced by research
-  REF001:   # dangling-reference (#360: promoted after 2/2 EN+RU recall, 0 FP on D9 under LunaDecider)
+  REF001:   # dangling-reference (#382: passed #366 bar — 4/4 recall, 100% control/expert silence, 80% helpful share, 0 harmful, 2 warnings on 12 D9 docs)
     enabled: true
     params: {}
