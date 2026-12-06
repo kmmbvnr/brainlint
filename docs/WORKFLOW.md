@@ -16,14 +16,14 @@ The owner holds API keys (OpenAI). Executors use a key only when it is present i
 
 ## Scope and decisions
 
-Anyone may investigate read-only and open proposals. Before editing code, docs or fixtures, or doing release work, identify the GitHub issue and its PM-authorized scope. A PM-authored or PM-triaged ready issue with scoped acceptance criteria is sufficient. Executors choose how to implement and commit within scope. If the work expands, record the proposed change and obtain the PM decision in the issue before the additional edits. Urgent fixes follow the same rule. For an owner-authorized release, the PM records the target and authorization in the release issue before publishing.
+Anyone may investigate read-only and open proposals. Issues filed from real tool usage (external reports, author runs, or QA observations) start with `status:triage` and must be evaluated and scoped before receiving `status:ready` (see [Triaging issues from real tool usage](METHODOLOGY.md#triaging-issues-from-real-tool-usage)). Before editing code, docs or fixtures, or doing release work, identify the GitHub issue and its PM-authorized scope. A PM-authored or PM-triaged ready issue with scoped acceptance criteria is sufficient. Executors choose how to implement and commit within scope. If the work expands, record the proposed change and obtain the PM decision in the issue before the additional edits. Urgent fixes follow the same rule. For an owner-authorized release, the PM records the target and authorization in the release issue before publishing.
 
 Issues are the canonical living specification. Keep the current behaviour in the issue body or a clearly linked decision comment. Link dependencies, the implementation PR and validation. Mark superseding decisions in both directions and retain the history. CONCEPT, research and parameter documents provide context and measurements.
 
 ## Picking up work
 
 1. List your queue: `gh issue list --label role:<you> --label status:ready`.
-   Take the lowest-numbered issue whose dependencies ("Depends on") are closed.
+   Take the lowest-numbered issue whose dependencies ("Depends on") are closed. Do not pick up `status:triage` issues until triage moves them to `status:ready`.
 2. Claim it: swap `status:ready` for `status:in-progress` and comment `Taking this (<role>)`.
    All sessions share one GitHub account, so labels and comments are the only way to claim.
    Do not take an issue someone else marked `status:in-progress`.
