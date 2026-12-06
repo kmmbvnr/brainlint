@@ -1,0 +1,363 @@
+{
+  "status": "AI-adjudicated, pending human validation",
+  "golden_all_23": {
+    "corpus": "golden",
+    "active_only": false,
+    "total_rows": 23,
+    "fp_agreement": {
+      "exact": 23,
+      "total": 23,
+      "rate": 1.0,
+      "kappa": 1.0
+    },
+    "timing_agreement": {
+      "exact": 23,
+      "total": 23,
+      "rate": 1.0,
+      "kappa": 1.0
+    },
+    "agreed_genuine_fp_count": 17,
+    "agreed_genuine_fp_timing_breakdown": {
+      "same_sentence": 7,
+      "not_a_term": 9,
+      "earlier_sentence": 1
+    },
+    "introduced_earlier_substantive_not_in_taught": {
+      "count": 1,
+      "denominator": 17,
+      "share": 0.0588
+    },
+    "introduced_earlier_any_agreed_not_in_taught": {
+      "count": 1,
+      "denominator": 17,
+      "share": 0.0588
+    },
+    "introduced_earlier_upper_bound_union": {
+      "count": 1,
+      "denominator": 17,
+      "share": 0.0588
+    },
+    "earlier_details": [
+      {
+        "row_id": "G05",
+        "doc_or_case": "en-08-unmotivated",
+        "line": 7,
+        "quote": "half-written data page",
+        "still_active_on_main": true,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "earlier_sentence",
+        "pro_sid": "s1",
+        "flash_sid": "s1",
+        "pro_how": "defined",
+        "flash_how": "defined",
+        "intro_trace": [
+          {
+            "sid": "s1",
+            "line": 3,
+            "stage2_called": true,
+            "taught_terms_emitted": []
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [
+          "half-written data page"
+        ],
+        "term_in_taught_so_far": false,
+        "substantive_both": true,
+        "any_earlier_both": true
+      }
+    ]
+  },
+  "d9_all_30": {
+    "corpus": "d9",
+    "active_only": false,
+    "total_rows": 30,
+    "fp_agreement": {
+      "exact": 29,
+      "total": 30,
+      "rate": 0.9667,
+      "kappa": 0.9268
+    },
+    "timing_agreement": {
+      "exact": 27,
+      "total": 30,
+      "rate": 0.9,
+      "kappa": 0.8602
+    },
+    "agreed_genuine_fp_count": 19,
+    "agreed_genuine_fp_timing_breakdown": {
+      "not_a_term": 9,
+      "same_sentence": 5,
+      "earlier_sentence": 3,
+      "disagreed:not_a_term/same_sentence": 1,
+      "disagreed:earlier_sentence/same_sentence": 1
+    },
+    "introduced_earlier_substantive_not_in_taught": {
+      "count": 2,
+      "denominator": 19,
+      "share": 0.1053
+    },
+    "introduced_earlier_any_agreed_not_in_taught": {
+      "count": 3,
+      "denominator": 19,
+      "share": 0.1579
+    },
+    "introduced_earlier_upper_bound_union": {
+      "count": 4,
+      "denominator": 19,
+      "share": 0.2105
+    },
+    "earlier_details": [
+      {
+        "row_id": "D07",
+        "doc_or_case": "airlint-reviewer-en-luna",
+        "line": 72,
+        "quote": "simulated tank",
+        "still_active_on_main": true,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "earlier_sentence",
+        "pro_sid": "s38",
+        "flash_sid": "s38",
+        "pro_how": "named_only",
+        "flash_how": "named_only",
+        "intro_trace": [
+          {
+            "sid": "s38",
+            "line": 72,
+            "stage2_called": true,
+            "taught_terms_emitted": []
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [],
+        "term_in_taught_so_far": false,
+        "substantive_both": false,
+        "any_earlier_both": true
+      },
+      {
+        "row_id": "D14",
+        "doc_or_case": "airlint-reviewer-en-terra",
+        "line": 93,
+        "quote": "neutral-speech tank",
+        "still_active_on_main": true,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "earlier_sentence",
+        "pro_sid": "s50",
+        "flash_sid": "s50",
+        "pro_how": "role_described",
+        "flash_how": "role_described",
+        "intro_trace": [
+          {
+            "sid": "s50",
+            "line": 91,
+            "stage2_called": true,
+            "taught_terms_emitted": [
+              "phoneme"
+            ]
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [],
+        "term_in_taught_so_far": false,
+        "substantive_both": true,
+        "any_earlier_both": true
+      },
+      {
+        "row_id": "D27",
+        "doc_or_case": "brainlint-reviewer-ru-terra",
+        "line": 116,
+        "quote": "маскирование",
+        "still_active_on_main": false,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "earlier_sentence",
+        "pro_sid": "s60",
+        "flash_sid": "s63",
+        "pro_how": "role_described",
+        "flash_how": "role_described",
+        "intro_trace": [
+          {
+            "sid": "s60",
+            "line": 83,
+            "stage2_called": false,
+            "taught_terms_emitted": []
+          },
+          {
+            "sid": "s63",
+            "line": 85,
+            "stage2_called": false,
+            "taught_terms_emitted": []
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [],
+        "term_in_taught_so_far": false,
+        "substantive_both": true,
+        "any_earlier_both": true
+      },
+      {
+        "row_id": "D29",
+        "doc_or_case": "tutorial-event-loop-en-terra",
+        "line": 42,
+        "quote": "coroutine object",
+        "still_active_on_main": true,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "same_sentence",
+        "pro_sid": "s7",
+        "flash_sid": null,
+        "pro_how": "named_only",
+        "flash_how": null,
+        "intro_trace": [
+          {
+            "sid": "s7",
+            "line": 42,
+            "stage2_called": true,
+            "taught_terms_emitted": []
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [],
+        "term_in_taught_so_far": false,
+        "substantive_both": false,
+        "any_earlier_both": false
+      }
+    ]
+  },
+  "d9_active_post_395": {
+    "corpus": "d9",
+    "active_only": true,
+    "total_rows": 24,
+    "fp_agreement": {
+      "exact": 23,
+      "total": 24,
+      "rate": 0.9583,
+      "kappa": 0.9091
+    },
+    "timing_agreement": {
+      "exact": 21,
+      "total": 24,
+      "rate": 0.875,
+      "kappa": 0.8213
+    },
+    "agreed_genuine_fp_count": 15,
+    "agreed_genuine_fp_timing_breakdown": {
+      "not_a_term": 8,
+      "same_sentence": 3,
+      "earlier_sentence": 2,
+      "disagreed:not_a_term/same_sentence": 1,
+      "disagreed:earlier_sentence/same_sentence": 1
+    },
+    "introduced_earlier_substantive_not_in_taught": {
+      "count": 1,
+      "denominator": 15,
+      "share": 0.0667
+    },
+    "introduced_earlier_any_agreed_not_in_taught": {
+      "count": 2,
+      "denominator": 15,
+      "share": 0.1333
+    },
+    "introduced_earlier_upper_bound_union": {
+      "count": 3,
+      "denominator": 15,
+      "share": 0.2
+    },
+    "earlier_details": [
+      {
+        "row_id": "D07",
+        "doc_or_case": "airlint-reviewer-en-luna",
+        "line": 72,
+        "quote": "simulated tank",
+        "still_active_on_main": true,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "earlier_sentence",
+        "pro_sid": "s38",
+        "flash_sid": "s38",
+        "pro_how": "named_only",
+        "flash_how": "named_only",
+        "intro_trace": [
+          {
+            "sid": "s38",
+            "line": 72,
+            "stage2_called": true,
+            "taught_terms_emitted": []
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [],
+        "term_in_taught_so_far": false,
+        "substantive_both": false,
+        "any_earlier_both": true
+      },
+      {
+        "row_id": "D14",
+        "doc_or_case": "airlint-reviewer-en-terra",
+        "line": 93,
+        "quote": "neutral-speech tank",
+        "still_active_on_main": true,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "earlier_sentence",
+        "pro_sid": "s50",
+        "flash_sid": "s50",
+        "pro_how": "role_described",
+        "flash_how": "role_described",
+        "intro_trace": [
+          {
+            "sid": "s50",
+            "line": 91,
+            "stage2_called": true,
+            "taught_terms_emitted": [
+              "phoneme"
+            ]
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [],
+        "term_in_taught_so_far": false,
+        "substantive_both": true,
+        "any_earlier_both": true
+      },
+      {
+        "row_id": "D29",
+        "doc_or_case": "tutorial-event-loop-en-terra",
+        "line": 42,
+        "quote": "coroutine object",
+        "still_active_on_main": true,
+        "both_fp": true,
+        "either_fp": true,
+        "pro_timing": "earlier_sentence",
+        "flash_timing": "same_sentence",
+        "pro_sid": "s7",
+        "flash_sid": null,
+        "pro_how": "named_only",
+        "flash_how": null,
+        "intro_trace": [
+          {
+            "sid": "s7",
+            "line": 42,
+            "stage2_called": true,
+            "taught_terms_emitted": []
+          }
+        ],
+        "taught_so_far_at_flag": [],
+        "explicit_unknown_at_flag": [],
+        "term_in_taught_so_far": false,
+        "substantive_both": false,
+        "any_earlier_both": false
+      }
+    ]
+  }
+}

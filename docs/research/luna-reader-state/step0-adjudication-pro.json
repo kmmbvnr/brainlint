@@ -1,0 +1,377 @@
+{
+  "golden": {
+    "G01": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a novice with coroutine=0, await=0, event_loop=0, selector=0, future=0, and socket=0, 'coroutine' is dropped in s2 (line 4) alongside five other undefined concurrency terms with no definition or explanation in s1 (line 3), s2 (line 4), or s3–s4 (lines 5–6)."
+    },
+    "G02": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "Contrasted with 'a chain of changes' in s1 (line 3), 'full snapshot' is glossed inline in s2 (line 4) as 'a full snapshot of every file, and identical files are stored only once'."
+    },
+    "G03": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For an ORM developer with flush=0 and wal=0, 'flushes that log to disk' in s1 (line 3) uses the disk-persistence operation 'flush' as known without explaining what flushing to disk means or how it differs from buffering, and neither s2 (line 4) nor s3 (line 5) defines it."
+    },
+    "G04": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'report the commit as successful' in s2 (line 4) is a transparent plain-language verb phrase rather than an unexplained domain term."
+    },
+    "G05": {
+      "is_genuine_fp": true,
+      "intro_timing": "earlier_sentence",
+      "earlier_intro_sid": "s1",
+      "earlier_intro_how": "defined",
+      "reason": "The domain concept 'data page' inside 'half-written data page' at s5 (line 7) was already explicitly defined in s1 (line 3) as 'one of the 8 KB blocks a table is stored in' (and reused in s3, line 5), while 'half-written' is a transparent plain-language modifier."
+    },
+    "G06": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "In s6 (line 8), 'the log' refers back to 'the write-ahead log' introduced in s1 (line 3) and 'replays the log' is immediately glossed inline as 'and repeats every change that had not reached the data pages yet'."
+    },
+    "G07": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'half-written' in s2 (line 4) is an ordinary everyday hyphenated adjective modifying 'data page', which itself is defined inline in s2 (line 4)."
+    },
+    "G08": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "In s6 (line 8), 'the log' refers back to 'the write-ahead log' from s3 (line 5) and 'replays the log' is immediately explained inline as 'and repeats every change that had not reached the data pages yet'."
+    },
+    "G09": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'a new commit that has two parents' in s3 (line 7) is a transparent plain-language descriptive clause explaining how Git joins diverged histories (s1–s2, lines 5–6; s4, line 8) rather than an undefined technical term."
+    },
+    "G10": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'backup panel' in s1 (line 3) is an obvious UI label, and the persona is explicitly a first-time user of the backup panel."
+    },
+    "G11": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a novice with image_layer=0 and layer_cache=0, 'слой образа' is used as known in s1 (line 3) without defining what an image layer is or how layer caching works in s1 (line 3) or s2–s3 (lines 4–5)."
+    },
+    "G12": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a target reader with image_layer=1 (heard of only), 'слой образа' is used without definition or explanation in s1 (line 3) or in s2–s3 (lines 4–5)."
+    },
+    "G13": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "In s4 (line 6), 'уровень важности' is plain Russian phrasing whose role is explained inline by 'чтобы потом отделить ошибки от отладочных сообщений'."
+    },
+    "G14": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a novice with preflight=0, 'запрос `OPTIONS`' is introduced cold in s1 (line 3) alongside Origin and Access-Control-Request-Method with no explanation of what an OPTIONS request is in s1 (line 3) or s2–s3 (lines 4–5)."
+    },
+    "G15": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a target reader with preflight=1 (heard of only) and request_method_header=0, 'запрос `OPTIONS`' is dropped cold in s1 (line 3) without explaining what the OPTIONS method/preflight is in s1 (line 3) or s2–s3 (lines 4–5)."
+    },
+    "G16": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "In s5 (line 7), 'заголовком `If-None-Match`' is role-explained inline as the request header the browser sends to check a stale copy by repeating the ETag fingerprint introduced in s4 (line 6)."
+    },
+    "G17": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "Following the motivation in s1–s2 (lines 3–4), s3 (line 5) explicitly glosses '`OPTIONS`' inline as 'браузер сначала спрашивает разрешения: отправляет запрос `OPTIONS`' (with the server reply shown in s4, line 6)."
+    },
+    "G18": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "In s4 (line 6), '`Access-Control-Allow-Methods`' is introduced and role-explained inline as the server response header checked for whether `PUT` is permitted before the browser sends the real request."
+    },
+    "G19": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'заблокирует таблицу' in s6 (line 8) is a transparent plain-language verb phrase describing the consequence of a long data migration (s5, line 7) rather than unexplained jargon."
+    },
+    "G20": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'приложение старой версии продолжит работать, пока выкатывается новая' in s8 (line 10) is a transparent plain-language explanatory clause summarizing the two-step column change from s7 (line 9)."
+    },
+    "G21": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'числовым адресам' in s1 (line 3) is a plain-language descriptive phrase used in place of 'IP-адрес' and immediately illustrated inline with `203.0.113.10`."
+    },
+    "G22": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'копии' in s1 (line 3) is an everyday word referring to a file copy in the backup panel, not an unexplained domain term."
+    },
+    "G23": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'копию' in s1 (line 3) is an everyday word referring to yesterday's file copy in the backup panel, not an unexplained domain term."
+    }
+  },
+  "d9": {
+    "D01": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a Python linter reviewer unfamiliar with phonetics, 'phonemes' is listed bare in s26 (line 25) with no definition or explanation in s1–s25 (lines 3–25), s26 (line 25), or s27–s28 (lines 25–26)."
+    },
+    "D02": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'dictionary variants' appears in s69 (line 45, after flag_sentence s67 on line 45) as a transparent phrase referring to multiple pronunciation readings in the CMU pronunciation dictionary introduced in s67 (line 45) and clarified by 'across the readings' in s69 (line 45)."
+    },
+    "D03": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a reviewer unfamiliar with TTS, 'Kokoro' is used bare in s78 (line 52) without defining what kind of model or TTS engine it is (s77 on line 51 only mentions a cached timing model and s79 on line 53 only mentions `--backend tts` needing a runtime and model)."
+    },
+    "D04": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'mean absolute word-duration error' in s99 (line 75) is a transparent compositional arithmetic/descriptive phrase comparing predicted vs. human word durations in milliseconds ('89 ms with Kokoro versus 71 ms with rules', following s98 on line 75)."
+    },
+    "D05": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "Building on s1–s2 (line 5), s23 (line 39) introduces 'reading model' and explains its pipeline role inline: 'Airlnt transforms a source document into a reading model and runs rules over that model'."
+    },
+    "D06": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'common data model' in s34 (line 68) is transparent software-engineering terminology referring back to 'reading model' (s23, line 39) and 'shared reading data' (s30, line 62), and its fields are immediately listed in s35 (line 68)."
+    },
+    "D07": {
+      "is_genuine_fp": true,
+      "intro_timing": "earlier_sentence",
+      "earlier_intro_sid": "s38",
+      "earlier_intro_how": "named_only",
+      "reason": "'the simulated tank' in s40 (line 72) refers back to the 'leaky air tank' model named in s38 (line 72) and 'air cost' in s39 (line 72), while s40 (line 72) itself explains how pauses may refill it."
+    },
+    "D08": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'Breath demand' in s57 (line 93) is a transparent descriptive phrase grounded in 'air cost'/'leaky air tank' (s38–s41, line 72) and 'breath-related checks' (s47, line 80), and glossed in the same table row at s58 (line 93)."
+    },
+    "D09": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'Pitch and intonation' in s63 (line 96) consists of everyday English words already mentioned in s2 (line 5) and s42 (line 74) and concretized in the same table row at s64 (line 96)."
+    },
+    "D10": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'Syntax analysis' in s83 (line 133) is standard programming/linter terminology known to a ruff/flake8 reviewer and already referenced as 'syntax'/'parsing' in s31 (line 64), s32 (line 65), and s79 (line 128)."
+    },
+    "D11": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'the simulated reading' in s8 (line 9) is a transparent descriptive phrase referring to Airlint's reading-aloud estimates introduced in s3–s4 (line 7) and elaborated in s9–s10 (line 11)."
+    },
+    "D12": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'document boundaries' in s35 (line 71) is a transparent plain-language phrase whose Markdown instances (headings, paragraphs, list items, table cells) are immediately exemplified in s36 (line 71)."
+    },
+    "D13": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'dictionary variants' in s45 (line 86) is a transparent phrase restating 'Pronunciation variants' at the start of s45 (line 86) in reference to the bundled CMU pronunciation dictionary introduced in s44 (line 86)."
+    },
+    "D14": {
+      "is_genuine_fp": true,
+      "intro_timing": "earlier_sentence",
+      "earlier_intro_sid": "s50",
+      "earlier_intro_how": "role_described",
+      "reason": "The air tank was named in s49 (line 91) and its consumption/refill mechanism was concretely described in s50–s52 (line 91) before 'neutral-speech tank' in s53 (line 93), with 'neutral-speech' further clarified in s54 (line 93)."
+    },
+    "D15": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'`AIR001`' is introduced and defined in the AIR table row s70–s72 on line 109, where s72 gives the Purpose gloss 'Breath overflow and long subject-to-predicate insertion'."
+    },
+    "D16": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'Dialogue and list modes' in s82 (line 114) is a transparent everyday/configuration phrase following 'sometimes by mode' in s81 (line 114), not an unfamiliar technical term."
+    },
+    "D17": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a reviewer explicitly unfamiliar with phonetics and prosody, 'фонемы' is used as known in s18 (line 50) without being defined or explained in s1–s17 (lines 1–46), s18 (line 50), or s19–s20 (lines 50–51)."
+    },
+    "D18": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "Following s20–s22 (line 51) on optional speech models and s49 (line 82) on the English pipeline, s53 (line 87) introduces 'Kokoro' inline with its category and module: '`tts.py` содержит интеграцию с необязательной моделью Kokoro'."
+    },
+    "D19": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'**PRO**' is introduced and defined in its own table row s64–s65 (line 98), where s65 (line 98) states what the prefix checks."
+    },
+    "D20": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'current replay-based implementation' in s2 (line 3) uses the repo-specific fixture-replay mechanism without explaining what is replayed or how it works in s1–s2 (line 3) or s3–s4 (line 7)."
+    },
+    "D21": {
+      "is_genuine_fp": true,
+      "intro_timing": "same_sentence",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'`LOD001`' is introduced and glossed in its own table row s76–s78 (line 101) as part of `LOD001`–`LOD003` ('Overload, missing bridges, undefined terms')."
+    },
+    "D22": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a reviewer with no background in reading research, 'expert-boredom window' in s121 (line 139) is a brainlint-specific rule parameter/concept referenced with 'the' without ever being defined or explained in earlier_sentences or s121 (line 139)."
+    },
+    "D23": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a reviewer unfamiliar with cognitive psychology and discourse theory, 'окно скуки эксперта' in s68 (line 56) is a brainlint-specific rule parameter/concept that is never defined or explained in s1–s67 (lines 3–56), s68 (line 56), or s69–s70 (lines 58–66)."
+    },
+    "D24": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a reviewer explicitly unfamiliar with cognitive psychology and discourse theory, 'риторическая роль' is listed bare in s31 (line 63) with no definition or examples in s1–s30 (lines 1–63), s31 (line 63), or s32–s33 (lines 63–64)."
+    },
+    "D25": {
+      "is_genuine_fp": true,
+      "intro_timing": "not_a_term",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "'spans' in s145 (line 200) is standard programmer terminology for character/text ranges well known to a Python developer and clearly contextualized by 'позиций'/'длину и позиции' in s108 (line 151) and s144 (line 200) and 'строки, колонки' in s145 (line 200)."
+    },
+    "D26": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a reviewer explicitly unfamiliar with cognitive psychology and discourse theory, 'риторическую роль' is listed bare in s13 (line 23) with no definition or examples in s1–s12 (lines 3–21), s13 (line 23), or s14–s15 (lines 23–24)."
+    },
+    "D27": {
+      "is_genuine_fp": true,
+      "intro_timing": "earlier_sentence",
+      "earlier_intro_sid": "s60",
+      "earlier_intro_how": "role_described",
+      "reason": "Before s88 (line 116), s60 (line 83) explains that `sources.py` preserves the length of masked text so coordinates stay tied to the original, and s63 (line 85) specifies which Markdown elements are masked vs. retained."
+    },
+    "D28": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a front-end developer who has only used a database through an ORM, '`ORDER BY` clauses' in s16 (line 33) is an unexplained SQL clause keyword listed bare alongside WHERE/JOIN/GROUP BY in s13–s17 (lines 29–34)."
+    },
+    "D29": {
+      "is_genuine_fp": true,
+      "intro_timing": "earlier_sentence",
+      "earlier_intro_sid": "s7",
+      "earlier_intro_how": "named_only",
+      "reason": "On the same line, s7 (line 42) introduces '`async def` defines a *coroutine function*' and s8 (line 42) immediately explains what calling it creates ('creates a coroutine object; it doesn’t immediately run the function')."
+    },
+    "D30": {
+      "is_genuine_fp": false,
+      "intro_timing": "never_introduced",
+      "earlier_intro_sid": null,
+      "earlier_intro_how": null,
+      "reason": "For a web developer who does not know cryptography, 'общего секрета' in s14 (line 29) uses the cryptographic key-agreement concept of a shared secret as known without defining or explaining it in s1–s13 (lines 3–28), s14 (line 29), or s15–s16 (lines 31–35)."
+    }
+  }
+}
