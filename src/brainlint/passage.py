@@ -114,9 +114,7 @@ def passage_review(result):
                         "Примечание сохранит деталь, а читатель сможет продолжить задачу.",
                     )
                 )
-            elif len(flagged) == len(step.personas) and (
-                step.extraction.role == Role.FILLER or step.extraction.disposable_aside
-            ):
+            elif len(flagged) == len(step.personas) and step.extraction.role == Role.FILLER:
                 action = "cut"
                 reason = (
                     "All reader profiles flagged this aside; no later use was identified.",

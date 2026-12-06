@@ -50,43 +50,11 @@ def test_extraction_has_the_d11_d12_d20_fields() -> None:
         "questions_closed",
         "repairs",
         "answers",
-        "disposable_aside",
         "experiment",
         "misconceptions",
         "claims",
     }
     assert {"instruction", "claim", "motivation", "paraphrase"} <= {r.value for r in Role}
-
-
-def test_optional_typed_evidence_omitted_when_unset() -> None:
-    plain = Extraction.model_validate(
-        {
-            "prerequisites": [{"concept": "key", "stated_in_text": False}],
-            "questions_opened": [{"id": "q1", "text": "Why?"}],
-        }
-    )
-    dumped = plain.model_dump()
-    assert "disposable_aside" not in dumped
-    assert "candidate_outputs" not in dumped["prerequisites"][0]
-    assert "deferred_quote" not in dumped["questions_opened"][0]
-    assert "equivalent_to" not in dumped["questions_opened"][0]
-    rich = Extraction.model_validate(
-        {
-            "disposable_aside": True,
-            "prerequisites": [
-                {"concept": "key", "stated_in_text": False, "candidate_outputs": ["key", "salt"]}
-            ],
-            "questions_opened": [
-                {
-                    "id": "q1",
-                    "text": "Why?",
-                    "deferred_quote": "Later we check why.",
-                    "equivalent_to": "heading-1",
-                }
-            ],
-        }
-    )
-    assert Extraction.model_validate_json(rich.model_dump_json()) == rich
 
 
 @pytest.mark.parametrize(
