@@ -12,7 +12,7 @@ EN_CONFIG = EXAMPLES / "en" / "brainlint.yaml"
 RU_CONFIG = EXAMPLES / "ru" / "brainlint.yaml"
 
 
-RETIRED_XFAIL_ISSUES = {"#271", "#273", "#281", "#308", "#315", "#319"}
+RETIRED_XFAIL_ISSUES = {"#271", "#273", "#281", "#308", "#315", "#319", "#365"}
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:

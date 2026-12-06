@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from itertools import groupby
 
+from brainlint.canonical import match_key
 from brainlint.models import Role, Signal
 
 
@@ -50,7 +51,19 @@ def _resolution(signal, step, later, decider):
 
 
 def _demonstrated(refs, tokens):
-    return any(ref.named and ref.surface.strip("`") in tokens for ref in refs)
+    for ref in refs:
+        if not ref.named:
+            continue
+        if ref.surface.strip("`") in tokens:
+            return True
+        cid = ref.concept.removeprefix("new:")
+        if (
+            len(cid) >= 2
+            and cid in tokens
+            and re.search(rf"(?<!\w){re.escape(cid)}(?!\w)", ref.surface, re.I)
+        ):
+            return True
+    return False
 
 
 def _example_cue(steps, n):
@@ -186,8 +199,44 @@ def _emit(step, signal):
         reader.decision.signals.append(signal)
 
 
+def _words_in_order(needles, haystack):
+    if not needles:
+        return False
+    words = match_key(haystack).split()
+    pos = 0
+    for needle in needles:
+        try:
+            pos = words.index(needle, pos) + 1
+        except ValueError:
+            return False
+    return True
+
+
+def _deferred_question(question, step, section):
+    """Waive local QUD002 only with a verbatim deferral quote and no local section dependency."""
+    quote = (question.deferred_quote or "").strip()
+    if not quote or quote not in step.sentence.text:
+        return False
+    tokens = match_key(question.text).split()
+    content = [w for w in tokens[1:] if len(w) >= 4]
+    for other in section:
+        if (
+            other is not step
+            and other.extraction.role == Role.INSTRUCTION
+            and _words_in_order(content, other.sentence.text)
+        ):
+            return False
+        if any(
+            not pre.stated_in_text and _words_in_order(content, pre.proposition)
+            for pre in other.extraction.prerequisites
+        ):
+            return False
+    return True
+
+
 def finalize(steps, config, decider):
     opened = {}  # question ID -> (text, first prose anchor, section)
+    deferred = set()
     threshold = config.rule("QUD003").params["max_open_questions"]
 
     def open_question(step, qid, text, initial_count):
@@ -230,9 +279,11 @@ def finalize(steps, config, decider):
                     continue
                 quote = q.text if q.text in step.sentence.text else step.sentence.text
                 open_question(step, q.id, quote, initial_count)
+                if _deferred_question(q, step, section):
+                    deferred.add(q.id)
         if config.rule("QUD002").enabled and len(section) >= config.windows.min_section_sentences:
             for qid, (text, anchor, origin) in opened.items():
-                if origin == section[0].sentence.section:
+                if origin == section[0].sentence.section and qid not in deferred:
                     _emit(
                         anchor,
                         Signal(

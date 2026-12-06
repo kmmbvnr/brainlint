@@ -7,21 +7,26 @@ from brainlint.report import format_json, format_reader_summary
 from tests.test_rule_decider import evaluate
 
 
-@pytest.mark.parametrize(
-    "check_closure",
-    [
-        False,
-        pytest.param(
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #308): expiration does not settle reuse",
-            ),
-        ),
-    ],
-)
-def test_terminal_state_and_evidence(check_closure):
+@pytest.mark.parametrize("grounded", [False, True])
+def test_terminal_state_and_evidence(grounded):
     ref = {"concept": "new:token", "surface": "token"}
+    definition = {
+        "role": "definition",
+        "introduced": [ref],
+        "claims": ["A token identifies a record."],
+    }
+    expiration = {
+        "used": [ref],
+        "role": "claim",
+        "misconceptions": [{"id": "bug", "relation": "addresses"}],
+    }
+    if grounded:
+        definition["answers"] = [
+            {"question_id": "heading-1", "evidence": "A token identifies a record."}
+        ]
+        expiration["answers"] = []
+    else:
+        expiration["questions_closed"] = ["q", "heading-1"]
     result = evaluate(
         [
             (
@@ -31,24 +36,9 @@ def test_terminal_state_and_evidence(check_closure):
                     "questions_opened": [{"id": "q", "text": "Can we reuse a token?"}],
                 },
             ),
-            (
-                "A token identifies a record.",
-                {
-                    "role": "definition",
-                    "introduced": [ref],
-                    "claims": ["A token identifies a record."],
-                },
-            ),
+            ("A token identifies a record.", definition),
             ("Use this token to open a record.", {"role": "example", "used": [ref]}),
-            (
-                "Each token expires.",
-                {
-                    "used": [ref],
-                    "role": "claim",
-                    "questions_closed": ["q", "heading-1"],
-                    "misconceptions": [{"id": "bug", "relation": "addresses"}],
-                },
-            ),
+            ("Each token expires.", expiration),
         ],
         heading="## What identifies a record?\n\n",
     )
@@ -64,9 +54,11 @@ def test_terminal_state_and_evidence(check_closure):
             "line": 5,
         }
     ]
-    if check_closure:
+    if grounded:
         assert [q["text"] for q in model["open_questions"]] == ["Can we reuse a token?"]
-        return
+    else:
+        # Uncorroborated bare closure ids do not silently close heading-1 via an unrelated sentence.
+        assert "What identifies a record?" in [q["text"] for q in model["open_questions"]]
     assert model["addressed"][0]["line"] == 9
     assert model["prior"][0]["concept"] == "known"
     report = format_reader_summary([result])

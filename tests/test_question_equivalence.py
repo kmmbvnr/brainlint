@@ -4,24 +4,27 @@ from tests.test_rule_decider import evaluate
 
 
 @pytest.mark.parametrize(
-    "heading,equivalent",
+    ("heading", "equivalent_to", "equivalent"),
     [
-        pytest.param(
-            "Why does the float stick under load?",
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #308): no link equates paraphrased predicates",
-            ),
-        ),
-        ("Why does the float stick at rest?", False),
+        ("Why does the float stick under load?", None, False),
+        ("Why does the float stick under load?", "heading-1", True),
+        ("Why does the float stick at rest?", None, False),
     ],
 )
-def test_equivalence_preserves_scope_and_anchors(heading, equivalent):
+def test_equivalence_preserves_scope_and_anchors(heading, equivalent_to, equivalent):
     question = "What makes the float jam under load?"
+    opened = {"id": "q", "text": question}
+    if equivalent_to:
+        opened["equivalent_to"] = equivalent_to
     rows = [
-        (question, {"role": "open_question", "questions_opened": [{"id": "q", "text": question}]}),
-        ("The frame bends under load.", {"role": "mechanism", "questions_closed": ["q"]}),
+        (question, {"role": "open_question", "questions_opened": [opened]}),
+        (
+            "The frame bends under load.",
+            {
+                "role": "mechanism",
+                "answers": [{"question_id": "q", "evidence": "The frame bends under load."}],
+            },
+        ),
     ]
     model = evaluate(rows, heading=f"# {heading}\n\n").analysis.reader_outcomes[0]
     assert bool(model["open_questions"]) != equivalent
@@ -33,31 +36,76 @@ def test_equivalence_preserves_scope_and_anchors(heading, equivalent):
         assert not links
 
 
+@pytest.mark.parametrize("grounded", [False, True])
+def test_negative_expectation_is_distinct_from_expecting_failure(grounded):
+    heading = "Why do we expect the pump not to start?"
+    question = "Why do we not expect the pump to start?"
+    answer = "We have no information about the power supply."
+    closure = (
+        {"role": "claim", "answers": [{"question_id": "q", "evidence": answer}]}
+        if grounded
+        else {"role": "claim", "questions_closed": ["q"]}
+    )
+    rows = [
+        (question, {"role": "open_question", "questions_opened": [{"id": "q", "text": question}]}),
+        (answer, closure),
+    ]
+    model = evaluate(rows, heading=f"# {heading}\n\n").analysis.reader_outcomes[0]
+    assert not any(e["kind"].startswith("equivalent") for e in model["history"])
+    if grounded:
+        assert [q["text"] for q in model["open_questions"]] == [heading]
+    else:
+        assert [q["text"] for q in model["open_questions"]] == [heading, question]
+
+
 @pytest.mark.parametrize(
-    "check_closure",
+    ("lang", "heading", "paraphrase", "answer", "equivalent_to", "closed"),
     [
-        False,
-        pytest.param(
+        (
+            "en",
+            "Why does the sensor drift in humid air?",
+            "What causes the sensor reading to wander in moisture?",
+            "Condensation alters the dielectric constant.",
+            "heading-1",
             True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #308): stored closure lacks expectation support",
-            ),
+        ),
+        (
+            "en",
+            "Why does the sensor drift in humid air?",
+            "What causes the sensor reading to wander in moisture?",
+            "Condensation alters the dielectric constant.",
+            "missing-id",
+            False,
+        ),
+        (
+            "ru",
+            "Почему датчик дрейфует при высокой влажности?",
+            "Отчего показания датчика уходят в сыром воздухе?",
+            "Конденсат меняет диэлектрическую проницаемость.",
+            "heading-1",
+            True,
         ),
     ],
 )
-def test_negative_expectation_is_distinct_from_expecting_failure(check_closure):
-    heading = "Why do we expect the pump not to start?"
-    question = "Why do we not expect the pump to start?"
+def test_independent_typed_question_equivalence(
+    lang, heading, paraphrase, answer, equivalent_to, closed
+):
     rows = [
-        (question, {"role": "open_question", "questions_opened": [{"id": "q", "text": question}]}),
         (
-            "We have no information about the power supply.",
-            {"role": "claim", "questions_closed": ["q"]},
+            paraphrase,
+            {
+                "role": "open_question",
+                "questions_opened": [
+                    {"id": "q1", "text": paraphrase, "equivalent_to": equivalent_to}
+                ],
+            },
+        ),
+        (
+            answer,
+            {"role": "mechanism", "answers": [{"question_id": "q1", "evidence": answer}]},
         ),
     ]
-    model = evaluate(rows, heading=f"# {heading}\n\n").analysis.reader_outcomes[0]
-    if check_closure:
-        assert [q["text"] for q in model["open_questions"]] == [heading]
-        return
-    assert not any(e["kind"].startswith("equivalent") for e in model["history"])
+    model = evaluate(
+        rows, heading=f"## {heading}\n\n", overrides={"lang": lang}
+    ).analysis.reader_outcomes[0]
+    assert (not model["open_questions"]) is closed

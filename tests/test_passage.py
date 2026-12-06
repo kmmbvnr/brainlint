@@ -151,42 +151,97 @@ def test_single_new_marker_in_return_instruction(tmp_path, capsys):
         ),
     ],
 )
-@pytest.mark.parametrize(
-    "kind",
-    [
-        "permission",
-        "ordinary",
-        pytest.param(
-            "history",
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #319): no structured evidence for historical aside",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("kind", ["permission", "ordinary", "history_untyped", "history_aside"])
 def test_permission_and_disposable_background(
     tmp_path, capsys, lang, task, resume, permission, history, ordinary, kind
 ):
     path = tmp_path / "guide.txt"
     fixture = tmp_path / "signals.json"
-    claim, expected = {
-        "permission": (permission, []),
-        "history": (history, ["cut"]),
-        "ordinary": (ordinary, []),
+    claim, aside, expected = {
+        "permission": (permission, False, []),
+        "ordinary": (ordinary, False, []),
+        "history_untyped": (history, False, []),
+        "history_aside": (history, True, ["cut"]),
     }[kind]
     rows = [task, claim, resume]
+    path.write_text("\n\n".join(rows))
+    extractions = [
+        {"text": rows[0], "extraction": {"role": "instruction"}},
+        {
+            "text": rows[1],
+            "extraction": {"role": "claim", **({"disposable_aside": True} if aside else {})},
+        },
+        {"text": rows[2], "extraction": {"role": "instruction"}},
+    ]
+    fixture.write_text(
+        json.dumps(
+            {
+                "extractions": extractions,
+                "signals": [{"text": claim, "persona_id": "target", "rule_id": "RED002"}],
+            }
+        )
+    )
+    assert cli.main(
+        [
+            "check",
+            str(path),
+            "--backend",
+            "replay",
+            "--fixtures",
+            str(fixture),
+            "--lang",
+            lang,
+            "--passage-review",
+            "--format",
+            "json",
+        ]
+    ) in (0, 1)
+    items = json.loads(capsys.readouterr().out)["texts"][0]["summary"]["passage_review"]
+    assert [item["action"] for item in items] == expected
+
+
+@pytest.mark.parametrize(
+    ("lang", "task", "aside_text", "resume", "expected"),
+    [
+        (
+            "en",
+            "Calibrate the pressure sensor.",
+            "The workshop once painted its outer cabinets pale green.",
+            "Record the sensor baseline in the log.",
+            ["cut"],
+        ),
+        (
+            "en",
+            "Calibrate the pressure sensor.",
+            "The workshop once painted its pressure sensor casing green.",
+            "Record the sensor baseline in the log.",
+            ["keep"],
+        ),
+        (
+            "ru",
+            "Проверьте датчик давления.",
+            "В старом здании на втором этаже находилась столовая.",
+            "Запишите показания датчика в журнал.",
+            ["cut"],
+        ),
+    ],
+)
+def test_independent_disposable_aside_still_respects_task_terms(
+    tmp_path, capsys, lang, task, aside_text, resume, expected
+):
+    path = tmp_path / "manual.txt"
+    fixture = tmp_path / "signals.json"
+    rows = [task, aside_text, resume]
     path.write_text("\n\n".join(rows))
     fixture.write_text(
         json.dumps(
             {
                 "extractions": [
-                    {"text": text, "extraction": {"role": role}}
-                    for text, role in zip(
-                        rows, ("instruction", "claim", "instruction"), strict=True
-                    )
+                    {"text": task, "extraction": {"role": "instruction"}},
+                    {"text": aside_text, "extraction": {"role": "claim", "disposable_aside": True}},
+                    {"text": resume, "extraction": {"role": "instruction"}},
                 ],
-                "signals": [{"text": claim, "persona_id": "target", "rule_id": "RED002"}],
+                "signals": [{"text": aside_text, "persona_id": "target", "rule_id": "RED002"}],
             }
         )
     )
