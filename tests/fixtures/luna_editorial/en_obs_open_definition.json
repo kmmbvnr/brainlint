@@ -7,7 +7,6 @@
     "lang": "en",
     "date": "2026-12-06",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -241,23 +240,23 @@
         "total_tokens": 1035
       }
     },
-    "4d77c35a49061baed542480fb69e5298baf7fde10cd7a289eb62bc8b569e19f5": {
+    "2481f4b058d153bf2fd08b837a98bd4906319252299f78e784fd33f9c50597a9": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "REF001",
-          "probability": 0.53
+          "probability": 0.42
         },
         {
           "type": "predicate",
           "name": "LOD003",
-          "probability": 0.65
+          "probability": 0.56
         },
         {
           "type": "predicate",
           "name": "LOD002",
-          "probability": 0.07
+          "probability": 0.0
         },
         {
           "type": "predicate",
@@ -267,11 +266,11 @@
         {
           "type": "predicate",
           "name": "stumble",
-          "probability": 0.01
+          "probability": 0.0
         }
       ],
       "usage": {
-        "input_tokens": 1069,
+        "input_tokens": 1072,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -280,30 +279,20 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 1069
+        "total_tokens": 1072
       }
     },
-    "56a7f7d942a04f36cd6b6071fd210d62cea7a3d9bf86cfd302ff7794079974f9": {
+    "a40be6f731de7df22ee5664e5838b4e843cb1b524cc0ca7e8048bd15a6bbe44f": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.54
-        },
-        {
-          "type": "predicate",
-          "name": "not_already_covered",
-          "probability": 0.9
-        },
-        {
-          "type": "predicate",
-          "name": "not_resolved_immediately",
-          "probability": 0.99
+          "probability": 0.85
         }
       ],
       "usage": {
-        "input_tokens": 825,
+        "input_tokens": 406,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -312,7 +301,7 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 825
+        "total_tokens": 406
       }
     },
     "dd5c34742618a5c3635bd5b4677416e64eb69caeb615de598142f0e6b64dcfb3": {
@@ -344,19 +333,19 @@
     }
   },
   "reader_decisions": {
-    "c1ac3fbbbd1881f36e73283f55be4f4a23fa28f6515ffbec6ca59be4da2fcc09": {
+    "1865f0b0edbff6e8c2fd2761833c2d8050132972d7a06a2b19d5ec999b21e5dd": {
       "rule": "none",
       "quote": "",
-      "reason": "The question directly matches the reader’s goal of determining whether the filter is blocked during inspection.",
+      "reason": "",
       "edit": "",
       "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "837d634c0ae048df2b43b1bcc7ebbf031a4f26331daef2b80afccc0d8b85a003": {
-      "rule": "REF001",
-      "quote": "Each cycle",
-      "reason": "The sentence refers to a cycle, but no cycle has been introduced, so the reader cannot tell what the duration applies to.",
-      "edit": "Name or briefly introduce the cycle before giving its duration.",
+    "1c96b83a8e48f2c04cd1c4b6f6aaf6a8a8803bf957ea1938ff30fcc5f32b65fe": {
+      "rule": "RED001",
+      "quote": "Each cycle lasts forty seconds.",
+      "reason": "This timing detail does not help the reader tell whether the filter is blocked during inspection.",
+      "edit": "Remove this sentence unless the cycle timing is needed for a later inspection step.",
       "taught_terms": [],
       "addressed_misconceptions": []
     }

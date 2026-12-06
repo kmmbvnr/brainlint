@@ -7,7 +7,6 @@
     "lang": "en",
     "date": "2026-12-06",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -121,13 +120,13 @@
         "total_tokens": 1079
       }
     },
-    "c38ee1d2f1ab53301521b03b1102ee5c8ffc71c21b3a3374351d9291a9d6b85c": {
+    "9db43a57e0b72e01ec7d24ca6e5ed468eec1b64666fb1536bf98c48220d88f91": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.18
+          "probability": 0.11
         },
         {
           "type": "predicate",
@@ -146,7 +145,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 1066,
+        "input_tokens": 1087,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -155,27 +154,27 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 1066
+        "total_tokens": 1087
       }
     }
   },
   "reader_decisions": {
-    "342555b0f8fa71faf29d837e7819c4e21c025475fc32c0a5e7330c8337ffec1d": {
+    "a31cea19cca192c43c1b010f7895d0c47ea2765268ae8eeb4291d5325fe2d02c": {
       "rule": "LOD003",
       "quote": "crazing",
-      "reason": "The reader does not know what crazing is, so they cannot tell what to look for on the test tile.",
-      "edit": "Write “Check the test tile for crazing (a network of fine cracks in the glaze) before dipping the next batch.”",
-      "taught_terms": [
-        "crazing"
-      ],
+      "reason": "The reader does not know what “crazing” means, so they cannot tell what to look for on the test tile. It is relevant to judging whether the glaze will keep the mugs watertight.",
+      "edit": "Replace “crazing” with “fine cracks in the glaze surface (called crazing)” so the reader knows what to check for.",
+      "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "018b444d0ebeb66e15fa6e7bca43dc20986b98334611c9de92b65887f6e53981": {
+    "9e6b745883880b558b567316612222539c71e30d2e214ed33b6db98115730c5a": {
       "rule": "none",
       "quote": "",
       "reason": "",
       "edit": "",
-      "taught_terms": [],
+      "taught_terms": [
+        "crazing"
+      ],
       "addressed_misconceptions": []
     }
   },

@@ -7,7 +7,6 @@
     "lang": "ru",
     "date": "2026-12-06",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -121,7 +120,7 @@
         "total_tokens": 1083
       }
     },
-    "9ae16da81156e7c6e9ccfa4293a4dde897ec20f97b84cf28565dc1ee3ecd1d69": {
+    "b0189d42d965c6f86e2684cad7505e337213b5d2cca8d7ffc0b9628e20aecf5f": {
       "model": "gpt-6-luna",
       "answers": [
         {
@@ -136,7 +135,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 654,
+        "input_tokens": 660,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -145,20 +144,20 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 654
+        "total_tokens": 660
       }
     },
-    "a82bc804286edf0a1b6e3cd8b8a9537f875f5b47a73097c48417866ca91af978": {
+    "a126d502db1604f08e5c80d59855371579ca71f7f4d78c08c72dc0ea08610e6b": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.97
+          "probability": 0.95
         }
       ],
       "usage": {
-        "input_tokens": 421,
+        "input_tokens": 414,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -167,24 +166,24 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 421
+        "total_tokens": 414
       }
     }
   },
   "reader_decisions": {
-    "911a766dfcc65f9789189e1166bfcdc7fa3d116408541deed6ef6530e92cdac3": {
+    "dc2b30ef8870bbc1459929abf425bbfcca272bcd7c27e2f006ec36940474fde8": {
       "rule": "RED001",
       "quote": "В современном быстро меняющемся мире технологий важно идти в ногу со временем.",
-      "reason": "Общая фраза не помогает быстро обновить клиент и не добавляет сведений о процедуре обновления.",
-      "edit": "Удалите предложение и сразу перейдите к инструкции по обновлению.",
+      "reason": "Фраза не сообщает, как обновить клиент, и не помогает достичь цели.",
+      "edit": "Удалить предложение и сразу перейти к шагам обновления.",
       "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "f08c317b63e750778bde3deee214c5d0b5a0d19fd34124864de57b5f0e1eddd2": {
+    "ffe9cd9aa6e095b3f444697a68e3556d0afc0712e20f2893fe6295ec75b03cb0": {
       "rule": "REF001",
       "quote": "те самые три скрипта, о которых говорилось выше",
-      "reason": "В предыдущем тексте скрипты не упоминались, поэтому читатель не может понять, какие именно нужно применить.",
-      "edit": "Укажите названия скриптов и порядок их применения либо добавьте выше описание этих скриптов.",
+      "reason": "В прочитанном фрагменте три скрипта ранее не упоминались, поэтому читатель не может определить, какие именно скрипты нужно применить.",
+      "edit": "Назовите три скрипта прямо здесь или добавьте их описание перед этой инструкцией.",
       "taught_terms": [],
       "addressed_misconceptions": []
     }

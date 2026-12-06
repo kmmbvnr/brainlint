@@ -1269,3 +1269,12 @@ def test_lod003_stage3_edit_alignment_corrects_misaligned_edit_without_dropping_
     assert "edit_resolves_term" in s3_qnames_seen[0]
     assert expected_fragment in res.diagnostics[0].message
     assert "F1 combines" not in res.diagnostics[0].message
+
+
+def test_stage2_prompt_distinguishes_inline_role_gloss_from_bare_mention():
+    """#387: Stage 2 prompt accepts inline mechanism/role glosses but keeps bare-term LOD003."""
+    from brainlint.reader_decider import DECISION_PROMPT_VERSION, STAGE2_SYSTEM
+
+    assert DECISION_PROMPT_VERSION == "decide-v7"
+    assert "what the term is, what it does, or how it works" in STAGE2_SYSTEM
+    assert "Do NOT treat a bare mention inside an instruction or warning" in STAGE2_SYSTEM
