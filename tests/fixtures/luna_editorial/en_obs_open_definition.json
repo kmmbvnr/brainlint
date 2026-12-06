@@ -73,18 +73,18 @@
     }
   ],
   "goal_responses": {
-    "23e3572556a7d51b0db74d25dd1b985dfd6742ccc3cf53fe65cbfa2e545357b0": {
+    "098d95cd96b3974bacf15d45c8d691ac1be8c08850a5a92260c232435ade25c2": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "REF001",
-          "probability": 0.31
+          "probability": 0.88
         },
         {
           "type": "predicate",
           "name": "LOD003",
-          "probability": 0.45
+          "probability": 0.4
         },
         {
           "type": "predicate",
@@ -103,7 +103,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 976,
+        "input_tokens": 1002,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -112,31 +112,31 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 976
+        "total_tokens": 1002
       }
     },
-    "a9886de59416706a0a2b97d970d50b583d3390ed257595f191840c86e617252a": {
+    "dd83c8dce836363e71902740264bfba9a4d14125690da85d9733fa3597fc05c8": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "REF001",
-          "probability": 0.54
+          "probability": 0.29
         },
         {
           "type": "predicate",
           "name": "LOD003",
-          "probability": 0.28
+          "probability": 0.16
         },
         {
           "type": "predicate",
           "name": "LOD002",
-          "probability": 0.0
+          "probability": 0.01
         },
         {
           "type": "predicate",
           "name": "RED001",
-          "probability": 0.02
+          "probability": 0.0
         },
         {
           "type": "predicate",
@@ -145,7 +145,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 988,
+        "input_tokens": 1014,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -154,124 +154,40 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 988
+        "total_tokens": 1014
       }
     },
-    "133724bd2694dbdc84dc294b7a6ebb0e14635829a26f72ca1a21022ee9e8b54d": {
+    "ccec507b2c0af791228fba798d14bcbf4909cea0004b491919b0534a866c0bd6": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "REF001",
-          "probability": 0.03
-        },
-        {
-          "type": "predicate",
-          "name": "LOD003",
-          "probability": 0.05
-        },
-        {
-          "type": "predicate",
-          "name": "LOD002",
-          "probability": 0.0
-        },
-        {
-          "type": "predicate",
-          "name": "RED001",
-          "probability": 0.13
-        },
-        {
-          "type": "predicate",
-          "name": "stumble",
-          "probability": 0.0
-        }
-      ],
-      "usage": {
-        "input_tokens": 999,
-        "input_tokens_details": {
-          "cached_tokens": 0,
-          "cache_write_tokens": 0
-        },
-        "output_tokens": 0,
-        "output_tokens_details": {
-          "reasoning_tokens": 0
-        },
-        "total_tokens": 999
-      }
-    },
-    "7e8be3b6203ce6ac441c6e8f4894d62e009dcf535518d4c40a69cf13c297a9b4": {
-      "model": "gpt-6-luna",
-      "answers": [
-        {
-          "type": "predicate",
-          "name": "REF001",
-          "probability": 0.39
-        },
-        {
-          "type": "predicate",
-          "name": "LOD003",
-          "probability": 0.06
-        },
-        {
-          "type": "predicate",
-          "name": "LOD002",
-          "probability": 0.0
-        },
-        {
-          "type": "predicate",
-          "name": "RED001",
-          "probability": 0.47
-        },
-        {
-          "type": "predicate",
-          "name": "stumble",
-          "probability": 0.0
-        }
-      ],
-      "usage": {
-        "input_tokens": 1009,
-        "input_tokens_details": {
-          "cached_tokens": 0,
-          "cache_write_tokens": 0
-        },
-        "output_tokens": 0,
-        "output_tokens_details": {
-          "reasoning_tokens": 0
-        },
-        "total_tokens": 1009
-      }
-    },
-    "8cb1e6d4ade7a6f35878cc9be78dfd4c60737a6b7eb5707fe094a33f540183a9": {
-      "model": "gpt-6-luna",
-      "answers": [
-        {
-          "type": "predicate",
-          "name": "REF001",
-          "probability": 0.44
-        },
-        {
-          "type": "predicate",
-          "name": "LOD003",
-          "probability": 0.52
-        },
-        {
-          "type": "predicate",
-          "name": "LOD002",
-          "probability": 0.0
-        },
-        {
-          "type": "predicate",
-          "name": "RED001",
           "probability": 0.07
         },
         {
           "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.03
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.19
+        },
+        {
+          "type": "predicate",
           "name": "stumble",
-          "probability": 0.01
+          "probability": 0.0
         }
       ],
       "usage": {
-        "input_tokens": 1022,
+        "input_tokens": 1025,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -280,16 +196,132 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 1022
+        "total_tokens": 1025
       }
     },
-    "3688524325a12b39b40c37d5b231d8b45d34e515045644d922e8be8ba65669d5": {
+    "a99dd5cc2fa4086c5ee0e947c54ed0cb6405aae8695cf3d4366ce01ac4fea874": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.02
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.07
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.76
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 1035,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1035
+      }
+    },
+    "4d77c35a49061baed542480fb69e5298baf7fde10cd7a289eb62bc8b569e19f5": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.53
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.65
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.07
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 1069,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1069
+      }
+    },
+    "a514dda38f2a11842f0ca88ed4dd55ba21972558c33544abdf6fc1f25db90a04": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "genuine_blocker",
+          "probability": 0.81
+        },
+        {
+          "type": "predicate",
+          "name": "not_already_covered",
+          "probability": 0.93
+        },
+        {
+          "type": "predicate",
+          "name": "not_resolved_immediately",
+          "probability": 1.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 825,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 825
+      }
+    },
+    "dd5c34742618a5c3635bd5b4677416e64eb69caeb615de598142f0e6b64dcfb3": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "question_needs_answer",
-          "probability": 0.98
+          "probability": 0.99
         },
         {
           "type": "predicate",
@@ -298,7 +330,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 501,
+        "input_tokens": 503,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -307,10 +339,27 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 501
+        "total_tokens": 503
       }
     }
   },
-  "reader_decisions": {},
+  "reader_decisions": {
+    "a78d323c82f25f7aa8123583bc28e7516754785ffd98dce04cc707d971bdffb9": {
+      "rule": "none",
+      "quote": "",
+      "reason": "",
+      "edit": "",
+      "taught_terms": [],
+      "addressed_misconceptions": []
+    },
+    "57c644b62641334865b204c24a139bb4c709af77da53b0bd864a3bd38ffe8b88": {
+      "rule": "REF001",
+      "quote": "Each cycle",
+      "reason": "“Each cycle” refers to cycles that have not been introduced, so I cannot tell what the forty-second duration applies to.",
+      "edit": "Name or briefly define the cycle before giving its duration.",
+      "taught_terms": [],
+      "addressed_misconceptions": []
+    }
+  },
   "signals": []
 }

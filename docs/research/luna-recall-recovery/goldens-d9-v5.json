@@ -1,0 +1,831 @@
+{
+  "goldens": {
+    "totals": {
+      "ok": {
+        "hit": 274,
+        "soft": 4,
+        "miss": 28
+      },
+      "LOD001": {
+        "miss": 3,
+        "soft": 1
+      },
+      "LOD003": {
+        "FP": 27,
+        "hit": 4
+      },
+      "LOD002": {
+        "miss": 1,
+        "FP": 5,
+        "hit": 2
+      },
+      "RED001": {
+        "soft": 8,
+        "miss": 14,
+        "hit": 4,
+        "FP": 2
+      },
+      "MEM001": {
+        "miss": 4
+      },
+      "MIS001": {
+        "FP": 6,
+        "hit": 4
+      },
+      "QUD001": {
+        "miss": 4
+      },
+      "REF001": {
+        "hit": 3,
+        "FP": 3
+      },
+      "RED002": {
+        "miss": 2
+      },
+      "QUD002": {
+        "miss": 6
+      },
+      "QUD003": {
+        "miss": 3
+      }
+    },
+    "usd": 0.056270999999999995,
+    "hard_misses": [
+      "en-02-missing-bridge novice 3-3 hard expected ['LOD002'], got ['LOD003']",
+      "ru-02-missing-bridge novice 2-3 hard expected ['LOD002'], got ['LOD002', 'MIS001']",
+      "ru-02-missing-bridge target 2-3 hard expected ['LOD002'], got ['LOD002', 'LOD003']"
+    ],
+    "cases": [
+      [
+        "en-01-overload",
+        {
+          "ok": {
+            "hit": 9,
+            "soft": 1
+          },
+          "LOD001": {
+            "miss": 2
+          },
+          "LOD003": {
+            "FP": 2
+          }
+        },
+        [
+          "en-01-overload novice 2-2 hard expected ['LOD001'], got ['LOD003']",
+          "en-01-overload target 2-2 hard expected ['LOD001'], got ['LOD003']",
+          "en-01-overload novice 3-3 soft expected ['ok'], got ['LOD003']"
+        ],
+        0.001443
+      ],
+      [
+        "en-02-missing-bridge",
+        {
+          "ok": {
+            "hit": 5,
+            "miss": 1
+          },
+          "LOD003": {
+            "FP": 2
+          },
+          "LOD002": {
+            "miss": 1
+          }
+        },
+        [
+          "en-02-missing-bridge novice 2-2 hard expected ['ok'], got ['LOD003']",
+          "en-02-missing-bridge novice 3-3 hard expected ['LOD002'], got ['LOD003']"
+        ],
+        0.002445
+      ],
+      [
+        "en-03-cold-reference",
+        {
+          "ok": {
+            "hit": 19
+          },
+          "RED001": {
+            "soft": 1
+          },
+          "MEM001": {
+            "miss": 2
+          },
+          "MIS001": {
+            "FP": 1
+          }
+        },
+        [
+          "en-03-cold-reference expert 3-8 soft expected ['RED001'], got ['ok']",
+          "en-03-cold-reference novice 9-9 hard expected ['MEM001'], got ['MIS001']",
+          "en-03-cold-reference target 9-9 hard expected ['MEM001'], got ['ok']"
+        ],
+        0.002826
+      ],
+      [
+        "en-04-filler",
+        {
+          "RED001": {
+            "miss": 7,
+            "hit": 1,
+            "soft": 1
+          },
+          "ok": {
+            "hit": 4
+          }
+        },
+        [
+          "en-04-filler novice 1-1 hard expected ['RED001'], got ['ok']",
+          "en-04-filler target 1-1 hard expected ['RED001'], got ['ok']",
+          "en-04-filler expert 1-1 hard expected ['RED001'], got ['ok']",
+          "en-04-filler novice 2-2 hard expected ['RED001'], got ['ok']",
+          "en-04-filler target 2-2 hard expected ['RED001'], got ['ok']",
+          "en-04-filler novice 4-4 soft expected ['RED001'], got ['ok']",
+          "en-04-filler target 4-4 hard expected ['RED001'], got ['ok']",
+          "en-04-filler expert 4-4 hard expected ['RED001'], got ['ok']"
+        ],
+        0.001778
+      ],
+      [
+        "en-05-reverse-cohesion",
+        {
+          "ok": {
+            "hit": 9,
+            "miss": 1
+          },
+          "RED001": {
+            "miss": 1
+          },
+          "LOD003": {
+            "FP": 1
+          }
+        },
+        [
+          "en-05-reverse-cohesion expert 1-5 hard expected ['RED001'], got ['ok']",
+          "en-05-reverse-cohesion novice 5-5 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.0018
+      ],
+      [
+        "en-06-misconception",
+        {
+          "ok": {
+            "hit": 7
+          },
+          "MIS001": {
+            "hit": 1
+          }
+        },
+        [],
+        0.00039
+      ],
+      [
+        "en-07-example-after-dense",
+        {
+          "ok": {
+            "hit": 7
+          }
+        },
+        [],
+        0.001704
+      ],
+      [
+        "en-08-unmotivated",
+        {
+          "QUD001": {
+            "miss": 2
+          },
+          "LOD002": {
+            "FP": 1
+          },
+          "RED001": {
+            "soft": 1
+          },
+          "ok": {
+            "hit": 4,
+            "miss": 2
+          },
+          "LOD003": {
+            "FP": 2
+          }
+        },
+        [
+          "en-08-unmotivated novice 1-3 hard expected ['LOD001', 'QUD001'], got ['LOD002']",
+          "en-08-unmotivated target 1-3 hard expected ['QUD001'], got ['ok']",
+          "en-08-unmotivated expert 1-6 soft expected ['RED001'], got ['ok']",
+          "en-08-unmotivated novice 5-5 hard expected ['ok'], got ['LOD003']",
+          "en-08-unmotivated target 5-5 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.003158
+      ],
+      [
+        "en-09-question-first",
+        {
+          "ok": {
+            "hit": 10,
+            "miss": 1,
+            "soft": 1
+          },
+          "RED001": {
+            "soft": 1
+          },
+          "LOD003": {
+            "FP": 1
+          }
+        },
+        [
+          "en-09-question-first expert 1-6 soft expected ['RED001'], got ['ok']",
+          "en-09-question-first target 2-2 hard expected ['ok'], got ['LOD003']",
+          "en-09-question-first novice 3-3 soft expected ['ok'], got ['LOD003']"
+        ],
+        0.00193
+      ],
+      [
+        "en-10-question-heading",
+        {
+          "ok": {
+            "hit": 6,
+            "miss": 2
+          },
+          "RED001": {
+            "soft": 1
+          },
+          "LOD003": {
+            "FP": 2
+          }
+        },
+        [
+          "en-10-question-heading expert 1-4 soft expected ['RED001'], got ['ok']",
+          "en-10-question-heading novice 3-3 hard expected ['ok'], got ['LOD003']",
+          "en-10-question-heading target 3-3 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.002012
+      ],
+      [
+        "en-11-unknown-copy",
+        {
+          "ok": {
+            "miss": 2,
+            "hit": 4
+          },
+          "LOD003": {
+            "FP": 1
+          },
+          "REF001": {
+            "hit": 3
+          },
+          "LOD002": {
+            "FP": 1
+          }
+        },
+        [
+          "en-11-unknown-copy novice 1-1 hard expected ['ok'], got ['LOD003']",
+          "en-11-unknown-copy expert 3-3 hard expected ['ok'], got ['LOD002']"
+        ],
+        0.001416
+      ],
+      [
+        "en-12-panel-colour",
+        {
+          "ok": {
+            "hit": 7
+          },
+          "RED002": {
+            "miss": 2
+          },
+          "RED001": {
+            "FP": 2
+          }
+        },
+        [
+          "en-12-panel-colour novice 2-2 hard expected ['RED002'], got ['RED001']",
+          "en-12-panel-colour target 2-2 hard expected ['RED002'], got ['RED001']"
+        ],
+        0.000409
+      ],
+      [
+        "en-13-retention",
+        {
+          "ok": {
+            "miss": 1,
+            "hit": 6
+          },
+          "LOD003": {
+            "FP": 1,
+            "hit": 2
+          }
+        },
+        [
+          "en-13-retention novice 1-1 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.000911
+      ],
+      [
+        "en-14-file-location",
+        {
+          "QUD002": {
+            "miss": 3
+          },
+          "ok": {
+            "hit": 15
+          }
+        },
+        [
+          "en-14-file-location novice 1-1 hard expected ['QUD002'], got ['ok']",
+          "en-14-file-location target 1-1 hard expected ['QUD002'], got ['ok']",
+          "en-14-file-location expert 1-1 hard expected ['QUD002'], got ['ok']"
+        ],
+        0.000666
+      ],
+      [
+        "en-15-open-stack",
+        {
+          "ok": {
+            "miss": 2,
+            "hit": 19
+          },
+          "LOD003": {
+            "FP": 1
+          },
+          "REF001": {
+            "FP": 1
+          },
+          "QUD003": {
+            "miss": 3
+          }
+        },
+        [
+          "en-15-open-stack novice 1-1 hard expected ['ok'], got ['LOD003']",
+          "en-15-open-stack novice 3-3 hard expected ['ok'], got ['REF001']",
+          "en-15-open-stack novice 4-4 hard expected ['QUD003'], got ['ok']",
+          "en-15-open-stack target 4-4 hard expected ['QUD003'], got ['ok']",
+          "en-15-open-stack expert 4-4 hard expected ['QUD003'], got ['ok']"
+        ],
+        0.001278
+      ],
+      [
+        "ru-01-overload",
+        {
+          "ok": {
+            "hit": 5,
+            "soft": 1,
+            "miss": 1
+          },
+          "LOD001": {
+            "miss": 1,
+            "soft": 1
+          },
+          "MIS001": {
+            "FP": 1
+          },
+          "LOD003": {
+            "FP": 1
+          }
+        },
+        [
+          "ru-01-overload novice 2-2 hard expected ['LOD001'], got ['MIS001']",
+          "ru-01-overload target 2-2 soft expected ['LOD001'], got ['LOD003']",
+          "ru-01-overload novice 3-3 soft expected ['ok'], got ['LOD003']",
+          "ru-01-overload target 3-3 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.001954
+      ],
+      [
+        "ru-02-missing-bridge",
+        {
+          "ok": {
+            "miss": 1,
+            "hit": 4
+          },
+          "LOD003": {
+            "FP": 2
+          },
+          "LOD002": {
+            "hit": 2
+          },
+          "MIS001": {
+            "FP": 1
+          }
+        },
+        [
+          "ru-02-missing-bridge novice 1-1 hard expected ['ok'], got ['LOD003']",
+          "ru-02-missing-bridge novice 2-3 hard expected ['LOD002'], got ['LOD002', 'MIS001']",
+          "ru-02-missing-bridge target 2-3 hard expected ['LOD002'], got ['LOD002', 'LOD003']"
+        ],
+        0.002404
+      ],
+      [
+        "ru-03-filler",
+        {
+          "RED001": {
+            "miss": 5,
+            "soft": 1,
+            "hit": 3
+          },
+          "ok": {
+            "hit": 3,
+            "miss": 1
+          },
+          "LOD003": {
+            "FP": 1
+          }
+        },
+        [
+          "ru-03-filler novice 1-1 hard expected ['RED001'], got ['ok']",
+          "ru-03-filler target 1-1 hard expected ['RED001'], got ['ok']",
+          "ru-03-filler expert 1-1 hard expected ['RED001'], got ['ok']",
+          "ru-03-filler novice 2-2 soft expected ['RED001'], got ['ok']",
+          "ru-03-filler target 2-2 hard expected ['RED001'], got ['ok']",
+          "ru-03-filler expert 2-2 hard expected ['RED001'], got ['ok']",
+          "ru-03-filler target 4-4 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.002786
+      ],
+      [
+        "ru-04-unmotivated",
+        {
+          "QUD001": {
+            "miss": 2
+          },
+          "LOD003": {
+            "FP": 2
+          },
+          "MIS001": {
+            "FP": 2
+          },
+          "ok": {
+            "hit": 5,
+            "miss": 2
+          },
+          "LOD002": {
+            "FP": 1
+          }
+        },
+        [
+          "ru-04-unmotivated novice 1-2 hard expected ['LOD001', 'QUD001'], got ['LOD003', 'MIS001']",
+          "ru-04-unmotivated target 1-2 hard expected ['QUD001'], got ['LOD003']",
+          "ru-04-unmotivated expert 2-2 hard expected ['ok'], got ['LOD002']",
+          "ru-04-unmotivated novice 4-4 hard expected ['ok'], got ['MIS001']"
+        ],
+        0.002646
+      ],
+      [
+        "ru-05-misconception",
+        {
+          "ok": {
+            "hit": 8,
+            "miss": 1
+          },
+          "LOD002": {
+            "FP": 1
+          },
+          "MIS001": {
+            "hit": 1
+          }
+        },
+        [
+          "ru-05-misconception novice 3-3 hard expected ['ok'], got ['LOD002']"
+        ],
+        0.001987
+      ],
+      [
+        "ru-06-recap",
+        {
+          "ok": {
+            "hit": 18
+          },
+          "RED001": {
+            "soft": 1
+          }
+        },
+        [
+          "ru-06-recap expert 1-9 soft expected ['RED001'], got ['ok']"
+        ],
+        0.004757
+      ],
+      [
+        "ru-07-question-first",
+        {
+          "ok": {
+            "hit": 8,
+            "miss": 3,
+            "soft": 1
+          },
+          "MIS001": {
+            "FP": 1
+          },
+          "LOD003": {
+            "FP": 2
+          }
+        },
+        [
+          "ru-07-question-first novice 2-2 hard expected ['ok'], got ['MIS001']",
+          "ru-07-question-first novice 3-3 soft expected ['ok'], got ['LOD003']",
+          "ru-07-question-first target 3-3 hard expected ['ok'], got ['LOD003']",
+          "ru-07-question-first novice 4-4 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.002422
+      ],
+      [
+        "ru-08-cold-reference",
+        {
+          "ok": {
+            "hit": 14,
+            "miss": 4
+          },
+          "RED001": {
+            "soft": 1
+          },
+          "LOD003": {
+            "FP": 4
+          },
+          "MEM001": {
+            "miss": 2
+          }
+        },
+        [
+          "ru-08-cold-reference expert 2-8 soft expected ['RED001'], got ['ok']",
+          "ru-08-cold-reference novice 5-5 hard expected ['ok'], got ['LOD003']",
+          "ru-08-cold-reference novice 6-6 hard expected ['ok'], got ['LOD003']",
+          "ru-08-cold-reference novice 7-7 hard expected ['ok'], got ['LOD003']",
+          "ru-08-cold-reference novice 8-8 hard expected ['ok'], got ['LOD003']",
+          "ru-08-cold-reference novice 9-9 hard expected ['MEM001'], got ['ok']",
+          "ru-08-cold-reference target 9-9 hard expected ['MEM001'], got ['ok']"
+        ],
+        0.004404
+      ],
+      [
+        "ru-09-reverse-cohesion",
+        {
+          "ok": {
+            "hit": 10,
+            "miss": 2
+          },
+          "LOD003": {
+            "FP": 1
+          },
+          "RED001": {
+            "miss": 1
+          },
+          "LOD002": {
+            "FP": 1
+          }
+        },
+        [
+          "ru-09-reverse-cohesion target 1-1 hard expected ['ok'], got ['LOD003']",
+          "ru-09-reverse-cohesion expert 1-6 hard expected ['RED001'], got ['ok']",
+          "ru-09-reverse-cohesion novice 6-6 hard expected ['ok'], got ['LOD002']"
+        ],
+        0.003242
+      ],
+      [
+        "ru-10-code-block",
+        {
+          "ok": {
+            "hit": 5
+          },
+          "MIS001": {
+            "hit": 2
+          }
+        },
+        [],
+        0.001869
+      ],
+      [
+        "ru-11-known-copy",
+        {
+          "ok": {
+            "miss": 1,
+            "hit": 8
+          },
+          "LOD003": {
+            "FP": 1
+          }
+        },
+        [
+          "ru-11-known-copy novice 1-1 hard expected ['ok'], got ['LOD003']"
+        ],
+        0.000416
+      ],
+      [
+        "ru-12-helpful-aside",
+        {
+          "ok": {
+            "hit": 9
+          }
+        },
+        [],
+        0.000941
+      ],
+      [
+        "ru-13-retention",
+        {
+          "ok": {
+            "hit": 7
+          },
+          "LOD003": {
+            "hit": 2
+          }
+        },
+        [],
+        0.000422
+      ],
+      [
+        "ru-14-file-location",
+        {
+          "QUD002": {
+            "miss": 3
+          },
+          "REF001": {
+            "FP": 2
+          },
+          "ok": {
+            "hit": 15
+          }
+        },
+        [
+          "ru-14-file-location novice 1-1 hard expected ['QUD002'], got ['REF001']",
+          "ru-14-file-location target 1-1 hard expected ['QUD002'], got ['ok']",
+          "ru-14-file-location expert 1-1 hard expected ['QUD002'], got ['REF001']"
+        ],
+        0.001406
+      ],
+      [
+        "ru-15-closed-stack",
+        {
+          "ok": {
+            "hit": 24
+          }
+        },
+        [],
+        0.000449
+      ]
+    ]
+  },
+  "d9": {
+    "exact": 15,
+    "overlaps": 15,
+    "docs_hit": 11,
+    "warnings": 121,
+    "usd": 0.449487,
+    "docs": [
+      {
+        "doc_id": "airlint-reviewer-en-astra",
+        "usd": 0.040351,
+        "exact": 3,
+        "overlaps": 2,
+        "warnings": 12,
+        "exact_marks": [
+          1,
+          2,
+          3
+        ],
+        "overlap_marks": [
+          1,
+          3
+        ]
+      },
+      {
+        "doc_id": "airlint-reviewer-en-luna",
+        "usd": 0.062264,
+        "exact": 2,
+        "overlaps": 3,
+        "warnings": 24,
+        "exact_marks": [
+          2,
+          3
+        ],
+        "overlap_marks": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "doc_id": "airlint-reviewer-en-terra",
+        "usd": 0.055787,
+        "exact": 1,
+        "overlaps": 1,
+        "warnings": 26,
+        "exact_marks": [
+          3
+        ],
+        "overlap_marks": [
+          3
+        ]
+      },
+      {
+        "doc_id": "airlint-reviewer-ru-luna",
+        "usd": 0.057289,
+        "exact": 2,
+        "overlaps": 2,
+        "warnings": 14,
+        "exact_marks": [
+          4,
+          5
+        ],
+        "overlap_marks": [
+          4,
+          5
+        ]
+      },
+      {
+        "doc_id": "brainlint-reviewer-en-terra",
+        "usd": 0.041959,
+        "exact": 1,
+        "overlaps": 0,
+        "warnings": 7,
+        "exact_marks": [
+          2
+        ],
+        "overlap_marks": []
+      },
+      {
+        "doc_id": "brainlint-reviewer-ru-astra",
+        "usd": 0.023831,
+        "exact": 1,
+        "overlaps": 1,
+        "warnings": 2,
+        "exact_marks": [
+          1
+        ],
+        "overlap_marks": [
+          1
+        ]
+      },
+      {
+        "doc_id": "brainlint-reviewer-ru-luna",
+        "usd": 0.090628,
+        "exact": 1,
+        "overlaps": 1,
+        "warnings": 14,
+        "exact_marks": [
+          3
+        ],
+        "overlap_marks": [
+          3
+        ]
+      },
+      {
+        "doc_id": "brainlint-reviewer-ru-terra",
+        "usd": 0.033659,
+        "exact": 1,
+        "overlaps": 2,
+        "warnings": 6,
+        "exact_marks": [
+          3
+        ],
+        "overlap_marks": [
+          2,
+          3
+        ]
+      },
+      {
+        "doc_id": "tutorial-db-index-en-luna",
+        "usd": 0.012167,
+        "exact": 1,
+        "overlaps": 1,
+        "warnings": 3,
+        "exact_marks": [
+          1
+        ],
+        "overlap_marks": [
+          1
+        ]
+      },
+      {
+        "doc_id": "tutorial-event-loop-en-terra",
+        "usd": 0.008566,
+        "exact": 1,
+        "overlaps": 1,
+        "warnings": 4,
+        "exact_marks": [
+          1
+        ],
+        "overlap_marks": [
+          1
+        ]
+      },
+      {
+        "doc_id": "tutorial-git-rebase-ru-astra",
+        "usd": 0.004863,
+        "exact": 0,
+        "overlaps": 0,
+        "warnings": 2,
+        "exact_marks": [],
+        "overlap_marks": []
+      },
+      {
+        "doc_id": "tutorial-tls-handshake-ru-luna",
+        "usd": 0.018123,
+        "exact": 1,
+        "overlaps": 1,
+        "warnings": 7,
+        "exact_marks": [
+          1
+        ],
+        "overlap_marks": [
+          1
+        ]
+      }
+    ]
+  }
+}

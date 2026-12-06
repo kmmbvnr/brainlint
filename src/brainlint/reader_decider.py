@@ -34,11 +34,12 @@ from brainlint.rules.decider import PRIORITY
 if TYPE_CHECKING:
     from brainlint.config import Config
 
-DECISION_PROMPT_VERSION = "decide-v4"
+DECISION_PROMPT_VERSION = "decide-v5"
 LANGUAGE_NAMES = {"en": "English", "ru": "Russian"}
 MAX_PREFIX_CHARS = 12000
 STAGE3_PREFIX_CHARS = 6000
 MISCONCEPTION_SCREEN_THRESHOLD = 0.45
+LOD002_SCREEN_THRESHOLD = 0.50
 MAX_WORKERS = 4
 
 RULE_DESCRIPTIONS = {
@@ -69,8 +70,9 @@ RULE_DESCRIPTIONS = {
 
 STAGE1_PREDICATES = {
     "MIS001": (
-        "Does current_sentence contradict or clash with any item in active_misconceptions "
-        "without explicitly naming, refuting, or correcting that misconception?"
+        "Does current_sentence (or code_before right before it) contradict or clash with any "
+        "item in active_misconceptions without explicitly naming, refuting, or correcting that "
+        "misconception?"
     ),
     "REF001": (
         "Does current_sentence contain a back-reference to an entity, step, or claim that "
@@ -78,13 +80,15 @@ STAGE1_PREDICATES = {
     ),
     "LOD003": (
         "Does current_sentence rely on a technical term, symbol, or domain concept that this "
-        "reader does not yet know (respecting explicit_unknown and explicit_known, and excluding "
-        "terms already explained in earlier_prefix or taught_so_far) without defining it inline?"
+        "reader has not mastered (respecting explicit_unknown, explicit_heard_of_only which means "
+        "only heard the name and still cannot define or apply it, and explicit_known, and "
+        "excluding terms already explained in earlier_prefix or taught_so_far) without defining "
+        "it inline?"
     ),
     "LOD002": (
         "Does current_sentence make a causal claim, conclusion, or instruction that skips a "
-        "necessary connecting premise or mechanism that this reader cannot supply from "
-        "earlier_prefix or their background?"
+        "necessary connecting premise, mechanism, or disambiguation that this reader cannot "
+        "supply from earlier_prefix or their background?"
     ),
     "QUD001": (
         "Does current_sentence jump into a mechanism before the reader knows why it matters "
@@ -117,11 +121,14 @@ STAGE2_SYSTEM = (
     "Rules:\n"
     "- Respect explicit_known: concepts listed there are ALREADY KNOWN by this reader "
     "— never flag them as undefined or missing.\n"
-    "- Respect explicit_unknown: concepts listed there are EXPLICITLY UNKNOWN to this reader, "
-    "even if their profession suggests otherwise.\n"
-    "- Respect active_misconceptions: if the current sentence conflicts with an active "
-    "misconception without explicitly naming and correcting it, flag MIS001 "
-    "(MIS001 takes priority over LOD003 when both apply).\n"
+    "- Respect explicit_unknown and explicit_heard_of_only: explicit_unknown means unknown "
+    "(level 0) and explicit_heard_of_only means the reader has only heard the name (level 1). "
+    "Both override the reader's stereotype: flag LOD003 when an unfamiliar or heard-of-only "
+    "technical term is essential to follow the step and is not explained.\n"
+    "- Respect active_misconceptions: active_misconceptions ALWAYS hold for this reader "
+    "regardless of their stereotype. If current_sentence OR code_before right before it "
+    "conflicts with an active misconception without explicitly naming and correcting it, "
+    "flag MIS001 (MIS001 takes priority over LOD003 and LOD002 when both apply).\n"
     "- Respect what earlier sentences or the current sentence itself already defined.\n"
     '- Return rule="none" unless this specific reader faces a concrete issue covered by '
     "enabled_rules (a comprehension barrier, dangling back-reference, or—when enabled—material "
@@ -134,15 +141,18 @@ STAGE2_SYSTEM = (
 
 STAGE3_PREDICATES = {
     "genuine_blocker": (
-        "Given this specific reader's stereotype, goal, explicit_known, explicit_unknown, and "
-        "active_misconceptions, is candidate_finding a genuine comprehension barrier where the "
-        "reader would be confused, misled, or blocked — rather than a minor stylistic nitpick, "
-        "an unnecessary request for extra background, or something already clear to this reader?"
+        "Given this specific reader's stereotype, goal, explicit_known, explicit_heard_of_only "
+        "(only heard the name — still needs explanation), explicit_unknown, and "
+        "active_misconceptions (which override generic stereotype assumptions), is "
+        "candidate_finding a genuine comprehension barrier where the reader would be confused, "
+        "misled, or blocked — rather than a minor stylistic nitpick, an unnecessary request "
+        "for extra background, or something already clear to this reader?"
     ),
     "not_already_covered": (
-        "Is the flagged term, connecting premise, or misconception correction genuinely absent "
-        "from earlier_context, current_sentence itself, and what this reader already knows "
-        "(explicit_known and their professional background)?"
+        "Is the flagged term or missing connecting premise genuinely absent from "
+        "earlier_context, current_sentence itself, and what this reader already knows "
+        "(respecting explicit_known, while treating explicit_unknown and explicit_heard_of_only "
+        "as NOT yet mastered)?"
     ),
     "not_resolved_immediately": (
         "Even after reading immediate_next_sentences (the next 1–2 sentences right after "
@@ -154,6 +164,17 @@ STAGE3_PREDICATES = {
         "sound and accurate — i.e., does it identify a real missing connecting premise rather "
         "than asking the author to justify a factually wrong claim or supplying a non-sequitur?"
     ),
+}
+
+STAGE3_MISCONCEPTION_PREDICATES = {
+    "genuine_blocker": STAGE3_PREDICATES["genuine_blocker"],
+    "not_already_addressed": (
+        "Given that this reader explicitly holds active_misconceptions, does earlier_context "
+        "and current_sentence leave the conflicted misconception UNADDRESSED — i.e., the text "
+        "or code contradicts or surprises the reader WITHOUT explicitly naming, explaining, or "
+        "correcting why that belief is wrong?"
+    ),
+    "not_resolved_immediately": STAGE3_PREDICATES["not_resolved_immediately"],
 }
 
 STAGE3_RELEVANCE_PREDICATES = {
@@ -271,15 +292,11 @@ def _quote_is_explicit_known(quote: str, known_keys: set[str]) -> bool:
 def _sentence_mentions_unknown(
     sentence: Sentence,
     unknown_terms: list[tuple[str, list[str]]],
-    state: ReaderState,
     taught_terms: list[str],
 ) -> bool:
     haystack = f" {match_key(sentence.text)} "
     taught_keys = {match_key(t) for t in taught_terms if match_key(t)}
-    for cid, names in unknown_terms:
-        prior = state.concepts.get(cid)
-        if prior and prior.taught:
-            continue
+    for _cid, names in unknown_terms:
         for name in names:
             key = match_key(name)
             if not key or key in taught_keys:
@@ -289,6 +306,22 @@ def _sentence_mentions_unknown(
             if re.search(rf"\b{re.escape(name)}\b", sentence.text, re.IGNORECASE):
                 return True
     return False
+
+
+def _code_before_map(
+    steps: list[Any], code_blocks: tuple[tuple[int, int], ...], text: str
+) -> dict[str, list[str]]:
+    before: dict[str, list[str]] = {}
+    if not code_blocks or not steps:
+        return before
+    prev_end = 0
+    for step in steps:
+        sent = step.sentence
+        blocks = [text[a:b] for a, b in code_blocks if a >= prev_end and b <= sent.span[0]]
+        if blocks:
+            before[sent.id] = blocks
+        prev_end = sent.span[1]
+    return before
 
 
 def _code_after_map(
@@ -540,7 +573,7 @@ class LunaDecider:
             "stereotype": persona.stereotype,
             "goal": persona.goal,
             "explicit_known": known,
-            "explicit_familiar": familiar,
+            "explicit_heard_of_only": familiar,
             "explicit_unknown": unknown,
             "active_misconceptions": [
                 {"id": mid, "belief": text} for mid, text in misconceptions.items()
@@ -580,15 +613,17 @@ class LunaDecider:
         )
         stumble_p = s1_probs.get("stumble") or 0.0
         mis_p = s1_probs.get("MIS001") or 0.0
+        lod2_p = s1_probs.get("LOD002") or 0.0
         explicit_unknown_hit = (
             "LOD003" in active_rules
             and bool(unknown_terms)
-            and _sentence_mentions_unknown(sentence, unknown_terms, state, taught)
+            and _sentence_mentions_unknown(sentence, unknown_terms, taught)
         )
         triggered = (
             rule_max >= self.screen_threshold
             or stumble_p >= self.screen_threshold
             or ("MIS001" in active_rules and mis_p >= MISCONCEPTION_SCREEN_THRESHOLD)
+            or ("LOD002" in active_rules and lod2_p >= LOD002_SCREEN_THRESHOLD)
             or explicit_unknown_hit
         )
         if not triggered:
@@ -682,6 +717,7 @@ class LunaDecider:
         """Stage 3: Calibrated Decisions API precision + bounded cataphora lookahead gate."""
         personas_by_id = {p.id: p for p in config.require_personas().personas}
         lookahead = config.windows.late_resolution_sentences
+        code_before_by_sid = _code_before_map(steps, code_blocks, text)
         code_after_by_sid = _code_after_map(steps, code_blocks, text)
         sentences = [step.sentence for step in steps]
 
@@ -711,13 +747,14 @@ class LunaDecider:
                             "stereotype": persona.stereotype,
                             "goal": persona.goal,
                             "explicit_known": known,
-                            "explicit_familiar": familiar,
+                            "explicit_heard_of_only": familiar,
                             "explicit_unknown": unknown,
                             "active_misconceptions": [
                                 {"id": m.id, "belief": m.text} for m in persona.misconceptions
                             ],
                         },
                         "earlier_context": earlier_ctx,
+                        "code_before": code_before_by_sid.get(sent.id, []),
                         "current_sentence": sent.text,
                         "immediate_next_sentences": next_ctx,
                         "code_after": code_after,
@@ -729,11 +766,18 @@ class LunaDecider:
                         },
                     }
                     is_relevance = signal.rule_id in ("RED001", "RED002")
+                    is_misconception = signal.rule_id == "MIS001"
                     check_sound = signal.rule_id == "LOD002"
                     if is_relevance:
                         s3_questions = [
                             {"type": "predicate", "name": name, "instructions": instr}
                             for name, instr in STAGE3_RELEVANCE_PREDICATES.items()
+                        ]
+                    elif is_misconception:
+                        s3_questions = [
+                            {"type": "predicate", "name": name, "instructions": instr}
+                            for name, instr in STAGE3_MISCONCEPTION_PREDICATES.items()
+                            if name != "not_resolved_immediately" or has_lookahead
                         ]
                     else:
                         s3_questions = [
@@ -782,8 +826,14 @@ class LunaDecider:
                 surviving = surviving_by_reader.setdefault(key, [])
 
                 is_relevance = signal.rule_id in ("RED001", "RED002")
+                is_misconception = signal.rule_id == "MIS001"
                 p_block = probs.get("genuine_blocker")
-                p_cov = 1.0 if is_relevance else probs.get("not_already_covered")
+                if is_relevance:
+                    p_cov = 1.0
+                elif is_misconception:
+                    p_cov = probs.get("not_already_addressed")
+                else:
+                    p_cov = probs.get("not_already_covered")
                 p_res = (
                     1.0
                     if (is_relevance or not has_lookahead)
@@ -792,9 +842,12 @@ class LunaDecider:
                 check_sound = signal.rule_id == "LOD002"
                 p_sound = probs.get("edit_logically_sound", 1.0) if check_sound else 1.0
 
+                blocker_floor = (
+                    self.gate_covered if (is_relevance or is_misconception) else self.gate_blocker
+                )
                 passed = (
                     p_block is not None
-                    and p_block >= (self.gate_covered if is_relevance else self.gate_blocker)
+                    and p_block >= blocker_floor
                     and p_cov is not None
                     and p_cov >= self.gate_covered
                     and (
@@ -894,7 +947,7 @@ class LunaDecider:
                             "stereotype": persona.stereotype,
                             "goal": persona.goal,
                             "explicit_known": known,
-                            "explicit_familiar": familiar,
+                            "explicit_heard_of_only": familiar,
                             "explicit_unknown": unknown,
                         },
                         "question": q_text,

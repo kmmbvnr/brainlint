@@ -1,0 +1,313 @@
+{
+  "version": "luna-recall-recovery-v1",
+  "license": "CC0-1.0",
+  "note": "8 brand-new non-mirrored EN/RU topics disjoint from #265, #314, #356, #359, and goldens. Pre-locked SHA-256 before any live evaluation.",
+  "topics": [
+    {
+      "id": "en-sourdough-hydration",
+      "lang": "en",
+      "concepts": {
+        "hydration": {"label": "hydration"},
+        "gluten_network": {"label": "gluten network"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Home baker who has made simple sandwich loaves but never high-hydration sourdough.",
+          "goal": "Understand why an 80% hydration dough flattened out after shaping.",
+          "overlay": {"hydration": 2, "gluten_network": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Artisan bakery head baker who teaches sourdough fermentation.",
+          "goal": "Review the baking note for technical accuracy.",
+          "overlay": {"hydration": 3, "gluten_network": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "Mix flour with eighty percent water by weight for an open crumb.\n\nSkipping the periodic folds during bulk fermentation leaves the shaped loaf spreading flat on the counter.\n\nScore the top lightly before sliding the dough into the oven.\n"
+        },
+        "control": {
+          "text": "Mix flour with eighty percent water by weight for an open crumb.\n\nPeriodic folds align protein strands into an elastic gluten network that traps gas and holds wet dough upright, so skipping them leaves the loaf spreading flat.\n\nScore the top lightly before sliding the dough into the oven.\n"
+        }
+      }
+    },
+    {
+      "id": "en-heatpump-defrost",
+      "lang": "en",
+      "concepts": {
+        "heat_pump": {"label": "heat pump"},
+        "defrost_cycle": {"label": "defrost cycle"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Homeowner who just switched from a gas furnace to an air-source heat pump.",
+          "goal": "Know whether the heating system needs a repair call in winter.",
+          "overlay": {"heat_pump": 2, "defrost_cycle": 0},
+          "misconceptions": [
+            {
+              "id": "cool_air_means_broken",
+              "text": "If a heat pump blows cool air indoors during winter, the compressor has failed."
+            }
+          ],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Licensed HVAC technician who installs and services cold-climate heat pumps.",
+          "goal": "Verify the homeowner troubleshooting sheet.",
+          "overlay": {"heat_pump": 3, "defrost_cycle": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "In freezing weather, frost gradually builds up on the outdoor coil.\n\nEvery hour or so the unit reverses refrigerant flow for five minutes and blows noticeably cool air through indoor vents while steam rises outside.\n\nLeave the thermostat untouched until warm airflow returns.\n"
+        },
+        "control": {
+          "text": "In freezing weather, frost gradually builds up on the outdoor coil.\n\nEvery hour or so the unit briefly reverses flow to melt outdoor frost, which blows cool air indoors for a few minutes — this is a normal defrost cycle, not a failed compressor.\n\nLeave the thermostat untouched until warm airflow returns.\n"
+        }
+      }
+    },
+    {
+      "id": "en-bicycle-preload",
+      "lang": "en",
+      "concepts": {
+        "stem_bolts": {"label": "stem pinch bolts"},
+        "headset_preload": {"label": "headset preload"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Commuter cyclist who changes tires and adjusts saddle height with hex keys.",
+          "goal": "Straighten a crooked handlebar without damaging the fork bearings.",
+          "overlay": {"stem_bolts": 2, "headset_preload": 1},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Bike shop mechanic who builds road and gravel frames daily.",
+          "goal": "Check the customer maintenance guide.",
+          "overlay": {"stem_bolts": 3, "headset_preload": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "Loosen the two side stem pinch bolts so the handlebar turns freely.\n\nBefore tightening the side bolts back down, set the headset preload with the top cap.\n\nCheck that the wheel aligns straight with the frame.\n"
+        },
+        "control": {
+          "text": "Loosen the two side stem pinch bolts so the handlebar turns freely.\n\nBefore tightening the side bolts back down, set the headset preload with the top cap.\n\nHeadset preload is the light downward tension from the top cap screw that removes fork play without binding the steering bearings.\n"
+        }
+      }
+    },
+    {
+      "id": "en-dns-ttl",
+      "lang": "en",
+      "concepts": {
+        "dns_record": {"label": "DNS A record"},
+        "ttl": {"label": "TTL"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Junior web developer deploying a site migration for the first time.",
+          "goal": "Cut over traffic cleanly to a new server IP address.",
+          "overlay": {"dns_record": 2, "ttl": 2},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Senior network reliability engineer who runs authoritative DNS clusters.",
+          "goal": "Review the migration checklist.",
+          "overlay": {"dns_record": 3, "ttl": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "The current DNS A record has a 24-hour TTL pointing at the old server.\n\nLowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.\n\nPlan the TTL reduction well ahead of the cutover window.\n"
+        },
+        "control": {
+          "text": "The current DNS A record has a 24-hour TTL pointing at the old server.\n\nRecursive resolvers that already cached the old 24-hour record ignore the new 60-second TTL until their existing cache expires, so changing TTL five minutes before cutover still leaves visitors on the old server for hours.\n\nPlan the TTL reduction at least 24 hours ahead of the cutover window.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-battery-cold",
+      "lang": "ru",
+      "concepts": {
+        "lithium_battery": {"label": "литий-ионный аккумулятор"},
+        "internal_resistance": {"label": "внутреннее сопротивление"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Обычный пользователь смартфона без инженерного образования.",
+          "goal": "Понять, почему телефон выключается на морозе и нужно ли менять батарею.",
+          "overlay": {"lithium_battery": 2, "internal_resistance": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер-электрохимик, проектирующий литиевые ячейки.",
+          "goal": "Проверить памятку для покупателей на корректность.",
+          "overlay": {"lithium_battery": 3, "internal_resistance": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "На улице при минус пятнадцати градусах смартфон может внезапно погаснуть с остатком заряда около тридцати пяти процентов.\n\nПоэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается и показывает почти те же тридцать пять процентов.\n\nЗимой держите телефон во внутреннем кармане куртки.\n"
+        },
+        "control": {
+          "text": "На улице при минус пятнадцати градусах смартфон может внезапно погаснуть с остатком заряда около тридцати пяти процентов.\n\nНа морозе электролит густеет и внутреннее сопротивление батареи резко растёт: под нагрузкой напряжение падает ниже порога отключения, хотя энергия никуда не исчезла, поэтому в тепле телефон снова включается с тем же зарядом.\n\nЗимой держите телефон во внутреннем кармане куртки.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-cast-iron-soap",
+      "lang": "ru",
+      "concepts": {
+        "cast_iron": {"label": "чугунная сковорода"},
+        "seasoning": {"label": "антипригарный нагар"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Домашний кулинар, который впервые купил чугунную сковороду.",
+          "goal": "Правильно мыть чугунную сковороду, не испортив покрытие.",
+          "overlay": {"cast_iron": 2, "seasoning": 2},
+          "misconceptions": [
+            {
+              "id": "soap_strips_seasoning",
+              "text": "Обычное средство для мытья посуды сразу смывает антипригарный нагар с чугунной сковороды."
+            }
+          ],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Шеф-повар, ежедневно готовящий и ухаживающий за чугунной посудой.",
+          "goal": "Проверить инструкцию по уходу за сковородой.",
+          "overlay": {"cast_iron": 3, "seasoning": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "После жарки дайте чугунной сковороде слегка остыть, чтобы не обжечь руки.\n\nВымойте её тёплой водой с мягким средством для посуды и мягкой губкой, затем насухо протрите.\n\nПрогрейте сковороду минуту на плите, чтобы испарить остатки влаги.\n"
+        },
+        "control": {
+          "text": "После жарки дайте чугунной сковороде слегка остыть, чтобы не обжечь руки.\n\nВымойте её тёплой водой с мягким средством для посуды: вопреки старому мифу, современные средства без щёлочи не смывают полимеризованный нагар, так как он химически связан с металлом.\n\nПрогрейте сковороду минуту на плите, чтобы испарить остатки влаги.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-lens-hyperfocal",
+      "lang": "ru",
+      "concepts": {
+        "aperture": {"label": "диафрагма"},
+        "hyperfocal_distance": {"label": "гиперфокальное расстояние"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Фотолюбитель, который умеет выставлять выдержку и диафрагму вручную.",
+          "goal": "Снять пейзаж так, чтобы и передний план, и горизонт были резкими.",
+          "overlay": {"aperture": 2, "hyperfocal_distance": 1},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Профессиональный пейзажный фотограф и преподаватель оптики.",
+          "goal": "Проверить статью для начинающих фотографов.",
+          "overlay": {"aperture": 3, "hyperfocal_distance": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "Закройте диафрагму до f/8 и поставьте камеру на штатив.\n\nПереключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние.\n\nСделайте пробный кадр и проверьте края кадра при увеличении.\n"
+        },
+        "control": {
+          "text": "Закройте диафрагму до f/8 и поставьте камеру на штатив.\n\nПереключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние.\n\nГиперфокальное расстояние — это ближайшая точка фокусировки, при которой объекты остаются резкими от половины этой дистанции вплоть до бесконечности.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-postgres-vacuum",
+      "lang": "ru",
+      "concepts": {
+        "delete_sql": {"label": "команда DELETE"},
+        "vacuum": {"label": "VACUUM"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "audience": "primary",
+          "stereotype": "Бэкенд-разработчик, который знает SQL-запросы, но редко обслуживает PostgreSQL.",
+          "goal": "Освободить место на диске после удаления старых записей из таблицы.",
+          "overlay": {"delete_sql": 2, "vacuum": 2},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        },
+        {
+          "id": "expert",
+          "stereotype": "Администратор баз данных PostgreSQL с опытом высоконагруженных систем.",
+          "goal": "Проверить инструкцию по очистке диска.",
+          "overlay": {"delete_sql": 3, "vacuum": 3},
+          "misconceptions": [],
+          "load_ceiling": 4,
+          "informativeness_floor": 0
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "Удалите устаревшие события командой DELETE и запустите обычный VACUUM на таблице.\n\nПосле этого файл таблицы на диске не уменьшится, поэтому для немедленного возврата гигабайтов операционной системе потребуется отдельная пересборка таблицы.\n\nЗапланируйте окно обслуживания для пересборки или переезда таблицы.\n"
+        },
+        "control": {
+          "text": "Удалите устаревшие события командой DELETE и запустите обычный VACUUM на таблице.\n\nОбычный VACUUM лишь помечает освобождённые страницы для повторного использования новыми строками внутри того же файла и не сжимает его для ОС, поэтому размер таблицы на диске не уменьшается без пересборки.\n\nЗапланируйте окно обслуживания для пересборки или переезда таблицы.\n"
+        }
+      }
+    }
+  ]
+}

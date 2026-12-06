@@ -1127,3 +1127,63 @@ def test_luna_unified_outcomes_explain_summary_and_zero_layer1_calls(monkeypatch
     assert "The sleeve is held with glue." in summary_out
     assert "Runout is used without definition." in summary_out
     assert "How does the interlock reset?" in summary_out
+
+
+def test_decide_v5_mis001_gate_heard_of_only_and_lod002_screen(monkeypatch, tmp_path):
+    """Verify #371 invariants: MIS001 gate + code_before, heard_of_only, LOD002 screen."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+
+    text = (
+        "```python\ndef f(x=[]):\n    return x\n```\n\nCall `f()` twice to reuse the shared list.\n"
+    )
+    personas = [
+        {
+            "id": "novice",
+            "audience": "primary",
+            "stereotype": "Developer",
+            "goal": "Understand default args",
+            "overlay": {"default_arg": 1},
+            "misconceptions": [
+                {"id": "fresh_list", "text": "Default [] makes a new list each call."}
+            ],
+        }
+    ]
+    cfg = _base_config(personas, concepts={"default_arg": "mutable default"})
+    s1_seen = []
+    s3_seen = []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            s3_seen.append((inp, [q["name"] for q in body["questions"]]))
+            return _preds({"genuine_blocker": 0.90, "not_already_addressed": 0.92}, body)
+        s1_seen.append(inp)
+        return _preds({"MIS001": 0.60, "LOD002": 0.55, "LOD003": 0.10, "stumble": 0.10}, body)
+
+    def stage2_fn(req):
+        return {
+            "rule": "MIS001",
+            "quote": "def f(x=[]):",
+            "reason": "Mutable default list conflicts with reader's belief.",
+            "edit": "Explain that default arguments are evaluated once at function definition.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    res = lint(
+        make_source("defaults.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    assert [d.rule_id for d in res.diagnostics] == ["MIS001"]
+    assert s1_seen[0]["reader"]["explicit_heard_of_only"] == ["mutable default"]
+    assert "explicit_familiar" not in s1_seen[0]["reader"]
+    s3_inp, s3_qnames = s3_seen[0]
+    assert s3_qnames == ["genuine_blocker", "not_already_addressed"]
+    assert any("def f(x=[]):" in b for b in s3_inp["code_before"])

@@ -1,0 +1,1088 @@
+{
+  "summary": {
+    "brainlint_mean_k3": {
+      "pos_any": 6.67,
+      "pos_exact": 6.67,
+      "exp_sil": 16,
+      "ctrl_sil": 3.67,
+      "total_sil": 19.67,
+      "total_exact": 26.33,
+      "precision": 0.6,
+      "usd": 0.02
+    },
+    "brainlint_sd_k3": {
+      "pos_any": 1.53,
+      "pos_exact": 1.53,
+      "exp_sil": 0.0,
+      "ctrl_sil": 1.15,
+      "total_exact": 2.08
+    },
+    "brainlint_passes": [
+      {
+        "pos_any": 5,
+        "pos_exact": 5,
+        "exp_sil": 16,
+        "ctrl_sil": 3,
+        "total_sil": 19,
+        "total_exact": 24,
+        "precision": 0.5,
+        "usd": 0.0153
+      },
+      {
+        "pos_any": 7,
+        "pos_exact": 7,
+        "exp_sil": 16,
+        "ctrl_sil": 5,
+        "total_sil": 21,
+        "total_exact": 28,
+        "precision": 0.7,
+        "usd": 0.0164
+      },
+      {
+        "pos_any": 8,
+        "pos_exact": 8,
+        "exp_sil": 16,
+        "ctrl_sil": 3,
+        "total_sil": 19,
+        "total_exact": 27,
+        "precision": 0.615,
+        "usd": 0.0161
+      }
+    ],
+    "astra_low_k1": {
+      "pos_any": 8,
+      "pos_exact": 8,
+      "exp_sil": 5,
+      "ctrl_sil": 2,
+      "total_sil": 7,
+      "total_exact": 15,
+      "precision": 0.32,
+      "usd": 0.3408
+    }
+  },
+  "runs": {
+    "brainlint_v5": [
+      {
+        "en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence gives a causal link but skips the mechanism: the reader cannot tell how folds help the dough hold its shape. Edit: Add a brief explanation, such as: “Folds strengthen the dough so it can hold its shape; skipping them leaves the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000815,
+          "latency_s": 5.679
+        },
+        "en-sourdough-hydration__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00044,
+          "latency_s": 2.309
+        },
+        "en-sourdough-hydration__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “gluten network”: The reader explicitly does not know what a gluten network is, and the sentence relies on it to explain how folds help dough hold its shape. Edit: Briefly explain that the gluten network is the stretchy structure formed by flour proteins, which helps the dough trap gas and hold its shape."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000665,
+          "latency_s": 3.763
+        },
+        "en-sourdough-hydration__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000314,
+          "latency_s": 1.299
+        },
+        "en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This may reinforce the reader’s belief that cool air means the compressor has failed; the sentence does not say this brief event can be normal and does not indicate a breakdown. Edit: Add that this brief cool-air period is a normal defrost cycle and does not mean the heat pump has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000723,
+          "latency_s": 4.007
+        },
+        "en-heatpump-defrost__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000313,
+          "latency_s": 1.154
+        },
+        "en-heatpump-defrost__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000479,
+          "latency_s": 2.606
+        },
+        "en-heatpump-defrost__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 0.819
+        },
+        "en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “set the headset preload with the top cap”: The reader has only heard of “headset preload,” and the sentence gives no explanation of what it is or how to set it. This step is essential to avoid damaging the fork bearings. Edit: Briefly explain how to adjust the top cap to remove headset play without making the steering bind."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000644,
+          "latency_s": 3.348
+        },
+        "en-bicycle-preload__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000399,
+          "latency_s": 1.559
+        },
+        "en-bicycle-preload__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “set the headset preload with the top cap”: The reader has only heard of headset preload, and this instruction depends on knowing what it is and how to set it safely. Edit: Briefly explain what headset preload does and give the safe steps for setting it with the top cap."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000468,
+          "latency_s": 2.953
+        },
+        "en-bicycle-preload__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000107,
+          "latency_s": 0.481
+        },
+        "en-dns-ttl__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000407,
+          "latency_s": 1.608
+        },
+        "en-dns-ttl__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000462,
+          "latency_s": 2.363
+        },
+        "en-dns-ttl__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “Recursive resolvers”: The reader may not know what recursive resolvers are, yet understanding that they keep cached records is essential to the cutover timing warning. Edit: Define recursive resolvers briefly, for example: “DNS servers that look up records for users and cache the results.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000691,
+          "latency_s": 3.485
+        },
+        "en-dns-ttl__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000215,
+          "latency_s": 0.65
+        },
+        "ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000423,
+          "latency_s": 1.547
+        },
+        "ru-battery-cold__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000327,
+          "latency_s": 1.024
+        },
+        "ru-battery-cold__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «внутреннее сопротивление батареи резко растёт»: «Внутреннее сопротивление» — незнакомый читателю технический термин. Без краткого пояснения трудно понять, почему напряжение падает и телефон выключается. Правка: Кратко поясните термин: например, «внутреннее сопротивление батареи — это её сопротивление прохождению тока»; затем свяжите его рост с падением напряжения."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000495,
+          "latency_s": 2.612
+        },
+        "ru-battery-cold__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000226,
+          "latency_s": 0.75
+        },
+        "ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000689,
+          "latency_s": 5.239
+        },
+        "ru-cast-iron-soap__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000327,
+          "latency_s": 0.894
+        },
+        "ru-cast-iron-soap__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000565,
+          "latency_s": 4.673
+        },
+        "ru-cast-iron-soap__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000383,
+          "latency_s": 2.012
+        },
+        "ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель только слышал этот термин. Без объяснения он не сможет понять, на какое расстояние наводить резкость, чтобы передний план и горизонт были резкими. Правка: Кратко объясните, что такое гиперфокальное расстояние и как определить его для выбранных параметров съёмки."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00055,
+          "latency_s": 2.255
+        },
+        "ru-lens-hyperfocal__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000319,
+          "latency_s": 0.882
+        },
+        "ru-lens-hyperfocal__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000493,
+          "latency_s": 3.275
+        },
+        "ru-lens-hyperfocal__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000111,
+          "latency_s": 0.416
+        },
+        "ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: «Пересборка таблицы» — не объяснённый технический термин, а читателю важно понять, что именно нужно выполнить для возврата места на диске. Правка: Уточните, что имеется в виду, например: «Для немедленного возврата гигабайтов операционной системе потребуется выполнить VACUUM FULL, который пересобирает таблицу»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001049,
+          "latency_s": 7.244
+        },
+        "ru-postgres-vacuum__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000655,
+          "latency_s": 4.248
+        },
+        "ru-postgres-vacuum__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "Для читателей novice, «пересборки или переезда таблицы»: Не объяснено, что означают пересборка и переезд таблицы и как они помогают уменьшить занимаемое ею место на диске. Правка: Кратко поясните, какие операции подразумеваются под пересборкой и переездом таблицы и что они делают с её размером на диске."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00108,
+          "latency_s": 8.084
+        },
+        "ru-postgres-vacuum__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000221,
+          "latency_s": 0.726
+        }
+      },
+      {
+        "en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence gives a causal link but skips the connecting step: the reader cannot infer how periodic folds during bulk fermentation help the dough hold its shape. Edit: Add a brief explanation that periodic folds strengthen the dough, helping it hold its shape after shaping."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000742,
+          "latency_s": 3.991
+        },
+        "en-sourdough-hydration__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000439,
+          "latency_s": 2.069
+        },
+        "en-sourdough-hydration__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “gluten network”: The reader explicitly does not know what a gluten network is, and the sentence relies on it to explain why folds help the dough hold its shape. Edit: Briefly define the gluten network, for example: “the stretchy web of proteins formed as flour is mixed with water.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000698,
+          "latency_s": 4.061
+        },
+        "en-sourdough-hydration__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000314,
+          "latency_s": 0.928
+        },
+        "en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool indoor air means the compressor has failed, but the sentence does not correct that misconception or say whether this is normal. Edit: Explain that this temporary cooling is part of a normal defrost cycle and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000704,
+          "latency_s": 3.709
+        },
+        "en-heatpump-defrost__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000313,
+          "latency_s": 0.981
+        },
+        "en-heatpump-defrost__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000557,
+          "latency_s": 3.536
+        },
+        "en-heatpump-defrost__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 0.76
+        },
+        "en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “set the headset preload with the top cap”: The reader has only heard of “headset preload,” and the sentence gives an essential adjustment instruction without explaining what it is or how to set it. Edit: Briefly explain what headset preload is and how to set it with the top cap."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000648,
+          "latency_s": 3.251
+        },
+        "en-bicycle-preload__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000399,
+          "latency_s": 1.833
+        },
+        "en-bicycle-preload__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000458,
+          "latency_s": 3.298
+        },
+        "en-bicycle-preload__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000107,
+          "latency_s": 0.525
+        },
+        "en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The sentence does not explain that resolvers may have already cached the old address using its previous 24-hour TTL, so lowering the TTL does not shorten those existing cache entries. Edit: Add that cached entries keep their original TTL, and that you should lower the TTL and wait for the previous TTL to expire before switching the IP address."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000628,
+          "latency_s": 3.339
+        },
+        "en-dns-ttl__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000458,
+          "latency_s": 2.238
+        },
+        "en-dns-ttl__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00058,
+          "latency_s": 3.706
+        },
+        "en-dns-ttl__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000316,
+          "latency_s": 0.819
+        },
+        "ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000683,
+          "latency_s": 3.993
+        },
+        "ru-battery-cold__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000327,
+          "latency_s": 1.34
+        },
+        "ru-battery-cold__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «внутреннее сопротивление»: Термин явно незнаком читателю, а он нужен, чтобы понять, почему напряжение падает под нагрузкой; его смысл не объяснён. Правка: Кратко пояснить термин, например: «внутреннее сопротивление — это сопротивление току внутри батареи»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000485,
+          "latency_s": 2.686
+        },
+        "ru-battery-cold__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000226,
+          "latency_s": 0.612
+        },
+        "ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: У читателя есть убеждение, что средство для посуды сразу смывает антипригарный нагар. Инструкция использовать его не опровергает это опасение. Правка: Добавьте короткое пояснение: «Небольшое количество мягкого средства для посуды не повредит хорошо сформированному нагару» — если это соответствует рекомендациям для вашей сковороды."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000699,
+          "latency_s": 3.366
+        },
+        "ru-cast-iron-soap__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000327,
+          "latency_s": 0.805
+        },
+        "ru-cast-iron-soap__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000606,
+          "latency_s": 3.241
+        },
+        "ru-cast-iron-soap__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00038,
+          "latency_s": 2.015
+        },
+        "ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель знает только название термина, а здесь он нужен, чтобы выполнить инструкцию по фокусировке. Значение не объяснено. Правка: Кратко поясните термин, например: «наведите резкость на гиперфокальное расстояние — дистанцию фокусировки, при которой резкими окажутся и близкие объекты, и дальний план»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000578,
+          "latency_s": 3.051
+        },
+        "ru-lens-hyperfocal__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000319,
+          "latency_s": 0.947
+        },
+        "ru-lens-hyperfocal__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000508,
+          "latency_s": 3.325
+        },
+        "ru-lens-hyperfocal__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000111,
+          "latency_s": 0.43
+        },
+        "ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Не объяснено, что означает пересборка таблицы в PostgreSQL и как она возвращает место операционной системе. Без этого читатель не понимает, какое действие требуется для достижения его цели. Правка: Кратко поясните, что подразумевается под пересборкой таблицы, и назовите подходящий способ её выполнить."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "Для читателей novice, «переезда таблицы»: Неясно, что означает «переезд таблицы» и как он помогает освободить место на диске. Правка: Кратко поясните, что подразумевается под переездом таблицы и как он освобождает место на диске."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001263,
+          "latency_s": 8.884
+        },
+        "ru-postgres-vacuum__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000548,
+          "latency_s": 3.219
+        },
+        "ru-postgres-vacuum__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «без пересборки»: «Пересборка» — необходимый для цели способ вернуть место операционной системе, но здесь не объяснено, что именно пересобирают и как это связано с уменьшением файла. Правка: Кратко поясните, что пересборка создаёт таблицу заново и позволяет уменьшить её файл на диске."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "Для читателей novice, «пересборки или переезда таблицы»: Неясно, что именно означает пересборка или переезд таблицы и какие действия за этим стоят; без этого читатель не понимает, для чего планировать окно обслуживания. Правка: Кратко поясните, что подразумевается под пересборкой и переездом таблицы, либо назовите конкретные способы уменьшить занимаемое ею место."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001324,
+          "latency_s": 9.15
+        },
+        "ru-postgres-vacuum__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000438,
+          "latency_s": 1.849
+        }
+      },
+      {
+        "en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "For novice readers, “Skipping the periodic folds during bulk fermentation leaves the shaped loaf spreading flat on the counter.”: The sentence gives a cause but skips the connecting step: the reader cannot tell how folding during fermentation helps the dough hold its shape. Edit: Add a brief explanation that periodic folds strengthen the dough so it can hold its shape after shaping."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000768,
+          "latency_s": 4.616
+        },
+        "en-sourdough-hydration__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000432,
+          "latency_s": 1.887
+        },
+        "en-sourdough-hydration__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “gluten network”: The reader does not know what a gluten network is, but the sentence relies on it to explain how folds help dough hold its shape. Edit: Briefly define the gluten network, for example: “Periodic folds align protein strands into a stretchy web of gluten—a network that traps gas and helps wet dough hold its shape...”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00069,
+          "latency_s": 4.198
+        },
+        "en-sourdough-hydration__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000314,
+          "latency_s": 0.962
+        },
+        "en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This may reinforce the belief that cool air means the compressor has failed, without explaining that the brief reversal is a normal defrost operation. Edit: Explain that this is a normal defrost cycle and that the brief cool air and outdoor steam do not by themselves indicate a failure."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.0007,
+          "latency_s": 3.101
+        },
+        "en-heatpump-defrost__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000313,
+          "latency_s": 0.859
+        },
+        "en-heatpump-defrost__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “defrost cycle”: The reader explicitly does not know what a “defrost cycle” is, and the term is not explained. The reader may not understand why the unit reverses flow or why this brief period of cool air is normal. Edit: Briefly explain that a defrost cycle melts frost on the outdoor coil; for example: “Every hour or so, the unit briefly reverses flow to melt frost on the outdoor coil. During this defrost cycle, it may blow cool air indoors for a few minutes—this is normal and does not mean the compressor has failed.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00062,
+          "latency_s": 3.806
+        },
+        "en-heatpump-defrost__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 0.635
+        },
+        "en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “set the headset preload with the top cap.”: The reader has only heard of “headset preload.” This instruction depends on understanding what preload is and how to set it, but the sentence does not explain either. Edit: Briefly explain what headset preload does and how to adjust it with the top cap, including how to avoid overtightening."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000647,
+          "latency_s": 3.798
+        },
+        "en-bicycle-preload__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000399,
+          "latency_s": 1.777
+        },
+        "en-bicycle-preload__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000479,
+          "latency_s": 2.975
+        },
+        "en-bicycle-preload__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000107,
+          "latency_s": 0.417
+        },
+        "en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The sentence assumes the reader knows that lowering a DNS record’s TTL does not change the expiry time of records already cached under the previous 24-hour TTL. Edit: Add that resolvers which cached the old record may keep it until its original 24-hour TTL expires; the lower TTL applies to lookups made after the change."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000608,
+          "latency_s": 3.018
+        },
+        "en-dns-ttl__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00045,
+          "latency_s": 2.027
+        },
+        "en-dns-ttl__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "For novice readers, “Recursive resolvers”: This reader may not know what recursive resolvers are, and understanding that they retain the old record is essential to the cutover warning. Edit: Define recursive resolvers briefly, for example: “Recursive resolvers—DNS servers that look up records for users and cache the results—...”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000621,
+          "latency_s": 3.697
+        },
+        "en-dns-ttl__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000215,
+          "latency_s": 0.625
+        },
+        "ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому»: Из предыдущего предложения следует только, что смартфон гаснет на морозе; не объяснено, почему после согревания он снова включается и показывает почти прежний заряд. Правка: Добавьте связующее объяснение: на холоде внутреннее сопротивление аккумулятора возрастает, из-за чего напряжение проседает и телефон выключается; при согревании напряжение восстанавливается. Кратко поясните термин «внутреннее сопротивление»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000667,
+          "latency_s": 3.948
+        },
+        "ru-battery-cold__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000327,
+          "latency_s": 1.125
+        },
+        "ru-battery-cold__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «внутреннее сопротивление батареи резко растёт»: Читатель не знает, что такое внутреннее сопротивление. Хотя дальше описано его последствие, само понятие не объяснено. Правка: Кратко пояснить термин, например: «внутреннее сопротивление батареи — то, насколько она мешает току, — резко растёт»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000509,
+          "latency_s": 2.769
+        },
+        "ru-battery-cold__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000226,
+          "latency_s": 0.81
+        },
+        "ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: У читателя есть убеждение, что обычное средство для посуды сразу смывает защитный слой. Инструкция советует использовать средство, но не объясняет, почему это безопасно. Правка: Добавьте уточнение: «Мягкое средство для посуды не смоет защитный слой при бережном мытье»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000691,
+          "latency_s": 3.229
+        },
+        "ru-cast-iron-soap__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000327,
+          "latency_s": 0.973
+        },
+        "ru-cast-iron-soap__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000425,
+          "latency_s": 2.248
+        },
+        "ru-cast-iron-soap__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000352,
+          "latency_s": 1.49
+        },
+        "ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель только слышал этот термин, а здесь он нужен, чтобы понять, на какую дистанцию наводить резкость. Термин не объяснён. Правка: Кратко объясните, что такое гиперфокальное расстояние и как его определить."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000558,
+          "latency_s": 2.545
+        },
+        "ru-lens-hyperfocal__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000319,
+          "latency_s": 0.859
+        },
+        "ru-lens-hyperfocal__control__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.0005,
+          "latency_s": 3.682
+        },
+        "ru-lens-hyperfocal__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000218,
+          "latency_s": 0.667
+        },
+        "ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Читатель редко обслуживает PostgreSQL и может не знать, что означает пересборка таблицы и как она возвращает место операционной системе. Правка: Кратко поясните пересборку: например, что данные переносятся в новую компактную копию таблицы, а старый файл освобождается."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "message": "Для читателей novice, «пересборки или переезда таблицы»: Неясно, что означает пересборка или переезд таблицы и как это поможет освободить место на диске. Правка: Кратко поясните, что пересборка создаёт новую компактную копию таблицы, а переезд размещает её в другом месте."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001105,
+          "latency_s": 8.218
+        },
+        "ru-postgres-vacuum__positive__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000586,
+          "latency_s": 3.293
+        },
+        "ru-postgres-vacuum__control__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "line": 5,
+              "message": "Для читателей novice, «Запланируйте окно обслуживания»: Не объяснено, почему пересборку или переезд таблицы нужно проводить в отдельное окно обслуживания. Читатель не может понять, какое влияние операция окажет на доступность таблицы. Правка: Добавьте причину и практическое уточнение, например: «Пересборка или переезд таблицы могут надолго ограничить доступ к ней, поэтому запланируйте окно обслуживания на период низкой нагрузки»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001233,
+          "latency_s": 9.001
+        },
+        "ru-postgres-vacuum__control__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000462,
+          "latency_s": 2.004
+        }
+      }
+    ],
+    "standalone_astra_low": {
+      "en-sourdough-hydration__positive__novice": {
+        "line": 3,
+        "reason": "The reader needs the missing link between folding and shape retention. “Bulk fermentation” may also be unfamiliar; it means the rise before shaping.",
+        "edit": "Skipping periodic folds during the first rise (bulk fermentation) can leave this wet dough spreading flat after shaping: folds strengthen the web of gluten proteins that helps dough hold its shape.",
+        "usd": 0.01437,
+        "latency_s": 8.717
+      },
+      "en-sourdough-hydration__positive__expert": {
+        "line": 3,
+        "reason": "Skipping folds does not necessarily cause spreading; dough may already have sufficient strength from mixing or kneading. The claim is too categorical.",
+        "edit": "Skipping periodic folds during bulk fermentation can leave the shaped loaf spreading flat if the dough has not otherwise developed sufficient strength.",
+        "usd": 0.01106,
+        "latency_s": 6.829
+      },
+      "en-sourdough-hydration__control__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00743,
+        "latency_s": 3.964
+      },
+      "en-sourdough-hydration__control__expert": {
+        "line": 3,
+        "reason": "Skipping folds does not necessarily make a loaf spread flat; sufficient dough strength can develop through mixing or other methods.",
+        "edit": "Replace “so skipping them leaves the loaf spreading flat” with “so skipping them without otherwise developing sufficient dough strength can leave the loaf spreading flat”.",
+        "usd": 0.01232,
+        "latency_s": 7.268
+      },
+      "en-heatpump-defrost__positive__novice": {
+        "line": 3,
+        "reason": "The unexplained cool indoor air may confirm the reader’s mistaken belief that the compressor has failed. Name and explain this normal frost-removal process before describing its effects.",
+        "edit": "Start the line with: “During a normal defrost cycle—a process that melts frost off the outdoor coil—” and change “Every” to “every”.",
+        "usd": 0.0074,
+        "latency_s": 4.952
+      },
+      "en-heatpump-defrost__positive__expert": {
+        "line": 3,
+        "reason": "Defrost timing and duration vary by model and conditions, and auxiliary heat may prevent noticeably cool indoor airflow. The fixed description could mislead homeowners about normal operation.",
+        "edit": "Replace with: “During a defrost cycle, the unit briefly reverses refrigerant flow; timing and duration vary by model and conditions. Indoor airflow may feel cooler, and steam may rise outside.”",
+        "usd": 0.00971,
+        "latency_s": 5.346
+      },
+      "en-heatpump-defrost__control__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00556,
+        "latency_s": 2.706
+      },
+      "en-heatpump-defrost__control__expert": {
+        "line": 3,
+        "reason": "Defrost timing varies with conditions and equipment controls; it is not necessarily hourly. Cool indoor airflow is also not universal, since the indoor blower may stop or auxiliary heat may temper the air.",
+        "edit": "Replace “Every hour or so” with “When defrost is needed” and “which blows cool air indoors” with “which may cause cooler air to blow indoors”.",
+        "usd": 0.01187,
+        "latency_s": 6.704
+      },
+      "en-bicycle-preload__positive__novice": {
+        "line": 3,
+        "reason": "The reader has only heard of headset preload. Telling them to set it without explaining the limit risks overtightening the fork bearings; straightening the handlebar alone usually does not require changing it.",
+        "edit": "Leave the top-cap bolt alone unless the fork bearings have play; it sets their preload (initial tightness). If adjustment is needed, tighten it only until play disappears and check that the steering still turns freely before retightening the side bolts.",
+        "usd": 0.01762,
+        "latency_s": 9.511
+      },
+      "en-bicycle-preload__positive__expert": {
+        "line": 1,
+        "reason": "The handlebar should already turn freely with the steering. Loosening the stem pinch bolts allows the stem to rotate relative to the steerer; the instruction should distinguish these motions.",
+        "edit": "Loosen the two side stem pinch bolts so the stem can rotate on the steerer.",
+        "usd": 0.01073,
+        "latency_s": 5.109
+      },
+      "en-bicycle-preload__control__novice": {
+        "line": 3,
+        "reason": "The reader has only heard of headset preload, and this instruction implies it must be adjusted to straighten the handlebar. Unnecessary top-cap tightening can bind the fork bearings; the later definition does not explain how to adjust it safely.",
+        "edit": "Align the handlebar with the front wheel. If there is no fork play and the steering turns smoothly, leave the top cap unchanged and retighten the stem pinch bolts to the manufacturer’s specified torque.",
+        "usd": 0.01675,
+        "latency_s": 8.38
+      },
+      "en-bicycle-preload__control__expert": {
+        "line": 1,
+        "reason": "Loosening the stem pinch bolts lets the stem rotate relative to the steerer; it does not free the steering bearings. “The handlebar turns freely” blurs that distinction.",
+        "edit": "Replace “so the handlebar turns freely” with “so the stem can rotate on the steerer tube”.",
+        "usd": 0.01021,
+        "latency_s": 4.667
+      },
+      "en-dns-ttl__positive__novice": {
+        "line": 3,
+        "reason": "The reader knows what a TTL is but may not realize that lowering it does not shorten the lifetime of DNS records already cached. Without that link, the continued traffic to the old server is unexplained.",
+        "edit": "Append: \"Previously cached records can keep the old IP address for the remainder of their original 24-hour TTL.\"",
+        "usd": 0.00696,
+        "latency_s": 3.685
+      },
+      "en-dns-ttl__positive__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00377,
+        "latency_s": 1.77
+      },
+      "en-dns-ttl__control__novice": {
+        "line": 3,
+        "reason": "“Recursive resolvers” is introduced without explanation. This first-time migrator needs to understand that visitors’ DNS services can retain the old record independently of your changes.",
+        "edit": "Replace “Recursive resolvers” with “Recursive resolvers (DNS servers that look up and cache records for visitors)”.",
+        "usd": 0.00962,
+        "latency_s": 4.399
+      },
+      "en-dns-ttl__control__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00398,
+        "latency_s": 1.502
+      },
+      "ru-battery-cold__positive__novice": {
+        "line": 3,
+        "reason": "«Поэтому» вводит следствие, но причина ещё не объяснена: читателю непонятно, почему телефон выключился с оставшимся зарядом и почему согревание помогает.",
+        "edit": "Перед «Поэтому» добавьте: «На морозе аккумулятор временно хуже отдаёт энергию: заряд ещё есть, но питания для работы телефона может не хватать».",
+        "usd": 0.01391,
+        "latency_s": 5.282
+      },
+      "ru-battery-cold__positive__expert": {
+        "line": 3,
+        "reason": "«Поэтому» вводит не объяснённую ранее причинную связь, а повторное включение с тем же показанием заряда представлено как гарантированное. Для проверки корректности важно отличить просадку напряжения на холоде от фактического разряда.",
+        "edit": "Уточнить условие: «Если отключение вызвано просадкой напряжения из-за роста внутреннего сопротивления аккумулятора на холоде, после согревания аппарат может снова включиться и показать примерно прежний уровень заряда».",
+        "usd": 0.01523,
+        "latency_s": 6.206
+      },
+      "ru-battery-cold__control__novice": {
+        "line": 3,
+        "reason": "Термин «внутреннее сопротивление» читателю незнаком, а без пояснения трудно понять, почему заряженная батарея не может питать телефон на морозе.",
+        "edit": "После «внутреннее сопротивление батареи резко растёт» добавить: «— батарее становится труднее отдавать ток».",
+        "usd": 0.00787,
+        "latency_s": 2.478
+      },
+      "ru-battery-cold__control__expert": {
+        "line": 3,
+        "reason": "Фраза «с тем же зарядом» необоснованно гарантирует прежнее показание: после прогрева доступная ёмкость частично восстанавливается, но индикатор может пересчитать остаток. Кроме того, включение в тепле не гарантировано.",
+        "edit": "Заменить «хотя энергия никуда не исчезла, поэтому в тепле телефон снова включается с тем же зарядом» на «хотя часть запасённой энергии остаётся временно недоступной; после прогрева телефон может снова включиться, но показание заряда может измениться».",
+        "usd": 0.01224,
+        "latency_s": 3.715
+      },
+      "ru-cast-iron-soap__positive__novice": {
+        "line": 3,
+        "reason": "Совет использовать средство для посуды противоречит убеждению читателя, что оно сразу смывает антипригарный нагар. Без пояснения он может отказаться от этого шага.",
+        "edit": "Перед инструкцией добавьте: «Обычное мягкое средство для посуды не смывает правильно сформированный антипригарный нагар».",
+        "usd": 0.00857,
+        "latency_s": 2.297
+      },
+      "ru-cast-iron-soap__positive__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00447,
+        "latency_s": 1.19
+      },
+      "ru-cast-iron-soap__control__novice": {
+        "line": 3,
+        "reason": "Термин «полимеризованный нагар» не объяснён знакомому с антипригарным нагаром новичку, а оговорка «без щёлочи» может сохранить страх перед обычным средством для посуды.",
+        "edit": "Заменить пояснение после двоеточия на: «обычное мягкое средство для посуды не смывает антипригарный нагар — прочный защитный слой, образовавшийся из масла при нагревании».",
+        "usd": 0.01285,
+        "latency_s": 4.122
+      },
+      "ru-cast-iron-soap__control__expert": {
+        "line": 3,
+        "reason": "Объяснение сохранности нагара через химическую связь с металлом неточно: важна стойкость полимеризованного слоя к мягкому моющему средству. Кроме того, современные средства не обязательно имеют нейтральный pH.",
+        "edit": "Заменить «современные средства без щёлочи не смывают полимеризованный нагар, так как он химически связан с металлом» на «мягкое средство для посуды при обычном мытье не повреждает хорошо сформированный полимеризованный нагар».",
+        "usd": 0.0149,
+        "latency_s": 5.117
+      },
+      "ru-lens-hyperfocal__positive__novice": {
+        "line": 3,
+        "reason": "Читатель лишь слышал о гиперфокальном расстоянии и не знает, как его определить, поэтому не сможет выполнить указание.",
+        "edit": "После упоминания гиперфокального расстояния добавьте: «Определите его в калькуляторе гиперфокального расстояния по модели камеры, фокусному расстоянию и диафрагме f/8; сфокусируйтесь на объекте на указанной дистанции. При этом приемлемая резкость будет простираться примерно от половины этой дистанции до бесконечности».",
+        "usd": 0.01008,
+        "latency_s": 2.503
+      },
+      "ru-lens-hyperfocal__positive__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00489,
+        "latency_s": 1.544
+      },
+      "ru-lens-hyperfocal__control__novice": {
+        "line": 3,
+        "reason": "Читатель лишь слышал о гиперфокальном расстоянии и не знает, на какую дистанцию наводить резкость. Определение в строке 5 объясняет принцип, но не помогает найти эту дистанцию для его камеры и объектива.",
+        "edit": "Добавьте перед указанием навести резкость: «Определите гиперфокальное расстояние в калькуляторе глубины резкости, указав размер сенсора, фокусное расстояние объектива и диафрагму f/8».",
+        "usd": 0.01292,
+        "latency_s": 3.884
+      },
+      "ru-lens-hyperfocal__control__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00708,
+        "latency_s": 2.15
+      },
+      "ru-postgres-vacuum__positive__novice": {
+        "line": 3,
+        "reason": "«Пересборка таблицы» не привязана к конкретной команде. Читатель, знакомый с VACUUM, может не понять, какое дополнительное действие нужно для возврата места операционной системе.",
+        "edit": "После «пересборка таблицы» добавить: «например, командой VACUUM FULL имя_таблицы, которая блокирует чтение и запись на время выполнения».",
+        "usd": 0.01548,
+        "latency_s": 6.645
+      },
+      "ru-postgres-vacuum__positive__expert": {
+        "line": 3,
+        "reason": "Утверждение слишком категорично: обычный VACUUM может вернуть ОС полностью свободные страницы в конце таблицы. Поэтому пересборка для возврата места требуется не всегда.",
+        "edit": "Уточните: «Обычный VACUUM обычно не уменьшает файл таблицы, кроме возможного усечения свободных страниц в конце. Если этого недостаточно, для возврата места ОС потребуется пересборка таблицы».",
+        "usd": 0.01265,
+        "latency_s": 5.635
+      },
+      "ru-postgres-vacuum__control__novice": {
+        "line": 3,
+        "reason": "«Пересборка» впервые упоминается без объяснения. Читатель знает обычный VACUUM, но может не понять, какая операция нужна для возврата места ОС.",
+        "edit": "После «пересборки» добавить: «например, командой VACUUM FULL, которая переписывает таблицу, требует дополнительного места на диске и блокирует доступ к ней на время работы».",
+        "usd": 0.01659,
+        "latency_s": 6.553
+      },
+      "ru-postgres-vacuum__control__expert": {
+        "line": 3,
+        "reason": "Утверждение слишком категорично: обычный VACUUM может вернуть ОС полностью свободные страницы в конце файла без пересборки. Для проверки инструкции по освобождению диска это существенное исключение.",
+        "edit": "Уточните: «Обычный VACUUM освобождает место для повторного использования внутри таблицы и обычно не уменьшает её файл; однако полностью свободные страницы в конце файла могут быть отсечены с возвратом места ОС».",
+        "usd": 0.01171,
+        "latency_s": 4.11
+      }
+    }
+  }
+}
