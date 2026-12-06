@@ -218,14 +218,6 @@ class Prerequisite(_Model):
     given: str | None = None
     proposition: str = ""
     stated_in_text: bool
-    candidate_outputs: list[ConceptRef] = Field(default_factory=list)
-
-    @model_serializer(mode="wrap")
-    def _serialize(self, handler):
-        data = handler(self)
-        if not self.candidate_outputs:
-            data.pop("candidate_outputs", None)
-        return data
 
     def prior_level(self, state: ReaderState) -> Mastery:
         return state.level(self.concept)
@@ -246,9 +238,6 @@ class TaskMapping(Prerequisite):
     candidate_claim: str = Field(default="", exclude=True)
 
     def prior_level(self, state: ReaderState) -> Mastery:
-        if len(self.candidate_outputs) >= 2:
-            # Knowing every candidate convention still cannot select an unspecified output.
-            return Mastery.UNKNOWN
         item = state.concepts.get(self.concept)
         if item and item.operational_at:
             # Example exposure alone does not establish this particular mapping.
@@ -260,17 +249,6 @@ class Question(_Model):
     bibliography_span: Span | None = None
     id: str = Field(min_length=1)
     text: str
-    deferred_quote: str | None = None
-    equivalent_to: str | None = None
-
-    @model_serializer(mode="wrap")
-    def _serialize(self, handler):
-        data = handler(self)
-        if self.deferred_quote is None:
-            data.pop("deferred_quote", None)
-        if self.equivalent_to is None:
-            data.pop("equivalent_to", None)
-        return data
 
 
 class MisconceptionHit(_Model):
@@ -318,7 +296,6 @@ class Extraction(_Model):
 
     repairs: list[PremiseRepair] | None = None
     answers: list[QuestionAnswer] | None = None
-    disposable_aside: bool = False
 
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
@@ -327,8 +304,6 @@ class Extraction(_Model):
             data.pop("repairs", None)  # Preserve the original replay format for legacy rows.
         if self.answers is None:
             data.pop("answers", None)
-        if not self.disposable_aside:
-            data.pop("disposable_aside", None)
         return data
 
     def concept_ids(self) -> list[str]:

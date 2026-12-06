@@ -77,6 +77,27 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures" / "luna_editorial"
             ),
             False,
         ),
+        (
+            "en_paraphrased_heading_closed",
+            "en",
+            {
+                "id": "target",
+                "stereotype": "mechanical technician",
+                "goal": "Diagnose sticking float valve",
+                "audience": "primary",
+                "load_ceiling": 4,
+                "informativeness_floor": 0,
+            },
+            (
+                "## Why does the float stick under load?\n\n"
+                "What makes the float jam under load?\n\n"
+                "Check the housing clearance first.\n\n"
+                "Inspect the pivot pin for burrs.\n\n"
+                "The frame bends under load and pinches the float arm.\n\n"
+                "Replace the bent bracket before reassembly.\n"
+            ),
+            False,
+        ),
     ],
 )
 def test_luna_decider_resolves_raw_prose_editorial_cases_offline(

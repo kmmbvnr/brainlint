@@ -292,8 +292,8 @@ def test_neighbor_claim_is_neither_the_requested_rule_nor_its_repair(which, expe
     assert actual == (expected if grounded else [])
 
 
-@pytest.mark.parametrize("ambiguous", [False, True])
-def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous):
+def test_knowing_both_conventions_abstains_in_legacy_untyped_code():
+    """Legacy decider: code has no ambiguous-output field in extract-v5 and abstains."""
     from tests.test_rule_decider import evaluate
 
     task = "The arrival cue and departure cue are blank; enter the cue for this studio."
@@ -310,106 +310,30 @@ def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous)
         ],
     }
 
-    def check(text, *, candidate_outputs=()):
-        used = [
-            {"concept": "arrival", "surface": "arrival cue", "named": True},
-            {"concept": "departure", "surface": "departure cue", "named": True},
-        ]
-        prereq = {
-            "concept": "arrival",
-            "target": text,
-            "given": text,
-            "proposition": "Use the manager's initials.",
-            "stated_in_text": False,
-        }
-        if candidate_outputs:
-            prereq["candidate_outputs"] = list(candidate_outputs)
+    def check(text):
         return evaluate(
-            [(text, {"role": "instruction", "used": used, "prerequisites": [prereq]})],
+            [
+                (
+                    text,
+                    {
+                        "role": "instruction",
+                        "prerequisites": [
+                            {
+                                "concept": "arrival",
+                                "target": text,
+                                "given": text,
+                                "proposition": "Use the manager's initials.",
+                                "stated_in_text": False,
+                            }
+                        ],
+                    },
+                )
+            ],
             overrides=config,
         )
 
-    if not ambiguous:
-        assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
-        return
-    # Untyped legacy record without candidate_outputs abstains cleanly.
     assert check(task).diagnostics == []
-    # Grounded ambiguous output candidates emit LOD002 even when both conventions are known.
-    (warning,) = check(task, candidate_outputs=("arrival", "departure")).diagnostics
-    assert warning.rule_id == "LOD002"
-    assert "studio arrival cue" in warning.message and "studio departure cue" in warning.message
-    assert warning.message.endswith("?")
     assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
-
-
-@pytest.mark.parametrize(
-    ("lang", "task", "concepts", "used", "expected_parts"),
-    [
-        (
-            "en",
-            "Both primary key and backup key fields are empty; fill in the key for this node.",
-            {"primary": "primary signing key", "backup": "backup signing key"},
-            [
-                {"concept": "primary", "surface": "primary key", "named": True},
-                {"concept": "backup", "surface": "backup key", "named": True},
-            ],
-            ("primary signing key", "backup signing key"),
-        ),
-        (
-            "ru",
-            "Поля кода склада и кода цеха пусты; укажите код для этой партии.",
-            {"warehouse": "код склада", "shop": "код цеха"},
-            [
-                {"concept": "warehouse", "surface": "кода склада", "named": True},
-                {"concept": "shop", "surface": "кода цеха", "named": True},
-            ],
-            ("код склада", "код цеха"),
-        ),
-    ],
-)
-def test_independent_ambiguous_output_selection_en_and_ru(
-    lang, task, concepts, used, expected_parts
-):
-    from tests.test_rule_decider import evaluate
-
-    cids = list(concepts)
-    config = {
-        "lang": lang,
-        "concepts": concepts,
-        "personas": [
-            {
-                "id": "target",
-                "stereotype": "operator",
-                "overlay": {cid: 2 for cid in cids},
-                "load_ceiling": 3,
-                "informativeness_floor": 0,
-            }
-        ],
-    }
-    res = evaluate(
-        [
-            (
-                task,
-                {
-                    "role": "instruction",
-                    "used": used,
-                    "prerequisites": [
-                        {
-                            "concept": cids[0],
-                            "target": task,
-                            "proposition": "",
-                            "stated_in_text": False,
-                            "candidate_outputs": cids,
-                        }
-                    ],
-                },
-            )
-        ],
-        overrides=config,
-    )
-    (warning,) = [d for d in res.diagnostics if d.rule_id == "LOD002"]
-    assert all(part in warning.message for part in expected_parts)
-    assert warning.message.endswith("?")
 
 
 @pytest.mark.parametrize("prefix", ["", "Under normal conditions, "])
