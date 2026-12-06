@@ -1,0 +1,194 @@
+{
+  "en-red-lookup__v1__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9],
+    "rationale": "Every line provides concrete tightening instructions, distinct rim-size torque lookup entries, or the authoritative service bulletin citation."
+  },
+  "en-red-lookup__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9],
+    "rationale": "Even for a technician verifying values, all concrete lookup specs, the tightening procedure, and the service bulletin source must be preserved."
+  },
+  "en-red-lookup__v2__target": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic throat-clearing praise for vehicle care that adds zero facts, steps, or values and is never referenced later."
+  },
+  "en-red-lookup__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure empty filler with no technical value for an automotive technician, while lines 5 and 7 hold the concrete torque procedure."
+  },
+  "en-red-provenance__v1__target": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [7],
+    "rationale": "Line 5 vacuously paraphrases the exact 60 cm and 10 kg limits already stated on line 3 without adding any new condition or rule."
+  },
+  "en-red-provenance__v1__expert": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [7],
+    "rationale": "Line 5 merely repeats the dimension and weight caps from line 3 and can be removed without losing any limit or tier rule."
+  },
+  "en-red-provenance__v2__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Lines 3, 5, and 7 each contribute non-redundant parcel limits, the oversized-tier drop-off consequence, and the tariff authority citation."
+  },
+  "en-red-provenance__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Even for a warehouse coordinator, the numeric limits, oversized rule, and tariff schedule authority with effective date are essential."
+  },
+  "en-red-recap__v1__novice": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 5 provides a helpful brief recap naming the outcomes of mixing and turning before transitioning the novice to frost insulation."
+  },
+  "en-red-recap__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 states the prerequisite states and frost-insulation purpose bridging the two action steps rather than empty throat-clearing or vacuous repetition."
+  },
+  "en-red-recap__v2__novice": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is sentimental throat-clearing about composting that adds no actionable instructions or facts for preparing the bin."
+  },
+  "en-red-recap__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty filler about composting traditions, whereas lines 5 and 7 carry the concrete moisture and insulation steps."
+  },
+  "en-red-later-ref__v1__target": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [7],
+    "rationale": "Line 5 vacuously repeats the exact three-second test-button instruction already given on line 3 without adding new diagnostic information."
+  },
+  "en-red-later-ref__v1__expert": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [7],
+    "rationale": "Line 5 duplicates the test-button procedure from line 3 and adds nothing needed by a maintenance supervisor."
+  },
+  "en-red-later-ref__v2__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Every sentence adds distinct maintenance or diagnostic rules, and line 11 explicitly depends back on the three-chirp pattern defined on line 5."
+  },
+  "en-red-later-ref__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "All procedural steps and chirp-pattern rules are concrete, and deleting line 5 would break the explicit backward reference on line 11."
+  },
+  "ru-red-narrow-condition__v1__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Lines 3, 5, and 7 give distinct detergent guidance by temperature, tablet residue risk, and a model-specific warranty restriction below 45 °C."
+  },
+  "ru-red-narrow-condition__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Even for a repair technician, the short-cycle detergent rules and the DW-600 manual warranty restriction are concrete non-redundant specifications."
+  },
+  "ru-red-narrow-condition__v2__target": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty introductory filler about cozy kitchens and shiny dishes that adds zero practical guidance for choosing detergent."
+  },
+  "ru-red-narrow-condition__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure throat-clearing filler with zero technical value, while lines 5 and 7 provide the concrete cycle-temperature recommendations."
+  },
+  "ru-red-bridge__v1__novice": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [7],
+    "rationale": "Line 5 vacuously repeats the gauge-pump inflation instruction already stated on line 3 without adding any new values or safety context."
+  },
+  "ru-red-bridge__v1__expert": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [7],
+    "rationale": "Line 5 merely paraphrases the inflation instruction from line 3 and can be deleted without losing any procedural step."
+  },
+  "ru-red-bridge__v2__novice": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 is a vital novice safety bridge explaining why finger-pressing misleads and causes rim pinch-flats, alongside concrete inflation steps."
+  },
+  "ru-red-bridge__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 gives a concrete anti-pattern rule and physical pinch-flat mechanism rather than empty filler or vacuous repetition."
+  },
+  "ru-red-later-ref__v1__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Each sentence provides a distinct winterizing step or spark-plug spec, and line 11 directly refers back to the 0.75 mm gap on line 5."
+  },
+  "ru-red-later-ref__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "All maintenance steps and numeric spark-plug specs are concrete, and line 11 requires line 5 to remain intact for its backward reference."
+  },
+  "ru-red-later-ref__v2__target": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic filler about garden tools bringing good mood and adds no winterizing action or specification."
+  },
+  "ru-red-later-ref__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty throat-clearing with zero technical information for a service mechanic, while lines 5 and 7 state the concrete steps."
+  },
+  "ru-red-lookup-recap__v1__target": {
+    "expect": "RED001",
+    "line": 7,
+    "harmful_if_deleted_lines": [3, 9],
+    "rationale": "Line 7 vacuously repeats the fabric-softener prohibition and clogged-membrane reason already stated on line 5."
+  },
+  "ru-red-lookup-recap__v1__expert": {
+    "expect": "RED001",
+    "line": 7,
+    "harmful_if_deleted_lines": [3, 9],
+    "rationale": "Line 7 duplicates the exact fabric-softener warning from line 5 without introducing any new care parameter or condition."
+  },
+  "ru-red-lookup-recap__v2__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9, 11],
+    "rationale": "Every line adds concrete preparation, material-specific wash lookup values, a full-rinse transition condition, or drying and care-tag provenance."
+  },
+  "ru-red-lookup-recap__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9, 11],
+    "rationale": "Even for a gear consultant, all lookup settings, the complete-rinse precondition before drying, and the Care-M3 label citation are useful and non-redundant."
+  }
+}

@@ -196,11 +196,22 @@ STAGE3_MISCONCEPTION_PREDICATES = {
     "not_resolved_immediately": STAGE3_PREDICATES["not_resolved_immediately"],
 }
 
-STAGE3_RELEVANCE_PREDICATES = {
-    "genuine_blocker": (
-        "Given this specific reader's stereotype and stated goal, is current_sentence genuinely "
-        "empty filler (RED001) or clearly irrelevant/off-goal material (RED002) that distracts "
-        "from their task — rather than useful context, setup, or a brief helpful aside?"
+STAGE3_RED001_PREDICATES = {
+    "adds_no_information": (
+        "Does current_sentence state no fact, value, identifier, source, condition, step, or "
+        "example that this reader cannot already get from earlier_context or the current section?"
+    ),
+    "deletion_loses_nothing": (
+        "If current_sentence were removed, would this reader lose nothing they need, including "
+        "what later sentences in section_after_sentence refer back to?"
+    ),
+}
+
+STAGE3_RED002_PREDICATES = {
+    "off_goal": (
+        "Given this specific reader's stereotype and stated goal, is current_sentence clearly "
+        "irrelevant or off-goal material that distracts from their task — rather than useful "
+        "context, setup, or a brief helpful aside?"
     ),
 }
 
@@ -799,14 +810,30 @@ class LunaDecider:
                     }
                     if s3_table_row:
                         s3_input["table_row"] = s3_table_row
-                    is_relevance = signal.rule_id in ("RED001", "RED002")
+                    is_red1 = signal.rule_id == "RED001"
+                    is_red2 = signal.rule_id == "RED002"
                     is_misconception = signal.rule_id == "MIS001"
                     check_sound = signal.rule_id == "LOD002"
                     check_term_edit = signal.rule_id == "LOD003"
-                    if is_relevance:
+                    if is_red1:
+                        sec_after_sents = [
+                            s for s in sentences[idx + 1 :] if s.section == sent.section
+                        ]
+                        sec_after_code: list[str] = []
+                        for s_after in (sent, *sec_after_sents):
+                            sec_after_code.extend(code_after_by_sid.get(s_after.id, []))
+                        s3_input["section_after_sentence"] = [
+                            f"{s.id}: {s.text}" for s in sec_after_sents
+                        ]
+                        s3_input["code_after_sentence"] = sec_after_code
                         s3_questions = [
                             {"type": "predicate", "name": name, "instructions": instr}
-                            for name, instr in STAGE3_RELEVANCE_PREDICATES.items()
+                            for name, instr in STAGE3_RED001_PREDICATES.items()
+                        ]
+                    elif is_red2:
+                        s3_questions = [
+                            {"type": "predicate", "name": name, "instructions": instr}
+                            for name, instr in STAGE3_RED002_PREDICATES.items()
                         ]
                     elif is_misconception:
                         s3_questions = [
@@ -861,14 +888,21 @@ class LunaDecider:
                     touched.append((sent.id, reader))
                 surviving = surviving_by_reader.setdefault(key, [])
 
-                is_relevance = signal.rule_id in ("RED001", "RED002")
+                is_red1 = signal.rule_id == "RED001"
+                is_red2 = signal.rule_id == "RED002"
+                is_relevance = is_red1 or is_red2
                 is_misconception = signal.rule_id == "MIS001"
-                p_block = probs.get("genuine_blocker")
-                if is_relevance:
+                if is_red1:
+                    p_block = probs.get("adds_no_information")
+                    p_cov = probs.get("deletion_loses_nothing")
+                elif is_red2:
+                    p_block = probs.get("off_goal")
                     p_cov = 1.0
                 elif is_misconception:
+                    p_block = probs.get("genuine_blocker")
                     p_cov = probs.get("not_already_addressed")
                 else:
+                    p_block = probs.get("genuine_blocker")
                     p_cov = probs.get("not_already_covered")
                 p_res = (
                     1.0

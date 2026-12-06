@@ -890,7 +890,7 @@ def test_red002_uses_relevance_stage3_gate(monkeypatch, tmp_path):
         inp = json.loads(body["input"])
         if "candidate_finding" in inp:
             s3_question_names.append([q["name"] for q in body["questions"]])
-            return _preds({"genuine_blocker": 0.90}, body)
+            return _preds({"off_goal": 0.90}, body)
         is_carpet = "carpet" in inp["current_sentence"]
         return _preds({"RED002": 0.95 if is_carpet else 0.05, "stumble": 0.05}, body)
 
@@ -909,8 +909,8 @@ def test_red002_uses_relevance_stage3_gate(monkeypatch, tmp_path):
     result = lint(make_source("runbook.md", text, "md"), cfg, extractor)
     assert len(result.diagnostics) == 1
     assert result.diagnostics[0].rule_id == "RED002"
-    # Relevance gate asks only genuine_blocker (not comprehension-oriented not_already_covered)
-    assert s3_question_names == [["genuine_blocker"]]
+    # RED002 gate asks only off_goal (#398 split from RED001)
+    assert s3_question_names == [["off_goal"]]
 
 
 def test_luna_decider_is_invariant_to_layer1_extraction_state(monkeypatch, tmp_path):
@@ -1336,3 +1336,122 @@ def test_markdown_table_cell_passes_horizontal_table_row_to_all_three_stages(mon
     assert expected_row in s1_rows
     assert expected_row in s2_rows
     assert expected_row in s3_rows
+
+
+def test_red001_stage3_uses_dedicated_predicates_with_section_after_sentence(monkeypatch, tmp_path):
+    """#398: RED001 uses adds_no_information + deletion_loses_nothing seeing rest of section."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+
+    text = (
+        "# Setup\n\n"
+        "Reference: Kitchen Sanitation Rule 4-S.\n\n"
+        "Use the green board for herbs.\n\n"
+        "Use the blue board for fish.\n\n"
+        "Inspectors verify compliance against Rule 4-S above.\n\n"
+        "# Next Section\n\n"
+        "Store knives on the magnetic rail.\n"
+    )
+    personas = [
+        {
+            "id": "target",
+            "audience": "primary",
+            "stereotype": "Line cook",
+            "goal": "Pick board color quickly",
+        }
+    ]
+    cfg = _base_config(personas, lang="en")
+    seen_s3: list[tuple[list[str], dict]] = []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            qnames = [q["name"] for q in body["questions"]]
+            seen_s3.append((qnames, inp))
+            # Even if adds_no_information were borderline, deletion_loses_nothing blocks deletion
+            return _preds({"adds_no_information": 0.15, "deletion_loses_nothing": 0.10}, body)
+        if "Rule 4-S" in inp["current_sentence"] and "Reference:" in inp["current_sentence"]:
+            return _preds({"RED001": 0.90, "stumble": 0.20}, body)
+        return _preds({}, body)
+
+    def stage2_fn(req):
+        return {
+            "rule": "RED001",
+            "quote": "Reference: Kitchen Sanitation Rule 4-S.",
+            "reason": "Does not help pick board color.",
+            "edit": "Delete this sentence.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    res = lint(
+        make_source("kitchen.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    assert res.diagnostics == []
+    assert len(seen_s3) == 1
+    qnames, s3_inp = seen_s3[0]
+    assert qnames == ["adds_no_information", "deletion_loses_nothing"]
+    assert "off_goal" not in qnames
+    assert "genuine_blocker" not in qnames
+    # Must see ALL remaining sentences in the same section, NOT the next section
+    sec_after = s3_inp["section_after_sentence"]
+    assert any("Rule 4-S above" in line for line in sec_after)
+    assert not any("magnetic rail" in line for line in sec_after)
+
+
+def test_red002_stage3_uses_dedicated_off_goal_predicate(monkeypatch, tmp_path):
+    """#398: RED002 uses its own off_goal predicate, decoupled from RED001."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+
+    text = "History of the guild dates back to 1642.\n\nTurn the valve clockwise.\n"
+    personas = [
+        {
+            "id": "target",
+            "audience": "primary",
+            "stereotype": "Operator",
+            "goal": "Shut off the valve",
+        }
+    ]
+    cfg = _base_config(personas, lang="en", rules={"RED002": {"enabled": True}})
+    seen_qnames: list[list[str]] = []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            seen_qnames.append([q["name"] for q in body["questions"]])
+            return _preds({"off_goal": 0.90}, body)
+        if "1642" in inp["current_sentence"]:
+            return _preds({"RED002": 0.92}, body)
+        return _preds({}, body)
+
+    def stage2_fn(req):
+        return {
+            "rule": "RED002",
+            "quote": "History of the guild dates back to 1642.",
+            "reason": "Off goal for valve shutoff.",
+            "edit": "Move history to an appendix.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    res = lint(
+        make_source("valve.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    assert len(res.diagnostics) == 1
+    assert res.diagnostics[0].rule_id == "RED002"
+    assert seen_qnames == [["off_goal"]]

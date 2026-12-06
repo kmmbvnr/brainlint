@@ -1,0 +1,183 @@
+{
+  "study": "red001-stage3-split",
+  "issue": 398,
+  "description": "Pre-locked 8-topic EN/RU sealed panel testing RED001 Stage 3 split predicates (adds_no_information + deletion_loses_nothing with section_after_sentence) against RED001 positives and all 6 protected control classes.",
+  "topics": [
+    {
+      "id": "en-red-lookup",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Car owner changing winter tires in a home garage.",
+          "goal": "Quickly pick the right torque value for aluminum wheel nuts.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Certified automotive service technician.",
+          "goal": "Verify wheel-nut torque values for standard sedan rims.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Wheel-nut torque quick reference\n\nTighten nuts in a star pattern after lowering the tire to touch the floor.\n\n- Steel rim (15–16 inch): 105 Nm.\n- Cast aluminum rim (17–18 inch): 120 Nm.\n- Forged sport rim (19 inch): 135 Nm.\n\nSource: Service Bulletin SB-118, rev. 2025-04, section 4.2.",
+        "v2": "# Wheel-nut torque quick reference\n\nTaking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.\n\nTighten cast aluminum wheel nuts in a star pattern to 120 Nm after lowering the tire to touch the floor.\n\nRe-check the torque after driving 50 kilometers."
+      }
+    },
+    {
+      "id": "en-red-provenance",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Small online shop owner packing cardboard boxes.",
+          "goal": "Check whether a 55 cm box qualifies for the standard parcel tier.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Logistics warehouse coordinator handling daily courier shipments.",
+          "goal": "Confirm the standard domestic parcel dimension limits.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Standard domestic parcel limits\n\nA standard parcel may measure at most 60 cm on its longest side and weigh up to 10 kg.\n\nThe longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.\n\nBoxes larger than 60 cm automatically move to the oversized rate.",
+        "v2": "# Standard domestic parcel limits\n\nA standard parcel may measure at most 60 cm on its longest side and weigh up to 10 kg.\n\nBoxes exceeding either limit automatically move to the oversized rate at the drop-off counter.\n\nAuthority: Domestic Parcel Tariff Schedule § 14.2, effective 01 Jan 2026."
+      }
+    },
+    {
+      "id": "en-red-recap",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "First-time backyard gardener managing a wooden compost bin.",
+          "goal": "Prepare the compost bin for freezing winter nights.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Master gardener who maintains three compost bins year-round.",
+          "goal": "Check the winter preparation checklist for outdoor compost.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Winterizing a backyard compost bin\n\nMix dry autumn leaves with kitchen scraps until the pile feels like a wrung-out sponge, then turn the center once with a garden fork.\n\nWith the moisture balanced and the pile aerated, you are ready to insulate the bin against frost.\n\nPack a 15 cm layer of dry straw against the inner walls and lay a weighted tarp over the lid.",
+        "v2": "# Winterizing a backyard compost bin\n\nComposting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.\n\nMix dry autumn leaves with kitchen scraps until the pile feels like a wrung-out sponge.\n\nPack a 15 cm layer of dry straw against the inner walls and lay a weighted tarp over the lid."
+      }
+    },
+    {
+      "id": "en-red-later-ref",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Tenant checking an apartment smoke alarm during monthly inspection.",
+          "goal": "Tell whether the smoke alarm needs a new battery or full replacement.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Building maintenance supervisor inspecting apartment safety alarms.",
+          "goal": "Check the alarm diagnostic chirp rules.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Monthly smoke alarm check\n\nHold the round test button on the cover for three seconds until the siren sounds.\n\nPress and hold the test button on the front cover for three seconds to trigger the test siren.\n\nIf the siren fails to sound, install a fresh 9-volt alkaline battery and test again.",
+        "v2": "# Monthly smoke alarm check\n\nHold the round test button on the cover for three seconds until the siren sounds.\n\nA single short chirp every 60 seconds indicates a weak battery, whereas three rapid chirps every 60 seconds indicate an end-of-life sensor fault.\n\nVacuum dust gently from the side vents with a soft brush attachment.\n\nCheck the manufacture date printed on the mounting bracket.\n\nIf you hear the three-chirp pattern described above, replace the entire detector rather than only changing the battery."
+      }
+    },
+    {
+      "id": "ru-red-narrow-condition",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Хозяин квартиры, запускающий посудомойку после ужина.",
+          "goal": "Быстро выбрать, какое средство подходит для короткой программы 40 °C.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Мастер по ремонту бытовых посудомоечных машин.",
+          "goal": "Проверить рекомендации по моющим средствам для коротких программ.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Выбор средства для короткой мойки\n\nНа короткой программе 40 °C используйте жидкий гель или рассыпной порошок: они растворяются за первые три минуты цикла.\n\nТвёрдые прессованные таблетки лучше оставить для стандартной программы 60 °C, иначе часть средства останется в лотке.\n\nУсловие гарантии: при температуре ниже 45 °C производитель запрещает капсулы в плотной оболочке (руководство модели DW-600, разд. 7).",
+        "v2": "# Выбор средства для короткой мойки\n\nЧистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.\n\nНа короткой программе 40 °C используйте жидкий гель или рассыпной порошок: они растворяются за первые три минуты цикла.\n\nТвёрдые прессованные таблетки оставьте для стандартной программы 60 °C."
+      }
+    },
+    {
+      "id": "ru-red-bridge",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий велосипедист, впервые готовящий городской велосипед к весне.",
+          "goal": "Понять, как правильно накачать шины перед поездкой.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Опытный веломеханик, обслуживающий городские и шоссейные велосипеды.",
+          "goal": "Проверить базовый регламент проверки давления в шинах.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Проверка давления в велосипедной шине\n\nПодключите насос с манометром и доведите давление до значения, указанного на боковине покрышки.\n\nПрисоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.\n\nПосле накачки плотно закрутите защитный колпачок.",
+        "v2": "# Проверка давления в велосипедной шине\n\nНе проверяйте давление нажатием пальца: даже полуспущенная шина кажется на ощупь упругой, но на первом бордюре обод прокусит камеру.\n\nПодключите насос с манометром и доведите давление до диапазона, указанного на боковине покрышки.\n\nПосле накачки плотно закрутите защитный колпачок."
+      }
+    },
+    {
+      "id": "ru-red-later-ref",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Владелец дачного участка, убирающий бензиновую газонокосилку на зиму.",
+          "goal": "Правильно законсервировать газонокосилку до весны.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Механик сервисного центра садовой техники.",
+          "goal": "Проверить порядок сезонной консервации газонокосилки.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Подготовка газонокосилки к зиме\n\nВыработайте остатки бензина из бака до полной остановки двигателя.\n\nНормальный рабочий зазор свечи зажигания для этого двигателя составляет 0,75 мм, а электрод должен быть сухим и светло-серым.\n\nСлейте отработанное масло в чистую канистру и снимите нож для заточки.\n\nОчистите нижний кожух от налипшей травы деревянным скребком.\n\nВесной перед первым запуском проверьте, сохранился ли указанный выше зазор свечи, и залейте свежее топливо.",
+        "v2": "# Подготовка газонокосилки к зиме\n\nЗабота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.\n\nВыработайте остатки бензина из бака до полной остановки двигателя.\n\nСлейте отработанное масло и очистите нижний кожух от налипшей травы деревянным скребком."
+      }
+    },
+    {
+      "id": "ru-red-lookup-recap",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Владелец мембранной куртки, стирающий её дома в стиральной машине.",
+          "goal": "Быстро выбрать режим стирки и отжима для мембранной куртки.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Консультант магазина туристического снаряжения.",
+          "goal": "Сверить памятку по уходу за мембранной одеждой.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Стирка мембранной куртки\n\nЗастегните все молнии и выберите деликатный режим при 30 °C без отжима.\n\nНикогда не добавляйте кондиционер для белья: он забивает поры мембраны.\n\nИспользовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.\n\nСушите куртку на широких плечиках вдали от батареи.",
+        "v2": "# Стирка мембранной куртки\n\nПеред загрузкой застегните все молнии и ослабьте утяжки на капюшоне.\n\n- Трёхслойная мембрана: 30 °C, жидкое средство, без отжима.\n- Утеплённый софтшелл: 30 °C, отжим до 600 об/мин.\n- Флисовая поддёвка: 40 °C, отжим до 800 об/мин.\n\nКогда цикл завершён и мыльный раствор полностью выполоскан, переходите к сушке.\n\nСушите куртку на широких плечиках при комнатной температуре вдали от батареи (памятка производителя, ярлык Care-M3)."
+      }
+    }
+  ]
+}
