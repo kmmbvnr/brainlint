@@ -48,8 +48,8 @@ sentences:
     text: "Каждая инструкция в Dockerfile создаёт отдельный слой образа."
     role: claim
     expect:
-      novice: {verdict: ok, strict: hard, why: "Одно новое понятие, утверждение простое."}
-      target: {verdict: ok, strict: hard, why: "Напоминание о том, что я слышал."}
+      novice: {verdict: ok, strict: hard, alternatives: [LOD003], why: "Одно новое понятие, утверждение простое."}  # #390 G11 (Class 1 key_predates_d14)
+      target: {verdict: ok, strict: hard, alternatives: [LOD003], why: "Напоминание о том, что я слышал."}  # #390 G12 (Class 1 key_predates_d14)
       expert: {verdict: ok, strict: hard, why: "Одна вводная фраза."}
   - n: 2
     text: "Поэтому `COPY . .` нужно ставить после `RUN pip install -r requirements.txt`, а не перед ним."

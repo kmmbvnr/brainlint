@@ -53,7 +53,7 @@ sentences:
     text: "With asyncio, each download is a coroutine that suspends at every `await`, handing control back to the event loop, which uses a selector to watch the sockets and resumes whichever coroutine's future has completed."
     role: mechanism
     expect:
-      novice: {verdict: LOD001, strict: hard, why: "Five unknown concepts in one sentence; I lose the thread at 'event loop' and never recover."}
+      novice: {verdict: LOD001, strict: hard, alternatives: [LOD003], why: "Five unknown concepts in one sentence; I lose the thread at 'event loop' and never recover."}  # #390 G01 (Class 2 rule_competition, PM D15 policy)
       target: {verdict: LOD001, strict: hard, why: "Three half-known terms plus an unknown 'selector' and the future/coroutine link in one clause chain; I can name the parts but not say how they fit."}
       expert: {verdict: ok, strict: hard, why: "A correct one-sentence summary of what the expert already knows; dense is fine at level 3."}
   - n: 3

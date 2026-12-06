@@ -84,7 +84,7 @@ sentences:
     text: "Иначе одна долгая транзакция заблокирует таблицу на минуты."
     role: motivation
     expect:
-      novice: {verdict: ok, strict: hard, why: "Понятная причина простыми словами."}
+      novice: {verdict: ok, strict: hard, alternatives: [LOD003], why: "Понятная причина простыми словами."}  # #390 G19 (Class 1 key_predates_d14)
       target: {verdict: ok, strict: hard, why: "Понятно."}
       expert: {verdict: RED001, strict: soft, window: [2, 8], why: "См. предложение 2."}
   - n: 7
