@@ -5,7 +5,7 @@
     "backend": "openai",
     "decider": "luna",
     "lang": "en",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "model": "gpt-6-luna",
     "prompt_version": "extract-v5",
     "reasoning_effort": "none"
@@ -14,142 +14,36 @@
     {
       "text": "Check the test tile for crazing before dipping the next batch.",
       "extraction": {
-        "role": "instruction",
         "introduced": [],
-        "used": [
-          {
-            "concept": "crazing",
-            "surface": "crazing",
-            "named": true
-          },
-          {
-            "concept": "new:test_tile",
-            "surface": "test tile",
-            "named": true
-          },
-          {
-            "concept": "new:batch",
-            "surface": "next batch",
-            "named": true
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": [
-          "Check the test tile for crazing before dipping the next batch."
-        ],
-        "answers": []
-      },
-      "prompt_version": "extract-v5",
-      "raw": {
-        "role": "instruction",
-        "introduced": [],
-        "used": [
-          {
-            "concept": "crazing",
-            "surface": "crazing",
-            "named": true
-          },
-          {
-            "concept": "new:test_tile",
-            "surface": "test tile",
-            "named": true
-          },
-          {
-            "concept": "new:batch",
-            "surface": "next batch",
-            "named": true
-          }
-        ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [],
-        "claims": [
-          "Check the test tile for crazing before dipping the next batch."
-        ],
-        "experiment": null,
-        "answers": []
+        "claims": []
       }
     },
     {
       "text": "Crazing is a fine network of hairline cracks that forms when the glaze shrinks faster than the clay body.",
       "extraction": {
-        "role": "definition",
-        "introduced": [
-          {
-            "concept": "crazing",
-            "surface": "Crazing",
-            "named": true
-          }
-        ],
-        "used": [
-          {
-            "concept": "glaze",
-            "surface": "the glaze",
-            "named": true
-          },
-          {
-            "concept": "new:clay_body",
-            "surface": "the clay body",
-            "named": true
-          }
-        ],
+        "introduced": [],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
         "misconceptions": [],
-        "claims": [
-          "Crazing is a fine network of hairline cracks.",
-          "Crazing forms when the glaze shrinks faster than the clay body."
-        ],
-        "answers": []
-      },
-      "prompt_version": "extract-v5",
-      "raw": {
-        "role": "definition",
-        "introduced": [
-          {
-            "concept": "crazing",
-            "surface": "Crazing",
-            "named": true
-          }
-        ],
-        "used": [
-          {
-            "concept": "stoneware glaze",
-            "surface": "the glaze",
-            "named": true
-          },
-          {
-            "concept": "new:clay_body",
-            "surface": "the clay body",
-            "named": true
-          }
-        ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [],
-        "claims": [
-          "Crazing is a fine network of hairline cracks.",
-          "Crazing forms when the glaze shrinks faster than the clay body."
-        ],
-        "experiment": null,
-        "answers": []
+        "claims": []
       }
     }
   ],
   "goal_responses": {
-    "51b05d5aaf4f902c52996009401c60d9bc506f08e4c5571af734397644373ff4": {
+    "6b0c122ebee7044889f367cfc7c8fa1b82102896c6dad7a79954ced43cf244fb": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "REF001",
-          "probability": 0.93
+          "probability": 0.95
         },
         {
           "type": "predicate",
@@ -159,49 +53,7 @@
         {
           "type": "predicate",
           "name": "LOD002",
-          "probability": 0.01
-        },
-        {
-          "type": "predicate",
-          "name": "RED001",
-          "probability": 0.0
-        },
-        {
-          "type": "predicate",
-          "name": "stumble",
-          "probability": 0.76
-        }
-      ],
-      "usage": {
-        "input_tokens": 1003,
-        "input_tokens_details": {
-          "cached_tokens": 0,
-          "cache_write_tokens": 0
-        },
-        "output_tokens": 0,
-        "output_tokens_details": {
-          "reasoning_tokens": 0
-        },
-        "total_tokens": 1003
-      }
-    },
-    "4409ac01977d6417b51dca6f524ec324336cb6689ed9036b4aa32fde26c165a3": {
-      "model": "gpt-6-luna",
-      "answers": [
-        {
-          "type": "predicate",
-          "name": "REF001",
-          "probability": 0.16
-        },
-        {
-          "type": "predicate",
-          "name": "LOD003",
-          "probability": 0.81
-        },
-        {
-          "type": "predicate",
-          "name": "LOD002",
-          "probability": 0.04
+          "probability": 0.24
         },
         {
           "type": "predicate",
@@ -215,7 +67,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 1053,
+        "input_tokens": 1029,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -224,21 +76,63 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 1053
+        "total_tokens": 1029
       }
     },
-    "dd5ce5c9bc577f027583c2b48d277bd279f3e22d3425bc21e51895be0916f859": {
+    "5cda007b31e9e0864f21221c012fae951be674310fd2d13fc32101114f681f1e": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.43
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.99
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.29
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.82
+        }
+      ],
+      "usage": {
+        "input_tokens": 1079,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1079
+      }
+    },
+    "3f1cd99a164ed07182157d4b959c378942747ab7590d7c6188eab3759d234bfd": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.31
+          "probability": 0.08
         },
         {
           "type": "predicate",
           "name": "not_already_covered",
-          "probability": 0.44
+          "probability": 0.56
         },
         {
           "type": "predicate",
@@ -247,7 +141,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 822,
+        "input_tokens": 859,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -256,20 +150,20 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 822
+        "total_tokens": 859
       }
     }
   },
   "reader_decisions": {
-    "e3a1bb5be93b39d762e9650f34d10210436fafdb17b918e258140ce24e9147e4": {
+    "17cea36c86acaba90711a9f59a4f05fb7bd12d407c2f61ead2643d732f528558": {
       "rule": "LOD003",
       "quote": "crazing",
-      "reason": "The reader does not know what “crazing” means, and the sentence gives no explanation of what to look for on the test tile.",
-      "edit": "Briefly define crazing, for example: “Check the test tile for fine cracks in the glaze (crazing) before dipping the next batch.”",
+      "reason": "“Crazing” is unfamiliar and is not explained, so the reader cannot tell what to check for on the test tile.",
+      "edit": "Briefly define crazing, for example: “Check the test tile for crazing (a network of fine cracks in the glaze) before dipping the next batch.”",
       "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "e67110d100c3fc7618a15b029d1d633882ddc9ade40b618fa6469fd2ade53e68": {
+    "4d6e913da57056e2efef66b1076870846ce6873d66a1a1ff0ee865149100acdc": {
       "rule": "none",
       "quote": "",
       "reason": "",

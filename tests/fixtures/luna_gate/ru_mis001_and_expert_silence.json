@@ -5,7 +5,7 @@
     "backend": "openai",
     "decider": "luna",
     "lang": "ru",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "model": "gpt-6-luna",
     "prompt_version": "extract-v5",
     "reasoning_effort": "none"
@@ -14,144 +14,36 @@
     {
       "text": "Через несколько месяцев после прививки концентрация антител в анализе крови снижается.",
       "extraction": {
-        "role": "claim",
         "introduced": [],
-        "used": [
-          {
-            "concept": "antibodies",
-            "surface": "антител",
-            "named": true
-          }
-        ],
+        "used": [],
         "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "antibodies_forever",
-            "relation": "contradicts"
-          }
-        ],
-        "claims": [
-          "Через несколько месяцев после прививки концентрация антител в анализе крови снижается."
-        ],
-        "answers": []
-      },
-      "prompt_version": "extract-v5",
-      "raw": {
-        "role": "claim",
-        "introduced": [],
-        "used": [
-          {
-            "concept": "antibodies",
-            "surface": "антител",
-            "named": true
-          }
-        ],
-        "prerequisites": [],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "antibodies_forever",
-            "relation": "contradicts"
-          }
-        ],
-        "claims": [
-          "Через несколько месяцев после прививки концентрация антител в анализе крови снижается."
-        ],
-        "experiment": null,
-        "answers": []
+        "misconceptions": [],
+        "claims": []
       }
     },
     {
       "text": "При повторной встрече с вирусом организм всё равно быстро запускает защиту за счёт B-клеток памяти.",
       "extraction": {
-        "role": "mechanism",
         "introduced": [],
-        "used": [
-          {
-            "concept": "new:virus",
-            "surface": "вирусом",
-            "named": true
-          },
-          {
-            "concept": "memory_b_cells",
-            "surface": "B-клеток памяти",
-            "named": false
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "memory_b_cells",
-            "target": "",
-            "given": "",
-            "proposition": "B-клетки памяти обеспечивают быструю защиту при повторной встрече с вирусом.",
-            "stated_in_text": true
-          }
-        ],
+        "used": [],
+        "prerequisites": [],
         "questions_opened": [],
         "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "antibodies_forever",
-            "relation": "contradicts"
-          }
-        ],
-        "claims": [
-          "При повторной встрече с вирусом организм быстро запускает защиту за счёт B-клеток памяти."
-        ],
-        "answers": []
-      },
-      "prompt_version": "extract-v5",
-      "raw": {
-        "role": "mechanism",
-        "introduced": [],
-        "used": [
-          {
-            "concept": "new:virus",
-            "surface": "вирусом",
-            "named": true
-          },
-          {
-            "concept": "memory_b_cells",
-            "surface": "B-клеток памяти",
-            "named": true
-          }
-        ],
-        "prerequisites": [
-          {
-            "concept": "new:memory_b_cells",
-            "proposition": "B-клетки памяти обеспечивают быструю защиту при повторной встрече с вирусом.",
-            "stated_in_text": true,
-            "target": "",
-            "given": ""
-          }
-        ],
-        "questions_opened": [],
-        "questions_closed": [],
-        "misconceptions": [
-          {
-            "id": "antibodies_forever",
-            "relation": "contradicts"
-          }
-        ],
-        "claims": [
-          "При повторной встрече с вирусом организм быстро запускает защиту за счёт B-клеток памяти."
-        ],
-        "experiment": null,
-        "answers": []
+        "misconceptions": [],
+        "claims": []
       }
     }
   ],
   "goal_responses": {
-    "d09426e341e450d4776bf8382f4bf1444cbab9b01f68d7197ee4d12e3c59eab8": {
+    "760450d03eaed4ce6471553b354a5f78dd4f9d2734fabc2007aff2157911fcb4": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "MIS001",
-          "probability": 0.26
+          "probability": 0.58
         },
         {
           "type": "predicate",
@@ -161,7 +53,7 @@
         {
           "type": "predicate",
           "name": "LOD003",
-          "probability": 0.12
+          "probability": 0.01
         },
         {
           "type": "predicate",
@@ -176,11 +68,11 @@
         {
           "type": "predicate",
           "name": "stumble",
-          "probability": 0.07
+          "probability": 0.04
         }
       ],
       "usage": {
-        "input_tokens": 1220,
+        "input_tokens": 1254,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -189,10 +81,10 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 1220
+        "total_tokens": 1254
       }
     },
-    "b1cb9f2ebb859b668f0948c460adbe7be656617c1f9e3a95bb65f6bf780316c4": {
+    "2c8be9f56a63c2a73ccbbfdf4215312fa8f2d64d5108f9fafcce9058b0d5aa8e": {
       "model": "gpt-6-luna",
       "answers": [
         {
@@ -203,7 +95,7 @@
         {
           "type": "predicate",
           "name": "LOD003",
-          "probability": 0.41
+          "probability": 0.11
         },
         {
           "type": "predicate",
@@ -218,11 +110,11 @@
         {
           "type": "predicate",
           "name": "stumble",
-          "probability": 0.02
+          "probability": 0.0
         }
       ],
       "usage": {
-        "input_tokens": 1009,
+        "input_tokens": 1035,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -231,31 +123,73 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 1009
+        "total_tokens": 1035
       }
     },
-    "6c6352dd9ef2c06c8874aa967af407338446a87f4b41bc733d592e5b07320ded": {
+    "9e17e09a6e7a5613b1e05bd19d6a80f4ab08c71cef4cf880a584005b1e0c0fa2": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.25
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.01
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.15
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.02
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.04
+        }
+      ],
+      "usage": {
+        "input_tokens": 1063,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1063
+      }
+    },
+    "1f653b942356abec87ae99f69d925523357f786fd2fd39e35ee394215520a971": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "MIS001",
-          "probability": 0.73
+          "probability": 0.47
         },
         {
           "type": "predicate",
           "name": "REF001",
-          "probability": 0.98
+          "probability": 1.0
         },
         {
           "type": "predicate",
           "name": "LOD003",
-          "probability": 0.99
+          "probability": 0.95
         },
         {
           "type": "predicate",
           "name": "LOD002",
-          "probability": 0.9
+          "probability": 0.89
         },
         {
           "type": "predicate",
@@ -265,11 +199,11 @@
         {
           "type": "predicate",
           "name": "stumble",
-          "probability": 0.82
+          "probability": 0.83
         }
       ],
       "usage": {
-        "input_tokens": 1248,
+        "input_tokens": 1313,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -278,67 +212,30 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 1248
+        "total_tokens": 1313
       }
     },
-    "daa0912f26ab7f4432f0d4bb5b35e239c7bc8a011cb189c137aea3a85b8647c9": {
-      "model": "gpt-6-luna",
-      "answers": [
-        {
-          "type": "predicate",
-          "name": "REF001",
-          "probability": 0.17
-        },
-        {
-          "type": "predicate",
-          "name": "LOD003",
-          "probability": 0.03
-        },
-        {
-          "type": "predicate",
-          "name": "LOD002",
-          "probability": 0.06
-        },
-        {
-          "type": "predicate",
-          "name": "RED001",
-          "probability": 0.01
-        },
-        {
-          "type": "predicate",
-          "name": "stumble",
-          "probability": 0.06
-        }
-      ],
-      "usage": {
-        "input_tokens": 1037,
-        "input_tokens_details": {
-          "cached_tokens": 0,
-          "cache_write_tokens": 0
-        },
-        "output_tokens": 0,
-        "output_tokens_details": {
-          "reasoning_tokens": 0
-        },
-        "total_tokens": 1037
-      }
-    },
-    "4e2919a19cb20dbaa9189ea7b38e0aa47cb5ec75c215cba6a280a6e5985a939b": {
+    "321a0e04877a630195d805866dd5fba2043c10d5b6b1ecbc6a5776d088b32c14": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.94
+          "probability": 0.71
         },
         {
           "type": "predicate",
-          "name": "not_already_covered",
-          "probability": 0.52
+          "name": "not_already_addressed",
+          "probability": 0.99
+        },
+        {
+          "type": "predicate",
+          "name": "not_resolved_immediately",
+          "probability": 0.01
         }
       ],
       "usage": {
-        "input_tokens": 716,
+        "input_tokens": 946,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -347,19 +244,52 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 716
+        "total_tokens": 946
+      }
+    },
+    "d3bb5e00792d8ef042f43ec72793a39d065ccdff13fdcb2b5a92712ca16fbf94": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "genuine_blocker",
+          "probability": 0.81
+        },
+        {
+          "type": "predicate",
+          "name": "not_already_addressed",
+          "probability": 0.9
+        }
+      ],
+      "usage": {
+        "input_tokens": 762,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 762
       }
     }
   },
   "reader_decisions": {
-    "eeb674935ce32f1422ee6d7677a25bcacd6147923ca4c041884bb3c17ff0347b": {
+    "1c725e1a10f74611d914cee3c4466c43cc075bfadeaf69873c6a0ff7f5fc2207": {
       "rule": "MIS001",
-      "quote": "организм всё равно быстро запускает защиту за счёт B-клеток памяти",
-      "reason": "Это противоречит убеждению читателя, что при снижении антител иммунитет исчезает, но не объясняет, как клетки памяти поддерживают защиту.",
-      "edit": "Добавьте пояснение: «Даже если антител стало меньше, защита не исчезает: B-клетки памяти — это клетки иммунной системы, которые при повторной встрече с вирусом быстро помогают выработать новые антитела».",
-      "taught_terms": [
-        "B-клетки памяти"
-      ],
+      "quote": "концентрация антител в анализе крови снижается",
+      "reason": "Это может укрепить ошибочное представление, что при снижении антител исчезает и защита. Предложение сообщает только об изменении их уровня, но не уточняет, сохраняется ли иммунная защита.",
+      "edit": "Добавьте уточнение: «Через несколько месяцев после прививки концентрация антител в анализе крови снижается, но это не обязательно означает, что защита исчезла».",
+      "taught_terms": [],
+      "addressed_misconceptions": []
+    },
+    "14b77cafae8906d731c60d397e08aa9eec7cc375ef3256e57fb1ec5132609b72": {
+      "rule": "MIS001",
+      "quote": "При повторной встрече с вирусом организм всё равно быстро запускает защиту",
+      "reason": "Фраза противоречит убеждению читателя, что при снижении антител защита исчезает, но прямо этого не поясняет. Кроме того, «B-клетки памяти» читателю неизвестны.",
+      "edit": "Уточните, что снижение антител не означает исчезновения защиты: B-клетки памяти — это клетки, которые при повторной встрече с вирусом быстро запускают выработку антител.",
+      "taught_terms": [],
       "addressed_misconceptions": [
         "antibodies_forever"
       ]
