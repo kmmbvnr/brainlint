@@ -7,7 +7,6 @@
     "lang": "en",
     "date": "2026-12-06",
     "model": "gpt-6-luna",
-    "prompt_version": "extract-v5",
     "reasoning_effort": "none"
   },
   "extractions": [
@@ -205,7 +204,7 @@
         "total_tokens": 1046
       }
     },
-    "ae16d8c6fcfb0a502ce2a198181bf03d44c1b7faabd1608464396bb863cb1bef": {
+    "34f092365698727834d5877281e51af21e9c66e10d2627fb1a2169fd9934117c": {
       "model": "gpt-6-luna",
       "answers": [
         {
@@ -225,7 +224,7 @@
         }
       ],
       "usage": {
-        "input_tokens": 890,
+        "input_tokens": 896,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -234,12 +233,12 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 890
+        "total_tokens": 896
       }
     }
   },
   "reader_decisions": {
-    "52a64b0ada7dd9044d9c94c8453da27fe7af1447c7105206e9fc0d46110d40f6": {
+    "859c4d74592ce53dd2a79019d04a2506f52ebe79be09e294f534e9d359a1ee30": {
       "rule": "none",
       "quote": "",
       "reason": "",
@@ -247,11 +246,11 @@
       "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "1c0906503a577eaba1e5b09eb77933f29f6051072fc8817936fdb84e608a3c9c": {
+    "5ac6b0534b7d31a6d3a7e3dab695c9936d1d2ca23075d0b2160d40b13a14c373": {
       "rule": "LOD003",
       "quote": "crazing",
-      "reason": "The reader does not know what “crazing” means, so they cannot recognize the condition that triggers the instruction.",
-      "edit": "Explain that crazing is a network of fine cracks in the glaze, for example: “If you see crazing—a network of fine cracks in the glaze—on the test tile, raise the silica ratio in the stoneware glaze.”",
+      "reason": "“Crazing” is unfamiliar and is essential to recognizing when to adjust the glaze, but the sentence does not explain what it looks like.",
+      "edit": "Explain that crazing is a network of fine cracks in the glaze, for example: “If you see crazing (a network of fine cracks in the glaze) on the test tile, raise the silica ratio in the stoneware glaze.”",
       "taught_terms": [
         "crazing"
       ],
