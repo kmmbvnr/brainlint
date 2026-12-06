@@ -1,0 +1,42 @@
+{
+  "en-red-lookup": {
+    "v1": "control",
+    "v2": "positive",
+    "protected_class": "lookup_and_narrow_provenance"
+  },
+  "en-red-provenance": {
+    "v1": "positive",
+    "v2": "control",
+    "protected_class": "provenance_narrow_goal"
+  },
+  "en-red-recap": {
+    "v1": "control",
+    "v2": "positive",
+    "protected_class": "recap_before_new_step"
+  },
+  "en-red-later-ref": {
+    "v1": "positive",
+    "v2": "control",
+    "protected_class": "later_reference_dependency"
+  },
+  "ru-red-narrow-condition": {
+    "v1": "control",
+    "v2": "positive",
+    "protected_class": "narrow_goal_source_condition"
+  },
+  "ru-red-bridge": {
+    "v1": "positive",
+    "v2": "control",
+    "protected_class": "expert_boring_novice_bridge"
+  },
+  "ru-red-later-ref": {
+    "v1": "control",
+    "v2": "positive",
+    "protected_class": "later_reference_dependency"
+  },
+  "ru-red-lookup-recap": {
+    "v1": "positive",
+    "v2": "control",
+    "protected_class": "lookup_and_recap"
+  }
+}

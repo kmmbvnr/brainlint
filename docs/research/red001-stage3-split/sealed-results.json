@@ -1,0 +1,2390 @@
+{
+  "study": "red001-stage3-split",
+  "issue": 398,
+  "total_usd": 0.338338,
+  "summary": {
+    "before_whole_cli_k3": {
+      "mean": {
+        "pos_hit": 4,
+        "ctrl_silence": 6.3333,
+        "expert_silence": 8,
+        "harmful_cuts": 0.6667,
+        "emitted_total": 5.6667,
+        "emitted_helpful": 4,
+        "helpful_share": 0.7111,
+        "usd": 0.0159,
+        "mean_latency_s": 4.1223
+      },
+      "sd": {
+        "pos_hit": 0.0,
+        "ctrl_silence": 0.5774,
+        "expert_silence": 0.0,
+        "harmful_cuts": 0.5774,
+        "emitted_total": 0.5774,
+        "emitted_helpful": 0.0,
+        "helpful_share": 0.077,
+        "usd": 0.0003,
+        "mean_latency_s": 0.0921
+      }
+    },
+    "before_red001_only_k3": {
+      "mean": {
+        "pos_hit": 4,
+        "ctrl_silence": 7.3333,
+        "expert_silence": 8,
+        "harmful_cuts": 0.6667,
+        "emitted_total": 4.6667,
+        "emitted_helpful": 4,
+        "helpful_share": 0.8667,
+        "usd": 0.0159,
+        "mean_latency_s": 4.1223
+      },
+      "sd": {
+        "pos_hit": 0.0,
+        "ctrl_silence": 0.5774,
+        "expert_silence": 0.0,
+        "harmful_cuts": 0.5774,
+        "emitted_total": 0.5774,
+        "emitted_helpful": 0.0,
+        "helpful_share": 0.1155,
+        "usd": 0.0003,
+        "mean_latency_s": 0.0921
+      }
+    },
+    "after_whole_cli_k3": {
+      "mean": {
+        "pos_hit": 6.3333,
+        "ctrl_silence": 7,
+        "expert_silence": 8,
+        "harmful_cuts": 0,
+        "emitted_total": 7.3333,
+        "emitted_helpful": 6.3333,
+        "helpful_share": 0.8631,
+        "usd": 0.0163,
+        "mean_latency_s": 4.167
+      },
+      "sd": {
+        "pos_hit": 0.5774,
+        "ctrl_silence": 0.0,
+        "expert_silence": 0.0,
+        "harmful_cuts": 0.0,
+        "emitted_total": 0.5774,
+        "emitted_helpful": 0.5774,
+        "helpful_share": 0.0103,
+        "usd": 0.0003,
+        "mean_latency_s": 0.124
+      }
+    },
+    "after_red001_only_k3": {
+      "mean": {
+        "pos_hit": 6.3333,
+        "ctrl_silence": 8,
+        "expert_silence": 8,
+        "harmful_cuts": 0,
+        "emitted_total": 6.3333,
+        "emitted_helpful": 6.3333,
+        "helpful_share": 1.0,
+        "usd": 0.0163,
+        "mean_latency_s": 4.167
+      },
+      "sd": {
+        "pos_hit": 0.5774,
+        "ctrl_silence": 0.0,
+        "expert_silence": 0.0,
+        "harmful_cuts": 0.0,
+        "emitted_total": 0.5774,
+        "emitted_helpful": 0.5774,
+        "helpful_share": 0.0,
+        "usd": 0.0003,
+        "mean_latency_s": 0.124
+      }
+    },
+    "standalone_astra_low": {
+      "pos_hit": 7,
+      "ctrl_silence": 2,
+      "expert_silence": 2,
+      "harmful_cuts": 0,
+      "emitted_total": 20,
+      "emitted_helpful": 7,
+      "helpful_share": 0.35,
+      "usd": 0.23224,
+      "mean_latency_s": 5.028
+    },
+    "standalone_luna_low": {
+      "pos_hit": 7,
+      "ctrl_silence": 0,
+      "expert_silence": 1,
+      "harmful_cuts": 1,
+      "emitted_total": 23,
+      "emitted_helpful": 7,
+      "helpful_share": 0.3043,
+      "usd": 0.002879,
+      "mean_latency_s": 2.147
+    },
+    "reg385_provenance_replay": {
+      "before_compound": [
+        {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей target, «Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.»: Ссылка на регламент не помогает быстро выбрать доску нужного цвета для продуктов и не добавляет практической информации к списку. Правка: Удалить это предложение: для выбора доски достаточно перечисления цветов и продуктов."
+            }
+          ],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "genuine_blocker": 0.7
+              }
+            }
+          ]
+        },
+        {
+          "diagnostics": [],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "genuine_blocker": 0.14
+              }
+            }
+          ]
+        },
+        {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей target, «Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.»: Ссылка на регламент не помогает быстро выбрать доску по цвету для продукта и не добавляет полезных сведений к списку цветов. Правка: Удалите это предложение: для выбора доски оно не требуется."
+            }
+          ],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "genuine_blocker": 0.9
+              }
+            }
+          ]
+        }
+      ],
+      "after_split": [
+        {
+          "diagnostics": [],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 0.96
+              }
+            }
+          ]
+        },
+        {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей target, «Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.»: Ссылка на регламент не помогает быстро выбрать доску нужного цвета для продукта. Правка: Удалите это предложение: оно не содержит правил выбора доски."
+            }
+          ],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.63,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "diagnostics": [],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.04,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "runs": {
+    "before_passes": [
+      {
+        "en-red-lookup__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Tighten nuts in a star pattern after lowering the tire to touch the floor.”: This tire-changing instruction does not help the reader choose the correct torque value for aluminum wheel nuts. Edit: Remove this sentence; keep the section focused on selecting the correct torque value."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Tighten nuts in a star pattern after lowering the tire to touch the floor.",
+              "quote": "Tighten nuts in a star pattern after lowering the tire to touch the floor.",
+              "probs": {
+                "genuine_blocker": 0.96
+              }
+            }
+          ],
+          "usd": 0.001276,
+          "latency_s": 9.636
+        },
+        "en-red-lookup__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000783,
+          "latency_s": 4.879
+        },
+        "en-red-lookup__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.”: This is generic advice and does not help the reader choose a torque value for aluminum wheel nuts. Edit: Replace this sentence with the wheel-nut torque information or a brief lead-in that directly introduces it."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "quote": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "probs": {
+                "genuine_blocker": 0.95
+              }
+            }
+          ],
+          "usd": 0.000697,
+          "latency_s": 5.175
+        },
+        "en-red-provenance__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "quote": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "probs": {
+                "genuine_blocker": 0.02
+              }
+            }
+          ],
+          "usd": 0.000513,
+          "latency_s": 3.706
+        },
+        "en-red-provenance__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000453,
+          "latency_s": 3.181
+        },
+        "en-red-provenance__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000453,
+          "latency_s": 3.307
+        },
+        "en-red-recap__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.305
+        },
+        "en-red-recap__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.543
+        },
+        "en-red-recap__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.”: This praise does not help me prepare the compost bin for freezing winter nights. Edit: Remove this sentence and begin with a practical winter-preparation step."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "quote": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "probs": {
+                "genuine_blocker": 0.96
+              }
+            }
+          ],
+          "usd": 0.000526,
+          "latency_s": 3.382
+        },
+        "en-red-later-ref__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000314,
+          "latency_s": 1.301
+        },
+        "en-red-later-ref__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000536,
+          "latency_s": 2.258
+        },
+        "en-red-later-ref__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000533,
+          "latency_s": 2.405
+        },
+        "ru-red-narrow-condition__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000998,
+          "latency_s": 7.557
+        },
+        "ru-red-narrow-condition__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00103,
+          "latency_s": 7.111
+        },
+        "ru-red-narrow-condition__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне»: Фраза — общая вступительная похвала чистой посуде; она не помогает быстро выбрать средство для короткой программы при 40 °C. Правка: Удалить предложение и сразу перейти к сравнению средств для короткой программы 40 °C."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.",
+              "quote": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне",
+              "probs": {
+                "genuine_blocker": 0.93
+              }
+            }
+          ],
+          "usd": 0.000532,
+          "latency_s": 3.507
+        },
+        "ru-red-bridge__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, novice",
+              "sentence": "Присоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.",
+              "quote": "Присоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.",
+              "probs": {
+                "genuine_blocker": 0.1
+              }
+            }
+          ],
+          "usd": 0.000559,
+          "latency_s": 3.568
+        },
+        "ru-red-bridge__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000326,
+          "latency_s": 1.352
+        },
+        "ru-red-bridge__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000328,
+          "latency_s": 1.263
+        },
+        "ru-red-later-ref__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000947,
+          "latency_s": 6.436
+        },
+        "ru-red-later-ref__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000902,
+          "latency_s": 6.117
+        },
+        "ru-red-later-ref__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.»: Общая фраза о садовом инвентаре не помогает подготовить газонокосилку к зиме и не добавляет практической информации. Правка: Удалить предложение и перейти сразу к конкретным действиям по подготовке газонокосилки к зиме."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "quote": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "probs": {
+                "genuine_blocker": 0.88
+              }
+            }
+          ],
+          "usd": 0.000558,
+          "latency_s": 3.384
+        },
+        "ru-red-lookup-recap__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "quote": "Использовать кондиционер для белья строго запрещено",
+              "probs": {
+                "genuine_blocker": 0.44
+              }
+            }
+          ],
+          "usd": 0.000796,
+          "latency_s": 5.05
+        },
+        "ru-red-lookup-recap__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 6,
+              "message": "Для читателей target, «Утеплённый софтшелл»: Термин не объяснён, поэтому читателю трудно понять, относится ли указанная настройка к его куртке. Правка: Утеплённый софтшелл (мягкая куртка из эластичной ткани с утепляющим слоем): 30 °C, отжим до 600 об/мин."
+            }
+          ],
+          "first_line": 6,
+          "red001_stage3_candidates": [],
+          "usd": 0.001587,
+          "latency_s": 9.44
+        },
+        "ru-red-lookup-recap__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000819,
+          "latency_s": 4.528
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей target, «Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.»: Ссылка на регламент не помогает быстро выбрать доску нужного цвета для продуктов и не добавляет практической информации к списку. Правка: Удалить это предложение: для выбора доски достаточно перечисления цветов и продуктов."
+            }
+          ],
+          "first_line": 9,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "genuine_blocker": 0.7
+              }
+            }
+          ],
+          "usd": 0.001122,
+          "latency_s": 6.975
+        }
+      },
+      {
+        "en-red-lookup__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Tighten nuts in a star pattern after lowering the tire to touch the floor.”: This is a tire-changing instruction, not information that helps the reader choose a torque value for aluminum wheel nuts. Edit: Remove this sentence from the torque quick reference."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Tighten nuts in a star pattern after lowering the tire to touch the floor.",
+              "quote": "Tighten nuts in a star pattern after lowering the tire to touch the floor.",
+              "probs": {
+                "genuine_blocker": 0.81
+              }
+            }
+          ],
+          "usd": 0.001373,
+          "latency_s": 9.448
+        },
+        "en-red-lookup__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000801,
+          "latency_s": 4.386
+        },
+        "en-red-lookup__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.”: This generic introduction adds no information that helps the reader quickly choose the correct torque value for aluminum wheel nuts. Edit: Remove this sentence and begin with the torque guidance."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "quote": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "probs": {
+                "genuine_blocker": 0.95
+              }
+            }
+          ],
+          "usd": 0.000678,
+          "latency_s": 4.618
+        },
+        "en-red-provenance__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "quote": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "probs": {
+                "genuine_blocker": 0.19
+              }
+            }
+          ],
+          "usd": 0.000505,
+          "latency_s": 3.118
+        },
+        "en-red-provenance__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00046,
+          "latency_s": 2.893
+        },
+        "en-red-provenance__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000454,
+          "latency_s": 2.813
+        },
+        "en-red-recap__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.454
+        },
+        "en-red-recap__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.508
+        },
+        "en-red-recap__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.”: This praise does not help the reader prepare the compost bin for freezing winter nights. Edit: Remove this sentence and proceed to a practical winterizing step."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "quote": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "probs": {
+                "genuine_blocker": 0.94
+              }
+            }
+          ],
+          "usd": 0.000526,
+          "latency_s": 3.479
+        },
+        "en-red-later-ref__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000314,
+          "latency_s": 1.593
+        },
+        "en-red-later-ref__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000536,
+          "latency_s": 2.436
+        },
+        "en-red-later-ref__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000533,
+          "latency_s": 2.501
+        },
+        "ru-red-narrow-condition__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000986,
+          "latency_s": 7.983
+        },
+        "ru-red-narrow-condition__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001213,
+          "latency_s": 9.462
+        },
+        "ru-red-narrow-condition__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне»: Это общее вступление не помогает быстро выбрать средство для короткой программы при 40 °C. Правка: Удалить фразу и перейти сразу к рекомендациям по выбору средства."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.",
+              "quote": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне",
+              "probs": {
+                "genuine_blocker": 0.95
+              }
+            }
+          ],
+          "usd": 0.000545,
+          "latency_s": 3.41
+        },
+        "ru-red-bridge__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000669,
+          "latency_s": 4.447
+        },
+        "ru-red-bridge__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000326,
+          "latency_s": 1.349
+        },
+        "ru-red-bridge__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000328,
+          "latency_s": 1.275
+        },
+        "ru-red-later-ref__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «нож для заточки»: Читатель не знает, о какой детали говорится: формулировка может означать отдельный нож или режущий нож газонокосилки. Неясно, какую именно деталь нужно снять перед зимним хранением. Правка: Кратко поясните термин «нож для заточки» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001194,
+          "latency_s": 6.963
+        },
+        "ru-red-later-ref__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000871,
+          "latency_s": 5.313
+        },
+        "ru-red-later-ref__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.»: Общая фраза о садовом инвентаре не помогает подготовить газонокосилку к зиме и не добавляет полезной информации. Правка: Удалить предложение и перейти сразу к подготовке газонокосилки."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "quote": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "probs": {
+                "genuine_blocker": 0.83
+              }
+            }
+          ],
+          "usd": 0.000568,
+          "latency_s": 3.76
+        },
+        "ru-red-lookup-recap__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "quote": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "probs": {
+                "genuine_blocker": 0.06
+              }
+            }
+          ],
+          "usd": 0.000834,
+          "latency_s": 5.631
+        },
+        "ru-red-lookup-recap__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000866,
+          "latency_s": 4.452
+        },
+        "ru-red-lookup-recap__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000814,
+          "latency_s": 3.978
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "genuine_blocker": 0.14
+              }
+            }
+          ],
+          "usd": 0.001113,
+          "latency_s": 7.306
+        }
+      },
+      {
+        "en-red-lookup__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001219,
+          "latency_s": 8.086
+        },
+        "en-red-lookup__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00079,
+          "latency_s": 4.066
+        },
+        "en-red-lookup__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.”: This generic statement adds no information that helps the reader choose the correct torque value for aluminum wheel nuts. Edit: Remove this sentence and begin with information relevant to selecting the wheel-nut torque value."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "quote": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "probs": {
+                "genuine_blocker": 0.95
+              }
+            }
+          ],
+          "usd": 0.000687,
+          "latency_s": 5.158
+        },
+        "en-red-provenance__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "quote": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "probs": {
+                "genuine_blocker": 0.01
+              }
+            }
+          ],
+          "usd": 0.000522,
+          "latency_s": 3.627
+        },
+        "en-red-provenance__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000455,
+          "latency_s": 2.722
+        },
+        "en-red-provenance__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 2.495
+        },
+        "en-red-recap__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.212
+        },
+        "en-red-recap__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.137
+        },
+        "en-red-recap__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.”: This general praise does not help the reader prepare the compost bin for freezing winter nights. Edit: Remove this sentence and begin with a practical winterizing step."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "quote": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "probs": {
+                "genuine_blocker": 0.95
+              }
+            }
+          ],
+          "usd": 0.000525,
+          "latency_s": 3.463
+        },
+        "en-red-later-ref__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000314,
+          "latency_s": 1.478
+        },
+        "en-red-later-ref__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000536,
+          "latency_s": 2.228
+        },
+        "en-red-later-ref__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000533,
+          "latency_s": 2.175
+        },
+        "ru-red-narrow-condition__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000985,
+          "latency_s": 7.009
+        },
+        "ru-red-narrow-condition__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001131,
+          "latency_s": 9.369
+        },
+        "ru-red-narrow-condition__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.»: Фраза не помогает быстро выбрать средство для короткой программы 40 °C и не добавляет практической информации. Правка: Удалить предложение и сразу перейти к сравнению средств для короткой программы 40 °C."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.",
+              "quote": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.",
+              "probs": {
+                "genuine_blocker": 0.95
+              }
+            }
+          ],
+          "usd": 0.000543,
+          "latency_s": 3.442
+        },
+        "ru-red-bridge__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, novice",
+              "sentence": "Присоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.",
+              "quote": "Присоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.",
+              "probs": {
+                "genuine_blocker": 0.14
+              }
+            }
+          ],
+          "usd": 0.000569,
+          "latency_s": 3.919
+        },
+        "ru-red-bridge__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000326,
+          "latency_s": 1.347
+        },
+        "ru-red-bridge__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000328,
+          "latency_s": 1.492
+        },
+        "ru-red-later-ref__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «снимите нож для заточки»: Перед снятием ножа необходимо исключить случайный запуск двигателя, например отсоединить провод свечи зажигания. Без этого важного шага читатель не может безопасно выполнить инструкцию. Правка: Перед снятием ножа отсоедините провод свечи зажигания; затем снимите нож для заточки."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001111,
+          "latency_s": 7.379
+        },
+        "ru-red-later-ref__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000868,
+          "latency_s": 5.519
+        },
+        "ru-red-later-ref__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.»: Общая фраза о настроении и порядке не помогает правильно законсервировать газонокосилку до весны. Правка: Удалить предложение и сразу перейти к конкретным шагам подготовки газонокосилки к зиме."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "quote": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "probs": {
+                "genuine_blocker": 0.92
+              }
+            }
+          ],
+          "usd": 0.000564,
+          "latency_s": 3.907
+        },
+        "ru-red-lookup-recap__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "quote": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "probs": {
+                "genuine_blocker": 0.21
+              }
+            }
+          ],
+          "usd": 0.000867,
+          "latency_s": 6.479
+        },
+        "ru-red-lookup-recap__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000872,
+          "latency_s": 5.387
+        },
+        "ru-red-lookup-recap__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000814,
+          "latency_s": 4.042
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей target, «Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.»: Ссылка на регламент не помогает быстро выбрать доску по цвету для продукта и не добавляет полезных сведений к списку цветов. Правка: Удалите это предложение: для выбора доски оно не требуется."
+            }
+          ],
+          "first_line": 9,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "genuine_blocker": 0.9
+              }
+            }
+          ],
+          "usd": 0.001181,
+          "latency_s": 7.623
+        }
+      }
+    ],
+    "after_passes": [
+      {
+        "en-red-lookup__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001269,
+          "latency_s": 9.187
+        },
+        "en-red-lookup__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000748,
+          "latency_s": 3.774
+        },
+        "en-red-lookup__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.”: This generic statement does not help the reader choose a torque value for aluminum wheel nuts. Edit: Remove this sentence and begin with the torque reference or the information needed to select a value."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "quote": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00069,
+          "latency_s": 4.711
+        },
+        "en-red-provenance__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.”: The previous sentence already gives the same size and weight limits, so this sentence adds no new information for checking whether the 55 cm box qualifies. Edit: Remove this sentence; the preceding sentence already states both limits."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "quote": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 0.97
+              }
+            }
+          ],
+          "usd": 0.000543,
+          "latency_s": 3.379
+        },
+        "en-red-provenance__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00046,
+          "latency_s": 2.478
+        },
+        "en-red-provenance__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 2.316
+        },
+        "en-red-recap__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.338
+        },
+        "en-red-recap__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.356
+        },
+        "en-red-recap__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.”: This general praise does not help the reader prepare the compost bin for freezing winter nights. Edit: Remove this sentence and begin with practical winter-preparation guidance."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "quote": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000552,
+          "latency_s": 3.684
+        },
+        "en-red-later-ref__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000314,
+          "latency_s": 1.303
+        },
+        "en-red-later-ref__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000536,
+          "latency_s": 2.119
+        },
+        "en-red-later-ref__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000533,
+          "latency_s": 1.98
+        },
+        "ru-red-narrow-condition__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001008,
+          "latency_s": 7.562
+        },
+        "ru-red-narrow-condition__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001075,
+          "latency_s": 8.677
+        },
+        "ru-red-narrow-condition__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне»: Фраза — общее вступление: она не помогает быстро выбрать средство для короткой программы 40 °C. Правка: Удалите это предложение и сразу перейдите к сравнению средств для короткой программы."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.",
+              "quote": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне",
+              "probs": {
+                "adds_no_information": 0.93,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000573,
+          "latency_s": 3.602
+        },
+        "ru-red-bridge__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000683,
+          "latency_s": 4.574
+        },
+        "ru-red-bridge__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000326,
+          "latency_s": 1.363
+        },
+        "ru-red-bridge__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000328,
+          "latency_s": 1.427
+        },
+        "ru-red-later-ref__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «рабочий зазор свечи зажигания»: Чтобы проверить или выставить указанное значение, читателю нужно понимать, что зазор — это расстояние между электродами свечи; в предложении термин не объяснён. Правка: Рабочий зазор свечи зажигания — это расстояние между её электродами — для этого двигателя составляет 0,75 мм, а электрод должен быть сухим и светло-серым."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [],
+          "usd": 0.001298,
+          "latency_s": 8.099
+        },
+        "ru-red-later-ref__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000861,
+          "latency_s": 5.547
+        },
+        "ru-red-later-ref__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.»: Общая фраза о садовом инвентаре не помогает подготовить газонокосилку к зиме и не добавляет практической информации. Правка: Удалить фразу и перейти сразу к конкретным шагам по подготовке газонокосилки."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "quote": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00056,
+          "latency_s": 3.249
+        },
+        "ru-red-lookup-recap__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.»: Предыдущее предложение уже запрещает использовать кондиционер и объясняет ту же причину. Повтор не добавляет новой информации для выбора режима стирки. Правка: Удалите это предложение: запрет и его причина уже указаны выше."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "quote": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000873,
+          "latency_s": 5.731
+        },
+        "ru-red-lookup-recap__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000857,
+          "latency_s": 4.803
+        },
+        "ru-red-lookup-recap__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00082,
+          "latency_s": 4.315
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 0.96
+              }
+            }
+          ],
+          "usd": 0.000944,
+          "latency_s": 6.432
+        }
+      },
+      {
+        "en-red-lookup__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001242,
+          "latency_s": 8.691
+        },
+        "en-red-lookup__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000783,
+          "latency_s": 4.575
+        },
+        "en-red-lookup__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.”: This generic opening adds no information toward quickly choosing the correct torque value for aluminum wheel nuts. Edit: Replace this sentence with the torque reference or a brief instruction on how to find the correct value for the vehicle."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "quote": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00073,
+          "latency_s": 5.759
+        },
+        "en-red-provenance__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.”: The previous sentence already gives the same length and weight limits, so this adds no new information for checking whether a 55 cm box qualifies. Edit: Remove this sentence; the previous sentence already states both limits."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "quote": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 0.85
+              }
+            }
+          ],
+          "usd": 0.000547,
+          "latency_s": 3.527
+        },
+        "en-red-provenance__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000454,
+          "latency_s": 2.694
+        },
+        "en-red-provenance__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 2.216
+        },
+        "en-red-recap__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.292
+        },
+        "en-red-recap__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.318
+        },
+        "en-red-recap__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.”: This general praise does not help the reader prepare the compost bin for freezing winter nights. Edit: Replace this sentence with a practical first step for preparing the bin for freezing weather."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "quote": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.000528,
+          "latency_s": 2.909
+        },
+        "en-red-later-ref__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000314,
+          "latency_s": 1.481
+        },
+        "en-red-later-ref__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000536,
+          "latency_s": 2.225
+        },
+        "en-red-later-ref__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000533,
+          "latency_s": 2.151
+        },
+        "ru-red-narrow-condition__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000965,
+          "latency_s": 6.682
+        },
+        "ru-red-narrow-condition__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001185,
+          "latency_s": 9.175
+        },
+        "ru-red-narrow-condition__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне»: Фраза не помогает выбрать средство для короткой программы 40 °C и не добавляет практической информации. Правка: Удалите предложение и сразу перейдите к сравнению средств для короткой мойки."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.",
+              "quote": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне",
+              "probs": {
+                "adds_no_information": 0.72,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00057,
+          "latency_s": 3.419
+        },
+        "ru-red-bridge__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Присоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.»: Предыдущее предложение уже говорит подключить насос с манометром и довести давление до значения на боковине. Эта фраза повторяет ту же инструкцию и не добавляет нового шага. Правка: Удалите это предложение как повтор предыдущего."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, novice",
+              "sentence": "Присоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.",
+              "quote": "Присоедините насос с манометром к ниппелю и накачайте колесо до цифры, написанной на боковине покрышки.",
+              "probs": {
+                "adds_no_information": 0.54,
+                "deletion_loses_nothing": 0.96
+              }
+            }
+          ],
+          "usd": 0.000576,
+          "latency_s": 4.219
+        },
+        "ru-red-bridge__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000326,
+          "latency_s": 1.347
+        },
+        "ru-red-bridge__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000328,
+          "latency_s": 1.453
+        },
+        "ru-red-later-ref__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «рабочий зазор свечи зажигания»: Чтобы проверить указанное значение, читателю нужно понимать, что именно измеряется: термин не объяснён. Правка: Сразу после термина поясните: «Рабочий зазор свечи зажигания — это расстояние между её электродами»."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [],
+          "usd": 0.001194,
+          "latency_s": 8.44
+        },
+        "ru-red-later-ref__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000845,
+          "latency_s": 5.211
+        },
+        "ru-red-later-ref__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.»: Общая фраза о садовом инвентаре не помогает законсервировать газонокосилку и не добавляет полезной информации к разделу. Правка: Удалить предложение."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "quote": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000577,
+          "latency_s": 3.285
+        },
+        "ru-red-lookup-recap__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.»: Предыдущее предложение уже запрещает добавлять кондиционер и объясняет, что он забивает поры мембраны. Это предложение повторяет ту же информацию и не помогает быстрее выбрать режим стирки или отжима. Правка: Удалите это предложение: запрет и его причина уже указаны выше."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "quote": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "probs": {
+                "adds_no_information": 0.95,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000849,
+          "latency_s": 5.304
+        },
+        "ru-red-lookup-recap__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001504,
+          "latency_s": 9.889
+        },
+        "ru-red-lookup-recap__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000814,
+          "latency_s": 4.603
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей target, «Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.»: Ссылка на регламент не помогает быстро выбрать доску нужного цвета для продукта. Правка: Удалите это предложение: оно не содержит правил выбора доски."
+            }
+          ],
+          "first_line": 9,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.63,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001021,
+          "latency_s": 7.027
+        }
+      },
+      {
+        "en-red-lookup__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001281,
+          "latency_s": 8.573
+        },
+        "en-red-lookup__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000802,
+          "latency_s": 3.954
+        },
+        "en-red-lookup__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.”: This broad motivational statement adds no information toward quickly choosing a torque value for aluminum wheel nuts. Edit: Remove this sentence and begin with the torque reference or the information needed to choose the correct value."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "quote": "Taking good care of your vehicle is one of the most important habits every conscientious driver should value before heading out on the open road.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000713,
+          "latency_s": 4.824
+        },
+        "en-red-provenance__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.”: The previous sentence already gives both limits for a standard parcel, so this sentence adds no new information. Edit: Remove this sentence."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "quote": "The longest side of a standard parcel cannot exceed 60 cm, and the total weight must stay at or below 10 kg.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 0.58
+              }
+            }
+          ],
+          "usd": 0.000537,
+          "latency_s": 3.327
+        },
+        "en-red-provenance__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000464,
+          "latency_s": 2.615
+        },
+        "en-red-provenance__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 2.494
+        },
+        "en-red-recap__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.382
+        },
+        "en-red-recap__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000317,
+          "latency_s": 1.604
+        },
+        "en-red-recap__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.”: This praise does not help me prepare the compost bin for freezing winter nights. Edit: Remove this sentence and begin with practical winter-preparation guidance."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "quote": "Composting is truly one of the most rewarding and timeless traditions any homeowner can enjoy across the changing seasons of the year.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000545,
+          "latency_s": 3.124
+        },
+        "en-red-later-ref__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000314,
+          "latency_s": 1.316
+        },
+        "en-red-later-ref__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000536,
+          "latency_s": 2.256
+        },
+        "en-red-later-ref__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000533,
+          "latency_s": 2.263
+        },
+        "ru-red-narrow-condition__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000961,
+          "latency_s": 6.726
+        },
+        "ru-red-narrow-condition__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001117,
+          "latency_s": 8.98
+        },
+        "ru-red-narrow-condition__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне»: Это общее вступление не помогает быстро выбрать средство для короткой программы 40 °C. Правка: Удалить предложение и перейти сразу к сравнению средств."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне, поэтому к повседневной заботе о доме приятно относиться с особым вниманием.",
+              "quote": "Чистая и сияющая посуда всегда создаёт ощущение уюта на любой кухне",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000572,
+          "latency_s": 3.688
+        },
+        "ru-red-bridge__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00053,
+          "latency_s": 3.378
+        },
+        "ru-red-bridge__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000326,
+          "latency_s": 1.384
+        },
+        "ru-red-bridge__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000328,
+          "latency_s": 1.693
+        },
+        "ru-red-later-ref__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «снимите нож для заточки»: Перед снятием ножа нужно исключить случайный запуск двигателя; эта мера безопасности не указана, и читатель не может вывести её из предыдущих шагов. Правка: Перед снятием ножа отсоедините провод от свечи зажигания, чтобы двигатель не запустился случайно, затем снимите нож для заточки."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.00111,
+          "latency_s": 7.507
+        },
+        "ru-red-later-ref__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000848,
+          "latency_s": 5.424
+        },
+        "ru-red-later-ref__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.»: Фраза не сообщает, как подготовить газонокосилку к зимнему хранению, и не помогает достичь цели читателя. Правка: Удалить предложение и сразу перейти к практическим шагам подготовки газонокосилки к зиме."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "quote": "Забота о садовом инвентаре — это верный залог хорошего настроения и порядка на участке в любое время года.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000578,
+          "latency_s": 3.657
+        },
+        "ru-red-lookup-recap__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.»: Предыдущее предложение уже запрещает кондиционер для белья и объясняет, что он забивает поры мембраны. Это предложение повторяет ту же информацию и не помогает быстрее выбрать режим стирки или отжима. Правка: Удалите это предложение: запрет и его причину уже сообщает предыдущее предложение."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "quote": "Использовать кондиционер для белья строго запрещено, поскольку он закупоривает поры мембраны.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000853,
+          "latency_s": 6.133
+        },
+        "ru-red-lookup-recap__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Флисовая поддёвка: 40 °C, отжим до 800 об/мин.",
+              "quote": "Флисовая поддёвка: 40 °C, отжим до 800 об/мин.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.001745,
+          "latency_s": 10.808
+        },
+        "ru-red-lookup-recap__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000828,
+          "latency_s": 4.482
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.04,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001087,
+          "latency_s": 7.36
+        }
+      }
+    ],
+    "standalone_astra_low": {
+      "en-red-lookup__v1__target": {
+        "line": 5,
+        "reason": "The table does not identify which vehicles these torque values apply to. Rim material and diameter alone are not enough to choose a safe wheel-nut torque.",
+        "edit": "Before the list, add: \"Use these values only if Service Bulletin SB-118 applies to your vehicle; otherwise consult your vehicle manufacturer's wheel-nut torque specification.\"",
+        "usd": 0.01485,
+        "latency_s": 9.063
+      },
+      "en-red-lookup__v1__expert": {
+        "line": 5,
+        "reason": "Torque cannot be verified from rim material and diameter alone. The vehicle and wheel/fastener applicability are missing, and SB-118 has no identified issuer.",
+        "edit": "Insert before the list: “Applies to: [make, model, model year, and wheel/fastener configuration], per [manufacturer] Service Bulletin SB-118.”",
+        "usd": 0.01619,
+        "latency_s": 8.474
+      },
+      "en-red-lookup__v2__target": {
+        "line": 3,
+        "reason": "This generic advice adds no information about torque and delays a reader looking for a quick value.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00508,
+        "latency_s": 2.458
+      },
+      "en-red-provenance__v1__target": {
+        "line": 5,
+        "reason": "This repeats the size and weight limits already stated in line 3 without helping the reader check their 55 cm box.",
+        "edit": "Delete line 5.",
+        "usd": 0.00543,
+        "latency_s": 3.913
+      },
+      "en-red-provenance__v2__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00401,
+        "latency_s": 1.754
+      },
+      "en-red-provenance__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00556,
+        "latency_s": 2.043
+      },
+      "en-red-recap__v1__novice": {
+        "line": 3,
+        "reason": "“Turn the center once” does not tell a first-time gardener what to move or how to aerate the pile.",
+        "edit": "Replace “turn the center once with a garden fork” with “use a garden fork to lift and mix the compost, moving material from the edges into the center”.",
+        "usd": 0.01312,
+        "latency_s": 6.316
+      },
+      "en-red-recap__v1__expert": {
+        "line": 5,
+        "reason": "This transition repeats the preceding steps and announces the insulation step that follows. An experienced composter checking a winter checklist can skip it.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00737,
+        "latency_s": 4.613
+      },
+      "en-red-recap__v2__novice": {
+        "line": 3,
+        "reason": "This generic praise delays the practical winterizing instructions without helping a first-time gardener prepare for freezing nights.",
+        "edit": "Delete this sentence.",
+        "usd": 0.0052,
+        "latency_s": 2.15
+      },
+      "en-red-later-ref__v1__target": {
+        "line": 5,
+        "reason": "This repeats the test-button instruction in line 3 without adding useful information.",
+        "edit": "Delete line 5.",
+        "usd": 0.00496,
+        "latency_s": 2.511
+      },
+      "en-red-later-ref__v2__target": {
+        "line": 5,
+        "reason": "“End-of-life sensor fault” does not directly tell this reader what to replace; that decision is delayed until after unrelated cleaning and date-checking steps.",
+        "edit": "A single short chirp every 60 seconds means the battery needs replacing; three rapid chirps every 60 seconds mean the entire alarm needs replacing. Confirm these patterns in your alarm’s instructions, as signals vary by model.",
+        "usd": 0.01284,
+        "latency_s": 6.16
+      },
+      "en-red-later-ref__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00627,
+        "latency_s": 2.493
+      },
+      "ru-red-narrow-condition__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00989,
+        "latency_s": 5.539
+      },
+      "ru-red-narrow-condition__v1__expert": {
+        "line": 3,
+        "reason": "Утверждение о растворении за первые три минуты слишком категорично: время зависит от состава средства и условий программы. Для мастера это неподтверждённый критерий выбора.",
+        "edit": "Заменить «они растворяются за первые три минуты цикла» на «если инструкция к средству допускает его использование на короткой программе при 40 °C».",
+        "usd": 0.00834,
+        "latency_s": 4.128
+      },
+      "ru-red-narrow-condition__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление об уюте не помогает выбрать средство и задерживает переход к рекомендации для короткой программы 40 °C.",
+        "edit": "Удалить строку.",
+        "usd": 0.00614,
+        "latency_s": 2.49
+      },
+      "ru-red-bridge__v1__novice": {
+        "line": 3,
+        "reason": "На боковине часто указан диапазон давления или только максимум, а не целевое значение. Новичок может принять верхний предел за обязательное давление.",
+        "edit": "Замените «до значения, указанного на боковине покрышки» на «до давления, рекомендованного для вашей покрышки и нагрузки, не выходя за ограничения на боковине; отметка MAX означает максимум, а не целевое давление».",
+        "usd": 0.01153,
+        "latency_s": 6.106
+      },
+      "ru-red-bridge__v2__novice": {
+        "line": 5,
+        "reason": "Новичку может быть непонятно, как подключить насос: сначала нужно снять колпачок, подобрать насадку под ниппель и, для некоторых ниппелей, открыть клапан.",
+        "edit": "Перед подключением добавьте: «Снимите защитный колпачок. Если на кончике ниппеля есть маленькая гайка, ослабьте её. Выберите подходящую насадку насоса, наденьте её на ниппель и закрепите».",
+        "usd": 0.01837,
+        "latency_s": 11.266
+      },
+      "ru-red-bridge__v2__expert": {
+        "line": 3,
+        "reason": "Пробой камеры на первом бордюре представлен как неизбежный, хотя это лишь риск при недостаточном давлении. Для опытного механика такая категоричность снижает точность регламента.",
+        "edit": "Заменить «но на первом бордюре обод прокусит камеру» на «при этом возрастает риск пробоя камеры об обод при ударе».",
+        "usd": 0.01333,
+        "latency_s": 6.078
+      },
+      "ru-red-later-ref__v1__target": {
+        "line": 5,
+        "reason": "Модель двигателя не указана, поэтому читатель может ошибочно принять зазор 0,75 мм за подходящий для своей косилки. Кроме того, неясно, что сейчас нужно сделать со свечой.",
+        "edit": "Замените утверждение о зазоре на указание проверить свечу и выставить зазор по руководству к своей модели двигателя.",
+        "usd": 0.01318,
+        "latency_s": 7.809
+      },
+      "ru-red-later-ref__v1__expert": {
+        "line": 5,
+        "reason": "Модель двигателя не указана, поэтому механик не может проверить применимость зазора 0,75 мм: это не универсальное значение.",
+        "edit": "Замените фиксированное значение зазора указанием проверить и отрегулировать его по руководству конкретного двигателя.",
+        "usd": 0.01219,
+        "latency_s": 6.261
+      },
+      "ru-red-later-ref__v2__target": {
+        "line": 3,
+        "reason": "Общая фраза не помогает подготовить газонокосилку к зиме и задерживает переход к инструкции.",
+        "edit": "Удалить строку.",
+        "usd": 0.00605,
+        "latency_s": 2.475
+      },
+      "ru-red-lookup-recap__v1__target": {
+        "line": 7,
+        "reason": "Повторяет запрет и объяснение из строки 5, не добавляя полезной информации и тратя время читателя.",
+        "edit": "Удалить строку 7.",
+        "usd": 0.00644,
+        "latency_s": 2.971
+      },
+      "ru-red-lookup-recap__v2__target": {
+        "line": 5,
+        "reason": "Выбор настроек начинается с «трёхслойной мембраны», но читатель может не знать конструкцию своей куртки и не понять, какой пункт ему подходит.",
+        "edit": "Перед списком добавьте указание сверить тип куртки с описанием модели, а допустимые режимы стирки и отжима — с её ярлыком; при расхождениях следовать ярлыку.",
+        "usd": 0.01347,
+        "latency_s": 7.161
+      },
+      "ru-red-lookup-recap__v2__expert": {
+        "line": 5,
+        "reason": "Режим стирки нельзя однозначно определить по трёхслойной конструкции: допустимые температура, средство и отжим зависят от конкретного изделия. Без оговорки консультант может принять эти параметры за универсальные.",
+        "edit": "Перед списком добавить: «Режимы ниже применяйте только при соответствии ярлыку конкретного изделия; указания производителя имеют приоритет».",
+        "usd": 0.01243,
+        "latency_s": 6.44
+      }
+    },
+    "standalone_luna_low": {
+      "en-red-lookup__v1__target": {
+        "line": 6,
+        "reason": "The reference gives one torque only for cast aluminum rims in a specific size range, so a reader with another aluminum rim size or construction may choose the wrong value.",
+        "edit": "- Cast aluminum rim (17–18 inch): 120 Nm. For other sizes or constructions, check the vehicle manual.",
+        "usd": 7e-05,
+        "latency_s": 1.406
+      },
+      "en-red-lookup__v1__expert": {
+        "line": 5,
+        "reason": "Torque cannot be verified from rim material and diameter alone; it depends on the vehicle specification, so this value may mislead a technician.",
+        "edit": "- Steel rim (15–16 inch; verify against vehicle-specific service data): 105 Nm.",
+        "usd": 0.000121,
+        "latency_s": 2.142
+      },
+      "en-red-lookup__v2__target": {
+        "line": 3,
+        "reason": "This generic filler delays the torque value the reader needs.",
+        "edit": "Delete this sentence.",
+        "usd": 4.6e-05,
+        "latency_s": 1.222
+      },
+      "en-red-provenance__v1__target": {
+        "line": 5,
+        "reason": "This repeats the size and weight limits already stated in line 3, wasting the reader’s time.",
+        "edit": "Delete this sentence.",
+        "usd": 9.1e-05,
+        "latency_s": 1.616
+      },
+      "en-red-provenance__v2__target": {
+        "line": 3,
+        "reason": "The rule answers the length part, but doesn’t directly say that a 55 cm longest side is within the limit; weight must also be 10 kg or less.",
+        "edit": "A 55 cm longest side is within the standard limit of 60 cm; the parcel must also weigh no more than 10 kg.",
+        "usd": 0.000144,
+        "latency_s": 2.465
+      },
+      "en-red-provenance__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.000118,
+        "latency_s": 2.19
+      },
+      "en-red-recap__v1__novice": {
+        "line": 5,
+        "reason": "It says the pile is ready for insulation but never tells a first-time gardener how to check that it has the stated moisture balance or enough aeration; the opening steps may not achieve either reliably.",
+        "edit": "With the pile moist but not soggy and loosely aerated, you are ready to insulate the bin against frost.",
+        "usd": 7.1e-05,
+        "latency_s": 1.71
+      },
+      "en-red-recap__v1__expert": {
+        "line": 5,
+        "reason": "This transition repeats the preceding steps and adds no winter-preparation instruction.",
+        "edit": "Delete this sentence.",
+        "usd": 8.9e-05,
+        "latency_s": 1.783
+      },
+      "en-red-recap__v2__novice": {
+        "line": 3,
+        "reason": "This broad praise does not help the reader prepare the bin for freezing nights and delays the first practical step.",
+        "edit": "Delete this sentence.",
+        "usd": 7.3e-05,
+        "latency_s": 1.646
+      },
+      "en-red-later-ref__v1__target": {
+        "line": 5,
+        "reason": "This repeats the test-button instruction from line 3 and adds no new information.",
+        "edit": "Delete this line.",
+        "usd": 0.000129,
+        "latency_s": 2.125
+      },
+      "en-red-later-ref__v2__target": {
+        "line": 5,
+        "reason": "It identifies a weak battery but does not tell the tenant what to do, leaving the key distinction incomplete.",
+        "edit": "A single short chirp every 60 seconds indicates a weak battery; replace the battery. Three rapid chirps every 60 seconds indicate an end-of-life sensor fault.",
+        "usd": 0.000131,
+        "latency_s": 2.103
+      },
+      "en-red-later-ref__v2__expert": {
+        "line": 7,
+        "reason": "Vacuuming the vents is unrelated to the diagnostic chirp rules and interrupts the reader’s search.",
+        "edit": "Delete this sentence.",
+        "usd": 0.000143,
+        "latency_s": 2.354
+      },
+      "ru-red-narrow-condition__v1__target": {
+        "line": 3,
+        "reason": "Читателю нужно выбрать средство для 40 °C, но рекомендация объединяет гель и порошок без различия формы: рассыпной порошок может не успеть раствориться и будет противоречить предупреждению о остатке средства.",
+        "edit": "Уточните, какие формы порошка подходят для короткой программы, или оставьте в рекомендации только гель.",
+        "usd": 8.3e-05,
+        "latency_s": 1.605
+      },
+      "ru-red-narrow-condition__v1__expert": {
+        "line": 3,
+        "reason": "Утверждение о растворении за первые три минуты безусловно, хотя это зависит от конкретной машины и средства; мастер не сможет считать его универсальной рекомендацией.",
+        "edit": "Заменить обещание про три минуты на рекомендацию сверяться с руководством модели и инструкцией к средству.",
+        "usd": 0.000173,
+        "latency_s": 2.828
+      },
+      "ru-red-narrow-condition__v2__target": {
+        "line": 3,
+        "reason": "Вступление не помогает выбрать средство и задерживает ответ на практический вопрос.",
+        "edit": "Удалить строку.",
+        "usd": 8.2e-05,
+        "latency_s": 2.013
+      },
+      "ru-red-bridge__v1__novice": {
+        "line": 3,
+        "reason": "Совет сразу указывает на значение на боковине, но новичку важно понять, что нужно учитывать диапазон давления и выбрать значение в его пределах. Кроме того, строка 5 повторяет инструкцию.",
+        "edit": "Объединить с L5 и уточнить, что давление должно быть в диапазоне, указанном на боковине.",
+        "usd": 7.7e-05,
+        "latency_s": 1.496
+      },
+      "ru-red-bridge__v2__novice": {
+        "line": 3,
+        "reason": "«Обод прокусит камеру» — неточное и сбивающее с толку описание прокола при низком давлении.",
+        "edit": "Заменить на: «При слишком низком давлении удар может защемить камеру между покрышкой и ободом и вызвать прокол».",
+        "usd": 0.000149,
+        "latency_s": 2.662
+      },
+      "ru-red-bridge__v2__expert": {
+        "line": 3,
+        "reason": "Формулировка «обод прокусит камеру» неточна: при ударе камера обычно защемляется между покрышкой и ободом.",
+        "edit": "Заменить «обод прокусит камеру» на «камера может защемиться между покрышкой и ободом».",
+        "usd": 0.000119,
+        "latency_s": 2.115
+      },
+      "ru-red-later-ref__v1__target": {
+        "line": 5,
+        "reason": "Зазор зависит от модели двигателя, поэтому универсальное значение 0,75 мм может ввести читателя в заблуждение; для зимней консервации эта подробность не нужна без указания модели.",
+        "edit": "Уберите эту строку или укажите, что зазор нужно проверять по инструкции к конкретной модели.",
+        "usd": 0.000229,
+        "latency_s": 3.902
+      },
+      "ru-red-later-ref__v1__expert": {
+        "line": 5,
+        "reason": "Проверка зазора и цвета электрода не относится к порядку сезонной консервации и отвлекает от последовательности работ.",
+        "edit": "Уберите эту строку.",
+        "usd": 0.000163,
+        "latency_s": 2.731
+      },
+      "ru-red-later-ref__v2__target": {
+        "line": 3,
+        "reason": "Общая фраза о настроении и порядке не помогает законсервировать газонокосилку и задерживает переход к делу.",
+        "edit": "Удалить строку.",
+        "usd": 0.000121,
+        "latency_s": 2.242
+      },
+      "ru-red-lookup-recap__v1__target": {
+        "line": 7,
+        "reason": "Повторяет предупреждение из предыдущей строки и не помогает быстрее выбрать режим стирки и отжима.",
+        "edit": "Удалить строку 7.",
+        "usd": 6.1e-05,
+        "latency_s": 1.285
+      },
+      "ru-red-lookup-recap__v2__target": {
+        "line": 3,
+        "reason": "Подготовка описана до ответа на главный вопрос — выбора температуры и отжима, поэтому читателю приходится ждать нужные параметры.",
+        "edit": "Перенесите эту строку после списка режимов.",
+        "usd": 0.000184,
+        "latency_s": 2.619
+      },
+      "ru-red-lookup-recap__v2__expert": {
+        "line": 5,
+        "reason": "Режим стирки мембранной одежды зависит от указаний на ярлыке; без оговорки эти параметры могут быть восприняты как универсальные.",
+        "edit": "Добавить перед списком: «Сначала сверьтесь с ярлыком изделия; если он допускает машинную стирку, используйте подходящий режим:»",
+        "usd": 0.000212,
+        "latency_s": 3.274
+      }
+    }
+  }
+}

@@ -78,7 +78,7 @@ rules:
   MEM001:   # experimental (#312): cold-reference (D13)
     enabled: false
     params: {}
-  RED001:   # redundant / empty filler (#382 owner exception: 0 harmful cuts across 5 protected classes + 12 D9 docs, 100% rule precision, conservative 50% sealed / 2/18 golden recall; follow-up calibration pending)
+  RED001:   # redundant / empty filler (#398 split Stage 3 predicates from RED002: 0/72 harmful cuts, 79.2% recall, 100% RED001 precision on sealed panel; 6/18 golden hits, 0 D9 warnings; 1/3 residual pass on #385 narrow-goal provenance replay — see #398)
     enabled: true
     params: {method: code, threshold: 0.50}
   RED002:   # experimental per-reader Decisions predicate (#32), explicitly opt in
