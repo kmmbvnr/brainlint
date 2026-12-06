@@ -22,7 +22,20 @@ The project manager (PM) coordinates development, QA, research and marketing. Ea
 | Researcher (`role:research`) | Verifies sources and parameter choices in `docs/research/`. Maintains licensed texts, provenance and expected outcomes in `corpus/`. |
 | Marketing (`role:marketing`) | Works in a separate session and `.worktrees/marketing`. Prepares drafts in `docs/marketing/` and assigned public-facing copy in a PR. The owner controls external publication. |
 
-An available issue carries `status:ready`. Claim it by switching to `status:in-progress` and commenting `Taking this (<role>)` with a plan. Use `status:blocked` for a blocked dependency and `question` when a PM decision is needed. After the final push, set the issue to `status:review` and link the PR. Read any review feedback before taking another task.
+An available issue carries `status:ready`. Newly reported issues from real tool usage start with `status:triage` (never `status:ready`) until evaluated. Claim a ready issue by switching `status:ready` to `status:in-progress` and commenting `Taking this (<role>)` with a plan. Use `status:blocked` for a blocked dependency and `question` when a PM decision is needed. After the final push, set the issue to `status:review` and link the PR. Read any review feedback before taking another task.
+
+### Triaging issues from real tool usage
+
+Issues created from real-world use of Brainlint — external bug reports, author runs, or ad-hoc QA observations — **always enter evaluation first (`status:triage`)** rather than going straight into implementation (`status:ready` / `status:in-progress`).
+
+During triage, evaluate and record on the issue before any code, prompt, or fixture edits:
+
+1. **Validity and reproduction**: Confirm whether the report reproduces on current `main` and represents a general defect rather than a one-off passage quirk, user-config error, or duplicate of an existing issue.
+2. **Concept and D27 fit**: Name the general reading or editorial relation that is broken (never a fix tailored to the reported text) and identify the risks — e.g. whether a proposed fix could trade detection recall for edit quality or introduce false positives on controls.
+3. **Decision and scoping**:
+   - **Approve for work**: swap `status:triage` for `status:ready`, tighten the acceptance criteria and independent EN/RU controls, note design guardrails (e.g. fallback/retry instead of dropping valid detections), and record a live API budget cap if model calls are needed.
+   - **Split**: move distinct out-of-scope observations into separate `status:triage` issues.
+   - **Decline**: close with `wontfix`, `duplicate`, or `invalid` and state the reason clearly in the thread.
 
 ### Researching a reader-model question
 
