@@ -215,27 +215,27 @@
         "total_tokens": 1313
       }
     },
-    "321a0e04877a630195d805866dd5fba2043c10d5b6b1ecbc6a5776d088b32c14": {
+    "b8642bb8c816107cfc4d097813bdd4563f894cb13bf50c138b3faf8432f0224a": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.71
+          "probability": 0.9
         },
         {
           "type": "predicate",
           "name": "not_already_addressed",
-          "probability": 0.99
+          "probability": 0.98
         },
         {
           "type": "predicate",
           "name": "not_resolved_immediately",
-          "probability": 0.01
+          "probability": 0.14
         }
       ],
       "usage": {
-        "input_tokens": 946,
+        "input_tokens": 943,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -244,25 +244,25 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 946
+        "total_tokens": 943
       }
     },
-    "d3bb5e00792d8ef042f43ec72793a39d065ccdff13fdcb2b5a92712ca16fbf94": {
+    "2fb7405826ecb2088b2bcf8ab60c7818e3ff0d77f8efb4ddd5df196df9dfcec0": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.81
+          "probability": 0.9
         },
         {
           "type": "predicate",
           "name": "not_already_addressed",
-          "probability": 0.9
+          "probability": 0.88
         }
       ],
       "usage": {
-        "input_tokens": 762,
+        "input_tokens": 770,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -271,28 +271,26 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 762
+        "total_tokens": 770
       }
     }
   },
   "reader_decisions": {
-    "1c725e1a10f74611d914cee3c4466c43cc075bfadeaf69873c6a0ff7f5fc2207": {
+    "f39214667d70699dd5338381914943008acd894703d4fbaac7e74a799097be9c": {
       "rule": "MIS001",
       "quote": "концентрация антител в анализе крови снижается",
-      "reason": "Это может укрепить ошибочное представление, что при снижении антител исчезает и защита. Предложение сообщает только об изменении их уровня, но не уточняет, сохраняется ли иммунная защита.",
-      "edit": "Добавьте уточнение: «Через несколько месяцев после прививки концентрация антител в анализе крови снижается, но это не обязательно означает, что защита исчезла».",
+      "reason": "Читатель может воспринять снижение антител как подтверждение убеждения, что защита исчезает вместе с ними; предложение не уточняет, что само по себе снижение этого не означает.",
+      "edit": "Добавьте уточнение: «Через несколько месяцев после прививки концентрация антител в анализе крови снижается, но это само по себе не означает, что защита исчезла».",
       "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "14b77cafae8906d731c60d397e08aa9eec7cc375ef3256e57fb1ec5132609b72": {
+    "a318e02092224c408fb0f7f563b3bdeb8c6a406c58923f99c19182dec240cddc": {
       "rule": "MIS001",
-      "quote": "При повторной встрече с вирусом организм всё равно быстро запускает защиту",
-      "reason": "Фраза противоречит убеждению читателя, что при снижении антител защита исчезает, но прямо этого не поясняет. Кроме того, «B-клетки памяти» читателю неизвестны.",
-      "edit": "Уточните, что снижение антител не означает исчезновения защиты: B-клетки памяти — это клетки, которые при повторной встрече с вирусом быстро запускают выработку антител.",
+      "quote": "организм всё равно быстро запускает защиту",
+      "reason": "Фраза противоречит убеждению читателя, что при снижении антител иммунитет исчезает. «B-клетки памяти» названы, но не объяснено, как они помогают восстановить защиту.",
+      "edit": "Добавить короткое пояснение: «При повторной встрече с вирусом организм всё равно быстро запускает защиту: B-клетки памяти — клетки, которые “запоминают” вирус и помогают организму выработать новые антитела».",
       "taught_terms": [],
-      "addressed_misconceptions": [
-        "antibodies_forever"
-      ]
+      "addressed_misconceptions": []
     }
   },
   "signals": []

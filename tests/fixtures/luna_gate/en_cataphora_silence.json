@@ -121,27 +121,32 @@
         "total_tokens": 1079
       }
     },
-    "3f1cd99a164ed07182157d4b959c378942747ab7590d7c6188eab3759d234bfd": {
+    "c38ee1d2f1ab53301521b03b1102ee5c8ffc71c21b3a3374351d9291a9d6b85c": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.08
+          "probability": 0.18
         },
         {
           "type": "predicate",
           "name": "not_already_covered",
-          "probability": 0.56
+          "probability": 1.0
         },
         {
           "type": "predicate",
           "name": "not_resolved_immediately",
           "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "edit_resolves_term",
+          "probability": 1.0
         }
       ],
       "usage": {
-        "input_tokens": 859,
+        "input_tokens": 1066,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -150,27 +155,27 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 859
+        "total_tokens": 1066
       }
     }
   },
   "reader_decisions": {
-    "17cea36c86acaba90711a9f59a4f05fb7bd12d407c2f61ead2643d732f528558": {
+    "342555b0f8fa71faf29d837e7819c4e21c025475fc32c0a5e7330c8337ffec1d": {
       "rule": "LOD003",
       "quote": "crazing",
-      "reason": "“Crazing” is unfamiliar and is not explained, so the reader cannot tell what to check for on the test tile.",
-      "edit": "Briefly define crazing, for example: “Check the test tile for crazing (a network of fine cracks in the glaze) before dipping the next batch.”",
-      "taught_terms": [],
+      "reason": "The reader does not know what crazing is, so they cannot tell what to look for on the test tile.",
+      "edit": "Write “Check the test tile for crazing (a network of fine cracks in the glaze) before dipping the next batch.”",
+      "taught_terms": [
+        "crazing"
+      ],
       "addressed_misconceptions": []
     },
-    "4d6e913da57056e2efef66b1076870846ce6873d66a1a1ff0ee865149100acdc": {
+    "018b444d0ebeb66e15fa6e7bca43dc20986b98334611c9de92b65887f6e53981": {
       "rule": "none",
       "quote": "",
       "reason": "",
       "edit": "",
-      "taught_terms": [
-        "crazing"
-      ],
+      "taught_terms": [],
       "addressed_misconceptions": []
     }
   },
