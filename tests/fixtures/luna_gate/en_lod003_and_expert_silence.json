@@ -121,48 +121,6 @@
         "total_tokens": 1022
       }
     },
-    "f1d3736098665a452ca93d75301421a4cadfc3677c9233c5470f4b0729d84e55": {
-      "model": "gpt-6-luna",
-      "answers": [
-        {
-          "type": "predicate",
-          "name": "REF001",
-          "probability": 0.43
-        },
-        {
-          "type": "predicate",
-          "name": "LOD003",
-          "probability": 0.03
-        },
-        {
-          "type": "predicate",
-          "name": "LOD002",
-          "probability": 0.02
-        },
-        {
-          "type": "predicate",
-          "name": "RED001",
-          "probability": 0.0
-        },
-        {
-          "type": "predicate",
-          "name": "stumble",
-          "probability": 0.04
-        }
-      ],
-      "usage": {
-        "input_tokens": 1046,
-        "input_tokens_details": {
-          "cached_tokens": 0,
-          "cache_write_tokens": 0
-        },
-        "output_tokens": 0,
-        "output_tokens_details": {
-          "reasoning_tokens": 0
-        },
-        "total_tokens": 1046
-      }
-    },
     "7a43f6e895b77329ce80f150c26f55f10bbf42b22c84664651001321ad486218": {
       "model": "gpt-6-luna",
       "answers": [
@@ -205,7 +163,49 @@
         "total_tokens": 1050
       }
     },
-    "50a594ddf269a0c877f39a446d954cf17e7cc51735551449ba4eb785bc3ae6a7": {
+    "f1d3736098665a452ca93d75301421a4cadfc3677c9233c5470f4b0729d84e55": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.43
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.03
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.02
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.04
+        }
+      ],
+      "usage": {
+        "input_tokens": 1046,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1046
+      }
+    },
+    "ae16d8c6fcfb0a502ce2a198181bf03d44c1b7faabd1608464396bb863cb1bef": {
       "model": "gpt-6-luna",
       "answers": [
         {
@@ -217,10 +217,15 @@
           "type": "predicate",
           "name": "not_already_covered",
           "probability": 1.0
+        },
+        {
+          "type": "predicate",
+          "name": "edit_resolves_term",
+          "probability": 1.0
         }
       ],
       "usage": {
-        "input_tokens": 673,
+        "input_tokens": 890,
         "input_tokens_details": {
           "cached_tokens": 0,
           "cache_write_tokens": 0
@@ -229,12 +234,12 @@
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 673
+        "total_tokens": 890
       }
     }
   },
   "reader_decisions": {
-    "82ae60a61162b9b03e756b958c53c46fc29c950c0762746722fd9eb0698e2e40": {
+    "52a64b0ada7dd9044d9c94c8453da27fe7af1447c7105206e9fc0d46110d40f6": {
       "rule": "none",
       "quote": "",
       "reason": "",
@@ -242,11 +247,11 @@
       "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "e4a4a82add9c2631f95c011e2e92596ded4570df167a1d85916171e65145895c": {
+    "1c0906503a577eaba1e5b09eb77933f29f6051072fc8817936fdb84e608a3c9c": {
       "rule": "LOD003",
       "quote": "crazing",
-      "reason": "“Crazing” is explicitly unfamiliar, and the instruction depends on recognizing it to decide when to adjust the glaze. The sentence does not explain what it looks like.",
-      "edit": "Briefly define crazing, for example: “If you see fine cracks in the glaze (crazing) on the test tile, raise the silica ratio in the stoneware glaze.”",
+      "reason": "The reader does not know what “crazing” means, so they cannot recognize the condition that triggers the instruction.",
+      "edit": "Explain that crazing is a network of fine cracks in the glaze, for example: “If you see crazing—a network of fine cracks in the glaze—on the test tile, raise the silica ratio in the stoneware glaze.”",
       "taught_terms": [
         "crazing"
       ],

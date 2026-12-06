@@ -34,7 +34,7 @@ from brainlint.rules.decider import PRIORITY
 if TYPE_CHECKING:
     from brainlint.config import Config
 
-DECISION_PROMPT_VERSION = "decide-v5"
+DECISION_PROMPT_VERSION = "decide-v6"
 LANGUAGE_NAMES = {"en": "English", "ru": "Russian"}
 MAX_PREFIX_CHARS = 12000
 STAGE3_PREFIX_CHARS = 6000
@@ -136,6 +136,12 @@ STAGE2_SYSTEM = (
     "ask for detail an expert already knows.\n"
     "- When returning a finding, quote MUST be an exact verbatim substring of "
     "current_sentence (or code_before if referencing code).\n"
+    "- For LOD003, the edit MUST directly explain or gloss the exact quoted term itself "
+    "(in plain words for this reader, without introducing new undefined jargon) where it stands "
+    "or immediately before it, keeping the term when the reader needs it to follow the step. "
+    "Never route around the quoted term by explaining only a neighboring symbol or formula. "
+    "Recommend removing or replacing the term ONLY when the reader does not need the term "
+    "itself to follow the step, and state why it can be replaced.\n"
     "- Write reason and smallest concrete author edit in the document language."
 )
 
@@ -163,6 +169,13 @@ STAGE3_PREDICATES = {
         "For this LOD002 missing-bridge finding, is the proposed reason and edit logically "
         "sound and accurate — i.e., does it identify a real missing connecting premise rather "
         "than asking the author to justify a factually wrong claim or supplying a non-sequitur?"
+    ),
+    "edit_resolves_term": (
+        "For this LOD003 undefined-term finding, does the proposed edit directly resolve the "
+        "stated reason by defining or glossing the exact quoted term itself in plain words "
+        "(keeping it when needed), or—if the term is unnecessary for this reader—clearly "
+        "replacing it with a plain alternative and stating why, rather than routing around it "
+        "to explain a different nearby term or symbol?"
     ),
 }
 
@@ -768,6 +781,7 @@ class LunaDecider:
                     is_relevance = signal.rule_id in ("RED001", "RED002")
                     is_misconception = signal.rule_id == "MIS001"
                     check_sound = signal.rule_id == "LOD002"
+                    check_term_edit = signal.rule_id == "LOD003"
                     if is_relevance:
                         s3_questions = [
                             {"type": "predicate", "name": name, "instructions": instr}
@@ -785,6 +799,7 @@ class LunaDecider:
                             for name, instr in STAGE3_PREDICATES.items()
                             if (name != "not_resolved_immediately" or has_lookahead)
                             and (name != "edit_logically_sound" or check_sound)
+                            and (name != "edit_resolves_term" or check_term_edit)
                         ]
                     s3_body = {
                         "model": DECISIONS_MODEL,
@@ -840,7 +855,9 @@ class LunaDecider:
                     else probs.get("not_resolved_immediately", 1.0)
                 )
                 check_sound = signal.rule_id == "LOD002"
+                check_term_edit = signal.rule_id == "LOD003"
                 p_sound = probs.get("edit_logically_sound", 1.0) if check_sound else 1.0
+                p_term_edit = probs.get("edit_resolves_term", 1.0) if check_term_edit else 1.0
 
                 blocker_floor = (
                     self.gate_covered if (is_relevance or is_misconception) else self.gate_blocker
@@ -877,6 +894,18 @@ class LunaDecider:
                     else:
                         decision.withdrawn[signal.rule_id] = ["gate"]
                     continue
+
+                if check_term_edit and (p_term_edit is None or p_term_edit < self.gate_sound):
+                    # Preserve the valid LOD003 detection but replace a misaligned edit so the
+                    # author is directed to explain the exact quoted term rather than routing
+                    # around it (#374).
+                    signal.note = (
+                        f"Кратко поясните термин «{signal.quote}» простыми словами прямо в этом "
+                        "месте, сохранив сам термин."
+                        if config.lang == "ru"
+                        else f"Define “{signal.quote}” briefly in plain words where it appears, "
+                        "keeping the term."
+                    )
 
                 if signal.rule_id == "LOD003":
                     seen = section_reported.setdefault((reader.persona_id, sent.section), set())

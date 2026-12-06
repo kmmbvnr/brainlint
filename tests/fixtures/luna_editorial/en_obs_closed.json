@@ -283,18 +283,18 @@
         "total_tokens": 1069
       }
     },
-    "4f0805569cdd384fb5f469ec1435a3deb5e0cdf4dd916a306cc7b8837cc9cdf6": {
+    "b603ff0a1e74f0d4447f724bd922ea1b22b6123d2898fa0824ff87b85eebdfc6": {
       "model": "gpt-6-luna",
       "answers": [
         {
           "type": "predicate",
           "name": "genuine_blocker",
-          "probability": 0.51
+          "probability": 0.62
         },
         {
           "type": "predicate",
           "name": "not_already_covered",
-          "probability": 0.79
+          "probability": 0.59
         },
         {
           "type": "predicate",
@@ -344,19 +344,19 @@
     }
   },
   "reader_decisions": {
-    "a78d323c82f25f7aa8123583bc28e7516754785ffd98dce04cc707d971bdffb9": {
+    "c1ac3fbbbd1881f36e73283f55be4f4a23fa28f6515ffbec6ca59be4da2fcc09": {
       "rule": "none",
       "quote": "",
-      "reason": "",
+      "reason": "The question directly matches the reader’s goal of determining whether the filter is blocked during inspection.",
       "edit": "",
       "taught_terms": [],
       "addressed_misconceptions": []
     },
-    "57c644b62641334865b204c24a139bb4c709af77da53b0bd864a3bd38ffe8b88": {
+    "837d634c0ae048df2b43b1bcc7ebbf031a4f26331daef2b80afccc0d8b85a003": {
       "rule": "REF001",
       "quote": "Each cycle",
-      "reason": "“Each cycle” refers to cycles that have not been introduced, so I cannot tell what the forty-second duration applies to.",
-      "edit": "Name or briefly define the cycle before giving its duration.",
+      "reason": "The sentence refers to a cycle, but no cycle has been introduced, so the reader cannot tell what the duration applies to.",
+      "edit": "Name or briefly introduce the cycle before giving its duration.",
       "taught_terms": [],
       "addressed_misconceptions": []
     }

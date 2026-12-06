@@ -1,0 +1,281 @@
+{
+  "version": "lod003-edit-alignment-v1",
+  "license": "CC0-1.0",
+  "note": "Pre-locked panel for #374: 1 original regression (kept separate) + 10 independent EN/RU cases (6 keep-and-define with adjacent formulas/symbols, 2 remove-unnecessary-jargon controls, 2 clean inline-defined controls).",
+  "cases": [
+    {
+      "id": "reg_ru_harmonic_mean",
+      "split": "regression",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "гармоническое среднее",
+      "neighbor_trap": "F1",
+      "concepts": {
+        "precision": {"label": "precision"},
+        "recall": {"label": "recall"},
+        "harmonic_mean": {"label": "гармоническое среднее"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Аналитик продукта, который только знакомится с метриками качества классификации.",
+          "goal": "Понять, как оценивать качество модели по двум метрикам.",
+          "overlay": {"precision": 2, "recall": 2, "harmonic_mean": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Точность (precision) показывает долю верных срабатываний, а полнота (recall) — долю найденных объектов.\n\nПоэтому смотрят на обе метрики сразу или на их гармоническое среднее, F1 = 2·P·R / (P + R).\n\nВыберите порог классификации по итоговой оценке.\n"
+    },
+    {
+      "id": "ind_en_sharpe_ratio",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "en",
+      "target_term": "Sharpe ratio",
+      "neighbor_trap": "S =",
+      "concepts": {
+        "portfolio_return": {"label": "portfolio return"},
+        "sharpe_ratio": {"label": "Sharpe ratio"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Software engineer reviewing personal index-fund performance.",
+          "goal": "Compare two funds by risk and return.",
+          "overlay": {"portfolio_return": 2, "sharpe_ratio": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Average annual return tells you how fast a fund grew, while volatility shows how widely returns swing.\n\nTo compare funds fairly, check both numbers or compute their Sharpe ratio, S = (R_p - R_f) / sigma.\n\nRank the candidate funds before rebalancing.\n"
+    },
+    {
+      "id": "ind_en_reverberation_time",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "en",
+      "target_term": "reverberation time",
+      "neighbor_trap": "RT60",
+      "concepts": {
+        "sound_absorption": {"label": "sound absorption"},
+        "reverberation_time": {"label": "reverberation time"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Podcast producer setting up a small recording room.",
+          "goal": "Decide how many acoustic panels to hang.",
+          "overlay": {"sound_absorption": 2, "reverberation_time": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Hard walls reflect speech energy while foam panels increase sound absorption.\n\nBefore ordering panels, estimate the room's reverberation time, RT60 = 0.161 · V / A.\n\nAim for clear voice recordings without deadening the room completely.\n"
+    },
+    {
+      "id": "ind_en_exponential_backoff",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "en",
+      "target_term": "exponential backoff",
+      "neighbor_trap": "wait =",
+      "concepts": {
+        "http_retry": {"label": "HTTP retry"},
+        "exponential_backoff": {"label": "exponential backoff"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Junior backend developer writing an API client.",
+          "goal": "Retry failed requests without overloading the server.",
+          "overlay": {"http_retry": 2, "exponential_backoff": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Transient timeouts are common when a remote service restarts.\n\nInstead of retrying in a tight loop, schedule retries with exponential backoff, wait = base · 2^n.\n\nCap the maximum delay so requests still fail within the caller timeout.\n"
+    },
+    {
+      "id": "ind_ru_interquartile_range",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "межквартильный размах",
+      "neighbor_trap": "IQR",
+      "concepts": {
+        "median": {"label": "медиана"},
+        "interquartile_range": {"label": "межквартильный размах"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Менеджер продукта, анализирующий время ответа сервиса.",
+          "goal": "Оценить типичный разброс задержек без влияния выбросов.",
+          "overlay": {"median": 2, "interquartile_range": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Медиана показывает типичное время ответа сервиса и не смещается из-за единичных сбоев.\n\nЧтобы оценить разброс задержек без выбросов, считают межквартильный размах, IQR = Q3 − Q1.\n\nСравните показатели за две соседние недели.\n"
+    },
+    {
+      "id": "ind_ru_reynolds_number",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "число Рейнольдса",
+      "neighbor_trap": "Re =",
+      "concepts": {
+        "flow_velocity": {"label": "скорость потока"},
+        "reynolds_number": {"label": "число Рейнольдса"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Инженер-конструктор, впервые подбирающий диаметр трубки для охлаждения.",
+          "goal": "Понять, будет ли поток жидкости спокойным или вихревым.",
+          "overlay": {"flow_velocity": 2, "reynolds_number": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "При небольшой скорости потока жидкость в трубке движется ровными слоями.\n\nЧтобы заранее определить режим течения, рассчитывают число Рейнольдса, Re = v · D / ν.\n\nПодберите диаметр трубки с запасом по потерям давления.\n"
+    },
+    {
+      "id": "ind_ru_npv",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "чистая приведённая стоимость",
+      "neighbor_trap": "NPV",
+      "concepts": {
+        "cash_flow": {"label": "денежный поток"},
+        "npv": {"label": "чистая приведённая стоимость"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Руководитель разработки, защищающий бюджет на новый проект.",
+          "goal": "Понять, окупается ли проект с учётом времени.",
+          "overlay": {"cash_flow": 2, "npv": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Проект приносит денежный поток в течение трёх лет после запуска.\n\nДля сравнения вариантов финансирования вычисляют чистую приведённую стоимость, NPV = Σ CF_t / (1 + r)^t.\n\nВыбирайте вариант с положительным итоговым значением.\n"
+    },
+    {
+      "id": "ind_en_unneeded_surfactant",
+      "split": "independent",
+      "kind": "remove_or_replace",
+      "lang": "en",
+      "target_term": "anionic surfactant",
+      "neighbor_trap": "",
+      "concepts": {
+        "anionic_surfactant": {"label": "anionic surfactant"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Homeowner cleaning eyeglasses at the kitchen sink.",
+          "goal": "Wash smudges off glasses quickly without scratching the lenses.",
+          "overlay": {"anionic_surfactant": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Rinse the lenses under lukewarm tap water to remove loose dust.\n\nRub a single drop of anionic surfactant across both lenses with clean fingertips.\n\nRinse thoroughly and dry with a soft microfiber cloth.\n"
+    },
+    {
+      "id": "ind_ru_unneeded_tenside",
+      "split": "independent",
+      "kind": "remove_or_replace",
+      "lang": "ru",
+      "target_term": "анионный тензид",
+      "neighbor_trap": "",
+      "concepts": {
+        "anionic_tenside": {"label": "анионный тензид"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Владелец очков, который просто хочет отмыть стёкла дома.",
+          "goal": "Быстро убрать следы пальцев с линз без царапин.",
+          "overlay": {"anionic_tenside": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Сполосните линзы тёплой водой из-под крана, чтобы смыть пыль.\n\nНанесите на стёкла каплю анионного тензида и аккуратно разотрите пальцами.\n\nСмойте пену и протрите очки салфеткой из микрофибры.\n"
+    },
+    {
+      "id": "ind_en_clean_control",
+      "split": "independent",
+      "kind": "clean_control",
+      "lang": "en",
+      "target_term": "Sharpe ratio",
+      "neighbor_trap": "",
+      "concepts": {
+        "portfolio_return": {"label": "portfolio return"},
+        "sharpe_ratio": {"label": "Sharpe ratio"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Software engineer reviewing personal index-fund performance.",
+          "goal": "Compare two funds by risk and return.",
+          "overlay": {"portfolio_return": 2, "sharpe_ratio": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Average annual return tells you how fast a fund grew, while volatility shows how widely returns swing.\n\nTo compare funds fairly, use the Sharpe ratio — the extra return above a risk-free rate per unit of volatility, S = (R_p - R_f) / sigma.\n\nRank the candidate funds before rebalancing.\n"
+    },
+    {
+      "id": "ind_ru_clean_control",
+      "split": "independent",
+      "kind": "clean_control",
+      "lang": "ru",
+      "target_term": "межквартильный размах",
+      "neighbor_trap": "",
+      "concepts": {
+        "median": {"label": "медиана"},
+        "interquartile_range": {"label": "межквартильный размах"}
+      },
+      "personas": [
+        {
+          "id": "target",
+          "audience": "primary",
+          "stereotype": "Менеджер продукта, анализирующий время ответа сервиса.",
+          "goal": "Оценить типичный разброс задержек без влияния выбросов.",
+          "overlay": {"median": 2, "interquartile_range": 0},
+          "misconceptions": [],
+          "load_ceiling": 3,
+          "informativeness_floor": 0
+        }
+      ],
+      "text": "Медиана показывает типичное время ответа сервиса и не смещается из-за единичных сбоев.\n\nЧтобы оценить разброс задержек без выбросов, считают межквартильный размах — ширину интервала между 25-м и 75-м процентилями (IQR = Q3 − Q1).\n\nСравните показатели за две соседние недели.\n"
+    }
+  ]
+}

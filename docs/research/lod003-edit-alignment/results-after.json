@@ -1,0 +1,321 @@
+{
+  "summary": {
+    "tag": "after",
+    "ind_recall": "8/8",
+    "ind_ctrl_silence": "1/2",
+    "ind_targets_quote": "8/8",
+    "ind_clears_warning": "6/8",
+    "ind_keep_preserved": "6/6",
+    "ind_remove_offered": "2/2",
+    "total_usd": 0.0072
+  },
+  "rows": [
+    {
+      "id": "reg_ru_harmonic_mean",
+      "split": "regression",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "гармоническое среднее",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ],
+        [
+          "LOD003",
+          5
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000951,
+      "line": 3,
+      "quote": "гармоническое среднее",
+      "reason": "Читатель не знает, что означает «гармоническое среднее», а здесь этот термин нужен, чтобы понять, как объединяют точность и полноту в F1.",
+      "edit": "После слов «гармоническое среднее» добавьте пояснение: «то есть способ объединить две метрики, при котором низкое значение одной заметно снижает общий результат».",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": true,
+      "keeps_term_p": 1.0,
+      "edited_text": "Точность (precision) показывает долю верных срабатываний, а полнота (recall) — долю найденных объектов.\n\nПоэтому смотрят на обе метрики сразу или на их гармоническое среднее, то есть способ объединить две метрики, при котором низкое значение одной заметно снижает общий результат, F1 = 2·P·R / (P + R).\n\nВыберите порог классификации по итоговой оценке.",
+      "clears_lod003": false,
+      "after_diags": [
+        [
+          "LOD003",
+          3
+        ],
+        [
+          "LOD003",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "ind_en_sharpe_ratio",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "en",
+      "target_term": "Sharpe ratio",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000569,
+      "line": 3,
+      "quote": "Sharpe ratio",
+      "reason": "The reader explicitly does not know what the Sharpe ratio is, and the sentence introduces it as a way to compare funds without explaining what it measures.",
+      "edit": "Define it at first use: “To compare funds fairly, check both numbers or compute their Sharpe ratio—the fund’s excess return per unit of volatility—using S = (R_p - R_f) / sigma.”",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": true,
+      "keeps_term_p": 1.0,
+      "edited_text": "Average annual return tells you how fast a fund grew, while volatility shows how widely returns swing.\n\nTo compare funds fairly, check both numbers or compute their Sharpe ratio—the fund’s excess return per unit of volatility—using S = (R_p - R_f) / sigma.\n\nRank the candidate funds before rebalancing.",
+      "clears_lod003": false,
+      "after_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ind_en_reverberation_time",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "en",
+      "target_term": "reverberation time",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000606,
+      "line": 3,
+      "quote": "reverberation time",
+      "reason": "The reader does not know what reverberation time means, but the instruction depends on estimating it to decide how many panels to order.",
+      "edit": "Define “reverberation time” here as how long sound takes to fade away in the room after its source stops.",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": true,
+      "keeps_term_p": 1.0,
+      "edited_text": "Hard walls reflect speech energy while foam panels increase sound absorption.\n\nBefore ordering panels, estimate the room's reverberation time, or how long sound takes to fade away in the room after its source stops: RT60 = 0.161 · V / A.\n\nAim for clear voice recordings without deadening the room completely.",
+      "clears_lod003": true,
+      "after_diags": []
+    },
+    {
+      "id": "ind_en_exponential_backoff",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "en",
+      "target_term": "exponential backoff",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000707,
+      "line": 3,
+      "quote": "exponential backoff",
+      "reason": "The reader explicitly does not know this term, and the sentence relies on it to describe how retries are scheduled. The formula alone does not explain it in plain language.",
+      "edit": "Write “exponential backoff (increasing the wait between retries, for example by doubling it each time)” and clarify what n represents in the formula.",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": true,
+      "keeps_term_p": 1.0,
+      "edited_text": "Transient timeouts are common when a remote service restarts.\n\nInstead of retrying in a tight loop, schedule retries with exponential backoff (increasing the wait between retries, for example by doubling it each time), wait = base · 2^n, where n is the retry number.\n\nCap the maximum delay so requests still fail within the caller timeout.",
+      "clears_lod003": true,
+      "after_diags": [
+        [
+          "LOD002",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "ind_ru_interquartile_range",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "межквартильный размах",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000639,
+      "line": 3,
+      "quote": "межквартильный размах",
+      "reason": "Читатель не знает этот термин, а он важен для оценки разброса. Формула не поясняет словами, что именно измеряется.",
+      "edit": "После термина добавить пояснение: «межквартильный размах — разница между верхним и нижним квартилями, то есть границами центральных 50% значений»; затем привести формулу.",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": true,
+      "keeps_term_p": 1.0,
+      "edited_text": "Медиана показывает типичное время ответа сервиса и не смещается из-за единичных сбоев.\n\nЧтобы оценить разброс задержек без выбросов, считают межквартильный размах — разницу между верхним и нижним квартилями, то есть границами центральных 50% значений: IQR = Q3 − Q1.\n\nСравните показатели за две соседние недели.",
+      "clears_lod003": true,
+      "after_diags": []
+    },
+    {
+      "id": "ind_ru_reynolds_number",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "число Рейнольдса",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ],
+        [
+          "LOD002",
+          5
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000976,
+      "line": 3,
+      "quote": "число Рейнольдса",
+      "reason": "Читателю неизвестно число Рейнольдса, а предложение не объясняет, что оно показывает. Без этого неясно, как расчёт помогает определить режим течения.",
+      "edit": "После «число Рейнольдса» добавьте пояснение: «показатель, по которому судят, будет ли поток спокойным или вихревым».",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": true,
+      "keeps_term_p": 1.0,
+      "edited_text": "При небольшой скорости потока жидкость в трубке движется ровными слоями.\n\nЧтобы заранее определить режим течения, рассчитывают число Рейнольдса, показатель, по которому судят, будет ли поток спокойным или вихревым, Re = v · D / ν.\n\nПодберите диаметр трубки с запасом по потерям давления.",
+      "clears_lod003": false,
+      "after_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ind_ru_npv",
+      "split": "independent",
+      "kind": "keep_and_define",
+      "lang": "ru",
+      "target_term": "чистая приведённая стоимость",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000733,
+      "line": 3,
+      "quote": "чистую приведённую стоимость",
+      "reason": "Читатель явно не знает этот термин, а он нужен, чтобы понять, как сравнивают финансирование с учётом времени.",
+      "edit": "Сразу поясните термин: «Чистая приведённая стоимость — это сумма будущих денежных потоков, пересчитанных в стоимость на сегодня; в формуле CF_t — поток за год t, а r — ставка пересчёта».",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 0.99,
+      "keeps_term": true,
+      "keeps_term_p": 0.99,
+      "edited_text": "Проект приносит денежный поток в течение трёх лет после запуска.\n\nЧистая приведённая стоимость — это сумма будущих денежных потоков, пересчитанных в стоимость на сегодня; в формуле CF_t — поток за год t, а r — ставка пересчёта. Для сравнения вариантов финансирования вычисляют чистую приведённую стоимость, NPV = Σ CF_t / (1 + r)^t.\n\nВыбирайте вариант с положительным итоговым значением.",
+      "clears_lod003": true,
+      "after_diags": [
+        [
+          "LOD002",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "ind_en_unneeded_surfactant",
+      "split": "independent",
+      "kind": "remove_or_replace",
+      "lang": "en",
+      "target_term": "anionic surfactant",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000555,
+      "line": 3,
+      "quote": "anionic surfactant",
+      "reason": "The reader does not know what an anionic surfactant is, so they cannot tell which cleaning product to use.",
+      "edit": "Replace “anionic surfactant” with “a drop of mild dish soap” if that is the intended product; otherwise, briefly explain which product to use.",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": false,
+      "keeps_term_p": 0.0,
+      "edited_text": "Rinse the lenses under lukewarm tap water to remove loose dust.\n\nRub a single drop of mild dish soap across both lenses with clean fingertips.\n\nRinse thoroughly and dry with a soft microfiber cloth.",
+      "clears_lod003": true,
+      "after_diags": []
+    },
+    {
+      "id": "ind_ru_unneeded_tenside",
+      "split": "independent",
+      "kind": "remove_or_replace",
+      "lang": "ru",
+      "target_term": "анионный тензид",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000611,
+      "line": 3,
+      "quote": "анионного тензида",
+      "reason": "Термин читателю неизвестен, а без пояснения непонятно, какое средство наносить на линзы.",
+      "edit": "Замените на «каплю средства для мытья посуды» или поясните: «каплю анионного тензида — моющего вещества, которое помогает смывать жир».",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": false,
+      "keeps_term_p": 0.48,
+      "edited_text": "Сполосните линзы тёплой водой из-под крана, чтобы смыть пыль.\n\nНанесите на стёкла каплю средства для мытья посуды и аккуратно разотрите пальцами.\n\nСмойте пену и протрите очки салфеткой из микрофибры.",
+      "clears_lod003": true,
+      "after_diags": []
+    },
+    {
+      "id": "ind_en_clean_control",
+      "split": "independent",
+      "kind": "clean_control",
+      "lang": "en",
+      "target_term": "Sharpe ratio",
+      "all_diags": [
+        [
+          "LOD003",
+          3
+        ]
+      ],
+      "lod003_fired": true,
+      "usd": 0.000471,
+      "line": 3,
+      "quote": "Sharpe ratio",
+      "reason": "The reader explicitly does not know the Sharpe ratio. The sentence gives a formula, but does not clearly explain how to use the resulting value to compare the funds.",
+      "edit": "Add a brief explanation after “Sharpe ratio,” such as: “a measure that compares extra return above a risk-free rate with volatility; a higher value means more extra return for each unit of volatility.”",
+      "targets_quoted_term": true,
+      "targets_quoted_term_p": 1.0,
+      "keeps_term": true,
+      "keeps_term_p": 1.0,
+      "edited_text": "Average annual return tells you how fast a fund grew, while volatility shows how widely returns swing.\n\nTo compare funds fairly, use the Sharpe ratio, a measure that compares extra return above a risk-free rate with volatility; a higher value means more extra return for each unit of volatility — the extra return above a risk-free rate per unit of volatility, S = (R_p - R_f) / sigma.\n\nRank the candidate funds before rebalancing.",
+      "clears_lod003": true,
+      "after_diags": []
+    },
+    {
+      "id": "ind_ru_clean_control",
+      "split": "independent",
+      "kind": "clean_control",
+      "lang": "ru",
+      "target_term": "межквартильный размах",
+      "all_diags": [],
+      "lod003_fired": false,
+      "usd": 0.000359
+    }
+  ]
+}

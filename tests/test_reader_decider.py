@@ -1187,3 +1187,85 @@ def test_decide_v5_mis001_gate_heard_of_only_and_lod002_screen(monkeypatch, tmp_
     s3_inp, s3_qnames = s3_seen[0]
     assert s3_qnames == ["genuine_blocker", "not_already_addressed"]
     assert any("def f(x=[]):" in b for b in s3_inp["code_before"])
+
+
+@pytest.mark.parametrize(
+    ("lang", "text", "quote", "expected_fragment"),
+    [
+        (
+            "en",
+            "Compute their harmonic mean, F1 = 2*P*R/(P+R).\n",
+            "harmonic mean",
+            "Define “harmonic mean” briefly in plain words",
+        ),
+        (
+            "ru",
+            "Поэтому смотрят на их гармоническое среднее, F1 = 2·P·R / (P + R).\n",
+            "гармоническое среднее",
+            "Кратко поясните термин «гармоническое среднее»",
+        ),
+    ],
+)
+def test_lod003_stage3_edit_alignment_corrects_misaligned_edit_without_dropping_detection(
+    monkeypatch, tmp_path, lang, text, quote, expected_fragment
+):
+    """#374: Stage 3 checks edit_resolves_term for LOD003 and repairs misaligned edits."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / f"cache_{lang}"))
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+    from brainlint.reader_decider import STAGE2_SYSTEM
+
+    # Prompt contract explicitly requires LOD003 edits to explain the quoted term itself.
+    assert "For LOD003" in STAGE2_SYSTEM
+    assert "Never route around the quoted term" in STAGE2_SYSTEM
+
+    personas = [
+        {
+            "id": "target",
+            "audience": "primary",
+            "stereotype": "Product analyst",
+            "goal": "Understand classification metrics",
+        }
+    ]
+    cfg = _base_config(personas, lang=lang)
+    s3_qnames_seen = []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            s3_qnames_seen.append([q["name"] for q in body["questions"]])
+            # Genuine LOD003 blocker, but Stage 2 wrote a misaligned edit explaining F1 instead.
+            return _preds(
+                {
+                    "genuine_blocker": 0.92,
+                    "not_already_covered": 0.95,
+                    "edit_resolves_term": 0.10,
+                },
+                body,
+            )
+        return _preds({"LOD003": 0.95, "stumble": 0.80}, body)
+
+    def stage2_fn(req):
+        return {
+            "rule": "LOD003",
+            "quote": quote,
+            "reason": f"The term {quote} is not explained.",
+            "edit": "Briefly explain that F1 combines precision and recall.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    res = lint(
+        make_source(f"metrics_{lang}.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    assert len(res.diagnostics) == 1
+    assert res.diagnostics[0].rule_id == "LOD003"
+    assert "edit_resolves_term" in s3_qnames_seen[0]
+    assert expected_fragment in res.diagnostics[0].message
+    assert "F1 combines" not in res.diagnostics[0].message
