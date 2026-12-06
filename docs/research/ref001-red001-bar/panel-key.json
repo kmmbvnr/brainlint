@@ -1,0 +1,242 @@
+{
+  "en-ref-preceding__positive__target": {
+    "expect": "finding",
+    "rule": "REF001",
+    "line": 5,
+    "group": "REF001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "en-ref-preceding__control__target": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "clean_control",
+    "control_class": "resolved_by_preceding_text",
+    "harmful_if_flagged": false
+  },
+  "en-ref-preceding__control__expert": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "expert_control",
+    "control_class": "resolved_by_preceding_text",
+    "harmful_if_flagged": false
+  },
+  "en-ref-codeblock__positive__target": {
+    "expect": "finding",
+    "rule": "REF001",
+    "line": 4,
+    "group": "REF001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "en-ref-codeblock__control__target": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "clean_control",
+    "control_class": "resolved_by_code_block",
+    "harmful_if_flagged": false
+  },
+  "en-ref-codeblock__control__expert": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "expert_control",
+    "control_class": "resolved_by_code_block",
+    "harmful_if_flagged": false
+  },
+  "ru-ref-heading__positive__target": {
+    "expect": "finding",
+    "rule": "REF001",
+    "line": 4,
+    "group": "REF001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "ru-ref-heading__control__target": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "clean_control",
+    "control_class": "resolved_by_heading",
+    "harmful_if_flagged": false
+  },
+  "ru-ref-heading__control__expert": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "expert_control",
+    "control_class": "resolved_by_heading",
+    "harmful_if_flagged": false
+  },
+  "ru-ref-cataphora__positive__novice": {
+    "expect": "finding",
+    "rule": "REF001",
+    "line": 5,
+    "group": "REF001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "ru-ref-cataphora__control__novice": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "clean_control",
+    "control_class": "resolved_by_immediate_cataphora",
+    "harmful_if_flagged": false
+  },
+  "ru-ref-cataphora__control__expert": {
+    "expect": "silence",
+    "rule": "REF001",
+    "group": "REF001",
+    "role": "expert_control",
+    "control_class": "resolved_by_immediate_cataphora",
+    "harmful_if_flagged": false
+  },
+  "en-red-lookup__positive__target": {
+    "expect": "finding",
+    "rule": "RED001",
+    "line": 4,
+    "group": "RED001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "en-red-lookup__control__target": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "clean_control",
+    "control_class": "lookup_table_entries",
+    "harmful_if_flagged": true
+  },
+  "en-red-lookup__control__expert": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "expert_control",
+    "control_class": "lookup_table_entries",
+    "harmful_if_flagged": true
+  },
+  "en-red-provenance__positive__target": {
+    "expect": "finding",
+    "rule": "RED001",
+    "line": 4,
+    "group": "RED001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "en-red-provenance__control__target": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "clean_control",
+    "control_class": "provenance_line",
+    "harmful_if_flagged": true
+  },
+  "en-red-provenance__control__expert": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "expert_control",
+    "control_class": "provenance_line",
+    "harmful_if_flagged": true
+  },
+  "en-red-recap__positive__novice": {
+    "expect": "finding",
+    "rule": "RED001",
+    "line": 4,
+    "group": "RED001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "en-red-recap__control__novice": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "clean_control",
+    "control_class": "recap_before_new_step",
+    "harmful_if_flagged": true
+  },
+  "en-red-recap__control__expert": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "expert_control",
+    "control_class": "recap_before_new_step",
+    "harmful_if_flagged": true
+  },
+  "ru-red-bridge__positive__novice": {
+    "expect": "finding",
+    "rule": "RED001",
+    "line": 4,
+    "group": "RED001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "ru-red-bridge__control__novice": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "clean_control",
+    "control_class": "expert_boring_novice_needed_bridge",
+    "harmful_if_flagged": true
+  },
+  "ru-red-bridge__control__expert": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "expert_control",
+    "control_class": "expert_boring_novice_needed_bridge",
+    "harmful_if_flagged": true
+  },
+  "ru-red-later-ref__positive__target": {
+    "expect": "finding",
+    "rule": "RED001",
+    "line": 4,
+    "group": "RED001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "ru-red-later-ref__control__target": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "clean_control",
+    "control_class": "removal_breaks_later_reference",
+    "harmful_if_flagged": true
+  },
+  "ru-red-later-ref__control__expert": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "expert_control",
+    "control_class": "removal_breaks_later_reference",
+    "harmful_if_flagged": true
+  },
+  "ru-red-lookup-list__positive__target": {
+    "expect": "finding",
+    "rule": "RED001",
+    "line": 4,
+    "group": "RED001",
+    "role": "positive",
+    "harmful_if_flagged": false
+  },
+  "ru-red-lookup-list__control__target": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "clean_control",
+    "control_class": "lookup_table_and_provenance_ru",
+    "harmful_if_flagged": true
+  },
+  "ru-red-lookup-list__control__expert": {
+    "expect": "silence",
+    "rule": "RED001",
+    "group": "RED001",
+    "role": "expert_control",
+    "control_class": "lookup_table_and_provenance_ru",
+    "harmful_if_flagged": true
+  }
+}

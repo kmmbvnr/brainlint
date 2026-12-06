@@ -1,0 +1,317 @@
+{
+  "study": "ref001-red001-bar",
+  "issue": 382,
+  "description": "10 distinct EN+RU non-mirrored topics evaluating REF001 (4 topics: preceding text, code block, heading, immediate cataphora) and RED001 (6 topics: lookup table, provenance line, recap before new step, novice-needed bridge, later-reference dependency, RU lookup list) across novice, target, and expert personas.",
+  "topics": [
+    {
+      "id": "en-ref-preceding",
+      "lang": "en",
+      "target_rule": "REF001",
+      "control_class": "resolved_by_preceding_text",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Field technician servicing residential rooftop solar arrays",
+          "goal": "Roll back a microinverter firmware update safely without disconnecting the main breaker.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Senior power-electronics engineer who writes microinverter firmware",
+          "goal": "Verify the rollback procedure for field technicians.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Rolling back microinverter firmware\n\nOpen the local service web page while the array is producing steady midday power.\nCheck that the gateway reports every unit online before you start.\nApply these changes before clicking the restart button so the grid relay does not trip.\nWait two minutes and confirm the previous version number appears in the status table.\n"
+        },
+        "control": {
+          "text": "# Rolling back microinverter firmware\n\nOpen the local service web page while the array is producing steady midday power.\nRaise the voltage ceiling to 253 V and extend the ramp timeout to 45 seconds in the safety tab.\nApply these changes before clicking the restart button so the grid relay does not trip.\nWait two minutes and confirm the previous version number appears in the status table.\n"
+        }
+      }
+    },
+    {
+      "id": "en-ref-codeblock",
+      "lang": "en",
+      "target_rule": "REF001",
+      "control_class": "resolved_by_code_block",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Backend web developer configuring an Nginx reverse proxy",
+          "goal": "Enable persistent upstream connections to a local application server.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Site reliability engineer managing high-traffic Nginx clusters",
+          "goal": "Check the upstream keepalive configuration snippet.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Keeping Nginx upstream connections open\n\nOpening a new TCP connection for every API request adds avoidable latency under load.\nPoint your firewall allowlist at the upstream port from the earlier snippet before reloading Nginx.\nRun `nginx -t` to confirm the syntax is valid, then reload the worker processes.\n"
+        },
+        "control": {
+          "text": "# Keeping Nginx upstream connections open\n\nOpening a new TCP connection for every API request adds avoidable latency under load.\n\n```nginx\nupstream api_backend {\n    server 10.0.0.12:8080;\n    keepalive 32;\n}\n```\n\nPoint your firewall allowlist at that upstream port before reloading Nginx.\nRun `nginx -t` to confirm the syntax is valid, then reload the worker processes.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-ref-heading",
+      "lang": "ru",
+      "target_rule": "REF001",
+      "control_class": "resolved_by_heading",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Системный администратор Linux, настраивающий ночные резервные копии",
+          "goal": "Настроить автоматическую очистку старых архивов без потери месячных снимков.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Ведущий инженер инфраструктуры, много лет работающий с резервным копированием",
+          "goal": "Проверить правила очистки архивов в регламенте.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Очистка старых резервных копий\n\nПеред запуском очистки убедитесь, что ночное копирование уже завершилось без ошибок.\nЗапустите очистку по указанной выше схеме хранения, чтобы удалить лишние снимки.\nПосле удаления выполните сжатие хранилища и проверьте свободное место на диске.\n"
+        },
+        "control": {
+          "text": "# Схема хранения: 7 дневных, 4 недельных и 6 месячных копий\n\nПеред запуском очистки убедитесь, что ночное копирование уже завершилось без ошибок.\nЗапустите очистку по указанной выше схеме хранения, чтобы удалить лишние снимки.\nПосле удаления выполните сжатие хранилища и проверьте свободное место на диске.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-ref-cataphora",
+      "lang": "ru",
+      "target_rule": "REF001",
+      "control_class": "resolved_by_immediate_cataphora",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий владелец домашней теплицы, впервые настраивающий измеритель кислотности воды",
+          "goal": "Точно откалибровать прибор перед поливом рассады.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Агроном коммерческой теплицы, ежедневно работающий с питательными растворами",
+          "goal": "Проверить памятку по калибровке прибора.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Калибровка измерителя кислотности воды\n\nПромойте стеклянный датчик чистой дистиллированной водой и аккуратно промокните его салфеткой.\nОпустите датчик в контрольный раствор и дождитесь стабильных цифр на экране.\nОбязательно учтите предыдущую температурную поправку, иначе показания сдвинутся.\nЗапишите итоговое значение в журнал полива.\n"
+        },
+        "control": {
+          "text": "# Калибровка измерителя кислотности воды\n\nПромойте стеклянный датчик чистой дистиллированной водой и аккуратно промокните его салфеткой.\nОпустите датчик в контрольный раствор и дождитесь стабильных цифр на экране.\nПеред записью внесите следующую поправку на температуру: если вода теплее 25 °C на каждые 5 градусов, прибавьте к показанию 0,03 единицы.\nЗапишите итоговое значение в журнал полива.\n"
+        }
+      }
+    },
+    {
+      "id": "en-red-lookup",
+      "lang": "en",
+      "target_rule": "RED001",
+      "control_class": "lookup_table_entries",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Application developer integrating outgoing payment webhooks",
+          "goal": "Know how the delivery service treats each HTTP response code from our endpoint.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Staff distributed-systems engineer maintaining webhook delivery queues",
+          "goal": "Audit the retry policy table for completeness.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Webhook delivery response codes\n\nReturn HTTP 200 within five seconds to confirm receipt of an event.\nIn other words, paying close attention to these response codes is very important because handling them properly matters a great deal for every integration.\nAny 5xx status triggers exponential retries for up to six hours before the event moves to the dead-letter queue.\n"
+        },
+        "control": {
+          "text": "# Webhook delivery response codes\n\nEach HTTP status returned by your endpoint controls the retry queue:\n\n- `200`: delivery confirmed, remove event from queue.\n- `410`: endpoint permanently disabled, stop retries immediately.\n- `429`: rate limited, retry after the `Retry-After` header interval.\n- `503`: temporary outage, retry with exponential backoff for up to six hours.\n"
+        }
+      }
+    },
+    {
+      "id": "en-red-provenance",
+      "lang": "en",
+      "target_rule": "RED001",
+      "control_class": "provenance_line",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Homeowner reading an annual municipal tap-water safety notice",
+          "goal": "Check whether tap-water lead levels meet the federal action limit and where the figures came from.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Environmental chemist auditing municipal water compliance summaries",
+          "goal": "Verify reported lead levels and test traceability.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Annual tap-water lead summary\n\nThe 90th-percentile lead concentration across sampled homes was 3.2 parts per billion, well below the 15 ppb action limit.\nTo put it another way, the measured value stays safely under the allowed ceiling and does not exceed that threshold.\nHomes built before 1986 can still request a free faucet test kit from the utility office.\n"
+        },
+        "control": {
+          "text": "# Annual tap-water lead summary\n\nThe 90th-percentile lead concentration across sampled homes was 3.2 parts per billion, well below the 15 ppb action limit.\nSource: Municipal Water Laboratory batch #2026-Q3, EPA Method 200.8, audited 2026-10-14.\nHomes built before 1986 can still request a free faucet test kit from the utility office.\n"
+        }
+      }
+    },
+    {
+      "id": "en-red-recap",
+      "lang": "en",
+      "target_rule": "RED001",
+      "control_class": "recap_before_new_step",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Recreational paddler replacing a torn latex neck seal on a drysuit for the first time",
+          "goal": "Glue and trim the new neck gasket cleanly without ruining the seal.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Marine gear repair technician who replaces drysuit gaskets weekly",
+          "goal": "Review the customer repair leaflet for accuracy.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Replacing a drysuit neck gasket\n\nPress the glued latex collar flat against the drysuit ring and let the adhesive cure overnight for twelve hours.\nAs we have already noted above, taking your time and following each instruction carefully is always the best way to achieve good results.\nCut only one guide ring off the collar at a time with sharp scissors so the opening does not become too loose.\n"
+        },
+        "control": {
+          "text": "# Replacing a drysuit neck gasket\n\nPress the glued latex collar flat against the drysuit ring and let the adhesive cure overnight for twelve hours.\nCheck that the seam lies smooth around the whole ring before lifting the suit off the form.\nWith the cured latex collar now firmly bonded to the neck ring, trim only one guide ring at a time with sharp scissors so the opening does not become too loose.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-red-bridge",
+      "lang": "ru",
+      "target_rule": "RED001",
+      "control_class": "expert_boring_novice_needed_bridge",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Новый сотрудник отдела продаж, ранее входивший в рабочие сервисы только по кодам из SMS",
+          "goal": "Понять, зачем нужен физический USB-ключ для входа и как им пользоваться каждый день.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Специалист по информационной безопасности, внедряющий аппаратные ключи в компании",
+          "goal": "Проверить вводную памятку для сотрудников на точность и отсутствие лишнего шума.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Вход в рабочую почту по USB-ключу\n\nС понедельника вход в корпоративную почту подтверждается прикосновением к аппаратному USB-ключу вместо кода из SMS.\nИными словами, приведённое выше требование означает ровно то же самое, и этому важному правилу должны следовать все сотрудники.\nПри первом входе вставьте ключ в свободный порт и коснитесь металлического контакта, когда браузер покажет запрос.\n"
+        },
+        "control": {
+          "text": "# Вход в рабочую почту по USB-ключу\n\nС понедельника вход в корпоративную почту подтверждается прикосновением к аппаратному USB-ключу вместо кода из SMS.\nВ отличие от кода из SMS, который можно случайно продиктовать на поддельном сайте, браузер автоматически сверяет точный адрес страницы перед тем, как передать запрос ключу.\nПри первом входе вставьте ключ в свободный порт и коснитесь металлического контакта, когда браузер покажет запрос.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-red-later-ref",
+      "lang": "ru",
+      "target_rule": "RED001",
+      "control_class": "removal_breaks_later_reference",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Домашний пользователь Linux, собирающий сетевое хранилище для семейных фотографий",
+          "goal": "Настроить зеркальный массив из двух дисков и регулярную проверку целостности файлов.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер систем хранения данных, настраивающий отказоустойчивые массивы",
+          "goal": "Проверить краткую инструкцию по сборке зеркального массива.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Сборка домашнего хранилища из двух дисков\n\nОбъедините два одинаковых диска в зеркальный том `photos`, чтобы выход одного накопителя из строя не привёл к потере архива.\nТаким образом, правильная и грамотная организация дисков играет важную роль и имеет большое значение для надёжной работы домашнего хранилища.\nВключите ежемесячную проверку контрольных сумм, чтобы система находила скрытые ошибки чтения до замены диска.\n"
+        },
+        "control": {
+          "text": "# Сборка домашнего хранилища из двух дисков\n\nОбъедините два одинаковых диска в зеркальный том `photos` и включите автоматическую ежемесячную проверку контрольных сумм.\nЕсли во время этой ежемесячной проверки система обнаружит повреждённый блок на одном диске, она незаметно восстановит его с исправной копии в томе `photos`.\nПосле завершения проверки просмотрите краткий отчёт о состоянии обоих дисков.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-red-lookup-list",
+      "lang": "ru",
+      "target_rule": "RED001",
+      "control_class": "lookup_table_and_provenance_ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Сотрудник небольшого склада, проходящий ежегодный инструктаж по пожарной безопасности",
+          "goal": "Быстро выбрать правильный огнетушитель в зависимости от того, что загорелось.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер по охране труда и пожарной безопасности предприятия",
+          "goal": "Проверить складскую памятку на соответствие правилам.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Выбор огнетушителя на складе\n\nДля тушения электрощита под напряжением используйте углекислотный огнетушитель и не применяйте водный.\nДругими словами, правильный выбор подходящего типа огнетушителя крайне важен, и к этому вопросу всегда следует подходить со всей ответственностью.\nПеред применением сорвите пломбу, выдерните чеку и направьте раструб в основание пламени.\n"
+        },
+        "control": {
+          "text": "# Выбор огнетушителя на складе\n\nПодбирайте баллон по классу возгорания на этикетке:\n\n- Класс A (бумага, картон, дерево) — водный или порошковый.\n- Класс B (горючие жидкости, масла) — порошковый или углекислотный.\n- Класс E (электрооборудование под напряжением) — углекислотный.\n\nНормативная основа: СП 9.13130.2009, таблица А.1.\n"
+        }
+      }
+    }
+  ]
+}

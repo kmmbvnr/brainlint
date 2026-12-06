@@ -47,7 +47,7 @@ By default, Brainlint enables the rules with measured recall and clean control s
 | LOD003 | undefined-term | enabled | Uses a term the persona does not know as if it were known |
 | MIS001 | misconception-clash | enabled | Contradicts the persona's misconception without addressing it |
 | REF001 | dangling-reference | enabled | Refers to something the text never introduced: "these things", "the earlier renames" |
-| RED001 | redundant | enabled | Adds nothing for this persona: empty filler or pure repetition |
+| RED001 | redundant | enabled (conservative) | Adds nothing for this persona: empty filler or pure repetition (kept conservative with 0 harmful cuts on protected controls and D9; low recall by design until calibrated — see #382) |
 | LOD001 | overload | experimental | Too many new or not-yet-integrated elements in one step |
 | MEM001 | cold-reference | experimental | A concept reused after it went cold, without a reminder |
 | RED002 | off-goal | experimental | Content irrelevant to the persona's reading goal |
