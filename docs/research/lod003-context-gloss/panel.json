@@ -1,0 +1,319 @@
+{
+  "study": "lod003-context-gloss",
+  "issue": 383,
+  "description": "8 distinct non-mirrored EN+RU topics, each with 4 shuffled variants (v1..v4) covering explicit definition, in-context role gloss, bare level 0-1 blocker, and partial description, plus expert readers. Variant letters are shuffled per topic so an independent blind reviewer can author panel-key.json without knowing author intent.",
+  "topics": [
+    {
+      "id": "en-gloss-backpressure",
+      "lang": "en",
+      "target_term": "backpressure",
+      "concepts": {
+        "backpressure": "backpressure",
+        "stream_pipeline": "stream pipeline"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Junior JavaScript developer writing their first large CSV export endpoint",
+          "goal": "Export a 5 GB report to disk without crashing the server with an out-of-memory error.",
+          "overlay": {"backpressure": 0, "stream_pipeline": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Senior Node.js runtime engineer who maintains streaming I/O libraries",
+          "goal": "Review the export guide for technical accuracy.",
+          "overlay": {"backpressure": 3, "stream_pipeline": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Exporting large CSV reports safely\n\nOpen a readable query stream and connect it to a writable file stream with `pipeline()`.\nWhen the disk writes slower than the database reads, the writable stream signals backpressure so the readable stream pauses until the buffer drains.\nKeep the chunk size modest so memory usage stays flat across the whole export.\n"
+        },
+        "v2": {
+          "text": "# Exporting large CSV reports safely\n\nOpen a readable query stream and connect it to a writable file stream with `pipeline()`.\nCheck `stream.write()` and handle backpressure before reading the next batch of rows.\nKeep the chunk size modest so memory usage stays flat across the whole export.\n"
+        },
+        "v3": {
+          "text": "# Exporting large CSV reports safely\n\nOpen a readable query stream and connect it to a writable file stream with `pipeline()`.\nWatch for backpressure during heavy disk writes so buffered rows do not pile up indefinitely.\nKeep the chunk size modest so memory usage stays flat across the whole export.\n"
+        },
+        "v4": {
+          "text": "# Exporting large CSV reports safely\n\nOpen a readable query stream and connect it to a writable file stream with `pipeline()`.\nBackpressure is the flow-control signal a slower consumer sends to pause a faster producer while its buffer drains.\nKeep the chunk size modest so memory usage stays flat across the whole export.\n"
+        }
+      }
+    },
+    {
+      "id": "en-gloss-torque-yield",
+      "lang": "en",
+      "target_term": "torque-to-yield bolts",
+      "concepts": {
+        "torque_to_yield": "torque-to-yield bolts",
+        "torque_wrench": "torque wrench"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Weekend car owner replacing a cylinder head gasket for the first time",
+          "goal": "Tighten the cylinder head fasteners safely so the new gasket seals without snapping a bolt.",
+          "overlay": {"torque_to_yield": 1, "torque_wrench": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Master automotive engine machinist rebuilding aluminum cylinder heads daily",
+          "goal": "Verify the fastener replacement note.",
+          "overlay": {"torque_to_yield": 3, "torque_wrench": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Tightening cylinder head fasteners\n\nClean every threaded hole in the engine block with compressed air before lowering the head into place.\nInstall a brand-new set of torque-to-yield bolts instead of reusing the original fasteners.\nTighten the fasteners in the spiral sequence printed on the gasket sheet.\n"
+        },
+        "v2": {
+          "text": "# Tightening cylinder head fasteners\n\nClean every threaded hole in the engine block with compressed air before lowering the head into place.\nTorque-to-yield bolts are single-use fasteners designed to stretch permanently during final tightening so clamping force stays uniform.\nInstall a fresh set and tighten them in the spiral sequence printed on the gasket sheet.\n"
+        },
+        "v3": {
+          "text": "# Tightening cylinder head fasteners\n\nClean every threaded hole in the engine block with compressed air before lowering the head into place.\nAlways replace the factory torque-to-yield bolts with a new set because they stretch permanently on first use and cannot hold clamping force a second time.\nTighten the new set in the spiral sequence printed on the gasket sheet.\n"
+        },
+        "v4": {
+          "text": "# Tightening cylinder head fasteners\n\nClean every threaded hole in the engine block with compressed air before lowering the head into place.\nReplace the factory torque-to-yield bolts because old ones can weaken and fail after removal.\nTighten the new set in the spiral sequence printed on the gasket sheet.\n"
+        }
+      }
+    },
+    {
+      "id": "en-gloss-ephemeral-port",
+      "lang": "en",
+      "target_term": "ephemeral ports",
+      "concepts": {
+        "ephemeral_port": "ephemeral ports",
+        "tcp_port": "TCP port"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Web application developer configuring strict outbound firewall rules for the first time",
+          "goal": "Allow HTTPS API responses back into the server without blocking return traffic.",
+          "overlay": {"ephemeral_port": 0, "tcp_port": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Network security engineer writing stateless firewall ACLs",
+          "goal": "Review the stateless firewall checklist.",
+          "overlay": {"ephemeral_port": 3, "tcp_port": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Allowing return traffic on a stateless firewall\n\nAllow outbound TCP connections to destination port 443 so the server can reach the payment API.\nOpen inbound traffic on ephemeral ports in your stateless rule set so replies reach the client socket.\nTest the rule with a short curl request before applying it to production.\n"
+        },
+        "v2": {
+          "text": "# Allowing return traffic on a stateless firewall\n\nAllow outbound TCP connections to destination port 443 so the server can reach the payment API.\nEphemeral ports are short-lived high-numbered ports (32768–60999 on Linux) that the operating system assigns temporarily as the source port of each outbound connection.\nOpen inbound replies to that range in your stateless rule set, then test with curl.\n"
+        },
+        "v3": {
+          "text": "# Allowing return traffic on a stateless firewall\n\nAllow outbound TCP connections to destination port 443 so the server can reach the payment API.\nBecause the server picks a temporary high port (32768–60999) for each outgoing call, allow inbound replies back to those ephemeral ports in your stateless rule set.\nTest the rule with a short curl request before applying it to production.\n"
+        },
+        "v4": {
+          "text": "# Allowing return traffic on a stateless firewall\n\nAllow outbound TCP connections to destination port 443 so the server can reach the payment API.\nAllow inbound return packets on the server's ephemeral ports rather than only port 443.\nTest the rule with a short curl request before applying it to production.\n"
+        }
+      }
+    },
+    {
+      "id": "en-gloss-thermal-bridge",
+      "lang": "en",
+      "target_term": "thermal bridge",
+      "concepts": {
+        "thermal_bridge": "thermal bridge",
+        "vapor_barrier": "vapor barrier"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Homeowner planning winter insulation for an apartment with a projecting concrete balcony",
+          "goal": "Prevent indoor condensation and mold near the balcony doorway during freezing weather.",
+          "overlay": {"thermal_bridge": 1, "vapor_barrier": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Building-envelope architect modeling heat loss in concrete residential structures",
+          "goal": "Check the homeowner condensation note.",
+          "overlay": {"thermal_bridge": 3, "vapor_barrier": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Preventing condensation near a concrete balcony\n\nCheck the indoor ceiling strip right above the balcony door for damp patches during cold snaps.\nA thermal bridge is a continuous path of conductive material, such as solid concrete, that carries heat directly through the insulated wall to the cold outside air.\nWrap the slab edge in rigid foam insulation before sealing the interior vapor barrier.\n"
+        },
+        "v2": {
+          "text": "# Preventing condensation near a concrete balcony\n\nCheck the indoor ceiling strip right above the balcony door for damp patches during cold snaps.\nWrap the slab edge in rigid foam so the cold concrete cannot act as a thermal bridge that conducts outdoor cold straight into the indoor ceiling.\nSeal the interior vapor barrier cleanly around the doorway frame.\n"
+        },
+        "v3": {
+          "text": "# Preventing condensation near a concrete balcony\n\nCheck the indoor ceiling strip right above the balcony door for damp patches during cold snaps.\nEliminate the thermal bridge at the balcony slab edge before closing up the interior vapor barrier.\nKeep indoor humidity below fifty percent during freezing weeks.\n"
+        },
+        "v4": {
+          "text": "# Preventing condensation near a concrete balcony\n\nCheck the indoor ceiling strip right above the balcony door for damp patches during cold snaps.\nInsulate the balcony slab edge to reduce the thermal bridge that makes the indoor ceiling stay colder than the rest of the room.\nSeal the interior vapor barrier cleanly around the doorway frame.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-gloss-hydrohammer",
+      "lang": "ru",
+      "target_term": "гидроудар",
+      "concepts": {
+        "hydrohammer": "гидроудар",
+        "shutoff_valve": "запорный кран"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Владелец квартиры, впервые самостоятельно подключающий стиральную машину к водопроводу",
+          "goal": "Подключить подачу воды так, чтобы гибкий шланг и соединения не потекли при работе машины.",
+          "overlay": {"hydrohammer": 0, "shutoff_valve": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер-сантехник, проектирующий внутридомовые системы водоснабжения",
+          "goal": "Проверить памятку по защите узла подключения стиральной машины.",
+          "overlay": {"hydrohammer": 3, "shutoff_valve": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Защита подводки стиральной машины\n\nПерекройте запорный кран перед установкой тройника на трубу холодной воды.\nКогда электромагнитный клапан машины резко захлопывается, поток воды останавливается мгновенно, вызывая гидроудар — короткий скачок давления, способный разорвать слабый шланг.\nПоставьте компактный гаситель перед гибкой подводкой и проверьте соединения под давлением.\n"
+        },
+        "v2": {
+          "text": "# Защита подводки стиральной машины\n\nПерекройте запорный кран перед установкой тройника на трубу холодной воды.\nУстановите защиту от гидроудара перед гибкой подводкой, чтобы не повредить соединения.\nПосле сборки откройте подачу воды и проверьте резьбу сухой салфеткой.\n"
+        },
+        "v3": {
+          "text": "# Защита подводки стиральной машины\n\nПерекройте запорный кран перед установкой тройника на трубу холодной воды.\nГидроудар — это резкий кратковременный скачок давления в трубе при внезапной остановке потока воды.\nУстановите компактный гаситель перед гибкой подводкой и проверьте соединения под давлением.\n"
+        },
+        "v4": {
+          "text": "# Защита подводки стиральной машины\n\nПерекройте запорный кран перед установкой тройника на трубу холодной воды.\nПоставьте небольшой гаситель перед шлангом, чтобы смягчить гидроудар при закрытии клапана машины.\nПосле сборки откройте подачу воды и проверьте резьбу сухой салфеткой.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-gloss-deadlock",
+      "lang": "ru",
+      "target_term": "взаимная блокировка",
+      "concepts": {
+        "deadlock": "взаимная блокировка",
+        "sql_transaction": "SQL-транзакция"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий разработчик платёжного сервиса, пишущий переводы между двумя счетами",
+          "goal": "Обновлять балансы двух счетов в одной транзакции без зависания параллельных переводов.",
+          "overlay": {"deadlock": 1, "sql_transaction": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Архитектор высоконагруженных транзакционных СУБД",
+          "goal": "Проверить рекомендацию по порядку блокировки строк.",
+          "overlay": {"deadlock": 3, "sql_transaction": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Перевод между двумя счетами в транзакции\n\nОткрывайте одну SQL-транзакцию для списания и зачисления, чтобы деньги не исчезли при сбое.\nВсегда блокируйте строки счетов в порядке возрастания их идентификатора, чтобы не возникала взаимная блокировка.\nПосле обновления обеих записей зафиксируйте транзакцию и верните результат клиенту.\n"
+        },
+        "v2": {
+          "text": "# Перевод между двумя счетами в транзакции\n\nОткрывайте одну SQL-транзакцию для списания и зачисления, чтобы деньги не исчезли при сбое.\nВзаимная блокировка — это ситуация, когда две параллельные транзакции удерживают нужные друг другу строки и бесконечно ждут их освобождения.\nБлокируйте счета в порядке возрастания идентификатора, чтобы обе транзакции захватывали строки в одном порядке.\n"
+        },
+        "v3": {
+          "text": "# Перевод между двумя счетами в транзакции\n\nОткрывайте одну SQL-транзакцию для списания и зачисления, чтобы деньги не исчезли при сбое.\nВсегда захватывайте строки счетов по возрастанию идентификатора: иначе два встречных перевода удержат по одному счёту и попадут во взаимную блокировку, бесконечно ожидая друг друга.\nПосле обновления обеих записей зафиксируйте транзакцию и верните результат клиенту.\n"
+        },
+        "v4": {
+          "text": "# Перевод между двумя счетами в транзакции\n\nОткрывайте одну SQL-транзакцию для списания и зачисления, чтобы деньги не исчезли при сбое.\nЗахватывайте строки счетов по возрастанию идентификатора, чтобы параллельные переводы не остановились из-за взаимной блокировки.\nПосле обновления обеих записей зафиксируйте транзакцию и верните результат клиенту.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-gloss-cold-joint",
+      "lang": "ru",
+      "target_term": "холодный шов",
+      "concepts": {
+        "cold_joint": "холодный шов",
+        "formwork": "опалубка"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Частный застройщик, впервые заливающий ленточный фундамент под мастерскую",
+          "goal": "Организовать подачу бетона так, чтобы лента получилась монолитной и не треснула по границе слоёв.",
+          "overlay": {"cold_joint": 0, "formwork": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер-конструктор монолитного железобетона",
+          "goal": "Проверить памятку по непрерывному бетонированию фундамента.",
+          "overlay": {"cold_joint": 3, "formwork": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Непрерывная заливка ленточного фундамента\n\nПроверьте жёсткость опалубки и расставьте миксеры по графику с интервалом не более сорока минут.\nНе допускайте образования холодного шва между машинами при температуре выше двадцати градусов.\nУплотняйте каждый свежий слой глубинным вибратором с заходом в предыдущий.\n"
+        },
+        "v2": {
+          "text": "# Непрерывная заливка ленточного фундамента\n\nПроверьте жёсткость опалубки и расставьте миксеры по графику с интервалом не более сорока минут.\nХолодный шов — это ослабленная граница между уже схватившимся слоем бетона и свежей порцией, которая не перемешивается с ним в единый монолит.\nУплотняйте каждый свежий слой глубинным вибратором с заходом в предыдущий.\n"
+        },
+        "v3": {
+          "text": "# Непрерывная заливка ленточного фундамента\n\nПроверьте жёсткость опалубки и расставьте миксеры по графику с интервалом не более сорока минут.\nЕсли нижний слой успеет схватиться до прихода следующей машины, свежий бетон не соединится с ним в монолит и образует ослабленный холодный шов.\nУплотняйте каждый свежий слой глубинным вибратором с заходом в предыдущий.\n"
+        },
+        "v4": {
+          "text": "# Непрерывная заливка ленточного фундамента\n\nПроверьте жёсткость опалубки и расставьте миксеры по графику с интервалом не более сорока минут.\nНе делайте долгих пауз между машинами, чтобы на стыке слоёв не появился холодный шов.\nУплотняйте каждый свежий слой глубинным вибратором с заходом в предыдущий.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-gloss-impedance",
+      "lang": "ru",
+      "target_term": "импеданс",
+      "concepts": {
+        "impedance": "импеданс",
+        "audio_interface": "аудиоинтерфейс"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий подкастер, выбирающий первые проводные наушники для монтажа голоса",
+          "goal": "Выбрать наушники, которые будут играть достаточно громко от недорогого USB-аудиоинтерфейса без отдельного усилителя.",
+          "overlay": {"impedance": 1, "audio_interface": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Звукоинженер мастеринговой студии",
+          "goal": "Проверить совет по подбору наушников к USB-интерфейсу.",
+          "overlay": {"impedance": 3, "audio_interface": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Выбор наушников для компактного аудиоинтерфейса\n\nПроверьте паспортную мощность выхода на наушники у вашего USB-аудиоинтерфейса.\nИмпеданс — это электрическое сопротивление наушников переменному аудиосигналу, измеряемое в омах: чем оно выше, тем большее напряжение нужно для той же громкости.\nДля компактного интерфейса с питанием по USB выбирайте модель в пределах 32–80 Ом.\n"
+        },
+        "v2": {
+          "text": "# Выбор наушников для компактного аудиоинтерфейса\n\nПроверьте паспортную мощность выхода на наушники у вашего USB-аудиоинтерфейса.\nДля интерфейса с питанием по USB выбирайте модели с низким импедансом — не выше 80 Ом, иначе сопротивление нагрузки окажется слишком велико и звук выйдет тихим.\nПеред покупкой проверьте длину кабеля и наличие переходника на 6,3 мм.\n"
+        },
+        "v3": {
+          "text": "# Выбор наушников для компактного аудиоинтерфейса\n\nПроверьте паспортную мощность выхода на наушники у вашего USB-аудиоинтерфейса.\nДля интерфейса с питанием по USB не берите модели с импедансом 250 Ом.\nПеред покупкой проверьте длину кабеля и наличие переходника на 6,3 мм.\n"
+        },
+        "v4": {
+          "text": "# Выбор наушников для компактного аудиоинтерфейса\n\nПроверьте паспортную мощность выхода на наушники у вашего USB-аудиоинтерфейса.\nДля интерфейса с питанием по USB лучше подойдут модели с невысоким импедансом, чтобы хватило запаса громкости.\nПеред покупкой проверьте длину кабеля и наличие переходника на 6,3 мм.\n"
+        }
+      }
+    }
+  ]
+}

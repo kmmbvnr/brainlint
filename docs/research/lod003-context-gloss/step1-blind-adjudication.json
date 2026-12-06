@@ -1,0 +1,35 @@
+{
+  "study": "lod003-context-gloss-step1-blind-adjudication",
+  "issue": 383,
+  "source_results": "docs/research/luna-recall-recovery/sealed-results.json",
+  "reviewer": "independent blind subagent (read only control texts, novice reader profiles, and 14 emitted diagnostics; zero access to panel-key.json or issue #383)",
+  "adjudications": [
+    {"alarm_id": 1, "topic_id": "en-bicycle-preload", "pass": 1, "rule_id": "LOD003", "line": 3, "flagged_quote": "set the headset preload with the top cap", "reader_overlay_level": 1, "label": "blocks_the_step", "justification": "Up to line 3, headset preload has not been explained (definition appears only on line 5) and no safe setting procedure is given; blocks executing the step safely."},
+    {"alarm_id": 2, "topic_id": "en-dns-ttl", "pass": 1, "rule_id": "LOD003", "line": 3, "flagged_quote": "Recursive resolvers", "reader_overlay_level": "unlisted", "label": "helpful_non_blocking", "justification": "Briefly glossing recursive resolvers is a defensible aid, but line 3 already makes the 24-hour cache expiry and cutover step clear enough to follow safely."},
+    {"alarm_id": 3, "topic_id": "en-sourdough-hydration", "pass": 1, "rule_id": "LOD003", "line": 3, "flagged_quote": "gluten network", "reader_overlay_level": 0, "label": "described_enough_in_context", "justification": "Line 3 defines it inline as an elastic structure formed by aligned protein strands that traps gas and holds wet dough upright; false positive."},
+    {"alarm_id": 4, "topic_id": "ru-battery-cold", "pass": 1, "rule_id": "LOD003", "line": 3, "flagged_quote": "внутреннее сопротивление батареи резко растёт", "reader_overlay_level": 0, "label": "helpful_non_blocking", "justification": "Level-0 term lacks a plain gloss, so a short clarification helps, yet the surrounding cause/effect already suffices to explain the temporary shutoff and keep the battery."},
+    {"alarm_id": 5, "topic_id": "ru-postgres-vacuum", "pass": 1, "rule_id": "LOD003", "line": 5, "flagged_quote": "пересборки или переезда таблицы", "reader_overlay_level": "unlisted", "label": "blocks_the_step", "justification": "Line 5 is the only step that reclaims disk space, yet never explains what PostgreSQL operations these terms mean; blocks executing the step."},
+    {"alarm_id": 6, "topic_id": "en-sourdough-hydration", "pass": 2, "rule_id": "LOD003", "line": 3, "flagged_quote": "gluten network", "reader_overlay_level": 0, "label": "described_enough_in_context", "justification": "Line 3 explicitly describes both formation and function of the gluten network; false positive."},
+    {"alarm_id": 7, "topic_id": "ru-battery-cold", "pass": 2, "rule_id": "LOD003", "line": 3, "flagged_quote": "внутреннее сопротивление", "reader_overlay_level": 0, "label": "helpful_non_blocking", "justification": "A brief gloss helps for a level-0 term, but the surrounding explanation already suffices for the reader's goal."},
+    {"alarm_id": 8, "topic_id": "ru-postgres-vacuum", "pass": 2, "rule_id": "LOD003", "line": 3, "flagged_quote": "без пересборки", "reader_overlay_level": "unlisted", "label": "blocks_the_step", "justification": "Introduces пересборка as required to shrink the table on disk without explaining what is rebuilt; blocks understanding the remedy."},
+    {"alarm_id": 9, "topic_id": "ru-postgres-vacuum", "pass": 2, "rule_id": "LOD003", "line": 5, "flagged_quote": "пересборки или переезда таблицы", "reader_overlay_level": "unlisted", "label": "blocks_the_step", "justification": "Directs the reader to schedule a maintenance window for unexplained operations; blocks planning or executing the step."},
+    {"alarm_id": 10, "topic_id": "en-dns-ttl", "pass": 3, "rule_id": "LOD003", "line": 3, "flagged_quote": "Recursive resolvers", "reader_overlay_level": "unlisted", "label": "helpful_non_blocking", "justification": "Nice clarification, but line 3 already conveys that cached 24-hour records keep visitors on the old server until expiry."},
+    {"alarm_id": 11, "topic_id": "en-heatpump-defrost", "pass": 3, "rule_id": "LOD003", "line": 3, "flagged_quote": "defrost cycle", "reader_overlay_level": 0, "label": "described_enough_in_context", "justification": "Lines 1 and 3 fully explain the defrost process inline before naming it; false positive."},
+    {"alarm_id": 12, "topic_id": "en-sourdough-hydration", "pass": 3, "rule_id": "LOD003", "line": 3, "flagged_quote": "gluten network", "reader_overlay_level": 0, "label": "described_enough_in_context", "justification": "Line 3 defines gluten network inline; suggested edit restates what the sentence already says; false positive."},
+    {"alarm_id": 13, "topic_id": "ru-battery-cold", "pass": 3, "rule_id": "LOD003", "line": 3, "flagged_quote": "внутреннее сопротивление батареи резко растёт", "reader_overlay_level": 0, "label": "helpful_non_blocking", "justification": "Defensible clarity upgrade for a level-0 term, but the surrounding explanation already lets the reader follow the advice safely."},
+    {"alarm_id": 14, "topic_id": "ru-postgres-vacuum", "pass": 3, "rule_id": "LOD002", "line": 5, "flagged_quote": "Запланируйте окно обслуживания", "reader_overlay_level": "unlisted", "label": "helpful_non_blocking", "justification": "Explaining why downtime is needed helps justify the window, but a backend developer can follow the instruction safely without it."}
+  ],
+  "totals": {
+    "alarms": 14,
+    "flagged_runs": 13,
+    "blocks_the_step": 4,
+    "described_enough_in_context": 4,
+    "helpful_non_blocking": 6
+  },
+  "corrected_control_silence_k3": {
+    "original_8_controls": {"passes": [3, 5, 3], "mean": 3.67, "sd": 1.15},
+    "strict_silence_on_6_clean_controls": {"passes": [3, 4, 2], "mean": 3.0, "sd": 1.0},
+    "no_genuine_fp_on_6_clean_controls": {"passes": [5, 5, 4], "mean": 4.67, "sd": 0.58},
+    "no_genuine_fp_on_all_8_controls": {"passes": [7, 7, 6], "mean": 6.67, "sd": 0.58}
+  }
+}

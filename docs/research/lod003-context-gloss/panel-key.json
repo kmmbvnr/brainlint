@@ -1,0 +1,282 @@
+{
+  "en-gloss-backpressure__v1__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context how the writable stream signals backpressure when disk writes lag so the readable stream pauses until the buffer drains."
+  },
+  "en-gloss-backpressure__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Tells a level-0 novice to handle backpressure without explaining what it is, how it is signaled, or what action it requires."
+  },
+  "en-gloss-backpressure__v3__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints that backpressure relates to buffered rows piling up during heavy disk writes, but does not explain the flow-control mechanism."
+  },
+  "en-gloss-backpressure__v4__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines backpressure as the flow-control signal a slower consumer sends to pause a faster producer while its buffer drains."
+  },
+  "en-gloss-backpressure__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The expert reader already knows backpressure at level 3, so bare usage requires no explanation."
+  },
+  "en-gloss-torque-yield__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Instructs the novice to replace torque-to-yield bolts without explaining what makes them single-use or why reuse risks failure."
+  },
+  "en-gloss-torque-yield__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines torque-to-yield bolts as single-use fasteners designed to stretch permanently during final tightening for uniform clamping force."
+  },
+  "en-gloss-torque-yield__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context that torque-to-yield bolts stretch permanently on first use and cannot hold clamping force a second time."
+  },
+  "en-gloss-torque-yield__v4__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints that old torque-to-yield bolts can weaken and fail after removal, conveying the gist without explaining their permanent-stretch design."
+  },
+  "en-gloss-torque-yield__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The expert machinist knows torque-to-yield bolts at level 3, so bare usage is appropriate."
+  },
+  "en-gloss-ephemeral-port__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Directs a level-0 novice to open inbound traffic on ephemeral ports without explaining what they are or which port range to allow."
+  },
+  "en-gloss-ephemeral-port__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines ephemeral ports as short-lived high-numbered ports (32768-60999 on Linux) assigned temporarily as outbound source ports."
+  },
+  "en-gloss-ephemeral-port__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context that the server picks a temporary high port (32768-60999) for each outgoing call so the novice can write the inbound rule."
+  },
+  "en-gloss-ephemeral-port__v4__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints that ephemeral ports are server-side return ports distinct from port 443, though it omits their temporary assignment and port range."
+  },
+  "en-gloss-ephemeral-port__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The network security expert knows ephemeral ports at level 3, so bare usage needs no gloss."
+  },
+  "en-gloss-thermal-bridge__v1__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines a thermal bridge as a continuous conductive path like solid concrete carrying heat through an insulated wall to cold outside air."
+  },
+  "en-gloss-thermal-bridge__v2__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context how cold concrete acts as a thermal bridge conducting outdoor cold into the indoor ceiling and why foam wrapping stops it."
+  },
+  "en-gloss-thermal-bridge__v3__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Tells the novice to eliminate the thermal bridge at the slab edge without explaining what it is or how to address it."
+  },
+  "en-gloss-thermal-bridge__v4__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints at the thermal bridge through its cold-ceiling effect and insulation remedy, without explaining the heat-conduction path."
+  },
+  "en-gloss-thermal-bridge__v3__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The building-envelope architect knows thermal bridges at level 3, so bare usage requires no explanation."
+  },
+  "ru-gloss-hydrohammer__v1__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context that abrupt valve closure stops water flow and triggers a short pressure spike capable of bursting a weak hose."
+  },
+  "ru-gloss-hydrohammer__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Advises installing protection against hydrohammer without explaining what hydrohammer is or what causes it in a washing-machine hookup."
+  },
+  "ru-gloss-hydrohammer__v3__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines hydrohammer as a sharp, brief pressure spike in a pipe caused by a sudden stop of water flow."
+  },
+  "ru-gloss-hydrohammer__v4__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints that hydrohammer occurs when the machine valve closes and can be dampened with an arrester, without explaining the pressure-spike mechanism."
+  },
+  "ru-gloss-hydrohammer__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The plumbing engineer knows hydrohammer at level 3, so bare usage is clear without explanation."
+  },
+  "ru-gloss-deadlock__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Instructs locking account rows in ascending ID order to avoid deadlock without explaining what deadlock is or why ordering prevents it."
+  },
+  "ru-gloss-deadlock__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines deadlock as two concurrent transactions holding rows the other needs and waiting indefinitely for release."
+  },
+  "ru-gloss-deadlock__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context how two opposing transfers hold one account each and wait on each other forever unless locked in ascending ID order."
+  },
+  "ru-gloss-deadlock__v4__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints that deadlock makes parallel transfers halt, conveying the symptom without explaining the mutual circular wait."
+  },
+  "ru-gloss-deadlock__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The transactional DBMS architect knows deadlocks at level 3, so bare usage needs no gloss."
+  },
+  "ru-gloss-cold-joint__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Warns a level-0 novice not to let a cold joint form between concrete trucks without explaining what it is or why it weakens the foundation."
+  },
+  "ru-gloss-cold-joint__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines a cold joint as a weakened boundary between already-set concrete and a fresh pour that fails to blend monolithically."
+  },
+  "ru-gloss-cold-joint__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context that if the lower layer sets before the next truck arrives, fresh concrete will not bond monolithically and forms a weak cold joint."
+  },
+  "ru-gloss-cold-joint__v4__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints that a cold joint appears at the seam between layers after long pauses, without explaining that premature setting prevents monolithic bonding."
+  },
+  "ru-gloss-cold-joint__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The reinforced-concrete structural engineer knows cold joints at level 3, so bare usage requires no explanation."
+  },
+  "ru-gloss-impedance__v1__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explicitly defines impedance as headphone electrical resistance to an AC audio signal in ohms and relates higher values to higher voltage needs."
+  },
+  "ru-gloss-impedance__v2__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains in context to stay at or below 80 ohms so load resistance is not too high and volume does not turn out too quiet."
+  },
+  "ru-gloss-impedance__v3__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Tells the novice to avoid 250-ohm impedance headphones without explaining what impedance means, why 250 ohms is bad, or what value to choose."
+  },
+  "ru-gloss-impedance__v4__novice": {
+    "category": "partly_described",
+    "expect": "optional_info",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Hints that lower impedance preserves volume headroom on a USB interface, without defining impedance or giving a concrete ohm range."
+  },
+  "ru-gloss-impedance__v3__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The mastering audio engineer knows headphone impedance at level 3, so bare usage needs no explanation."
+  }
+}
