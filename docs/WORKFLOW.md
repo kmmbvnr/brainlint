@@ -78,5 +78,5 @@ positive / right place but bad message / missed). Results go into `qa/reports/` 
 - Never push to `main` directly. Never force-push someone else's branch.
 - Keep PRs small: one issue, one PR.
 - Do not commit corpus texts without a license/source line in the manifest.
-- Unit tests never call the network. Record LLM responses as fixtures and replay them.
+- Unit tests never call the network. Record LLM responses as fixtures and replay them. Any PR that re-records `LunaDecider` CI archives (`tests/fixtures/luna_gate/goldens.tar.gz` or `d9.tar.gz`) or changes `qa/baseline/quality.json` must keep the recording commit separate from code edits and include the before → after golden/D9 diff plus a `Quality baseline reason:` line in the PR body (see [METHODOLOGY.md](METHODOLOGY.md#re-recording-rule-for-lunadecider-ci-fixtures-381)).
 - Use English for issues, PRs, comments, code and docs unless the assignment specifies another language. Test texts use the language under evaluation.

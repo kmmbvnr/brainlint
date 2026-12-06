@@ -104,6 +104,15 @@ Promoting a rule or decider change to default (`enabled: true` or `decider:`) re
    - Real-world long-document stress check (D9) showing bounded warning volume without false-alarm spam;
    - **`k=3` independent uncached runs** reporting mean ± SD to expose run-to-run variance before locking defaults.
 
+#### Re-recording rule for `LunaDecider` CI fixtures (#381)
+
+CI gates the default `decider: luna` path offline (`BRAINLINT_OFFLINE=1`, zero network) by replaying recorded responses for all 30 golden cases (`tests/fixtures/luna_gate/goldens.tar.gz`) and all 12 D9 documents (`tests/fixtures/luna_gate/d9.tar.gz`) against `qa/baseline/quality.json`.
+
+A prompt or model change intentionally changes request cache keys so offline replay misses until re-recorded via `scripts/record_luna_gate.py`. Any PR that re-records `LunaDecider` CI fixtures or updates `qa/baseline/quality.json` must:
+
+1. **Report the full before → after metric diff in the PR body**: show per-rule golden hits/misses/FP (including `ok`) and D9 exact/overlap/docs-hit/warnings, accompanied by a `Quality baseline reason: <explanation>` line.
+2. **Separate recording commits from code changes**: commit re-recorded archives in a dedicated commit (or have a second session re-record) so reviewers can distinguish code regressions from model/prompt shifts.
+
 ### Accepting work and publishing a release
 
 The PM can accept a packaging or documentation PR after checking the artifacts. Uploading a package or publishing an announcement requires the owner's direction. If the owner directly authorizes a release, the PM records the target, scope and authorization in its issue before execution. For Airlint 0.1.0, research checked the primary citations, built the wheel and source distribution, rendered the packaged README, fetched its demo anonymously, and installed the wheel in a clean environment. A live install from the index belongs to the publication step. The same distinction applies to reviewing marketing copy and sending it to an external audience. [Release preparation, #211](https://github.com/kmmbvnr/airlint/issues/211) · [GitHub release](https://github.com/kmmbvnr/airlint/releases/tag/v0.1.0) · [PyPI release](https://pypi.org/project/airlint/0.1.0/)
