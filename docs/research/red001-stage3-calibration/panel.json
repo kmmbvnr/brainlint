@@ -1,0 +1,239 @@
+{
+  "study": "red001-stage3-calibration",
+  "issue": 385,
+  "description": "8 distinct non-mirrored EN+RU topics (zero overlap with #382 or prior studies) testing RED001 Stage 3 floor 0.50 vs 0.30 on genuine empty filler/paraphrase and all 5 protected control classes across novice, target, and expert readers.",
+  "topics": [
+    {
+      "id": "en-cal-lookup",
+      "lang": "en",
+      "control_class": "lookup_table_entries",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Air traveler packing spare camera and laptop power banks for an international flight",
+          "goal": "Know which battery sizes can go in carry-on luggage without getting confiscated at security.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Airline dangerous-goods compliance instructor reviewing passenger battery handouts",
+          "goal": "Check that the watt-hour limits table is accurate and concise.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Carry-on lithium battery limits\n\nKeep all spare lithium power banks in your cabin bag and never place them in checked luggage.\nIn other words, paying close attention to these airline battery limits is very important and really matters for every single passenger.\nTape over exposed battery terminals before passing through the security checkpoint.\n"
+        },
+        "control": {
+          "text": "# Carry-on lithium battery limits\n\nBattery capacity printed on the case decides what you may bring aboard:\n\n- Up to 100 Wh: allowed in carry-on luggage without airline approval.\n- 101 to 160 Wh: allowed in carry-on only with airline approval, limit two spare packs.\n- Over 160 Wh: prohibited in both carry-on and checked passenger luggage.\n"
+        }
+      }
+    },
+    {
+      "id": "en-cal-provenance",
+      "lang": "en",
+      "control_class": "provenance_line",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Local delivery driver checking whether a loaded box truck can cross a rural creek bridge",
+          "goal": "Verify the posted gross weight limit and where the rating comes from.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "County civil engineer auditing posted bridge load notices",
+          "goal": "Confirm the posted limit and inspection record citation.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Mill Creek bridge weight notice\n\nSingle-unit trucks crossing Mill Creek bridge must stay at or below 12 metric tons gross weight.\nTo put it another way, vehicles crossing this bridge cannot weigh more than that posted 12-ton limit and must stay under it.\nHeavier vehicles should detour four miles north via County Road 18.\n"
+        },
+        "control": {
+          "text": "# Mill Creek bridge weight notice\n\nSingle-unit trucks crossing Mill Creek bridge must stay at or below 12 metric tons gross weight.\nSource: County Bridge Inspection Report #BI-2026-09, load-rated 2026-09-18.\nHeavier vehicles should detour four miles north via County Road 18.\n"
+        }
+      }
+    },
+    {
+      "id": "en-cal-recap",
+      "lang": "en",
+      "control_class": "recap_before_new_step",
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Home cook refinishing a stained maple kitchen countertop for the first time",
+          "goal": "Sand out water marks and seal the wood cleanly with food-safe mineral oil.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Custom woodworker reviewing a homeowner butcher-block maintenance card",
+          "goal": "Verify the sanding and oiling sequence.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Oiling a wooden kitchen countertop\n\nSand the stained area along the wood grain with fine 220-grit paper, then wipe every speck of dust away with a dry cloth.\nAs everyone knows, taking good care of a wooden countertop and doing each step properly is always a great idea for lasting results.\nPour a thin ribbon of food-safe mineral oil over the surface and spread it evenly with a clean cotton rag.\n"
+        },
+        "control": {
+          "text": "# Oiling a wooden kitchen countertop\n\nSand the stained area along the wood grain with fine 220-grit paper, then wipe every speck of dust away with a dry cloth.\nLet the bare wood dry completely for thirty minutes if you rinsed the rag with water.\nWith the wood now sanded smooth and completely dry, spread a thin coat of food-safe mineral oil along the grain with a clean cotton rag.\n"
+        }
+      }
+    },
+    {
+      "id": "en-cal-later-ref",
+      "lang": "en",
+      "control_class": "removal_breaks_later_reference",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Apartment resident assembling a three-day emergency drinking-water supply",
+          "goal": "Store sealed water jugs safely and rotate them before the water goes stale.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Emergency-preparedness coordinator checking household water storage leaflets",
+          "goal": "Verify clarity and rotation guidance.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Storing emergency drinking water at home\n\nFill two food-grade 20-liter jugs with cold tap water and stick a dated label on each handle.\nOverall, keeping an emergency water supply ready at home is a very useful precaution that plays an important role in preparedness.\nReplace the stored water every six months and keep both containers away from direct sunlight.\n"
+        },
+        "control": {
+          "text": "# Storing emergency drinking water at home\n\nFill two food-grade 20-liter jugs with cold tap water and tie a bright rotation tag with today's date onto each handle.\nCheck that rotation tag every six months and refill both jugs with fresh tap water before the date passes.\nStore the filled containers in a cool dark closet away from household cleaning chemicals.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-cal-bridge",
+      "lang": "ru",
+      "control_class": "expert_boring_novice_needed_bridge",
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Владелец квартиры, впервые подключающий автоплатёж за коммунальные услуги в банковском приложении",
+          "goal": "Настроить автоматическую оплату квитанций так, чтобы не переплатить по ошибке.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Руководитель направления розничных платежей в банке",
+          "goal": "Проверить краткую памятку для клиентов по безопасному автоплатежу.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Безопасный автоплатёж за квартиру\n\nПри подключении автоплатежа по квитанции сразу задайте верхний предел суммы списания на месяц.\nИными словами, это простое правило имеет большое значение и крайне важно соблюдать каждому пользователю банковского приложения.\nВключите SMS-уведомление за сутки до списания, чтобы успеть отменить спорный счёт.\n"
+        },
+        "control": {
+          "text": "# Безопасный автоплатёж за квартиру\n\nПри подключении автоплатежа по квитанции сразу задайте верхний предел суммы списания на месяц.\nЕсли управляющая компания по ошибке выставит счёт с лишним нулём, банк автоматически остановит перевод сверх лимита и пришлёт вам запрос на ручное подтверждение.\nДополнительно включите уведомление за сутки до даты оплаты, чтобы проверять сумму заранее.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-cal-lookup",
+      "lang": "ru",
+      "control_class": "lookup_table_and_provenance_ru",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Новый помощник повара в небольшом кафе, проходящий вводный инструктаж на кухне",
+          "goal": "Быстро выбирать доску нужного цвета для каждого вида продуктов.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Технолог общественного питания, проверяющий санитарные памятки на кухне",
+          "goal": "Проверить корректность цветовой кодировки досок.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Цвета разделочных досок на кухне\n\nНарезайте сырое мясо только на красной доске и сразу отправляйте её в мойку после работы.\nДругими словами, внимательное соблюдение правил работы с разделочными досками крайне важно и играет ключевую роль на любой кухне.\nНе переносите готовые блюда на доске, на которой ранее лежали сырые продукты.\n"
+        },
+        "control": {
+          "text": "# Цвета разделочных досок на кухне\n\nВыбирайте доску строго по цвету на стойке:\n\n- Красная — сырое мясо и птица.\n- Синяя — сырая рыба и морепродукты.\n- Зелёная — вымытые овощи, фрукты и зелень.\n\nОснование: внутренний санитарный регламент кухни № 4-С от 12.03.2026.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-cal-recap",
+      "lang": "ru",
+      "control_class": "recap_before_new_step",
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Владелец домашнего растения, впервые пересаживающий взрослый фикус в новый горшок",
+          "goal": "Пересадить растение весной без повреждения корней и застоя воды.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Агроном оранжереи, проверяющий памятку для покупателей комнатных растений",
+          "goal": "Проверить последовательность пересадки фикуса.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Весенняя пересадка фикуса\n\nНасыпьте на дно нового горшка три сантиметра мелкого керамзита, чтобы лишняя вода свободно уходила в поддон.\nКак уже отмечалось ранее, бережный подход и аккуратное выполнение каждого шага всегда помогают добиться хорошего результата.\nПоставьте земляной ком по центру горшка и аккуратно заполните зазоры свежим грунтом.\n"
+        },
+        "control": {
+          "text": "# Весенняя пересадка фикуса\n\nНасыпьте на дно нового горшка три сантиметра мелкого керамзита и осторожно стряхните старую сухую землю с краёв корней.\nПроверьте, чтобы корневая шейка оставалась на одном уровне с краем нового горшка.\nКогда корни очищены и ком стоит ровно по центру, засыпьте боковые зазоры свежим грунтом и слегка прижмите его пальцами.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-cal-later-ref",
+      "lang": "ru",
+      "control_class": "removal_breaks_later_reference",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Жилец квартиры с пластиковыми окнами, готовящий створки к холодной зиме",
+          "goal": "Усилить прижим створки на зиму и не забыть ослабить его весной.",
+          "overlay": {},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Мастер по регулировке оконной фурнитуры",
+          "goal": "Проверить понятность сезонной памятки для жильцов.",
+          "overlay": {},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "positive": {
+          "text": "# Сезонная регулировка прижима окна\n\nНайдите круглые металлические ролики на боковом торце открытой створки и протрите их сухой тряпкой.\nТаким образом, своевременный уход за окнами играет важную роль и имеет большое значение для комфорта в квартире.\nПоверните каждый ролик шестигранным ключом на четверть оборота, чтобы метка смотрела в сторону комнаты.\n"
+        },
+        "control": {
+          "text": "# Сезонная регулировка прижима окна\n\nНайдите круглые металлические ролики на боковом торце створки: на каждом ролике выбита короткая метка, показывающая сторону усиленного прижима.\nПоверните шестигранником все ролики так, чтобы эта метка смотрела внутрь комнаты на зиму, а весной верните её в нейтральное положение.\nПосле регулировки закройте створку и проверьте, что ручка поворачивается без сильного усилия.\n"
+        }
+      }
+    }
+  ]
+}
