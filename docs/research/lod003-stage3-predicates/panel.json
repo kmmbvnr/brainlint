@@ -1,0 +1,207 @@
+{
+  "study": "lod003-stage3-predicates",
+  "issue": 404,
+  "description": "Pre-locked 8-topic EN/RU sealed panel testing #404 dedicated keep-on-YES Stage 3 LOD003 predicates (is_opaque_domain_term + unexplained_in_sentence) across not_a_term controls, same-sentence inline gloss controls, bare level-0/1 blockers, experts, and #376 positives.",
+  "topics": [
+    {
+      "id": "en-s3-beekeeping",
+      "lang": "en",
+      "concepts": {
+        "refractometer": {"label": "refractometer"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "First-year backyard beekeeper preparing to bottle autumn honey.",
+          "goal": "Check whether the honey is dry enough to store without fermenting.",
+          "overlay": {"refractometer": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Commercial apiarist harvesting honey across forty hives.",
+          "goal": "Verify honey moisture threshold before bottling.",
+          "overlay": {"refractometer": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Checking honey moisture before bottling\n\nWait until at least eighty percent of the comb cells are sealed with white wax caps before lifting the frames.\n\nIf you open the bottling panel too early and jar wet honey, wild yeast will ferment the batch on the pantry shelf.\n\nKeep the lids tightly closed until the jars cool to room temperature.",
+        "v2": "# Checking honey moisture before bottling\n\nWait until at least eighty percent of the comb cells are sealed with white wax caps before lifting the frames.\n\nPlace one drop of honey on a refractometer and confirm the reading stays below 18.6 percent before jarring.\n\nKeep the lids tightly closed until the jars cool to room temperature."
+      }
+    },
+    {
+      "id": "en-s3-pottery",
+      "lang": "en",
+      "concepts": {
+        "pyrometric_cone": {"label": "pyrometric cone"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Community studio beginner loading glazed stoneware mugs for the first time.",
+          "goal": "Know when the glaze firing has reached the right heatwork.",
+          "overlay": {"pyrometric_cone": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Ceramic studio technician firing stoneware kilns weekly.",
+          "goal": "Verify glaze-firing completion criteria.",
+          "overlay": {"pyrometric_cone": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Checking glaze firing completion\n\nLeave at least two centimeters of air space between glazed mugs so melted glaze cannot weld them together.\n\nVerify through the peephole that the witness pyrometric cone has bent to four o'clock before shutting off the kiln.\n\nWait until the interior cools below 90 °C before unlatching the lid.",
+        "v2": "# Checking glaze firing completion\n\nLeave at least two centimeters of air space between glazed mugs so melted glaze cannot weld them together.\n\nDo not crack the upper lid while the glowing brick wall is still red-hot, or cold drafts will crack the handles.\n\nWait until the interior cools below 90 °C before unlatching the lid."
+      }
+    },
+    {
+      "id": "en-s3-sailing",
+      "lang": "en",
+      "concepts": {
+        "telltales": {"label": "telltales"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Beginner dinghy sailor learning to steer upwind on a lake.",
+          "goal": "Adjust the mainsail angle without stalling the boat.",
+          "overlay": {"telltales": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Club racing skipper tuning small sailboats upwind.",
+          "goal": "Confirm basic upwind sail-trim airflow cues.",
+          "overlay": {"telltales": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Trimming a sail upwind\n\nSheet the sail in smoothly until the front edge stops fluttering in the breeze.\n\nWatch the telltales—short yarn ribbons sewn near the front of the sail to show whether wind flows smoothly across both sides—and ease the rope if the inner ribbon droops.\n\nHold a steady rudder angle while the boat accelerates.",
+        "v2": "# Trimming a sail upwind\n\nSheet the sail in smoothly until the front edge stops fluttering in the breeze.\n\nWatch the telltales near the leading edge and ease the sheet slightly whenever the leeward one starts stalling.\n\nHold a steady rudder angle while the boat accelerates."
+      }
+    },
+    {
+      "id": "en-s3-router",
+      "lang": "en",
+      "concepts": {
+        "climb_cut": {"label": "climb cut"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Hobbyist woodworker routing a decorative edge on a pine shelf.",
+          "goal": "Feed the wood safely past the spinning router bit.",
+          "overlay": {"climb_cut": 1}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Cabinetmaker running a router table daily.",
+          "goal": "Confirm safe feed direction for hand-held routing.",
+          "overlay": {"climb_cut": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Choosing router feed direction\n\nClamp the shelf firmly to the workbench with both ends clear of the clamps.\n\nAvoid making a climb cut along the front edge, because the bit can grab the grain and throw the router forward.\n\nTake two shallow passes instead of removing the full profile at once.",
+        "v2": "# Choosing router feed direction\n\nClamp the shelf firmly to the workbench with both ends clear of the clamps.\n\nAvoid a climb cut—feeding the router in the same direction the spinning cutter teeth move—because the bit can grab the wood and pull the tool forward out of your hands.\n\nTake two shallow passes instead of removing the full profile at once."
+      }
+    },
+    {
+      "id": "ru-s3-hydroponics",
+      "lang": "ru",
+      "concepts": {
+        "ec_meter": {"label": "кондуктометр"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Новичок, впервые выращивающий салат на домашней гидропонной установке.",
+          "goal": "Развести питательный раствор без ожога корней.",
+          "overlay": {"ec_meter": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Агроном тепличного хозяйства, готовящий питательные растворы ежедневно.",
+          "goal": "Сверить контроль концентрации раствора для листового салата.",
+          "overlay": {"ec_meter": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Приготовление питательного раствора\n\nНалейте в бак десять литров отстоянной воды комнатной температуры и добавьте оба компонента удобрения по очереди.\n\nВключите воздушный насос на боковой панели и дайте воде перемешаться пять минут, чтобы соли не осели на дно.\n\nПерелейте готовый раствор в рабочий лоток с рассадой.",
+        "v2": "# Приготовление питательного раствора\n\nНалейте в бак десять литров отстоянной воды комнатной температуры и добавьте оба компонента удобрения по очереди.\n\nОпустите в бак кондуктометр и разбавьте раствор чистой водой, если показание превышает 1,4 мСм/см.\n\nПерелейте готовый раствор в рабочий лоток с рассадой."
+      }
+    },
+    {
+      "id": "ru-s3-leather",
+      "lang": "ru",
+      "concepts": {
+        "awls_pricking": {"label": "пробойник-вилка"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий мастер, сшивающий первый кожаный картхолдер вручную.",
+          "goal": "Проложить ровный шов вдоль края кожи.",
+          "overlay": {"awls_pricking": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Кожевник, ежедневно шьющий сумки и ремни седельным швом.",
+          "goal": "Проверить последовательность разметки шва.",
+          "overlay": {"awls_pricking": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Разметка ручного шва на коже\n\nПроведите тонкую линию на расстоянии трёх миллиметров от края заготовки.\n\nПоставьте пробойник-вилку строго вертикально на линию и простучите киянкой, совмещая два крайних зубца с предыдущими отверстиями.\n\nПроденьте вощёную нить в две иглы и прошейте шов навстречу друг другу.",
+        "v2": "# Разметка ручного шва на коже\n\nПроведите тонкую линию на расстоянии трёх миллиметров от края заготовки.\n\nДержите крайние слои кожи ровно сложенными на деревянной доске, чтобы игла выходила с обратной стороны на одинаковом отступе.\n\nПроденьте вощёную нить в две иглы и прошейте шов навстречу друг другу."
+      }
+    },
+    {
+      "id": "ru-s3-espresso",
+      "lang": "ru",
+      "concepts": {
+        "buffer_capacity": {"label": "щелочность воды"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Владелец домашней рожковой кофеварки без знаний химии воды.",
+          "goal": "Понять, какую воду заливать в кофеварку, чтобы эспрессо не был плоским.",
+          "overlay": {"buffer_capacity": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Техник по обслуживанию кофемашин и настройке водоподготовки.",
+          "goal": "Проверить ориентиры по параметрам воды для эспрессо.",
+          "overlay": {"buffer_capacity": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Выбор воды для домашней кофеварки\n\nНе заливайте в бойлер воду прямо из-под крана без фильтра, иначе накипь быстро забьёт тонкие трубки.\n\nСледите за щелочностью воды — способностью растворённых бикарбонатов нейтрализовать кофейные кислоты — и держите её около 40 мг/л, чтобы вкус не становился плоским и меловым.\n\nМеняйте картридж фильтра-кувшина раз в месяц.",
+        "v2": "# Выбор воды для домашней кофеварки\n\nНе заливайте в бойлер воду прямо из-под крана без фильтра, иначе накипь быстро забьёт тонкие трубки.\n\nИзмерьте щелочность воды тест-полоской и держите её около 40 мг/л, иначе эспрессо потеряет яркость.\n\nМеняйте картридж фильтра-кувшина раз в месяц."
+      }
+    },
+    {
+      "id": "ru-s3-skiwax",
+      "lang": "ru",
+      "concepts": {
+        "structure_brush": {"label": "структура скользящей поверхности"}
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Любитель беговых лыж, впервые готовящий лыжи утюгом дома.",
+          "goal": "Правильно снять лишний парафин после остывания лыжи.",
+          "overlay": {"structure_brush": 1}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Сервисмен лыжной команды, готовящий пары к соревнованиям.",
+          "goal": "Сверить финальный этап обработки парафина щёткой.",
+          "overlay": {"structure_brush": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Снятие парафина с беговых лыж\n\nДайте тёплому парафину полностью остыть при комнатной температуре в течение тридцати минут.\n\nСнимите излишки пластиковым скребком и вычистите структуру скользящей поверхности нейлоновой щёткой от носка к пятке.\n\nВ конце протрите лыжу мягкой салфеткой от пыли.",
+        "v2": "# Снятие парафина с беговых лыж\n\nДайте тёплому парафину полностью остыть при комнатной температуре в течение тридцати минут.\n\nСнимите излишки скребком и вычистите структуру скользящей поверхности — мелкие продольные канавки на пластике, которые отводят тонкую плёнку воды под лыжей — жёсткой нейлоновой щёткой от носка к пятке.\n\nВ конце протрите лыжу мягкой салфеткой от пыли."
+      }
+    }
+  ]
+}
