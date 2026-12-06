@@ -1,0 +1,337 @@
+{
+  "study": "lod003-precision-v8",
+  "issues": [394, 395],
+  "description": "10 distinct non-mirrored EN+RU topics (zero overlap with prior studies): 4 not_a_term topics (everyday phrases, clauses, UI labels vs bare level-0 domain terms) and 6 structural/example/purpose gloss topics (Markdown tables, inline examples, purpose clauses vs bare level-0 terms). Variants v1/v2 are shuffled per topic for independent blind key authorship.",
+  "topics": [
+    {
+      "id": "en-nat-ui-label",
+      "lang": "en",
+      "group": "not_a_term",
+      "concepts": {
+        "deduplication": "deduplication",
+        "backup": "backup"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "First-time user of the home NAS recovery panel restoring an accidentally deleted spreadsheet",
+          "goal": "Restore last Tuesday's spreadsheet cleanly from the NAS dashboard.",
+          "overlay": {"deduplication": 0, "backup": 1},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Storage administrator managing enterprise NAS backup appliances",
+          "goal": "Review the quick-start recovery card.",
+          "overlay": {"deduplication": 3, "backup": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Restoring a deleted spreadsheet\n\nSign in to the NAS web page from the same home Wi-Fi network.\nEnable deduplication before creating the first backup pool.\nClick confirm and wait for the restored file to appear in your Documents folder.\n"
+        },
+        "v2": {
+          "text": "# Restoring a deleted spreadsheet\n\nSign in to the NAS web page from the same home Wi-Fi network.\nOpen the recovery panel and pick a dated copy from the list before clicking restore.\nWait for the restored file to appear in your Documents folder.\n"
+        }
+      }
+    },
+    {
+      "id": "en-nat-clause",
+      "lang": "en",
+      "group": "not_a_term",
+      "concepts": {
+        "resin_regeneration": "resin regeneration",
+        "water_softener": "water softener"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Homeowner refilling a basement water-softener salt tank for the first time",
+          "goal": "Top up the salt pellets safely without bridging or overfilling the tank.",
+          "overlay": {"resin_regeneration": 0, "water_softener": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Water-treatment technician servicing residential ion-exchange softeners",
+          "goal": "Verify the homeowner salt refill reminder.",
+          "overlay": {"resin_regeneration": 3, "water_softener": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Refilling the water-softener salt tank\n\nLift the plastic lid and inspect the level of salt pellets inside the brine tank.\nWait until the half-dissolved salt crust drops below the fill mark, then report the refill as complete in the app.\nClose the lid firmly so basement humidity does not clump the fresh pellets.\n"
+        },
+        "v2": {
+          "text": "# Refilling the water-softener salt tank\n\nLift the plastic lid and inspect the level of salt pellets inside the brine tank.\nAdjust the resin regeneration schedule before starting the rinse cycle.\nClose the lid firmly so basement humidity does not clump the fresh pellets.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-nat-ui-word",
+      "lang": "ru",
+      "group": "not_a_term",
+      "concepts": {
+        "vcard": "vCard",
+        "contacts": "список контактов"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Обычный владелец смартфона, впервые восстанавливающий удалённые контакты через приложение",
+          "goal": "Вернуть случайно удалённые номера телефонов из прошлой недели.",
+          "overlay": {"vcard": 0, "contacts": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер мобильных приложений, работающий с синхронизацией адресных книг",
+          "goal": "Проверить краткую инструкцию для пользователей.",
+          "overlay": {"vcard": 3, "contacts": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Восстановление удалённых контактов\n\nОткройте настройки адресной книги при включённом интернете на телефоне.\nОткройте раздел корзины и выберите нужную копию списка контактов за прошлую неделю.\nНажмите кнопку восстановления и проверьте, что номера вернулись в книгу.\n"
+        },
+        "v2": {
+          "text": "# Восстановление удалённых контактов\n\nОткройте настройки адресной книги при включённом интернете на телефоне.\nПеред переносом проверьте формат экспорта vCard на совместимость со старым телефоном.\nНажмите кнопку восстановления и проверьте, что номера вернулись в книгу.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-nat-clause",
+      "lang": "ru",
+      "group": "not_a_term",
+      "concepts": {
+        "split_tunneling": "раздельное туннелирование",
+        "router": "маршрутизатор"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Домашний пользователь, впервые обновляющий прошивку Wi-Fi маршрутизатора через браузер",
+          "goal": "Установить обновление без обрыва питания и вернуть интернет в квартире.",
+          "overlay": {"split_tunneling": 0, "router": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Сетевой инженер, настраивающий домашние и офисные маршрутизаторы",
+          "goal": "Проверить памятку по обновлению прошивки.",
+          "overlay": {"split_tunneling": 3, "router": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Обновление прошивки домашнего маршрутизатора\n\nСкачайте файл обновления с официальной страницы вашей модели и не отключайте питание.\nОтключите раздельное туннелирование перед проверкой скорости маршрутизатора.\nДождитесь зелёного индикатора сети и заново подключитесь к домашнему Wi-Fi.\n"
+        },
+        "v2": {
+          "text": "# Обновление прошивки домашнего маршрутизатора\n\nСкачайте файл обновления с официальной страницы вашей модели и не отключайте питание.\nВо время записи файла старая сеть временно пропадёт, пока устройство перезагружается с новой версией.\nДождитесь зелёного индикатора сети и заново подключитесь к домашнему Wi-Fi.\n"
+        }
+      }
+    },
+    {
+      "id": "en-str-table",
+      "lang": "en",
+      "group": "structural_gloss",
+      "concepts": {
+        "pkt20": "PKT20",
+        "webhook": "tracking API"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Support engineer integrating a new courier parcel-tracking API for the first time",
+          "goal": "Understand what each courier status code means so support can answer customer tickets.",
+          "overlay": {"pkt20": 0, "webhook": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Logistics platform architect who defined the courier status codes",
+          "goal": "Review the status code reference.",
+          "overlay": {"pkt20": 3, "webhook": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Courier parcel status codes\n\nQuery the parcel status endpoint whenever a customer reports a delayed shipment.\nCheck whether the shipment returned `PKT20` before escalating the ticket.\nLog the timestamp alongside the parcel number in the support case.\n"
+        },
+        "v2": {
+          "text": "# Courier parcel status codes\n\nEach code in the tracking response tells support where the parcel stands:\n\n| Code | Meaning |\n|---|---|\n| `PKT10` | Parcel scanned at the origin depot |\n| `PKT20` | Held at customs awaiting a commercial invoice |\n| `PKT90` | Delivered and signed at the recipient doorstep |\n"
+        }
+      }
+    },
+    {
+      "id": "en-str-example",
+      "lang": "en",
+      "group": "structural_gloss",
+      "concepts": {
+        "data_matrix": "Data Matrix",
+        "barcode_scanner": "barcode scanner"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Small-warehouse coordinator labeling narrow spare-parts bins for the first time",
+          "goal": "Print compact labels that handheld scanners can read reliably on tight shelves.",
+          "overlay": {"data_matrix": 0, "barcode_scanner": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Industrial auto-ID specialist deploying 2D symbologies in warehouses",
+          "goal": "Verify the shelf-labeling instructions.",
+          "overlay": {"data_matrix": 3, "barcode_scanner": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Labeling narrow warehouse bins\n\nWipe dust off the front lip of each plastic parts bin before applying new stickers.\nPrint a compact grid code—for example, a small square QR sticker you can scan from any angle—on every narrow bin.\nTest one printed sticker with the handheld barcode scanner before printing the full sheet.\n"
+        },
+        "v2": {
+          "text": "# Labeling narrow warehouse bins\n\nWipe dust off the front lip of each plastic parts bin before applying new stickers.\nSwitch every narrow shelf bin from linear stripes to Data Matrix before the quarterly audit.\nTest one printed sticker with the handheld barcode scanner before printing the full sheet.\n"
+        }
+      }
+    },
+    {
+      "id": "en-str-purpose",
+      "lang": "en",
+      "group": "structural_gloss",
+      "concepts": {
+        "anti_passback": "anti-passback",
+        "badge_reader": "badge reader"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Office facilities coordinator setting up building door-access rules for the first time",
+          "goal": "Configure door notifications so security notices forced entries without drowning in routine badge swipes.",
+          "overlay": {"anti_passback": 0, "badge_reader": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Physical-security systems engineer configuring enterprise access-control panels",
+          "goal": "Check the office door-access quick guide.",
+          "overlay": {"anti_passback": 3, "badge_reader": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Configuring office door alerts\n\nConnect every lobby badge reader to the central controller before testing rules.\nEnable anti-passback on the main lobby turnstile before issuing guest badges.\nVerify that after-hours alerts reach the security desk monitor.\n"
+        },
+        "v2": {
+          "text": "# Configuring office door alerts\n\nConnect every lobby badge reader to the central controller before testing rules.\nAssign an alert tier to each door event so security staff can separate forced-entry alarms from routine badge swipes.\nVerify that after-hours alerts reach the security desk monitor.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-str-table",
+      "lang": "ru",
+      "group": "structural_gloss",
+      "concepts": {
+        "recond": "RECOND",
+        "battery_charger": "зарядное устройство"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Автовладелец, впервые заряжающий автомобильный аккумулятор умным зарядным устройством дома",
+          "goal": "Выбрать правильный режим зарядки для своей батареи по таблице на корпусе.",
+          "overlay": {"recond": 0, "battery_charger": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Автоэлектрик, ежедневно обслуживающий стартерные аккумуляторы",
+          "goal": "Проверить памятку по режимам зарядного устройства.",
+          "overlay": {"recond": 3, "battery_charger": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Режимы зарядного устройства\n\nПеред выбором режима убедитесь, что клеммы закреплены плотно и без перепутанной полярности.\n\n| Режим | Назначение |\n|---|---|\n| **STD** | Обычная зарядка стандартных свинцово-кислотных аккумуляторов при 14,4 В |\n| **AGM** | Зарядка герметичных батарей со стекловолоконным разделителем при 14,7 В |\n| **RECOND** | Восстановительный цикл повышенным напряжением для глубоко разряженных батарей |\n"
+        },
+        "v2": {
+          "text": "# Режимы зарядного устройства\n\nПеред выбором режима убедитесь, что клеммы закреплены плотно и без перепутанной полярности.\nПеред зимой один раз запустите режим RECOND для старой батареи.\nПосле завершения цикла отключите вилку от розетки и только затем снимите зажимы.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-str-example",
+      "lang": "ru",
+      "group": "structural_gloss",
+      "concepts": {
+        "mst": "MST",
+        "monitor_cable": "кабель монитора"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Сотрудник на удалёнке, впервые подключающий внешний монитор к рабочему ноутбуку",
+          "goal": "Подобрать подходящий кабель и получить чёткое изображение на внешнем экране.",
+          "overlay": {"mst": 0, "monitor_cable": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер корпоративного IT-отдела, комплектующий рабочие места мониторами",
+          "goal": "Проверить памятку по подключению монитора.",
+          "overlay": {"mst": 3, "monitor_cable": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Подключение внешнего монитора к ноутбуку\n\nОсмотрите свободные порты на боковой грани ноутбука перед покупкой кабеля.\nДля цепочки из двух мониторов включите на первом экране режим MST.\nПосле подключения выберите расширение рабочего стола в настройках экрана.\n"
+        },
+        "v2": {
+          "text": "# Подключение внешнего монитора к ноутбуку\n\nОсмотрите свободные порты на боковой грани ноутбука перед покупкой кабеля.\nПодключите монитор через цифровой видеовыход, например плоский разъём HDMI с передачей картинки и звука по одному кабелю.\nПосле подключения выберите расширение рабочего стола в настройках экрана.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-str-purpose",
+      "lang": "ru",
+      "group": "structural_gloss",
+      "concepts": {
+        "sla": "SLA",
+        "ticket_queue": "очередь заявок"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Координатор небольшой команды поддержки, впервые настраивающий фильтры уведомлений в трекере",
+          "goal": "Отделить срочные сбои от обычных пожеланий, чтобы дежурный реагировал вовремя.",
+          "overlay": {"sla": 0, "ticket_queue": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Руководитель службы поддержки, проектирующий регламенты обработки инцидентов",
+          "goal": "Проверить вводную инструкцию по фильтрам трекера.",
+          "overlay": {"sla": 3, "ticket_queue": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Фильтры уведомлений в трекере заявок\n\nПодключите общую очередь заявок к рабочему каналу дежурной смены.\nУкажите уровень срочности у каждой заявки, чтобы дежурный сразу отличал аварии на сайте от плановых улучшений.\nПроверьте, что тестовое уведомление приходит с задержкой не более минуты.\n"
+        },
+        "v2": {
+          "text": "# Фильтры уведомлений в трекере заявок\n\nПодключите общую очередь заявок к рабочему каналу дежурной смены.\nНастройте автоматическую эскалацию по правилу SLA для входящей очереди.\nПроверьте, что тестовое уведомление приходит с задержкой не более минуты.\n"
+        }
+      }
+    }
+  ]
+}

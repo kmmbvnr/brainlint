@@ -1,0 +1,212 @@
+{
+  "en-nat-ui-label__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 instructs the novice to enable 'deduplication' (overlay level 0) bare without explaining what it is or does."
+  },
+  "en-nat-ui-label__v2__novice": {
+    "category": "not_a_term_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Uses only everyday phrasing and obvious UI labels ('recovery panel', 'dated copy', 'restore') aligned with the novice's task."
+  },
+  "en-nat-ui-label__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The storage administrator knows 'deduplication' (overlay level 3), so no explanation is needed."
+  },
+  "en-nat-clause__v1__novice": {
+    "category": "not_a_term_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Describes the refill check using transparent everyday wording and descriptive clauses without introducing unfamiliar domain jargon."
+  },
+  "en-nat-clause__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 tells the novice to adjust the 'resin regeneration' schedule (overlay level 0) bare without explaining the term."
+  },
+  "en-nat-clause__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The water-treatment technician already knows 'resin regeneration' (overlay level 3), so the bare mention is clear."
+  },
+  "ru-nat-ui-word__v1__novice": {
+    "category": "not_a_term_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Uses only plain Russian words and obvious interface labels ('раздел корзины', 'кнопку восстановления') matching the user's goal."
+  },
+  "ru-nat-ui-word__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 introduces the export format 'vCard' (overlay level 0) bare without stating what it is or how it works."
+  },
+  "ru-nat-ui-word__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The mobile engineer knows 'vCard' (overlay level 3), so no inline gloss is required."
+  },
+  "ru-nat-clause__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 tells the novice to disable 'раздельное туннелирование' (overlay level 0) bare without any explanation."
+  },
+  "ru-nat-clause__v2__novice": {
+    "category": "not_a_term_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains the brief network drop during reboot using only everyday Russian words and transparent clauses."
+  },
+  "ru-nat-clause__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The network engineer knows 'раздельное туннелирование' (overlay level 3), so the passage is clear."
+  },
+  "en-str-table__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 references status code 'PKT20' (overlay level 0) bare without stating what the code means."
+  },
+  "en-str-table__v2__novice": {
+    "category": "structural_gloss_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Defines 'PKT20' and sibling codes structurally in a Markdown table pairing each Code cell with an explicit Meaning column."
+  },
+  "en-str-table__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The logistics platform architect knows 'PKT20' (overlay level 3), so the bare code is expected to pass silently."
+  },
+  "en-str-example__v1__novice": {
+    "category": "structural_gloss_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Clarifies 'compact grid code' inline via a concrete example ('for example, a small square QR sticker you can scan from any angle')."
+  },
+  "en-str-example__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 uses the 2D symbology term 'Data Matrix' (overlay level 0) bare without explaining what it is."
+  },
+  "en-str-example__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The industrial auto-ID specialist knows 'Data Matrix' (overlay level 3), so no explanation is needed."
+  },
+  "en-str-purpose__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 instructs the novice to enable 'anti-passback' (overlay level 0) bare without stating what it is or does."
+  },
+  "en-str-purpose__v2__novice": {
+    "category": "structural_gloss_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Introduces 'alert tier' with an inline purpose clause explaining how security staff separate forced-entry alarms from routine swipes."
+  },
+  "en-str-purpose__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The physical-security engineer knows 'anti-passback' (overlay level 3), so the bare term is fine."
+  },
+  "ru-str-table__v1__novice": {
+    "category": "structural_gloss_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains 'RECOND' and the other charger modes structurally via a Markdown table mapping 'Режим' to 'Назначение'."
+  },
+  "ru-str-table__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 tells the novice to run mode 'RECOND' (overlay level 0) bare without explaining what that mode does."
+  },
+  "ru-str-table__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The auto electrician knows the 'RECOND' mode (overlay level 3), so no gloss is needed."
+  },
+  "ru-str-example__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 directs the novice to enable 'MST' (overlay level 0) bare without explaining what the mode is or how it works."
+  },
+  "ru-str-example__v2__novice": {
+    "category": "structural_gloss_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Explains 'цифровой видеовыход' inline with a concrete example ('например плоский разъём HDMI с передачей картинки и звука по одному кабелю')."
+  },
+  "ru-str-example__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The corporate IT engineer knows 'MST' (overlay level 3), so the bare acronym is clear."
+  },
+  "ru-str-purpose__v1__novice": {
+    "category": "structural_gloss_control",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Introduces 'уровень срочности' with an inline purpose clause ('чтобы дежурный сразу отличал аварии на сайте от плановых улучшений')."
+  },
+  "ru-str-purpose__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 instructs the novice to configure escalation by 'SLA' (overlay level 0) bare without explaining what SLA means."
+  },
+  "ru-str-purpose__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The head of support knows 'SLA' (overlay level 3), so no explanation is needed."
+  }
+}

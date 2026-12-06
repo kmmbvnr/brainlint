@@ -434,6 +434,15 @@ def run(
             section_start=sentence.section != previous_section and sentence.section != 0,
             code=code,
             claims=tuple(text_state.claims),
+            table_row=(
+                text[
+                    text.rfind("\n", 0, sentence.span[0]) + 1 : (
+                        nl if (nl := text.find("\n", sentence.span[0])) != -1 else len(text)
+                    )
+                ].strip()
+                if sentence.protected_table_entry
+                else ""
+            ),
         )
         extraction = _with_spans(extractor.extract(sentence, context), text, sentence.span)
         mapping = _task_mapping(extraction, sentence, context, concepts_by_id)

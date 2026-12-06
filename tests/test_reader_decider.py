@@ -1278,3 +1278,61 @@ def test_stage2_prompt_distinguishes_inline_role_gloss_from_bare_mention():
     assert DECISION_PROMPT_VERSION == "decide-v7"
     assert "what the term is, what it does, or how it works" in STAGE2_SYSTEM
     assert "Do NOT treat a bare mention inside an instruction or warning" in STAGE2_SYSTEM
+
+
+def test_markdown_table_cell_passes_horizontal_table_row_to_all_three_stages(monkeypatch, tmp_path):
+    """#395: Markdown table cells pass horizontal table_row context to Stages 1, 2, and 3."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+
+    text = "| Code | Meaning |\n|---|---|\n| `E42` | Socket closed before handshake finished |\n"
+    personas = [
+        {
+            "id": "target",
+            "audience": "primary",
+            "stereotype": "Backend developer",
+            "goal": "Look up error codes",
+        }
+    ]
+    cfg = _base_config(personas, lang="en")
+    s1_rows, s2_rows, s3_rows = [], [], []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            if "table_row" in inp:
+                s3_rows.append(inp["table_row"])
+            return _preds({"genuine_blocker": 0.90, "not_already_covered": 0.90}, body)
+        if "table_row" in inp:
+            s1_rows.append(inp["table_row"])
+        if "`E42`" in inp["current_sentence"]:
+            return _preds({"LOD003": 0.95, "stumble": 0.80}, body)
+        return _preds({}, body)
+
+    def stage2_fn(req):
+        payload = json.loads(req["input"][1]["content"])
+        if "table_row" in payload:
+            s2_rows.append(payload["table_row"])
+        return {
+            "rule": "LOD003",
+            "quote": "`E42`",
+            "reason": "Error code not explained.",
+            "edit": "Explain E42.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    lint(
+        make_source("codes.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    expected_row = "| `E42` | Socket closed before handshake finished |"
+    assert expected_row in s1_rows
+    assert expected_row in s2_rows
+    assert expected_row in s3_rows
