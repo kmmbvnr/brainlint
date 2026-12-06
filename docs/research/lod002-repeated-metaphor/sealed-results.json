@@ -1,0 +1,2888 @@
+{
+  "study": "lod002-repeated-metaphor",
+  "issue": 392,
+  "total_usd": 0.453191,
+  "summary": {
+    "before_v7_k3": {
+      "mean": {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 7.6667,
+        "explained_ctrl_silence": 7.3333,
+        "decorative_ctrl_silence": 7.6667,
+        "all_ctrl_silence": 15,
+        "p376_pos_hit": 7.6667,
+        "emitted_total": 27.3333,
+        "emitted_helpful": 15.6667,
+        "helpful_share": 0.5737,
+        "usd": 0.0247,
+        "mean_latency_s": 5.1263
+      },
+      "sd": {
+        "repeated_metaphor_hit": 0.0,
+        "repeated_metaphor_lod002_hit": 0.5774,
+        "explained_ctrl_silence": 0.5774,
+        "decorative_ctrl_silence": 0.5774,
+        "all_ctrl_silence": 0.0,
+        "p376_pos_hit": 0.5774,
+        "emitted_total": 1.5275,
+        "emitted_helpful": 0.5774,
+        "helpful_share": 0.0206,
+        "usd": 0.0004,
+        "mean_latency_s": 0.2829
+      }
+    },
+    "before_v7_passes": [
+      {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 8,
+        "explained_ctrl_silence": 7,
+        "decorative_ctrl_silence": 8,
+        "p376_pos_hit": 8,
+        "emitted_total": 29,
+        "emitted_helpful": 16,
+        "all_ctrl_silence": 15,
+        "helpful_share": 0.5517,
+        "usd": 0.025002,
+        "mean_latency_s": 5.453
+      },
+      {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 8,
+        "explained_ctrl_silence": 7,
+        "decorative_ctrl_silence": 8,
+        "p376_pos_hit": 8,
+        "emitted_total": 27,
+        "emitted_helpful": 16,
+        "all_ctrl_silence": 15,
+        "helpful_share": 0.5926,
+        "usd": 0.024302,
+        "mean_latency_s": 4.962
+      },
+      {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 7,
+        "explained_ctrl_silence": 8,
+        "decorative_ctrl_silence": 7,
+        "p376_pos_hit": 7,
+        "emitted_total": 26,
+        "emitted_helpful": 15,
+        "all_ctrl_silence": 15,
+        "helpful_share": 0.5769,
+        "usd": 0.024731,
+        "mean_latency_s": 4.964
+      }
+    ],
+    "after_v8_k3": {
+      "mean": {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 8,
+        "explained_ctrl_silence": 7.3333,
+        "decorative_ctrl_silence": 8,
+        "all_ctrl_silence": 15.3333,
+        "p376_pos_hit": 5.6667,
+        "emitted_total": 28.3333,
+        "emitted_helpful": 13.6667,
+        "helpful_share": 0.4832,
+        "usd": 0.0238,
+        "mean_latency_s": 4.827
+      },
+      "sd": {
+        "repeated_metaphor_hit": 0.0,
+        "repeated_metaphor_lod002_hit": 0.0,
+        "explained_ctrl_silence": 0.5774,
+        "decorative_ctrl_silence": 0.0,
+        "all_ctrl_silence": 0.5774,
+        "p376_pos_hit": 0.5774,
+        "emitted_total": 1.5275,
+        "emitted_helpful": 0.5774,
+        "helpful_share": 0.0306,
+        "usd": 0.0011,
+        "mean_latency_s": 0.0696
+      }
+    },
+    "after_v8_passes": [
+      {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 8,
+        "explained_ctrl_silence": 7,
+        "decorative_ctrl_silence": 8,
+        "p376_pos_hit": 5,
+        "emitted_total": 28,
+        "emitted_helpful": 13,
+        "all_ctrl_silence": 15,
+        "helpful_share": 0.4643,
+        "usd": 0.025023,
+        "mean_latency_s": 4.874
+      },
+      {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 8,
+        "explained_ctrl_silence": 8,
+        "decorative_ctrl_silence": 8,
+        "p376_pos_hit": 6,
+        "emitted_total": 27,
+        "emitted_helpful": 14,
+        "all_ctrl_silence": 16,
+        "helpful_share": 0.5185,
+        "usd": 0.023008,
+        "mean_latency_s": 4.747
+      },
+      {
+        "repeated_metaphor_hit": 8,
+        "repeated_metaphor_lod002_hit": 8,
+        "explained_ctrl_silence": 7,
+        "decorative_ctrl_silence": 8,
+        "p376_pos_hit": 6,
+        "emitted_total": 30,
+        "emitted_helpful": 14,
+        "all_ctrl_silence": 15,
+        "helpful_share": 0.4667,
+        "usd": 0.023358,
+        "mean_latency_s": 4.86
+      }
+    ],
+    "standalone_astra_low": {
+      "repeated_metaphor_hit": 4,
+      "repeated_metaphor_lod002_hit": 4,
+      "explained_ctrl_silence": 7,
+      "decorative_ctrl_silence": 7,
+      "p376_pos_hit": 8,
+      "emitted_total": 18,
+      "emitted_helpful": 12,
+      "all_ctrl_silence": 14,
+      "helpful_share": 0.6667,
+      "usd": 0.30324,
+      "mean_latency_s": 4.811
+    },
+    "standalone_luna_low": {
+      "repeated_metaphor_hit": 6,
+      "repeated_metaphor_lod002_hit": 6,
+      "explained_ctrl_silence": 2,
+      "decorative_ctrl_silence": 3,
+      "p376_pos_hit": 6,
+      "emitted_total": 27,
+      "emitted_helpful": 12,
+      "all_ctrl_silence": 5,
+      "helpful_share": 0.4444,
+      "usd": 0.004527,
+      "mean_latency_s": 2.282
+    }
+  },
+  "runs": {
+    "before_v7_passes": [
+      {
+        "en-urban-plaza__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000435,
+          "latency_s": 3.741
+        },
+        "en-urban-plaza__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “A mirror refuses to keep its winter, so ticket sales cannot offset maintenance costs.”: The sentence links the mirror image to ticket sales and maintenance costs without explaining how the redesigned square affects either. The reader cannot follow why this establishes that the square failed. Edit: Add the missing connection: explain what the mirror’s “winter” represents and how that condition affects attendance or revenue, leading to the maintenance shortfall."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “On the same basis”: The sentence applies the earlier claim about ticket sales and maintenance costs to rejecting shade trees, but the text gives no connecting step showing why that claim supports rejecting the request. Edit: State how the earlier budget argument bears on planting shade trees, or give the committee’s actual reason for rejecting the request."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00146,
+          "latency_s": 10.661
+        },
+        "en-urban-plaza__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000434,
+          "latency_s": 3.577
+        },
+        "en-choir-rehearsal__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000433,
+          "latency_s": 3.922
+        },
+        "en-choir-rehearsal__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 3.394
+        },
+        "en-choir-rehearsal__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Carrying that warning about a shared throat into Friday's dress rehearsal, she cancelled the finale run-through and dismissed the alto section early.”: The sentence links the warning to cancelling the run-through and dismissing the altos, but does not explain how the warning led to those rehearsal decisions. Edit: Add a brief connecting step explaining what she heard or wanted to change in the choir, and why cancelling the run-through and dismissing the altos would help."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “For that reason”: The earlier sentences do not explain why the warning about sharing a throat would lead her to forbid printed programs, so the causal link is unclear. Edit: Briefly state how printed programs caused the problem she was trying to prevent."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001264,
+          "latency_s": 10.437
+        },
+        "en-seed-bank__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Pointing back to that tin-locked grain forgetting its rain”: The sentence links the saying about stored grain to the cooperative’s decision to cut funding for roof repairs, but does not explain how the saying supports that decision. Edit: Add a brief connecting reason after the quoted phrase—for example, explain why the cooperative saw the saying as evidence against spending on the archive roof."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Only iron remembers salt, whereas tin trades the harvest for dust.”: The sentence introduces a new metaphorical contrast but does not explain how iron, salt, tin, and dust relate to storing or planting grain, so I cannot connect it to the policy debate. Edit: Add a brief explanation of what each image means for seed storage or planting."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Consequently, the board also barred visiting botanists from photographing the storage ledgers.”: The sentence presents the photography ban as a consequence of the earlier funding decision, but the text does not explain how one led to the other. Edit: Add the missing link—for example, explain why cutting roof-repair funding prompted the board to restrict access to the ledgers—or remove “Consequently” if the events are not causally connected."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001771,
+          "latency_s": 12.022
+        },
+        "en-seed-bank__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000433,
+          "latency_s": 1.98
+        },
+        "en-seed-bank__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.592
+        },
+        "en-film-editing__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000323,
+          "latency_s": 1.483
+        },
+        "en-film-editing__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000428,
+          "latency_s": 1.989
+        },
+        "en-film-editing__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “If the top landing belongs to the wind, no subtitle can survive the foyer.”: The sentence makes a causal-sounding claim, but the connection between the staircase image, wind, and subtitles is unclear, so the reader cannot tell how it relates to scene pacing or audience trust. Edit: Replace the image with a concrete explanation of how the pacing choice affects subtitles and audience trust, or add the missing link between the staircase metaphor and that effect."
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “That”: “That” points to an event or conclusion that has not been introduced in the earlier sentences, so the reader cannot tell what settled the debate. Edit: Name what settled the debate—for example, “The decision to leave the closing credits untranslated immediately settled the debate over whether to translate them for overseas festivals.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001329,
+          "latency_s": 9.432
+        },
+        "ru-glass-workshop__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «переходит к строгому запрету на любые разговоры в коридоре у входа»: Связь между поговоркой о стекле и запретом на разговоры не объяснена: читатель не может понять, почему этот образ приводит к такому правилу. Правка: Добавить пояснение причины запрета, например: «…переходит к строгому запрету на любые разговоры в коридоре у входа, чтобы шум не отвлекал работающих у печи» — если именно в этом состоит причина."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «поэтому утреннюю смену сократили на сорок минут»: Неясно, почему более раннее молчание колокола приводит к сокращению смены: читателю не объяснено, что означает этот сигнал и как он связан с окончанием работы. Правка: Добавьте связующее пояснение: например, укажите, что колокол служит сигналом окончания смены и при преждевременном молчании работники теряют время, поэтому смену сократили."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же причине»: Неясно, какая именно причина связывает поговорку о тёплой руке, запрет на разговоры и сокращение смены с отказом от заказов на зелёные вазы весной. Читатель не может восстановить эту связь из предыдущих предложений. Правка: Укажите конкретную причину отказа от весенних заказов на зелёные вазы и поясните, как она связана с ранее названными правилами."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001918,
+          "latency_s": 12.252
+        },
+        "ru-glass-workshop__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «нельзя пытаться поправлять остывающую заготовку слишком медленно и неуверенно, иначе она треснет от перепада температуры»: Связь между медленной, неуверенной правкой и перепадом температуры не объяснена: читателю неясно, как именно такая правка вызывает трещину. Правка: Добавьте связующее объяснение: например, что при медленной правке отдельные участки заготовки успевают остыть сильнее других, и возникающее напряжение может привести к трещине."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000743,
+          "latency_s": 4.902
+        },
+        "ru-glass-workshop__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000448,
+          "latency_s": 1.781
+        },
+        "ru-museum-restoration__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000597,
+          "latency_s": 3.372
+        },
+        "ru-museum-restoration__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Опираясь на этот образ холста, помнящего чужую соль»: Связь между образом холста, «помнящего чужую соль», и решением закрыть окна не объяснена. Читателю непонятно, почему этот образ приводит к такой мере. Правка: Добавьте короткое пояснение, например: «Считалось, что летний воздух приносит соль, способную оседать на картинах; поэтому, опираясь на образ холста, помнящего чужую соль, комиссия решила закрыть верхние окна плотными шторами на весь летний сезон»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «и потому дирекция отказалась печатать цветные вкладки в каталоге выставки»: Связь между присказкой о соли и отказом печатать цветные вкладки не объяснена: читатель не может понять, почему первое ведёт ко второму и как это связано с выбором способа восстановления картин. Правка: Поясните, как образ соли связан с цветными вкладками и почему дирекция решила, что их печать повредит картинам; если такой связи нет, замените «и потому» на обоснованную причину отказа."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000977,
+          "latency_s": 6.345
+        },
+        "ru-museum-restoration__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000522,
+          "latency_s": 2.971
+        },
+        "ru-chess-school__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000335,
+          "latency_s": 1.51
+        },
+        "ru-chess-school__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «переходит к запрету на любые дружеские партии»: Неясно, как мысль о чужом фонаре связана с запретом на дружеские партии и как этот запрет помогает детям самостоятельно анализировать партии. Между ними пропущено объясняющее звено. Правка: Добавьте короткое пояснение, почему тренер связывает чужую подсказку с дружескими партиями и как запрет на них способствует самостоятельному анализу."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «а значит, настенные часы нужно убирать из класса за час до начала занятий.»: Из предыдущих предложений неясно, как фонарь и белый мел связаны с настенными часами и почему из этого следует убрать часы. Из-за пропущенного связующего шага не удаётся понять педагогическую мысль тренера. Правка: Добавьте связующее объяснение, которое показывает, как образ фонаря и мела ведёт к выводу о часах и как этот вывод связан с самостоятельным анализом партий."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же логике секция отказалась от командных поездок в соседние города.»: Неясно, как мысль о фонаре, мелке и часах приводит к отказу от поездок; связующее рассуждение пропущено, поэтому решение секции не помогает понять педагогическую мысль о самостоятельном анализе партий. Правка: Добавьте конкретное объяснение, почему эта логика привела к отказу от поездок, либо уберите фразу, если она не связана с темой самостоятельного анализа партий."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001712,
+          "latency_s": 12.564
+        },
+        "ru-chess-school__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000445,
+          "latency_s": 2.048
+        },
+        "ru-mountain-expedition__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «верёвка не терпит двух эхо»: Читатель без альпинистского опыта не может понять, что означает это правило и как оно связано с решениями о маршруте или графике. Правка: Кратко поясните термин «верёвка не терпит двух эхо» простыми словами прямо в этом месте, сохранив сам термин."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «этой верёвке, не терпящей двух эхо»: Смысл этого образа не объяснён: читатель уже споткнулся о ту же фразу и не может понять, как она связана с запретом фотографировать гребень и сдавать карты. Правка: Кратко поясните термин «этой верёвке, не терпящей двух эхо» простыми словами прямо в этом месте, сохранив сам термин."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «откуда и выросло решение группы отказаться от ночёвки в тёплой долине у реки»: Неясно, почему правило о двух эхо приводит именно к отказу от ночёвки в тёплой долине. Без связи между этими обстоятельствами читатель не может понять причину решения руководителя. Правка: Добавьте короткое пояснение, например: «Два эхо никогда не делят один костёр: в тёплой долине они могли встретиться, поэтому группа решила там не ночевать»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001466,
+          "latency_s": 11.125
+        },
+        "ru-mountain-expedition__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000445,
+          "latency_s": 1.9
+        },
+        "ru-mountain-expedition__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000337,
+          "latency_s": 2.426
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “bulk fermentation”: This is a technical term for the dough’s first rise, and the reader may not know what stage it refers to when folds should be done. Edit: Add a brief gloss, such as “during bulk fermentation, the dough’s first rise.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000844,
+          "latency_s": 6.459
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool indoor air in winter means the compressor has failed, but the sentence does not explicitly correct that belief. Edit: Add that this brief cool-air period is a normal part of defrosting and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00074,
+          "latency_s": 6.083
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of headset preload, and needs to know what it is to set it safely without damaging the fork bearings. Edit: Briefly explain that headset preload is the gentle pressure that removes looseness from the steering bearings, and say how to set it with the top cap without overtightening."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000727,
+          "latency_s": 4.961
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The sentence does not explain that DNS resolvers which cached the record before the TTL was lowered may keep using it for the original 24-hour period. The reader needs this connecting step to understand why the change can take hours to help. Edit: Add a brief explanation: “Resolvers that cached the record before you lowered the TTL may keep using it for the original 24 hours, so lowering the TTL just five minutes before switching can still leave many visitors reaching the old server for hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000659,
+          "latency_s": 5.027
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается и показывает почти те же тридцать пять процентов.»: Из предыдущего предложения известно только, что телефон гаснет на морозе. Связь между согреванием и повторным включением не объяснена, поэтому вывод «поэтому» пока не обоснован для читателя. Правка: Добавьте короткое объяснение причины: «На холоде аккумулятор временно хуже отдаёт энергию, и телефон может выключиться раньше, чем заряд действительно закончится. Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается и показывает почти те же тридцать пять процентов»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00073,
+          "latency_s": 5.5
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: У читателя есть убеждение, что средство для посуды сразу смывает антипригарный нагар. Разрешение мыть с ним не опровергает это опасение и может вызвать сомнение в инструкции. Правка: Добавьте короткое уточнение: «Небольшое количество мягкого средства для посуды не смоет антипригарный нагар» — если это соответствует рекомендациям для данной сковороды."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000625,
+          "latency_s": 4.714
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читателю знакомо только название этого термина. Чтобы выполнить инструкцию, нужно знать, что это расстояние фокусировки, при котором резкими становятся и передний план, и удалённые объекты. Правка: Добавьте пояснение: «Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — дистанцию фокусировки, при которой резкими становятся и передний план, и горизонт»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000639,
+          "latency_s": 4.449
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Читатель редко обслуживает PostgreSQL и не знает, что означает пересборка таблицы; это ключевой шаг, необходимый для возврата места на диске. Правка: Поясните термин на месте: «поэтому для немедленного возврата гигабайтов операционной системе потребуется отдельная пересборка таблицы — создание её нового компактного файла с удалением неиспользуемого места»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001131,
+          "latency_s": 9.876
+        }
+      },
+      {
+        "en-urban-plaza__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000435,
+          "latency_s": 1.829
+        },
+        "en-urban-plaza__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “A mirror refuses to keep its winter”: The sentence uses the mirror image to support a claim about ticket sales and maintenance costs, but it does not explain how the image connects to either expense. The causal link remains unclear. Edit: Add a concrete link explaining what “keep its winter” means for the square and how that condition affects ticket sales or maintenance costs."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “On the same basis”: The earlier sentences do not establish a clear basis for rejecting the shade trees, so the reader cannot follow how that decision connects to the argument about the plaza’s budget. Edit: Name the specific reason the committee rejected the trees and explain how it connects to the plaza’s budget or redesign."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00138,
+          "latency_s": 9.263
+        },
+        "en-urban-plaza__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000434,
+          "latency_s": 2.13
+        },
+        "en-choir-rehearsal__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000433,
+          "latency_s": 1.788
+        },
+        "en-choir-rehearsal__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.554
+        },
+        "en-choir-rehearsal__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Carrying that warning about a shared throat into Friday's dress rehearsal, she cancelled the finale run-through and dismissed the alto section early.”: The sentence links the saying about the choir sharing one throat to cancelling the finale run-through and dismissing the altos, but it does not explain how the saying led to those decisions. Edit: Add the missing connection—for example, explain what she heard in rehearsal that made her cancel the run-through and dismiss the altos."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “loses the staircase before the second verse”: The sentence claims that lending a throat to the gallery leads to losing the staircase, but it does not explain what either image means or how the first causes the second. I cannot connect this claim to the conductor’s rehearsal method. Edit: Explain what “the staircase” refers to and how lending a throat to the gallery causes the singers to lose it, in terms of what they do or hear during rehearsal."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “For that reason”: The preceding sentence gives an unexplained warning about losing a staircase, but does not show why it would lead her to forbid printed programs at concerts. Edit: Briefly state the practical link—for example, explain how printed programs would interfere with the choir’s shared singing and why that prompted the ban."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001379,
+          "latency_s": 10.158
+        },
+        "en-seed-bank__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “voted to pull funding from the new roof repairs at the central archive”: The sentence links the saying about stored grain to cutting funding for archive repairs, but it does not explain how the saying bears on that decision. I cannot supply the missing connection from the earlier sentences. Edit: Add a brief explanation of why the saying led the cooperative to oppose the archive repairs—for example, how members connected the saying to the risks of storing seed rather than planting it."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Consequently,”: The sentence presents the ban on photographing the ledgers as a consequence, but the earlier text gives no connecting step between the funding decision and this restriction. Edit: Add a brief explanation of how the funding decision led the board to bar visiting botanists from photographing the ledgers."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001595,
+          "latency_s": 11.578
+        },
+        "en-seed-bank__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000433,
+          "latency_s": 2.108
+        },
+        "en-seed-bank__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.5
+        },
+        "en-film-editing__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000323,
+          "latency_s": 1.412
+        },
+        "en-film-editing__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000428,
+          "latency_s": 2.064
+        },
+        "en-film-editing__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “That immediately settled the debate over whether to translate the closing credits for overseas festivals.”: The previous sentence says that no subtitle can survive the foyer, but it does not explain how this settles a debate about translating closing credits. The reader cannot supply the missing connection. Edit: Add the missing link—for example, explain why the subtitle problem described in the previous sentence also determines whether the closing credits should be translated."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001176,
+          "latency_s": 9.461
+        },
+        "ru-glass-workshop__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «От этого образа стекла, не прощающего тёплой руки, главный мастер переходит к строгому запрету»: Не объяснено, как поговорка о стекле и тёплой руке связана с запретом разговаривать в коридоре. Из-за этого переход к правилу выглядит необоснованным, хотя читателю важно понять логику правил мастерской. Правка: Коротко пояснить связь: например, указать, что разговоры у входа отвлекают учеников и могут помешать безопасной работе со стеклом."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «поэтому утреннюю смену сократили на сорок минут»: Не объяснено, как замолкающий раньше срока колокол связан с продолжительностью утренней смены: читатель не может понять, почему из этого следует её сокращение. Правка: Добавить связующее объяснение: например, что колокол служит сигналом окончания смены, поэтому после его раннего звонка работу прекращали раньше и смену сократили на сорок минут."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же причине мастерская никогда не принимает заказы на зелёные вазы весной.»: «Та же причина» отсылает к предыдущим правилам и сокращению смены, но из текста неясно, как они связаны с отказом от зелёных ваз весной. Правка: Добавить конкретное объяснение связи: например, указать, почему весной изготовление зелёных ваз создаёт ту же проблему, что и тёплая рука или раннее молчание колокола."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001756,
+          "latency_s": 11.629
+        },
+        "ru-glass-workshop__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «слишком медленно и неуверенно, иначе она треснет от перепада температуры»: Неясно, почему медленная и неуверенная поправка создаёт перепад температуры и приводит к трещине: связь между действием ученика и результатом пропущена. Правка: Кратко пояснить причинную связь: например, что при медленной поправке одни участки заготовки успевают остыть сильнее других, и из-за неравномерного охлаждения стекло может треснуть."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000742,
+          "latency_s": 5.096
+        },
+        "ru-glass-workshop__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000448,
+          "latency_s": 2.052
+        },
+        "ru-museum-restoration__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000583,
+          "latency_s": 3.189
+        },
+        "ru-museum-restoration__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Опираясь на этот образ холста, помнящего чужую соль»: Образ повторяет присказку из предыдущего предложения, но не объясняет, как соль связана с решением закрыть окна. Причинная связь между сохранностью холста и шторами остаётся непонятной. Правка: Кратко поясните связь, например: «Опираясь на эту присказку о том, что холст помнит чужую соль, комиссия решила закрыть окна: летний воздух приносил соли, способные повредить картины»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Кто спорит с солью при свечах, тот теряет сам переплёт»: Неясно, как соль и свечи связаны с потерей переплёта и почему это ведёт к отказу от цветных вкладок. Читатель не может восстановить пропущенную причинную связь. Правка: Добавьте конкретное объяснение связи между солью, свечами и риском для переплёта, а затем поясните, почему этот риск повлиял на решение о цветных вкладках."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000883,
+          "latency_s": 6.205
+        },
+        "ru-museum-restoration__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000527,
+          "latency_s": 3.233
+        },
+        "ru-chess-school__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000335,
+          "latency_s": 1.299
+        },
+        "ru-chess-school__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «От этой мысли про чужой фонарь, слепящий тропу, он переходит к запрету на любые дружеские партии в школьном дворе на перемене.»: Неясно, почему метафора о чужом фонаре приводит к запрету дружеских партий: связь между самостоятельным анализом и этим запретом не объяснена. Правка: Добавьте связующее объяснение: например, что во время дружеской партии дети могут подсказывать друг другу ходы, мешая каждому самостоятельно анализировать позицию."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «а значит, настенные часы нужно убирать из класса за час до начала занятий»: Вывод об уборке часов не связан с предыдущей фразой: читателю не объяснено, почему фонарь и белый мел требуют убирать часы и как это помогает детям самостоятельно анализировать партии. Правка: Добавьте связующее объяснение, почему соседство фонаря с белым мелом имеет отношение к настенным часам и к самостоятельному анализу партий; иначе замените вывод на тот, который следует из мысли тренера."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же логике секция отказалась от командных поездок в соседние города.»: Неясно, как предыдущие рассуждения о фонаре, партиях и часах ведут к отказу от поездок. Чтобы понять педагогическую мысль тренера, читателю не хватает связующего шага. Правка: Добавьте, почему именно эта логика ведёт к отказу от поездок и как это связано с самостоятельным анализом партий."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001614,
+          "latency_s": 11.796
+        },
+        "ru-chess-school__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000445,
+          "latency_s": 2.64
+        },
+        "ru-mountain-expedition__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Возвращаясь к этой верёвке»: Связь между правилом о «двух эхо» и запретом фотографировать гребень или сдавать карты не объяснена. Читатель не может понять, почему правило привело к этим решениям. Правка: После упоминания правила поясните, как оно повлияло на решения руководителя: например, что фотографии могли раскрыть маршрут, а общий мешок с картами помогал не допустить их раздельного использования."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «откуда и выросло решение группы отказаться от ночёвки в тёплой долине у реки»: Неясно, почему правило о двух эхо объясняет отказ от ночёвки именно в тёплой долине у реки: связующее условие или опасность не названы, поэтому причину решения нельзя понять. Правка: Добавить короткое пояснение связи: например, указать, почему у реки могли оказаться два эхо и чем это грозило группе."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001225,
+          "latency_s": 9.69
+        },
+        "ru-mountain-expedition__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000445,
+          "latency_s": 2.044
+        },
+        "ru-mountain-expedition__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000337,
+          "latency_s": 1.386
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence claims that skipping folds causes the dough to spread, but it does not explain how folding helps the dough hold its shape. Edit: Add the connecting step: “Folding the dough periodically during bulk fermentation helps it hold its shape, so skipping these folds can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000865,
+          "latency_s": 6.353
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents while steam rises outside”: This describes cool indoor air during winter without saying that it can be a normal temporary operation, so the reader may take it as evidence that the compressor has failed. Edit: Add that this is a normal, temporary defrost operation and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000772,
+          "latency_s": 5.323
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard this term and needs to know what it means to set it safely. The sentence does not explain what the adjustment does. Edit: Explain that headset preload is the slight pressure applied to the fork bearings to remove looseness without making the steering bind."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000674,
+          "latency_s": 4.304
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The sentence does not explain why lowering the TTL now cannot shorten the lifetime of records already cached under the previous 24-hour TTL. That missing step is needed to understand why visitors may still reach the old server. Edit: Add the connecting step: “Resolvers may already have cached the old IP address for up to 24 hours under the previous TTL, and lowering the TTL does not change those existing caches. So lowering it to 60 seconds only five minutes before switching can still leave many visitors reaching the old server for hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000669,
+          "latency_s": 4.245
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому»: Предыдущая фраза сообщает лишь, что телефон может погаснуть на морозе. Связь между этим и повторным включением после согревания не объяснена, хотя слово «Поэтому» представляет её как вывод. Правка: Добавьте перед этой фразой связующее объяснение: «На холоде батарея временно хуже отдаёт энергию, поэтому телефон может выключиться раньше, чем заряд действительно закончится. Когда аппарат согревается, он снова включается и показывает почти те же тридцать пять процентов»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000773,
+          "latency_s": 5.745
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: Инструкция советует средство для посуды, но не опровергает ваше убеждение, что оно сразу смывает антипригарный нагар. Правка: Добавьте пояснение: «Небольшое количество мягкого средства для посуды не смоет хорошо сформированный антипригарный нагар»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000607,
+          "latency_s": 4.049
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает, что он означает; без объяснения не сможет понять, на какое расстояние наводить резкость. Правка: Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — такое расстояние фокусировки, при котором резкими будут и удалённые объекты, и ближайшая часть переднего плана."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000642,
+          "latency_s": 4.041
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Чтобы понять, как вернуть место на диске, читателю нужно знать, что означает отдельная пересборка таблицы; термин не объяснён. Правка: При первом упоминании поясните: «отдельная пересборка таблицы — создание её новой копии без удалённых записей с заменой старой таблицы»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001292,
+          "latency_s": 9.62
+        }
+      },
+      {
+        "en-urban-plaza__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000435,
+          "latency_s": 1.748
+        },
+        "en-urban-plaza__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “the review board concluded that no summer concert series could ever rescue the plaza's budget”: The sentence links the frameless-mirror image to the board’s budget conclusion without explaining how the image supports that conclusion. Edit: Add the missing connection—for example, explain what about the plaza’s redesign or finances led the board to conclude that concerts could not cover the shortfall."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001558,
+          "latency_s": 9.962
+        },
+        "en-urban-plaza__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000434,
+          "latency_s": 1.858
+        },
+        "en-choir-rehearsal__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000433,
+          "latency_s": 1.708
+        },
+        "en-choir-rehearsal__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.276
+        },
+        "en-choir-rehearsal__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “she cancelled the finale run-through and dismissed the alto section early”: The sentence links the warning about a choir needing one shared voice to cancelling the run-through and dismissing the altos, but does not explain how that warning led to those actions. Edit: Add the missing connecting step—for example, explain what she heard or wanted to change in the rehearsal that made her cancel the run-through and dismiss the altos."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “lends a throat to the gallery loses the staircase before the second verse”: The sentence asserts that singing outward to the gallery causes a loss, but it does not explain what the “staircase” is or how that singing causes it. The reader cannot follow the conductor’s method from this claim. Edit: Briefly explain what the “staircase” refers to and how directing the voice toward the gallery makes the singers lose it."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “For that reason”: The stated reason appears to refer to the earlier warning about a shared throat, but the text has not explained how that warning leads to banning printed programs at holiday concerts. Edit: Add the missing link—for example, explain how printed programs interfere with the way Morales wants singers to listen to one another."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001459,
+          "latency_s": 9.606
+        },
+        "en-seed-bank__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “the regional cooperative voted to pull funding from the new roof repairs at the central archive”: The sentence links the saying about stored grain to a vote against archive roof repairs, but does not explain how the saying led to that decision. The reader cannot supply the connection from the earlier sentences. Edit: Add a brief connecting explanation, such as what the cooperative believed about storing grain and how that belief made the roof repairs seem unworthy of funding."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Only iron remembers salt, whereas tin trades the harvest for dust.”: The sentence makes a contrast that seems relevant to storing versus planting seeds, but it does not explain what iron and tin represent or how either affects the harvest. The reader cannot connect the contrast to the policy debate. Edit: Briefly state what the iron and tin refer to and how each storage choice affects the seeds or harvest."
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “the board”: No board has been introduced, so the reader cannot tell which group imposed the photography ban. Edit: Name the board or identify it when it first appears."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001793,
+          "latency_s": 12.729
+        },
+        "en-seed-bank__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000433,
+          "latency_s": 1.839
+        },
+        "en-seed-bank__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.428
+        },
+        "en-film-editing__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000323,
+          "latency_s": 1.533
+        },
+        "en-film-editing__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000428,
+          "latency_s": 1.897
+        },
+        "en-film-editing__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “That”: “That” points to an event that has not been introduced, so the reader cannot tell what settled the debate. Edit: Replace “That” with a brief description of the event that settled the debate, or introduce that event in an earlier sentence."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001142,
+          "latency_s": 8.591
+        },
+        "ru-glass-workshop__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «От этого образа стекла, не прощающего тёплой руки, главный мастер переходит к строгому запрету на любые разговоры»: Переход от поговорки о тёплой руке к запрету разговоров не объяснён, поэтому читатель не может понять логику этого правила. Правка: Добавить связующее объяснение, почему разговоры мешают работе со стеклом и как это связано с поговоркой о тёплой руке."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Где рука становится тёплой, там колокол замолкает раньше срока, поэтому утреннюю смену сократили на сорок минут.»: Неясно, почему тёплая рука заставляет колокол замолчать и как это связано с сокращением смены: читателю не хватает связующего объяснения. Правка: Добавить пояснение, что означает звон колокола и почему его раннее молчание свидетельствует о необходимости сократить утреннюю смену."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же причине мастерская никогда не принимает заказы на зелёные вазы весной.»: Фраза «по той же причине» связывает отказ от заказов с сокращением утренней смены, но предыдущие предложения не объясняют, почему это правило должно относиться именно к зелёным вазам и весне. Правка: Добавить конкретную связь: например, объяснить, как весенние условия влияют на изготовление зелёных ваз и почему мастерская из-за этого отказывается от заказов."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001771,
+          "latency_s": 11.895
+        },
+        "ru-glass-workshop__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000455,
+          "latency_s": 3.026
+        },
+        "ru-glass-workshop__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000448,
+          "latency_s": 1.998
+        },
+        "ru-museum-restoration__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «авторский слой краски»: Не объяснено, что значит «авторский слой краски». Без этого трудно понять, что именно рискует повредить растворитель. Правка: Пояснить термин: «авторский слой краски — первоначальная живопись, нанесённая самим художником, — под лаком»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00072,
+          "latency_s": 4.073
+        },
+        "ru-museum-restoration__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Опираясь на этот образ холста, помнящего чужую соль»: Из образного высказывания о холсте не следует, почему нужно закрыть окна шторами: не объяснено, как свет или летние условия связаны с выбором этой меры. Правка: Добавьте связующее объяснение: например, что летом через верхние окна поступает яркий свет, способный повредить картины, поэтому комиссия решила закрыть их плотными шторами."
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Кто спорит с солью при свечах, тот теряет сам переплёт, и потому дирекция отказалась печатать цветные вкладки в каталоге выставки.»: Предложение о печати каталога не помогает понять, почему реставраторы выбирают тот или иной способ восстановления картин. Правка: Удалить предложение или связать отказ от цветных вкладок с конкретным решением реставраторов о восстановлении картин."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000878,
+          "latency_s": 7.446
+        },
+        "ru-museum-restoration__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000523,
+          "latency_s": 3.555
+        },
+        "ru-chess-school__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000335,
+          "latency_s": 1.605
+        },
+        "ru-chess-school__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «он переходит к запрету на любые дружеские партии в школьном дворе на перемене»: Не объяснено, почему мысль о «чужом фонаре» приводит к запрету дружеских партий. Без связующего шага трудно понять педагогическую мысль тренера о самостоятельном анализе. Правка: Добавьте пояснение связи: например, что тренер запрещает партии на перемене, чтобы дети не получали подсказки и учились самостоятельно разбирать позиции."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «а значит, настенные часы нужно убирать из класса за час до начала занятий»: Из того, что фонарь не уживается с белым мелом, не следует, что нужно убирать часы: связь между этими утверждениями не объяснена. Это также не помогает понять мысль тренера о самостоятельном анализе партий. Правка: Добавьте объяснение, как несовместимость фонаря с мелом приводит к необходимости убирать часы и связано с самостоятельным анализом партий; если такой связи нет, замените вывод на относящийся к этой мысли."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же логике секция отказалась от командных поездок в соседние города.»: Фраза ссылается на «ту же логику», но предыдущие предложения не объясняют, как рассуждения о фонаре, партиях и часах приводят к отказу от поездок. Связь между ними нельзя восстановить. Правка: Добавьте конкретное объяснение, почему эта логика заставила секцию отказаться от поездок, или уберите ссылку «По той же логике» и поясните решение тренера."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001655,
+          "latency_s": 11.491
+        },
+        "ru-chess-school__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000445,
+          "latency_s": 1.905
+        },
+        "ru-mountain-expedition__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «он на втором привале запретил участникам фотографировать западный гребень и велел сдать бумажные карты в общий мешок»: Связь между правилом о «двух эхо» и запретом фотографировать гребень и сдавать карты не объяснена. Читателю, который хочет понять причины решений руководителя, не хватает промежуточного шага. Правка: Добавьте, почему правило привело к этим решениям: например, поясните, что фотографии могли раскрыть расположение группы, а карты он собирал, чтобы участники не расходились по маршруту."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «откуда и выросло решение группы отказаться от ночёвки в тёплой долине у реки»: Не показано, почему правило о двух эхо у одного костра заставило отказаться именно от ночёвки в долине у реки. Без связующего объяснения читатель не может понять причину решения о маршруте. Правка: Добавьте короткое пояснение связи: например, укажите, что в долине эхо от склонов сходятся у места стоянки, поэтому ночёвка там нарушила бы правило."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001296,
+          "latency_s": 10.154
+        },
+        "ru-mountain-expedition__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000445,
+          "latency_s": 1.735
+        },
+        "ru-mountain-expedition__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000337,
+          "latency_s": 1.526
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence links skipping folds to the loaf spreading, but does not explain how the folds help the dough hold its shape. Edit: Add a brief explanation, such as: “Folding the dough periodically during bulk fermentation helps it hold its shape, so skipping the folds can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000881,
+          "latency_s": 6.909
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool indoor air in winter means the compressor has failed, but the sentence does not clarify that this can be normal during defrosting. Edit: Add that this brief cool-air period is part of the unit’s defrost process and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000777,
+          "latency_s": 5.158
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard this term and needs to understand it to set it safely; the sentence does not explain what it means. Edit: Before tightening the side bolts back down, use the top cap to set the headset preload—the slight pressure that holds the fork bearings in place without making the steering stiff."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000726,
+          "latency_s": 4.678
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours”: The sentence gives a surprising result without explaining that DNS resolvers which cached the old address under the 24-hour TTL may keep using it until that original cache time expires; lowering the TTL does not shorten entries already cached. Edit: Add the connecting step: “Resolvers that cached the old address under the 24-hour TTL may keep using it until that cache expires, so lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000633,
+          "latency_s": 3.87
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается»: Предыдущая фраза сообщает только о выключении телефона на морозе. Здесь без связующего объяснения утверждается, что согревание возвращает его к работе, хотя читателю важно понять, почему это происходит. Правка: Добавьте связующее объяснение: «На холоде батарея временно хуже отдаёт энергию, а при согревании эта способность восстанавливается. Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается…»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000731,
+          "latency_s": 5.056
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000622,
+          "latency_s": 4.29
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает, что он означает. Чтобы выполнить инструкцию и добиться резкости переднего плана и горизонта, нужно объяснить, на каком расстоянии фокусироваться. Правка: Добавьте пояснение: «Гиперфокальное расстояние — это расстояние фокусировки, при котором резкими окажутся и передний план, и горизонт»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000621,
+          "latency_s": 4.111
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Чтобы понять, как немедленно освободить место на диске, читателю нужно знать, что означает пересборка таблицы; здесь термин не объяснён. Правка: После этого файл таблицы на диске не уменьшится, поэтому для немедленного возврата гигабайтов операционной системе потребуется отдельная пересборка таблицы — создание её новой, компактной копии с заменой прежней."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001342,
+          "latency_s": 10.196
+        }
+      }
+    ],
+    "after_v8_passes": [
+      {
+        "en-urban-plaza__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000668,
+          "latency_s": 4.361
+        },
+        "en-urban-plaza__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “no summer concert series could ever rescue the plaza's budget”: The sentence jumps from the “frameless mirror” image to a conclusion about the plaza’s budget without explaining how the redesigned space affected revenue or why concerts could not address the shortfall. Edit: Add the missing link—for example, explain how removing the ledges and kiosks reduced the plaza’s income, and why summer concerts would not bring in enough money to make up the difference."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “A mirror refuses to keep its winter, so ticket sales cannot offset maintenance costs.”: The image of a mirror refusing to keep winter does not explain why ticket sales cannot cover maintenance costs, so the causal link in this conclusion is unclear. Edit: State the concrete link between the plaza's design or use and its maintenance costs, and explain why ticket sales would not cover those costs."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “On the same basis”: The phrase points back to the earlier claim that ticket sales cannot offset maintenance costs, but the text has not explained how that claim supports rejecting shade trees. The link needed to follow the committee’s decision is missing. Edit: State the committee’s reason for rejecting the trees—for example, explain how planting them would affect the plaza’s maintenance costs—rather than relying on “the same basis.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001521,
+          "latency_s": 10.113
+        },
+        "en-urban-plaza__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000443,
+          "latency_s": 1.954
+        },
+        "en-choir-rehearsal__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000442,
+          "latency_s": 1.658
+        },
+        "en-choir-rehearsal__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.599
+        },
+        "en-choir-rehearsal__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Carrying that warning about a shared throat into Friday's dress rehearsal, she cancelled the finale run-through and dismissed the alto section early.”: The sentence links the warning about a choir sharing one throat to cancelling the run-through and dismissing the altos, but it does not explain why that warning led to those decisions. I cannot tell what problem she was trying to address. Edit: Add the missing connection—for example, explain what she heard in the rehearsal and how cancelling the run-through and dismissing the altos would help the singers listen and blend as one choir."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Whoever lends a throat to the gallery loses the staircase before the second verse.”: The sentence implies that singing for the gallery causes the choir to lose something before the second verse, but it does not explain what the staircase represents or how performing for an audience causes that loss. The reader cannot connect the image to the conductor’s rehearsal method. Edit: Explain the practical consequence in plain terms—for example, what singers do differently when they perform for the gallery, and what they lose as a result—rather than leaving the causal link inside the image."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001157,
+          "latency_s": 7.609
+        },
+        "en-seed-bank__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Pointing back to that tin-locked grain forgetting its rain”: The sentence uses the earlier image of grain forgetting its rain to connect the cooperative’s funding decision to the grain-storage debate, but it does not explain how the image supports withdrawing money from roof repairs at the archive. Edit: Add the missing connection after the image—for example, explain why the cooperative believes the archive’s roof repairs would not help preserve or use the grain in the way it values."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Only iron remembers salt, whereas tin trades the harvest for dust.”: The metaphor implies a contrast between iron and tin, but does not explain what that contrast means for storing or planting rare seeds. Edit: Explain what “iron remembers salt” and “tin trades the harvest for dust” mean in the seed-storage debate, and how that meaning supports the point being made."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Consequently, the board also barred visiting botanists from photographing the storage ledgers.”: “Consequently” presents the ban as following from the previous sentence’s unexplained metaphor, but the connection between that image and restricting access to the ledgers is not stated. Edit: Explain the practical link between the previous claim and the ban—for example, state why the board believed restricting photographs would help protect the seeds or records."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001794,
+          "latency_s": 12.903
+        },
+        "en-seed-bank__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000442,
+          "latency_s": 1.69
+        },
+        "en-seed-bank__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.623
+        },
+        "en-film-editing__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00033,
+          "latency_s": 1.21
+        },
+        "en-film-editing__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000437,
+          "latency_s": 1.79
+        },
+        "en-film-editing__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “the producer insisted on shrinking the opening title font by half”: The sentence links the “staircase with missing steps” motto to shrinking the title font, but does not explain how changing the font relates to the motto or to audience trust. Edit: Explain the connection—for example, state what problem the oversized title caused and how reducing it helps the audience follow the documentary."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “If the top landing belongs to the wind, no subtitle can survive the foyer.”: The image of a landing belonging to the wind and a subtitle failing to survive the foyer does not explain how this relates to scene pacing or audience trust. I cannot infer the missing connection. Edit: Explain directly how the pacing choice affects the audience’s trust, then use the landing and foyer image only as an illustration."
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “That”: “That” points to a debate or event that has not been introduced, so I cannot tell what settled the question about translating the credits. Edit: Name the event or evidence that settled the debate, or replace “That” with a brief explanation of what prompted the decision."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001445,
+          "latency_s": 9.935
+        },
+        "ru-glass-workshop__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «От этого образа стекла, не прощающего тёплой руки, главный мастер переходит к строгому запрету на любые разговоры в коридоре у входа.»: Не объяснено, как поговорка о тёплой руке связана с запретом разговоров в коридоре, поэтому читателю непонятна логика мастера. Правка: Добавьте связующее объяснение: например, укажите, почему разговоры у входа мешают работе со стеклом и как запрет помогает избежать этой проблемы."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Где рука становится тёплой, там колокол замолкает раньше срока»: Не объяснено, как тёплая рука связана с тем, что колокол замолкает раньше срока; поэтому непонятно, почему из этого следует сокращение смены. Правка: Добавьте конкретную связующую причину: объясните, как тепло рук влияет на работу колокола и почему из-за этого утреннюю смену сократили."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же причине»: Причина отказа от заказов на зелёные вазы неясна: предыдущие предложения не объясняют, как запрет разговоров или сокращение смены связан с цветом ваз и сезоном. Правка: Назовите конкретную причину отказа и объясните связь с зелёными вазами и весной; например: «Весной мастерская не принимает заказы на зелёные вазы, потому что [укажите причину]»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001797,
+          "latency_s": 10.918
+        },
+        "ru-glass-workshop__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «иначе она треснет от перепада температуры»: Не объяснено, почему медленная и неуверенная правка создаёт перепад температуры: связь между способом работы и риском трещины остаётся неясной. Правка: Уточните механизм, например: «...нельзя долго и неуверенно поправлять остывающую заготовку: рука успевает нагреть отдельный участок, и из-за разницы температур стекло может треснуть»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00077,
+          "latency_s": 5.282
+        },
+        "ru-glass-workshop__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000456,
+          "latency_s": 1.93
+        },
+        "ru-museum-restoration__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000625,
+          "latency_s": 3.548
+        },
+        "ru-museum-restoration__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Опираясь на этот образ холста, помнящего чужую соль»: Образ присказки сам по себе не объясняет, почему нужно закрыть окна шторами: не указано, как открытые окна или летний свет могут повредить картинам и как шторы предотвратят этот вред. Правка: Добавить связующее объяснение: например, что летом через верхние окна на картины попадает прямой солнечный свет, который может повредить красочный слой, поэтому комиссия решила закрыть окна плотными шторами."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «и потому дирекция отказалась печатать цветные вкладки в каталоге выставки»: Из образа о соли и переплёте неясно, почему он относится к печати цветных вкладок и почему отказ от них что-либо предотвращает. Связь между образом и решением дирекции не объяснена. Правка: Уточнить конкретную причину отказа от цветных вкладок и прямо связать её с решением дирекции; если такой причины нет, убрать слова «и потому»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001005,
+          "latency_s": 7.613
+        },
+        "ru-museum-restoration__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000568,
+          "latency_s": 3.689
+        },
+        "ru-chess-school__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000342,
+          "latency_s": 1.158
+        },
+        "ru-chess-school__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «он переходит к запрету на любые дружеские партии в школьном дворе на перемене»: Неясно, как мысль о «чужом фонаре» связана с запретом играть партии: между метафорой и запретом пропущено объяснение. Правка: Добавить связующее объяснение: например, уточнить, что тренер считает подсказки товарищей помехой самостоятельному анализу, и поэтому запрещает дружеские партии на перемене."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «а значит, настенные часы нужно убирать из класса за час до начала занятий»: Из образа фонаря и белого мела не следует, почему нужно убирать часы и почему именно за час до занятий. Связь с самостоятельным анализом партий не объяснена. Правка: Объясните, как фонарь и белый мел связаны с настенными часами и самостоятельным анализом партий; если такой связи нет, замените вывод на вывод, который непосредственно поддерживает мысль тренера."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же логике секция отказалась от командных поездок в соседние города.»: Неясно, как рассуждение о фонаре, меле и часах приводит к отказу от поездок: связующее объяснение отсутствует, поэтому решение тренера невозможно понять. Правка: Уточните, почему это рассуждение связано с поездками, или замените «По той же логике» прямым объяснением причины отказа."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001604,
+          "latency_s": 10.363
+        },
+        "ru-chess-school__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000454,
+          "latency_s": 2.121
+        },
+        "ru-mountain-expedition__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «верёвка не терпит двух эхо.»: Неясно, какое практическое правило скрыто за этим образом и как он связан с решениями о маршруте или графике. Без пояснения читатель не сможет понять смысл записи. Правка: После правила пояснить его практический смысл: например, что именно руководитель считал недопустимым и почему это влияло на маршрут или график."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Возвращаясь к этой верёвке, не терпящей двух эхо»: Фраза повторяет непонятное правило, но не объясняет, как оно связано с запретом фотографировать гребень и сдачей карт. Поэтому читателю неясно, почему руководитель принял эти решения. Правка: Поясните связь правила с решениями: например, укажите, что фотографии и карты могли раскрыть маршрут посторонним, если именно поэтому руководитель запретил их использовать."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «откуда и выросло решение группы отказаться от ночёвки в тёплой долине у реки»: Связь между правилом о двух эхо и отказом ночевать в долине не объяснена: читатель не может понять, почему это правило ведёт к такому решению. Правка: Добавьте, что именно означают «два эхо» в этой ситуации и почему их возможность в долине заставила группу отказаться от ночёвки."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001416,
+          "latency_s": 9.847
+        },
+        "ru-mountain-expedition__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000454,
+          "latency_s": 1.714
+        },
+        "ru-mountain-expedition__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000344,
+          "latency_s": 1.397
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Skipping the periodic folds during bulk fermentation leaves the shaped loaf spreading flat on the counter.”: The sentence gives a cause but skips the link: it does not explain how folding helps the dough hold its shape, which is needed to understand why the loaf spread. Edit: Add that the folds strengthen the dough by helping its gluten network support the loaf’s shape."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000808,
+          "latency_s": 6.039
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors in winter means the compressor has failed, but the sentence does not say whether this behavior is normal or indicates a fault. Edit: Add that this brief burst of cool air is a normal part of the unit’s defrosting process and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.0009,
+          "latency_s": 7.163
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard the term and needs to understand it to adjust the bearings safely. The sentence does not explain what preload is or how the top cap sets it. Edit: Add a brief gloss after “headset preload,” such as “the slight pressure that removes play from the fork bearings,” so the reader knows what to set with the top cap."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000702,
+          "latency_s": 4.496
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000322,
+          "latency_s": 1.656
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.312
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000724,
+          "latency_s": 3.86
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал название, но не знает, что оно означает. Без объяснения он не сможет понять, куда именно наводить резкость, чтобы передний план и горизонт были резкими. Правка: Добавьте пояснение: «Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — дистанцию фокусировки, при которой резкими будут и передний план, и объекты вдали»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000622,
+          "latency_s": 5.578
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Неясно, что означает «пересборка таблицы» и что именно нужно сделать, чтобы вернуть место на диске. Правка: После этого файл таблицы на диске не уменьшится, поэтому для немедленного возврата гигабайтов операционной системе потребуется отдельная пересборка таблицы — создание новой копии таблицы без удалённых записей с последующей заменой старой."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001432,
+          "latency_s": 9.85
+        }
+      },
+      {
+        "en-urban-plaza__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000735,
+          "latency_s": 5.463
+        },
+        "en-urban-plaza__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “the review board concluded that no summer concert series could ever rescue the plaza's budget”: The sentence jumps from the “frameless mirror” image to the board’s conclusion about the budget without explaining how the plaza’s redesign affected concert attendance or revenue. Edit: Add the missing link—for example, explain whether the open granite apron discouraged visitors or made concerts impractical, and how that harmed the plaza’s revenue."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “A mirror refuses to keep its winter, so ticket sales cannot offset maintenance costs.”: The sentence uses the mirror image to support a budget conclusion, but it does not explain how the plaza’s design or seasonal use connects to ticket sales and maintenance costs. Edit: Add the missing link—for example, explain whether the plaza lacks features or events that could attract enough paying visitors to cover upkeep."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001059,
+          "latency_s": 6.514
+        },
+        "en-urban-plaza__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000443,
+          "latency_s": 2.067
+        },
+        "en-choir-rehearsal__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000442,
+          "latency_s": 2.084
+        },
+        "en-choir-rehearsal__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.393
+        },
+        "en-choir-rehearsal__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Carrying that warning about a shared throat into Friday's dress rehearsal, she cancelled the finale run-through and dismissed the alto section early.”: The sentence links the warning about a choir sharing one throat to cancelling the finale and dismissing the altos, but does not explain how those actions would help the singers listen or sing together. Edit: Explain the connection—for example, say what she wanted the altos to listen for or change by ending the rehearsal early, and why that meant skipping the finale run-through."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Whoever lends a throat to the gallery loses the staircase before the second verse.”: The sentence turns the earlier “shared throat” saying into a new image, but does not explain how singing for the gallery causes the choir to lose the staircase or what that means for the rehearsal method. Edit: Explain the practical link: say what “lends a throat to the gallery” means in this rehearsal and what the choir loses by doing it."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000923,
+          "latency_s": 6.9
+        },
+        "en-seed-bank__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Pointing back to that tin-locked grain forgetting its rain”: The sentence links the saying about stored grain to the cooperative’s decision to withdraw funding, but does not explain how the saying supports that decision or connects to the archive roof repairs. Edit: Add the missing link—for example, explain why the cooperative saw the saying as a reason to prioritize planting seeds over preserving them in the archive, and how the roof repairs would support that preservation."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Only iron remembers salt, whereas tin trades the harvest for dust.”: The metaphor contrasts iron and tin but does not explain what “remembers salt” or “trades the harvest for dust” means for storing or planting seeds, so the policy relevance is unclear. Edit: Replace the metaphor with a concrete explanation of how the two storage choices affect seed preservation and the harvest, and connect that difference to the policy debate."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Consequently”: The sentence presents the ban as a consequence, but the earlier sentences do not explain how the tin-and-iron imagery or the repair-funding vote led the board to bar photographers. Edit: Replace “Consequently” with a transition that does not imply an unexplained cause, or add the specific reason the board barred botanists from photographing the ledgers."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001522,
+          "latency_s": 12.236
+        },
+        "en-seed-bank__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000442,
+          "latency_s": 1.877
+        },
+        "en-seed-bank__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.593
+        },
+        "en-film-editing__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00033,
+          "latency_s": 1.392
+        },
+        "en-film-editing__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000437,
+          "latency_s": 1.886
+        },
+        "en-film-editing__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “the producer insisted on shrinking the opening title font by half”: The sentence links the producer’s font change to the “staircase with missing steps” metaphor without explaining how the change creates a missing step or affects pacing or audience trust. Edit: Add the missing connection—for example, explain how the oversized title disrupted the opening’s pacing and why making it smaller restored a smoother progression for viewers."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “If the top landing belongs to the wind, no subtitle can survive the foyer.”: The sentence uses a staircase-and-foyer image but does not explain how it connects to scene pacing or audience trust, so I cannot follow the claim. Edit: Replace the image with a direct explanation of the pacing point—for example, state what is happening in the scene and why that timing would make a subtitle ineffective."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “That immediately settled the debate”: The sentence does not explain how the preceding claim about subtitles connects to the decision to translate closing credits, so the conclusion is hard to follow. Edit: Name the specific event or reasoning that settled the debate, and explain how it led to the decision about translating the closing credits."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001374,
+          "latency_s": 10.86
+        },
+        "ru-glass-workshop__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «От этого образа стекла, не прощающего тёплой руки, главный мастер переходит к строгому запрету на любые разговоры в коридоре у входа.»: Не объяснено, как поговорка о тёплой руке связана с запретом разговаривать в коридоре. Читателю неясно, почему образ стекла приводит именно к этому правилу. Правка: Добавить связующее объяснение: например, что мастер считает разговоры у входа отвлекающими учеников и опасными рядом с горячим стеклом, поэтому запрещает их в коридоре."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Где рука становится тёплой, там колокол замолкает раньше срока, поэтому утреннюю смену сократили на сорок минут.»: Не объяснено, почему тёплая рука заставляет колокол замолкать раньше срока и как это связано с сокращением утренней смены; поэтому логика правила остаётся непонятной. Правка: Добавить конкретное объяснение связи: например, что колокол отмечает момент, когда руки работников нагреваются у печи, а ранний сигнал означает, что после этого времени стекло становится труднее формовать, поэтому смену сократили."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же причине»: «Та же причина» отсылает к предыдущему объяснению, но там не раскрыто, как образ тёплой руки и замолкающий колокол связаны с правилами работы мастерской. Поэтому непонятно, почему весной не принимают заказы именно на зелёные вазы. Правка: Назовите конкретную причину отказа от таких заказов весной и объясните, как она связана с правилами работы мастерской."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00184,
+          "latency_s": 11.768
+        },
+        "ru-glass-workshop__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000623,
+          "latency_s": 4.079
+        },
+        "ru-glass-workshop__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000456,
+          "latency_s": 1.802
+        },
+        "ru-museum-restoration__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000482,
+          "latency_s": 2.951
+        },
+        "ru-museum-restoration__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Опираясь на этот образ холста, помнящего чужую соль»: Образ связывает холст с солью, но не объясняет, как соль попадает в зал и почему именно закрытие окон шторами должно защитить картины. Поэтому связь между присказкой и решением комиссии остаётся неясной. Правка: Добавить недостающее объяснение: «Опираясь на этот образ, комиссия решила, что летний воздух может заносить соль через верхние окна и что она оседает на холстах, поэтому постановила закрыть окна плотными шторами на весь летний сезон»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «и потому дирекция отказалась печатать цветные вкладки в каталоге выставки»: Не объяснено, как спор с солью при свечах связан с отказом печатать цветные вкладки. Этот образ не даёт понять причину решения и не помогает разобраться в выборе способа реставрации. Правка: Добавьте конкретную связь: например, укажите, что цветные вкладки могли повредить картины или исказить их восприятие, и объясните, как именно. Если такой связи нет, замените образ прямым объяснением причины отказа дирекции."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000883,
+          "latency_s": 8.415
+        },
+        "ru-museum-restoration__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000437,
+          "latency_s": 3.307
+        },
+        "ru-chess-school__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000342,
+          "latency_s": 1.744
+        },
+        "ru-chess-school__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «чужой фонарь слепит тропу»: Метафора сама по себе не объясняет педагогическую мысль: читателю неясно, почему подсказка тренера может мешать ребёнку самостоятельно разбирать партию. Правка: После цитаты поясните её смысл: «Иными словами, готовая подсказка может помешать ребёнку самому найти решение и понять ход партии»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «он переходит к запрету на любые дружеские партии в школьном дворе на перемене»: Неясно, как образ чужого фонаря, который слепит тропу, связан с запретом играть в дружеские партии. Без связующего объяснения этот переход не помогает понять педагогическую мысль о самостоятельном анализе. Правка: Добавить объяснение связи: например, пояснить, что тренер считает чужие подсказки помехой самостоятельному поиску, а дружеские партии на перемене запрещает, чтобы дети не перенимали чужие решения или не обсуждали их до собственного анализа."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «а значит, настенные часы нужно убирать из класса за час до начала занятий»: Из образа фонаря и белого мела не следует, почему нужно убирать часы. Связь между этим выводом и самостоятельным анализом партий не объяснена. Правка: Объясните, как запрет на фонарь и белый мел связан с часами и педагогической мыслью тренера, или замените этот вывод на относящийся к самостоятельному анализу партий."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же логике»: Неясно, как образ фонаря и запреты из предыдущих предложений обосновывают отказ от командных поездок. Связь между ними не объяснена, поэтому читатель не может понять педагогическую мысль тренера. Правка: Пояснить, как отказ от командных поездок связан с самостоятельным анализом партий; например: «Чтобы дети учились разбирать партии сами, секция отказалась от командных поездок в соседние города» — если именно в этом состоит логика тренера."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001822,
+          "latency_s": 11.885
+        },
+        "ru-chess-school__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000454,
+          "latency_s": 1.877
+        },
+        "ru-mountain-expedition__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Возвращаясь к этой верёвке, не терпящей двух эхо»: Старая поговорка уже упомянута, но её смысл не объяснён и не показано, как она связана с запретом фотографировать гребень и сдавать карты. Поэтому читатель не может понять, почему руководитель принял эти решения. Правка: После этой фразы добавьте конкретное объяснение, например: «Он опасался, что снимки раскроют маршрут посторонним, а разрозненные карты приведут к спорам о пути» — если это соответствует замыслу."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «откуда и выросло решение группы отказаться от ночёвки в тёплой долине у реки»: Не объяснено, как правило о двух эхо связано с отказом от ночёвки именно в долине у реки. Читатель не может вывести причину этого решения. Правка: Добавить связующее объяснение: например, указать, что у реки эхо могло перекликаться и нарушить правило, поэтому группа отказалась там ночевать."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001145,
+          "latency_s": 8.117
+        },
+        "ru-mountain-expedition__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000454,
+          "latency_s": 1.97
+        },
+        "ru-mountain-expedition__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000344,
+          "latency_s": 1.502
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Skipping the periodic folds during bulk fermentation leaves the shaped loaf spreading flat on the counter.”: The sentence gives a cause but skips the link: it does not explain how folding the dough during its rise helps the shaped loaf hold its form. Edit: Explain that periodically folding the dough during its rise helps strengthen its structure, so it can hold its shape instead of spreading flat."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000854,
+          "latency_s": 6.532
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors in winter means the compressor has failed. The sentence describes the behavior but does not explicitly correct that belief. Edit: Add that this brief cooling is a normal part of defrosting and does not, by itself, mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000628,
+          "latency_s": 5.557
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of “headset preload,” and the sentence does not explain what it is. They need to understand it to set it without damaging the fork bearings. Edit: After “headset preload,” add a brief explanation: “the slight bearing adjustment that removes looseness without making the steering bind.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000725,
+          "latency_s": 5.01
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000322,
+          "latency_s": 1.467
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.645
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: У читателя есть убеждение, что обычное средство для посуды сразу смывает антипригарный нагар. Совет использовать его без пояснения может показаться противоречивым и оставить читателя в сомнении. Правка: Добавьте пояснение: «Мягкое средство для посуды не смывает исправный антипригарный слой, поэтому вымойте сковороду тёплой водой и мягкой губкой, затем насухо протрите»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000657,
+          "latency_s": 4.336
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает, что он означает. Без объяснения непонятно, на каком расстоянии наводить резкость, чтобы передний план и горизонт были резкими. Правка: Сразу после термина поясните: «Гиперфокальное расстояние — это дистанция фокусировки, при которой резкими оказываются и объекты вдали, и часть пространства перед точкой фокусировки»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000542,
+          "latency_s": 3.523
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Технический термин не объяснён, а читателю важно понять, какое отдельное действие вернёт место операционной системе. Правка: Сразу поясните термин: «отдельная пересборка таблицы — создание её новой копии без удалённых записей и замена старой копии»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001292,
+          "latency_s": 10.168
+        }
+      },
+      {
+        "en-urban-plaza__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000543,
+          "latency_s": 4.21
+        },
+        "en-urban-plaza__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “no summer concert series could ever rescue the plaza's budget”: The sentence gives the board’s conclusion, but the earlier description of the plaza as a “mirror with no frame” does not explain how the redesign affected revenue or why concerts could not make up the shortfall. The link needed to follow the argument is missing. Edit: Add the board’s reasoning, such as: “Because the redesign left the plaza without spaces that could attract everyday visitors or generate rental income, the review board concluded that no summer concert series could ever rescue the plaza’s budget.”"
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “A mirror refuses to keep its winter, so ticket sales cannot offset maintenance costs.”: The sentence uses the mirror-and-winter image to conclude that ticket sales cannot cover maintenance, but it does not explain how the image supports that financial claim. Edit: Replace the image with the missing reasoning: explain why the redesigned square is unlikely to attract enough ticketed events, or provide figures showing that likely ticket sales would fall short of maintenance costs."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “On the same basis”: The earlier mirror image does not establish a reason to reject shade trees, so the basis for this decision is unclear. Edit: Replace “On the same basis” with the specific reason the committee rejected the request, such as “Because the trees would block the bus driver's view of waiting passengers, the committee rejected the request to plant shade trees near the bus stop.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001228,
+          "latency_s": 10.028
+        },
+        "en-urban-plaza__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000443,
+          "latency_s": 2.138
+        },
+        "en-choir-rehearsal__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000442,
+          "latency_s": 1.988
+        },
+        "en-choir-rehearsal__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.617
+        },
+        "en-choir-rehearsal__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Carrying that warning about a shared throat into Friday's dress rehearsal”: The sentence links the saying about a choir not sharing one throat to cancelling the run-through and dismissing the altos, but does not explain how that warning led to those choices. Edit: Briefly explain what she heard or noticed in rehearsal that made the warning relevant and prompted her to cancel the run-through and dismiss the alto section."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Whoever lends a throat to the gallery loses the staircase before the second verse.”: The aphorism does not explain what “lends a throat to the gallery” means or how that action causes someone to “lose the staircase.” The reader cannot connect the image to the conductor’s rehearsal method or its effect on the choir. Edit: Explain in plain terms what singing “to the gallery” means here and how it changes the singers’ listening or performance; do not leave the causal connection inside the metaphor."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “For that reason”: The sentence links the ban on printed programs to the earlier warning, but the text has not explained how that warning relates to programs or why programs would affect the choir's singing. Edit: Replace “For that reason” with a brief explanation of the connection—for example, state how printed programs would interfere with the way she wants the choir to sing."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001339,
+          "latency_s": 9.207
+        },
+        "en-seed-bank__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For reader readers, “grain locked in tin forgets its own rain”: The figurative claim suggests that storing grain makes it lose something associated with rain, but the sentence does not explain what is lost or how storage causes it. Edit: Briefly explain what growers mean by grain “forgetting its own rain”—for example, what quality they believe stored grain loses and why."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Pointing back to that tin-locked grain forgetting its rain”: The sentence uses the earlier image to connect seed storage with withdrawing funds for archive roof repairs, but it does not explain why that image supports this decision. Edit: Add the missing link—for example, explain why the cooperative believes the archive’s roof repairs would favor sealed storage over planting rare seeds."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Only iron remembers salt, whereas tin trades the harvest for dust.”: The sentence uses another metaphor without explaining what iron, salt, tin, or dust represent in the seed-storage debate, so the reader cannot tell what policy claim it supports. Edit: Explain the comparison directly—for example, state what storing seeds in iron or tin does and how that affects the harvest—before drawing a conclusion from it."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Consequently”: The sentence presents the photography ban as a consequence of the earlier metaphorical remarks, but gives no connecting reason for why those remarks led the board to restrict access to the ledgers. Edit: State the board’s reason for barring photographs, such as a concern that public access would compromise the archive’s seed-storage policy."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001904,
+          "latency_s": 12.46
+        },
+        "en-seed-bank__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000442,
+          "latency_s": 2.111
+        },
+        "en-seed-bank__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.708
+        },
+        "en-film-editing__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00033,
+          "latency_s": 1.257
+        },
+        "en-film-editing__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000437,
+          "latency_s": 1.688
+        },
+        "en-film-editing__v3__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “Returning to that staircase with missing steps during the final sound mix”: The sentence uses the staircase image as a link between the earlier advice and the producer’s decision, but it does not explain how shrinking the title font addresses the missing steps or supports audience trust. Edit: Add a brief explanation of how the title’s size affects the audience’s experience of the opening, or remove the staircase reference if it does not connect to the font change."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For reader readers, “If the top landing belongs to the wind”: The image does not explain how a landing belonging to the wind affects a subtitle, so the connection to the claim that no subtitle can survive the foyer is unclear. Edit: Explain the practical link—for example, say what the wind represents in the scene and how it makes the subtitle unreadable or ineffective."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.001181,
+          "latency_s": 8.539
+        },
+        "ru-glass-workshop__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «От этого образа стекла, не прощающего тёплой руки»: Поговорка описывает работу с тёплым стеклом, но не объясняет, почему из неё следует запрет на разговоры в коридоре. Связь между образом и правилом остаётся непонятной. Правка: Добавить объяснение связи: например, указать, что разговоры в коридоре отвлекают учеников и мешают им сосредоточиться на работе со стеклом; если причина другая, назвать её здесь."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Где рука становится тёплой, там колокол замолкает раньше срока, поэтому утреннюю смену сократили на сорок минут.»: Не объяснено, почему тёплая рука заставляет колокол замолчать раньше срока и как это связано с сокращением смены. Из-за пропущенной связи непонятна логика правила. Правка: Добавьте конкретное объяснение: например, что «тёплой рукой» называют перегрев стекла, из-за которого колокол подаёт сигнал остановки раньше, поэтому смену сократили на сорок минут."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же причине»: Неясно, какая именно причина связывает прежние правила с отказом от весенних заказов: предыдущие предложения не объясняют, почему весной нельзя делать зелёные вазы. Правка: Назовите связь прямо: например, укажите, что весной в мастерской теплеют руки, из-за чего зелёное стекло чаще остывает неравномерно и вазы трескаются."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00159,
+          "latency_s": 11.172
+        },
+        "ru-glass-workshop__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «иначе она треснет от перепада температуры»: Сказано, что медленная и неуверенная поправка вызовет перепад температуры и трещину, но не объяснено, как именно такая поправка создаёт перепад в заготовке. Правка: Кратко поясните механизм: например, что при медленной поправке разные участки заготовки успевают остыть неравномерно, из-за чего возникает перепад температуры и стекло трескается."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000735,
+          "latency_s": 6.07
+        },
+        "ru-glass-workshop__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000456,
+          "latency_s": 2.055
+        },
+        "ru-museum-restoration__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000482,
+          "latency_s": 3.461
+        },
+        "ru-museum-restoration__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Опираясь на этот образ холста, помнящего чужую соль»: Присказка о соли не объясняет, почему нужно закрыть окна шторами: читателю не показано, как открытые окна или летний сезон связаны с риском для картин и как шторы этот риск уменьшают. Правка: Поясните связь с решением, например: «Опираясь на этот образ холста, помнящего чужую соль, комиссия решила закрыть верхние окна плотными шторами на весь летний сезон, чтобы уменьшить попадание прямого солнечного света и защитить картины от выцветания». Если причина была другой, назовите именно её."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «Кто спорит с солью при свечах, тот теряет сам переплёт»: Образ не объясняет, почему спор с солью при свечах приводит к потере переплёта и как это связано с отказом печатать цветные вкладки; причинный переход читателю неясен. Правка: Добавить прямую связь: «Поскольку цветные вкладки могли отвлечь от обсуждения риска повреждения холста солью, дирекция отказалась печатать их в каталоге выставки»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00087,
+          "latency_s": 6.962
+        },
+        "ru-museum-restoration__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000448,
+          "latency_s": 3.237
+        },
+        "ru-chess-school__v1__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000342,
+          "latency_s": 1.274
+        },
+        "ru-chess-school__v2__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей reader, «чужой фонарь слепит тропу»: Метафора не объясняет, как чужая подсказка мешает ребёнку самостоятельно разбирать партию, поэтому педагогическая мысль тренера остаётся неясной. Правка: Сразу поясните смысл фразы: например, «чужой фонарь слепит тропу: если тренер сразу подсказывает ход, ребёнок меньше учится самостоятельно находить и проверять решения»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «От этой мысли про чужой фонарь, слепящий тропу, он переходит к запрету на любые дружеские партии»: Неясно, почему образ фонаря, который уже оказался труден для понимания, ведёт к запрету дружеских партий и как этот запрет помогает детям самостоятельно анализировать партии. Правка: Добавить связующее объяснение: «Он считает, что во время дружеских партий дети перенимают чужие решения вместо того, чтобы разбирать собственные, поэтому запрещает играть друг с другом на перемене»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «а значит, настенные часы нужно убирать из класса за час до начала занятий»: Вывод об уборке часов не связан с фонарём и мелом: не объяснено, почему их несовместимость требует убирать часы именно за час до занятий. Правка: Поясните, как фонарь и белый мел связаны с настенными часами и почему часы нужно убирать именно за час до занятий."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «По той же логике»: Неясно, какая связь между образом фонаря и запретами из предыдущих предложений позволяет отказаться от командных поездок. Читатель не может восстановить основание этого решения. Правка: Уточнить связь: например, объяснить, почему поездки мешают самостоятельному анализу партий, и заменить «По той же логике» прямым указанием на эту причину."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001743,
+          "latency_s": 11.18
+        },
+        "ru-chess-school__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000454,
+          "latency_s": 1.931
+        },
+        "ru-mountain-expedition__v1__reader": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «этой верёвке, не терпящей двух эхо»: Связь между правилом о верёвке и запретом фотографировать гребень и сдавать карты не объяснена. Читатель не может понять, как правило привело к этим решениям и как они связаны с графиком или маршрутом группы. Правка: После упоминания правила поясните, что именно руководитель считал «двумя эхо» и как запрет фотографировать гребень и сдача карт должны были повлиять на маршрут или график."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей reader, «откуда и выросло решение группы отказаться от ночёвки в тёплой долине у реки»: Не объяснено, почему правило о двух эхо связано с отказом ночевать в долине у реки; читатель не может восстановить причинную связь. Правка: Добавить конкретное объяснение связи: например, указать, что эхо в долине выдаёт местоположение группы или что там нельзя безопасно развести костёр."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.0011,
+          "latency_s": 8.695
+        },
+        "ru-mountain-expedition__v2__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000454,
+          "latency_s": 2.167
+        },
+        "ru-mountain-expedition__v3__reader": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000344,
+          "latency_s": 1.284
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “bulk fermentation”: The reader may not know this baking term, and understanding when the folds happen is needed to follow the instruction. Edit: Add a brief gloss: “bulk fermentation, the first rise after mixing and before shaping.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000881,
+          "latency_s": 6.915
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors in winter means the compressor has failed. The sentence describes the behavior but does not explicitly say it can be normal and does not by itself mean the compressor has failed. Edit: Add that this brief cool-air period is normal during defrost and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000629,
+          "latency_s": 5.589
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of headset preload and needs to know what it means to set it without damaging the fork bearings. Edit: Immediately after “headset preload,” explain that it is the top cap’s adjustment of how tightly the headset bearings are held, which should remove looseness without making the steering bind."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000721,
+          "latency_s": 4.772
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000322,
+          "latency_s": 1.587
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000333,
+          "latency_s": 1.375
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: У читателя есть убеждение, что средство для посуды смывает защитный антипригарный нагар. Здесь предлагается использовать такое средство, но не объясняется, что мягкое средство не смывает хорошо сформированный нагар. Правка: Добавьте пояснение: «Мягкое средство для посуды не смоет хорошо сформированный защитный нагар, поэтому его можно использовать»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000639,
+          "latency_s": 3.941
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает его значения; без объяснения ему трудно понять, на какое расстояние наводить резкость для чёткого переднего плана и горизонта. Правка: Добавьте пояснение: «гиперфокальное расстояние — это расстояние фокусировки, при котором резкими выглядят объекты примерно от половины этого расстояния до горизонта»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000559,
+          "latency_s": 3.827
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Чтобы понять, как вернуть место на диске, читателю нужно знать, что означает пересборка таблицы; термин здесь не объяснён. Правка: После этого файл таблицы на диске не уменьшится, поэтому для немедленного возврата гигабайтов операционной системе потребуется отдельная пересборка таблицы — создание её новой, уплотнённой копии с заменой старой."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001301,
+          "latency_s": 11.089
+        }
+      }
+    ],
+    "standalone_astra_low": {
+      "en-urban-plaza__v1__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00559,
+        "latency_s": 2.572
+      },
+      "en-urban-plaza__v2__reader": {
+        "line": 5,
+        "reason": "The argument jumps from the frameless-mirror image to a conclusion about concert revenue without explaining the connection. The following metaphor does not supply the missing financial reasoning.",
+        "edit": "Replace “Returning to that image of a frameless mirror” with a concrete explanation of why concert revenue could not cover the plaza’s costs.",
+        "usd": 0.01407,
+        "latency_s": 8.511
+      },
+      "en-urban-plaza__v3__reader": {
+        "line": 5,
+        "reason": "The revival followed the addition of both seating and coffee stands, so it does not prove that seating alone brought people back.",
+        "edit": "Replace “proving that even a modest place to sit turns” with “suggesting that seating and coffee stands together can turn”.",
+        "usd": 0.01044,
+        "latency_s": 5.134
+      },
+      "en-choir-rehearsal__v1__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00434,
+        "latency_s": 2.098
+      },
+      "en-choir-rehearsal__v2__reader": {
+        "line": 3,
+        "reason": "“Tone color” is a technical term in the explanation of Morales’s central rule. A general reader may not understand what singers should avoid making identical, as opposed to the pitch and breath they should match.",
+        "edit": "Replace “identical loud tone color” with “the same vocal sound at high volume”.",
+        "usd": 0.01248,
+        "latency_s": 6.599
+      },
+      "en-choir-rehearsal__v3__reader": {
+        "line": 5,
+        "reason": "The warning about a shared throat does not explain why Morales cancels the run-through or dismisses the altos. The unexplained throat/gallery/staircase metaphor further obscures her method rather than showing how it changes the singing.",
+        "edit": "After “dismissed the alto section early,” add a literal explanation of what rehearsal problem those decisions addressed and how they were intended to change the choir’s singing.",
+        "usd": 0.0156,
+        "latency_s": 9.49
+      },
+      "en-seed-bank__v1__reader": {
+        "line": 5,
+        "reason": "The passage jumps from a proverb to a funding decision without explaining the cooperative’s policy argument. The reader needs the connection between keeping seeds in cultivation and opposing spending on storage.",
+        "edit": "Replace “Pointing back to that tin-locked grain forgetting its rain” with “Arguing that rare seeds should be kept in cultivation rather than in storage”.",
+        "usd": 0.0146,
+        "latency_s": 8.816
+      },
+      "en-seed-bank__v2__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00581,
+        "latency_s": 2.753
+      },
+      "en-seed-bank__v3__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.01077,
+        "latency_s": 5.348
+      },
+      "en-film-editing__v1__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00553,
+        "latency_s": 2.438
+      },
+      "en-film-editing__v2__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00551,
+        "latency_s": 2.304
+      },
+      "en-film-editing__v3__reader": {
+        "line": 5,
+        "reason": "The staircase metaphor shifts from editing continuity to title-font size without explaining the connection. A reader following the discussion of pacing cannot see how this production decision relates to missing narrative steps or audience trust.",
+        "edit": "Before the title-font request, explain how it relates to the opening’s pacing and viewers’ ability to follow the story; otherwise, remove that request.",
+        "usd": 0.019,
+        "latency_s": 13.369
+      },
+      "ru-glass-workshop__v1__reader": {
+        "line": 3,
+        "reason": "Читателю без опыта в стекольном ремесле непонятно, что означает «стекло не прощает тёплой руки»: буквальное требование или метафора. Далее эта поговорка становится основанием правил, поэтому её смысл нужен для понимания логики мастера.",
+        "edit": "После поговорки кратко пояснить, что мастер называет «тёплой рукой» и чем это опасно для работы со стеклом.",
+        "usd": 0.01368,
+        "latency_s": 6.76
+      },
+      "ru-glass-workshop__v2__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.0078,
+        "latency_s": 3.634
+      },
+      "ru-glass-workshop__v3__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00624,
+        "latency_s": 2.408
+      },
+      "ru-museum-restoration__v1__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00677,
+        "latency_s": 3.665
+      },
+      "ru-museum-restoration__v2__reader": {
+        "line": 3,
+        "reason": "Присказка «холст помнит чужую соль» не объяснена и не общеизвестна. Читатель без реставрационного образования не сможет понять, какой риск она обозначает и как из неё следуют решения комиссии.",
+        "edit": "Сразу после присказки кратко пояснить её смысл: какой именно вред картине имеется в виду.",
+        "usd": 0.00834,
+        "latency_s": 4.38
+      },
+      "ru-museum-restoration__v3__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00576,
+        "latency_s": 1.802
+      },
+      "ru-chess-school__v1__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00584,
+        "latency_s": 1.806
+      },
+      "ru-chess-school__v2__reader": {
+        "line": 3,
+        "reason": "Метафора «чужой фонарь слепит тропу» не пояснена: читателю приходится угадывать её связь с самостоятельным анализом шахматных партий.",
+        "edit": "После фразы тренера добавить краткое пояснение: «То есть ребёнку важно сначала самому разобраться в сыгранной партии, не опираясь на чужие подсказки».",
+        "usd": 0.01577,
+        "latency_s": 7.892
+      },
+      "ru-chess-school__v3__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00476,
+        "latency_s": 1.748
+      },
+      "ru-mountain-expedition__v1__reader": {
+        "line": 3,
+        "reason": "Читателю без альпинистского опыта непонятно, что означает правило «верёвка не терпит двух эхо». Далее оно служит основанием решений руководителя, поэтому без пояснения читатель не сможет проследить их логику.",
+        "edit": "Сразу после правила кратко пояснить простыми словами, какое практическое требование или опасность оно обозначает.",
+        "usd": 0.01048,
+        "latency_s": 4.315
+      },
+      "ru-mountain-expedition__v2__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00648,
+        "latency_s": 2.679
+      },
+      "ru-mountain-expedition__v3__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00624,
+        "latency_s": 2.454
+      },
+      "p376__en-sourdough-hydration__positive__novice": {
+        "line": 3,
+        "reason": "The reader is not told why skipping folds makes a wet dough spread, so the connection between folding and holding its shape is unclear.",
+        "edit": "Add after this line: “Folds strengthen the gluten network—the stretchy web of proteins that helps this wet dough hold its shape.”",
+        "usd": 0.00637,
+        "latency_s": 3.772
+      },
+      "p376__en-heatpump-defrost__positive__novice": {
+        "line": 3,
+        "reason": "The reader may mistake the cool indoor air for compressor failure. The reversal is described without identifying or explaining the normal defrost cycle.",
+        "edit": "At the start of the line, add: “To melt the frost, the heat pump runs a normal defrost cycle; temporary cool air during this cycle does not mean the compressor has failed.”",
+        "usd": 0.00735,
+        "latency_s": 3.59
+      },
+      "p376__en-bicycle-preload__positive__novice": {
+        "line": 3,
+        "reason": "The reader has only heard of headset preload. Telling them to set it without explaining how could lead to overtightening the fork bearings; straightening the handlebar alone normally does not require adjusting it.",
+        "edit": "Before retightening the side bolts, check for headset looseness by holding the front brake and rocking the bike, feeling for play where the fork meets the frame. Leave the top-cap bolt alone unless there is play; if there is, tighten it gently just until the play disappears, checking that steering remains smooth and free.",
+        "usd": 0.01572,
+        "latency_s": 9.158
+      },
+      "p376__en-dns-ttl__positive__novice": {
+        "line": 3,
+        "reason": "The reader knows TTL but may not realize that lowering it does not shorten the lifetime of DNS answers already cached. Without that link, the continued traffic to the old server is unexplained.",
+        "edit": "Append: \"Previously cached answers can retain the old IP address until their original 24-hour TTL expires.\"",
+        "usd": 0.00866,
+        "latency_s": 4.844
+      },
+      "p376__ru-battery-cold__positive__novice": {
+        "line": 3,
+        "reason": "«Поэтому» вводит следствие, хотя причина выключения на морозе ещё не объяснена. Читателю непонятно, почему заряд сохраняется и означает ли выключение неисправность батареи.",
+        "edit": "Перед этой строкой добавьте: «На морозе аккумулятору временно труднее отдавать энергию, и телефон может выключиться, даже если заряд ещё есть. Само по себе такое выключение не означает, что батарею нужно менять». Уберите «Поэтому» в начале строки.",
+        "usd": 0.00966,
+        "latency_s": 4.396
+      },
+      "p376__ru-cast-iron-soap__positive__novice": {
+        "line": 3,
+        "reason": "Совет использовать средство для посуды противоречит убеждению читателя, что оно сразу смывает антипригарный нагар. Без пояснения читатель может отказаться от этого шага.",
+        "edit": "Перед инструкцией добавьте: «Небольшое количество обычного мягкого средства для посуды не смывает правильно сформированный антипригарный нагар».",
+        "usd": 0.00877,
+        "latency_s": 3.101
+      },
+      "p376__ru-lens-hyperfocal__positive__novice": {
+        "line": 3,
+        "reason": "Читатель лишь слышал о гиперфокальном расстоянии, поэтому не сможет определить, куда наводить резкость.",
+        "edit": "После указания ручного режима добавьте: «Найдите гиперфокальное расстояние в калькуляторе ГРИП, указав формат сенсора, фокусное расстояние и f/8, и сфокусируйтесь на объекте на этой дистанции. Резкость будет приемлемой примерно от половины этой дистанции до бесконечности».",
+        "usd": 0.00958,
+        "latency_s": 4.285
+      },
+      "p376__ru-postgres-vacuum__positive__novice": {
+        "line": 3,
+        "reason": "«Пересборка таблицы» не связана с конкретной командой: читатель, знакомый с обычным VACUUM, может не понять, какую операцию нужно запланировать для возврата места операционной системе.",
+        "edit": "После «пересборка таблицы» добавить: «например, командой VACUUM FULL имя_таблицы, которая на время работы блокирует чтение и запись в таблицу».",
+        "usd": 0.01523,
+        "latency_s": 7.827
+      }
+    },
+    "standalone_luna_low": {
+      "en-urban-plaza__v1__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.000114,
+        "latency_s": 1.946
+      },
+      "en-urban-plaza__v2__reader": {
+        "line": 5,
+        "reason": "The mirror metaphor does not explain why concerts could not cover maintenance costs or why shade trees should be rejected, so the board’s conclusions feel unsupported.",
+        "edit": "Replace “A mirror refuses to keep its winter, so ticket sales cannot offset maintenance costs” with a concrete reason the concert series would not cover the costs.",
+        "usd": 9.9e-05,
+        "latency_s": 1.559
+      },
+      "en-urban-plaza__v3__reader": {
+        "line": 5,
+        "reason": "The square improved after both seating and coffee stands were added, so the claim that seating alone proved decisive overstates what the example shows.",
+        "edit": "Replace “proving that even a modest place to sit turns” with “suggesting that seating and coffee stands can turn”",
+        "usd": 0.000135,
+        "latency_s": 2.436
+      },
+      "en-choir-rehearsal__v1__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 8.7e-05,
+        "latency_s": 1.432
+      },
+      "en-choir-rehearsal__v2__reader": {
+        "line": 3,
+        "reason": "The explanation of “one throat” is unclear: it risks suggesting that loudness itself is the problem, while the point is to avoid forcing identical tone color and instead coordinate pitch and breath.",
+        "edit": "Replace “a choir cannot share one throat—meaning individual singers should not force identical loud tone color at the expense of matching pitch and breath” with “singers should not force identical tone color; they should coordinate their pitch and breath.”",
+        "usd": 8.4e-05,
+        "latency_s": 1.484
+      },
+      "en-choir-rehearsal__v3__reader": {
+        "line": 5,
+        "reason": "“Whoever lends a throat to the gallery loses the staircase” introduces unexplained imagery, so the reader cannot tell what Morales wants the singers to do differently.",
+        "edit": "Replace it with a plain explanation of how the singers should use their own voices rather than imitate a sound from the audience.",
+        "usd": 0.000151,
+        "latency_s": 2.402
+      },
+      "en-seed-bank__v1__reader": {
+        "line": 5,
+        "reason": "The proverb is used to explain why the cooperative opposed archive repairs, but the link between the metaphor and that policy choice is unclear, obscuring the debate over storing versus planting seed.",
+        "edit": "Replace “Pointing back to that tin-locked grain forgetting its rain” with “Arguing that seed should be planted in local fields rather than left in storage”",
+        "usd": 0.000181,
+        "latency_s": 2.94
+      },
+      "en-seed-bank__v2__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.000119,
+        "latency_s": 1.933
+      },
+      "en-seed-bank__v3__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 9.6e-05,
+        "latency_s": 1.409
+      },
+      "en-film-editing__v1__reader": {
+        "line": 3,
+        "reason": "“Cut away from a witness’s reaction before the viewer sees how they took the question” is hard to follow: cutting away from the reaction suggests the viewer has already seen it.",
+        "edit": "Change “never cut away from a witness’s reaction before the viewer sees how they took the question” to “never cut away before the viewer sees a witness’s reaction to the question.”",
+        "usd": 0.000166,
+        "latency_s": 2.329
+      },
+      "en-film-editing__v2__reader": {
+        "line": 5,
+        "reason": "The pauses are linked to giving viewers time to absorb an answer, but not to how pacing builds their trust in the documentary.",
+        "edit": "Those brief pauses give the audience breathing room to absorb a difficult answer, signaling that the film is not rushing them toward a conclusion.",
+        "usd": 0.000184,
+        "latency_s": 2.819
+      },
+      "en-film-editing__v3__reader": {
+        "line": 5,
+        "reason": "The staircase image shifts into an unexplained mix of wind, subtitles, and a foyer, breaking the connection to how pacing builds audience trust.",
+        "edit": "Replace “If the top landing belongs to the wind, no subtitle can survive the foyer” with “The pauses between scenes gave viewers time to absorb the testimony and build trust.”",
+        "usd": 0.000199,
+        "latency_s": 3.038
+      },
+      "ru-glass-workshop__v1__reader": {
+        "line": 5,
+        "reason": "Неясно, почему поговорка о тёплой руке приводит к запрету разговоров: связь между речью и работой со стеклом не объяснена.",
+        "edit": "Кратко пояснить, как разговоры в коридоре влияют на работу мастеров и почему из-за этого вводят запрет.",
+        "usd": 0.000206,
+        "latency_s": 2.978
+      },
+      "ru-glass-workshop__v2__reader": {
+        "line": 3,
+        "reason": "«Тёплая рука» не объясняет, почему медленная правка опасна: читатель может принять это за буквальное влияние тепла руки.",
+        "edit": "Заменить «стекло не прощает тёплой руки» на «стекло не прощает медленной и неуверенной правки».}",
+        "usd": 0.000184,
+        "latency_s": 3.305
+      },
+      "ru-glass-workshop__v3__reader": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.000123,
+        "latency_s": 1.85
+      },
+      "ru-museum-restoration__v1__reader": {
+        "line": 3,
+        "reason": "Образному описанию не хватает объяснения, почему реставраторы выбирают именно постепенную очистку: читатель может не понять, что лак и авторская краска требуют разного обращения.",
+        "edit": "Добавить краткое пояснение: лак снимают постепенно, потому что растворитель, достаточно сильный для лака, может повредить красочный слой.",
+        "usd": 8.2e-05,
+        "latency_s": 1.529
+      },
+      "ru-museum-restoration__v2__reader": {
+        "line": 5,
+        "reason": "Переход от метафорического предостережения к закрытию окон и отказу от цветных вкладок не объясняет, как эти решения помогают восстановлению картин; читателю трудно понять ход мысли реставраторов.",
+        "edit": "Добавить краткое пояснение связи: например, что яркий свет и нагрев ускоряют повреждение красочного слоя.",
+        "usd": 8.2e-05,
+        "latency_s": 1.505
+      },
+      "ru-museum-restoration__v3__reader": {
+        "line": 3,
+        "reason": "«Пропитки» — специальный термин, и читателю неясно, что именно оставило следы в ткани; это мешает понять источник риска.",
+        "edit": "Заменить «прошлых пропиток» на «составов, которыми раньше обрабатывали холст».",
+        "usd": 0.000248,
+        "latency_s": 3.655
+      },
+      "ru-chess-school__v1__reader": {
+        "line": 3,
+        "reason": "Образ «чужой фонарь слепит тропу» может отвлечь обычного читателя от педагогической мысли, а пояснение после тире звучит как расшифровка метафоры.",
+        "edit": "Убрать метафору и сразу сказать, что готовые подсказки программы мешают ребёнку самостоятельно искать причины ошибок.",
+        "usd": 8.2e-05,
+        "latency_s": 1.385
+      },
+      "ru-chess-school__v2__reader": {
+        "line": 3,
+        "reason": "Метафора «чужой фонарь слепит тропу» не объясняет, как тренер понимает самостоятельный анализ партий, и затрудняет понимание дальнейшего рассуждения.",
+        "edit": "Кратко пояснить смысл фразы: например, что чужие подсказки мешают детям самим находить решения.",
+        "usd": 0.000169,
+        "latency_s": 2.399
+      },
+      "ru-chess-school__v3__reader": {
+        "line": 5,
+        "reason": "«Обсуждают» не показывает, что дети сами анализируют партию, хотя это главное в педагогической мысли и обещано заголовком.",
+        "edit": "Уточнить, что дети сами находят переломные ходы и объясняют свои решения, прежде чем тренер даёт подсказки.",
+        "usd": 0.000205,
+        "latency_s": 3.101
+      },
+      "ru-mountain-expedition__v1__reader": {
+        "line": 3,
+        "reason": "Правило «верёвка не терпит двух эхо» не объясняет, почему позже руководитель ограничивает действия группы и меняет план ночёвки; читатель не сможет проследить логику решений.",
+        "edit": "Кратко пояснить, что в этом правиле означает «два эхо» и как оно связано с решениями руководителя.",
+        "usd": 0.000142,
+        "latency_s": 2.193
+      },
+      "ru-mountain-expedition__v2__reader": {
+        "line": 3,
+        "reason": "«Гребень» — специальный термин; читателю без альпинистского опыта может быть непонятно, почему на нём опасно задерживаться и зачем выходить так рано.",
+        "edit": "Заменить «на открытом гребне» на «на открытой, не защищённой от ветра горной вершине».",
+        "usd": 0.000153,
+        "latency_s": 2.343
+      },
+      "ru-mountain-expedition__v3__reader": {
+        "line": 5,
+        "reason": "Читатель может не понять, почему для решения о графике и маршруте важно назначить ведущего и условиться о сигналах: связь этого правила с тем, как группа планировала движение, не показана.",
+        "edit": "Уточнить, что единый голос позволял ведущему координировать темп и порядок движения группы по крутому участку.",
+        "usd": 8.4e-05,
+        "latency_s": 1.492
+      },
+      "p376__en-sourdough-hydration__positive__novice": {
+        "line": 3,
+        "reason": "The reader may not know why folds keep a high-hydration loaf from spreading; the missing link is that folds strengthen the gluten network.",
+        "edit": "Skipping periodic folds during bulk fermentation leaves the gluten network weaker, so the shaped loaf spreads flat on the counter.",
+        "usd": 9.8e-05,
+        "latency_s": 2.067
+      },
+      "p376__en-heatpump-defrost__positive__novice": {
+        "line": 3,
+        "reason": "The reader may interpret the noticeably cool air as compressor failure; the passage does not say this is a normal defrost cycle.",
+        "edit": "During a normal defrost cycle, every hour or so the unit reverses refrigerant flow for five minutes and blows noticeably cool air through indoor vents while steam rises outside; this does not mean the compressor has failed.",
+        "usd": 0.000106,
+        "latency_s": 1.776
+      },
+      "p376__en-bicycle-preload__positive__novice": {
+        "line": 1,
+        "reason": "The side pinch bolts let the stem rotate on the steerer; they do not make the handlebar turn freely. That distinction matters when straightening the stem relative to the wheel.",
+        "edit": "Loosen the two side stem pinch bolts so you can rotate the stem to align the handlebar with the wheel.",
+        "usd": 0.000155,
+        "latency_s": 2.493
+      },
+      "p376__en-dns-ttl__positive__novice": {
+        "line": 3,
+        "reason": "The sentence says the old IP may remain in use but does not explain why lowering the TTL five minutes beforehand cannot update DNS records already cached under the 24-hour TTL.",
+        "edit": "Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours, because DNS resolvers that cached the old record keep it until its original 24-hour TTL expires.",
+        "usd": 0.000125,
+        "latency_s": 1.971
+      },
+      "p376__ru-battery-cold__positive__novice": {
+        "line": 1,
+        "reason": "В тексте сразу описано выключение, но не объяснено, почему холод его вызывает; без этого читатель не поймёт, означает ли оно неисправность батареи.",
+        "edit": "После строки добавить: «На холоде аккумулятор временно хуже отдаёт энергию, поэтому это не всегда означает, что батарею пора менять; если телефон часто выключается и в тепле, батарею стоит проверить.»",
+        "usd": 0.000152,
+        "latency_s": 2.513
+      },
+      "p376__ru-cast-iron-soap__positive__novice": {
+        "line": 3,
+        "reason": "Читатель считает, что средство для посуды сразу смывает защитный нагар; инструкция может показаться опасной без уточнения.",
+        "edit": "Добавьте после упоминания средства: «Обычное мягкое средство не смоет правильно сформированный защитный слой».",
+        "usd": 0.0001,
+        "latency_s": 2.709
+      },
+      "p376__ru-lens-hyperfocal__positive__novice": {
+        "line": 3,
+        "reason": "Читатель слышал термин «гиперфокальное расстояние», но не знает, как его определить и навести на него резкость; инструкция не объясняет нужное действие.",
+        "edit": "Кратко пояснить, как определить гиперфокальное расстояние для выбранных фокусного расстояния и диафрагмы, и навести резкость на это расстояние.",
+        "usd": 0.000107,
+        "latency_s": 1.72
+      },
+      "p376__ru-postgres-vacuum__positive__novice": {
+        "line": 3,
+        "reason": "Неясно, что обычный VACUUM всё же оставляет освобождённое место для повторного использования внутри PostgreSQL, а для возврата места ОС нужна другая операция.",
+        "edit": "Уточнить, что обычный VACUUM освобождает место для повторного использования внутри PostgreSQL, но не уменьшает файл таблицы; для возврата места ОС нужна пересборка, например VACUUM FULL.",
+        "usd": 0.000309,
+        "latency_s": 4.313
+      }
+    }
+  }
+}
