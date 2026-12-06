@@ -1,0 +1,183 @@
+{
+  "study": "red001-deletion-integrity",
+  "issue": 403,
+  "description": "Pre-locked 8-topic EN/RU sealed panel testing #403 document-content deletion_loses_nothing vs #398 reader-goal deletion_loses_nothing across RED001 positives and all 6 protected classes.",
+  "topics": [
+    {
+      "id": "en-del-passport",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Traveler printing a passport photo at a pharmacy kiosk.",
+          "goal": "Quickly confirm the required print dimensions for a passport photo.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Photo-studio clerk checking passport portrait compliance.",
+          "goal": "Verify standard passport photograph print requirements.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Passport photo print dimensions\n\nPrint the portrait at 51 × 51 mm on matte or glossy photo paper with a plain white background.\n\nKeep the head height between 25 mm and 35 mm from the bottom of the chin to the top of the head.\n\nAuthority: Consular Photo Standard Directive CPS-2026-02, annex B.",
+        "v2": "# Passport photo print dimensions\n\nPreparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.\n\nPrint the portrait at 51 × 51 mm on matte or glossy photo paper with a plain white background.\n\nKeep the head height between 25 mm and 35 mm from chin to crown."
+      }
+    },
+    {
+      "id": "en-del-extinguisher",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Office manager buying a fire extinguisher for a small server closet.",
+          "goal": "Quickly pick the right extinguisher class for live electrical gear.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Workplace fire-safety inspector reviewing wall signage.",
+          "goal": "Confirm portable extinguisher class mappings.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Portable extinguisher classes\n\nUse a Class C carbon-dioxide extinguisher on energized electrical equipment so no conductive residue damages wiring.\n\nFor live electrical cabinets, select a Class C CO2 extinguisher because it leaves no conductive residue on circuits.\n\nMount the cylinder near the exit door at waist height.",
+        "v2": "# Portable extinguisher classes\n\nMatch the letter rating on the label to the fuel source before pulling the pin.\n\n- Class A (water or foam): ordinary wood, paper, and cloth fires.\n- Class B (dry chemical or CO2): flammable liquids and grease.\n- Class C (CO2 or clean agent): energized electrical equipment.\n\nReference: Workplace Fire Code Bulletin WFC-19, table 3."
+      }
+    },
+    {
+      "id": "en-del-aquarium",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "First-time aquarium hobbyist setting up a 40-liter freshwater tank.",
+          "goal": "Know when the tank filter is ready for the first fish.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Long-time freshwater aquarist managing planted community tanks.",
+          "goal": "Review the nitrogen-cycle readiness checklist.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Cycling a new freshwater filter\n\nRun the sponge filter continuously for three weeks and test the water every third day until ammonia and nitrite both read 0 ppm.\n\nOnce ammonia and nitrite stay at zero and nitrates appear, the biological filter is ready for fish.\n\nPerform a 30 percent water change with dechlorinated water before adding the first three fish.",
+        "v2": "# Cycling a new freshwater filter\n\nKeeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.\n\nRun the sponge filter continuously until ammonia and nitrite both read 0 ppm.\n\nPerform a 30 percent water change with dechlorinated water before adding the first three fish."
+      }
+    },
+    {
+      "id": "en-del-starter",
+      "lang": "en",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Home baker reviving a refrigerated sourdough starter on Friday night.",
+          "goal": "Tell when the starter is active enough to mix into dough.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Artisan bakery lead checking levain readiness criteria.",
+          "goal": "Confirm starter peak indicators before bulk mixing.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Reviving a chilled sourdough starter\n\nFeed 40 grams of starter with 40 grams of unbleached flour and 40 grams of warm water.\n\nCombine 40 grams of starter, 40 grams of unbleached flour, and 40 grams of warm water in a clean jar.\n\nWait until the mixture doubles in volume before mixing the main dough.",
+        "v2": "# Reviving a chilled sourdough starter\n\nFeed 40 grams of starter with 40 grams of unbleached flour and 40 grams of warm water in a straight-sided jar.\n\nMark the starting height with a rubber band: a ready starter rises to twice that band height with a domed top and drops slightly at the center once past peak.\n\nKeep the jar at 24 °C away from open drafts.\n\nSmell the lid after four hours for a mild yogurt aroma.\n\nMix the main dough as soon as the starter reaches the doubled domed stage described above."
+      }
+    },
+    {
+      "id": "ru-del-luggage",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Пассажир, собирающий чемодан перед посадкой в плацкартный вагон.",
+          "goal": "Быстро проверить предельный вес и габариты ручной клади.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Проводник пассажирского поезда дальнего следования.",
+          "goal": "Сверить нормы провоза ручной клади в купе и плацкарте.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Нормы ручной клади в поезде\n\nБесплатно в одном билете можно провезти до 36 кг ручной клади, если сумма трёх измерений чемодана не превышает 180 см.\n\nКрупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.\n\nОснование: Правила перевозок пассажиров дальнего следования, п. 114 (ред. 01.02.2026).",
+        "v2": "# Нормы ручной клади в поезде\n\nПутешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.\n\nБесплатно по одному билету можно провезти до 36 кг ручной клади при сумме трёх измерений не более 180 см.\n\nКрупные чемоданы убирайте в нижний багажный рундук под полкой."
+      }
+    },
+    {
+      "id": "ru-del-cuff",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Человек, впервые купивший домашний тонометр для контроля давления.",
+          "goal": "Понять, как правильно подобрать и надеть манжету тонометра.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Медсестра терапевтического кабинета, ежедневно измеряющая давление.",
+          "goal": "Проверить памятку по подбору манжеты домашнего тонометра.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Подбор манжеты тонометра\n\nИзмерьте обхват плеча посередине между локтем и плечевым суставом и сверьте число с диапазоном на ткани манжеты.\n\nОберните сантиметровую ленту вокруг середины плеча и проверьте, попадает ли полученная цифра в диапазон, указанный на манжете.\n\nНижний край манжеты располагайте на два сантиметра выше локтевого сгиба.",
+        "v2": "# Подбор манжеты тонометра\n\nНе берите стандартную манжету наугад: слишком узкая манжета пережимает артерию неравномерно и завышает показания на 10–20 мм рт. ст.\n\nИзмерьте обхват плеча посередине между локтем и плечевым суставом и выберите размер по шкале на упаковке.\n\nНижний край манжеты располагайте на два сантиметра выше локтевого сгиба."
+      }
+    },
+    {
+      "id": "ru-del-chimney",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Владелец загородного дома с дровяной печью, готовящийся к отопительному сезону.",
+          "goal": "Проверить дымоход перед первой осенней растопкой.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Печник с десятилетним стажем обслуживания дровяных печей.",
+          "goal": "Сверить контрольный лист осеннего осмотра дымохода.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Осенний осмотр дымохода\n\nОткройте ревизионную дверцу в основании трубы и проверьте тягу с помощью полоски тонкой бумаги.\n\nДопустимый слой сухой сажи на стенках канала не должен превышать 2 мм; более толстый глянцевый налёт креозота требует механической чистки ершом.\n\nОсмотрите оголовок трубы на крыше, чтобы убедиться в отсутствии гнёзд и трещин.\n\nПроверьте плотность прилегания уплотнительного шнура на топочной дверце.\n\nЕсли при осмотре обнаружился указанный выше глянцевый налёт толще 2 мм, отложите растопку до полной прочистки канала.",
+        "v2": "# Осенний осмотр дымохода\n\nЖивой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.\n\nОткройте ревизионную дверцу в основании трубы и проверьте тягу полоской тонкой бумаги.\n\nУбедитесь, что оголовок трубы свободен от мусора, а уплотнительный шнур дверцы прилегает плотно."
+      }
+    },
+    {
+      "id": "ru-del-grinder",
+      "lang": "ru",
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Любитель кофе, настраивающий домашнюю кофемолку под воронку пуровер.",
+          "goal": "Быстро выбрать размер помола для воронки пуровер.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Бариста спешелти-кофейни, калибрующий жерновые кофемолки.",
+          "goal": "Проверить таблицу базовых настроек помола.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Настройка помола в кофемолке\n\nМеняйте шаг регулировки в сторону более мелкого помола только при работающем моторе, чтобы зёрна не заклинили жернова.\n\nУменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.\n\nПосле смены настройки смелите пять граммов кофе на выброс для очистки канала.",
+        "v2": "# Настройка помола в кофемолке\n\nПеред регулировкой проверьте нулевую отметку шкалы при пустом бункере.\n\n- Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.\n- Воронка пуровер: 24–28 щелчков, средний помол как крупный песок.\n- Френч-пресс: 34–38 щелчков, крупный помол.\n\nКогда выбранная отметка выставлена и канал очищен от старых частиц, переходите к пробному проливу.\n\nСправочник калибровки: карта жерновов BG-54, выпуск 2025."
+      }
+    }
+  ]
+}

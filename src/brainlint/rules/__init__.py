@@ -12,7 +12,7 @@ for _rule in (
     Rule("LOD002", "missing-bridge", WARN, "Needs a prerequisite or inference the text skips"),
     Rule("LOD003", "undefined-term", WARN, "Uses an unfamiliar term as if it were known"),
     Rule("MEM001", "cold-reference", WARN, "Reuses a concept that has likely gone cold"),
-    Rule("RED001", "redundant", WARN, "Adds nothing new"),
+    Rule("RED001", "redundant", Severity.INFO, "Adds nothing new"),
     Rule("RED002", "off-goal", WARN, "Off the reading goal"),
     Rule("MIS001", "misconception-clash", WARN, "Contradicts a belief without addressing it"),
     Rule("QUD001", "unmotivated", WARN, "Answers a question not raised yet"),
