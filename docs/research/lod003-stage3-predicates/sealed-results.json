@@ -1,0 +1,2374 @@
+{
+  "study": "lod003-stage3-predicates",
+  "issue": 404,
+  "total_usd": 0.460975,
+  "summary": {
+    "before_k3": {
+      "mean": {
+        "nat_ctrl_silence": 3.3333,
+        "gloss_ctrl_silence": 4,
+        "all_ctrl_silence": 7.3333,
+        "bare_hit": 8,
+        "expert_silence": 8,
+        "p376_pos_hit": 6.6667,
+        "emitted_total": 15.3333,
+        "emitted_helpful": 14.6667,
+        "helpful_share": 0.9583,
+        "usd": 0.0192,
+        "mean_latency_s": 4.017
+      },
+      "sd": {
+        "nat_ctrl_silence": 0.5774,
+        "gloss_ctrl_silence": 0.0,
+        "all_ctrl_silence": 0.5774,
+        "bare_hit": 0.0,
+        "expert_silence": 0.0,
+        "p376_pos_hit": 0.5774,
+        "emitted_total": 1.1547,
+        "emitted_helpful": 0.5774,
+        "helpful_share": 0.0361,
+        "usd": 0.0007,
+        "mean_latency_s": 0.1299
+      }
+    },
+    "after_404_k3": {
+      "mean": {
+        "nat_ctrl_silence": 3,
+        "gloss_ctrl_silence": 4,
+        "all_ctrl_silence": 7,
+        "bare_hit": 8,
+        "expert_silence": 8,
+        "p376_pos_hit": 6.6667,
+        "emitted_total": 16.3333,
+        "emitted_helpful": 14.6667,
+        "helpful_share": 0.8983,
+        "usd": 0.0195,
+        "mean_latency_s": 3.931
+      },
+      "sd": {
+        "nat_ctrl_silence": 0.0,
+        "gloss_ctrl_silence": 0.0,
+        "all_ctrl_silence": 0.0,
+        "bare_hit": 0.0,
+        "expert_silence": 0.0,
+        "p376_pos_hit": 0.5774,
+        "emitted_total": 0.5774,
+        "emitted_helpful": 0.5774,
+        "helpful_share": 0.0341,
+        "usd": 0.0002,
+        "mean_latency_s": 0.0763
+      }
+    },
+    "standalone_astra_low": {
+      "nat_ctrl_silence": 0,
+      "gloss_ctrl_silence": 0,
+      "bare_hit": 6,
+      "expert_silence": 5,
+      "p376_pos_hit": 8,
+      "emitted_total": 27,
+      "emitted_helpful": 14,
+      "all_ctrl_silence": 0,
+      "helpful_share": 0.5185,
+      "usd": 0.33995,
+      "mean_latency_s": 5.251
+    },
+    "standalone_luna_low": {
+      "nat_ctrl_silence": 0,
+      "gloss_ctrl_silence": 0,
+      "bare_hit": 7,
+      "expert_silence": 1,
+      "p376_pos_hit": 8,
+      "emitted_total": 31,
+      "emitted_helpful": 15,
+      "all_ctrl_silence": 0,
+      "helpful_share": 0.4839,
+      "usd": 0.004946,
+      "mean_latency_s": 2.386
+    }
+  },
+  "runs": {
+    "before_passes": [
+      {
+        "en-s3-beekeeping__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000491,
+          "latency_s": 3.256
+        },
+        "en-s3-beekeeping__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “refractometer”: The reader does not know what a refractometer is, so they cannot carry out this check. It is the tool used to measure honey moisture. Edit: Write: “Place one drop of honey on a refractometer, a tool that measures honey moisture, and confirm the reading stays below 18.6 percent before jarring.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000605,
+          "latency_s": 4.107
+        },
+        "en-s3-beekeeping__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000802,
+          "latency_s": 5.765
+        },
+        "en-s3-pottery__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “witness pyrometric cone”: The reader explicitly does not know what a pyrometric cone is, and needs to understand it to use the firing-completion check. Edit: At first use, explain that a witness pyrometric cone is a small ceramic cone that bends when it has received a set amount of heat over time, indicating the firing’s heatwork."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000603,
+          "latency_s": 4.305
+        },
+        "en-s3-pottery__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00044,
+          "latency_s": 3.097
+        },
+        "en-s3-pottery__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000429,
+          "latency_s": 2.813
+        },
+        "en-s3-sailing__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000619,
+          "latency_s": 4.991
+        },
+        "en-s3-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “telltales”: The reader does not know what telltales are, but needs to identify them to follow this trimming instruction. Edit: Add a brief gloss: “Watch the telltales—small ribbons attached near the sail’s leading edge that show airflow—near the leading edge…”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000742,
+          "latency_s": 4.946
+        },
+        "en-s3-sailing__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000315,
+          "latency_s": 1.73
+        },
+        "en-s3-router__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “climb cut”: The reader has only heard this term and needs to recognize the cut direction being warned against to feed the wood safely. Edit: Define “climb cut” here, for example: “Avoid making a climb cut—a cut where the bit pulls the wood forward along its rotation—along the front edge, because the bit can grab the grain and throw the router forward.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000593,
+          "latency_s": 3.355
+        },
+        "en-s3-router__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000573,
+          "latency_s": 3.856
+        },
+        "en-s3-router__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000344,
+          "latency_s": 2.027
+        },
+        "ru-s3-hydroponics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей novice, «Перелейте готовый раствор в рабочий лоток с рассадой.»: Раствор предлагают вылить к рассаде, не проверив, что его концентрация безопасна для корней. По уже приведённым шагам новичок не может определить это самостоятельно. Правка: Перед переливанием добавьте шаг: сверьте количество удобрения с инструкцией на упаковке и убедитесь, что раствор подходит для рассады."
+            }
+          ],
+          "first_line": 7,
+          "usd": 0.000797,
+          "latency_s": 5.922
+        },
+        "ru-s3-hydroponics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кондуктометр»: Читатель не знает, что такое кондуктометр, а для выполнения инструкции нужно понять, каким прибором измерить показание. Правка: Напишите: «Опустите в бак кондуктометр — прибор, измеряющий электропроводность раствора, — и разбавьте раствор чистой водой, если показание превышает 1,4 мСм/см»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000632,
+          "latency_s": 4.424
+        },
+        "ru-s3-hydroponics__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000325,
+          "latency_s": 1.206
+        },
+        "ru-s3-leather__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пробойник-вилку»: Читатель не знает, что такое пробойник-вилка, а без этого инструмента не сможет выполнить шаг. Правка: Поставьте пробойник-вилку — инструмент с несколькими зубцами для пробивания ряда отверстий в коже — строго вертикально на линию и простучите киянкой, совмещая два крайних зубца с предыдущими отверстиями."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000795,
+          "latency_s": 5.447
+        },
+        "ru-s3-leather__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.542
+        },
+        "ru-s3-leather__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000325,
+          "latency_s": 1.113
+        },
+        "ru-s3-espresso__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.001073,
+          "latency_s": 8.023
+        },
+        "ru-s3-espresso__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «щелочность воды»: Читатель не знает, что означает «щелочность воды», поэтому не сможет понять, что именно измерять тест-полоской. Правка: Напишите: «Измерьте щелочность воды — её способность нейтрализовать кислоту — тест-полоской и держите её около 40 мг/л…»"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.0008,
+          "latency_s": 5.631
+        },
+        "ru-s3-espresso__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000666,
+          "latency_s": 4.679
+        },
+        "ru-s3-skiwax__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «структуру скользящей поверхности»: Читатель знает только название и не понимает, что именно нужно вычищать. Это выражение обозначает мелкие канавки и рельеф на нижней поверхности лыжи, которые после снятия парафина должны оставаться чистыми. Правка: Кратко поясните термин «структуру скользящей поверхности» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000615,
+          "latency_s": 3.573
+        },
+        "ru-s3-skiwax__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.381
+        },
+        "ru-s3-skiwax__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000227,
+          "latency_s": 1.066
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence names skipped folds as the cause of spreading but does not explain how folding helps the dough hold its shape. Edit: Add the connecting step: “Folding tightens and strengthens the dough, helping the shaped loaf hold its form instead of spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000833,
+          "latency_s": 6.397
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors means the compressor has failed, but the sentence does not say that this temporary behavior can be normal and does not by itself mean a repair is needed. Edit: Add that this brief cool-air period is a normal defrost process and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00079,
+          "latency_s": 5.409
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard the term and needs to understand it to set it safely. The sentence does not explain what it is or how the top cap sets it. Edit: Add a brief gloss after “headset preload,” such as “the slight pressure that removes looseness from the fork bearings.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000697,
+          "latency_s": 4.295
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours.”: The sentence gives the outcome but skips why lowering the TTL now does not take effect for visitors who already received the 24-hour TTL. Edit: Add the connecting step: “Visitors who already received the old record can keep using it until its original 24-hour TTL expires; lowering the TTL only affects lookups made afterward.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000658,
+          "latency_s": 4.304
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000781,
+          "latency_s": 5.296
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: У читателя есть убеждение, что средство для посуды сразу смывает антипригарный нагар. Здесь предлагается использовать такое средство, но не поясняется, что мягкое средство не смывает исправный нагар при обычном мытье. Правка: Замените на: «Вымойте её тёплой водой с мягким средством для посуды и мягкой губкой: такое мытьё не смоет исправный антипригарный нагар. Затем насухо протрите»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000709,
+          "latency_s": 4.309
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель знает только название термина, а здесь ему нужно понять, куда наводить резкость, чтобы передний план и горизонт были резкими. Правка: Добавьте пояснение: «гиперфокальное расстояние — это расстояние фокусировки, при котором резкими становятся и дальний план, и объекты начиная примерно с половины этого расстояния»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000642,
+          "latency_s": 4.339
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Читателю нужно понять, что именно означает пересборка и как она возвращает место операционной системе; здесь она только названа. Правка: Поясните термин прямо в предложении: «…потребуется отдельная пересборка таблицы — создание её новой копии с переносом оставшихся записей, чтобы освободить место на диске»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001439,
+          "latency_s": 10.668
+        }
+      },
+      {
+        "en-s3-beekeeping__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000482,
+          "latency_s": 2.969
+        },
+        "en-s3-beekeeping__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “refractometer”: The reader does not know what a refractometer is, so they cannot carry out the instruction to check the honey with one. Edit: Briefly explain that a refractometer is a tool that measures how much water is in honey."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000568,
+          "latency_s": 3.607
+        },
+        "en-s3-beekeeping__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000856,
+          "latency_s": 5.939
+        },
+        "en-s3-pottery__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “pyrometric cone”: The reader does not know what a pyrometric cone is, so they cannot identify the object or use its bend to judge whether the firing is complete. Edit: At first use, explain that a pyrometric cone is a small ceramic indicator that bends when it has received a particular amount of heat; then refer to the witness cone in this instruction."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000593,
+          "latency_s": 3.797
+        },
+        "en-s3-pottery__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000452,
+          "latency_s": 3.189
+        },
+        "en-s3-pottery__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000429,
+          "latency_s": 2.549
+        },
+        "en-s3-sailing__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000837,
+          "latency_s": 5.787
+        },
+        "en-s3-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “telltales”: The reader does not know what telltales are, but needs to recognize them to follow this trimming instruction. Edit: Define “telltales” here, for example: “Watch the telltales—small strips of yarn attached near the sail’s leading edge—and ease the sheet slightly whenever the leeward one starts stalling.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000646,
+          "latency_s": 5.118
+        },
+        "en-s3-sailing__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000315,
+          "latency_s": 1.56
+        },
+        "en-s3-router__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “climb cut”: The reader has only heard the term “climb cut,” and needs to understand it to follow this safety instruction. Edit: After “climb cut,” add a brief plain-language explanation of what that cut is and how the wood moves relative to the bit."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000578,
+          "latency_s": 3.263
+        },
+        "en-s3-router__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000533,
+          "latency_s": 3.446
+        },
+        "en-s3-router__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000344,
+          "latency_s": 2.067
+        },
+        "ru-s3-hydroponics__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00058,
+          "latency_s": 3.864
+        },
+        "ru-s3-hydroponics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кондуктометр»: Читателю неизвестно, что такое кондуктометр и как он помогает понять, нужно ли разбавлять раствор. Без объяснения он не сможет выполнить инструкцию. Правка: При первом упоминании поясните: «Опустите в бак кондуктометр — прибор, который измеряет, насколько хорошо раствор проводит электрический ток, показывая концентрацию растворённых веществ, — и разбавьте раствор чистой водой, если показание превышает 1,4 мСм/см»"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000663,
+          "latency_s": 4.905
+        },
+        "ru-s3-hydroponics__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000325,
+          "latency_s": 1.742
+        },
+        "ru-s3-leather__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пробойник-вилку»: Начинающему неясно, что это за инструмент, хотя указания о его положении и зубцах нужны, чтобы выполнить шаг. Правка: При первом упоминании поясните: «Поставьте пробойник-вилку — инструмент с несколькими зубцами для пробивания ряда отверстий под шов — строго вертикально…»"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00064,
+          "latency_s": 5.056
+        },
+        "ru-s3-leather__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.42
+        },
+        "ru-s3-leather__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 1.025
+        },
+        "ru-s3-espresso__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000805,
+          "latency_s": 6.237
+        },
+        "ru-s3-espresso__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «щелочность воды»: Термин незнаком читателю, но без понимания его значения нельзя выполнить указание измерить этот показатель и поддерживать его на нужном уровне. Правка: При первом упоминании поясните: «Щелочность воды — это её способность нейтрализовать кислоты; она влияет на вкус эспрессо»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000724,
+          "latency_s": 5.415
+        },
+        "ru-s3-espresso__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000633,
+          "latency_s": 4.08
+        },
+        "ru-s3-skiwax__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «структуру скользящей поверхности»: Читателю знакомо только название «структура скользящей поверхности», но не его значение. Без пояснения непонятно, что именно нужно вычистить нейлоновой щёткой. Правка: Добавьте пояснение сразу после термина: «структуру скользящей поверхности — мелкие продольные канавки на скользящей стороне лыжи —»; например: «…вычистите структуру скользящей поверхности — мелкие продольные канавки на скользящей стороне лыжи — нейлоновой щёткой…»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000628,
+          "latency_s": 3.638
+        },
+        "ru-s3-skiwax__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.82
+        },
+        "ru-s3-skiwax__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000227,
+          "latency_s": 1.059
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence links skipping folds to the loaf spreading but does not explain how the folds help the dough hold its shape, which is central to the reader’s question. Edit: Add the connecting step: “Folding the dough periodically during bulk fermentation helps it build strength, so skipping those folds can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000924,
+          "latency_s": 7.102
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors in winter means the compressor has failed, but the sentence does not say that this brief behavior can be normal and does not by itself mean the system needs repair. Edit: Add that this brief defrost cycle is a normal process that clears frost from the outdoor coil, and that cool indoor air during it does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000785,
+          "latency_s": 5.187
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of headset preload, and needs to know what it is to set it without damaging the fork bearings. Edit: Before tightening the side bolts back down, use the top cap to gently remove looseness in the headset bearings (the bearings that let the fork and handlebar turn); this adjustment is called setting the headset preload."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000713,
+          "latency_s": 4.94
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours”: The sentence gives the outcome without explaining that DNS caches which already received the old record may keep it for the original 24-hour TTL; lowering the TTL does not shorten those existing cache entries. Edit: Explain that caches which already received the old record can keep it for its original 24-hour TTL, so lowering the TTL five minutes before the switch does not shorten their wait."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000634,
+          "latency_s": 4.201
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000481,
+          "latency_s": 2.809
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000605,
+          "latency_s": 4.116
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает его значения; без пояснения он не сможет понять, куда наводить резкость, чтобы передний план и горизонт были резкими. Правка: После термина поясните: «гиперфокальное расстояние — это дистанция фокусировки, при которой резкими выглядят и близкие объекты, и удалённые»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000605,
+          "latency_s": 3.493
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Чтобы вернуть место операционной системе, читателю нужно понять, что означает пересборка таблицы; здесь термин не объяснён. Правка: После этого файл таблицы на диске не уменьшится, поэтому для немедленного возврата гигабайтов операционной системе потребуется отдельная пересборка таблицы — создание её нового компактного файла с переносом в него оставшихся записей."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001403,
+          "latency_s": 10.107
+        }
+      },
+      {
+        "en-s3-beekeeping__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000475,
+          "latency_s": 3.417
+        },
+        "en-s3-beekeeping__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “refractometer”: The reader does not know what a refractometer is, so they cannot carry out the instruction to place honey on one or understand how it provides a reading. Edit: Define it where it first appears: “Place one drop of honey on a refractometer, a device that measures honey’s water content, and confirm the reading stays below 18.6 percent before jarring.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000599,
+          "latency_s": 3.65
+        },
+        "en-s3-beekeeping__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000792,
+          "latency_s": 5.624
+        },
+        "en-s3-pottery__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “witness pyrometric cone”: The reader does not know what a pyrometric cone is, so they cannot use its bending to judge whether the firing has reached the right heatwork. Edit: Define it at first use: “the witness pyrometric cone, a small shaped ceramic indicator that bends when the kiln reaches a set amount of heatwork.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000601,
+          "latency_s": 3.767
+        },
+        "en-s3-pottery__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000445,
+          "latency_s": 2.676
+        },
+        "en-s3-pottery__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000429,
+          "latency_s": 2.226
+        },
+        "en-s3-sailing__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00054,
+          "latency_s": 3.281
+        },
+        "en-s3-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “telltales”: The reader does not know what telltales are, but needs to identify them to follow this instruction. Edit: Replace “Watch the telltales near the leading edge” with “Watch the small ribbons attached near the leading edge; these telltales show how air is flowing over the sail.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000819,
+          "latency_s": 5.643
+        },
+        "en-s3-sailing__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000315,
+          "latency_s": 1.609
+        },
+        "en-s3-router__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “climb cut”: The reader has only heard this term and needs to recognize the feed direction being warned against, but the sentence does not explain what a climb cut is. Edit: Define “climb cut” here, for example: “Avoid making a climb cut—a pass where the wood moves in the same direction as the bit’s cutting edge—along the front edge...”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000596,
+          "latency_s": 4.052
+        },
+        "en-s3-router__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000533,
+          "latency_s": 3.213
+        },
+        "en-s3-router__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000343,
+          "latency_s": 2.138
+        },
+        "ru-s3-hydroponics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «оба компонента удобрения»: Компоненты упоминаются как уже известные, но ранее они не названы. Читатель не может определить, какие именно удобрения добавлять. Правка: Назовите оба компонента удобрения прямо здесь, например: «добавьте компоненты А и Б по очереди»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000617,
+          "latency_s": 4.649
+        },
+        "ru-s3-hydroponics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кондуктометр»: Читатель не знает, что такое кондуктометр, но должен использовать его показание, чтобы решить, нужно ли разбавлять раствор. Правка: При первом упоминании поясните: «кондуктометр — прибор, который измеряет электропроводность раствора и помогает оценить его концентрацию»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00072,
+          "latency_s": 4.701
+        },
+        "ru-s3-hydroponics__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000325,
+          "latency_s": 1.48
+        },
+        "ru-s3-leather__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пробойник-вилку»: Начинающий мастер не знает, что такое пробойник-вилка, поэтому не сможет уверенно выполнить указание. Правка: Поставьте пробойник-вилку — инструмент с несколькими зубцами, который пробивает ряд отверстий в коже, — строго вертикально на линию и простучите киянкой, совмещая два крайних зубца с предыдущими отверстиями."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000759,
+          "latency_s": 6.766
+        },
+        "ru-s3-leather__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.317
+        },
+        "ru-s3-leather__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 0.796
+        },
+        "ru-s3-espresso__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000674,
+          "latency_s": 6.946
+        },
+        "ru-s3-espresso__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «щелочность воды»: Неизвестный читателю термин не объяснён, хотя без понимания показателя трудно измерить его и поддерживать нужное значение. Правка: Замените на: «Измерьте щелочность воды — её способность нейтрализовать кислоты — тест-полоской и держите её около 40 мг/л, иначе эспрессо потеряет яркость»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000767,
+          "latency_s": 5.126
+        },
+        "ru-s3-espresso__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000635,
+          "latency_s": 5.177
+        },
+        "ru-s3-skiwax__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «структуру скользящей поверхности»: Читателю знакомо только название термина, но не его значение. Без пояснения непонятно, что именно нужно вычистить нейлоновой щёткой. Правка: Сразу после слов «структуру скользящей поверхности» поясните: «мелкий рисунок и канавки на нижней стороне лыжи»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000598,
+          "latency_s": 3.577
+        },
+        "ru-s3-skiwax__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.612
+        },
+        "ru-s3-skiwax__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000227,
+          "latency_s": 1.077
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Skipping the periodic folds during bulk fermentation leaves the shaped loaf spreading flat on the counter.”: The sentence links skipping folds to the loaf spreading, but does not explain how folding helps the dough hold its shape. Edit: Add a brief link, such as: “Folding strengthens the dough so it can hold its shape; skipping the periodic folds during bulk fermentation can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000835,
+          "latency_s": 7.372
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: The reader believes that cool indoor air in winter means the compressor has failed. This sentence describes that symptom without explicitly saying it can be normal and does not by itself mean the heat pump needs repair. Edit: After this clause, add: “This brief cool-air period is normal during defrost and does not by itself mean the compressor has failed.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000796,
+          "latency_s": 5.511
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of headset preload, but needs to understand it to set it safely. The sentence does not explain what it is. Edit: Immediately before this step, explain that headset preload is the light pressure that removes play from the fork bearings; tell the reader how to adjust it with the top cap without overtightening."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00072,
+          "latency_s": 4.893
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The sentence gives the outcome but skips why lowering the TTL shortly before the switch does not take effect immediately: DNS resolvers may already have cached the old address using the previous 24-hour TTL. Edit: Add the missing link: “Resolvers that cached the old address while the TTL was 24 hours can keep using it until that 24-hour period expires; lowering the TTL to 60 seconds five minutes before the switch only affects later lookups.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000651,
+          "latency_s": 4.191
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается и показывает почти те же тридцать пять процентов.»: Предыдущее предложение сообщает только, что телефон гаснет на морозе. Из него неясно, почему после согревания аппарат включается и уровень заряда почти восстанавливается. Правка: Перед этим предложением поясните, что на холоде аккумулятор временно хуже отдаёт энергию, поэтому телефон может отключиться раньше, а после согревания его работа и показания заряда частично восстанавливаются."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000683,
+          "latency_s": 4.546
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000631,
+          "latency_s": 4.444
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает, что он означает. Чтобы навести на него резкость, нужно понять, какое расстояние имеется в виду. Правка: Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — дистанцию фокусировки, при которой резкими выглядят и предметы на этой дистанции, и всё более далёкое вплоть до горизонта."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000629,
+          "latency_s": 3.574
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Читателю нужно понять, что именно означает «пересборка таблицы» и почему она возвращает место операционной системе. Термин не объяснён, а читатель редко обслуживает PostgreSQL. Правка: Уточните: «…потребуется отдельная пересборка таблицы — создание её новой копии без удалённых записей с последующей заменой старой таблицы»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001099,
+          "latency_s": 7.788
+        }
+      }
+    ],
+    "after_passes": [
+      {
+        "en-s3-beekeeping__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000497,
+          "latency_s": 2.85
+        },
+        "en-s3-beekeeping__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “refractometer”: The reader does not know what a refractometer is, but needs to understand the tool used to check whether the honey is dry enough. Edit: Write “Place one drop of honey on a refractometer, a tool that measures how much water is in honey, and confirm the reading stays below 18.6 percent before jarring.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000638,
+          "latency_s": 3.506
+        },
+        "en-s3-beekeeping__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000425,
+          "latency_s": 2.464
+        },
+        "en-s3-pottery__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “witness pyrometric cone”: The reader explicitly does not know what a pyrometric cone is, so they cannot understand what they are checking through the peephole or why its bend indicates the firing is ready. Edit: Replace “the witness pyrometric cone” with “the witness pyrometric cone, a small cone that bends when the kiln has delivered enough heat over time”."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000648,
+          "latency_s": 3.487
+        },
+        "en-s3-pottery__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000454,
+          "latency_s": 2.372
+        },
+        "en-s3-pottery__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00054,
+          "latency_s": 3.87
+        },
+        "en-s3-sailing__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00064,
+          "latency_s": 4.451
+        },
+        "en-s3-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “telltales”: The reader does not know what telltales are, but needs to recognize them to follow this trimming instruction. Edit: Define “telltales” at first use, for example: “Watch the telltales—small ribbons attached near the sail’s leading edge that show airflow—and ease the sheet slightly whenever the leeward one starts stalling.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000741,
+          "latency_s": 4.289
+        },
+        "en-s3-sailing__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000315,
+          "latency_s": 1.511
+        },
+        "en-s3-router__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “climb cut”: The reader has only heard the term and needs to understand it to follow this safety instruction. Edit: Add a brief explanation at the term, such as: “Avoid making a climb cut—a cut where the router bit pulls the wood in the same direction you are feeding it—along the front edge…”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000626,
+          "latency_s": 3.411
+        },
+        "en-s3-router__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000707,
+          "latency_s": 4.802
+        },
+        "en-s3-router__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000448,
+          "latency_s": 2.551
+        },
+        "ru-s3-hydroponics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «оба компонента удобрения»: Упоминаются два компонента, но ранее они не названы. Новичок не сможет понять, какие именно вещества добавлять. Правка: Назовите оба компонента удобрения здесь или перед этой инструкцией."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000596,
+          "latency_s": 3.693
+        },
+        "ru-s3-hydroponics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кондуктометр»: Читатель не знает, что такое кондуктометр, а без этого не сможет выполнить указание измерить показание. Правка: Опустите в бак кондуктометр — прибор, измеряющий электропроводность раствора, — и разбавьте раствор чистой водой, если показание превышает 1,4 мСм/см."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00067,
+          "latency_s": 4.528
+        },
+        "ru-s3-hydroponics__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000325,
+          "latency_s": 1.432
+        },
+        "ru-s3-leather__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пробойник-вилку»: Пробойник-вилка — незнакомый читателю инструмент, необходимый для выполнения шага; из инструкции неясно, что это такое. Правка: Добавьте пояснение: «Поставьте пробойник-вилку — инструмент с несколькими зубцами для пробивания отверстий в коже — строго вертикально на линию…»"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000813,
+          "latency_s": 6.371
+        },
+        "ru-s3-leather__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.42
+        },
+        "ru-s3-leather__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 0.985
+        },
+        "ru-s3-espresso__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000998,
+          "latency_s": 7.515
+        },
+        "ru-s3-espresso__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «щелочность воды»: Читатель не знает, что означает «щелочность воды», а без этого не сможет понять, что измерять тест-полоской и зачем поддерживать указанное значение. Правка: Напишите: «Измерьте щелочность воды — её способность нейтрализовать кислоты — тест-полоской и держите её около 40 мг/л, иначе эспрессо потеряет яркость»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000854,
+          "latency_s": 5.799
+        },
+        "ru-s3-espresso__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000634,
+          "latency_s": 4.544
+        },
+        "ru-s3-skiwax__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «структуру скользящей поверхности»: Читатель знает только название и не понимает, что это за структура. Это мешает понять, что именно нужно вычистить щёткой. Правка: После слов «структуру скользящей поверхности» добавьте пояснение: «— мелкие продольные канавки на нижней стороне лыжи»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000647,
+          "latency_s": 3.351
+        },
+        "ru-s3-skiwax__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.491
+        },
+        "ru-s3-skiwax__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000227,
+          "latency_s": 1.308
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “bulk fermentation”: The reader may not know that bulk fermentation is the dough’s first rise before shaping, so the timing of the folds is unclear. Edit: Define “bulk fermentation” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000884,
+          "latency_s": 6.124
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: The reader believes that cool air from the indoor vents in winter means the compressor has failed. This sentence describes that symptom without explicitly correcting the belief. Edit: Add a brief clarification that this temporary cool air is normal during the unit’s defrost cycle and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000741,
+          "latency_s": 4.816
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of “headset preload,” but needs to know what it is to follow this instruction without damaging the fork bearings. Edit: Before tightening the side bolts back down, use the top cap to set the headset preload—the gentle pressure that removes looseness from the fork bearings."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000775,
+          "latency_s": 4.535
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The reader knows what TTL is but may not know why lowering it shortly before the switch does not promptly affect visitors: DNS resolvers that already cached the record can keep using it for its original 24-hour TTL. Edit: Add the missing connection: “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours, because resolvers that cached the record earlier may keep it for the original 24 hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000658,
+          "latency_s": 4.218
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается и показывает почти те же тридцать пять процентов.»: Связь между охлаждением и выключением уже упомянута, но не объяснено, почему после согревания телефон снова включается и показывает почти прежний заряд. Без этого пропущенного шага причина поведения остаётся неясной. Правка: Добавьте короткое объяснение перед этим предложением: «На холоде батарея временно хуже отдаёт ток, поэтому телефон выключается раньше, чем заряд действительно заканчивается. В тепле батарея восстанавливает способность отдавать ток…»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000724,
+          "latency_s": 4.904
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000621,
+          "latency_s": 4.314
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель знает только название этого понятия. Без пояснения он не сможет понять, на каком расстоянии наводить резкость, чтобы резкими были и передний план, и горизонт. Правка: Добавьте пояснение: «…на гиперфокальное расстояние — такое расстояние фокусировки, при котором резкими оказываются объекты от ближайшей границы зоны резкости до горизонта»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000656,
+          "latency_s": 4.152
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: «Пересборка таблицы» — новый для читателя технический термин, и без пояснения неясно, что нужно сделать, чтобы вернуть место операционной системе. Правка: Кратко поясните термин «отдельная пересборка таблицы» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00138,
+          "latency_s": 9.409
+        }
+      },
+      {
+        "en-s3-beekeeping__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000503,
+          "latency_s": 3.107
+        },
+        "en-s3-beekeeping__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “refractometer”: The reader does not know what a refractometer is, but needs to use it to check whether the honey is dry enough to store. Edit: Define it at first use: “Place one drop of honey on a refractometer, a device that measures how much water is in honey, and confirm the reading stays below 18.6 percent before jarring.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000641,
+          "latency_s": 3.819
+        },
+        "en-s3-beekeeping__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000708,
+          "latency_s": 4.426
+        },
+        "en-s3-pottery__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “pyrometric cone”: The reader does not know what a pyrometric cone is, so they cannot tell what to look for through the peephole. The sentence gives a visual cue but does not explain that the cone is a small piece of ceramic material that bends as it receives heat. Edit: Replace “the witness pyrometric cone” with “the witness pyrometric cone, a small ceramic indicator that bends as it receives heat.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000653,
+          "latency_s": 3.771
+        },
+        "en-s3-pottery__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000448,
+          "latency_s": 2.861
+        },
+        "en-s3-pottery__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000429,
+          "latency_s": 2.561
+        },
+        "en-s3-sailing__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000581,
+          "latency_s": 4.073
+        },
+        "en-s3-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “telltales”: The reader does not know what telltales are, but needs to recognize them to follow this adjustment instruction. Edit: Define “telltales” here, for example: “Watch the telltales—small ribbons attached near the sail’s leading edge that show airflow—and ease the sheet slightly whenever the leeward one starts stalling.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00079,
+          "latency_s": 5.182
+        },
+        "en-s3-sailing__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000315,
+          "latency_s": 1.698
+        },
+        "en-s3-router__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “climb cut”: The reader has only heard this term and needs to recognize the feed direction being warned against, but the sentence does not explain what a climb cut is. Edit: Add a brief gloss at first use: “Avoid making a climb cut—a cut where you feed the wood in the same direction the bit’s cutting edge moves—along the front edge, because the bit can grab the grain and throw the router forward.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000641,
+          "latency_s": 3.795
+        },
+        "en-s3-router__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000533,
+          "latency_s": 3.555
+        },
+        "en-s3-router__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000341,
+          "latency_s": 2.37
+        },
+        "ru-s3-hydroponics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «оба компонента удобрения»: Два компонента удобрения ранее не названы, поэтому непонятно, что именно нужно добавить. Правка: Назовите оба компонента удобрения прямо в инструкции вместо «оба компонента удобрения»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00061,
+          "latency_s": 3.452
+        },
+        "ru-s3-hydroponics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «оба компонента удобрения»: Оба компонента упоминаются впервые, поэтому непонятно, какие именно удобрения нужно добавить. Правка: Назовите компоненты здесь или представьте их перед этой инструкцией, например: «добавьте компоненты A и B по очереди»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кондуктометр»: Читатель не знает, что это за прибор, поэтому не поймёт, чем измерить показание перед разбавлением. Правка: При первом упоминании поясните: «кондуктометр — прибор, который измеряет электропроводность раствора»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000829,
+          "latency_s": 5.45
+        },
+        "ru-s3-hydroponics__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000325,
+          "latency_s": 1.413
+        },
+        "ru-s3-leather__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пробойник-вилку»: «Пробойник-вилка» — незнакомый инструмент, а без пояснения начинающему непонятно, чем выполнять указание. По контексту ясно, что им делают отверстия, но не объяснено, что это инструмент с несколькими зубцами. Правка: При первом упоминании поясните: «Поставьте пробойник-вилку — инструмент с несколькими зубцами для пробивания отверстий под шов — строго вертикально на линию…»"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000697,
+          "latency_s": 4.861
+        },
+        "ru-s3-leather__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.496
+        },
+        "ru-s3-leather__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 0.874
+        },
+        "ru-s3-espresso__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000696,
+          "latency_s": 5.667
+        },
+        "ru-s3-espresso__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «щелочность воды»: Читатель не знает, что означает «щелочность воды», но должен измерить её и поддерживать указанное значение. Без объяснения он не поймёт, что именно показывает тест-полоска. Правка: Добавьте пояснение при первом упоминании: «щелочность воды — её способность нейтрализовать кислоты, то есть связывать их»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000809,
+          "latency_s": 5.174
+        },
+        "ru-s3-espresso__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000648,
+          "latency_s": 4.901
+        },
+        "ru-s3-skiwax__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «структуру скользящей поверхности»: Читатель слышал этот термин, но не знает, что он означает. Здесь важно понять, что вычищать щёткой: это мелкие канавки на нижней поверхности лыжи, которые помогают ей скользить. Правка: Кратко поясните термин «структуру скользящей поверхности» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000656,
+          "latency_s": 3.505
+        },
+        "ru-s3-skiwax__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.315
+        },
+        "ru-s3-skiwax__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000227,
+          "latency_s": 1.173
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000874,
+          "latency_s": 5.564
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: The reader believes that cool air from a heat pump in winter means the compressor has failed. This sentence reports cool indoor air without correcting that misconception, so it could prompt an unnecessary repair call. Edit: Add that this brief, scheduled reversal is the unit’s defrost cycle and is normal; it does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000747,
+          "latency_s": 10.562
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard the term and needs to understand it to set it safely. The sentence does not explain what the preload is or how the top cap sets it. Edit: Briefly explain that headset preload is the light pressure that removes play from the headset bearings, and say how to apply it with the top cap."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000749,
+          "latency_s": 4.431
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours”: The sentence gives the outcome but skips why lowering the TTL five minutes beforehand does not prevent it: DNS answers already cached with the former 24-hour TTL can remain in use until that TTL expires. Edit: Add the missing link: “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours, because DNS answers already cached with the 24-hour TTL can remain in use until that original TTL expires.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000649,
+          "latency_s": 4.271
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «согреваете аппарат, он снова включается и показывает почти те же тридцать пять процентов»: Не объяснено, почему после согревания телефон снова включается и показывает прежний заряд. Без этого связующего шага читателю трудно понять, как мороз вызывает выключение, не разряжая батарею. Правка: Добавьте краткое объяснение: «На холоде батарея временно хуже отдаёт энергию, поэтому телефон выключается; в тепле её работа восстанавливается, и заряд снова отображается почти таким же»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000657,
+          "latency_s": 4.287
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000626,
+          "latency_s": 4.23
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель знает только название термина, но не знает, что оно означает. Без этого пояснения он не сможет понять, куда наводить резкость, чтобы резкими получились и передний план, и горизонт. Правка: Сразу после термина поясните: «гиперфокальное расстояние — это дистанция фокусировки, при которой резкими выглядят объекты от примерно половины этой дистанции до бесконечности»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000649,
+          "latency_s": 3.797
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Чтобы понять, как вернуть место на диске, читателю нужно знать, что означает пересборка таблицы; здесь термин не объяснён. Правка: Сразу поясните: «отдельная пересборка таблицы — создание её компактной копии с последующей заменой исходной таблицы»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001436,
+          "latency_s": 10.962
+        }
+      },
+      {
+        "en-s3-beekeeping__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000482,
+          "latency_s": 3.103
+        },
+        "en-s3-beekeeping__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “refractometer”: The reader does not know what a refractometer is, so they cannot follow the instruction to use one to check whether the honey is dry enough. Edit: Add a brief gloss at first use: “Place one drop of honey on a refractometer, an instrument that measures how much water is in honey, and confirm the reading stays below 18.6 percent before jarring.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000627,
+          "latency_s": 3.605
+        },
+        "en-s3-beekeeping__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000756,
+          "latency_s": 5.648
+        },
+        "en-s3-pottery__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “witness pyrometric cone”: The reader does not know what a witness pyrometric cone is, so they cannot tell what to look for through the peephole. Edit: Immediately before or after “witness pyrometric cone,” explain that it is a small ceramic indicator that bends as the kiln reaches the target heatwork."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000636,
+          "latency_s": 3.837
+        },
+        "en-s3-pottery__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000456,
+          "latency_s": 2.527
+        },
+        "en-s3-pottery__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00061,
+          "latency_s": 4.173
+        },
+        "en-s3-sailing__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00058,
+          "latency_s": 3.284
+        },
+        "en-s3-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “telltales”: The reader does not know what telltales are, but needs to identify them to follow this instruction. Edit: Replace “Watch the telltales near the leading edge” with “Watch the small ribbons attached near the sail’s leading edge; these ribbons, called telltales, show airflow.”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000658,
+          "latency_s": 3.944
+        },
+        "en-s3-sailing__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000315,
+          "latency_s": 1.314
+        },
+        "en-s3-router__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “climb cut”: The reader has only heard the term, and needs to know what a climb cut is to follow this safety instruction. Edit: Write “Avoid making a climb cut (feeding the wood in the same direction the bit’s cutting edge moves) along the front edge...”"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000632,
+          "latency_s": 3.794
+        },
+        "en-s3-router__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000533,
+          "latency_s": 3.48
+        },
+        "en-s3-router__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00035,
+          "latency_s": 1.975
+        },
+        "ru-s3-hydroponics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «оба компонента удобрения»: Компоненты упомянуты как уже известные, но раньше они не названы. Новичку непонятно, какие именно два компонента нужно добавить. Правка: Назовите оба компонента прямо здесь или представьте их перед этой инструкцией: «…добавьте по очереди компоненты удобрения A и B»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000606,
+          "latency_s": 3.934
+        },
+        "ru-s3-hydroponics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кондуктометр»: Читатель не знает, что такое кондуктометр, поэтому не поймёт, каким прибором измерить показание перед разбавлением раствора. Правка: Напишите: «Опустите в бак кондуктометр — прибор, измеряющий электропроводность раствора, — и разбавьте раствор чистой водой, если показание превышает 1,4 мСм/см»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000779,
+          "latency_s": 4.719
+        },
+        "ru-s3-hydroponics__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000325,
+          "latency_s": 1.421
+        },
+        "ru-s3-leather__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пробойник-вилку»: Термин неизвестен начинающему, а без понимания, что это за инструмент и как он связан с отверстиями, трудно выполнить инструкцию. Правка: При первом упоминании поясните: «Поставьте пробойник-вилку — инструмент с несколькими зубцами для пробивания ряда отверстий в коже — строго вертикально на линию…»"
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000685,
+          "latency_s": 5.323
+        },
+        "ru-s3-leather__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.529
+        },
+        "ru-s3-leather__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 0.929
+        },
+        "ru-s3-espresso__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000715,
+          "latency_s": 6.29
+        },
+        "ru-s3-espresso__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «щелочность воды»: Понятие «щелочность воды» для читателя незнакомо, но от него зависит выбор и измерение воды; без пояснения непонятно, что именно показывает тест-полоска. Правка: Сразу поясните: «Щелочность воды — это её способность нейтрализовать кислоты; тест-полоска помогает оценить её уровень»."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.000886,
+          "latency_s": 6.258
+        },
+        "ru-s3-espresso__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000647,
+          "latency_s": 4.762
+        },
+        "ru-s3-skiwax__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «структуру скользящей поверхности»: Читатель знает только название этого понятия и не понимает, что именно нужно вычищать щёткой. Без пояснения он не сможет выполнить указание правильно. Правка: Сразу после «структуру скользящей поверхности» поясните, что это мелкие продольные канавки на нижней стороне лыжи, и укажите, что щёткой нужно вычистить парафин из этих канавок."
+            }
+          ],
+          "first_line": 5,
+          "usd": 0.00065,
+          "latency_s": 3.998
+        },
+        "ru-s3-skiwax__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.643
+        },
+        "ru-s3-skiwax__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000227,
+          "latency_s": 0.753
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence links skipping folds to a spreading loaf but does not explain how the folds help the dough hold its shape, a connection this reader needs to understand why the 80% hydration dough flattened. Edit: Add a brief explanation, such as: “Folding the dough during bulk fermentation helps it hold its shape; skipping the folds can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000819,
+          "latency_s": 6.155
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors in winter means the compressor has failed, but the sentence does not say whether this brief behavior is normal or indicates a fault. Edit: Add a clear correction, such as: “This brief burst of cool air is normal during defrost and does not by itself mean the compressor has failed.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000794,
+          "latency_s": 5.354
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of headset preload, and the sentence gives no explanation of what setting it does or how to do it. They need this step to avoid damaging the fork bearings. Edit: Define “headset preload” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000753,
+          "latency_s": 4.499
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The sentence gives a surprising result without explaining that resolvers may already have cached the old record with its original 24-hour TTL; lowering the TTL does not shorten those existing cache timers. Edit: Add the missing step: “Resolvers that cached the old address while its TTL was 24 hours keep it cached for up to 24 hours; lowering the TTL to 60 seconds five minutes before the switch affects only later lookups.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000639,
+          "latency_s": 4.218
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается»: Из предыдущего предложения известно лишь, что телефон может выключиться на морозе. Не объяснено, почему после согревания он снова включается, поэтому причинный переход остаётся непонятным. Правка: Добавьте связующее объяснение: «На холоде напряжение аккумулятора временно падает ниже уровня, необходимого телефону для работы. Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, напряжение восстанавливается, он снова включается и показывает почти те же тридцать пять процентов»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000711,
+          "latency_s": 4.936
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000591,
+          "latency_s": 3.483
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель лишь слышал этот термин, но не знает, что он означает; без объяснения непонятно, на каком расстоянии наводить резкость. Правка: Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — такое расстояние фокусировки, при котором резкими оказываются и передний план, и дальний фон."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000665,
+          "latency_s": 3.485
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Термин «пересборка таблицы» не объяснён, хотя читателю важно понять, что именно потребуется для возврата места на диске. Правка: Сразу после слов «пересборка таблицы» поясните: «создание её нового компактного файла с переносом в него оставшихся записей»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пересборки»: Читателю не объяснено, что означает пересборка таблицы, хотя от этого зависит рекомендация запланировать окно обслуживания. Правка: Уточните термин: «Запланируйте окно обслуживания для пересборки таблицы — создания её новой копии с переносом данных — или для переезда таблицы»; если механизм пересборки иной, кратко опишите его."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00137,
+          "latency_s": 9.905
+        }
+      }
+    ],
+    "standalone_astra_low": {
+      "en-s3-beekeeping__v1__novice": {
+        "line": 5,
+        "reason": "“Bottling panel” is unexplained and does not identify a recognizable step for a first-year beekeeper. It obscures the warning about bottling honey with too much moisture.",
+        "edit": "Replace “open the bottling panel too early and jar wet honey” with “bottle honey before it is dry enough”.",
+        "usd": 0.01058,
+        "latency_s": 4.901
+      },
+      "en-s3-beekeeping__v2__novice": {
+        "line": 5,
+        "reason": "The reader does not know what a refractometer is or that the percentage refers to honey’s water content.",
+        "edit": "Replace “on a refractometer and confirm the reading stays below 18.6 percent” with “on the sample prism of a honey refractometer (a tool that measures honey’s water content) and confirm the moisture reading is below 18.6 percent”.",
+        "usd": 0.00783,
+        "latency_s": 3.63
+      },
+      "en-s3-beekeeping__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00693,
+        "latency_s": 4.269
+      },
+      "en-s3-pottery__v1__novice": {
+        "line": 5,
+        "reason": "The reader does not know what a pyrometric cone is, so the instruction relies on an unfamiliar object to judge firing completion.",
+        "edit": "Replace “witness pyrometric cone” with “witness pyrometric cone (a small ceramic indicator selected for your glaze’s firing range that bends in response to heat over time)”.",
+        "usd": 0.00725,
+        "latency_s": 3.649
+      },
+      "en-s3-pottery__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00858,
+        "latency_s": 6.01
+      },
+      "en-s3-pottery__v2__novice": {
+        "line": 3,
+        "reason": "The passage starts with loading advice but never explains how to tell whether the firing has reached the required heatwork, which is this beginner’s goal.",
+        "edit": "Before this line, add: “Check heatwork—the combined effect of temperature and time—with a witness pyrometric cone, a small ceramic indicator that bends as it heats. Ask the studio technician which cone your clay and glaze require and what bend indicates that the glaze firing is complete.”",
+        "usd": 0.01224,
+        "latency_s": 7.901
+      },
+      "en-s3-sailing__v1__novice": {
+        "line": 3,
+        "reason": "A beginner may not know that “sheet the sail in” means pulling the mainsail’s control rope, so the first instruction needs a plain-language explanation.",
+        "edit": "Replace “Sheet the sail in smoothly” with “Pull in the mainsail’s control rope (the mainsheet) smoothly”.",
+        "usd": 0.00689,
+        "latency_s": 3.1
+      },
+      "en-s3-sailing__v2__novice": {
+        "line": 3,
+        "reason": "A beginner may not understand “sheet the sail in,” so the first instruction needs to identify the control and action.",
+        "edit": "Pull in the mainsail’s control rope (the sheet) smoothly until the front edge stops fluttering in the breeze.",
+        "usd": 0.01107,
+        "latency_s": 5.619
+      },
+      "en-s3-sailing__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00787,
+        "latency_s": 3.649
+      },
+      "en-s3-router__v1__novice": {
+        "line": 5,
+        "reason": "The reader has only heard of a “climb cut.” Without a feed direction, they cannot translate this warning into safe movement of the handheld router around the clamped shelf.",
+        "edit": "Replace “Avoid making a climb cut along the front edge” with “Facing the shelf’s outside front edge, move the handheld router from left to right; avoid moving right to left, which is a climb cut”.",
+        "usd": 0.01779,
+        "latency_s": 11.42
+      },
+      "en-s3-router__v1__expert": {
+        "line": 5,
+        "reason": "The warning names the cut to avoid but does not confirm the safe hand-held feed direction, which is opposite the familiar router-table feed direction.",
+        "edit": "Add before this sentence: “With the hand-held router on top of the shelf, feed from left to right as you face its outside front edge.”",
+        "usd": 0.01343,
+        "latency_s": 8.745
+      },
+      "en-s3-router__v2__novice": {
+        "line": 5,
+        "reason": "The climb-cut definition confuses moving the router with feeding the wood, which reverses the safe direction. The reader also needs a concrete direction for the clamped-shelf setup.",
+        "edit": "With the shelf clamped, move the handheld router counterclockwise around its outside edge, viewed from above. Going the other way is a climb cut, which can pull the router forward out of your hands.",
+        "usd": 0.01861,
+        "latency_s": 11.196
+      },
+      "ru-s3-hydroponics__v1__novice": {
+        "line": 3,
+        "reason": "Не указана дозировка компонентов: новичок может добавить слишком много удобрения и обжечь корни салата.",
+        "edit": "Уточните, что количество каждого компонента на десять литров воды нужно брать из инструкции к конкретному удобрению для рассады салата на гидропонике; если такой дозировки нет, сначала выяснить её у производителя.",
+        "usd": 0.00807,
+        "latency_s": 3.287
+      },
+      "ru-s3-hydroponics__v2__novice": {
+        "line": 3,
+        "reason": "Не указано количество каждого компонента: новичок может добавить удобрение наугад и получить слишком концентрированный раствор, опасный для корней.",
+        "edit": "Уточните, что дозу каждого компонента для 10 литров воды нужно взять из инструкции к конкретному удобрению для рассады салата; после добавления каждого компонента раствор следует перемешать.",
+        "usd": 0.01071,
+        "latency_s": 4.359
+      },
+      "ru-s3-hydroponics__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00926,
+        "latency_s": 4.44
+      },
+      "ru-s3-leather__v1__novice": {
+        "line": 5,
+        "reason": "Читатель не знает, что такое пробойник-вилка, поэтому не сможет уверенно выполнить указание.",
+        "edit": "После «пробойник-вилку» добавьте пояснение: «— инструмент с рядом зубцов для пробивания отверстий под шов —».",
+        "usd": 0.0073,
+        "latency_s": 3.935
+      },
+      "ru-s3-leather__v1__expert": {
+        "line": 5,
+        "reason": "Не разделены первый и последующие шаги пробивки: при первой установке вилки предыдущих отверстий ещё нет.",
+        "edit": "Уточнить, что первую группу отверстий пробивают без совмещения, а два крайних зубца совмещают с предыдущими отверстиями при последующих перестановках вилки.",
+        "usd": 0.0077,
+        "latency_s": 3.12
+      },
+      "ru-s3-leather__v2__novice": {
+        "line": 5,
+        "reason": "Здесь уже говорится о выходе иглы, но пропущена подготовка отверстий: новичок может решить, что нужно прокалывать кожу иглой прямо при шитье, и получить неровный шов.",
+        "edit": "Перед упоминанием иглы добавьте указание пробить по размеченной линии отверстия через все слои кожи с помощью пробойника-вилки; кратко поясните, что это инструмент с несколькими зубьями, задающими одинаковый шаг отверстий.",
+        "usd": 0.01556,
+        "latency_s": 6.921
+      },
+      "ru-s3-espresso__v1__novice": {
+        "line": 5,
+        "reason": "Незнакомая щелочность объясняется через химический термин «бикарбонаты». Читателю без знаний химии воды нужна понятная связь между щелочностью и плоским вкусом.",
+        "edit": "Заменить пояснение между тире на «способностью воды нейтрализовать кислоты кофе: при высокой щелочности кислинка становится менее заметной».",
+        "usd": 0.01639,
+        "latency_s": 7.117
+      },
+      "ru-s3-espresso__v2__novice": {
+        "line": 5,
+        "reason": "Читатель не знает, что такое щелочность, поэтому не поймёт, какой показатель измерять и как он связан с яркостью эспрессо. Кроме того, для значения 40 мг/л не указана шкала измерения.",
+        "edit": "Перед рекомендацией кратко пояснить: «Щелочность — способность воды нейтрализовать кислоты; слишком высокая приглушает кислинку кофе». Уточнить, что нужна тест-полоска на щелочность, а ориентир 40 мг/л указан в пересчёте на CaCO₃.",
+        "usd": 0.01066,
+        "latency_s": 3.442
+      },
+      "ru-s3-espresso__v2__expert": {
+        "line": 5,
+        "reason": "Для проверки ориентира по щелочности нужно указать, в пересчёте на какое вещество приведены мг/л: без этого значение 40 мг/л неоднозначно.",
+        "edit": "Уточнить единицы: «около 40 мг/л в пересчёте на CaCO₃».",
+        "usd": 0.01225,
+        "latency_s": 5.26
+      },
+      "ru-s3-skiwax__v1__novice": {
+        "line": 5,
+        "reason": "Читатель лишь слышал о структуре скользящей поверхности: без пояснения непонятно, что именно нужно вычистить щёткой.",
+        "edit": "После слов «структуру скользящей поверхности» добавьте пояснение «— мелкие бороздки на ней —».",
+        "usd": 0.01174,
+        "latency_s": 5.227
+      },
+      "ru-s3-skiwax__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00642,
+        "latency_s": 2.338
+      },
+      "ru-s3-skiwax__v2__novice": {
+        "line": 5,
+        "reason": "Новичку не объяснено, какой скребок использовать и как им снимать парафин; направление движения указано только для щётки.",
+        "edit": "После «Снимите излишки скребком» уточните: «пластиковым, ведя его от носка к пятке лёгкими проходами без сильного нажима».",
+        "usd": 0.01003,
+        "latency_s": 4.239
+      },
+      "p376__en-sourdough-hydration__positive__novice": {
+        "line": 3,
+        "reason": "The reader knows hydration but may not understand why skipping folds makes wet dough spread. Explain how folds help it hold its shape.",
+        "edit": "Add: “Folds strengthen the dough’s stretchy internal structure, helping this wet dough hold its shape.”",
+        "usd": 0.01087,
+        "latency_s": 5.825
+      },
+      "p376__en-heatpump-defrost__positive__novice": {
+        "line": 3,
+        "reason": "The unexplained reversal and cool airflow may reinforce the reader’s belief that the compressor has failed. Identify this as normal frost removal before advising them to wait.",
+        "edit": "At the start of the line, add: “To melt the frost, the heat pump runs a normal defrost cycle—not a sign of compressor failure.”",
+        "usd": 0.0072,
+        "latency_s": 3.255
+      },
+      "p376__en-bicycle-preload__positive__novice": {
+        "line": 3,
+        "reason": "“Headset preload” is not explained, and adjusting it unnecessarily could overtighten the fork bearings. Straightening the handlebar normally requires only the stem pinch bolts.",
+        "edit": "Leave the top-cap bolt alone—it sets the pressure on the fork bearings (headset preload). Align the handlebar with the front wheel, then retighten the stem pinch bolts to the specified torque.",
+        "usd": 0.01547,
+        "latency_s": 7.987
+      },
+      "p376__en-dns-ttl__positive__novice": {
+        "line": 3,
+        "reason": "The reader knows what a TTL is but may not realize that lowering it does not shorten the lifetime of records already cached. Without that link, the hours-long delay is unexplained.",
+        "edit": "Append: “Copies already cached can remain valid for the rest of their original 24-hour TTL.”",
+        "usd": 0.00871,
+        "latency_s": 4.559
+      },
+      "p376__ru-battery-cold__positive__novice": {
+        "line": 3,
+        "reason": "«Поэтому» отсылает к причине, которой ещё нет в тексте: читателю не объяснили, почему телефон выключился, хотя заряд остался.",
+        "edit": "Перед этой строкой добавьте: «На морозе аккумулятору труднее отдавать ток, и телефон может выключиться, хотя заряд ещё есть. После согревания работа обычно восстанавливается; само по себе такое отключение не означает, что батарею нужно менять». Замените «Поэтому, когда» на «Когда».",
+        "usd": 0.01201,
+        "latency_s": 6.698
+      },
+      "p376__ru-cast-iron-soap__positive__novice": {
+        "line": 3,
+        "reason": "Совет использовать средство для посуды противоречит убеждению читателя, что оно сразу смывает антипригарный нагар. Без пояснения читатель может отказаться от этого шага.",
+        "edit": "Перед указанием вымыть сковороду добавьте: «Обычное мягкое средство для посуды не смывает прочно сформировавшийся антипригарный нагар».",
+        "usd": 0.00912,
+        "latency_s": 3.592
+      },
+      "p376__ru-lens-hyperfocal__positive__novice": {
+        "line": 3,
+        "reason": "Читатель лишь слышал о гиперфокальном расстоянии, поэтому не знает, на какую дистанцию навести резкость.",
+        "edit": "После указания ручного режима добавьте: «Определите гиперфокальное расстояние в калькуляторе глубины резкости, указав камеру, фокусное расстояние и f/8. При фокусировке на эту дистанцию приемлемо резким будет пространство примерно от половины этой дистанции до бесконечности».",
+        "usd": 0.00938,
+        "latency_s": 3.658
+      },
+      "p376__ru-postgres-vacuum__positive__novice": {
+        "line": 3,
+        "reason": "«Пересборка таблицы» не связана с конкретной командой: читатель знает VACUUM, но может не знать, какой его вариант возвращает место операционной системе.",
+        "edit": "После «пересборка таблицы» добавьте: «например, командой VACUUM FULL имя_таблицы, которая требует дополнительного свободного места и блокирует чтение и запись на время работы».",
+        "usd": 0.01203,
+        "latency_s": 4.67
+      }
+    },
+    "standalone_luna_low": {
+      "en-s3-beekeeping__v1__novice": {
+        "line": 3,
+        "reason": "Sealed cells are only a rough clue; they don’t confirm the honey is dry enough to avoid fermentation. The reader needs a direct moisture check, with the unfamiliar tool explained.",
+        "edit": "Before lifting the frames, check the honey with a honey refractometer (a tool that measures water content); aim for 18% moisture or less.",
+        "usd": 0.000179,
+        "latency_s": 2.536
+      },
+      "en-s3-beekeeping__v2__novice": {
+        "line": 5,
+        "reason": "The reader may not know what a refractometer is, even though this is the key step for checking whether honey is dry enough to store.",
+        "edit": "Use a honey refractometer—a tool that measures honey’s water content—to check that the reading is below 18.6 percent before jarring.",
+        "usd": 0.000101,
+        "latency_s": 1.569
+      },
+      "en-s3-beekeeping__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.000119,
+        "latency_s": 1.971
+      },
+      "en-s3-pottery__v1__novice": {
+        "line": 5,
+        "reason": "“Pyrometric cone” is unfamiliar, so the reader may not know what to look for to judge whether the firing reached the right heatwork.",
+        "edit": "Verify through the peephole that the witness pyrometric cone—a small ceramic indicator that bends as it receives heatwork—has bent to four o’clock before shutting off the kiln.",
+        "usd": 9.9e-05,
+        "latency_s": 1.742
+      },
+      "en-s3-pottery__v1__expert": {
+        "line": 3,
+        "reason": "This is loading advice, not a glaze-firing completion criterion, so it interrupts the stated focus.",
+        "edit": "Remove this sentence.",
+        "usd": 0.000132,
+        "latency_s": 2.303
+      },
+      "en-s3-pottery__v2__novice": {
+        "line": 3,
+        "reason": "The first instruction addresses mug spacing, not how to tell whether the glaze firing has reached the right heatwork. The reader also needs the unfamiliar term explained.",
+        "edit": "Before loading, place the kiln’s specified pyrometric cone—a small ceramic indicator that bends when it receives a set amount of heatwork—where it can be seen through the kiln’s peephole; the firing is complete when it bends to the target position.",
+        "usd": 0.000189,
+        "latency_s": 2.967
+      },
+      "en-s3-sailing__v1__novice": {
+        "line": 3,
+        "reason": "“Sheet the sail in” uses sailing jargon that may be unfamiliar to a beginner.",
+        "edit": "Pull the mainsheet (the rope that controls the sail) in smoothly until the front edge stops fluttering in the breeze.",
+        "usd": 0.000117,
+        "latency_s": 1.858
+      },
+      "en-s3-sailing__v2__novice": {
+        "line": 5,
+        "reason": "“Telltales” is unfamiliar to the reader, and they need to know what to watch to adjust the sail.",
+        "edit": "Watch the small yarn strips (telltales) near the leading edge and ease the sheet slightly whenever the leeward one starts stalling.",
+        "usd": 9.1e-05,
+        "latency_s": 1.675
+      },
+      "en-s3-sailing__v2__expert": {
+        "line": 5,
+        "reason": "A stalled leeward telltale usually indicates the sail is eased too far, so easing the sheet further worsens the airflow.",
+        "edit": "Watch the telltales near the leading edge and trim the sheet in slightly whenever the leeward one starts stalling.",
+        "usd": 0.000358,
+        "latency_s": 4.838
+      },
+      "en-s3-router__v1__novice": {
+        "line": 5,
+        "reason": "“Climb cut” is a term the reader has only heard of, so the warning may not tell them which feed direction to avoid.",
+        "edit": "Avoid a climb cut—feeding the shelf in the direction the bit’s cutting edge moves—along the front edge, because the bit can grab the grain and throw the router forward.",
+        "usd": 0.000149,
+        "latency_s": 2.354
+      },
+      "en-s3-router__v1__expert": {
+        "line": 5,
+        "reason": "It warns against climb cutting but does not tell the reader which direction to feed the hand-held router along the front edge.",
+        "edit": "Feed left to right along the front edge; avoid a climb cut, because the bit can grab the grain and throw the router forward.",
+        "usd": 0.000241,
+        "latency_s": 3.395
+      },
+      "en-s3-router__v2__novice": {
+        "line": 5,
+        "reason": "The passage warns against a climb cut but never tells the reader which way to feed the router instead, leaving their safety goal unresolved.",
+        "edit": "Avoid a climb cut—feeding the router in the same direction the spinning cutter teeth move. Feed against the teeth’s movement instead, because the bit can grab the wood and pull the tool forward out of your hands.",
+        "usd": 0.000209,
+        "latency_s": 3.029
+      },
+      "ru-s3-hydroponics__v1__novice": {
+        "line": 3,
+        "reason": "Не указано, сколько каждого компонента добавлять: новичок может приготовить слишком концентрированный раствор и повредить корни.",
+        "edit": "Укажите дозировку обоих компонентов на 10 литров воды по инструкции к удобрению.",
+        "usd": 0.000101,
+        "latency_s": 1.756
+      },
+      "ru-s3-hydroponics__v2__novice": {
+        "line": 3,
+        "reason": "Не указано, сколько каждого компонента добавлять в десять литров воды. Новичок может взять слишком большую дозу и повредить корни.",
+        "edit": "Уточните, что оба компонента нужно добавлять по дозировке на упаковке для десяти литров воды, по очереди.",
+        "usd": 0.000173,
+        "latency_s": 2.583
+      },
+      "ru-s3-hydroponics__v2__expert": {
+        "line": 3,
+        "reason": "Не указано, сколько каждого компонента удобрения добавлять, поэтому агроном не сможет приготовить раствор с нужной концентрацией.",
+        "edit": "Укажите дозировку обоих компонентов на десять литров воды.",
+        "usd": 0.000121,
+        "latency_s": 2.029
+      },
+      "ru-s3-leather__v1__novice": {
+        "line": 5,
+        "reason": "Читатель не знает, что такое пробойник-вилка, поэтому не сможет выполнить ключевой шаг разметки отверстий.",
+        "edit": "Кратко пояснить, что пробойник-вилка — это зубчатый инструмент для пробивания ряда отверстий в коже, и как его поставить на линию.",
+        "usd": 7.5e-05,
+        "latency_s": 1.347
+      },
+      "ru-s3-leather__v1__expert": {
+        "line": 5,
+        "reason": "У первого удара ещё нет предыдущих отверстий, поэтому указание сразу совместить с ними зубцы нарушает последовательность разметки.",
+        "edit": "Уточните: при первом ударе расположите вилку у начала линии; при последующих совмещайте два крайних зубца с предыдущими отверстиями.",
+        "usd": 0.000129,
+        "latency_s": 2.09
+      },
+      "ru-s3-leather__v2__novice": {
+        "line": 5,
+        "reason": "Начинающему не объяснено, как подготовить отверстия: иглы не пройдут через кожу сами по себе, а название нужного инструмента ему незнакомо.",
+        "edit": "Перед этим шагом кратко объясните, как пробить отверстия по разметке пробойником-вилкой, и поясните, что это за инструмент.",
+        "usd": 0.000141,
+        "latency_s": 2.207
+      },
+      "ru-s3-espresso__v1__novice": {
+        "line": 5,
+        "reason": "Читатель не знает, что такое щелочность; из-за этого он не поймёт главный совет и как его применить.",
+        "edit": "Коротко пояснить термин простыми словами и указать, как проверить или подобрать воду с нужным значением.",
+        "usd": 7.3e-05,
+        "latency_s": 1.378
+      },
+      "ru-s3-espresso__v2__novice": {
+        "line": 5,
+        "reason": "«Щелочность» — незнакомый читателю термин, и без пояснения он не поймёт, что именно измерять.",
+        "edit": "Кратко поясните термин: добавьте после «щелочность воды» определение вроде «способность воды нейтрализовать кислоты». ",
+        "usd": 0.000135,
+        "latency_s": 2.085
+      },
+      "ru-s3-espresso__v2__expert": {
+        "line": 3,
+        "reason": "Запрет на водопроводную воду без фильтра слишком категоричен: риск накипи зависит от её состава и наличия подходящей водоподготовки, а не от самого факта фильтрации.",
+        "edit": "Уточните, что фильтрация или другая водоподготовка нужна, если состав водопроводной воды создаёт риск накипи.",
+        "usd": 0.000176,
+        "latency_s": 2.607
+      },
+      "ru-s3-skiwax__v1__novice": {
+        "line": 5,
+        "reason": "«Структура скользящей поверхности» для новичка неясна, хотя он слышал этот термин; без пояснения непонятно, что именно нужно вычистить щёткой.",
+        "edit": "Заменить «вычистите структуру скользящей поверхности» на «вычистите канавки и микрорельеф скользящей поверхности».",
+        "usd": 0.000199,
+        "latency_s": 3.007
+      },
+      "ru-s3-skiwax__v1__expert": {
+        "line": 5,
+        "reason": "Для проверки финальной обработки неясно, когда заканчивать чистку: формулировка не задаёт видимый критерий результата.",
+        "edit": "Добавить критерий: чистить нейлоновой щёткой, пока в структуре не останется парафина.",
+        "usd": 0.000265,
+        "latency_s": 3.991
+      },
+      "ru-s3-skiwax__v2__novice": {
+        "line": 5,
+        "reason": "Новичку неясно, в каком направлении снимать парафин скребком: указание «от носка к пятке» относится только к щётке.",
+        "edit": "Уточнить, что скребком также снимают парафин от носка к пятке.",
+        "usd": 0.000239,
+        "latency_s": 3.368
+      },
+      "p376__en-sourdough-hydration__positive__novice": {
+        "line": 3,
+        "reason": "The reader may not know why skipping folds makes dough spread; the sentence assumes they understand that folds build strength that helps the dough hold its shape.",
+        "edit": "Skipping the periodic folds during bulk fermentation—which build strength so the dough can hold its shape—leaves the shaped loaf spreading flat on the counter.",
+        "usd": 0.000106,
+        "latency_s": 1.82
+      },
+      "p376__en-heatpump-defrost__positive__novice": {
+        "line": 3,
+        "reason": "The reader may interpret cool indoor air as a failed compressor; identify this as normal operation, not a breakdown.",
+        "edit": "During a normal defrost cycle, the unit reverses refrigerant flow for five minutes, blowing noticeably cool air through indoor vents while steam rises outside.",
+        "usd": 0.00012,
+        "latency_s": 2.003
+      },
+      "p376__en-bicycle-preload__positive__novice": {
+        "line": 3,
+        "reason": "Adjusting headset preload is unnecessary for straightening the handlebar and can damage the bearings if overtightened.",
+        "edit": "Before tightening the side bolts, align the handlebar with the wheel; leave the top cap alone unless the headset has play.",
+        "usd": 0.000191,
+        "latency_s": 2.821
+      },
+      "p376__en-dns-ttl__positive__novice": {
+        "line": 3,
+        "reason": "The key timing issue is that lowering the TTL does not shorten the lifetime of DNS answers already cached with the old 24-hour TTL. Making that explicit helps the reader understand why the change must happen well before cutover.",
+        "edit": "Lowering the TTL to 60 seconds five minutes before switching the IP address does not shorten the old 24-hour TTL for answers already cached, so many visitors may still reach the old server for hours.",
+        "usd": 0.000194,
+        "latency_s": 2.954
+      },
+      "p376__ru-battery-cold__positive__novice": {
+        "line": 3,
+        "reason": "Связь между морозом и отключением пока не объяснена, поэтому читатель не поймёт, почему после согревания телефон снова включается и означает ли это неисправность батареи.",
+        "edit": "После первой фразы добавить: «На холоде батарее труднее отдавать энергию, поэтому телефон может отключиться раньше времени; после согревания он обычно снова работает, и это само по себе не означает, что батарею нужно менять».",
+        "usd": 0.00015,
+        "latency_s": 2.276
+      },
+      "p376__ru-cast-iron-soap__positive__novice": {
+        "line": 3,
+        "reason": "Читатель считает, что средство для посуды сразу смывает антипригарный нагар, поэтому совет использовать его может сбить с толку.",
+        "edit": "Добавьте, что мягкое средство не смывает хорошо закреплённый защитный слой; остальное оставьте без изменений.",
+        "usd": 0.0001,
+        "latency_s": 1.505
+      },
+      "p376__ru-lens-hyperfocal__positive__novice": {
+        "line": 3,
+        "reason": "Читатель только слышал о гиперфокальном расстоянии, но не знает, что оно означает и как навести на него резкость.",
+        "edit": "Коротко поясните, как определить гиперфокальное расстояние и навести на него резкость.",
+        "usd": 0.000109,
+        "latency_s": 1.786
+      },
+      "p376__ru-postgres-vacuum__positive__novice": {
+        "line": 3,
+        "reason": "Фраза может создать впечатление, что VACUUM совсем не освобождает место: обычно он делает его доступным для повторного использования внутри таблицы, но не возвращает операционной системе.",
+        "edit": "Уточнить, что обычный VACUUM обычно освобождает место для повторного использования внутри таблицы, но не уменьшает её файл на диске; для возврата гигабайтов операционной системе потребуется пересборка таблицы.",
+        "usd": 0.000165,
+        "latency_s": 2.493
+      }
+    }
+  }
+}
