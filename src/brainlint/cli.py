@@ -122,12 +122,7 @@ def run_check(args: argparse.Namespace) -> int:
                 raise ConfigError("--profile-priors requires --backend replay")
             profile_priors = ProfileCache.load(args.profile_priors)
         need_extraction = bool(
-            args.explain
-            or args.reader_summary
-            or args.passage_review
-            or args.record
-            or config.decider != "luna"
-            or config.backend != "openai"
+            args.passage_review or config.decider != "luna" or config.backend != "openai"
         )
         build_backends(
             config, need_extraction=need_extraction
