@@ -1,0 +1,316 @@
+{
+  "format": "brainlint-replay/2",
+  "source": "en_obs_closed.md",
+  "recorded_with": {
+    "backend": "openai",
+    "decider": "luna",
+    "lang": "en",
+    "date": "2026-12-06",
+    "model": "gpt-6-luna",
+    "prompt_version": "extract-v5",
+    "reasoning_effort": "none"
+  },
+  "extractions": [
+    {
+      "text": "How can I tell the filter is blocked?",
+      "extraction": {
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "The unit sits behind the intake grill.",
+      "extraction": {
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Its status panel faces the operator.",
+      "extraction": {
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "Each cycle lasts forty seconds.",
+      "extraction": {
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    },
+    {
+      "text": "A red indicator means the filter is blocked.",
+      "extraction": {
+        "introduced": [],
+        "used": [],
+        "prerequisites": [],
+        "questions_opened": [],
+        "questions_closed": [],
+        "misconceptions": [],
+        "claims": []
+      }
+    }
+  ],
+  "goal_responses": {
+    "23e3572556a7d51b0db74d25dd1b985dfd6742ccc3cf53fe65cbfa2e545357b0": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.31
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.45
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.01
+        }
+      ],
+      "usage": {
+        "input_tokens": 976,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 976
+      }
+    },
+    "a9886de59416706a0a2b97d970d50b583d3390ed257595f191840c86e617252a": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.54
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.28
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.02
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 988,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 988
+      }
+    },
+    "133724bd2694dbdc84dc294b7a6ebb0e14635829a26f72ca1a21022ee9e8b54d": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.03
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.05
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.13
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 999,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 999
+      }
+    },
+    "7e8be3b6203ce6ac441c6e8f4894d62e009dcf535518d4c40a69cf13c297a9b4": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.39
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.06
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.47
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 1009,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1009
+      }
+    },
+    "6614b268ead853a85f3a8f97782bd6f0403eec442152037663ff99c5f17387ab": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "REF001",
+          "probability": 0.12
+        },
+        {
+          "type": "predicate",
+          "name": "LOD003",
+          "probability": 0.6
+        },
+        {
+          "type": "predicate",
+          "name": "LOD002",
+          "probability": 0.08
+        },
+        {
+          "type": "predicate",
+          "name": "RED001",
+          "probability": 0.0
+        },
+        {
+          "type": "predicate",
+          "name": "stumble",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 1022,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1022
+      }
+    },
+    "0bf1971c4bfe0d399e7b39f05983602fac8e08fc3bee711e881013323e54e83b": {
+      "model": "gpt-6-luna",
+      "answers": [
+        {
+          "type": "predicate",
+          "name": "question_needs_answer",
+          "probability": 0.92
+        },
+        {
+          "type": "predicate",
+          "name": "unanswered_in_section",
+          "probability": 0.0
+        }
+      ],
+      "usage": {
+        "input_tokens": 501,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 501
+      }
+    }
+  },
+  "reader_decisions": {},
+  "signals": []
+}

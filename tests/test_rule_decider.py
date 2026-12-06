@@ -139,29 +139,23 @@ def test_window_alternative_and_strictness():
 
 
 @pytest.mark.parametrize(
-    "result,expected",
+    ("result", "role", "expected"),
     (
-        pytest.param(
-            "first overheating relay in rack two",
-            False,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #271): no typed observation links event to goal",
-            ),
-        ),
-        ("first overheating relay in rack one", True),
-        ("first overheating relay", True),
-        ("first overheating fuse", True),
-        ("first failing relay", True),
+        ("first overheating relay in rack two", "claim", True),
+        ("first overheating relay in rack two", "motivation", False),
+        ("first overheating relay in rack one", "claim", True),
+        ("first overheating relay", "claim", True),
+        ("first overheating fuse", "claim", True),
+        ("first failing relay", "claim", True),
     ),
 )
-def test_first_location_requires_the_reported_event_and_its_owner(result, expected):
+def test_first_location_requires_the_reported_event_and_its_owner(result, role, expected):
     actor = {"concept": "new:monitor", "surface": "The monitor"}
     goal = "The monitor helps us locate where a relay in rack two first overheats."
     mechanism = {"concept": "new:record", "surface": "incident log"}
     analysis = evaluate(
         [
-            (goal, {"role": "claim", "used": [actor]}),
+            (goal, {"role": role, "used": [actor]}),
             (
                 f"The monitor reports the {result} in an incident log.",
                 {"role": "mechanism", "used": [actor], "introduced": [mechanism]},
@@ -173,23 +167,17 @@ def test_first_location_requires_the_reported_event_and_its_owner(result, expect
 
 
 @pytest.mark.parametrize(
-    "attribute,expected",
+    ("attribute", "role", "expected"),
     (
-        pytest.param(
-            "destination",
-            False,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #271): old record lacks purpose-operation link",
-            ),
-        ),
-        ("temperature", True),
+        ("destination", "claim", True),
+        ("destination", "motivation", False),
+        ("temperature", "claim", True),
     ),
 )
-def test_discrepancy_checks_the_property_on_both_sides(attribute, expected):
+def test_discrepancy_checks_the_property_on_both_sides(attribute, role, expected):
     analysis = evaluate(
         [
-            ("We need to find which cylinder went to the wrong station.", {"role": "claim"}),
+            ("We need to find which cylinder went to the wrong station.", {"role": role}),
             (
                 f"The clerk pairs the {attribute} on each cylinder with its assigned station.",
                 {

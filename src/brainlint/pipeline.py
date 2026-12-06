@@ -109,7 +109,35 @@ def _task_mapping(extraction, sentence, context, vocabulary):
     if extraction.role != Role.INSTRUCTION or len(extraction.prerequisites) != 1:
         return None
     pre = extraction.prerequisites[0]
-    if pre.stated_in_text or not pre.target or not pre.given:
+    if pre.stated_in_text or not pre.target:
+        return None
+    if len(pre.candidate_outputs) >= 2:
+        if pre.target.strip().casefold() not in sentence.text.casefold():
+            return None
+        grounded_used = {r.concept for r in extraction.used if r.named and r.span}
+        candidates = list(dict.fromkeys(pre.candidate_outputs))
+        if len(candidates) >= 2 and all(
+            cid in vocabulary and cid in grounded_used for cid in candidates
+        ):
+            names = [vocabulary[cid].label or cid for cid in candidates]
+            if context.language == "ru":
+                joined = ", ".join(f"«{n}»" for n in names[:-1]) + f" или «{names[-1]}»"
+                question = f"Какой результат нужен здесь: {joined}?"
+            else:
+                joined = ", ".join(f"“{n}”" for n in names[:-1]) + f" or “{names[-1]}”"
+                question = f"Which output applies here: {joined}?"
+            return TaskMapping(
+                **(
+                    pre.model_dump()
+                    | {
+                        "concept": candidates[0],
+                        "proposition": question,
+                        "candidate_outputs": candidates,
+                    }
+                )
+            )
+        return None
+    if not pre.given:
         return None
     if not _supported_premise(pre, sentence, extraction, context):
         return None
@@ -459,26 +487,38 @@ def run(
             legacy_questions[question.id] = OpenQuestion(
                 id=question.id, text=question.text, opened_at=sentence.id
             )
+            target_id = None
+            target_q = None
             if (
                 pending
                 and not question.bibliography_span
                 and _question_key(pending.text) == _question_key(question.text)
             ):
-                group = equivalents.setdefault(heading_id, {heading_id})
+                target_id, target_q = heading_id, pending
+            elif (
+                question.equivalent_to
+                and not question.bibliography_span
+                and (existing := text_state.questions.get(question.equivalent_to)) is not None
+                and not existing.bibliography_span
+                and not reverses_source_order(existing.text, question.text)
+            ):
+                target_id, target_q = question.equivalent_to, existing
+            if target_id is not None and target_q is not None:
+                group = equivalents.setdefault(target_id, {target_id})
                 group.add(question.id)
                 equivalents[question.id] = group
-                links.append(
-                    {
-                        "kind": "equivalent_question",
-                        "heading": heading_id,
-                        "heading_line": heading_lines.get(sentence.section),
-                        "heading_text": pending.text,
-                        "question": question.id,
-                        "source": question.text,
-                        "sentence": sentence.id,
-                        "line": index.position(sentence.span[0])[0],
-                    }
-                )
+                link = {
+                    "kind": "equivalent_question",
+                    "heading": target_id,
+                    "heading_text": target_q.text,
+                    "question": question.id,
+                    "source": question.text,
+                    "sentence": sentence.id,
+                    "line": index.position(sentence.span[0])[0],
+                }
+                if target_id == heading_id:
+                    link["heading_line"] = heading_lines.get(sentence.section)
+                links.append(link)
         closed = []
         candidate_closures = list(
             dict.fromkeys(

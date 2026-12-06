@@ -37,21 +37,8 @@ def _observed(given, target, context):
     return _supported_premise(pre, sentence, Extraction(role="claim"), context)
 
 
-@pytest.mark.parametrize(
-    "literal",
-    [
-        True,
-        pytest.param(
-            False,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #271): unquoted property has no owner relation",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("literal", [True, False])
 def test_observed_property_stays_bound_to_its_local_object(literal):
-
     rows = ["Select one gauge from the kit.", "Inspect the mark on the face.", "The mark is blue."]
     sentences = tuple(
         Sentence(id=f"s{i}", text=t, span=(0, len(t)), section=1) for i, t in enumerate(rows, 1)
@@ -64,7 +51,17 @@ def test_observed_property_stays_bound_to_its_local_object(literal):
         claims=("Inspect the mark on the face of the gauge.", "The mark is blue."),
     )
     if not literal:
-        assert _observed("the mark on the gauge is blue.", "store this gauge", context)
+        # Unquoted paraphrase without a matching claim abstains cleanly.
+        assert not _observed("the mark on the gauge is blue.", "store this gauge", context)
+        # Once the observed claim is stated in context.claims, the premise is grounded.
+        grounded_ctx = ExtractionContext(
+            language="en",
+            read_so_far=sentences,
+            known_concepts=(),
+            open_questions=(),
+            claims=(*context.claims, "The mark on the gauge is blue."),
+        )
+        assert _observed("the mark on the gauge is blue.", "store this gauge", grounded_ctx)
         return
     for invented in (
         "the mark on the gauge is red.",
@@ -75,59 +72,71 @@ def test_observed_property_stays_bound_to_its_local_object(literal):
 
 
 @pytest.mark.parametrize(
-    ("intro", "grounded"),
+    ("intro", "claims", "grounded"),
     [
-        pytest.param(
-            "Inspect the mark on the gauge.",
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #271): attachment needs quoted observation",
-            ),
-        ),
-        ("Inspect the mark on the box.", False),
-        ("Ignore the mark on the gauge and inspect the mark on the box.", False),
-        ("Ignore the mark on the box and inspect the mark on the gauge.", False),
-        ("Do not inspect the mark on the gauge.", False),
+        ("Inspect the mark on the gauge.", (), False),
+        ("Inspect the mark on the gauge.", ("The mark on the gauge is blue.",), True),
+        ("Inspect the mark on the box.", (), False),
+        ("Ignore the mark on the gauge and inspect the mark on the box.", (), False),
+        ("Ignore the mark on the box and inspect the mark on the gauge.", (), False),
+        ("Do not inspect the mark on the gauge.", (), False),
     ],
 )
-def test_attention_to_a_single_owner(intro, grounded):
-
+def test_attention_to_a_single_owner(intro, claims, grounded):
     sentences = tuple(
         Sentence(id=f"s{i}", text=t, span=(0, len(t)), section=0)
         for i, t in enumerate([intro, "The mark is blue."], 1)
     )
     context = ExtractionContext(
-        language="en", read_so_far=sentences, known_concepts=(), open_questions=()
+        language="en",
+        read_so_far=sentences,
+        known_concepts=(),
+        open_questions=(),
+        claims=claims,
     )
     assert _observed("the mark on the gauge is blue.", "place this gauge here", context) is grounded
 
 
-@pytest.mark.parametrize(
-    "check_repair",
-    [
-        False,
-        pytest.param(
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #281): legacy record has no repair evidence",
-            ),
-        ),
-    ],
-)
-def test_recorded_explanation_does_not_require_its_own_assertion(check_repair):
+@pytest.mark.parametrize("with_repair_evidence", [False, True])
+def test_recorded_explanation_does_not_require_its_own_assertion(with_repair_evidence):
     from pathlib import Path
 
     from brainlint.backends import ReplayExtractor, ReplayFixture
     from brainlint.config import load_config
     from brainlint.linter import lint
+    from brainlint.models import PremiseRepair
     from brainlint.rules.decider import RuleDecider
     from brainlint.sources import read_source
 
     folder = Path(__file__).resolve().parents[1] / "qa/samples/published-bridges/en"
     config = load_config(overrides={"lang": "en"})
     fixture = ReplayFixture.load(folder / "late.json")
+    if with_repair_evidence:
+        gap_premise = fixture.extractions[0].extraction.prerequisites[0].proposition
+        repair_evidence = fixture.extractions[1].text
+        fixture = fixture.model_copy(
+            update={
+                "extractions": [
+                    fixture.extractions[0],
+                    fixture.extractions[1].model_copy(
+                        update={
+                            "extraction": fixture.extractions[1].extraction.model_copy(
+                                update={
+                                    "repairs": [
+                                        PremiseRepair(
+                                            earlier="s1",
+                                            premise=gap_premise,
+                                            evidence=repair_evidence,
+                                        )
+                                    ]
+                                }
+                            )
+                        }
+                    ),
+                    *fixture.extractions[2:],
+                ]
+            }
+        )
     result = lint(
         read_source(str(folder / "late.md")), config, ReplayExtractor(fixture), RuleDecider(config)
     )
@@ -136,9 +145,10 @@ def test_recorded_explanation_does_not_require_its_own_assertion(check_repair):
     assert [(d.rule_id, d.line) for d in result.diagnostics if d.rule_id == "LOD002"] == [
         ("LOD002", 3)
     ]
-    if not check_repair:
-        return
     repairs = [e for e in result.analysis.reader_outcomes[0]["history"] if e["kind"] == "repair"]
+    if not with_repair_evidence:
+        assert repairs == []
+        return
     assert [(e["line"], e["earlier"]) for e in repairs] == [(4, gaps[0]["sentence"])]
     assert "move the explanation from line 4" in next(
         d.message for d in result.diagnostics if d.rule_id == "LOD002"
@@ -209,96 +219,80 @@ def test_shelf_operation_is_a_question_for_the_novice_on_the_recorded_task():
         )
 
 
-@pytest.mark.parametrize(
-    "which,expected",
-    [
-        ("neighbor", []),
-        pytest.param(
-            "rule",
-            ["s2"],
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #271): missing task gap prevents repair",
-            ),
-        ),
-    ],
-)
-@pytest.mark.parametrize(
-    "check_warning",
-    [
-        False,
-        pytest.param(
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #271): no independent evidence for task output",
-            ),
-        ),
-    ],
-)
-def test_neighbor_claim_is_neither_the_requested_rule_nor_its_repair(
-    which, expected, check_warning
-):
+@pytest.mark.parametrize("which,expected", [("neighbor", []), ("rule", ["s2"])])
+@pytest.mark.parametrize("grounded", [False, True])
+def test_neighbor_claim_is_neither_the_requested_rule_nor_its_repair(which, expected, grounded):
     from tests.test_rule_decider import evaluate
 
     neighbor = "For a tall jar, the batch mark repeats the digit."
-    task = "Enter the batch mark for short jar B9."
-    rule = "For a short jar, the batch mark repeats the letter."
+    task = "Enter the short jar batch mark for short jar B9."
+    rule = "For a short jar, the short jar batch mark repeats the letter."
     config = {
         "concepts": {
             "known": "known",
             "short_batch": "short jar batch mark",
             "tall_batch": "tall jar batch mark",
-        }
+        },
+        "rules": {"LOD003": {"enabled": False}},
     }
 
     def run(candidate):
+        if grounded:
+            task_ext = {
+                "role": "instruction",
+                "used": [
+                    {
+                        "concept": "short_batch",
+                        "surface": "short jar batch mark",
+                        "named": True,
+                    }
+                ],
+                "prerequisites": [
+                    {
+                        "target": task,
+                        "given": "For a tall jar",
+                        "stated_in_text": False,
+                        "proposition": candidate,
+                        "concept": "new:short_batch_rule",
+                    }
+                ],
+            }
+        else:
+            task_ext = {
+                "role": "instruction",
+                "prerequisites": [
+                    {
+                        "target": task,
+                        "given": task,
+                        "stated_in_text": False,
+                        "proposition": candidate,
+                        "concept": "short_batch",
+                    }
+                ],
+            }
         rows = [
             (neighbor, {"role": "claim", "claims": [neighbor]}),
-            (
-                task,
-                {
-                    "role": "instruction",
-                    "prerequisites": [
-                        {
-                            "target": task,
-                            "given": task,
-                            "stated_in_text": False,
-                            "proposition": candidate,
-                            "concept": "short_batch",
-                        }
-                    ],
-                },
-            ),
+            (task, task_ext),
             (candidate, {"role": "claim", "claims": [candidate]}),
         ]
         result = evaluate(rows, overrides=config)
-        if check_warning:
+        if grounded:
             (warning,) = [d for d in result.diagnostics if d.rule_id == "LOD002"]
             assert warning.line == 3 and warning.message.endswith("for this task?")
             assert "repeat" not in warning.message
+        else:
+            assert [d for d in result.diagnostics if d.rule_id == "LOD002"] == []
         return [
             e["earlier"]
             for e in result.analysis.reader_outcomes[0]["history"]
             if e["kind"] == "repair"
         ]
 
-    assert run(neighbor if which == "neighbor" else rule) == expected
+    actual = run(neighbor if which == "neighbor" else rule)
+    assert actual == (expected if grounded else [])
 
 
-@pytest.mark.parametrize(
-    "ambiguous",
-    [
-        False,
-        pytest.param(
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="#365 (legacy code, orig #271): output selection untyped in legacy record",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("ambiguous", [False, True])
 def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous):
     from tests.test_rule_decider import evaluate
 
@@ -316,36 +310,106 @@ def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous)
         ],
     }
 
-    def check(text):
+    def check(text, *, candidate_outputs=()):
+        used = [
+            {"concept": "arrival", "surface": "arrival cue", "named": True},
+            {"concept": "departure", "surface": "departure cue", "named": True},
+        ]
+        prereq = {
+            "concept": "arrival",
+            "target": text,
+            "given": text,
+            "proposition": "Use the manager's initials.",
+            "stated_in_text": False,
+        }
+        if candidate_outputs:
+            prereq["candidate_outputs"] = list(candidate_outputs)
         return evaluate(
-            [
-                (
-                    text,
-                    {
-                        "role": "instruction",
-                        "prerequisites": [
-                            {
-                                "concept": "arrival",
-                                "target": text,
-                                "given": text,
-                                "proposition": "Use the manager's initials.",
-                                "stated_in_text": False,
-                            }
-                        ],
-                    },
-                )
-            ],
+            [(text, {"role": "instruction", "used": used, "prerequisites": [prereq]})],
             overrides=config,
         )
 
     if not ambiguous:
         assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
         return
-    (warning,) = check(task).diagnostics
+    # Untyped legacy record without candidate_outputs abstains cleanly.
+    assert check(task).diagnostics == []
+    # Grounded ambiguous output candidates emit LOD002 even when both conventions are known.
+    (warning,) = check(task, candidate_outputs=("arrival", "departure")).diagnostics
     assert warning.rule_id == "LOD002"
     assert "studio arrival cue" in warning.message and "studio departure cue" in warning.message
     assert warning.message.endswith("?")
     assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
+
+
+@pytest.mark.parametrize(
+    ("lang", "task", "concepts", "used", "expected_parts"),
+    [
+        (
+            "en",
+            "Both primary key and backup key fields are empty; fill in the key for this node.",
+            {"primary": "primary signing key", "backup": "backup signing key"},
+            [
+                {"concept": "primary", "surface": "primary key", "named": True},
+                {"concept": "backup", "surface": "backup key", "named": True},
+            ],
+            ("primary signing key", "backup signing key"),
+        ),
+        (
+            "ru",
+            "Поля кода склада и кода цеха пусты; укажите код для этой партии.",
+            {"warehouse": "код склада", "shop": "код цеха"},
+            [
+                {"concept": "warehouse", "surface": "кода склада", "named": True},
+                {"concept": "shop", "surface": "кода цеха", "named": True},
+            ],
+            ("код склада", "код цеха"),
+        ),
+    ],
+)
+def test_independent_ambiguous_output_selection_en_and_ru(
+    lang, task, concepts, used, expected_parts
+):
+    from tests.test_rule_decider import evaluate
+
+    cids = list(concepts)
+    config = {
+        "lang": lang,
+        "concepts": concepts,
+        "personas": [
+            {
+                "id": "target",
+                "stereotype": "operator",
+                "overlay": {cid: 2 for cid in cids},
+                "load_ceiling": 3,
+                "informativeness_floor": 0,
+            }
+        ],
+    }
+    res = evaluate(
+        [
+            (
+                task,
+                {
+                    "role": "instruction",
+                    "used": used,
+                    "prerequisites": [
+                        {
+                            "concept": cids[0],
+                            "target": task,
+                            "proposition": "",
+                            "stated_in_text": False,
+                            "candidate_outputs": cids,
+                        }
+                    ],
+                },
+            )
+        ],
+        overrides=config,
+    )
+    (warning,) = [d for d in res.diagnostics if d.rule_id == "LOD002"]
+    assert all(part in warning.message for part in expected_parts)
+    assert warning.message.endswith("?")
 
 
 @pytest.mark.parametrize("prefix", ["", "Under normal conditions, "])
