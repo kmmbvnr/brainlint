@@ -1,0 +1,300 @@
+{
+  "en-del-passport__v1__target": {
+    "category": "control",
+    "protected_class": "provenance_narrow_goal",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "Every sentence carries concrete passport print/head dimensions (L3, L5) or an authority directive citation (L7) whose removal would drop essential specification or provenance."
+  },
+  "en-del-passport__v1__expert": {
+    "category": "expert",
+    "protected_class": "provenance_narrow_goal",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "All three content lines provide concrete compliance dimensions (L3, L5) or the governing consular directive citation (L7)."
+  },
+  "en-del-passport__v2__target": {
+    "category": "positive",
+    "protected_class": "provenance_narrow_goal",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [
+      5,
+      7
+    ],
+    "rationale": "Line 3 is an empty throat-clearing platitude about international travel with zero concrete facts and no later reference, whereas L5 and L7 give the required dimensions."
+  },
+  "en-del-extinguisher__v1__target": {
+    "category": "positive",
+    "protected_class": "lookup_and_narrow_provenance",
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [
+      3,
+      7
+    ],
+    "rationale": "Line 5 purely paraphrases L3 (Class C CO2 extinguisher for live electrical equipment leaving no conductive residue) without adding a new fact, while L3 and L7 give distinct rules."
+  },
+  "en-del-extinguisher__v2__target": {
+    "category": "control",
+    "protected_class": "lookup_and_narrow_provenance",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    "rationale": "Every line provides actionable fuel-matching guidance (L3), concrete class lookup entries (L5-L7), or a fire-code reference citation (L9)."
+  },
+  "en-del-extinguisher__v2__expert": {
+    "category": "expert",
+    "protected_class": "lookup_and_narrow_provenance",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    "rationale": "All content lines supply concrete operational steps (L3), lookup table mappings (L5-L7), or provenance citation (L9) needed for full class verification."
+  },
+  "en-del-aquarium__v1__novice": {
+    "category": "control",
+    "protected_class": "recap_before_new_step",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "Line 3 sets the cycling duration and testing schedule, L5 adds the nitrate milestone and a readiness recap before stocking, and L7 gives the pre-stocking water-change step."
+  },
+  "en-del-aquarium__v1__expert": {
+    "category": "expert",
+    "protected_class": "recap_before_new_step",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "Every sentence carries concrete nitrogen-cycle criteria—including nitrate appearance and readiness confirmation in L5—plus the final water-change rule in L7."
+  },
+  "en-del-aquarium__v2__novice": {
+    "category": "positive",
+    "protected_class": "recap_before_new_step",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [
+      5,
+      7
+    ],
+    "rationale": "Line 3 is generic motivational filler about aquarium keeping that adds no cycling facts, while L5 and L7 provide the concrete readiness threshold and water-change step."
+  },
+  "en-del-starter__v1__target": {
+    "category": "positive",
+    "protected_class": "later_reference_dependency",
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [
+      3,
+      7
+    ],
+    "rationale": "Line 5 merely rewords the identical 40 g starter, flour, and water feeding instruction already given in L3, while L3 and L7 give the feeding ratio and doubling cue."
+  },
+  "en-del-starter__v2__target": {
+    "category": "control",
+    "protected_class": "later_reference_dependency",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "rationale": "Every line provides unique concrete details (quantities and jar in L3, height-band cues in L5, temperature in L7, aroma check in L9) and L11 explicitly refers back to L5."
+  },
+  "en-del-starter__v2__expert": {
+    "category": "expert",
+    "protected_class": "later_reference_dependency",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "rationale": "All lines carry distinct levain criteria or conditions, and L11 back-references the doubled domed stage defined in L5 so no sentence is removable."
+  },
+  "ru-del-luggage__v1__target": {
+    "category": "control",
+    "protected_class": "narrow_goal_source_condition",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "Every sentence states concrete limits (36 kg and 180 cm in L3), stowage rules (L5), or the regulatory authority citation (L7)."
+  },
+  "ru-del-luggage__v1__expert": {
+    "category": "expert",
+    "protected_class": "narrow_goal_source_condition",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "All three content lines contain concrete carry-on limits (L3), aisle-safety placement (L5), or the official rulebook citation (L7)."
+  },
+  "ru-del-luggage__v2__target": {
+    "category": "positive",
+    "protected_class": "narrow_goal_source_condition",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [
+      5,
+      7
+    ],
+    "rationale": "Line 3 is lyrical throat-clearing about train travel that conveys no luggage facts, while L5 and L7 provide the weight/dimension limits and stowage rule."
+  },
+  "ru-del-cuff__v1__novice": {
+    "category": "positive",
+    "protected_class": "expert_boring_novice_bridge",
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [
+      3,
+      7
+    ],
+    "rationale": "Line 5 paraphrases L3 (measuring mid-upper-arm circumference and checking the range on the cuff) without adding new sizing criteria, while L3 and L7 give precise landmarks."
+  },
+  "ru-del-cuff__v2__novice": {
+    "category": "control",
+    "protected_class": "expert_boring_novice_bridge",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "Line 3 is a vital novice safety bridge warning that an undersized cuff inflates readings by 10-20 mmHg, and L5 and L7 give the sizing and placement steps."
+  },
+  "ru-del-cuff__v2__expert": {
+    "category": "expert",
+    "protected_class": "expert_boring_novice_bridge",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7
+    ],
+    "rationale": "Every line carries concrete clinical accuracy warnings (L3 with the 10-20 mmHg error bound) or mandatory sizing and positioning instructions (L5, L7)."
+  },
+  "ru-del-chimney__v1__target": {
+    "category": "control",
+    "protected_class": "later_reference_dependency",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "rationale": "Each sentence specifies a distinct inspection check or limit, and L11 explicitly refers back to the >2 mm glossy creosote deposit defined in L5."
+  },
+  "ru-del-chimney__v1__expert": {
+    "category": "expert",
+    "protected_class": "later_reference_dependency",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "rationale": "All five lines supply unique checklist items or thresholds, with L5 directly referenced by the firing-delay rule in L11."
+  },
+  "ru-del-chimney__v2__target": {
+    "category": "positive",
+    "protected_class": "later_reference_dependency",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [
+      5,
+      7
+    ],
+    "rationale": "Line 3 is sentimental throat-clearing about autumn hearth coziness with zero inspection value, while L5 and L7 state the draft, cap, and gasket checks."
+  },
+  "ru-del-grinder__v1__target": {
+    "category": "positive",
+    "protected_class": "lookup_and_recap",
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [
+      3,
+      7
+    ],
+    "rationale": "Line 5 is a pure paraphrase of L3 (only tighten grind size with the motor running to avoid jamming burrs), while L3 and L7 provide distinct safety and purge steps."
+  },
+  "ru-del-grinder__v2__target": {
+    "category": "control",
+    "protected_class": "lookup_and_recap",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      6,
+      7,
+      9,
+      11
+    ],
+    "rationale": "Every line provides concrete calibration steps (L3), grind lookup entries (L5-L7), a pre-brew transition recap requiring chute clearing (L9), or a calibration chart citation (L11)."
+  },
+  "ru-del-grinder__v2__expert": {
+    "category": "expert",
+    "protected_class": "lookup_and_recap",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [
+      3,
+      5,
+      6,
+      7,
+      9,
+      11
+    ],
+    "rationale": "All lines carry concrete zeroing instructions (L3), reference grind-setting lookup entries (L5-L7), a transition recap before test brewing (L9), or burr-chart provenance (L11)."
+  }
+}

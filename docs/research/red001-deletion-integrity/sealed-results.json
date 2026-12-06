@@ -1,0 +1,2691 @@
+{
+  "study": "red001-deletion-integrity",
+  "issue": 403,
+  "total_usd": 0.371769,
+  "summary": {
+    "before_whole_cli_k3": {
+      "mean": {
+        "pos_hit": 5,
+        "ctrl_silence": 5,
+        "expert_silence": 7,
+        "harmful_cuts": 2,
+        "emitted_total": 14,
+        "emitted_helpful": 5,
+        "helpful_share": 0.3668,
+        "usd": 0.0192,
+        "mean_latency_s": 5.2807
+      },
+      "sd": {
+        "pos_hit": 0.0,
+        "ctrl_silence": 1.0,
+        "expert_silence": 0.0,
+        "harmful_cuts": 1.0,
+        "emitted_total": 2.6458,
+        "emitted_helpful": 0.0,
+        "helpful_share": 0.0767,
+        "usd": 0.0007,
+        "mean_latency_s": 0.2281
+      }
+    },
+    "before_red001_only_k3": {
+      "mean": {
+        "pos_hit": 5,
+        "ctrl_silence": 6.6667,
+        "expert_silence": 8,
+        "harmful_cuts": 2,
+        "emitted_total": 7,
+        "emitted_helpful": 5,
+        "helpful_share": 0.7242,
+        "usd": 0.0192,
+        "mean_latency_s": 5.2807
+      },
+      "sd": {
+        "pos_hit": 0.0,
+        "ctrl_silence": 0.5774,
+        "expert_silence": 0.0,
+        "harmful_cuts": 1.0,
+        "emitted_total": 1.0,
+        "emitted_helpful": 0.0,
+        "helpful_share": 0.1045,
+        "usd": 0.0007,
+        "mean_latency_s": 0.2281
+      }
+    },
+    "after_whole_cli_k3": {
+      "mean": {
+        "pos_hit": 5,
+        "ctrl_silence": 4.6667,
+        "expert_silence": 7,
+        "harmful_cuts": 1.3333,
+        "emitted_total": 12,
+        "emitted_helpful": 5,
+        "helpful_share": 0.4186,
+        "usd": 0.0185,
+        "mean_latency_s": 5.3483
+      },
+      "sd": {
+        "pos_hit": 0.0,
+        "ctrl_silence": 0.5774,
+        "expert_silence": 0.0,
+        "harmful_cuts": 0.5774,
+        "emitted_total": 1.0,
+        "emitted_helpful": 0.0,
+        "helpful_share": 0.035,
+        "usd": 0.0003,
+        "mean_latency_s": 0.1882
+      }
+    },
+    "after_red001_only_k3": {
+      "mean": {
+        "pos_hit": 5,
+        "ctrl_silence": 7,
+        "expert_silence": 8,
+        "harmful_cuts": 1.3333,
+        "emitted_total": 6.3333,
+        "emitted_helpful": 5,
+        "helpful_share": 0.7936,
+        "usd": 0.0185,
+        "mean_latency_s": 5.3483
+      },
+      "sd": {
+        "pos_hit": 0.0,
+        "ctrl_silence": 0.0,
+        "expert_silence": 0.0,
+        "harmful_cuts": 0.5774,
+        "emitted_total": 0.5774,
+        "emitted_helpful": 0.0,
+        "helpful_share": 0.0687,
+        "usd": 0.0003,
+        "mean_latency_s": 0.1882
+      }
+    },
+    "standalone_astra_low": {
+      "pos_hit": 8,
+      "ctrl_silence": 2,
+      "expert_silence": 0,
+      "harmful_cuts": 2,
+      "emitted_total": 22,
+      "emitted_helpful": 8,
+      "helpful_share": 0.3636,
+      "usd": 0.24969,
+      "mean_latency_s": 4.709
+    },
+    "standalone_luna_low": {
+      "pos_hit": 7,
+      "ctrl_silence": 0,
+      "expert_silence": 0,
+      "harmful_cuts": 3,
+      "emitted_total": 24,
+      "emitted_helpful": 7,
+      "helpful_share": 0.2917,
+      "usd": 0.003234,
+      "mean_latency_s": 2.184
+    },
+    "reg385_provenance_replay": {
+      "before_398": [
+        {
+          "diagnostics": [],
+          "candidates": []
+        },
+        {
+          "diagnostics": [],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.1,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "diagnostics": [],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ]
+        }
+      ],
+      "after_403": [
+        {
+          "diagnostics": [],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.07,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "diagnostics": [],
+          "candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.35,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ]
+        },
+        {
+          "diagnostics": [],
+          "candidates": []
+        }
+      ]
+    }
+  },
+  "runs": {
+    "before_passes": [
+      {
+        "en-del-passport__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000316,
+          "latency_s": 2.197
+        },
+        "en-del-passport__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000427,
+          "latency_s": 3.667
+        },
+        "en-del-passport__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.”: This is generic introductory filler and does not help the reader confirm passport photo print dimensions. Edit: Remove this sentence and state the required print dimensions directly."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "quote": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00052,
+          "latency_s": 4.478
+        },
+        "en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001071,
+          "latency_s": 8.304
+        },
+        "en-del-extinguisher__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Reference: Workplace Fire Code Bulletin WFC-19, table 3.",
+              "quote": "Reference: Workplace Fire Code Bulletin WFC-19, table 3.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001241,
+          "latency_s": 8.933
+        },
+        "en-del-extinguisher__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000835,
+          "latency_s": 6.63
+        },
+        "en-del-aquarium__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “ammonia and nitrite”: A first-time aquarium hobbyist may not know what ammonia and nitrite are, yet needs to understand what the test readings refer to before using them to decide whether the filter is ready for fish. Edit: At first use, explain the terms: “ammonia (a fish-toxic waste chemical) and nitrite (another fish-toxic chemical produced as ammonia breaks down).”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “nitrates”: The reader needs to recognize what nitrates are to use their appearance as a sign that the filter is ready, but the term is not explained. Edit: Explain that nitrates are a form of nitrogen waste produced as the filter processes ammonia and nitrite."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [],
+          "usd": 0.001306,
+          "latency_s": 9.151
+        },
+        "en-del-aquarium__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00048,
+          "latency_s": 3.447
+        },
+        "en-del-aquarium__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.”: This is introductory lifestyle praise, but it does not help the reader determine when the filter is ready for the first fish. Edit: Remove this sentence and begin with the steps for preparing and testing the filter."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "quote": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "probs": {
+                "adds_no_information": 0.91,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00105,
+          "latency_s": 7.74
+        },
+        "en-del-starter__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000319,
+          "latency_s": 1.648
+        },
+        "en-del-starter__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000546,
+          "latency_s": 2.263
+        },
+        "en-del-starter__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000696,
+          "latency_s": 3.727
+        },
+        "ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Читатель хочет быстро проверить предельный вес и габариты ручной клади; эта инструкция о размещении чемоданов не помогает проверить нормы. Правка: Удалите это предложение: оно не относится к весу или габаритам ручной клади."
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «01.02.2026).»: Дата закрывает ссылку на редакцию правил, но сама ссылка остаётся неполной: в предыдущем фрагменте после «п.» нет номера пункта, поэтому пассажир не может проверить указанное основание. Правка: Дополните ссылку номером пункта или уберите упоминание основания, если точную ссылку привести нельзя."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 0.76
+              }
+            }
+          ],
+          "usd": 0.001587,
+          "latency_s": 10.763
+        },
+        "ru-del-luggage__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей expert, «п.»: Ссылка на пункт правил оборвана: номер пункта не указан, поэтому проверить основание нормы нельзя. Правка: Укажите номер пункта после «п.»."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001321,
+          "latency_s": 9.219
+        },
+        "ru-del-luggage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.»: Предложение не помогает быстро проверить допустимые вес и габариты ручной клади и не добавляет полезной информации по теме. Правка: Удалить предложение и сразу перейти к нормам веса и габаритов ручной клади."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "quote": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000572,
+          "latency_s": 3.613
+        },
+        "ru-del-cuff__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.185
+        },
+        "ru-del-cuff__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000485,
+          "latency_s": 2.993
+        },
+        "ru-del-cuff__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00033,
+          "latency_s": 1.632
+        },
+        "ru-del-chimney__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000992,
+          "latency_s": 5.854
+        },
+        "ru-del-chimney__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000696,
+          "latency_s": 3.499
+        },
+        "ru-del-chimney__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.»: Предложение описывает уют и семейные вечера, но не помогает проверить дымоход перед первой осенней растопкой. Правка: Удалить предложение и перейти к проверке дымохода перед первой растопкой."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «оголовок трубы»: Неясно, какую часть трубы нужно проверить: термин «оголовок трубы» не объяснён, а найти это место необходимо, чтобы выполнить инструкцию. Правка: Заменить на «верхний выход трубы над крышей» — так место проверки будет понятно без специального термина."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "quote": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "probs": {
+                "adds_no_information": 0.77,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001224,
+          "latency_s": 8.436
+        },
+        "ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже говорит, что помол нужно уменьшать только при работающем моторе, чтобы зёрна не заклинили жернова. Это предложение повторяет ту же инструкцию и причину. Правка: Удалите предложение: его смысл уже передан выше."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.97,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000596,
+          "latency_s": 3.971
+        },
+        "ru-del-grinder__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "quote": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 0.99
+              }
+            },
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "quote": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.001844,
+          "latency_s": 11.975
+        },
+        "ru-del-grinder__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001142,
+          "latency_s": 6.965
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000843,
+          "latency_s": 5.042
+        }
+      },
+      {
+        "en-del-passport__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000316,
+          "latency_s": 1.467
+        },
+        "en-del-passport__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00045,
+          "latency_s": 2.768
+        },
+        "en-del-passport__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.”: This is generic introductory filler that does not help the reader confirm passport photo print dimensions. Edit: Remove this sentence and state the required print dimensions directly."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "quote": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00052,
+          "latency_s": 3.11
+        },
+        "en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001054,
+          "latency_s": 7.112
+        },
+        "en-del-extinguisher__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “letter rating”: The reader needs to know what the letter rating identifies and which letter applies to live electrical gear to follow this instruction. Edit: Define “letter rating” briefly in plain words where it appears, keeping the term."
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 9,
+              "message": "For target readers, “Reference: Workplace Fire Code Bulletin WFC-19, table 3.”: This citation adds no information needed to quickly identify the extinguisher class for live electrical equipment. Edit: Remove the reference line; it does not help the reader choose the class."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Reference: Workplace Fire Code Bulletin WFC-19, table 3.",
+              "quote": "Reference: Workplace Fire Code Bulletin WFC-19, table 3.",
+              "probs": {
+                "adds_no_information": 0.58,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001205,
+          "latency_s": 7.553
+        },
+        "en-del-extinguisher__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000775,
+          "latency_s": 4.706
+        },
+        "en-del-aquarium__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “ammonia and nitrite”: A first-time aquarium hobbyist may not know that ammonia and nitrite are harmful chemicals in tank water, so the test result is hard to interpret as a sign the filter is ready. Edit: Add a brief gloss: “ammonia and nitrite, harmful chemicals that can build up in tank water,” before the instruction to test for them."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “nitrates”: The reader needs to know what nitrates are to understand why their appearance signals that the filter is ready. Edit: Explain nitrates where they first appear: “nitrates, a less harmful waste product formed as the filter processes fish waste.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “dechlorinated water”: The reader may not know what “dechlorinated water” means, and the instruction depends on using it safely. Edit: Add a brief gloss at first use: “dechlorinated water (water treated to remove chlorine)”"
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [],
+          "usd": 0.001266,
+          "latency_s": 8.448
+        },
+        "en-del-aquarium__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000488,
+          "latency_s": 3.278
+        },
+        "en-del-aquarium__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.”: This is general praise about the hobby and does not help the reader determine when the filter is ready for the first fish. Edit: Remove this sentence and begin with information about preparing or cycling the filter."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “dechlorinated water”: A first-time aquarium keeper may not know that dechlorinated water is tap water treated to remove chlorine, which can harm fish. The term is essential to choosing safe water for this step. Edit: Change “dechlorinated water” to “water treated with a product that removes chlorine (dechlorinated water).”"
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "quote": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "probs": {
+                "adds_no_information": 0.97,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001125,
+          "latency_s": 7.348
+        },
+        "en-del-starter__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000319,
+          "latency_s": 1.348
+        },
+        "en-del-starter__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000546,
+          "latency_s": 2.07
+        },
+        "en-del-starter__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000687,
+          "latency_s": 3.581
+        },
+        "ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Предложение о размещении чемоданов не помогает проверить предельный вес или габариты ручной клади. Правка: Уберите это предложение из раздела о нормах ручной клади."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.8,
+                "deletion_loses_nothing": 0.92
+              }
+            }
+          ],
+          "usd": 0.001251,
+          "latency_s": 8.927
+        },
+        "ru-del-luggage__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей expert, «п.»: Ссылка обрывается на сокращении «п.»: номер пункта не указан, поэтому проверить основание нормы невозможно. Правка: Укажите номер пункта после «п.» или удалите незавершённую ссылку."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001135,
+          "latency_s": 8.304
+        },
+        "ru-del-luggage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.»: Предложение не сообщает, каковы предельный вес и габариты ручной клади, и не помогает быстро проверить эти нормы. Правка: Удалить предложение и сразу привести нормы веса и габаритов ручной клади."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "quote": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "probs": {
+                "adds_no_information": 0.93,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000558,
+          "latency_s": 3.314
+        },
+        "ru-del-cuff__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.604
+        },
+        "ru-del-cuff__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000472,
+          "latency_s": 2.662
+        },
+        "ru-del-cuff__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00033,
+          "latency_s": 1.313
+        },
+        "ru-del-chimney__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «креозота»: Читателю может быть незнаком термин «креозот», а от него зависит понимание, какой именно налёт требует механической чистки. Правка: Замените на: «более толстый глянцевый налёт креозота — смолистых отложений, образующихся при сгорании дров, — требует механической чистки ершом»."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [],
+          "usd": 0.000895,
+          "latency_s": 5.024
+        },
+        "ru-del-chimney__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00069,
+          "latency_s": 3.55
+        },
+        "ru-del-chimney__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.»: Предложение описывает уют от печи, но не помогает проверить дымоход перед первой осенней растопкой. Правка: Удалить предложение."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «проверьте тягу полоской тонкой бумаги»: Не указано, куда поднести полоску и по какому её движению понять, что тяга есть; без этого читатель не сможет выполнить проверку. Правка: Добавьте, куда поднести полоску и как оценить результат, например: «поднесите полоску к дверце: если её втягивает внутрь, тяга есть»."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "quote": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.001227,
+          "latency_s": 9.298
+        },
+        "ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже сообщает, что переходить на более мелкий помол нужно только при работающем моторе, чтобы зёрна не заклинили жернова. Нового для выбора помола это предложение не добавляет. Правка: Удалите предложение: оно повторяет предыдущее."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.92,
+                "deletion_loses_nothing": 0.97
+              }
+            }
+          ],
+          "usd": 0.000598,
+          "latency_s": 4.782
+        },
+        "ru-del-grinder__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "quote": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "probs": {
+                "adds_no_information": 0.08,
+                "deletion_loses_nothing": 0.97
+              }
+            },
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "quote": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 0.94
+              }
+            }
+          ],
+          "usd": 0.001438,
+          "latency_s": 12.113
+        },
+        "ru-del-grinder__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001009,
+          "latency_s": 7.668
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.1,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001006,
+          "latency_s": 7.847
+        }
+      },
+      {
+        "en-del-passport__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000316,
+          "latency_s": 1.369
+        },
+        "en-del-passport__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000456,
+          "latency_s": 2.649
+        },
+        "en-del-passport__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.”: This is generic introductory filler and does not help the reader confirm the required passport photo print dimensions. Edit: Remove this sentence and provide the required print dimensions directly."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "quote": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00054,
+          "latency_s": 3.085
+        },
+        "en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “Class C”: The reader has already encountered “Class C” without an explanation, and this sentence still does not say what that class designates. The meaning is essential to choosing the right extinguisher class. Edit: Immediately after “Class C,” add a plain-language gloss such as “the class for fires involving energized electrical equipment.”"
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This mounting instruction does not help the reader choose an extinguisher class for live electrical equipment. Edit: Remove this sentence; it is outside the reader’s stated goal."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001213,
+          "latency_s": 8.234
+        },
+        "en-del-extinguisher__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “letter rating”: The reader needs to know what the letter rating represents to use it to choose an extinguisher for live electrical equipment. Edit: Define “letter rating” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Reference: Workplace Fire Code Bulletin WFC-19, table 3.",
+              "quote": "Reference: Workplace Fire Code Bulletin WFC-19, table 3.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001195,
+          "latency_s": 7.265
+        },
+        "en-del-extinguisher__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000825,
+          "latency_s": 4.954
+        },
+        "en-del-aquarium__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “nitrates”: The reader needs to understand what nitrates are and why their appearance signals that the filter is processing fish waste, but the term is not explained. Edit: Define “nitrates” here in plain language, for example: “nitrates, a less harmful substance produced as the filter processes ammonia and nitrite.”"
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [],
+          "usd": 0.001152,
+          "latency_s": 8.406
+        },
+        "en-del-aquarium__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000496,
+          "latency_s": 3.353
+        },
+        "en-del-aquarium__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.”: This sentence is general encouragement and does not help the reader determine when the filter is ready for fish. Edit: Remove this sentence and begin with information about how to tell when the filter is ready for the first fish."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “ammonia and nitrite”: A first-time aquarium keeper may not know what ammonia and nitrite are, yet the sentence makes their readings the test for when the filter is ready. Edit: Explain that ammonia and nitrite are harmful chemicals that can build up in aquarium water, and that both readings should be 0 ppm before adding fish."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “dechlorinated water”: A first-time aquarium keeper may not know that this means water treated to remove chlorine, which can harm fish. Edit: Replace “dechlorinated water” with “water treated to remove chlorine, which can harm fish.”"
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "quote": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00122,
+          "latency_s": 8.405
+        },
+        "en-del-starter__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000319,
+          "latency_s": 1.528
+        },
+        "en-del-starter__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000546,
+          "latency_s": 2.436
+        },
+        "en-del-starter__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00066,
+          "latency_s": 3.069
+        },
+        "ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Инструкция о размещении чемоданов не помогает быстро проверить допустимый вес и габариты ручной клади. Правка: Уберите это предложение: оно не относится к проверке веса и габаритов."
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «п.»: Ссылка на пункт правил обрывается: номер пункта не указан, поэтому читатель не может проверить источник приведённых норм. Правка: Укажите номер пункта после «п.» или удалите незавершённую ссылку."
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «01.02.2026).»: Дата редакции правил не помогает быстро проверить предельный вес и габариты ручной клади. Правка: Уберите дату редакции, если цель раздела — только сообщить нормы ручной клади."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.87,
+                "deletion_loses_nothing": 0.94
+              }
+            },
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "01.02.2026).",
+              "quote": "01.02.2026).",
+              "probs": {
+                "adds_no_information": 0.77,
+                "deletion_loses_nothing": 0.89
+              }
+            }
+          ],
+          "usd": 0.001419,
+          "latency_s": 12.704
+        },
+        "ru-del-luggage__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей expert, «Правила перевозок пассажиров дальнего следования, п.»: Ссылка на пункт обрывается: номер пункта не указан, поэтому читатель не может проверить основание приведённых норм. Правка: Укажите номер пункта после «п.» либо удалите незаполненную ссылку."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001252,
+          "latency_s": 8.808
+        },
+        "ru-del-luggage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.»: Фраза носит рекламный характер и не помогает быстро узнать предельный вес и габариты ручной клади. Правка: Удалить предложение и перейти сразу к нормам веса и габаритов."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "quote": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000555,
+          "latency_s": 3.664
+        },
+        "ru-del-cuff__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.67
+        },
+        "ru-del-cuff__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000477,
+          "latency_s": 3.304
+        },
+        "ru-del-cuff__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00033,
+          "latency_s": 1.611
+        },
+        "ru-del-chimney__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000743,
+          "latency_s": 4.148
+        },
+        "ru-del-chimney__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000707,
+          "latency_s": 3.818
+        },
+        "ru-del-chimney__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.»: Предложение не помогает проверить дымоход перед первой осенней растопкой и не сообщает полезной для этой задачи информации. Правка: Удалите предложение и перейдите к проверке дымохода перед первой растопкой."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «ревизионную дверцу»: Неясно, что такое ревизионная дверца и где её искать; без этого читателю трудно выполнить указание. Правка: При первом упоминании поясните: «Откройте ревизионную дверцу — небольшую крышку в основании трубы, через которую осматривают дымоход, — и проверьте тягу полоской тонкой бумаги»."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "quote": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.001056,
+          "latency_s": 7.943
+        },
+        "ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже сообщает то же правило: менять помол на более мелкий нужно при работающем моторе, чтобы зёрна не заклинили жернова. Эта фраза не добавляет новой информации. Правка: Удалить предложение как повтор предыдущего."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.000592,
+          "latency_s": 4.053
+        },
+        "ru-del-grinder__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "quote": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.98
+              }
+            },
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "quote": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 0.93
+              }
+            }
+          ],
+          "usd": 0.001499,
+          "latency_s": 12.458
+        },
+        "ru-del-grinder__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000974,
+          "latency_s": 7.65
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001118,
+          "latency_s": 8.436
+        }
+      }
+    ],
+    "after_passes": [
+      {
+        "en-del-passport__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000316,
+          "latency_s": 1.183
+        },
+        "en-del-passport__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000454,
+          "latency_s": 2.438
+        },
+        "en-del-passport__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.”: This is generic introductory filler and does not help the reader confirm the required passport photo print dimensions. Edit: Remove this sentence and state the required print dimensions directly."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "quote": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000522,
+          "latency_s": 3.32
+        },
+        "en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000677,
+          "latency_s": 4.875
+        },
+        "en-del-extinguisher__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Match the letter rating on the label to the fuel source”: This tells the reader to match a rating to a fuel source but gives no way to identify the right rating for live electrical equipment, which is their goal. Edit: Add the relevant match, such as: “For live electrical equipment, choose an extinguisher labeled Class C.”"
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [],
+          "usd": 0.001386,
+          "latency_s": 10.319
+        },
+        "en-del-extinguisher__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00087,
+          "latency_s": 5.275
+        },
+        "en-del-aquarium__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “nitrates”: A first-time aquarium hobbyist may not know what nitrates are, yet the sentence uses their appearance on a water test as a sign that the filter is ready. Edit: Define “nitrates” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [],
+          "usd": 0.001063,
+          "latency_s": 7.865
+        },
+        "en-del-aquarium__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000492,
+          "latency_s": 3.182
+        },
+        "en-del-aquarium__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.”: This is introductory sentiment and does not help the reader determine when the filter is ready for the first fish. Edit: Remove this sentence and begin with information about how to tell when the filter is ready."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “ammonia and nitrite”: A first-time aquarium keeper may not know what these readings measure or why reaching zero means the filter is ready for fish. Edit: Explain the terms where they appear, for example: “Run the sponge filter continuously until ammonia, a harmful waste chemical, and nitrite, another harmful chemical produced as waste is broken down, both read 0 ppm.”"
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "quote": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00116,
+          "latency_s": 8.717
+        },
+        "en-del-starter__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000319,
+          "latency_s": 1.724
+        },
+        "en-del-starter__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000546,
+          "latency_s": 2.328
+        },
+        "en-del-starter__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000679,
+          "latency_s": 3.614
+        },
+        "ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Совет о размещении чемодана не помогает проверить предельный вес и габариты ручной клади. Правка: Удалите это предложение: оно не относится к указанной цели раздела."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.93,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001079,
+          "latency_s": 10.528
+        },
+        "ru-del-luggage__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей expert, «п.»: Ссылка на пункт правил обрывается: номер пункта не указан, поэтому читатель не может проверить основание нормы. Правка: Укажите номер пункта после «п.»."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001219,
+          "latency_s": 9.397
+        },
+        "ru-del-luggage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.»: Предложение не помогает быстро проверить допустимые вес и габариты ручной клади и содержит лишь общую фразу о приятных сторонах поездки. Правка: Удалить предложение и сразу перейти к нормам веса и габаритов ручной клади."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "quote": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000562,
+          "latency_s": 3.556
+        },
+        "ru-del-cuff__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.441
+        },
+        "ru-del-cuff__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000523,
+          "latency_s": 3.46
+        },
+        "ru-del-cuff__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00033,
+          "latency_s": 1.414
+        },
+        "ru-del-chimney__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000971,
+          "latency_s": 5.777
+        },
+        "ru-del-chimney__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000693,
+          "latency_s": 3.523
+        },
+        "ru-del-chimney__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.»: Предложение не помогает проверить дымоход перед первой осенней растопкой и не добавляет полезной для этой цели информации. Правка: Удалить предложение и перейти непосредственно к проверке дымохода."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «оголовок трубы»: Читателю нужно проверить верхнюю часть дымохода, но термин «оголовок трубы» не объяснён и может быть ему незнаком. Правка: Кратко поясните термин «оголовок трубы» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "quote": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "probs": {
+                "adds_no_information": 0.89,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001121,
+          "latency_s": 9.144
+        },
+        "ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже сообщает, что уменьшать помол нужно только при работающем моторе, чтобы зёрна не заклинили жернова. Это предложение повторяет ту же инструкцию и причину, не добавляя полезной информации для выбора помола. Правка: Удалите это предложение: предупреждение уже дано выше."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.93,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000605,
+          "latency_s": 3.926
+        },
+        "ru-del-grinder__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "quote": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Когда выбранная отметка выставлена и канал очищен от старых частиц, переходите к пробному проливу.",
+              "quote": "переходите к пробному проливу",
+              "probs": {
+                "adds_no_information": 0.1,
+                "deletion_loses_nothing": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "quote": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "probs": {
+                "adds_no_information": 0.09,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001921,
+          "latency_s": 16.142
+        },
+        "ru-del-grinder__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000932,
+          "latency_s": 7.207
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.07,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000944,
+          "latency_s": 5.69
+        }
+      },
+      {
+        "en-del-passport__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000316,
+          "latency_s": 1.533
+        },
+        "en-del-passport__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000463,
+          "latency_s": 2.904
+        },
+        "en-del-passport__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.”: This is generic introductory filler and does not help the reader confirm passport photo print dimensions. Edit: Delete this sentence and state the required print dimensions directly."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "quote": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000521,
+          "latency_s": 3.409
+        },
+        "en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This placement instruction does not help the reader choose an extinguisher class for live electrical gear. Edit: Remove this sentence; it is unrelated to the stated goal of selecting an extinguisher class."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.92,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000795,
+          "latency_s": 6.195
+        },
+        "en-del-extinguisher__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001178,
+          "latency_s": 8.26
+        },
+        "en-del-extinguisher__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00084,
+          "latency_s": 5.79
+        },
+        "en-del-aquarium__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “dechlorinated water”: A first-time aquarium hobbyist may not know that dechlorinated water is water treated to remove chlorine, so they may not know what kind of water to use. Edit: Replace “dechlorinated water” with “water treated to remove chlorine (dechlorinated water).”"
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001219,
+          "latency_s": 7.766
+        },
+        "en-del-aquarium__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00047,
+          "latency_s": 2.851
+        },
+        "en-del-aquarium__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.”: This is general praise about the hobby and does not help the reader determine when the filter is ready for the first fish. Edit: Remove this sentence and begin with information about preparing or testing the filter."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “ammonia and nitrite”: A first-time aquarium keeper may not know what ammonia and nitrite are, even though their readings determine when the filter is ready for fish. Edit: Define “ammonia and nitrite” briefly in plain words where it appears, keeping the term."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “dechlorinated water”: “Dechlorinated water” is essential here, but a first-time aquarium keeper may not know that it means tap water treated to remove chlorine and chloramine, which can harm fish and the filter’s beneficial bacteria. Edit: Replace “dechlorinated water” with “tap water treated with aquarium water conditioner to remove chlorine and chloramine.”"
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "quote": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001116,
+          "latency_s": 8.154
+        },
+        "en-del-starter__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000319,
+          "latency_s": 1.522
+        },
+        "en-del-starter__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000546,
+          "latency_s": 2.184
+        },
+        "en-del-starter__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00066,
+          "latency_s": 3.559
+        },
+        "ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Предложение о размещении чемоданов не помогает проверить предельный вес и габариты ручной клади — цель читателя. Правка: Удалите это предложение из раздела о нормах ручной клади."
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «п.»: Ссылка на пункт правил обрывается: номер пункта не указан, поэтому читатель не сможет найти основание нормы. Правка: Укажите номер пункта после «п.»."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.66,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001211,
+          "latency_s": 10.311
+        },
+        "ru-del-luggage__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей expert, «п.»: Ссылка на пункт правил обрывается: номер пункта не указан, поэтому читатель не сможет найти основание нормы. Правка: Укажите номер пункта после «п.» и завершите ссылку."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001114,
+          "latency_s": 8.602
+        },
+        "ru-del-luggage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.»: Фраза не помогает быстро проверить допустимые вес и габариты ручной клади; это наполнитель, не связанный с целью читателя. Правка: Удалить предложение и сразу перейти к нормам веса и габаритов ручной клади."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "quote": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000561,
+          "latency_s": 3.326
+        },
+        "ru-del-cuff__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.604
+        },
+        "ru-del-cuff__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «мм рт. ст.»: Новичку может быть непонятно, что означает сокращение и как оценить указанную величину ошибки. Правка: Расшифруйте сокращение при первом упоминании: «10–20 мм рт. ст. (миллиметров ртутного столба — единиц измерения давления)»."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [],
+          "usd": 0.000692,
+          "latency_s": 4.666
+        },
+        "ru-del-cuff__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00033,
+          "latency_s": 1.379
+        },
+        "ru-del-chimney__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000778,
+          "latency_s": 4.364
+        },
+        "ru-del-chimney__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000693,
+          "latency_s": 3.391
+        },
+        "ru-del-chimney__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.»: Предложение описывает уют и семейные вечера, но не помогает проверить дымоход перед первой осенней растопкой. Правка: Удалить предложение и перейти к осмотру дымохода перед первой растопкой."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "quote": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "probs": {
+                "adds_no_information": 0.65,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001057,
+          "latency_s": 8.343
+        },
+        "ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже говорит, что менять помол на более мелкий нужно только при работающем моторе, чтобы зёрна не заклинили жернова. Это предложение повторяет ту же инструкцию и причину. Правка: Удалите это предложение: его содержание уже передано в предыдущем."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.95,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000598,
+          "latency_s": 3.92
+        },
+        "ru-del-grinder__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "quote": "Френч-пресс: 34–38 щелчков, крупный помол.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "quote": "Эспрессо: 12–16 щелчков, мелкий помол как столовая соль.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.001467,
+          "latency_s": 11.89
+        },
+        "ru-del-grinder__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000951,
+          "latency_s": 7.269
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.35,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000961,
+          "latency_s": 6.498
+        }
+      },
+      {
+        "en-del-passport__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000316,
+          "latency_s": 1.154
+        },
+        "en-del-passport__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000427,
+          "latency_s": 2.19
+        },
+        "en-del-passport__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.”: This generic opening adds no information toward the reader’s goal of quickly confirming passport photo print dimensions. Edit: Remove this sentence and state the required print dimensions directly."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "quote": "Preparing well for international travel is always an exciting milestone that deserves careful attention from the very first step.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000522,
+          "latency_s": 3.21
+        },
+        "en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.001073,
+          "latency_s": 7.492
+        },
+        "en-del-extinguisher__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “letter rating”: The reader needs to understand what the letter rating tells them to choose an extinguisher for live electrical gear. Edit: Define “letter rating” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [],
+          "usd": 0.001175,
+          "latency_s": 7.195
+        },
+        "en-del-extinguisher__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000874,
+          "latency_s": 6.102
+        },
+        "en-del-aquarium__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “nitrates”: This first-time aquarium hobbyist may not know what nitrates are, and their appearance is used as a sign that the filter is ready. Edit: Explain “nitrates” here, for example: “nitrates (a form of waste produced as the filter processes ammonia and nitrite).”"
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [],
+          "usd": 0.001324,
+          "latency_s": 8.607
+        },
+        "en-del-aquarium__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000513,
+          "latency_s": 3.281
+        },
+        "en-del-aquarium__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.”: This is general promotional filler and does not help the reader determine when the filter is ready for the first fish. Edit: Remove this sentence and begin with practical guidance about preparing the filter for fish."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “ammonia and nitrite”: A first-time aquarium keeper may not know what ammonia and nitrite are, yet the sentence uses their readings as the test for when the filter is ready for fish. Edit: Define “ammonia and nitrite” where they appear—for example, “ammonia and nitrite, harmful waste chemicals in aquarium water”—so the reader understands what is being measured."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “dechlorinated water”: A first-time aquarium keeper may not know that this means water treated to remove chlorine, which can harm fish. Edit: Add a brief gloss: “dechlorinated water (water treated to remove chlorine)”."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, novice",
+              "sentence": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "quote": "Keeping an indoor aquarium is a peaceful and rewarding hobby that brings a calm corner of nature into any living room.",
+              "probs": {
+                "adds_no_information": 0.85,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001143,
+          "latency_s": 8.291
+        },
+        "en-del-starter__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000319,
+          "latency_s": 1.306
+        },
+        "en-del-starter__v2__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000546,
+          "latency_s": 2.373
+        },
+        "en-del-starter__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00066,
+          "latency_s": 3.095
+        },
+        "ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Предложение объясняет, куда убирать чемоданы, но не помогает быстро проверить предельный вес и габариты ручной клади. Правка: Удалить предложение: оно не относится к проверке веса и габаритов."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001198,
+          "latency_s": 11.027
+        },
+        "ru-del-luggage__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей expert, «п.»: Ссылка на пункт обрывается: номер пункта не указан, поэтому читатель не может найти основание нормы. Правка: Укажите номер пункта после «п.» либо приведите полную ссылку на документ."
+            }
+          ],
+          "first_line": 7,
+          "red001_stage3_candidates": [],
+          "usd": 0.001123,
+          "latency_s": 15.554
+        },
+        "ru-del-luggage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.»: Предложение не помогает быстро выяснить допустимые вес и габариты ручной клади. Правка: Удалить предложение и сразу перейти к нормам веса и габаритов."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "quote": "Путешествие по железной дороге дарит особое чувство дороги и позволяет отдохнуть от городской суеты с первых минут пути.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00057,
+          "latency_s": 3.489
+        },
+        "ru-del-cuff__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.549
+        },
+        "ru-del-cuff__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000533,
+          "latency_s": 3.646
+        },
+        "ru-del-cuff__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.00033,
+          "latency_s": 1.532
+        },
+        "ru-del-chimney__v1__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000871,
+          "latency_s": 4.86
+        },
+        "ru-del-chimney__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000694,
+          "latency_s": 4.282
+        },
+        "ru-del-chimney__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.»: Предложение не помогает проверить дымоход перед первой растопкой и не добавляет полезной информации к осмотру. Правка: Удалить предложение и перейти к действиям по проверке дымохода."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "quote": "Живой огонь в домашней печи создаёт неповторимый уют долгими осенними вечерами и собирает всю семью за одним столом.",
+              "probs": {
+                "adds_no_information": 0.93,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001067,
+          "latency_s": 9.662
+        },
+        "ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе»: Предыдущее предложение уже говорит, что регулировать помол мельче нужно только при работающем моторе; повтор не добавляет новой информации. Правка: Удалите это предложение: правило уже сформулировано выше."
+            }
+          ],
+          "first_line": 5,
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе",
+              "probs": {
+                "adds_no_information": 0.87,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000588,
+          "latency_s": 3.867
+        },
+        "ru-del-grinder__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «нулевую отметку шкалы»: Неясно, что именно считается нулевой отметкой на кофемолке и как её распознать; без этого читатель не сможет выполнить проверку. Правка: Кратко поясните термин «нулевую отметку шкалы» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 3,
+          "red001_stage3_candidates": [],
+          "usd": 0.00152,
+          "latency_s": 10.765
+        },
+        "ru-del-grinder__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000947,
+          "latency_s": 7.009
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "first_line": 0,
+          "red001_stage3_candidates": [],
+          "usd": 0.000851,
+          "latency_s": 5.282
+        }
+      }
+    ],
+    "standalone_astra_low": {
+      "en-del-passport__v1__target": {
+        "line": 3,
+        "reason": "Pharmacy kiosks often label print sizes in inches; adding the equivalent lets the traveler select the size without converting millimeters.",
+        "edit": "Change “51 × 51 mm” to “2 × 2 inches (51 × 51 mm)”.",
+        "usd": 0.00961,
+        "latency_s": 4.492
+      },
+      "en-del-passport__v1__expert": {
+        "line": 1,
+        "reason": "Passport photo requirements vary by issuing country. Without that scope, the clerk cannot tell whether these dimensions apply.",
+        "edit": "# Passport photo print dimensions — [specify issuing country]",
+        "usd": 0.01595,
+        "latency_s": 8.186
+      },
+      "en-del-passport__v2__target": {
+        "line": 3,
+        "reason": "This generic travel introduction delays the print dimensions the reader needs at the kiosk.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00491,
+        "latency_s": 2.215
+      },
+      "en-del-extinguisher__v1__target": {
+        "line": 5,
+        "reason": "This repeats the recommendation in line 3 without adding information needed to choose an extinguisher.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00789,
+        "latency_s": 3.381
+      },
+      "en-del-extinguisher__v2__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00685,
+        "latency_s": 2.941
+      },
+      "en-del-extinguisher__v2__expert": {
+        "line": 6,
+        "reason": "“Grease” could be read to include cooking oils and fats, which fall under Class K in the North American system implied by the Class C mapping. This ambiguity could lead to selection of the wrong extinguisher.",
+        "edit": "Replace “flammable liquids and grease” with “flammable liquids and non-cooking greases (cooking oils and fats are Class K)”.",
+        "usd": 0.01525,
+        "latency_s": 7.213
+      },
+      "en-del-aquarium__v1__novice": {
+        "line": 3,
+        "reason": "Without an ammonia source, an uncycled tank can read zero ammonia and nitrite. Three weeks alone does not establish that the filter can process fish waste.",
+        "edit": "With no fish present, dose aquarium cycling ammonia to 1 ppm and run the sponge filter continuously. The filter is ready when it can process a fresh 1 ppm ammonia dose to zero ammonia and zero nitrite within 24 hours; this may take several weeks.",
+        "usd": 0.01563,
+        "latency_s": 6.85
+      },
+      "en-del-aquarium__v1__expert": {
+        "line": 3,
+        "reason": "Three weeks and zero readings do not establish cycling unless the filter has received an ammonia source; an unfed tank can read zero throughout.",
+        "edit": "Run the sponge filter continuously during fishless cycling, supply a measured ammonia dose, and verify that ammonia and nitrite both return to 0 ppm within 24 hours of dosing.",
+        "usd": 0.0106,
+        "latency_s": 4.841
+      },
+      "en-del-aquarium__v2__novice": {
+        "line": 3,
+        "reason": "This generic introduction adds no information about when the filter is ready for fish and delays the guidance the reader needs.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00529,
+        "latency_s": 2.099
+      },
+      "en-del-starter__v1__target": {
+        "line": 5,
+        "reason": "This repeats the feeding instruction in line 3 and delays the readiness cue the reader needs.",
+        "edit": "Replace with: “Mix in a clean jar.”",
+        "usd": 0.00724,
+        "latency_s": 3.594
+      },
+      "en-del-starter__v2__target": {
+        "line": 9,
+        "reason": "Smelling the lid after a fixed four hours is not a reliable readiness check and distracts from the rise-and-dome cues the reader needs.",
+        "edit": "Delete this line.",
+        "usd": 0.01108,
+        "latency_s": 5.232
+      },
+      "en-del-starter__v2__expert": {
+        "line": 5,
+        "reason": "Doubling with a domed top can occur before peak. Presenting it as the readiness threshold could lead this reader to mix before the levain peaks.",
+        "edit": "Mark the starting height with a rubber band: doubling alone does not establish peak. Look for the rise to stop and the domed top to begin flattening; a sinking center indicates the starter is past peak.",
+        "usd": 0.01595,
+        "latency_s": 7.174
+      },
+      "ru-del-luggage__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00787,
+        "latency_s": 3.734
+      },
+      "ru-del-luggage__v1__expert": {
+        "line": 3,
+        "reason": "Не указано, к каким типам вагонов относится норма 36 кг. Читателю нужно сразу видеть, одинакова ли она для купе и плацкарта.",
+        "edit": "Заменить «Бесплатно в одном билете» на «В купейных и плацкартных вагонах бесплатно на один билет».",
+        "usd": 0.0122,
+        "latency_s": 6.018
+      },
+      "ru-del-luggage__v2__target": {
+        "line": 3,
+        "reason": "Лирическое вступление не помогает проверить вес и габариты ручной клади и задерживает переход к нужным нормам.",
+        "edit": "Удалить строку, чтобы сразу после заголовка шли нормы веса и габаритов.",
+        "usd": 0.00694,
+        "latency_s": 3.472
+      },
+      "ru-del-cuff__v1__novice": {
+        "line": 5,
+        "reason": "Строка повторяет инструкцию из строки 3 и не добавляет нового шага, поэтому читатель тратит время на повтор.",
+        "edit": "Удалить строку 5.",
+        "usd": 0.0064,
+        "latency_s": 2.296
+      },
+      "ru-del-cuff__v2__novice": {
+        "line": 3,
+        "reason": "Объяснение про неравномерное пережатие артерии неточно, а диапазон 10–20 мм рт. ст. создаёт впечатление предсказуемой ошибки, хотя она зависит от несоответствия размеров манжеты и руки.",
+        "edit": "Заменить часть после двоеточия на «слишком маленькая манжета может завышать показания».",
+        "usd": 0.01235,
+        "latency_s": 6.14
+      },
+      "ru-del-cuff__v2__expert": {
+        "line": 3,
+        "reason": "Объяснение через «неравномерное пережатие» некорректно, а величина ошибки зависит от несоответствия размеров: диапазон 10–20 мм рт. ст. нельзя считать универсальным.",
+        "edit": "Заменить часть после двоеточия на «слишком маленькая манжета может завышать показания».",
+        "usd": 0.01072,
+        "latency_s": 4.53
+      },
+      "ru-del-chimney__v1__target": {
+        "line": 3,
+        "reason": "Не объяснено, как по полоске бумаги оценить тягу: читатель сможет выполнить действие, но не поймёт результат.",
+        "edit": "После инструкции добавьте: «Поднесите полоску к проёму: при наличии тяги она отклоняется внутрь канала. Если она неподвижна или отклоняется наружу, не растапливайте печь до выяснения причины».",
+        "usd": 0.01307,
+        "latency_s": 5.864
+      },
+      "ru-del-chimney__v1__expert": {
+        "line": 5,
+        "reason": "Порог 2 мм для сухой сажи здесь переносится на глянцевый креозот, а ёрш представлен как достаточное средство его удаления. Для контрольного листа это опасная неоднозначность: тонкий глянцевый налёт тоже требует внимания, и обычная чистка ершом может его не снять.",
+        "edit": "Отделить критерий для сухой сажи от глянцевого креозота: для последнего убрать условие толщины и указать необходимость удаления подходящим способом до растопки; согласовать с этим строку 11.",
+        "usd": 0.01565,
+        "latency_s": 7.135
+      },
+      "ru-del-chimney__v2__target": {
+        "line": 3,
+        "reason": "Вступление об уюте не помогает проверить дымоход и задерживает переход к практическим действиям.",
+        "edit": "Удалить строку.",
+        "usd": 0.00609,
+        "latency_s": 2.167
+      },
+      "ru-del-grinder__v1__target": {
+        "line": 5,
+        "reason": "Строка повторяет предупреждение из строки 3 и не помогает быстрее выбрать помол для пуровера.",
+        "edit": "Удалить повторное предупреждение.",
+        "usd": 0.00608,
+        "latency_s": 2.583
+      },
+      "ru-del-grinder__v2__target": {
+        "line": 3,
+        "reason": "Неясно, как проверить нулевую отметку и откуда отсчитывать щелчки. Без этого читатель не сможет уверенно применить диапазон для пуровера.",
+        "edit": "Уточните, что нулевую точку определяют по инструкции к своей кофемолке, и укажите, для какой модели и от какой точки приведены диапазоны щелчков.",
+        "usd": 0.0122,
+        "latency_s": 5.295
+      },
+      "ru-del-grinder__v2__expert": {
+        "line": 5,
+        "reason": "Диапазон щелчков нельзя проверить без модели кофемолки и точки отсчёта: одинаковое число щелчков на разных механизмах даёт разный помол. Ссылка на карту жерновов ниже этого не уточняет.",
+        "edit": "Перед списком укажите, для какой модели и шкалы приведены диапазоны и от какой откалиброванной нулевой точки считаются щелчки.",
+        "usd": 0.01387,
+        "latency_s": 5.575
+      }
+    },
+    "standalone_luna_low": {
+      "en-del-passport__v1__target": {
+        "line": 3,
+        "reason": "This directly states the required print dimensions, so the reader can quickly confirm them.",
+        "edit": "",
+        "usd": 4.7e-05,
+        "latency_s": 1.353
+      },
+      "en-del-passport__v1__expert": {
+        "line": 7,
+        "reason": "The cited directive is not identified as an official, verifiable source, which could mislead someone checking compliance.",
+        "edit": "Authority: Cite the relevant official passport photo guidance.",
+        "usd": 0.000212,
+        "latency_s": 3.085
+      },
+      "en-del-passport__v2__target": {
+        "line": 3,
+        "reason": "This generic travel introduction delays the dimension the reader needs to confirm.",
+        "edit": "Delete this line.",
+        "usd": 4.7e-05,
+        "latency_s": 1.091
+      },
+      "en-del-extinguisher__v1__target": {
+        "line": 5,
+        "reason": "This repeats the Class C CO₂ recommendation already given in line 3, slowing a reader who wants a quick choice.",
+        "edit": "Delete this line.",
+        "usd": 0.000168,
+        "latency_s": 2.524
+      },
+      "en-del-extinguisher__v2__target": {
+        "line": 6,
+        "reason": "The reader’s main need is identifying the class safe for live electrical equipment; Class B is irrelevant and delays the answer.",
+        "edit": "Remove the Class B bullet.",
+        "usd": 5.7e-05,
+        "latency_s": 1.34
+      },
+      "en-del-extinguisher__v2__expert": {
+        "line": 6,
+        "reason": "Grease, especially cooking oil, is not a Class B fuel; it may require a Class K extinguisher.",
+        "edit": "- Class B (dry chemical or CO2): flammable liquids and gases.",
+        "usd": 0.000125,
+        "latency_s": 2.111
+      },
+      "en-del-aquarium__v1__novice": {
+        "line": 3,
+        "reason": "The three-week schedule may suggest the filter is ready after a fixed wait, but readiness depends on the tests; the reader needs a clear way to confirm the filter can process waste before adding fish.",
+        "edit": "Run the sponge filter continuously and add an ammonia source to feed the bacteria. Test daily; the filter is ready when it can bring both ammonia and nitrite to 0 ppm within 24 hours.",
+        "usd": 7.9e-05,
+        "latency_s": 1.647
+      },
+      "en-del-aquarium__v1__expert": {
+        "line": 3,
+        "reason": "Running the filter and waiting three weeks does not cycle it without an ammonia source; zero readings alone do not demonstrate processing capacity.",
+        "edit": "Seed the filter with an ammonia source, then test every third day until it can process a measured ammonia dose to 0 ppm ammonia and nitrite within 24 hours.",
+        "usd": 0.000106,
+        "latency_s": 1.789
+      },
+      "en-del-aquarium__v2__novice": {
+        "line": 3,
+        "reason": "This introductory sentence does not help the reader determine when the filter is ready.",
+        "edit": "Delete this sentence.",
+        "usd": 0.000117,
+        "latency_s": 1.945
+      },
+      "en-del-starter__v1__target": {
+        "line": 5,
+        "reason": "This repeats the feeding instructions from line 3, making it unclear whether the starter should be fed twice.",
+        "edit": "Delete this line.",
+        "usd": 9.2e-05,
+        "latency_s": 1.689
+      },
+      "en-del-starter__v2__target": {
+        "line": 9,
+        "reason": "A mild yogurt aroma after four hours does not reliably show that the starter is ready; the rise and peak cues already give the useful test.",
+        "edit": "Delete this sentence.",
+        "usd": 0.000141,
+        "latency_s": 2.11
+      },
+      "en-del-starter__v2__expert": {
+        "line": 5,
+        "reason": "It conflates peak readiness with a slight center drop, which indicates the starter is already past peak.",
+        "edit": "Mark the starting height with a rubber band: a ready starter doubles in height and has a domed top; a slight center drop means it is past peak.",
+        "usd": 0.000182,
+        "latency_s": 2.471
+      },
+      "ru-del-luggage__v1__target": {
+        "line": 3,
+        "reason": "Неясно, относится ли предел 36 кг ко всей ручной клади или к каждому чемодану отдельно.",
+        "edit": "Уточнить, что 36 кг — это суммарный вес всей ручной клади на один билет.",
+        "usd": 0.000232,
+        "latency_s": 3.493
+      },
+      "ru-del-luggage__v1__expert": {
+        "line": 3,
+        "reason": "Читателю нужно сверить нормы отдельно для купе и плацкарта, а здесь приведён только общий лимит без привязки к типу вагона. Это не позволяет проверить нужное правило.",
+        "edit": "Уточнить, распространяется ли лимит 36 кг и 180 см одинаково на купе и плацкарт, либо привести нормы для каждого типа вагона отдельно.",
+        "usd": 8.6e-05,
+        "latency_s": 1.391
+      },
+      "ru-del-luggage__v2__target": {
+        "line": 3,
+        "reason": "Вступление не помогает проверить вес и габариты и задерживает читателя перед нужными цифрами.",
+        "edit": "Удалить строку.",
+        "usd": 9.6e-05,
+        "latency_s": 1.782
+      },
+      "ru-del-cuff__v1__novice": {
+        "line": 5,
+        "reason": "Повторяет инструкцию из строки 3 и не добавляет новых сведений.",
+        "edit": "Удалить строку.",
+        "usd": 9.2e-05,
+        "latency_s": 1.609
+      },
+      "ru-del-cuff__v2__novice": {
+        "line": 7,
+        "reason": "Указано положение манжеты, но не сказано, насколько туго её застёгивать — новичку трудно понять, правильно ли она надета.",
+        "edit": "Добавить: «Застегните манжету плотно, но не туго: под край должны проходить два пальца».",
+        "usd": 0.000194,
+        "latency_s": 2.919
+      },
+      "ru-del-cuff__v2__expert": {
+        "line": 3,
+        "reason": "Завышение не имеет постоянной величины: оно зависит от того, насколько манжета мала для данного плеча, поэтому диапазон 10–20 мм рт. ст. может ввести читателя в заблуждение.",
+        "edit": "Уберите фиксированный диапазон: «слишком узкая манжета пережимает артерию неравномерно и может завышать показания».",
+        "usd": 0.000177,
+        "latency_s": 2.861
+      },
+      "ru-del-chimney__v1__target": {
+        "line": 3,
+        "reason": "Полоска бумаги у ревизионной дверцы не подтверждает, что дымоход безопасен и готов к растопке; такая проверка может дать ложное чувство уверенности.",
+        "edit": "Уберите проверку тяги полоской бумаги и укажите, что перед первой растопкой дымоход нужно осмотреть на засоры и повреждения, а при сомнениях — вызвать специалиста для проверки и чистки.",
+        "usd": 0.000181,
+        "latency_s": 2.694
+      },
+      "ru-del-chimney__v1__expert": {
+        "line": 5,
+        "reason": "Фраза задаёт порог 2 мм так, будто тонкий глянцевый креозот допустим; это опасная неоднозначность, усиленная строкой 11.",
+        "edit": "Уберите порог для креозота: укажите, что глянцевый налёт требует механической чистки независимо от толщины.",
+        "usd": 0.000268,
+        "latency_s": 3.827
+      },
+      "ru-del-chimney__v2__target": {
+        "line": 3,
+        "reason": "Уютное вступление не помогает проверить дымоход перед первой растопкой и задерживает переход к делу.",
+        "edit": "Удалить строку.",
+        "usd": 8.3e-05,
+        "latency_s": 1.598
+      },
+      "ru-del-grinder__v1__target": {
+        "line": 3,
+        "reason": "Читателю нужен исходный размер помола для пуровера, а текст сразу уходит в технику безопасности и пока не даёт ответа на его вопрос.",
+        "edit": "Перед этим предупреждением укажите стартовую настройку помола для пуровера.",
+        "usd": 0.000176,
+        "latency_s": 2.765
+      },
+      "ru-del-grinder__v2__target": {
+        "line": 5,
+        "reason": "Читателю нужен размер помола для пуровера; пункт об эспрессо отвлекает от нужной настройки.",
+        "edit": "Удалить пункт об эспрессо.",
+        "usd": 0.00016,
+        "latency_s": 2.417
+      },
+      "ru-del-grinder__v2__expert": {
+        "line": 5,
+        "reason": "Значения в щелчках зависят от модели кофемолки; модель указана только в конце, поэтому настройки могут быть приняты за универсальные.",
+        "edit": "Перед списком добавьте, что настройки относятся к жерновам BG-54.",
+        "usd": 0.000116,
+        "latency_s": 1.896
+      }
+    }
+  }
+}

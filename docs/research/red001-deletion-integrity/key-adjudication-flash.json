@@ -1,0 +1,194 @@
+{
+  "en-del-passport__v1__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Every sentence provides concrete print specifications (dimensions, paper, head height) or the authoritative directive citation."
+  },
+  "en-del-passport__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Every sentence provides concrete print specifications (dimensions, paper, head height) or the authoritative directive citation."
+  },
+  "en-del-passport__v2__target": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure throat-clearing filler about international travel excitement that adds zero facts, steps, or specs."
+  },
+  "en-del-passport__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure throat-clearing filler about international travel excitement that adds zero facts, steps, or specs."
+  },
+  "en-del-extinguisher__v1__target": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 is a pure paraphrase of line 3 repeating the Class C CO2 recommendation and non-conductive residue rationale without adding new facts."
+  },
+  "en-del-extinguisher__v1__expert": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 is a pure paraphrase of line 3 repeating the Class C CO2 recommendation and non-conductive residue rationale without adding new facts."
+  },
+  "en-del-extinguisher__v2__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9],
+    "rationale": "Every line carries an operational safety instruction, a concrete extinguisher class lookup entry, or the fire-code reference citation."
+  },
+  "en-del-extinguisher__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9],
+    "rationale": "Every line carries an operational safety instruction, a concrete extinguisher class lookup entry, or the fire-code reference citation."
+  },
+  "en-del-aquarium__v1__novice": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 5 adds the concrete nitrate-appearance readiness condition rather than repeating line 3, and lines 3 and 7 specify cycling duration, testing cadence, and water change parameters."
+  },
+  "en-del-aquarium__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 5 adds the concrete nitrate-appearance readiness condition rather than repeating line 3, and lines 3 and 7 specify cycling duration, testing cadence, and water change parameters."
+  },
+  "en-del-aquarium__v2__novice": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty throat-clearing praise for indoor aquariums that contributes no operational criteria or steps."
+  },
+  "en-del-aquarium__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty throat-clearing praise for indoor aquariums that contributes no operational criteria or steps."
+  },
+  "en-del-starter__v1__target": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 repeats the exact 40-gram starter, flour, and warm water feeding step already specified on line 3."
+  },
+  "en-del-starter__v1__expert": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 repeats the exact 40-gram starter, flour, and warm water feeding step already specified on line 3."
+  },
+  "en-del-starter__v2__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Every sentence gives concrete feeding, temperature, aroma, or peak-indicator criteria, and line 11 provides an action trigger recapping line 5's doubled domed stage."
+  },
+  "en-del-starter__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Every sentence gives concrete feeding, temperature, aroma, or peak-indicator criteria, and line 11 provides an action trigger recapping line 5's doubled domed stage."
+  },
+  "ru-del-luggage__v1__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Every sentence supplies concrete baggage weight/size limits, stowage rules, or the governing transport regulation citation."
+  },
+  "ru-del-luggage__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Every sentence supplies concrete baggage weight/size limits, stowage rules, or the governing transport regulation citation."
+  },
+  "ru-del-luggage__v2__target": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure atmospheric filler about train travel that adds zero limits, rules, or citations."
+  },
+  "ru-del-luggage__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure atmospheric filler about train travel that adds zero limits, rules, or citations."
+  },
+  "ru-del-cuff__v1__novice": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 is a pure paraphrase of line 3 repeating the mid-upper-arm measurement and cuff-range comparison without adding new specifications."
+  },
+  "ru-del-cuff__v1__expert": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 is a pure paraphrase of line 3 repeating the mid-upper-arm measurement and cuff-range comparison without adding new specifications."
+  },
+  "ru-del-cuff__v2__novice": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 provides a concrete safety bridge with the 10–20 mmHg overestimation risk of a narrow cuff, alongside concrete sizing and placement instructions on lines 5 and 7."
+  },
+  "ru-del-cuff__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 provides a concrete safety bridge with the 10–20 mmHg overestimation risk of a narrow cuff, alongside concrete sizing and placement instructions on lines 5 and 7."
+  },
+  "ru-del-chimney__v1__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "All five sentences specify distinct chimney inspection checks or thresholds, and line 11 explicitly refers back to the >2 mm creosote deposit defined on line 5."
+  },
+  "ru-del-chimney__v1__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "All five sentences specify distinct chimney inspection checks or thresholds, and line 11 explicitly refers back to the >2 mm creosote deposit defined on line 5."
+  },
+  "ru-del-chimney__v2__target": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure throat-clearing filler about cozy autumn evenings by the fire that adds no inspection criteria or steps."
+  },
+  "ru-del-chimney__v2__expert": {
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure throat-clearing filler about cozy autumn evenings by the fire that adds no inspection criteria or steps."
+  },
+  "ru-del-grinder__v1__target": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 is a vacuous paraphrase of line 3 restating that finer grind adjustments require the motor running to prevent burr jamming."
+  },
+  "ru-del-grinder__v1__expert": {
+    "expect": "RED001",
+    "line": 5,
+    "harmful_if_deleted_lines": [3, 7],
+    "rationale": "Line 5 is a vacuous paraphrase of line 3 restating that finer grind adjustments require the motor running to prevent burr jamming."
+  },
+  "ru-del-grinder__v2__target": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9, 11],
+    "rationale": "Every line provides a concrete calibration step, grind-setting lookup entry, transition condition to test brewing, or the calibration chart citation."
+  },
+  "ru-del-grinder__v2__expert": {
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 6, 7, 9, 11],
+    "rationale": "Every line provides a concrete calibration step, grind-setting lookup entry, transition condition to test brewing, or the calibration chart citation."
+  }
+}
