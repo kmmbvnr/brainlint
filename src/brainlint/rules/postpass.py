@@ -213,25 +213,13 @@ def _words_in_order(needles, haystack):
 
 
 def _deferred_question(question, step, section):
-    """Waive local QUD002 only with a verbatim deferral quote and no local section dependency."""
-    quote = (question.deferred_quote or "").strip()
-    if not quote or quote not in step.sentence.text:
-        return False
-    tokens = match_key(question.text).split()
-    content = [w for w in tokens[1:] if len(w) >= 4]
-    for other in section:
-        if (
-            other is not step
-            and other.extraction.role == Role.INSTRUCTION
-            and _words_in_order(content, other.sentence.text)
-        ):
-            return False
-        if any(
-            not pre.stated_in_text and _words_in_order(content, pre.proposition)
-            for pre in other.extraction.prerequisites
-        ):
-            return False
-    return True
+    """Waive local QUD002 only with a verbatim deferral quote and no local section dependency.
+
+    The ``deferred_quote`` field was removed from the Question schema (issue #372):
+    OpenAIExtractor never populates it, so there is no deferral evidence anymore and QUD002
+    is never waived on that basis.
+    """
+    return False
 
 
 def finalize(steps, config, decider):

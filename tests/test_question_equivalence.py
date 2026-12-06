@@ -3,21 +3,15 @@ import pytest
 from tests.test_rule_decider import evaluate
 
 
-@pytest.mark.parametrize(
-    ("heading", "equivalent_to", "equivalent"),
-    [
-        ("Why does the float stick under load?", None, False),
-        ("Why does the float stick under load?", "heading-1", True),
-        ("Why does the float stick at rest?", None, False),
-    ],
-)
-def test_equivalence_preserves_scope_and_anchors(heading, equivalent_to, equivalent):
+def test_equivalence_preserves_scope_and_anchors():
+    """Without the removed equivalent_to field, a paraphrased question under a heading stays open
+    (no hand-filled equivalence can drive closure grouping anymore)."""
     question = "What makes the float jam under load?"
-    opened = {"id": "q", "text": question}
-    if equivalent_to:
-        opened["equivalent_to"] = equivalent_to
     rows = [
-        (question, {"role": "open_question", "questions_opened": [opened]}),
+        (
+            "Why does the float stick under load?",
+            {"role": "open_question", "questions_opened": [{"id": "q", "text": question}]},
+        ),
         (
             "The frame bends under load.",
             {
@@ -26,14 +20,11 @@ def test_equivalence_preserves_scope_and_anchors(heading, equivalent_to, equival
             },
         ),
     ]
-    model = evaluate(rows, heading=f"# {heading}\n\n").analysis.reader_outcomes[0]
-    assert bool(model["open_questions"]) != equivalent
-    links = [event for event in model["history"] if event["kind"].startswith("equivalent")]
-    if equivalent:
-        assert links[0]["heading_line"] == 1 and links[0]["line"] == 3
-        assert links[1]["line"] == 5
-    else:
-        assert not links
+    model = evaluate(
+        rows, heading="# Why does the float stick under load?\n\n"
+    ).analysis.reader_outcomes[0]
+    assert [q["text"] for q in model["open_questions"]] == ["Why does the float stick under load?"]
+    assert not any(e["kind"].startswith("equivalent") for e in model["history"])
 
 
 @pytest.mark.parametrize("grounded", [False, True])
@@ -58,47 +49,15 @@ def test_negative_expectation_is_distinct_from_expecting_failure(grounded):
         assert [q["text"] for q in model["open_questions"]] == [heading, question]
 
 
-@pytest.mark.parametrize(
-    ("lang", "heading", "paraphrase", "answer", "equivalent_to", "closed"),
-    [
-        (
-            "en",
-            "Why does the sensor drift in humid air?",
-            "What causes the sensor reading to wander in moisture?",
-            "Condensation alters the dielectric constant.",
-            "heading-1",
-            True,
-        ),
-        (
-            "en",
-            "Why does the sensor drift in humid air?",
-            "What causes the sensor reading to wander in moisture?",
-            "Condensation alters the dielectric constant.",
-            "missing-id",
-            False,
-        ),
-        (
-            "ru",
-            "Почему датчик дрейфует при высокой влажности?",
-            "Отчего показания датчика уходят в сыром воздухе?",
-            "Конденсат меняет диэлектрическую проницаемость.",
-            "heading-1",
-            True,
-        ),
-    ],
-)
-def test_independent_typed_question_equivalence(
-    lang, heading, paraphrase, answer, equivalent_to, closed
-):
+def test_independent_typed_question_equivalence():
+    """Without the removed equivalent_to field, an open question under a heading stays open:
+    no hand-filled equivalence can drive closure grouping anymore."""
+    paraphrase = "What causes the sensor reading to wander in moisture?"
+    answer = "Condensation alters the dielectric constant."
     rows = [
         (
             paraphrase,
-            {
-                "role": "open_question",
-                "questions_opened": [
-                    {"id": "q1", "text": paraphrase, "equivalent_to": equivalent_to}
-                ],
-            },
+            {"role": "open_question", "questions_opened": [{"id": "q1", "text": paraphrase}]},
         ),
         (
             answer,
@@ -106,6 +65,9 @@ def test_independent_typed_question_equivalence(
         ),
     ]
     model = evaluate(
-        rows, heading=f"## {heading}\n\n", overrides={"lang": lang}
+        rows, heading="## Why does the sensor drift in humid air?\n\n"
     ).analysis.reader_outcomes[0]
-    assert (not model["open_questions"]) is closed
+    assert [q["text"] for q in model["open_questions"]] == [
+        "Why does the sensor drift in humid air?"
+    ]
+    assert not any(e["kind"].startswith("equivalent") for e in model["history"])

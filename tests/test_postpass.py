@@ -173,14 +173,11 @@ def test_cli_and_python_api_agree_on_extraction_only_recording(capsys, tmp_path)
         ),
     ],
 )
-@pytest.mark.parametrize("deferred", [False, True])
 def test_only_deferred_comparison_is_exempt(
-    lang, question, preview, other, local, unrelated, needed, deferred
+    lang, question, preview, other, local, unrelated, needed
 ):
-    def check(text, *, needs_answer=False, deferred_quote=None):
+    def check(text, *, needs_answer=False):
         q_compare = {"id": "compare", "text": question}
-        if deferred_quote is not None:
-            q_compare["deferred_quote"] = deferred_quote
         qs = [q_compare, {"id": "tools", "text": other}]
         rows = [(f"Item {i}.", {"role": "claim"}) for i in range(4)]
         rows.append((text, {"role": "claim", "questions_opened": qs}))
@@ -195,23 +192,14 @@ def test_only_deferred_comparison_is_exempt(
             s.rule_id == "QUD002" for s in result.analysis.steps[4].personas[0].decision.signals
         )
 
-    if deferred:
-        # Without explicit grounded deferral, untyped previews abstain from waiving QUD002.
-        assert check(preview) == 2
-        # With verbatim deferral evidence, only the deferred question is waived.
-        assert check(preview, deferred_quote=preview) == 1
-        # A fabricated quote not present in the sentence cannot waive QUD002.
-        assert check(preview, deferred_quote="fabricated future pointer") == 2
-        # Even when deferred, a later local instruction requiring the answer cancels the waiver.
-        assert check(preview, needs_answer=True, deferred_quote=preview) == 2
-        return
+    # Without the removed deferred_quote field, untyped previews abstain from waiving QUD002.
+    assert check(preview) == 2
     assert check(local) == 2
     assert check(unrelated) == 2
     assert check(preview, needs_answer=True) == 2
 
 
-@pytest.mark.parametrize("deferred", [False, True])
-def test_named_preview_does_not_absorb_another_owner_or_question(deferred):
+def test_named_preview_does_not_absorb_another_owner_or_question():
     rows = [
         (t, {})
         for t in ("Unroll the map.", "Check the margins.", "Open the ledger.", "Turn the page.")
@@ -223,28 +211,21 @@ def test_named_preview_does_not_absorb_another_owner_or_question(deferred):
         "Which scale should we use?",
     ]
     opened = [{"id": f"q{i}", "text": q} for i, q in enumerate(questions)]
-    if deferred:
-        opened[0]["deferred_quote"] = "The next chapter identifies its publisher"
     rows.append((source, {"questions_opened": opened}))
     result = evaluate(rows)
     (finding,) = [d for d in result.diagnostics if d.rule_id == "QUD002"]
-    if deferred:
-        assert questions[0] not in finding.message
-        assert all(q in finding.message for q in questions[1:])
-        return
     assert all(q in finding.message for q in questions)
     assert all(item["quote"] == source for item in finding.metrics["evidence"]["target"])
 
 
 @pytest.mark.parametrize(
-    ("lang", "preview", "question", "other", "quote", "local_step"),
+    ("lang", "preview", "question", "other", "local_step"),
     [
         (
             "en",
             "Appendix B compares compression ratios across codecs.",
             "Which compression ratios do the other codecs reach?",
             "Which port serves health checks?",
-            "Appendix B compares compression ratios",
             "Check which compression ratios the other codecs reach before shipping.",
         ),
         (
@@ -252,17 +233,16 @@ def test_named_preview_does_not_absorb_another_owner_or_question(deferred):
             "В приложении Б мы сравним скорость архиваторов на больших файлах.",
             "Какова скорость архиваторов на больших файлах?",
             "Какой порт слушает сервис?",
-            "В приложении Б мы сравним скорость архиваторов",
             "Проверьте скорость архиваторов на больших файлах перед запуском.",
         ),
     ],
 )
-def test_independent_grounded_deferral_and_local_override(
-    lang, preview, question, other, quote, local_step
-):
+def test_no_deferral_without_deferred_quote(lang, preview, question, other, local_step):
+    """Without the removed deferred_quote field, no QUD002 waiver is possible:
+    every open question under a section heading is flagged."""
     base = [(f"Step {i}.", {"role": "claim"}) for i in range(4)]
     opened = [
-        {"id": "q_def", "text": question, "deferred_quote": quote},
+        {"id": "q_def", "text": question},
         {"id": "q_other", "text": other},
     ]
     res_deferred = evaluate(
@@ -273,7 +253,7 @@ def test_independent_grounded_deferral_and_local_override(
             s.rule_id == "QUD002"
             for s in res_deferred.analysis.steps[4].personas[0].decision.signals
         )
-        == 1
+        == 2
     )
 
     res_needed = evaluate(

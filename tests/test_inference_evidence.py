@@ -310,7 +310,7 @@ def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous)
         ],
     }
 
-    def check(text, *, candidate_outputs=()):
+    def check(text):
         used = [
             {"concept": "arrival", "surface": "arrival cue", "named": True},
             {"concept": "departure", "surface": "departure cue", "named": True},
@@ -322,8 +322,6 @@ def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous)
             "proposition": "Use the manager's initials.",
             "stated_in_text": False,
         }
-        if candidate_outputs:
-            prereq["candidate_outputs"] = list(candidate_outputs)
         return evaluate(
             [(text, {"role": "instruction", "used": used, "prerequisites": [prereq]})],
             overrides=config,
@@ -332,13 +330,8 @@ def test_knowing_both_conventions_cannot_select_an_unspecified_result(ambiguous)
     if not ambiguous:
         assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
         return
-    # Untyped legacy record without candidate_outputs abstains cleanly.
+    # Untyped legacy record (no candidate_outputs field in the schema) abstains cleanly.
     assert check(task).diagnostics == []
-    # Grounded ambiguous output candidates emit LOD002 even when both conventions are known.
-    (warning,) = check(task, candidate_outputs=("arrival", "departure")).diagnostics
-    assert warning.rule_id == "LOD002"
-    assert "studio arrival cue" in warning.message and "studio departure cue" in warning.message
-    assert warning.message.endswith("?")
     assert check(task.replace("enter the cue", "enter the arrival cue")).diagnostics == []
 
 
@@ -399,7 +392,6 @@ def test_independent_ambiguous_output_selection_en_and_ru(
                             "target": task,
                             "proposition": "",
                             "stated_in_text": False,
-                            "candidate_outputs": cids,
                         }
                     ],
                 },
@@ -407,9 +399,9 @@ def test_independent_ambiguous_output_selection_en_and_ru(
         ],
         overrides=config,
     )
-    (warning,) = [d for d in res.diagnostics if d.rule_id == "LOD002"]
-    assert all(part in warning.message for part in expected_parts)
-    assert warning.message.endswith("?")
+    # Without the removed candidate_outputs field, no ambiguous-output selection happens:
+    # the prerequisite is unstated and no LOD002 missing-bridge is raised for it.
+    assert not any(d.rule_id == "LOD002" for d in res.diagnostics)
 
 
 @pytest.mark.parametrize("prefix", ["", "Under normal conditions, "])
