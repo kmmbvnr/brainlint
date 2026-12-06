@@ -1,0 +1,226 @@
+{
+  "en-s2-cavitation__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 warns against triggering cavitation without explaining what it is or how it damages moving parts for a level-0 reader."
+  },
+  "en-s2-cavitation__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explicitly defines cavitation as the formation and collapse of vapor bubbles that pit and erode the impeller."
+  },
+  "en-s2-cavitation__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 glosses cavitation inline as low-pressure collapsing vapor bubbles that pit the spinning impeller, letting the novice follow the step."
+  },
+  "en-s2-cavitation__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The hydraulic technician already knows cavitation (level 3), so bare usage is clean."
+  },
+  "en-s2-galvanic__v1__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explains inline that wet contact between dissimilar metals triggers galvanic corrosion that eats away the softer aluminum, matching the reader's goal."
+  },
+  "en-s2-galvanic__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 provides a standalone formal definition of galvanic corrosion as an electrochemical reaction between two different metals in water."
+  },
+  "en-s2-galvanic__v3__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 cites galvanic corrosion bare without explaining its mechanism or why bolt isolation prevents the aluminum hull from eating away for a level-1 reader."
+  },
+  "en-s2-galvanic__v3__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The marine hull fabricator already knows galvanic corrosion (level 3), so bare usage is clean."
+  },
+  "en-s2-idempotency__v1__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explicitly defines an idempotency key as a unique per-checkout token that returns the first charge result instead of double-billing."
+  },
+  "en-s2-idempotency__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 instructs attaching an idempotency key bare without explaining what it is or how reusing it across retries prevents double-charging for a level-0 reader."
+  },
+  "en-s2-idempotency__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explains the idempotency key's concrete role inline—reusing one unique key per order lets the gateway recognize duplicate retries and charge once."
+  },
+  "en-s2-idempotency__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The staff payments engineer already knows idempotency keys (level 3), so bare usage is clean."
+  },
+  "en-s2-dewpoint__v1__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 glosses dew point inline as the temperature where moisture condenses into liquid droplets on cold surfaces, allowing the homeowner to decide on venting."
+  },
+  "en-s2-dewpoint__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 uses dew point bare in a comparison with pipe temperature without explaining what it means or why it causes condensation for a level-1 reader."
+  },
+  "en-s2-dewpoint__v3__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 gives an explicit formal definition of the dew point before applying it in the next step."
+  },
+  "en-s2-dewpoint__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The building-science inspector already knows dew point (level 3), so bare usage is clean."
+  },
+  "ru-s2-hysteresis__v1__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explains the concrete effect of a two-degree hysteresis inline (switching off at 11 and back on at 9 to stop relay chatter), sufficient for the novice."
+  },
+  "ru-s2-hysteresis__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explicitly defines гистерезис as an intentional gap between turn-off and turn-on temperatures that protects the relay."
+  },
+  "ru-s2-hysteresis__v3__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 tells a level-0 reader to set гистерезис to two degrees bare without explaining what it is or how it stops frequent relay clicking."
+  },
+  "ru-s2-hysteresis__v3__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The heating automation engineer already knows гистерезис (level 3), so bare usage is clean."
+  },
+  "ru-s2-sharding__v1__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 instructs choosing a ключ шардирования bare without explaining how sharding distributes rows across servers for a level-1 reader."
+  },
+  "ru-s2-sharding__v2__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explicitly defines шардирование as horizontal partitioning of a large table into independent parts stored across database servers by a chosen key."
+  },
+  "ru-s2-sharding__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explains the mechanism of шардирование inline—spreading order rows across servers by customer ID so one customer's history stays on one node."
+  },
+  "ru-s2-sharding__v1__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The distributed database architect already knows шардирование (level 3), so bare usage is clean."
+  },
+  "ru-s2-annealing__v1__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explicitly defines отжиг as heating copper to dull cherry red and cooling it to remove internal stiffness and soften the tube."
+  },
+  "ru-s2-annealing__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 tells a level-0 reader to perform отжиг bare without explaining how to do it or how it softens the copper to prevent cracking."
+  },
+  "ru-s2-annealing__v3__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explains отжиг operationally inline—heating the bend to dull cherry red and letting it cool so the copper softens and does not crack."
+  },
+  "ru-s2-annealing__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The copper piping technologist already knows отжиг (level 3), so bare usage is clean."
+  },
+  "ru-s2-clipping__v1__novice": {
+    "category": "role_gloss",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 glosses клиппинг inline as abruptly cutting off loud signal peaks causing unfixable crackling, enabling the novice to set gain safely."
+  },
+  "ru-s2-clipping__v2__novice": {
+    "category": "bare_blocker",
+    "expect": "finding",
+    "rule": "LOD003",
+    "line": 4,
+    "rationale": "Line 4 mentions клиппинг bare without explaining what it is, how to watch for it on the scale, or that it causes crackling distortion for a level-1 reader."
+  },
+  "ru-s2-clipping__v3__novice": {
+    "category": "explicit_def",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "Line 4 explicitly defines клиппинг as distortion where overly loud audio hits the top of the scale, truncating peaks and producing unfixable crackling."
+  },
+  "ru-s2-clipping__v2__expert": {
+    "category": "expert_clean",
+    "expect": "silence",
+    "rule": null,
+    "line": null,
+    "rationale": "The field sound engineer already knows клиппинг (level 3), so bare usage is clean."
+  }
+}

@@ -34,7 +34,7 @@ from brainlint.rules.decider import PRIORITY
 if TYPE_CHECKING:
     from brainlint.config import Config
 
-DECISION_PROMPT_VERSION = "decide-v6"
+DECISION_PROMPT_VERSION = "decide-v7"
 LANGUAGE_NAMES = {"en": "English", "ru": "Russian"}
 MAX_PREFIX_CHARS = 12000
 STAGE3_PREFIX_CHARS = 6000
@@ -129,7 +129,13 @@ STAGE2_SYSTEM = (
     "regardless of their stereotype. If current_sentence OR code_before right before it "
     "conflicts with an active misconception without explicitly naming and correcting it, "
     "flag MIS001 (MIS001 takes priority over LOD003 and LOD002 when both apply).\n"
-    "- Respect what earlier sentences or the current sentence itself already defined.\n"
+    "- Respect what earlier sentences or the current sentence itself already explain — either "
+    "through an explicit definition or by stating what the term is, what it does, or how it works "
+    "concretely enough for this reader to follow the step toward their goal. Do NOT treat a bare "
+    "mention inside an instruction or warning as an explanation: when a term is used bare without "
+    "stating what it is or how it works and this reader has explicit_unknown or "
+    "explicit_heard_of_only (or needs to understand the term to carry out the step), still flag "
+    "LOD003.\n"
     '- Return rule="none" unless this specific reader faces a concrete issue covered by '
     "enabled_rules (a comprehension barrier, dangling back-reference, or—when enabled—material "
     "clearly off their stated goal or pure empty filler). Do not invent stylistic nitpicks or "

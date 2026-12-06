@@ -1,0 +1,295 @@
+{
+  "study": "lod003-stage2-role-gloss",
+  "issue": 387,
+  "description": "8 distinct non-mirrored EN+RU topics (zero overlap with #383 or any prior study), each with 3 shuffled variants (v1..v3) covering explicit definition, inline role/mechanism gloss, and bare level 0-1 blocker, plus expert controls. Variant letters are shuffled per topic for independent blind key authorship.",
+  "topics": [
+    {
+      "id": "en-s2-cavitation",
+      "lang": "en",
+      "target_term": "cavitation",
+      "concepts": {
+        "cavitation": "cavitation",
+        "impeller": "impeller"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Home gardener installing a shallow-well irrigation pump for the first time",
+          "goal": "Prime and run the pump cleanly without damaging its moving parts.",
+          "overlay": {"cavitation": 0, "impeller": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Hydraulic pump technician who services centrifugal water pumps daily",
+          "goal": "Review the pump start-up card for accuracy.",
+          "overlay": {"cavitation": 3, "impeller": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Priming a garden irrigation pump\n\nFill the pump casing with clean water through the top plug before closing the cap.\nNever throttle the intake valve while the pump is running, or you will trigger cavitation inside the housing.\nOpen the discharge valve slowly until steady water flows from the hose.\n"
+        },
+        "v2": {
+          "text": "# Priming a garden irrigation pump\n\nFill the pump casing with clean water through the top plug before closing the cap.\nCavitation is the formation and violent collapse of low-pressure vapor bubbles inside a starved pump, which pits and erodes the spinning impeller.\nKeep the intake valve fully open while running, then open the discharge valve slowly.\n"
+        },
+        "v3": {
+          "text": "# Priming a garden irrigation pump\n\nFill the pump casing with clean water through the top plug before closing the cap.\nKeep the intake valve fully open while running so low pressure does not form collapsing vapor bubbles—known as cavitation—that pit the spinning impeller.\nOpen the discharge valve slowly until steady water flows from the hose.\n"
+        }
+      }
+    },
+    {
+      "id": "en-s2-galvanic",
+      "lang": "en",
+      "target_term": "galvanic corrosion",
+      "concepts": {
+        "galvanic_corrosion": "galvanic corrosion",
+        "stainless_steel": "stainless steel"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "First-time aluminum fishing boat owner mounting new rod-holder brackets",
+          "goal": "Fasten stainless-steel brackets to the aluminum hull so the hull metal does not eat away.",
+          "overlay": {"galvanic_corrosion": 1, "stainless_steel": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Marine hull fabricator specializing in welded aluminum workboats",
+          "goal": "Check the bracket installation note.",
+          "overlay": {"galvanic_corrosion": 3, "stainless_steel": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Mounting brackets on an aluminum boat\n\nDrill the mounting holes cleanly and wipe off every metal shaving before placing the bracket.\nPlace nylon washers and bedding paste between the stainless bolt and the aluminum hull so wet contact between the two dissimilar metals does not trigger galvanic corrosion that eats away the softer aluminum.\nTighten each locknut snugly without crushing the nylon washer.\n"
+        },
+        "v2": {
+          "text": "# Mounting brackets on an aluminum boat\n\nDrill the mounting holes cleanly and wipe off every metal shaving before placing the bracket.\nGalvanic corrosion is an electrochemical reaction that rapidly eats away the less noble metal when two different metals touch in the presence of water.\nIsolate every stainless bolt from the aluminum hull with nylon washers and bedding paste.\n"
+        },
+        "v3": {
+          "text": "# Mounting brackets on an aluminum boat\n\nDrill the mounting holes cleanly and wipe off every metal shaving before placing the bracket.\nIsolate every stainless bolt from the aluminum hull to prevent galvanic corrosion.\nTighten each locknut snugly without crushing the washer.\n"
+        }
+      }
+    },
+    {
+      "id": "en-s2-idempotency",
+      "lang": "en",
+      "target_term": "idempotency key",
+      "concepts": {
+        "idempotency_key": "idempotency key",
+        "http_retry": "HTTP retry"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Junior web developer integrating a payment gateway for the first time",
+          "goal": "Retry timed-out card charges safely without double-charging customers.",
+          "overlay": {"idempotency_key": 0, "http_retry": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Staff payments platform engineer designing charge APIs",
+          "goal": "Verify the retry safety note for SDK users.",
+          "overlay": {"idempotency_key": 3, "http_retry": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Retrying timed-out card charges safely\n\nStore the checkout order in your database before sending the charge request to the payment gateway.\nAn idempotency key is a unique token generated per checkout attempt that tells the gateway to return the first charge's result instead of billing the card a second time on retries.\nReuse the same token across every automatic HTTP retry for that order.\n"
+        },
+        "v2": {
+          "text": "# Retrying timed-out card charges safely\n\nStore the checkout order in your database before sending the charge request to the payment gateway.\nAttach a fresh idempotency key to every checkout request before enabling automatic HTTP retries.\nLog the gateway response status before marking the order paid.\n"
+        },
+        "v3": {
+          "text": "# Retrying timed-out card charges safely\n\nStore the checkout order in your database before sending the charge request to the payment gateway.\nSend one unique idempotency key per checkout order and reuse it on every HTTP retry so the gateway recognizes duplicate requests and charges the card only once.\nLog the gateway response status before marking the order paid.\n"
+        }
+      }
+    },
+    {
+      "id": "en-s2-dewpoint",
+      "lang": "en",
+      "target_term": "dew point",
+      "concepts": {
+        "dew_point": "dew point",
+        "dehumidifier": "dehumidifier"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Homeowner deciding whether to open crawl-space vents on a humid July afternoon",
+          "goal": "Keep wooden floor joists dry instead of accidentally causing water droplets under the house.",
+          "overlay": {"dew_point": 1, "dehumidifier": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Residential building-science inspector evaluating crawl-space moisture",
+          "goal": "Check the summer ventilation rule of thumb.",
+          "overlay": {"dew_point": 3, "dehumidifier": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Keeping a crawl space dry in summer\n\nMeasure the surface temperature of the cool basement pipes and floor joists with a handheld thermometer.\nKeep the outside vents closed whenever outdoor humid air would cool below its dew point—the temperature where invisible moisture condenses into liquid droplets on those cold surfaces.\nRun a small dehumidifier inside the sealed space to hold indoor moisture steady.\n"
+        },
+        "v2": {
+          "text": "# Keeping a crawl space dry in summer\n\nMeasure the surface temperature of the cool basement pipes and floor joists with a handheld thermometer.\nKeep the outside vents closed whenever the outdoor dew point rises above the pipe temperature.\nRun a small dehumidifier inside the sealed space to hold indoor moisture steady.\n"
+        },
+        "v3": {
+          "text": "# Keeping a crawl space dry in summer\n\nMeasure the surface temperature of the cool basement pipes and floor joists with a handheld thermometer.\nThe dew point is the temperature to which air must cool before its water vapor condenses into liquid water droplets.\nKeep outside vents closed whenever outdoor air has a higher dew point than the cold pipes, and run a dehumidifier instead.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-s2-hysteresis",
+      "lang": "ru",
+      "target_term": "гистерезис",
+      "concepts": {
+        "hysteresis": "гистерезис",
+        "thermostat": "термостат"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Владелец гаража, впервые настраивающий электронный термостат для настенного обогревателя",
+          "goal": "Настроить термостат так, чтобы реле не щёлкало каждые тридцать секунд около целевой температуры.",
+          "overlay": {"hysteresis": 0, "thermostat": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер по автоматизации систем отопления",
+          "goal": "Проверить памятку по настройке электронного термостата.",
+          "overlay": {"hysteresis": 3, "thermostat": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Настройка термостата обогревателя в гараже\n\nУстановите желаемую температуру воздуха в гараже на уровне десяти градусов тепла.\nЗадайте гистерезис два градуса, чтобы обогреватель выключался при одиннадцати градусах и снова включался только после остывания до девяти, не щёлкая реле каждую минуту.\nПроверьте через час, что датчик не попадает под прямой поток тёплого воздуха.\n"
+        },
+        "v2": {
+          "text": "# Настройка термостата обогревателя в гараже\n\nУстановите желаемую температуру воздуха в гараже на уровне десяти градусов тепла.\nГистерезис — это намеренный зазор между температурой выключения и повторного включения обогревателя, который защищает реле от частого дребезга.\nЗадайте зазор два градуса и проверьте, что датчик не обдувается напрямую.\n"
+        },
+        "v3": {
+          "text": "# Настройка термостата обогревателя в гараже\n\nУстановите желаемую температуру воздуха в гараже на уровне десяти градусов тепла.\nВыставьте в меню гистерезис два градуса перед сохранением настроек.\nПроверьте через час, что датчик не попадает под прямой поток тёплого воздуха.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-s2-sharding",
+      "lang": "ru",
+      "target_term": "шардирование",
+      "concepts": {
+        "sharding": "шардирование",
+        "database_index": "индекс базы данных"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Разработчик интернет-магазина, чья таблица заказов перестала помещаться на одном сервере БД",
+          "goal": "Понять, как выбрать ключ распределения заказов между серверами без медленных общих запросов.",
+          "overlay": {"sharding": 1, "database_index": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Архитектор распределённых баз данных",
+          "goal": "Проверить краткую рекомендацию по выбору ключа распределения.",
+          "overlay": {"sharding": 3, "database_index": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Распределение таблицы заказов по серверам\n\nСначала проверьте, что медленные запросы уже ускорены с помощью обычного индекса базы данных.\nПеред переездом выберите ключ шардирования по номеру покупателя.\nПрогоните типовые отчёты на тестовом стенде, чтобы убедиться в отсутствии лишних сетевых обращений.\n"
+        },
+        "v2": {
+          "text": "# Распределение таблицы заказов по серверам\n\nСначала проверьте, что медленные запросы уже ускорены с помощью обычного индекса базы данных.\nШардирование — это горизонтальное разбиение одной большой таблицы на независимые части, хранящиеся на разных серверах базы данных по выбранному ключу.\nРазбейте заказы по номеру покупателя, чтобы вся история одного клиента лежала на одном сервере.\n"
+        },
+        "v3": {
+          "text": "# Распределение таблицы заказов по серверам\n\nСначала проверьте, что медленные запросы уже ускорены с помощью обычного индекса базы данных.\nПри шардировании разносите строки таблицы заказов по разным серверам по номеру покупателя, чтобы вся история одного клиента хранилась на одном узле без опроса всех серверов.\nПрогоните типовые отчёты на тестовом стенде, чтобы убедиться в скорости выборки.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-s2-annealing",
+      "lang": "ru",
+      "target_term": "отжиг",
+      "concepts": {
+        "annealing": "отжиг",
+        "copper_tube": "медная трубка"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Домашний мастер, впервые сгибающий медную трубку при ремонте дачного водопровода",
+          "goal": "Согнуть трубку под прямым углом так, чтобы она не треснула и не сплющилась на изгибе.",
+          "overlay": {"annealing": 0, "copper_tube": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Технолог по монтажу медных трубопроводов",
+          "goal": "Проверить инструкцию по подготовке меди к гибке.",
+          "overlay": {"annealing": 3, "copper_tube": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Гибка медной трубки без трещин\n\nОчистите участок сгиба на медной трубке от грязи и отметьте середину будущего угла маркером.\nОтжиг — это нагрев меди до тускло-вишнёвого свечения с последующим остыванием, который снимает внутреннюю жёсткость металла и делает трубку мягкой перед гибкой.\nПосле остывания согните трубку плавно с помощью пружины, чтобы стенки не сплющились.\n"
+        },
+        "v2": {
+          "text": "# Гибка медной трубки без трещин\n\nОчистите участок сгиба на медной трубке от грязи и отметьте середину будущего угла маркером.\nПроведите отжиг участка сгиба перед тем, как вставлять трубку в трубогиб.\nПосле остывания согните трубку плавно с помощью пружины, чтобы стенки не сплющились.\n"
+        },
+        "v3": {
+          "text": "# Гибка медной трубки без трещин\n\nОчистите участок сгиба на медной трубке от грязи и отметьте середину будущего угла маркером.\nСмягчите жёсткую медь с помощью отжига: прогрейте участок сгиба горелкой до тускло-вишнёвого цвета и дайте ему остыть, чтобы металл стал податливым и не треснул.\nПосле остывания согните трубку плавно с помощью пружины, чтобы стенки не сплющились.\n"
+        }
+      }
+    },
+    {
+      "id": "ru-s2-clipping",
+      "lang": "ru",
+      "target_term": "клиппинг",
+      "concepts": {
+        "clipping": "клиппинг",
+        "microphone_gain": "усиление микрофона"
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий журналист, впервые записывающий интервью на портативный рекордер",
+          "goal": "Выставить уровень записи так, чтобы громкий смех собеседника не испортил дорожку хрипом.",
+          "overlay": {"clipping": 1, "microphone_gain": 2},
+          "misconceptions": []
+        },
+        {
+          "id": "expert",
+          "stereotype": "Звукорежиссёр выездной записи на телевидении",
+          "goal": "Проверить памятку по выставлению входного уровня перед интервью.",
+          "overlay": {"clipping": 3, "microphone_gain": 3},
+          "misconceptions": []
+        }
+      ],
+      "variants": {
+        "v1": {
+          "text": "# Настройка уровня микрофона перед интервью\n\nПопросите собеседника сказать пару фраз громким голосом и посмотрите на шкалу рекордера.\nУбавьте усиление микрофона так, чтобы пики держались ниже нуля и не возникал клиппинг — резкое срезание верхушек слишком громкого сигнала, которое даёт неисправимый хрип в записи.\nСохраните запас громкости около десяти децибел на случай внезапного смеха.\n"
+        },
+        "v2": {
+          "text": "# Настройка уровня микрофона перед интервью\n\nПопросите собеседника сказать пару фраз громким голосом и посмотрите на шкалу рекордера.\nУбавьте усиление микрофона, чтобы на громких фразах не появлялся клиппинг.\nСохраните запас громкости около десяти децибел на случай внезапного смеха.\n"
+        },
+        "v3": {
+          "text": "# Настройка уровня микрофона перед интервью\n\nПопросите собеседника сказать пару фраз громким голосом и посмотрите на шкалу рекордера.\nКлиппинг — это искажение, при котором слишком громкий звук упирается в потолок шкалы, его пики срезаются, и на записи появляется неисправимый хрип.\nУбавьте усиление микрофона и оставьте запас около десяти децибел на случай внезапного смеха.\n"
+        }
+      }
+    }
+  ]
+}
