@@ -1,0 +1,357 @@
+{
+  "adjudicator": "Blind Adjudicator A",
+  "model": "pro",
+  "conversation_id": "686d1bbd-f2c5-4dd9-92f8-6325a6334808",
+  "golden_adjudications": [
+    {
+      "row_id": "G01",
+      "d14_class": "d14_true_undefined",
+      "introducing_line": null,
+      "reason": "For a Python beginner with coroutine at level 0, L4 treats coroutine as known while describing it only via other level-0 terms (await, event loop, selector, sockets, future) without explaining that it is a pausable function."
+    },
+    {
+      "row_id": "G02",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 4,
+      "reason": "L3 contrasts Git storage against 'a chain of changes' and L4 immediately specifies 'a full snapshot of every file, and identical files are stored only once,' making the meaning of full snapshot clear to this Git novice."
+    },
+    {
+      "row_id": "G03",
+      "d14_class": "d14_true_undefined",
+      "introducing_line": null,
+      "reason": "For an ORM developer with flush (fsync) at level 0, L3 uses 'flushes that log to disk' without explaining that flushing forces buffered writes onto persistent disk storage rather than leaving them in memory."
+    },
+    {
+      "row_id": "G04",
+      "d14_class": "not_a_term",
+      "introducing_line": null,
+      "reason": "'Report the commit as successful' in L4 is a plain-English descriptive verb phrase rather than an opaque technical term, and an ORM developer already understands reporting commit success to a client."
+    },
+    {
+      "row_id": "G05",
+      "d14_class": "not_a_term",
+      "introducing_line": null,
+      "reason": "'Half-written data page' in L7 combines an everyday transparent modifier ('half-written') with 'data page,' which was already explicitly defined in L3 as one of the 8 KB blocks storing a table."
+    },
+    {
+      "row_id": "G06",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 8,
+      "reason": "L8 immediately explains 'replays the log' inline in the same sentence as 'and repeats every change that had not reached the data pages yet,' building on L3's introduction of change records."
+    },
+    {
+      "row_id": "G07",
+      "d14_class": "not_a_term",
+      "introducing_line": null,
+      "reason": "'Half-written' in L4 is an ordinary, self-explanatory English adjective modifying 'a data page,' which is already defined inline in the same sentence."
+    },
+    {
+      "row_id": "G08",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 8,
+      "reason": "L8 explains 'replays the log' in the very same sentence via the immediate gloss 'and repeats every change that had not reached the data pages yet.'"
+    },
+    {
+      "row_id": "G09",
+      "d14_class": "d14_true_undefined",
+      "introducing_line": null,
+      "reason": "For a junior IDE user with commit_parents at level 0, L7 uses Git's parent-pointer terminology ('has two parents') without explaining what a commit parent is or how a commit references preceding commits."
+    },
+    {
+      "row_id": "G10",
+      "d14_class": "not_a_term",
+      "introducing_line": null,
+      "reason": "'Backup panel' in L3 is a UI panel label obvious to a reader stereotyped as a 'First-time user of the backup panel' trying to recover a lost file, not an unexplained technical concept."
+    },
+    {
+      "row_id": "G11",
+      "d14_class": "d14_true_undefined",
+      "introducing_line": null,
+      "reason": "For a novice with image_layer at level 0, L3 states that each Dockerfile instruction creates a separate 'слой образа' without defining what an image layer is or how Docker reuses cached layers."
+    },
+    {
+      "row_id": "G12",
+      "d14_class": "d14_true_undefined",
+      "introducing_line": null,
+      "reason": "For a target reader with image_layer at level 1 (heard-of only), L3–L5 never define what an image layer is or how layer reuse speeds up rebuilds."
+    },
+    {
+      "row_id": "G13",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 6,
+      "reason": "L6 immediately explains the role and categories of 'уровень важности' in the same sentence: 'чтобы потом отделить ошибки от отладочных сообщений.'"
+    },
+    {
+      "row_id": "G14",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 4,
+      "reason": "L3 specifies that the browser sends 'запрос OPTIONS' before a PUT request, and the immediate next sentence L4 explains its gatekeeper role: only if PUT is in the server's Access-Control-Allow-Methods reply does the browser send the real request."
+    },
+    {
+      "row_id": "G15",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 4,
+      "reason": "For a target backend developer who already knows Access-Control-Allow-Methods (level 2) and has heard of OPTIONS (level 1), L3–L4 explain that the OPTIONS request precedes the real PUT request and checks whether PUT is listed in Access-Control-Allow-Methods."
+    },
+    {
+      "row_id": "G16",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 7,
+      "reason": "After L6 defines ETag as a content fingerprint, L7 explicitly introduces the 'If-None-Match' header inline as how the browser checks a stale copy by repeating that fingerprint (and L8 gives the 304 outcome)."
+    },
+    {
+      "row_id": "G17",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 5,
+      "reason": "L5 explicitly introduces 'OPTIONS' inline before the colon as the request the browser sends to ask permission first ('Поэтому браузер сначала спрашивает разрешения: отправляет запрос OPTIONS...')."
+    },
+    {
+      "row_id": "G18",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 6,
+      "reason": "Following L5's statement that the browser asks permission, L6 inline explains the role of 'Access-Control-Allow-Methods' as the server's response header checked for PUT before the real request is sent."
+    },
+    {
+      "row_id": "G19",
+      "d14_class": "d14_true_undefined",
+      "introducing_line": null,
+      "reason": "For a junior who has never written a migration and has table_lock at level 0, L8 mentions a long transaction locking the table ('заблокирует таблицу') without explaining what a table lock blocks or how it affects running queries."
+    },
+    {
+      "row_id": "G20",
+      "d14_class": "not_a_term",
+      "introducing_line": null,
+      "reason": "'Приложение старой версии продолжит работать, пока выкатывается новая' in L10 is a plain-language explanatory clause describing rolling deployment behavior rather than a technical term."
+    },
+    {
+      "row_id": "G21",
+      "d14_class": "introduced_in_context",
+      "introducing_line": 3,
+      "reason": "L3 uses the plain phrase 'числовым адресам' and immediately explains its role and gives a concrete example: 'Компьютеры в сети находят друг друга не по именам, а по числовым адресам, например 203.0.113.10.'"
+    },
+    {
+      "row_id": "G22",
+      "d14_class": "not_a_term",
+      "introducing_line": null,
+      "reason": "'Копии' in L3 is an everyday Russian word ('copy') rather than technical jargon, and it is obvious to a file-literate user opening the copy panel to recover a lost file."
+    },
+    {
+      "row_id": "G23",
+      "d14_class": "not_a_term",
+      "introducing_line": null,
+      "reason": "'Копию' in L3 is an ordinary word for a previous version of a file (also referred to in L4–L5 as 'содержимое файла' and 'нужная версия') for a user restoring a lost file."
+    }
+  ],
+  "d9_adjudications": [
+    {
+      "row_id": "D01",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "The reviewer knows linters rather than phonetics, and L25 lists 'phonemes' without defining it, so a brief gloss ('individual speech sounds') genuinely clarifies the lowest data-model unit and bridges to L26."
+    },
+    {
+      "row_id": "D02",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 45,
+      "reason": "L45 first mentions 'a bundled CMU pronunciation dictionary' and immediately clarifies 'dictionary variants' via 'must hold across the readings,' making an extra parenthetical definition redundant."
+    },
+    {
+      "row_id": "D03",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "L52 drops the proper name 'Kokoro' (and 'Silero') without explicitly stating it is a speech model, so identifying it as the Kokoro speech model helps a reviewer unfamiliar with TTS."
+    },
+    {
+      "row_id": "D04",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Mean absolute word-duration error' in L75 is a transparent descriptive statistical phrase that a Python developer can read directly from its constituent words in context."
+    },
+    {
+      "row_id": "D05",
+      "d14_class": "d14_true_undefined",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "Although 'reading model' is not yet defined within the visible L1–L41 excerpt, L39 is explicitly a high-level topic sentence ending in a colon immediately before the pipeline diagram block, so defining it inline before the diagram is low-value noise."
+    },
+    {
+      "row_id": "D06",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 68,
+      "reason": "L62 introduces shared reading data and L68 immediately defines 'common data model' in the very next sentence ('It represents text as paragraphs and sentences containing tokens and pauses; tokens contain syllables and phonemes'), making the edit redundant."
+    },
+    {
+      "row_id": "D07",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Simulated tank' in L72 is an anaphoric descriptive reference to the 'leaky air tank' model introduced two sentences earlier on L72 alongside 'air cost' and 'breath groups.'"
+    },
+    {
+      "row_id": "D08",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Breath demand' in L93 is a plain-English table label immediately exemplified in the adjacent column ('A breath group may exceed the configured limit'), so expanding the heading adds clutter."
+    },
+    {
+      "row_id": "D09",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Pitch' and 'intonation' in L96 are everyday English words whose rule scope is already explained in the adjacent table column, so defining them inline adds patronizing bloat."
+    },
+    {
+      "row_id": "D10",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Syntax analysis' in L133 is standard terminology well known to a Python linter developer and already paired with 'parsing' on L128."
+    },
+    {
+      "row_id": "D11",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'The simulated reading' in L9 is a descriptive phrase referring to Airlint's aloud-reading estimates introduced in L7, and adding 'how the text may sound' in an overview list is unnecessary."
+    },
+    {
+      "row_id": "D12",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 71,
+      "reason": "The very next sentence on L71 immediately illustrates 'document boundaries' with concrete Markdown examples ('For example, Markdown headings and paragraphs... list items and table cells'), making an inline gloss redundant."
+    },
+    {
+      "row_id": "D13",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 86,
+      "reason": "L86 mentions the 'bundled CMU pronunciation dictionary' and begins the flagged sentence itself with 'Pronunciation variants,' directly clarifying 'dictionary variants.'"
+    },
+    {
+      "row_id": "D14",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Neutral-speech tank' in L93 is a transparent compound combining the 'tank' already introduced in L91 with everyday 'neutral-speech,' so an extra parenthetical gloss is redundant."
+    },
+    {
+      "row_id": "D15",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 107,
+      "reason": "L107's table header explicitly labels the column 'Rules' (following L105 on enabled rules), so adding '(the identifier for a specific Airlint rule)' inside the table cell for AIR001 is pointless noise."
+    },
+    {
+      "row_id": "D16",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Dialogue and list modes' in L114 uses ordinary self-explanatory words following 'by mode,' making definitions of 'dialogue' and 'list' unnecessary bloat."
+    },
+    {
+      "row_id": "D17",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "The reviewer has no background in phonetics and L43 only shows 'Phoneme' in a hierarchy without defining it as a speech-sound unit, so glossing 'фонемы' on L50 helps them understand what consumes simulated air."
+    },
+    {
+      "row_id": "D18",
+      "d14_class": "introduced_in_context",
+      "utility": "harmful",
+      "introducing_line": 87,
+      "reason": "L51 already defines the optional neural speech models (and explicitly states 'Он не генерирует звук') while L87 identifies 'моделью Kokoro' inside tts.py, and the suggested edit falsely claims Kokoro 'converts text into speech' in Airlint, directly contradicting L51."
+    },
+    {
+      "row_id": "D19",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 98,
+      "reason": "The adjacent table column on the very same line L98 explicitly explains what the 'PRO' prefix checks, so repeating a definition in the prefix cell is redundant."
+    },
+    {
+      "row_id": "D20",
+      "d14_class": "d14_true_undefined",
+      "utility": "harmful",
+      "introducing_line": null,
+      "reason": "In the visible L1–L5 excerpt 'replay-based' is not yet explained, but complying with the suggested edit ('which reprocesses recorded inputs') would distort replay execution by implying it replays inputs rather than recorded model outputs/signals."
+    },
+    {
+      "row_id": "D21",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 101,
+      "reason": "L99's column headers ('IDs', 'Intended concern') and L101's parallel list ('Overload, missing bridges, undefined terms') already define what 'LOD001' denotes in the table, making an inline gloss redundant."
+    },
+    {
+      "row_id": "D22",
+      "d14_class": "d14_true_undefined",
+      "utility": "harmful",
+      "introducing_line": null,
+      "reason": "While 'expert-boredom window' is never defined before its passing mention in L139, the suggested edit ('the number of sentences an expert can read before boredom is flagged') misleads the reviewer by omitting redundancy/repetition from L103 and implying any five sentences trigger boredom."
+    },
+    {
+      "row_id": "D23",
+      "d14_class": "d14_true_undefined",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "Although 'окно скуки эксперта' is not defined prior to L56, it appears only as an illustrative example of a threshold change (D23) alongside L49's mention of repetition ('RED — повтор'), so expanding or replacing the named concept here is low-value noise."
+    },
+    {
+      "row_id": "D24",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "The reviewer explicitly has no background in discourse theory and L1–L65 never explains 'риторическая роль,' so adding a brief Russian gloss with examples helps them understand what the extractor outputs."
+    },
+    {
+      "row_id": "D25",
+      "d14_class": "not_a_term",
+      "utility": "unnecessary",
+      "introducing_line": null,
+      "reason": "'Spans' in L200 is standard terminology for a Python developer and is immediately surrounded by 'длину и позиции' and 'строки, колонки,' making an extra definition unnecessary."
+    },
+    {
+      "row_id": "D26",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "For a Python reviewer unfamiliar with discourse theory, 'риторическую роль' is introduced in L23 without explanation, and clarifying its meaning helps them understand the extractor's structured output."
+    },
+    {
+      "row_id": "D27",
+      "d14_class": "introduced_in_context",
+      "utility": "unnecessary",
+      "introducing_line": 85,
+      "reason": "L83 and L85 already explain how Markdown masking blanks code blocks, comments, front matter, link destinations, and URLs while preserving text length, so glossing 'маскирование' again on L116 is redundant."
+    },
+    {
+      "row_id": "D28",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "For a front-end developer who has only used an ORM, L12 only showed WHERE and L33 introduces SQL 'ORDER BY' clauses without explanation, so glossing that they control result sorting helps connect indexes to a slow list page."
+    },
+    {
+      "row_id": "D29",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "For a synchronous Django developer who has never used async, L42 introduces 'coroutine object' for the first time while only saying what calling the function does not do, so briefly explaining what the returned object represents genuinely clarifies how deferred async execution works."
+    },
+    {
+      "row_id": "D30",
+      "d14_class": "d14_true_undefined",
+      "utility": "helpful",
+      "introducing_line": null,
+      "reason": "For a web developer who does not know cryptography and assumes certificate keys encrypt traffic, L29 drops 'общего секрета' unexplained, so clarifying that browser and server derive a shared value to protect data directly prevents confusion."
+    }
+  ]
+}
