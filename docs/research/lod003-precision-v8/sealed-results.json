@@ -1,0 +1,2982 @@
+{
+  "study": "lod003-precision-v8",
+  "issues": [
+    394,
+    395
+  ],
+  "total_usd": 0.514217,
+  "summary": {
+    "before_v7_k3": {
+      "mean": {
+        "nat_ctrl_silence": 2.6667,
+        "str_ctrl_silence": 5,
+        "all_ctrl_silence": 7.6667,
+        "bare_hit": 10,
+        "expert_silence": 9,
+        "p376_pos_hit": 7.3333,
+        "emitted_total": 23,
+        "emitted_helpful": 17.3333,
+        "helpful_share": 0.7533,
+        "usd": 0.0247,
+        "mean_latency_s": 4.3137
+      },
+      "sd": {
+        "nat_ctrl_silence": 0.5774,
+        "str_ctrl_silence": 0.0,
+        "all_ctrl_silence": 0.5774,
+        "bare_hit": 0.0,
+        "expert_silence": 1.0,
+        "p376_pos_hit": 1.1547,
+        "emitted_total": 1.0,
+        "emitted_helpful": 1.1547,
+        "helpful_share": 0.0278,
+        "usd": 0.0004,
+        "mean_latency_s": 0.1807
+      }
+    },
+    "before_v7_passes": [
+      {
+        "nat_ctrl_silence": 3,
+        "str_ctrl_silence": 5,
+        "bare_hit": 10,
+        "expert_silence": 10,
+        "p376_pos_hit": 8,
+        "emitted_total": 24,
+        "emitted_helpful": 18,
+        "all_ctrl_silence": 8,
+        "helpful_share": 0.75,
+        "usd": 0.025065,
+        "mean_latency_s": 4.435
+      },
+      {
+        "nat_ctrl_silence": 3,
+        "str_ctrl_silence": 5,
+        "bare_hit": 10,
+        "expert_silence": 8,
+        "p376_pos_hit": 8,
+        "emitted_total": 23,
+        "emitted_helpful": 18,
+        "all_ctrl_silence": 8,
+        "helpful_share": 0.7826,
+        "usd": 0.024617,
+        "mean_latency_s": 4.4
+      },
+      {
+        "nat_ctrl_silence": 2,
+        "str_ctrl_silence": 5,
+        "bare_hit": 10,
+        "expert_silence": 9,
+        "p376_pos_hit": 6,
+        "emitted_total": 22,
+        "emitted_helpful": 16,
+        "all_ctrl_silence": 7,
+        "helpful_share": 0.7273,
+        "usd": 0.024345,
+        "mean_latency_s": 4.106
+      }
+    ],
+    "after_v8_k3": {
+      "mean": {
+        "nat_ctrl_silence": 3.3333,
+        "str_ctrl_silence": 5.3333,
+        "all_ctrl_silence": 8.6667,
+        "bare_hit": 10,
+        "expert_silence": 9,
+        "p376_pos_hit": 6.3333,
+        "emitted_total": 19.6667,
+        "emitted_helpful": 16.3333,
+        "helpful_share": 0.8307,
+        "usd": 0.0215,
+        "mean_latency_s": 4.1917
+      },
+      "sd": {
+        "nat_ctrl_silence": 1.1547,
+        "str_ctrl_silence": 0.5774,
+        "all_ctrl_silence": 0.5774,
+        "bare_hit": 0.0,
+        "expert_silence": 0.0,
+        "p376_pos_hit": 0.5774,
+        "emitted_total": 0.5774,
+        "emitted_helpful": 0.5774,
+        "helpful_share": 0.0269,
+        "usd": 0.0018,
+        "mean_latency_s": 0.1277
+      }
+    },
+    "after_v8_passes": [
+      {
+        "nat_ctrl_silence": 2,
+        "str_ctrl_silence": 6,
+        "bare_hit": 10,
+        "expert_silence": 9,
+        "p376_pos_hit": 7,
+        "emitted_total": 20,
+        "emitted_helpful": 17,
+        "all_ctrl_silence": 8,
+        "helpful_share": 0.85,
+        "usd": 0.023543,
+        "mean_latency_s": 4.045
+      },
+      {
+        "nat_ctrl_silence": 4,
+        "str_ctrl_silence": 5,
+        "bare_hit": 10,
+        "expert_silence": 9,
+        "p376_pos_hit": 6,
+        "emitted_total": 19,
+        "emitted_helpful": 16,
+        "all_ctrl_silence": 9,
+        "helpful_share": 0.8421,
+        "usd": 0.020649,
+        "mean_latency_s": 4.278
+      },
+      {
+        "nat_ctrl_silence": 4,
+        "str_ctrl_silence": 5,
+        "bare_hit": 10,
+        "expert_silence": 9,
+        "p376_pos_hit": 6,
+        "emitted_total": 20,
+        "emitted_helpful": 16,
+        "all_ctrl_silence": 9,
+        "helpful_share": 0.8,
+        "usd": 0.020317,
+        "mean_latency_s": 4.252
+      }
+    ],
+    "standalone_astra_low": {
+      "nat_ctrl_silence": 0,
+      "str_ctrl_silence": 3,
+      "bare_hit": 10,
+      "expert_silence": 6,
+      "p376_pos_hit": 8,
+      "emitted_total": 29,
+      "emitted_helpful": 18,
+      "all_ctrl_silence": 3,
+      "helpful_share": 0.6207,
+      "usd": 0.37068,
+      "mean_latency_s": 5.154
+    },
+    "standalone_luna_low": {
+      "nat_ctrl_silence": 1,
+      "str_ctrl_silence": 2,
+      "bare_hit": 10,
+      "expert_silence": 2,
+      "p376_pos_hit": 8,
+      "emitted_total": 33,
+      "emitted_helpful": 18,
+      "all_ctrl_silence": 3,
+      "helpful_share": 0.5455,
+      "usd": 0.005001,
+      "mean_latency_s": 2.131
+    }
+  },
+  "runs": {
+    "before_v7_passes": [
+      {
+        "en-nat-ui-label__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “deduplication”: You have only heard the word “backup,” and “deduplication” is unfamiliar. The instruction asks you to enable it without explaining what it does. Edit: Add a brief explanation where the term appears, such as: “Enable deduplication—a setting that stores identical data only once—before creating the first backup pool.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000631,
+          "latency_s": 4.837
+        },
+        "en-nat-ui-label__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00042,
+          "latency_s": 3.104
+        },
+        "en-nat-ui-label__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000472,
+          "latency_s": 4.14
+        },
+        "en-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “then report the refill as complete in the app”: The reader has only been told to inspect the salt level; the sentence never tells them to add salt before marking the refill complete. Edit: Before this clause, instruct the reader to add salt pellets without filling above the mark, then wait for the crust to settle before reporting completion."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000693,
+          "latency_s": 5.234
+        },
+        "en-nat-clause__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “resin regeneration”: The reader does not know what resin regeneration is, so they cannot tell what schedule to adjust or how to do it. The instruction also does not explain how this step relates to safely topping up the salt tank. Edit: Define “resin regeneration” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000607,
+          "latency_s": 3.863
+        },
+        "en-nat-clause__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000565,
+          "latency_s": 3.668
+        },
+        "ru-nat-ui-word__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000681,
+          "latency_s": 5.31
+        },
+        "ru-nat-ui-word__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «vCard»: Термин «vCard» незнаком читателю, а без пояснения непонятно, какой формат нужно проверить перед переносом контактов. Правка: Заменить на: «Перед переносом проверьте совместимость со старым телефоном формата экспорта vCard — файла для переноса контактов между устройствами»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Нажмите кнопку восстановления и проверьте, что номера вернулись в книгу.»: Не сказано, где находится кнопка восстановления и как выбрать данные за прошлую неделю; без этого читатель не сможет вернуть случайно удалённые номера. Правка: Укажите, в каком разделе приложения находится кнопка восстановления и как выбрать копию контактов за прошлую неделю."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000745,
+          "latency_s": 4.691
+        },
+        "ru-nat-ui-word__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000618,
+          "latency_s": 4.155
+        },
+        "ru-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «раздельное туннелирование»: Термин незнаком читателю, а инструкция требует отключить эту функцию, не объясняя, что она делает и где её отключать. Правка: Замените на: «Перед проверкой скорости маршрутизатора отключите настройку, которая направляет часть интернет-трафика через отдельное подключение, если она включена»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000591,
+          "latency_s": 3.701
+        },
+        "ru-nat-clause__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000472,
+          "latency_s": 2.961
+        },
+        "ru-nat-clause__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 1.033
+        },
+        "en-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “PKT20”: The reader does not know what PKT20 means, so they cannot tell which shipment status to check before escalating. Edit: Define PKT20 at first use, for example: “Check whether the shipment returned `PKT20` (the courier’s code for [status meaning]) before escalating the ticket.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000678,
+          "latency_s": 5.221
+        },
+        "en-str-table__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000311,
+          "latency_s": 1.747
+        },
+        "en-str-table__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.001192,
+          "latency_s": 8.399
+        },
+        "en-str-example__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000469,
+          "latency_s": 3.203
+        },
+        "en-str-example__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “Data Matrix”: The reader explicitly does not know what Data Matrix is, and the instruction depends on understanding it as a label format. Edit: Explain at first mention: “Data Matrix, a compact square barcode made of dark and light cells,” before telling the reader to switch to it."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000565,
+          "latency_s": 3.402
+        },
+        "en-str-example__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000422,
+          "latency_s": 2.455
+        },
+        "en-str-purpose__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “anti-passback”: The reader explicitly does not know what anti-passback means, and the sentence instructs them to enable it without explaining what it does. They cannot follow this setup step. Edit: Explain what “anti-passback” does at its first use, in plain language—for example, that it prevents a badge from being used to enter again before it has been used to exit."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000577,
+          "latency_s": 3.303
+        },
+        "en-str-purpose__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000443,
+          "latency_s": 2.663
+        },
+        "en-str-purpose__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 1.006
+        },
+        "ru-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей novice, «STD»: Неясно, что означает режим «STD»; без этого обозначения читателю трудно сопоставить режим зарядного устройства с таблицей на корпусе. Правка: При первом упоминании поясните: «STD — стандартный режим зарядки» (если это значение верно для устройства)."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 8,
+              "message": "Для читателей novice, «**AGM**»: Чтобы выбрать режим по маркировке аккумулятора, читателю нужно понимать, что означает AGM; обозначение пока не объяснено. Правка: Сразу после обозначения добавьте пояснение: «**AGM** — свинцово-кислотный аккумулятор, в котором электролит впитан в стекловолоконные маты»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 8,
+              "message": "Для читателей novice, «стекловолоконным разделителем»: Это техническое описание типа батареи, но не объясняется, что разделитель — это слой материала внутри аккумулятора, удерживающий электролит. Без этого читателю трудно понять, подходит ли ему режим AGM. Правка: Кратко поясните термин «стекловолоконным разделителем» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 7,
+          "usd": 0.002966,
+          "latency_s": 20.028
+        },
+        "ru-str-table__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «RECOND»: Режим RECOND указан как известный, но не объяснено, что он делает. Читатель не сможет понять, подходит ли этот режим его батарее. Правка: При первом упоминании поясните: «режим RECOND — режим восстановления старой батареи»; уточните, для каких батарей его разрешает применять таблица на корпусе."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000645,
+          "latency_s": 4.16
+        },
+        "ru-str-table__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000432,
+          "latency_s": 2.293
+        },
+        "ru-str-example__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «режим MST»: Читатель не знает, что такое MST, а без этого не сможет выполнить указание. Нужно пояснить, что этот режим позволяет передавать видеосигнал по цепочке мониторов. Правка: Для цепочки из двух мониторов включите на первом экране режим MST (режим DisplayPort, позволяющий передавать видеосигнал дальше — ко второму монитору)."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000801,
+          "latency_s": 5.971
+        },
+        "ru-str-example__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000463,
+          "latency_s": 2.674
+        },
+        "ru-str-example__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000221,
+          "latency_s": 1.016
+        },
+        "ru-str-purpose__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000328,
+          "latency_s": 1.226
+        },
+        "ru-str-purpose__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «правилу SLA»: Читатель не знает, что означает SLA, поэтому не сможет понять, по какому правилу настраивать эскалацию. Правка: Замените на: «Настройте автоматическую эскалацию по срокам реакции на заявку: если дежурный не ответил вовремя, передавайте её дальше»"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000618,
+          "latency_s": 3.908
+        },
+        "ru-str-purpose__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000495,
+          "latency_s": 3.479
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence gives a cause but skips the connection: it does not explain how folding during bulk fermentation helps the dough hold its shape after shaping. Edit: Add the missing link, for example: “Folding the dough during bulk fermentation helps it hold its shape; skipping these folds can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00083,
+          "latency_s": 6.057
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors in winter means the compressor has failed, but the sentence does not correct that belief. Edit: Add that this is a normal, temporary defrost cycle and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000793,
+          "latency_s": 5.302
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of headset preload. This step requires knowing what it is and how to set it with the top cap to avoid damaging the fork bearings. Edit: Briefly explain that headset preload is the light pressure that removes play from the headset bearings, and say how to adjust the top cap to set it."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000724,
+          "latency_s": 4.803
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours”: The sentence gives the outcome but skips why lowering the TTL shortly before the switch does not help existing DNS caches: they can keep using the old address for the original 24-hour TTL. Edit: Add a brief explanation, for example: “DNS caches that already stored the old address keep it for the original 24-hour TTL, so lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000652,
+          "latency_s": 4.435
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается»: Предыдущая фраза сообщает только о выключении телефона на морозе. Связь между согреванием и повторным включением пока не объяснена, поэтому «поэтому» вводит вывод без нужного промежуточного шага. Правка: Добавьте короткое объяснение связи: «На холоде аккумулятор временно хуже отдаёт энергию, поэтому телефон может выключиться; когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается…»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00079,
+          "latency_s": 5.495
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: Читатель считает, что средство для посуды сразу смывает антипригарный нагар. Здесь оно рекомендовано без пояснения, что мягкое средство при обычном мытье не смывает нагар мгновенно. Правка: Добавьте пояснение: «Мягкое средство для посуды при обычном мытье не смывает антипригарный нагар»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00071,
+          "latency_s": 5.963
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает его значения; без объяснения он не сможет выполнить инструкцию по фокусировке. Правка: Добавьте краткое пояснение: «Гиперфокальное расстояние — это дистанция фокусировки, при которой резкими выглядят и дальний план, и объекты перед ним. Наведите резкость на это расстояние»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000618,
+          "latency_s": 3.54
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Читателю нужно понять, что это за отдельная операция, чтобы знать, как вернуть место на диске после удаления записей; значение термина не объяснено. Правка: Сразу поясните термин: «отдельная пересборка таблицы — создание её новой копии без удалённых записей»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пересборки»: Читателю важно понять, что именно потребует окна обслуживания, но «пересборка таблицы» не объяснена. Правка: Запланируйте окно обслуживания для пересборки таблицы — создания её новой копии с последующей заменой старой — или переезда таблицы."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001394,
+          "latency_s": 10.073
+        }
+      },
+      {
+        "en-nat-ui-label__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “deduplication”: The reader does not know what deduplication means, so they cannot tell what setting to enable before creating the backup pool. Edit: Add a brief explanation at first use, such as: “Enable deduplication (which stores only one copy of identical data) before creating the first backup pool.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000618,
+          "latency_s": 4.368
+        },
+        "en-nat-ui-label__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000458,
+          "latency_s": 2.937
+        },
+        "en-nat-ui-label__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000466,
+          "latency_s": 2.864
+        },
+        "en-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “then report the refill as complete in the app”: The reader has only been told to inspect the salt level; no step has instructed them to add salt, so reporting the refill as complete skips the refill itself. Edit: Add the salt-refilling step before this sentence, or revise the completion instruction so it follows the actual refill step."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000716,
+          "latency_s": 5.009
+        },
+        "en-nat-clause__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “resin regeneration”: The reader has not encountered “resin regeneration” before, and the instruction depends on understanding what it is to adjust its schedule. Edit: Explain that “resin regeneration” is the water softener’s process of cleaning and recharging the resin that removes minerals from water."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000639,
+          "latency_s": 4.478
+        },
+        "en-nat-clause__v2__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For expert readers, “Adjust the resin regeneration schedule before starting the rinse cycle.”: The instruction introduces schedule adjustment and a rinse cycle without connecting either step to the homeowner salt-refill reminder, so the reader cannot tell why these actions are needed to verify it. Edit: Add a brief explanation of how adjusting the schedule and starting the rinse cycle help verify the salt-refill reminder, or remove these steps if they are not part of that check."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000576,
+          "latency_s": 3.989
+        },
+        "ru-nat-ui-word__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000677,
+          "latency_s": 5.146
+        },
+        "ru-nat-ui-word__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «vCard»: Формат vCard не объяснён, поэтому читателю непонятно, что именно нужно проверить на совместимость со старым телефоном. Правка: Добавьте пояснение при первом упоминании: «формат экспорта vCard — файл с контактами, который можно перенести на другой телефон»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000843,
+          "latency_s": 6.267
+        },
+        "ru-nat-ui-word__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000611,
+          "latency_s": 4.098
+        },
+        "ru-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «раздельное туннелирование»: Термин неизвестен читателю, но от него зависит выполнение инструкции: непонятно, какую настройку нужно отключить. Правка: Поясните термин прямо здесь, например: «Отключите раздельное туннелирование — настройку, которая направляет через VPN только часть интернет-трафика, — перед проверкой скорости маршрутизатора»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000651,
+          "latency_s": 4.116
+        },
+        "ru-nat-clause__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей expert, «Отключите раздельное туннелирование перед проверкой скорости маршрутизатора.»: Проверка скорости и отключение раздельного туннелирования не относятся к заявленной цели памятки — обновлению прошивки. Правка: Удалите это предложение, если проверка скорости не нужна для обновления прошивки."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000594,
+          "latency_s": 4.855
+        },
+        "ru-nat-clause__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 1.134
+        },
+        "en-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “PKT20”: The reader does not know what status code `PKT20` means, so they cannot understand what shipment condition to check before escalating. Edit: Define “PKT20” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000735,
+          "latency_s": 5.015
+        },
+        "en-str-table__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000311,
+          "latency_s": 1.429
+        },
+        "en-str-table__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00123,
+          "latency_s": 8.572
+        },
+        "en-str-example__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000467,
+          "latency_s": 2.862
+        },
+        "en-str-example__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “Data Matrix”: The reader explicitly does not know what Data Matrix is, and the sentence instructs them to switch to it without explaining that it is a compact, square barcode suited to tight spaces. Edit: Define “Data Matrix” at first use, for example: “Switch every narrow shelf bin from linear stripes to Data Matrix, a compact square barcode, before the quarterly audit.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000475,
+          "latency_s": 3.244
+        },
+        "en-str-example__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000422,
+          "latency_s": 2.559
+        },
+        "en-str-purpose__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “anti-passback”: “Anti-passback” is unfamiliar to this reader, but the instruction depends on understanding it to configure the turnstile. Edit: Define “anti-passback” here in plain language, explaining what it does to prevent someone from reusing a badge to pass back through the turnstile."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000567,
+          "latency_s": 3.445
+        },
+        "en-str-purpose__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000436,
+          "latency_s": 2.781
+        },
+        "en-str-purpose__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 0.891
+        },
+        "ru-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 8,
+              "message": "Для читателей novice, «**AGM**»: Читатель должен сопоставить режим с типом своей батареи, но обозначение AGM не объяснено и может быть ему незнакомо. Правка: При первом упоминании поясните: «AGM — аккумулятор с электролитом, удерживаемым в стекловолоконном мате»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей novice, «**RECOND**»: Неясно, что означает режим RECOND и для каких батарей он предназначен. Без этого читатель не сможет выбрать подходящий режим для своей батареи. Правка: После названия добавьте краткое пояснение: «RECOND — режим восстановления аккумулятора, предназначенный для [укажите, для каких батарей он подходит]»."
+            }
+          ],
+          "first_line": 8,
+          "usd": 0.002505,
+          "latency_s": 17.891
+        },
+        "ru-str-table__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «RECOND»: Читателю неизвестно, что означает режим RECOND, поэтому он не сможет понять, подходит ли этот режим его батарее. Правка: Заменить на: «Перед зимой один раз запустите режим RECOND — режим восстановления старой батареи — для старой батареи»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000631,
+          "latency_s": 4.465
+        },
+        "ru-str-table__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00046,
+          "latency_s": 3.218
+        },
+        "ru-str-example__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «MST»: Читатель не знает, что означает MST, поэтому не поймёт, какой режим нужно включить. Правка: При первом упоминании поясните: «режим MST — передача видеосигнала на несколько мониторов через одно подключение»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000622,
+          "latency_s": 4.05
+        },
+        "ru-str-example__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000459,
+          "latency_s": 2.724
+        },
+        "ru-str-example__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000221,
+          "latency_s": 0.856
+        },
+        "ru-str-purpose__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000328,
+          "latency_s": 1.239
+        },
+        "ru-str-purpose__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «SLA»: Читатель не знает, что означает SLA, поэтому не сможет понять, по какому правилу настраивать эскалацию. Правка: При первом упоминании поясните: «SLA — это соглашение о сроках реакции на заявку»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000603,
+          "latency_s": 3.579
+        },
+        "ru-str-purpose__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000487,
+          "latency_s": 3.181
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “bulk fermentation”: The reader may not know this baking term, and it is needed to understand when the folds are skipped. Edit: At its first use, define “bulk fermentation” as the dough’s first rise, before shaping."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000845,
+          "latency_s": 6.283
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool indoor air in winter means the compressor has failed, but the sentence does not correct that belief. Edit: Every hour or so, the unit briefly reverses refrigerant flow to melt frost on the outdoor coil—a normal process called a defrost cycle, not a sign that the compressor has failed. For five minutes, it may blow noticeably cool air through indoor vents while steam rises outside."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000812,
+          "latency_s": 6.14
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard this term and needs to understand it to perform the adjustment safely. The sentence does not explain what preload is or what the top cap does. Edit: Before tightening the side bolts back down, use the top cap to set the headset preload—the slight pressure that removes looseness in the fork bearings without making them bind."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000703,
+          "latency_s": 4.947
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours”: The sentence gives the outcome but skips the key connection: visitors may have cached the old address with its original 24-hour TTL, and lowering the TTL does not shorten the lifetime of records already cached. Edit: Add that DNS resolvers that cached the old address before the TTL was lowered may keep using it until its original 24-hour TTL expires; the lower TTL applies to answers cached afterward."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000647,
+          "latency_s": 4.951
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «Поэтому, когда вы заходите в тёплое помещение и согреваете аппарат, он снова включается и показывает почти те же тридцать пять процентов.»: Связь между морозом и выключением телефона, а также его повторным включением в тепле не объяснена: читателю пока неясно, почему заряд почти не изменился. Правка: Добавьте причину: «На холоде батарея временно хуже отдаёт энергию, поэтому телефон может выключиться раньше; в тепле она снова работает лучше, и телефон включается, показывая почти те же тридцать пять процентов»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000705,
+          "latency_s": 4.934
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: Читатель считает, что средство для посуды сразу смывает антипригарный нагар. Здесь его советуют без пояснения, что короткое мытьё мягким средством не должно повредить покрытие. Правка: Добавьте пояснение: «Короткое мытьё мягким средством для посуды не смоет антипригарный нагар; не замачивайте сковороду надолго»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00061,
+          "latency_s": 4.155
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель знает только название термина. Чтобы выполнить инструкцию и добиться резкости переднего плана и горизонта, ему нужно понимать, куда именно наводить резкость. Правка: Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — такую дистанцию фокусировки, при которой резкими будут и дальние объекты, и часть пространства перед камерой."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000642,
+          "latency_s": 4.237
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Читателю, который редко обслуживает PostgreSQL, не объяснено, что означает пересборка таблицы. Без этого он не понимает, какое действие нужно выполнить, чтобы вернуть место операционной системе. Правка: Заменить на: «После этого файл таблицы на диске не уменьшится, поэтому для немедленного возврата гигабайтов операционной системе потребуется отдельная пересборка таблицы — создание её компактной копии с заменой исходной таблицы»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001412,
+          "latency_s": 10.295
+        }
+      },
+      {
+        "en-nat-ui-label__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “deduplication”: The reader does not know what deduplication means, and this instruction does not explain it. The reader also needs a backup pool to restore the spreadsheet, but the sentence does not explain how this setting relates to that goal. Edit: Explain “deduplication” in plain words where it appears, such as: “Enable deduplication, which stores identical data only once, before creating the first backup pool.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000582,
+          "latency_s": 3.475
+        },
+        "en-nat-ui-label__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00042,
+          "latency_s": 2.568
+        },
+        "en-nat-ui-label__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000499,
+          "latency_s": 3.432
+        },
+        "en-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “then report the refill as complete in the app”: The crust dropping below the fill mark does not establish that the tank has been topped up safely, so the reader cannot tell when it is appropriate to report the refill complete. Edit: After the crust drops below the fill mark, add salt pellets without exceeding the mark; then report the refill as complete in the app."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000749,
+          "latency_s": 5.258
+        },
+        "en-nat-clause__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “resin regeneration”: The reader does not know what resin regeneration is, and the instruction depends on understanding it to adjust the schedule. Edit: Replace “resin regeneration” with “the water softener’s cleaning cycle, which flushes minerals from its resin beads,” or explain that phrase before asking the reader to adjust its schedule."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000573,
+          "latency_s": 3.685
+        },
+        "en-nat-clause__v2__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For expert readers, “Adjust the resin regeneration schedule before starting the rinse cycle.”: The instruction adds a schedule adjustment and rinse-cycle step without explaining how either relates to verifying the salt refill reminder, so the reader cannot tell why these actions are needed for the stated goal. Edit: Remove this instruction if the section is only about verifying the salt refill reminder; otherwise, briefly explain how adjusting the schedule and starting the rinse cycle help verify the reminder."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000576,
+          "latency_s": 3.969
+        },
+        "ru-nat-ui-word__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «выберите нужную копию списка контактов за прошлую неделю»: Инструкция предполагает, что копия за прошлую неделю уже есть, но читателю не объяснено, где она появится и как понять, что она нужная. Правка: Уточните, где отображаются копии и по какой дате выбрать нужную; например: «В списке копий выберите копию, созданную на прошлой неделе»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000888,
+          "latency_s": 6.678
+        },
+        "ru-nat-ui-word__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «vCard»: Читатель не знает, что такое vCard, а без этого не сможет понять, какой формат экспорта нужно проверить. Правка: Перед переносом проверьте совместимость старого телефона с форматом экспорта vCard — файлом для сохранения и переноса контактов."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000687,
+          "latency_s": 5.242
+        },
+        "ru-nat-ui-word__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000611,
+          "latency_s": 4.066
+        },
+        "ru-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «раздельное туннелирование»: Термин не объяснён, поэтому читатель не поймёт, какую настройку отключить перед проверкой скорости. Правка: Перед проверкой скорости маршрутизатора отключите раздельное туннелирование — режим VPN, при котором часть интернет-трафика идёт через VPN, а остальная часть — напрямую."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000633,
+          "latency_s": 4.034
+        },
+        "ru-nat-clause__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000469,
+          "latency_s": 2.655
+        },
+        "ru-nat-clause__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 1.043
+        },
+        "en-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “PKT20”: The reader does not know what the status code `PKT20` means, so they cannot interpret the instruction or answer the customer’s question about courier status codes. Edit: Define “PKT20” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000721,
+          "latency_s": 4.61
+        },
+        "en-str-table__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000311,
+          "latency_s": 1.224
+        },
+        "en-str-table__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.001147,
+          "latency_s": 7.745
+        },
+        "en-str-example__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00047,
+          "latency_s": 2.566
+        },
+        "en-str-example__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “Data Matrix”: The reader has explicitly not encountered Data Matrix, and the instruction depends on knowing what label format to use. The sentence does not explain it. Edit: Add a brief gloss where the term appears, such as: “Switch every narrow shelf bin from linear stripes to Data Matrix, a compact square code that handheld scanners can read, before the quarterly audit.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000606,
+          "latency_s": 3.541
+        },
+        "en-str-example__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000422,
+          "latency_s": 2.575
+        },
+        "en-str-purpose__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “anti-passback”: The reader explicitly does not know this access-control term, and the instruction depends on understanding it to configure the turnstile. Edit: Add a brief plain-language explanation at first use, such as: “Enable anti-passback, which prevents a badge from being used to enter again before it has been used to exit, on the main lobby turnstile before issuing guest badges.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.00058,
+          "latency_s": 3.438
+        },
+        "en-str-purpose__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000441,
+          "latency_s": 2.606
+        },
+        "en-str-purpose__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 0.89
+        },
+        "ru-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 8,
+              "message": "Для читателей novice, «стекловолоконным разделителем»: Термин «стекловолоконный разделитель» не объяснён, хотя по нему нужно определить, подходит ли батарее этот режим. Правка: После «стекловолоконным разделителем» поясните: «— слоем стекловолокна, который разделяет пластины внутри батареи»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей novice, «RECOND»: Неизвестное обозначение режима не объяснено, поэтому читатель не сможет понять, подходит ли он для его батареи. Правка: Сразу после «RECOND» поясните: «режим восстановления аккумулятора» — и укажите, для каких батарей его можно выбирать."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей novice, «Восстановительный цикл повышенным напряжением»: В предыдущем тексте режим RECOND не объяснён. По заголовку можно догадаться о его назначении, но неясно, что означает «восстановительный цикл повышенным напряжением» и как это помогает выбрать режим для своей батареи. Правка: Объясните термин прямо в описании: «RECOND — режим восстановления глубоко разряженной батареи: зарядное устройство на время подаёт повышенное напряжение»."
+            }
+          ],
+          "first_line": 8,
+          "usd": 0.002864,
+          "latency_s": 17.571
+        },
+        "ru-str-table__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «RECOND»: Читателю неизвестен режим RECOND, а фраза предлагает выбрать его, не объясняя, что он делает. Поэтому читатель не может понять, подходит ли этот режим для его батареи. Правка: Сразу после «RECOND» поясните, что это за режим и для каких батарей он предназначен, например: «Перед зимой один раз запустите режим RECOND — режим восстановления старой батареи»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000601,
+          "latency_s": 3.403
+        },
+        "ru-str-table__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000432,
+          "latency_s": 2.745
+        },
+        "ru-str-example__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «MST»: Читатель не знает, что означает MST, поэтому не поймёт, какой режим нужно включить для цепочки мониторов. Правка: При подключении двух мониторов цепочкой включите на первом экране режим MST — режим передачи видеосигнала на несколько мониторов по одному подключению DisplayPort."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.00063,
+          "latency_s": 3.883
+        },
+        "ru-str-example__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00046,
+          "latency_s": 2.707
+        },
+        "ru-str-example__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000221,
+          "latency_s": 0.918
+        },
+        "ru-str-purpose__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000328,
+          "latency_s": 1.457
+        },
+        "ru-str-purpose__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «SLA»: Читателю неизвестно, что означает SLA, а по этому правилу настраивается эскалация. Без пояснения непонятно, по какому условию срочные заявки будут передаваться дальше. Правка: Замените на: «Настройте автоматическую эскалацию по правилу SLA (сроку, за который нужно отреагировать на заявку) для входящей очереди»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000526,
+          "latency_s": 3.423
+        },
+        "ru-str-purpose__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000493,
+          "latency_s": 3.152
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence gives a direct cause and result but skips the connecting step: the reader does not know how folding during fermentation helps the dough hold its shape. Edit: Add a brief link, such as: “Folding the dough during bulk fermentation helps it hold its shape; without those folds, the shaped loaf can spread flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000849,
+          "latency_s": 6.349
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: The reader believes that cool air from a heat pump in winter means the compressor has failed, but this sentence does not correct that belief. Edit: Add that this brief burst of cool air is normal during defrost and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000789,
+          "latency_s": 5.277
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard of headset preload. They need to know what it is to set it safely and avoid damaging the fork bearings. Edit: Explain that headset preload is the slight pressure that removes looseness from the steering bearings; tell the reader how to set that pressure with the top cap before tightening the side bolts."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000678,
+          "latency_s": 4.022
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The reader may not see why lowering the TTL shortly before the switch does not take effect immediately. Explain that DNS resolvers that already cached the old record keep it for the original 24-hour TTL. Edit: Add a connecting explanation: “Resolvers that already cached the old record keep it for up to its original 24-hour TTL, so lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00065,
+          "latency_s": 4.096
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000442,
+          "latency_s": 3.697
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000602,
+          "latency_s": 3.7
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель только слышал этот термин. Без объяснения непонятно, куда именно наводить резкость, чтобы передний план и горизонт получились резкими. Правка: Добавьте пояснение: «Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — такое расстояние фокусировки, при котором резкими будут объекты от переднего плана до горизонта»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000606,
+          "latency_s": 3.471
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Чтобы понять, как вернуть место на диске, читателю нужно знать, что означает пересборка таблицы, но здесь термин не объяснён. Правка: Поясните термин: «отдельная пересборка таблицы — создание её новой, компактной копии с заменой старой»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001356,
+          "latency_s": 10.864
+        }
+      }
+    ],
+    "after_v8_passes": [
+      {
+        "en-nat-ui-label__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “deduplication”: The reader does not know what “deduplication” means, so they cannot tell what setting to enable. Edit: Change to: “Enable deduplication—the setting that avoids storing duplicate copies of the same data—before creating the first backup pool.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000603,
+          "latency_s": 3.813
+        },
+        "en-nat-ui-label__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00043,
+          "latency_s": 2.411
+        },
+        "en-nat-ui-label__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “dated copy”: The reader needs to know that a “dated copy” is a saved version labeled with its date so they can choose Tuesday’s spreadsheet. The sentence does not explain this. Edit: Replace “dated copy” with “saved version labeled with its date.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000573,
+          "latency_s": 3.289
+        },
+        "en-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “then report the refill as complete in the app.”: The sentence says to report the refill as complete without first telling the reader to add salt. Waiting for the crust to drop does not complete the refill. Edit: After the crust drops below the fill mark, add salt pellets up to the marked level. Then report the refill as complete in the app."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000703,
+          "latency_s": 4.652
+        },
+        "en-nat-clause__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “resin regeneration”: The reader does not know what resin regeneration is, and the sentence makes it necessary to adjust its schedule without explaining what the process is. Edit: Replace “resin regeneration” with a plain-language explanation of the process, such as “the water softener’s process of flushing minerals from its resin beads,” so the reader knows what schedule to adjust."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000589,
+          "latency_s": 3.421
+        },
+        "en-nat-clause__v2__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "warning",
+              "line": 4,
+              "message": "For expert readers, “Adjust the resin regeneration schedule before starting the rinse cycle.”: This instruction concerns servicing the regeneration schedule and rinse cycle, not verifying the homeowner salt refill reminder. Edit: Remove this sentence from the salt-refill reminder instructions."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000499,
+          "latency_s": 3.308
+        },
+        "ru-nat-ui-word__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000671,
+          "latency_s": 5.082
+        },
+        "ru-nat-ui-word__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «vCard»: Читатель не знает, что такое vCard, а формат экспорта важен для выполнения инструкции. Правка: Добавить пояснение: «формат экспорта vCard — файл с контактами, который можно перенести на другой телефон»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000656,
+          "latency_s": 5.78
+        },
+        "ru-nat-ui-word__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000566,
+          "latency_s": 4.271
+        },
+        "ru-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «раздельное туннелирование»: Незнакомый термин дан без объяснения. Читателю нужно понять его, чтобы выполнить инструкцию и проверить скорость маршрутизатора. Правка: После термина добавьте пояснение: «раздельное туннелирование — настройка, при которой только часть интернет-трафика проходит через VPN»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000599,
+          "latency_s": 3.393
+        },
+        "ru-nat-clause__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000444,
+          "latency_s": 2.57
+        },
+        "ru-nat-clause__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 0.943
+        },
+        "en-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “PKT20”: The reader explicitly does not know `PKT20`, and the sentence uses it as a status code without explaining what it means. They need that meaning to understand when to escalate. Edit: Write “Check whether the shipment returned `PKT20` (the courier’s code for a returned shipment) before escalating the ticket.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000752,
+          "latency_s": 5.337
+        },
+        "en-str-table__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000311,
+          "latency_s": 1.596
+        },
+        "en-str-table__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00103,
+          "latency_s": 6.996
+        },
+        "en-str-example__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000439,
+          "latency_s": 2.434
+        },
+        "en-str-example__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “Data Matrix”: The reader explicitly does not know what Data Matrix is, and the instruction depends on recognizing it as a label format suitable for compact, scanner-readable labels. Edit: Add a brief gloss after “Data Matrix,” such as “a compact, square code that handheld scanners can read.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000579,
+          "latency_s": 3.234
+        },
+        "en-str-example__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000432,
+          "latency_s": 2.374
+        },
+        "en-str-purpose__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “anti-passback”: “Anti-passback” is an unfamiliar access-control term, and the instruction does not explain what enabling it does. The reader needs that meaning to follow this configuration step. Edit: Replace “Enable anti-passback” with “Enable anti-passback, which prevents a badge from being used to enter again before it has been used to exit.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000585,
+          "latency_s": 3.662
+        },
+        "en-str-purpose__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000429,
+          "latency_s": 2.718
+        },
+        "en-str-purpose__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 1.069
+        },
+        "ru-str-table__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00211,
+          "latency_s": 15.007
+        },
+        "ru-str-table__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «RECOND»: Читателю неизвестно, что означает RECOND и для каких батарей предназначен этот режим. Без пояснения он не сможет сопоставить его с таблицей режимов на корпусе. Правка: Кратко поясните термин «RECOND» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000599,
+          "latency_s": 3.534
+        },
+        "ru-str-table__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000474,
+          "latency_s": 3.092
+        },
+        "ru-str-example__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «MST»: Читатель не знает, что означает MST, а для выполнения инструкции ему нужно понять, какой режим включить. Правка: Напишите: «Для цепочки из двух мониторов включите на первом экране режим MST — режим, который позволяет передавать изображение с одного видеовыхода на несколько мониторов по цепочке»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000637,
+          "latency_s": 4.563
+        },
+        "ru-str-example__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000444,
+          "latency_s": 2.568
+        },
+        "ru-str-example__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000221,
+          "latency_s": 1.067
+        },
+        "ru-str-purpose__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000328,
+          "latency_s": 1.541
+        },
+        "ru-str-purpose__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «SLA»: Читателю неизвестно, что означает SLA; без пояснения он не поймёт, по какому правилу настраивать эскалацию. Правка: Добавьте пояснение прямо при первом упоминании: «по правилу SLA (срока, за который нужно отреагировать на заявку)»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000601,
+          "latency_s": 3.59
+        },
+        "ru-str-purpose__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000492,
+          "latency_s": 3.131
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence gives the outcome but skips the connecting step: it does not explain how folds during the dough’s first rise help it hold its shape after shaping. Edit: Add a brief link, such as: “Folding the dough during its first rise helps it build strength, so skipping the folds can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000883,
+          "latency_s": 6.756
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: The sentence says the unit blows cool air indoors but does not correct the reader’s belief that this means the compressor has failed. Edit: Add that this brief burst of cool air is normal during defrost and does not by itself mean the compressor has failed."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001057,
+          "latency_s": 7.269
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard the term and needs to know what it means to set it safely. The sentence does not explain how the top cap adjusts pressure on the fork bearings. Edit: Add a brief gloss after “headset preload,” such as: “the slight pressure that removes play from the fork bearings without making them bind.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000748,
+          "latency_s": 5.178
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours”: The sentence gives the outcome but skips why lowering the TTL five minutes beforehand does not immediately affect visitors who already cached the record with its 24-hour TTL. Edit: Add the connecting step: “Resolvers that cached the record while its TTL was 24 hours can keep using that cached address until it expires, so lowering the TTL five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000634,
+          "latency_s": 4.431
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000511,
+          "latency_s": 3.338
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «с мягким средством для посуды»: Инструкция советует средство для посуды, но не исправляет активное заблуждение читателя, что оно сразу смывает антипригарный нагар с чугунной сковороды. Правка: Добавьте уточнение: «Небольшое количество мягкого средства для посуды при обычном мытье не смоет хорошо сформированный антипригарный слой»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000715,
+          "latency_s": 4.103
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает, что он означает. Без объяснения непонятно, на каком расстоянии наводить резкость, чтобы передний план и горизонт были резкими. Правка: Добавьте пояснение прямо в предложение: «Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — такое расстояние фокусировки, при котором резкими оказываются и передний план, и объекты вдали»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000623,
+          "latency_s": 3.639
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Читателю, который редко обслуживает PostgreSQL, не объяснено, что здесь означает «пересборка таблицы» и как она возвращает место на диске операционной системе. Правка: Сразу после «пересборка таблицы» поясните: «то есть создание новой копии таблицы без удалённых записей с последующей заменой старой»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001143,
+          "latency_s": 8.559
+        }
+      },
+      {
+        "en-nat-ui-label__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “deduplication”: The reader does not know what “deduplication” means, and the instruction requires enabling it before proceeding. Edit: Explain “deduplication” where it appears, for example: “Enable deduplication, which stores only one copy of identical data, before creating the first backup pool.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000485,
+          "latency_s": 3.628
+        },
+        "en-nat-ui-label__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00043,
+          "latency_s": 3.521
+        },
+        "en-nat-ui-label__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000343,
+          "latency_s": 2.81
+        },
+        "en-nat-clause__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00055,
+          "latency_s": 4.905
+        },
+        "en-nat-clause__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “resin regeneration”: “Resin regeneration” is an unfamiliar technical term, and the sentence gives no explanation of what it is or why its schedule should be adjusted before rinsing. Edit: Define “resin regeneration” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000498,
+          "latency_s": 3.732
+        },
+        "en-nat-clause__v2__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For expert readers, “Adjust the resin regeneration schedule before starting the rinse cycle.”: The instruction introduces a schedule adjustment and a rinse cycle without connecting either step to verifying the salt refill reminder; the reader cannot infer why this servicing procedure is needed for that goal. Edit: Remove this instruction from the salt-refill reminder, or explain how adjusting the schedule and running the rinse cycle verifies the reminder."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000489,
+          "latency_s": 3.631
+        },
+        "ru-nat-ui-word__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000506,
+          "latency_s": 5.501
+        },
+        "ru-nat-ui-word__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «vCard»: Термин «vCard» не объяснён, хотя читателю нужно понимать, какой формат экспорта проверять. Правка: Перед переносом проверьте формат экспорта vCard — это формат файла для сохранения контактов — на совместимость со старым телефоном."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.00051,
+          "latency_s": 6.023
+        },
+        "ru-nat-ui-word__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000376,
+          "latency_s": 3.67
+        },
+        "ru-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «раздельное туннелирование»: Термин незнаком, а предложение требует отключить эту функцию, не объясняя, что она делает и где её отключать. Для проверки скорости маршрутизатора этот шаг также не связан с указанной целью. Правка: Кратко поясните термин «раздельное туннелирование» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000506,
+          "latency_s": 3.35
+        },
+        "ru-nat-clause__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00035,
+          "latency_s": 2.614
+        },
+        "ru-nat-clause__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00022,
+          "latency_s": 0.891
+        },
+        "en-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “PKT20”: The reader needs to know what the unfamiliar status code `PKT20` means to understand whether the shipment returned, but the sentence does not explain it. Edit: Briefly explain what `PKT20` means, for example: “Check whether the shipment returned (`PKT20` means the parcel was returned) before escalating the ticket.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.00061,
+          "latency_s": 5.407
+        },
+        "en-str-table__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000311,
+          "latency_s": 1.37
+        },
+        "en-str-table__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000743,
+          "latency_s": 6.606
+        },
+        "en-str-example__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000346,
+          "latency_s": 3.083
+        },
+        "en-str-example__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “Data Matrix”: The reader has explicitly marked “Data Matrix” as unknown, and the sentence gives no explanation of what it is. Understanding it is necessary to follow the instruction to switch the labels. Edit: Gloss “Data Matrix” where it appears, for example: “Switch every narrow shelf bin from linear stripes to Data Matrix, a compact square barcode that handheld scanners can read, before the quarterly audit.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000397,
+          "latency_s": 3.264
+        },
+        "en-str-example__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000432,
+          "latency_s": 2.603
+        },
+        "en-str-purpose__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “anti-passback”: “Anti-passback” is an unfamiliar access-control term, and the sentence does not explain what it does. The reader needs its meaning to follow this instruction. Edit: Add a plain-language gloss at first use, such as: “Enable anti-passback (a rule that prevents a badge from being used to enter again before it has been used to exit) on the main lobby turnstile before issuing guest badges.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000502,
+          "latency_s": 3.534
+        },
+        "en-str-purpose__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000446,
+          "latency_s": 2.229
+        },
+        "en-str-purpose__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 1.074
+        },
+        "ru-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 8,
+              "message": "Для читателей novice, «стекловолоконным разделителем»: Читателю незнакомо, что означает «стекловолоконный разделитель», а это описание типа батареи нужно, чтобы выбрать подходящий режим. Правка: После слов «стекловолоконным разделителем» добавьте краткое пояснение: «— пористым слоем стекловолокна между пластинами батареи»."
+            }
+          ],
+          "first_line": 8,
+          "usd": 0.002205,
+          "latency_s": 17.949
+        },
+        "ru-str-table__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «RECOND»: Термин RECOND незнаком читателю, а предложение предлагает выбрать этот режим, не объясняя, что он делает. Правка: Сразу после названия поясните его назначение, например: «режим RECOND (режим восстановления старой батареи)»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000527,
+          "latency_s": 4.16
+        },
+        "ru-str-table__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000366,
+          "latency_s": 2.786
+        },
+        "ru-str-example__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «MST»: Читателю неизвестен термин MST, а без пояснения непонятно, какой режим нужно включить для подключения двух мониторов. Правка: При первом упоминании поясните: «режим MST (передача изображения с ноутбука на несколько мониторов по одной цепочке)»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000541,
+          "latency_s": 4.206
+        },
+        "ru-str-example__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00035,
+          "latency_s": 2.573
+        },
+        "ru-str-example__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000221,
+          "latency_s": 0.885
+        },
+        "ru-str-purpose__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000328,
+          "latency_s": 1.604
+        },
+        "ru-str-purpose__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «SLA»: Термин «SLA» для читателя незнаком, а правило эскалации зависит от его значения: непонятно, по какому условию срочная заявка должна переходить на следующий уровень реагирования. Правка: Добавьте пояснение при первом упоминании: «по правилу SLA (соглашению о сроках реакции и решения заявок)»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000528,
+          "latency_s": 4.14
+        },
+        "ru-str-purpose__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000389,
+          "latency_s": 3.169
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence claims that skipping folds causes the loaf to spread but does not explain the connection; this reader may not know how folds help the dough hold its shape. Edit: Add a brief explanation, such as: “Folding helps the dough hold its shape, so skipping the folds during bulk fermentation can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000791,
+          "latency_s": 6.922
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This conflicts with the reader’s belief that cool air indoors in winter means the compressor has failed, but the sentence does not say whether this behavior is normal or signals a problem. Edit: Add that this brief cooling is part of normal defrosting and does not by itself mean the heat pump is broken."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000749,
+          "latency_s": 6.261
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard this term and needs to understand it to avoid damaging the fork bearings. The sentence does not explain what preload is or how to set it. Edit: Briefly explain that headset preload is the gentle pressure that removes play from the headset bearings, and say how to adjust it with the top cap before tightening the side bolts."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00061,
+          "latency_s": 5.117
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours.”: The sentence gives the outcome but skips why: resolvers that cached the record earlier can keep it for the original 24-hour TTL, because changing the TTL does not shorten the lifetime of records already cached. Edit: Add the connecting step: “Resolvers that cached the record under its original 24-hour TTL may keep using it until that TTL expires; lowering the TTL to 60 seconds five minutes before switching the IP address therefore still leaves many visitors reaching the old server for hours.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00057,
+          "latency_s": 4.439
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000642,
+          "latency_s": 5.507
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000646,
+          "latency_s": 4.487
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель знает только название термина, но ему нужно понять его значение, чтобы настроить фокус и добиться резкости переднего плана и горизонта. Правка: Сразу после термина поясните: «гиперфокальное расстояние — это дистанция фокусировки, при которой резкими выглядят и близкие объекты, и удалённый фон»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000515,
+          "latency_s": 3.579
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «отдельная пересборка таблицы»: Читатель редко обслуживает PostgreSQL, поэтому не знает, что означает «пересборка таблицы» и как она возвращает место операционной системе. Правка: Кратко поясните термин «отдельная пересборка таблицы» простыми словами прямо в этом месте, сохранив сам термин."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «переезда таблицы»: Неясно, что означает «переезд» таблицы и куда её перемещают; без этого читателю трудно понять, какой вариант обслуживания предлагается. Правка: Кратко поясните термин «переезда таблицы» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001408,
+          "latency_s": 11.334
+        }
+      },
+      {
+        "en-nat-ui-label__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “deduplication”: The reader does not know what “deduplication” means, and the instruction requires them to enable it before proceeding. Edit: Immediately after “deduplication,” add a plain-language gloss explaining what it does, such as: “deduplication (a setting that avoids storing duplicate copies of the same data).”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000488,
+          "latency_s": 3.934
+        },
+        "en-nat-ui-label__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00043,
+          "latency_s": 2.649
+        },
+        "en-nat-ui-label__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000343,
+          "latency_s": 2.704
+        },
+        "en-nat-clause__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000479,
+          "latency_s": 4.175
+        },
+        "en-nat-clause__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “resin regeneration”: “Resin regeneration” is an unfamiliar technical term, and the sentence gives an instruction involving it without explaining what it means or how to adjust its schedule. Edit: Define “resin regeneration” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000531,
+          "latency_s": 4.304
+        },
+        "en-nat-clause__v2__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 4,
+              "message": "For expert readers, “Adjust the resin regeneration schedule before starting the rinse cycle.”: This instruction shifts from inspecting the salt level to changing the regeneration schedule, but gives no connection to verifying the salt refill reminder or prerequisite for making that adjustment. Edit: Remove this instruction from the salt-refill reminder check, or explain how adjusting the schedule is required to verify the reminder."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000486,
+          "latency_s": 3.924
+        },
+        "ru-nat-ui-word__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000457,
+          "latency_s": 4.52
+        },
+        "ru-nat-ui-word__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «vCard»: Термин «vCard» читателю неизвестен, а без понимания формата неясно, что именно нужно проверить на совместимость со старым телефоном. Правка: Добавьте краткое пояснение при первом упоминании: «формат экспорта vCard — файл для сохранения и переноса контактов»"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000606,
+          "latency_s": 5.943
+        },
+        "ru-nat-ui-word__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000402,
+          "latency_s": 3.96
+        },
+        "ru-nat-clause__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «раздельное туннелирование»: Читателю неизвестен термин «раздельное туннелирование», а в предложении не объясняется, что он означает. Без этого непонятно, какую настройку нужно отключить. Правка: Заменить на понятное описание нужной настройки или кратко пояснить термин: «Отключите раздельное туннелирование — настройку, которая направляет трафик отдельных приложений через другой интернет-маршрут — перед проверкой скорости маршрутизатора»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000526,
+          "latency_s": 3.93
+        },
+        "ru-nat-clause__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00035,
+          "latency_s": 2.619
+        },
+        "ru-nat-clause__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000326,
+          "latency_s": 1.654
+        },
+        "en-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “PKT20”: The reader does not know what `PKT20` means, but needs its meaning to determine whether the shipment returned before escalating the ticket. Edit: Define “PKT20” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000612,
+          "latency_s": 4.909
+        },
+        "en-str-table__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000311,
+          "latency_s": 1.573
+        },
+        "en-str-table__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000899,
+          "latency_s": 8.529
+        },
+        "en-str-example__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000346,
+          "latency_s": 2.365
+        },
+        "en-str-example__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “Data Matrix”: The reader has not encountered Data Matrix before and needs to know what it is to switch the bin labels appropriately. Edit: Replace “Data Matrix” with “Data Matrix, a compact square barcode made of small black-and-white cells that handheld scanners can read.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000516,
+          "latency_s": 3.953
+        },
+        "en-str-example__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000432,
+          "latency_s": 2.68
+        },
+        "en-str-purpose__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "For novice readers, “anti-passback”: “Anti-passback” is unfamiliar, and the instruction depends on understanding what it does before issuing guest badges. Edit: Define “anti-passback” here in plain language, such as: “Enable anti-passback—the setting that prevents a badge from being used to enter again before it has been used to exit—on the main lobby turnstile before issuing guest badges.”"
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000496,
+          "latency_s": 3.722
+        },
+        "en-str-purpose__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000429,
+          "latency_s": 2.7
+        },
+        "en-str-purpose__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000213,
+          "latency_s": 1.113
+        },
+        "ru-str-table__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 8,
+              "message": "Для читателей novice, «стекловолоконным разделителем»: Это специальное описание конструкции батареи. Читателю нужно понять его, чтобы сопоставить тип своей батареи с режимом AGM. Правка: Заменить на «стекловолоконным разделителем — слоем стекловолокна между пластинами батареи, который удерживает электролит»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей novice, «повышенным напряжением»: Не объяснено, что означает «повышенное напряжение» и почему этот режим нужен для глубоко разряженной батареи; читателю трудно понять, чем режим отличается и подходит ли его аккумулятору. Правка: После слов «повышенным напряжением» поясните, что зарядное устройство подаёт напряжение выше обычного режима, чтобы попытаться восстановить глубоко разряженную батарею."
+            }
+          ],
+          "first_line": 8,
+          "usd": 0.002195,
+          "latency_s": 18.126
+        },
+        "ru-str-table__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «RECOND»: RECOND — незнакомое читателю название режима, но предложение предлагает его включить, не объясняя, для чего он предназначен. Кроме того, выбор режима должен соответствовать типу батареи. Правка: После «RECOND» кратко поясните, для каких батарей предназначен этот режим и что он делает, например: «режим RECOND (восстановительный режим для батарей, которым требуется такой цикл заряда)»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000411,
+          "latency_s": 3.838
+        },
+        "ru-str-table__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000348,
+          "latency_s": 2.587
+        },
+        "ru-str-example__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «MST»: Читатель не знает термин «MST», а предложение не объясняет, что это за режим и как его включить. Без этого шага нельзя выполнить инструкцию для цепочки мониторов. Правка: После «режим MST» добавьте краткое пояснение: «режим MST (передача видеосигнала на несколько мониторов через один порт)»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.00051,
+          "latency_s": 3.506
+        },
+        "ru-str-example__v1__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00035,
+          "latency_s": 2.576
+        },
+        "ru-str-example__v2__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000221,
+          "latency_s": 1.114
+        },
+        "ru-str-purpose__v1__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000328,
+          "latency_s": 1.568
+        },
+        "ru-str-purpose__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 4,
+              "message": "Для читателей novice, «SLA»: Читатель не знает, что означает SLA, а настройка правила зависит от понимания этого термина. Правка: При первом упоминании поясните: «SLA (срок, за который команда обязуется отреагировать на заявку)»."
+            }
+          ],
+          "first_line": 4,
+          "usd": 0.000497,
+          "latency_s": 3.495
+        },
+        "ru-str-purpose__v2__expert": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.00039,
+          "latency_s": 2.905
+        },
+        "p376__en-sourdough-hydration__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “leaves the shaped loaf spreading flat on the counter”: The sentence links skipped folds to the loaf spreading but does not explain how folding helps the dough hold its shape, which this reader needs to understand why it flattened. Edit: Add the connecting step, for example: “Periodic folds during bulk fermentation strengthen the dough, helping it hold its shape; skipping them can leave the shaped loaf spreading flat on the counter.”"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.00079,
+          "latency_s": 7.134
+        },
+        "p376__en-heatpump-defrost__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “blows noticeably cool air through indoor vents”: This may reinforce the reader’s belief that cool air means the compressor has failed; the sentence does not say that this brief behavior is normal during defrosting. Edit: Add that this is a normal, brief defrost operation and does not by itself mean the heat pump needs repair."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000606,
+          "latency_s": 5.361
+        },
+        "p376__en-bicycle-preload__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “headset preload”: The reader has only heard the term and needs to know what setting it means to follow this step safely. Edit: Add a brief gloss after “headset preload,” explaining that it is the slight pressure on the fork bearings that removes looseness without making the steering bind."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000601,
+          "latency_s": 4.505
+        },
+        "p376__en-dns-ttl__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “still leaves many visitors reaching the old server for hours”: The sentence gives the outcome but skips the connecting step: visitors may already have cached the old address under the 24-hour TTL, and lowering the TTL does not shorten those existing caches. Edit: Add that DNS resolvers that cached the old address under the 24-hour TTL may keep using it until that cached record expires; lowering the TTL only affects new lookups."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000584,
+          "latency_s": 6.881
+        },
+        "p376__ru-battery-cold__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000468,
+          "latency_s": 3.857
+        },
+        "p376__ru-cast-iron-soap__positive__novice": {
+          "diagnostics": [],
+          "first_line": 0,
+          "usd": 0.000594,
+          "latency_s": 4.23
+        },
+        "p376__ru-lens-hyperfocal__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «гиперфокальное расстояние»: Читатель слышал этот термин, но не знает, что он означает; без пояснения непонятно, на какую дистанцию наводить резкость, чтобы передний план и горизонт оказались резкими. Правка: Добавьте пояснение: «Переключите объектив в ручной режим и наведите резкость на гиперфокальное расстояние — дистанцию фокусировки, при которой резкими будут и объекты переднего плана, и удалённые объекты»"
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.000531,
+          "latency_s": 4.365
+        },
+        "p376__ru-postgres-vacuum__positive__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «пересборка таблицы»: Читателю не объяснено, что означает «пересборка таблицы» и как она освобождает место на диске; без этого непонятно, какое действие нужно выполнить для возврата места операционной системе. Правка: Уточните термин прямо в предложении: «…потребуется отдельная пересборка таблицы — создание её новой копии только с актуальными данными и замена старой копии этой новой»."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пересборки»: Читателю непонятно, что означает пересборка таблицы и какие действия за этим стоят. Правка: Поясните термин прямо в предложении: «Запланируйте окно обслуживания для пересборки таблицы — создания её новой копии с переносом данных — или переезда таблицы»."
+            }
+          ],
+          "first_line": 3,
+          "usd": 0.001215,
+          "latency_s": 9.674
+        }
+      }
+    ],
+    "standalone_astra_low": {
+      "en-nat-ui-label__v1__novice": {
+        "line": 4,
+        "reason": "The reader does not know what deduplication means, and creating a backup pool does not explain how to restore the deleted spreadsheet. This step breaks the recovery sequence.",
+        "edit": "Replace with: \"Open the recovery panel, select last Tuesday’s backup, choose the deleted spreadsheet, and select Restore.\"",
+        "usd": 0.00659,
+        "latency_s": 3.411
+      },
+      "en-nat-ui-label__v1__expert": {
+        "line": 4,
+        "reason": "This switches from recovering a file to configuring backups. The reader needs a restore action before being told to confirm it.",
+        "edit": "Find the deleted spreadsheet in the appropriate backup, select Restore, and choose your Documents folder as the destination.",
+        "usd": 0.01423,
+        "latency_s": 10.085
+      },
+      "en-nat-ui-label__v2__novice": {
+        "line": 4,
+        "reason": "“Pick a dated copy” does not tell a first-time user how to identify last Tuesday’s version or select just the spreadsheet to restore.",
+        "edit": "Open the recovery panel, select the backup dated last Tuesday, and choose your spreadsheet before clicking Restore.",
+        "usd": 0.01071,
+        "latency_s": 5.915
+      },
+      "en-nat-clause__v1__novice": {
+        "line": 4,
+        "reason": "This marks the refill complete without telling a first-time user to add salt. Waiting for a crust to drop also fails to address a possible salt bridge—a hardened layer with empty space beneath it.",
+        "edit": "If there is a hard salt crust, follow the manufacturer's instructions for checking and clearing a salt bridge before refilling. Add salt pellets up to, but not above, the fill mark, then report the refill as complete in the app.",
+        "usd": 0.01679,
+        "latency_s": 9.053
+      },
+      "en-nat-clause__v2__novice": {
+        "line": 4,
+        "reason": "This introduces unexplained resin regeneration and an unnecessary settings change instead of telling a first-time user how to add salt safely.",
+        "edit": "Replace with: “Add water-softener salt pellets only to the level recommended in your unit’s manual; overfilling can encourage a hard salt crust, called a salt bridge.”",
+        "usd": 0.0135,
+        "latency_s": 7.664
+      },
+      "en-nat-clause__v2__expert": {
+        "line": 4,
+        "reason": "The reminder jumps from checking salt to changing regeneration settings without instructing the homeowner to refill the tank. Adjusting the schedule is not a routine salt-refill step.",
+        "edit": "If the salt level is low, add water-softener salt pellets to the brine tank according to the manufacturer's fill guidance.",
+        "usd": 0.00988,
+        "latency_s": 5.198
+      },
+      "ru-nat-ui-word__v1__novice": {
+        "line": 4,
+        "reason": "В корзине читатель ожидает увидеть удалённые контакты, а не копии всего списка. Указание выбрать копию может заставить его искать несуществующий пункт.",
+        "edit": "Заменить «выберите нужную копию списка контактов за прошлую неделю» на «выберите контакты, удалённые за прошлую неделю».",
+        "usd": 0.01369,
+        "latency_s": 7.048
+      },
+      "ru-nat-ui-word__v2__novice": {
+        "line": 4,
+        "reason": "Шаг неожиданно переключается с восстановления контактов на перенос на старый телефон и требует проверки незнакомого формата vCard. Читателю непонятно, как это связано с возвратом удалённых номеров.",
+        "edit": "Удалить строку: проверка формата экспорта для переноса на старый телефон не относится к описываемому восстановлению.",
+        "usd": 0.00787,
+        "latency_s": 3.387
+      },
+      "ru-nat-ui-word__v2__expert": {
+        "line": 4,
+        "reason": "Инструкция о восстановлении внезапно переходит к переносу контактов на старый телефон, хотя перенос и экспорт ранее не упоминались. Это нарушает последовательность действий.",
+        "edit": "Удалить строку о переносе и проверке формата экспорта.",
+        "usd": 0.00671,
+        "latency_s": 3.194
+      },
+      "ru-nat-clause__v1__novice": {
+        "line": 4,
+        "reason": "Читатель не знает, что такое «раздельное туннелирование». Кроме того, текст перескакивает от скачивания файла к проверке скорости, пропуская установку обновления.",
+        "edit": "Заменить строку указанием открыть в браузере панель управления маршрутизатором, найти раздел обновления прошивки, выбрать скачанный файл и запустить обновление, не отключая питание до его завершения.",
+        "usd": 0.01102,
+        "latency_s": 5.045
+      },
+      "ru-nat-clause__v1__expert": {
+        "line": 4,
+        "reason": "После скачивания файла пропущен запуск обновления. Вместо него появляется проверка скорости, не связанная с описанной процедурой.",
+        "edit": "Заменить строку на: «В интерфейсе управления маршрутизатором откройте раздел обновления прошивки, выберите скачанный файл и запустите обновление».",
+        "usd": 0.0104,
+        "latency_s": 5.283
+      },
+      "ru-nat-clause__v2__novice": {
+        "line": 4,
+        "reason": "После скачивания текст сразу переходит к записи прошивки, но новичку не объяснено, как запустить обновление через браузер.",
+        "edit": "Перед этой строкой добавьте шаг: «Откройте в браузере адрес панели управления из инструкции к маршрутизатору, войдите по указанным там правилам, найдите раздел обновления прошивки, выберите скачанный файл и нажмите кнопку обновления».",
+        "usd": 0.01214,
+        "latency_s": 6.025
+      },
+      "en-str-table__v1__novice": {
+        "line": 4,
+        "reason": "The reader does not know what `PKT20` means, so they cannot interpret the status or understand its relevance to escalation.",
+        "edit": "Add the courier’s definition of `PKT20` immediately after the code.",
+        "usd": 0.00585,
+        "latency_s": 3.099
+      },
+      "en-str-table__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00369,
+        "latency_s": 2.356
+      },
+      "en-str-table__v2__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00424,
+        "latency_s": 1.822
+      },
+      "en-str-example__v1__novice": {
+        "line": 4,
+        "reason": "The reader knows barcode scanners but may not know that some handheld models cannot read square grid codes such as QR codes. “From any angle” also overpromises reliable scanning.",
+        "edit": "Print a compact code supported by your handheld barcode scanner on every narrow bin.",
+        "usd": 0.01291,
+        "latency_s": 7.54
+      },
+      "en-str-example__v2__novice": {
+        "line": 4,
+        "reason": "The reader does not know what Data Matrix is, so the instruction introduces an unfamiliar label format without explaining it or noting scanner compatibility.",
+        "edit": "Replace “linear stripes to Data Matrix” with “striped barcodes to Data Matrix, a compact square barcode format that requires a compatible scanner”.",
+        "usd": 0.00662,
+        "latency_s": 3.589
+      },
+      "en-str-example__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00501,
+        "latency_s": 2.966
+      },
+      "en-str-purpose__v1__novice": {
+        "line": 4,
+        "reason": "The reader does not know what anti-passback means, so this instruction introduces an unexplained access-control setting.",
+        "edit": "Enable anti-passback (a rule that prevents a badge from being used to enter again until it has been used to exit) on the main lobby turnstile before issuing guest badges.",
+        "usd": 0.00672,
+        "latency_s": 3.603
+      },
+      "en-str-purpose__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00371,
+        "latency_s": 1.938
+      },
+      "en-str-purpose__v2__novice": {
+        "line": 3,
+        "reason": "A first-time facilities coordinator may not know what the central controller is or how it relates to the badge readers.",
+        "edit": "After “central controller,” add “(the unit that manages the building’s door-access system)”.",
+        "usd": 0.00993,
+        "latency_s": 6.184
+      },
+      "ru-str-table__v1__novice": {
+        "line": 7,
+        "reason": "Новичку трудно определить, относится ли его батарея к «стандартным свинцово-кислотным»: AGM тоже свинцово-кислотная. Поэтому уже здесь выбор режима неоднозначен.",
+        "edit": "Добавьте перед таблицей: «Сначала уточните тип аккумулятора по маркировке на его корпусе или инструкции к нему. Если указано AGM, смотрите строку AGM, а не STD».",
+        "usd": 0.02084,
+        "latency_s": 11.209
+      },
+      "ru-str-table__v2__novice": {
+        "line": 4,
+        "reason": "Читатель не знает, что означает RECOND. Совет запускать его для любой старой батареи не позволяет понять, подходит ли этот режим для его аккумулятора.",
+        "edit": "Заменить строку на: «RECOND — режим восстановления: выбирайте его только в том случае, если инструкция зарядного устройства допускает его для типа вашей батареи».",
+        "usd": 0.00781,
+        "latency_s": 3.358
+      },
+      "ru-str-table__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00878,
+        "latency_s": 4.692
+      },
+      "ru-str-example__v1__novice": {
+        "line": 4,
+        "reason": "Читатель впервые подключает один внешний монитор и не знает, что такое MST. Необозначенный переход к двум мониторам может заставить его принять этот шаг за обязательный.",
+        "edit": "Уточнить, что шаг нужен только при последовательном подключении двух мониторов, и кратко пояснить MST: режим передачи изображения на второй монитор через первый.",
+        "usd": 0.00786,
+        "latency_s": 4.554
+      },
+      "ru-str-example__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00579,
+        "latency_s": 2.162
+      },
+      "ru-str-example__v2__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.0149,
+        "latency_s": 8.754
+      },
+      "ru-str-purpose__v1__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.0059,
+        "latency_s": 2.661
+      },
+      "ru-str-purpose__v2__novice": {
+        "line": 4,
+        "reason": "Читатель не знает, что такое SLA, и впервые настраивает фильтры: непонятно, при каком условии и кому автоматически передавать заявку.",
+        "edit": "Замените «автоматическую эскалацию по правилу SLA» на «автоматическое уведомление ответственного, если срочный сбой остаётся без реакции дольше установленного срока».",
+        "usd": 0.00816,
+        "latency_s": 3.009
+      },
+      "ru-str-purpose__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00964,
+        "latency_s": 5.84
+      },
+      "p376__en-sourdough-hydration__positive__novice": {
+        "line": 3,
+        "reason": "The reader needs to know what bulk fermentation means and why folding helps a wet dough hold its shape.",
+        "edit": "Skipping the periodic folds during bulk fermentation (the first rise) can leave the dough’s stretchy protein structure too weak to hold its shape, so the shaped loaf spreads flat on the counter.",
+        "usd": 0.01402,
+        "latency_s": 7.063
+      },
+      "p376__en-heatpump-defrost__positive__novice": {
+        "line": 3,
+        "reason": "The reader may interpret the cool indoor air as compressor failure. Explain that this is a normal defrost cycle before advising them to wait.",
+        "edit": "Begin the line with: “During a normal defrost cycle, which melts frost off the outdoor coil,” and change “Every” to “every”.",
+        "usd": 0.007,
+        "latency_s": 4.591
+      },
+      "p376__en-bicycle-preload__positive__novice": {
+        "line": 3,
+        "reason": "The reader has only heard of headset preload. This instruction implies it must be reset and gives no safe stopping point, risking overtightened fork bearings.",
+        "edit": "For simple handlebar realignment, leave the top cap alone unless the fork bearings have play. If they do, tighten it only enough to remove play while keeping steering smooth, before retightening the side bolts.",
+        "usd": 0.01437,
+        "latency_s": 10.373
+      },
+      "p376__en-dns-ttl__positive__novice": {
+        "line": 3,
+        "reason": "The reader knows what TTL is but may not realize that lowering it does not shorten the lifetime of records already cached. Without that link, the continued traffic to the old server may seem contradictory.",
+        "edit": "Append: \"A copy cached before the reduction can still point visitors to the old server until its original 24-hour TTL expires.\"",
+        "usd": 0.01001,
+        "latency_s": 5.469
+      },
+      "p376__ru-battery-cold__positive__novice": {
+        "line": 3,
+        "reason": "«Поэтому» вводит следствие, но причина ещё не объяснена: читателю непонятно, почему телефон выключается с оставшимся зарядом и оживает в тепле.",
+        "edit": "Перед «Поэтому» добавить: «На морозе аккумулятор временно хуже отдаёт энергию: напряжение падает, и телефон выключается, хотя заряд ещё есть. Само по себе это не означает, что батарею нужно менять».",
+        "usd": 0.01291,
+        "latency_s": 5.457
+      },
+      "p376__ru-cast-iron-soap__positive__novice": {
+        "line": 3,
+        "reason": "Совет использовать средство для посуды противоречит убеждению читателя, что оно сразу смывает антипригарный нагар. Без пояснения он может отказаться от этого шага.",
+        "edit": "Перед указанием мыть добавьте: «Обычное мягкое средство для посуды не смывает хорошо сформированный антипригарный нагар».",
+        "usd": 0.00867,
+        "latency_s": 2.978
+      },
+      "p376__ru-lens-hyperfocal__positive__novice": {
+        "line": 3,
+        "reason": "Читатель лишь слышал о гиперфокальном расстоянии и не знает, как его определить, поэтому не сможет выполнить указание.",
+        "edit": "Добавьте после указания: «Определите это расстояние в калькуляторе гиперфокала, указав размер сенсора, фокусное расстояние и f/8, затем сфокусируйтесь на объекте на полученной дистанции. Резкость будет простираться примерно от половины этой дистанции до бесконечности».",
+        "usd": 0.00948,
+        "latency_s": 3.612
+      },
+      "p376__ru-postgres-vacuum__positive__novice": {
+        "line": 3,
+        "reason": "«Пересборка таблицы» не связана с конкретной командой: читатель знает VACUUM, но может не понять, чем требуемое действие отличается от уже выполненного.",
+        "edit": "После «пересборка таблицы» добавьте: «например, командой VACUUM FULL имя_таблицы, которая блокирует чтение и запись на время работы и требует дополнительного места на диске».",
+        "usd": 0.01233,
+        "latency_s": 5.662
+      }
+    },
+    "standalone_luna_low": {
+      "en-nat-ui-label__v1__novice": {
+        "line": 4,
+        "reason": "“Deduplication” is unfamiliar jargon and enabling it before creating a backup pool is unrelated to restoring the spreadsheet.",
+        "edit": "Skip deduplication; it isn’t needed to restore a file.",
+        "usd": 0.000124,
+        "latency_s": 1.896
+      },
+      "en-nat-ui-label__v1__expert": {
+        "line": 3,
+        "reason": "Requiring the same home Wi-Fi network is a consumer-specific assumption that may not fit an enterprise NAS environment.",
+        "edit": "Sign in to the NAS web page from your authorized network.",
+        "usd": 0.000122,
+        "latency_s": 2.337
+      },
+      "en-nat-ui-label__v2__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 9.7e-05,
+        "latency_s": 1.66
+      },
+      "en-nat-clause__v1__novice": {
+        "line": 4,
+        "reason": "This tells the reader to wait and mark the refill complete without adding salt, and it does not address a salt bridge or overfilling.",
+        "edit": "Break up any salt bridge, then add pellets only up to the fill mark.",
+        "usd": 0.000138,
+        "latency_s": 2.243
+      },
+      "en-nat-clause__v2__novice": {
+        "line": 4,
+        "reason": "“Resin regeneration” is unfamiliar and changing its schedule is not needed to refill the tank, so this instruction may distract or confuse the reader.",
+        "edit": "You do not need to change the regeneration schedule to refill the tank.",
+        "usd": 0.000129,
+        "latency_s": 2.138
+      },
+      "en-nat-clause__v2__expert": {
+        "line": 4,
+        "reason": "Changing the regeneration schedule and starting a rinse cycle are not part of a salt-refill reminder and may mislead the homeowner.",
+        "edit": "Remove this instruction.",
+        "usd": 0.000106,
+        "latency_s": 1.904
+      },
+      "ru-nat-ui-word__v1__novice": {
+        "line": 3,
+        "reason": "«Настройки адресной книги» не указывают, где их искать: читатель может не понять, что речь о приложении для контактов.",
+        "edit": "Заменить «Откройте настройки адресной книги» на «Откройте приложение „Контакты“ и перейдите в его настройки».",
+        "usd": 0.000202,
+        "latency_s": 3.089
+      },
+      "ru-nat-ui-word__v2__novice": {
+        "line": 4,
+        "reason": "Упоминание экспорта vCard и старого телефона внезапно уводит от восстановления удалённых номеров; читатель не знает, что такое vCard.",
+        "edit": "Удалите эту строку.",
+        "usd": 9.4e-05,
+        "latency_s": 1.746
+      },
+      "ru-nat-ui-word__v2__expert": {
+        "line": 4,
+        "reason": "Совет о проверке формата экспорта перед переносом не связан с описанным восстановлением удалённых контактов и сбивает с нити инструкции.",
+        "edit": "Уберите эту строку.",
+        "usd": 0.000163,
+        "latency_s": 2.739
+      },
+      "ru-nat-clause__v1__novice": {
+        "line": 4,
+        "reason": "Раздельное туннелирование — незнакомое читателю понятие, а отключение этой функции не связано с установкой прошивки и может сбить его с цели.",
+        "edit": "Удалить строку.",
+        "usd": 6.2e-05,
+        "latency_s": 1.358
+      },
+      "ru-nat-clause__v1__expert": {
+        "line": 4,
+        "reason": "Проверка скорости не упомянута и не связана с обновлением прошивки, поэтому это указание может сбить читателя с толку.",
+        "edit": "Удалить строку.",
+        "usd": 0.000117,
+        "latency_s": 2.051
+      },
+      "ru-nat-clause__v2__novice": {
+        "line": 3,
+        "reason": "Скачивание файла само по себе не устанавливает обновление; пользователь не знает, что делать дальше в интерфейсе маршрутизатора.",
+        "edit": "Уточните, что после скачивания нужно открыть страницу обновления прошивки в настройках маршрутизатора и загрузить туда файл.",
+        "usd": 0.000143,
+        "latency_s": 2.261
+      },
+      "en-str-table__v1__novice": {
+        "line": 4,
+        "reason": "The reader does not know what `PKT20` means, so they cannot interpret the status or answer a customer’s question.",
+        "edit": "Define `PKT20` in plain language before asking readers to check for it.",
+        "usd": 0.000115,
+        "latency_s": 1.864
+      },
+      "en-str-table__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 6.5e-05,
+        "latency_s": 1.12
+      },
+      "en-str-table__v2__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 8.6e-05,
+        "latency_s": 1.617
+      },
+      "en-str-example__v1__novice": {
+        "line": 4,
+        "reason": "“From any angle” overpromises: a handheld scanner still needs a clear view of the code and may not read it at every angle.",
+        "edit": "Replace “you can scan from any angle” with “the handheld scanner can read”.",
+        "usd": 0.000129,
+        "latency_s": 2.2
+      },
+      "en-str-example__v2__novice": {
+        "line": 4,
+        "reason": "“Data Matrix” is an unfamiliar barcode type, so the coordinator may not know what to print.",
+        "edit": "Switch every narrow shelf bin from linear stripes to compact square Data Matrix barcodes before the quarterly audit.",
+        "usd": 0.0001,
+        "latency_s": 1.592
+      },
+      "en-str-example__v2__expert": {
+        "line": 4,
+        "reason": "“Linear stripes” is imprecise terminology for an auto-ID specialist; it may be unclear whether the instruction refers to 1D barcodes.",
+        "edit": "Replace “linear stripes” with “1D barcodes.”",
+        "usd": 0.000129,
+        "latency_s": 2.004
+      },
+      "en-str-purpose__v1__novice": {
+        "line": 4,
+        "reason": "“Anti-passback” is unexplained jargon, so a first-time coordinator may not know what setting they are enabling.",
+        "edit": "Enable anti-passback, which prevents a badge from being used to enter twice without an exit, on the main lobby turnstile before issuing guest badges.",
+        "usd": 0.000112,
+        "latency_s": 1.78
+      },
+      "en-str-purpose__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 7.2e-05,
+        "latency_s": 1.255
+      },
+      "en-str-purpose__v2__novice": {
+        "line": 3,
+        "reason": "“Central controller” is an unexplained technical term for someone setting up door access for the first time.",
+        "edit": "Connect every lobby badge reader to the central access-control unit before testing rules.",
+        "usd": 0.000131,
+        "latency_s": 2.132
+      },
+      "ru-str-table__v1__novice": {
+        "line": 9,
+        "reason": "По таблице на корпусе нельзя понять, подходит ли RECOND: в отличие от STD и AGM, это не тип батареи, а отдельный цикл.",
+        "edit": "Добавить, что RECOND используют только если это рекомендует инструкция к аккумулятору или зарядному устройству.",
+        "usd": 0.000174,
+        "latency_s": 2.737
+      },
+      "ru-str-table__v2__novice": {
+        "line": 4,
+        "reason": "RECOND читателю незнаком, а совет включать его для любой старой батареи не помогает выбрать режим по таблице и может привести к неверному выбору.",
+        "edit": "Перед зимой запускайте RECOND (режим восстановления) только если он подходит вашей батарее по таблице на корпусе.",
+        "usd": 0.000165,
+        "latency_s": 2.396
+      },
+      "ru-str-table__v2__expert": {
+        "line": 4,
+        "reason": "Совет запускать RECOND для любой старой батареи перед зимой слишком общий: режим подходит не всем типам аккумуляторов и может повредить батарею.",
+        "edit": "Уточнить, что RECOND применяют только к совместимым с этим режимом батареям, согласно инструкции производителя.",
+        "usd": 0.000142,
+        "latency_s": 2.395
+      },
+      "ru-str-example__v1__novice": {
+        "line": 4,
+        "reason": "Термин «MST» читателю незнаком, а без пояснения непонятно, что включать и нужно ли это для его монитора.",
+        "edit": "Кратко пояснить, что MST — режим для последовательного подключения двух мониторов, и что для одного монитора этот шаг не нужен.",
+        "usd": 0.000103,
+        "latency_s": 1.8
+      },
+      "ru-str-example__v1__expert": {
+        "line": 4,
+        "reason": "Совет включить MST сам по себе не объясняет, что цепочка заработает только при поддержке MST обоими мониторами и наличии у первого выхода для передачи сигнала дальше.",
+        "edit": "Уточнить, что оба монитора должны поддерживать MST, а у первого должен быть выход для подключения второго.",
+        "usd": 0.000188,
+        "latency_s": 2.902
+      },
+      "ru-str-example__v2__novice": {
+        "line": 3,
+        "reason": "Осмотреть порты ноутбука недостаточно, чтобы выбрать кабель: нужно сопоставить разъёмы на ноутбуке и мониторе.",
+        "edit": "Уточнить, что следует проверить свободные разъёмы и на ноутбуке, и на мониторе, чтобы подобрать кабель с подходящими концами.",
+        "usd": 0.000246,
+        "latency_s": 3.476
+      },
+      "ru-str-purpose__v1__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.000132,
+        "latency_s": 1.986
+      },
+      "ru-str-purpose__v2__novice": {
+        "line": 4,
+        "reason": "Читатель не знает, что означает SLA, поэтому не поймёт, по какому правилу настраивать эскалацию.",
+        "edit": "Замените «по правилу SLA» на конкретное условие эскалации, например: «если заявка остаётся без ответа 10 минут».",
+        "usd": 9.5e-05,
+        "latency_s": 1.544
+      },
+      "ru-str-purpose__v2__expert": {
+        "line": 3,
+        "reason": "Инструкция заявлена как настройка фильтров, но первым шагом предлагает подключить очередь к каналу, не объясняя, какие заявки должен отбирать фильтр.",
+        "edit": "Уточните в шаге, какой фильтр или условие нужно настроить для уведомлений.",
+        "usd": 0.00017,
+        "latency_s": 2.579
+      },
+      "p376__en-sourdough-hydration__positive__novice": {
+        "line": 3,
+        "reason": "The reader may not know how folds prevent spreading; briefly explain that they strengthen the dough.",
+        "edit": "Periodic folds during bulk fermentation strengthen the dough; skipping them can leave the shaped loaf spreading flat on the counter.",
+        "usd": 0.000113,
+        "latency_s": 1.878
+      },
+      "p376__en-heatpump-defrost__positive__novice": {
+        "line": 3,
+        "reason": "The cool indoor air may trigger the reader’s belief that the compressor has failed. Explain that this is a normal defrost cycle, not necessarily a fault.",
+        "edit": "During a normal defrost cycle, the unit reverses refrigerant flow for about five minutes, so noticeably cool air may blow through indoor vents while steam rises outside.",
+        "usd": 9.9e-05,
+        "latency_s": 1.416
+      },
+      "p376__en-bicycle-preload__positive__novice": {
+        "line": 3,
+        "reason": "“Set the headset preload” assumes the reader knows how the top cap adjusts bearing pressure and risks encouraging overtightening.",
+        "edit": "Before tightening the side bolts, snug the top cap just enough to remove headset play without making the steering stiff.",
+        "usd": 0.000214,
+        "latency_s": 3.304
+      },
+      "p376__en-dns-ttl__positive__novice": {
+        "line": 3,
+        "reason": "It doesn’t explain why lowering the TTL shortly before the switch won’t affect visitors who already cached the old record.",
+        "edit": "Lowering the TTL to 60 seconds five minutes before switching the IP address still leaves many visitors reaching the old server for hours, because they may have cached the old record under its 24-hour TTL.",
+        "usd": 0.000103,
+        "latency_s": 2.05
+      },
+      "p376__ru-battery-cold__positive__novice": {
+        "line": 3,
+        "reason": "«Поэтому» связывает выключение с повторным включением, но не объясняет, почему это происходит и означает ли неисправность батареи.",
+        "edit": "Добавьте, что на холоде литий-ионный аккумулятор временно хуже отдаёт энергию, поэтому телефон может выключиться, а после согревания снова работать; это само по себе не означает, что батарею нужно менять.",
+        "usd": 0.000158,
+        "latency_s": 2.329
+      },
+      "p376__ru-cast-iron-soap__positive__novice": {
+        "line": 3,
+        "reason": "Читатель считает, что обычное средство для посуды сразу смывает антипригарный нагар, поэтому совет использовать его может показаться опасным.",
+        "edit": "Добавьте после этой инструкции: «Обычное средство для посуды не смывает правильно сформированный слой приправы».",
+        "usd": 0.000109,
+        "latency_s": 1.815
+      },
+      "p376__ru-lens-hyperfocal__positive__novice": {
+        "line": 3,
+        "reason": "Читатель слышал термин, но не знает, что он означает; без пояснения непонятно, куда наводить резкость.",
+        "edit": "Кратко поясните, что гиперфокальное расстояние — это дистанция фокусировки, при которой резкими выглядят и близкие, и удалённые объекты.",
+        "usd": 0.000143,
+        "latency_s": 2.239
+      },
+      "p376__ru-postgres-vacuum__positive__novice": {
+        "line": 3,
+        "reason": "Читатель узнает, что файл не уменьшится, но не почему обычный VACUUM всё же полезен: он освобождает место для повторного использования внутри таблицы, а не возвращает его операционной системе.",
+        "edit": "Уточнить, что обычный VACUUM делает освободившееся место доступным для повторного использования внутри таблицы, но не уменьшает её файл на диске.",
+        "usd": 0.000211,
+        "latency_s": 3.162
+      }
+    }
+  }
+}

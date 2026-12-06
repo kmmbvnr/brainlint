@@ -578,11 +578,13 @@ class LunaDecider:
             heading = self._context.heading or ""
             code_before = list(self._context.code)
             lang = self._context.language
+            table_row = self._context.table_row if "|" in self._context.table_row else ""
         else:
             earlier_sentences = tuple(s for s in self._seen_sentences if s.id != sentence.id)
             heading = ""
             code_before = []
             lang = self.config.lang
+            table_row = ""
             with self._lock:
                 if not self._seen_sentences or self._seen_sentences[-1].id != sentence.id:
                     self._seen_sentences.append(sentence)
@@ -610,6 +612,8 @@ class LunaDecider:
             "code_before": code_before,
             "current_sentence": sentence.text,
         }
+        if table_row:
+            s1_input["table_row"] = table_row
         questions = [
             {"type": "predicate", "name": r, "instructions": STAGE1_PREDICATES[r]}
             for r in active_rules
@@ -663,6 +667,8 @@ class LunaDecider:
             "enabled_rules": s2_rules,
             "screen_probabilities": s1_probs,
         }
+        if table_row:
+            s2_payload["table_row"] = table_row
         data = self._call_stage2(s2_payload, list(s2_rules.keys()), lang, list(misconceptions))
         if data is None:
             return Decision()
@@ -759,6 +765,13 @@ class LunaDecider:
                     continue
                 persona = personas_by_id[reader.persona_id]
                 known, familiar, unknown, _, _ = _overlay_partitions(persona, self.vocabulary)
+                s3_table_row = ""
+                if sent.protected_table_entry and text:
+                    r_lo = text.rfind("\n", 0, sent.span[0]) + 1
+                    r_hi = text.find("\n", sent.span[0])
+                    cand_row = text[r_lo : (r_hi if r_hi != -1 else len(text))].strip()
+                    if "|" in cand_row:
+                        s3_table_row = cand_row
                 for signal in decision.candidates:
                     s3_input = {
                         "language": config.lang,
@@ -784,6 +797,8 @@ class LunaDecider:
                             "edit": signal.note,
                         },
                     }
+                    if s3_table_row:
+                        s3_input["table_row"] = s3_table_row
                     is_relevance = signal.rule_id in ("RED001", "RED002")
                     is_misconception = signal.rule_id == "MIS001"
                     check_sound = signal.rule_id == "LOD002"

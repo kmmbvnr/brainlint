@@ -71,6 +71,8 @@ class ExtractionContext:
     prior_premises: tuple[EarlierPremise, ...] = ()
     legacy_questions: tuple[OpenQuestion, ...] | None = None
     """Pre-equivalence open IDs for exact lookup of historical offline recordings."""
+    table_row: str = ""
+    """Full Markdown table row line when the sentence is a table cell (#395)."""
 
     def with_new_concepts(self, concepts: tuple[Concept, ...]) -> ExtractionContext:
         return replace(self, new_concepts=concepts)
