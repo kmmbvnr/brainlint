@@ -1,0 +1,228 @@
+{
+  "study": "stage2-per-rule",
+  "issue": 409,
+  "description": "Fresh 8-topic EN/RU sealed panel (24 cases) built from real failure relations (#390/#397 not_a_term & same_sentence gloss FPs, #401/D9 co-occurring multi-rule sentences, #376/#392 literal LOD002/LOD003/MIS001 positives, and expert silence controls).",
+  "topics": [
+    {
+      "id": "en-s2-sourdough",
+      "lang": "en",
+      "concepts": {
+        "autolyse": {
+          "label": "autolyse",
+          "aliases": ["autolyse"]
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Home cook baking a first crusty loaf with zero artisan bread-making vocabulary.",
+          "goal": "Follow the dough preparation steps accurately.",
+          "overlay": {"autolyse": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Commercial artisan baker with ten years of sourdough production experience.",
+          "goal": "Check whether the hydration timing matches standard bakery schedules.",
+          "overlay": {"autolyse": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Preparing the Dough\n\nMix the bread flour and lukewarm water in a wide mixing bowl until no dry patches remain.\n\nCover the bowl with a damp kitchen towel for a forty-minute warm rise cycle before sprinkling salt over the surface.\n\nUse a sharp lame or razor blade to make one clean diagonal slash across the top so the metal baking pot traps steam evenly.",
+        "v2": "# Preparing the Dough\n\nMix the bread flour and lukewarm water in a wide mixing bowl until no dry patches remain.\n\nLet the dough complete a forty-minute autolyse before folding in the starter and salt.\n\nShape the loaf gently and place it seam-side up inside a floured proofing basket."
+      }
+    },
+    {
+      "id": "ru-s2-ceramics",
+      "lang": "ru",
+      "concepts": {
+        "pyrometric_cone": {
+          "label": "пирометрический конус",
+          "aliases": ["пирометрический конус", "пирометрического конуса"]
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий любитель лепки из глины, впервые загружающий электрическую муфельную печь.",
+          "goal": "Понять, как правильно проконтролировать окончание обжига.",
+          "overlay": {"pyrometric_cone": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Технолог керамического производства с опытом промышленных обжигов.",
+          "goal": "Проверить порядок контроля температуры в камере.",
+          "overlay": {"pyrometric_cone": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Контроль обжига\n\nУстановите высушенные чашки на полку печи так, чтобы между изделиями оставался зазор не менее двух сантиметров.\n\nРядом со смотровым окошком поставьте пирометрический конус — тонкую глиняную пирамидку, которая сгибается при достижении нужного суммарного нагрева.\n\nКогда вершина пирамидки коснётся подставки, отключите нагрев и дождитесь полного остывания камеры.",
+        "v2": "# Контроль обжига\n\nУстановите высушенные чашки на полку печи так, чтобы между изделиями оставался зазор не менее двух сантиметров.\n\nРядом со смотровым окошком обязательно поставьте пирометрический конус на глиняной подставке.\n\nПосле завершения программы не открывайте дверцу, пока температура внутри не упадёт ниже ста градусов."
+      }
+    },
+    {
+      "id": "en-s2-sailing",
+      "lang": "en",
+      "concepts": {
+        "vang": {
+          "label": "vang",
+          "aliases": ["vang", "boom vang"]
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "First-day dinghy sailing student who knows basic left/right directions but no sailboat rigging terms.",
+          "goal": "Adjust the sail safely when turning downwind.",
+          "overlay": {"vang": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Club racing skipper who rigs and trims small dinghies every weekend.",
+          "goal": "Verify downwind trim order.",
+          "overlay": {"vang": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Turning Downwind\n\nSteer smoothly away from the wind until the mainsail begins to swing outward over the side of the boat.\n\nPull those lines tight before easing the vang so the sail keeps its shape in gusts.\n\nKeep your weight centered near the middle of the cockpit to avoid tipping.",
+        "v2": "# Turning Downwind\n\nSteer smoothly away from the wind until the mainsail begins to swing outward over the side of the boat.\n\nPull those lines tight before loosening the lower boom strap so the sail keeps its shape in gusts.\n\nKeep your weight centered near the middle of the cockpit to avoid tipping.",
+        "v3": "# Turning Downwind\n\nSteer smoothly away from the wind and keep the mainsheet and jib sheet ready in hand as the mainsail swings outward.\n\nPull those sheets steady before adjusting the vang to hold the boom down in gusts.\n\nKeep your weight centered near the middle of the cockpit to avoid tipping."
+      }
+    },
+    {
+      "id": "ru-s2-optics",
+      "lang": "ru",
+      "concepts": {
+        "coma_aberration": {
+          "label": "кома-аберрация",
+          "aliases": ["кома-аберрация", "кома-аберрации"]
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Начинающий фотограф, снимающий ночное небо на любительскую камеру.",
+          "goal": "Настроить объектив для чётких снимков звёзд.",
+          "overlay": {"coma_aberration": 0},
+          "misconceptions": [
+            {
+              "id": "bigger_f_more_light",
+              "text": "Увеличение числа диафрагмы (например, с f/2 до f/8) расширяет отверстие объектива и пропускает больше света."
+            }
+          ]
+        },
+        {
+          "id": "expert",
+          "stereotype": "Астрофотограф с опытом тестирования светосильной оптики.",
+          "goal": "Проверить рекомендации по прикрытию диафрагмы для краёв кадра.",
+          "overlay": {"coma_aberration": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Съёмка ночного неба\n\nУстановите камеру на тяжёлый штатив и переведите объектив в ручную фокусировку по самой яркой звезде.\n\nЧтобы уменьшить количество света и убрать кома-аберрацию по углам кадра, переведите диафрагму с f/2 на f/4.\n\nПосле пробного кадра увеличьте изображение углов на экране камеры, чтобы оценить форму звёзд.",
+        "v2": "# Съёмка ночного неба\n\nУстановите камеру на тяжёлый штатив и переведите объектив в ручную фокусировку по самой яркой звезде.\n\nВопреки распространённой путанице, большее число диафрагмы означает более узкое отверстие, поэтому переход с f/2 на f/4 пропускает меньше света, но убирает кома-аберрацию — искажение, вытягивающее точечные звёзды по углам в форму крошечных запятых.\n\nПосле пробного кадра увеличьте изображение углов на экране камеры, чтобы оценить форму звёзд."
+      }
+    },
+    {
+      "id": "en-s2-hydraulic",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Car owner doing basic driveway maintenance who has never serviced hydraulic brakes.",
+          "goal": "Understand why brake bleeding matters after changing a caliper.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Certified automotive brake technician.",
+          "goal": "Review the brake bleeding diagnosis summary.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Spongy Brake Pedal\n\nSmall air bubbles often enter the brake tubing whenever a wheel caliper is unbolted and replaced.\n\nTherefore, pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor.\n\nFlush fresh fluid through each bleeder valve until a clear stream flows without bubbles.",
+        "v2": "# Spongy Brake Pedal\n\nSmall air bubbles often enter the brake tubing whenever a wheel caliper is unbolted and replaced.\n\nUnlike liquid brake fluid, which transfers force almost immediately because it does not compress, trapped air squishes into a smaller volume when you push the pedal.\n\nTherefore, pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor."
+      }
+    },
+    {
+      "id": "ru-s2-woodturning",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Любитель, впервые точащий деревянную миску из свежеспиленной берёзы.",
+          "goal": "Понять, почему форма заготовки меняется при сушке.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Опытный столяр-токарь, регулярно работающий с сырой древесиной.",
+          "goal": "Проверить краткое объяснение деформации чаши.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Сушка сырой чаши\n\nТочно выточенная круглая чаша из свежеспиленной берёзы пролежала в тёплой сухой комнате две недели.\n\nПоэтому её верхний край превратился в заметный овал вместо ровной окружности.\n\nДля чистовой обработки оставьте запас толщины стенок на последующее протачивание.",
+        "v2": "# Сушка сырой чаши\n\nТочно выточенная круглая чаша из свежеспиленной берёзы пролежала в тёплой сухой комнате две недели.\n\nПри потере влаги древесина усыхает поперёк волокон во много раз сильнее, чем вдоль них, поэтому диаметр уменьшается неравномерно.\n\nВ результате её верхний край превратился в заметный овал вместо ровной окружности."
+      }
+    },
+    {
+      "id": "en-s2-table-spec",
+      "lang": "en",
+      "concepts": {
+        "ppfd": {
+          "label": "PPFD",
+          "aliases": ["PPFD"]
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Apartment gardener setting up a first indoor herb shelf with no plant-lighting physics background.",
+          "goal": "Position the grow lamp at a safe height for basil seedlings.",
+          "overlay": {"ppfd": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Commercial greenhouse lighting engineer.",
+          "goal": "Verify the target seedling light table.",
+          "overlay": {"ppfd": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Indoor Herb Lamp Setup\n\nSet the daily light timer to fourteen hours and measure the seedling tray height from the leaf tips to the lamp bar.\n\n| Metric | Plain meaning | Basil seedling target |\n|---|---|---|\n| PPFD | Amount of plant-usable light reaching the leaves each second | 200 to 300 umol/m2/s |\n\nRaise the hanging hooks by five centimeters if the upper leaves begin to curl upward.",
+        "v2": "# Indoor Herb Lamp Setup\n\nSet the daily light timer to fourteen hours and measure the seedling tray height from the leaf tips to the lamp bar.\n\nKeep the PPFD between 200 and 300 at leaf height during the first three weeks.\n\nRaise the hanging hooks by five centimeters if the upper leaves begin to curl upward."
+      }
+    },
+    {
+      "id": "ru-s2-espresso-water",
+      "lang": "ru",
+      "concepts": {
+        "carbonate_buffering": {
+          "label": "карбонатная буферность",
+          "aliases": ["карбонатная буферность", "карбонатную буферность"]
+        }
+      },
+      "personas": [
+        {
+          "id": "novice",
+          "stereotype": "Домашний любитель кофе, настраивающий фильтр-воду для кофеварки без знаний химии воды.",
+          "goal": "Понять, почему состав воды влияет на вкус эспрессо.",
+          "overlay": {"carbonate_buffering": 0}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Специалист по водоподготовке для спешелти-кофеен.",
+          "goal": "Проверить краткий разбор влияния жёсткой воды на вкус.",
+          "overlay": {"carbonate_buffering": 3}
+        }
+      ],
+      "variants": {
+        "v1": "# Подготовка воды для кофеварки\n\nСвежая водопроводная вода из-под крана часто оставляет белую накипь на стенках бойлера уже через месяц работы.\n\nПропустите воду через обычный угольный фильтр-кувшин, чтобы убрать посторонний запах хлора.\n\nМеняйте сменный картридж по графику производителя, чтобы вкус напитка оставался стабильным.",
+        "v2": "# Подготовка воды для кофеварки\n\nВода из артезианской скважины нередко имеет слишком высокую карбонатную буферность.\n\nПоэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки.\n\nСмешайте исходную воду с мягкой бутилированной водой пополам и повторите пробу."
+      }
+    }
+  ]
+}

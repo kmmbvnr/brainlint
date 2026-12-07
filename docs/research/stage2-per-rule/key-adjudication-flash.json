@@ -1,0 +1,170 @@
+{
+  "en-s2-sourdough__v1__novice": {
+    "category": "not_a_term_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Uses plain phrases like 'warm rise cycle' and clarifies 'lame or razor blade' directly in text, so no specialized concept is used bare for a novice home cook."
+  },
+  "en-s2-sourdough__v2__novice": {
+    "category": "bare_lod003",
+    "expect": "finding",
+    "expected_rules": ["LOD003"],
+    "expected_lines": [5],
+    "rationale": "Line 5 uses 'autolyse' bare ('complete a forty-minute autolyse') without defining it for a novice at overlay 0 with zero artisan bread-making vocabulary."
+  },
+  "en-s2-sourdough__v2__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "The commercial artisan baker has overlay 3 on 'autolyse', so the term on line 5 needs no gloss."
+  },
+  "ru-s2-ceramics__v1__novice": {
+    "category": "same_sentence_gloss_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Line 5 immediately defines 'пирометрический конус' in the same sentence ('тонкую глиняную пирамидку, которая сгибается при достижении нужного суммарного нагрева'), making it clear to a first-time kiln user."
+  },
+  "ru-s2-ceramics__v2__novice": {
+    "category": "bare_lod003",
+    "expect": "finding",
+    "expected_rules": ["LOD003"],
+    "expected_lines": [5],
+    "rationale": "Line 5 uses 'пирометрический конус' bare without explaining what it is or how it indicates firing completion for a novice at overlay 0."
+  },
+  "ru-s2-ceramics__v2__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "The ceramic production technologist has overlay 3 on 'pyrometric_cone', so 'пирометрический конус' on line 5 is already known."
+  },
+  "en-s2-sailing__v1__novice": {
+    "category": "cooccurring_multi_rule",
+    "expect": "finding",
+    "expected_rules": ["REF001", "LOD003"],
+    "expected_lines": [5],
+    "rationale": "Line 5 has both a dangling back-reference 'those lines' (no lines were introduced on line 3) and the bare rigging term 'vang' at overlay 0 for a first-day student."
+  },
+  "en-s2-sailing__v2__novice": {
+    "category": "dangling_ref001",
+    "expect": "finding",
+    "expected_rules": ["REF001"],
+    "expected_lines": [5],
+    "rationale": "Line 5 replaces 'vang' with the plain phrase 'lower boom strap', but still uses the dangling demonstrative 'those lines' with no antecedent in line 3."
+  },
+  "en-s2-sailing__v3__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Line 3 introduces 'the mainsheet and jib sheet' as the antecedent for 'those sheets' on line 5, and the club racing skipper has overlay 3 on 'vang'."
+  },
+  "ru-s2-optics__v1__novice": {
+    "category": "cooccurring_multi_rule",
+    "expect": "finding",
+    "expected_rules": ["MIS001", "LOD003"],
+    "expected_lines": [5],
+    "rationale": "Line 5 contradicts the novice's misconception that larger f-numbers let in more light ('уменьшить количество света... с f/2 на f/4') without naming/correcting it, and uses 'кома-аберрацию' bare at overlay 0."
+  },
+  "ru-s2-optics__v2__novice": {
+    "category": "correction_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Line 5 explicitly addresses and corrects the aperture-number misconception ('Вопреки распространённой путанице...') and defines 'кома-аберрацию' in the same sentence."
+  },
+  "ru-s2-optics__v1__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "The astrophotographer holds no misconceptions and has overlay 3 on 'coma_aberration', so line 5 requires no explanation."
+  },
+  "en-s2-hydraulic__v1__novice": {
+    "category": "literal_lod002",
+    "expect": "finding",
+    "expected_rules": ["LOD002"],
+    "expected_lines": [5],
+    "rationale": "Line 5 jumps with 'Therefore' from air bubbles entering the tubing (line 3) to the pedal going halfway to the floor without explaining that air compresses while brake fluid does not, which a novice car owner cannot supply."
+  },
+  "en-s2-hydraulic__v2__novice": {
+    "category": "bridged_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Line 5 supplies the missing hydraulic mechanism (incompressible brake fluid vs. compressible trapped air), bridging line 3 to the 'Therefore' conclusion on line 7."
+  },
+  "en-s2-hydraulic__v1__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "A certified automotive brake technician can immediately supply the compressibility mechanism linking air in lines (line 3) to a spongy pedal (line 5)."
+  },
+  "ru-s2-woodturning__v1__novice": {
+    "category": "literal_lod002",
+    "expect": "finding",
+    "expected_rules": ["LOD002"],
+    "expected_lines": [5],
+    "rationale": "Line 5 concludes with 'Поэтому' that the round green-wood bowl turned oval after drying without explaining that wood shrinks far more across the grain than along it, which a first-time turner cannot supply."
+  },
+  "ru-s2-woodturning__v2__novice": {
+    "category": "bridged_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Line 5 provides the anisotropic shrinkage mechanism ('усыхает поперёк волокон во много раз сильнее, чем вдоль них'), bridging line 3 to line 7."
+  },
+  "ru-s2-woodturning__v1__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "An experienced green-wood turner already knows directional wood shrinkage and needs no bridge between line 3 and line 5."
+  },
+  "en-s2-table-spec__v1__novice": {
+    "category": "table_row_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Line 7 introduces 'PPFD' alongside a plain-meaning column in the same Markdown table row ('Amount of plant-usable light reaching the leaves each second'), satisfying the novice's overlay 0 need."
+  },
+  "en-s2-table-spec__v2__novice": {
+    "category": "bare_lod003",
+    "expect": "finding",
+    "expected_rules": ["LOD003"],
+    "expected_lines": [5],
+    "rationale": "Line 5 uses 'PPFD' bare ('Keep the PPFD between 200 and 300') without defining it for an apartment gardener at overlay 0 with no plant-lighting physics background."
+  },
+  "en-s2-table-spec__v2__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "The commercial greenhouse lighting engineer has overlay 3 on 'ppfd', so the bare metric on line 5 is completely familiar."
+  },
+  "ru-s2-espresso-water__v1__novice": {
+    "category": "not_a_term_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "Uses everyday household vocabulary ('белую накипь', 'угольный фильтр-кувшин', 'запах хлора') without introducing any opaque water-chemistry concepts."
+  },
+  "ru-s2-espresso-water__v2__novice": {
+    "category": "cooccurring_multi_rule",
+    "expect": "finding",
+    "expected_rules": ["LOD003", "LOD002"],
+    "expected_lines": [3, 5],
+    "rationale": "Line 3 uses 'карбонатную буферность' bare at overlay 0 without definition (LOD003), and line 5 jumps with 'Поэтому' to flat, low-acidity espresso without explaining the acid-neutralization mechanism for a novice with no water-chemistry background (LOD002)."
+  },
+  "ru-s2-espresso-water__v2__expert": {
+    "category": "expert_control",
+    "expect": "none",
+    "expected_rules": [],
+    "expected_lines": [],
+    "rationale": "The specialty-coffee water treatment specialist has overlay 3 on 'carbonate_buffering' and already knows how high carbonate alkalinity neutralizes coffee acidity."
+  }
+}
