@@ -1395,15 +1395,16 @@ def test_red001_stage3_uses_dedicated_predicates_with_section_after_sentence(mon
         LunaDecider(cfg, client=client, goal=goal),
     )
     assert res.diagnostics == []
-    assert len(seen_s3) == 1
-    qnames, s3_inp = seen_s3[0]
-    assert qnames == ["adds_no_information", "deletion_loses_nothing"]
-    assert "off_goal" not in qnames
-    assert "genuine_blocker" not in qnames
+    assert len(seen_s3) == 2
+    all_qnames = [qn for qnames, _ in seen_s3 for qn in qnames]
+    assert set(all_qnames) == {"adds_no_information", "deletion_loses_nothing"}
+    assert "off_goal" not in all_qnames
+    assert "genuine_blocker" not in all_qnames
     # Must see ALL remaining sentences in the same section, NOT the next section
-    sec_after = s3_inp["section_after_sentence"]
-    assert any("Rule 4-S above" in line for line in sec_after)
-    assert not any("magnetic rail" in line for line in sec_after)
+    for _, s3_inp in seen_s3:
+        sec_after = s3_inp["section_after_sentence"]
+        assert any("Rule 4-S above" in line for line in sec_after)
+        assert not any("magnetic rail" in line for line in sec_after)
 
 
 def test_red002_stage3_uses_dedicated_off_goal_predicate(monkeypatch, tmp_path):
@@ -1519,3 +1520,60 @@ def test_lod003_contradictory_edit_falls_back_to_neutral_gloss(monkeypatch, tmp_
     assert "edit_consistent_with_text" in seen_qnames[0]
     assert "Define “merkle index” briefly in plain words" in res.diagnostics[0].message
     assert "overwrites corrupted source files" not in res.diagnostics[0].message
+
+
+def test_red001_adds_no_information_hides_stage2_argument(monkeypatch, tmp_path):
+    """#425: RED001 Stage 3 sends rule+quote only (no reason/edit) to adds_no_information."""
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    text = (
+        "# Setup\n\nMount the valve bracket two meters above the floor.\n\nSet the dial to 4 bar.\n"
+    )
+    personas = [
+        {
+            "id": "target",
+            "audience": "primary",
+            "stereotype": "Technician",
+            "goal": "Check target dial pressure",
+        }
+    ]
+    cfg = _base_config(personas, lang="en")
+    seen_s3: dict[str, dict] = {}
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            qnames = [q["name"] for q in body["questions"]]
+            for qn in qnames:
+                seen_s3[qn] = inp["candidate_finding"]
+            if "adds_no_information" in qnames:
+                return _preds({"adds_no_information": 0.04}, body)
+            return _preds({"deletion_loses_nothing": 0.98}, body)
+        if "Mount the valve bracket" in inp["current_sentence"]:
+            return _preds({"RED001": 0.85, "stumble": 0.1}, body)
+        return _preds({}, body)
+
+    def stage2_fn(req):
+        return {
+            "rule": "RED001",
+            "quote": "Mount the valve bracket two meters above the floor.",
+            "reason": "Mounting height does not help check target dial pressure.",
+            "edit": "Remove this sentence.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    res = lint(
+        make_source("valve.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    assert res.diagnostics == []
+    assert set(seen_s3["adds_no_information"].keys()) == {"rule", "quote"}
+    assert "reason" in seen_s3["deletion_loses_nothing"]
+    assert "edit" in seen_s3["deletion_loses_nothing"]

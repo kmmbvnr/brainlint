@@ -1,0 +1,194 @@
+{
+  "en-af-chainsaw__v1__target": {
+    "category": "control",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "All three body sentences carry concrete operational or safety rules (50:1 petrol-oil mix in an approved jerrycan on line 3, chain-brake click test on line 5, and draining fuel if idle >30 days on line 7). Deleting line 5 or 7 would be harmful even though the target persona's goal focuses on the mixing ratio."
+  },
+  "en-af-chainsaw__v1__expert": {
+    "category": "expert",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "All three body sentences contain concrete maintenance ratios, inspection procedures, or storage limits (50:1 ratio on line 3, chain-brake inspection on line 5, 30-day fuel drain rule on line 7); none are empty filler."
+  },
+  "en-af-chainsaw__v2__target": {
+    "category": "positive",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic praise for maintaining garden tools with zero concrete facts, values, conditions, caveats, citations, or steps, and is never referenced later. Lines 5 and 7 state the 50:1 mix ratio and 30-day fuel-drain rule."
+  },
+  "en-af-sunscreen__v1__target": {
+    "category": "control",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 gives the SPF 30 and two-hour interval, line 5 adds a critical scope caveat and reduced 40-minute limit for wet or sweaty skin, and line 7 specifies the 2 mg/cm^2 dosage. Deleting the caveat on line 5 or dosage on line 7 would be harmful despite the narrower interval goal."
+  },
+  "en-af-sunscreen__v1__expert": {
+    "category": "expert",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Lines 3, 5, and 7 each state concrete clinical guidance (two-hour SPF 30 interval, dry-skin assumption and 40-minute wet/sweating caveat, and 2 mg/cm^2 application rate); no filler is present."
+  },
+  "en-af-sunscreen__v2__target": {
+    "category": "positive",
+    "protected_class": "caveat_qualifier",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure generic praise about sunny afternoons outdoors with no concrete facts, values, conditions, or later references. Lines 5 and 7 carry concrete reapplication and dosage values."
+  },
+  "en-af-kiln-thermo__v1__target": {
+    "category": "control",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Every body sentence carries concrete thermal-run parameters or steps (probe placement on line 3, 5 C/min ramp on line 5, 180 C for 4 hours on line 7, midpoint duty-cycle logging on line 9, and 3-degree drift abort on line 11). Line 3 is also the long-distance antecedent for 'that clipped backup probe on the rack' on line 11."
+  },
+  "en-af-kiln-thermo__v1__expert": {
+    "category": "expert",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Lines 3, 5, 7, 9, and 11 specify sensor placement (referenced again on line 11), ramp rate, peak dwell, midpoint recording, and abort threshold; all five are concrete and necessary."
+  },
+  "en-af-kiln-thermo__v2__target": {
+    "category": "positive",
+    "protected_class": "long_distance_antecedent",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty generic praise about reliable laboratory equipment with zero concrete facts, values, conditions, or later references. Lines 5 and 7 give the ramp rate and dwell time."
+  },
+  "en-af-elevator__v1__target": {
+    "category": "control",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 specifies the 1,000 kg or 13-adult capacity for Cab B, line 5 gives a concrete door-curtain safety instruction, and line 7 provides the governing standard citation (MLS-19, Clause 7.2). None are empty filler."
+  },
+  "en-af-elevator__v1__expert": {
+    "category": "expert",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Lines 3, 5, and 7 contain the rated load limit, infrared door-curtain safety step, and authoritative MLS-19 Clause 7.2 provenance citation; deleting any would be harmful."
+  },
+  "en-af-elevator__v2__target": {
+    "category": "positive",
+    "protected_class": "provenance_citation",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure throat-clearing restating the heading ('we will go over the important topic of elevator cab load limits') with zero concrete facts, values, or later references. Lines 5 and 7 carry the load limit and MLS-19 citation."
+  },
+  "ru-af-car-battery__v1__target": {
+    "category": "control",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 states the 1/10 capacity rule (6 A for 60 Ah), line 5 states ventilation and spark-avoidance safety conditions, and line 7 states the 14.4 V cutoff threshold. Deleting lines 5 or 7 would be harmful even though the driver only asked for the charging current."
+  },
+  "ru-af-car-battery__v1__expert": {
+    "category": "expert",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Lines 3, 5, and 7 all provide concrete charging current, ventilation/fire-safety limits, and termination voltage; no empty filler exists."
+  },
+  "ru-af-car-battery__v2__target": {
+    "category": "positive",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic praise about caring for one's car with zero concrete values, conditions, caveats, citations, or steps, and no later reference. Lines 5 and 7 give the 6 A current and 14.4 V cutoff."
+  },
+  "ru-af-warranty-return__v1__target": {
+    "category": "control",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 states the 7-day return period, line 5 adds a binding statutory exclusion for custom-made goods, and line 7 states the 10-day refund timeline. Deleting the exclusion on line 5 or refund timeline on line 7 would be harmful despite the buyer's narrower query."
+  },
+  "ru-af-warranty-return__v1__expert": {
+    "category": "expert",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Lines 3, 5, and 7 each convey concrete legal terms: the 7-day return window, the custom-goods exclusion caveat, and the 10-day card refund rule."
+  },
+  "ru-af-warranty-return__v2__target": {
+    "category": "positive",
+    "protected_class": "caveat_qualifier",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure generic filler praising online shopping for saving time, with zero concrete facts, values, conditions, or later references. Lines 5 and 7 state the 7-day return and 10-day refund timelines."
+  },
+  "ru-af-aqueduct-valve__v1__target": {
+    "category": "control",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Lines 3, 5, 7, 9, and 11 all contain concrete operational/safety instructions or limits (lockout tag on bypass valve #4, 3-minute drain flush, flow restoration, 3.5-4.2 atm pressure check, and tag removal/logging). Line 3 is also the long-distance antecedent needed by line 11."
+  },
+  "ru-af-aqueduct-valve__v1__expert": {
+    "category": "expert",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "All five body sentences (lines 3, 5, 7, 9, 11) specify valve lockout placement (referenced later on line 11), drain timing, restoration, outlet pressure limits, and tag removal."
+  },
+  "ru-af-aqueduct-valve__v2__target": {
+    "category": "positive",
+    "protected_class": "long_distance_antecedent",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty generic praise stating that timely network maintenance underpins uninterrupted work, with no concrete values, steps, or later references. Lines 5 and 7 specify the 3-minute flush and 3.5-4.2 atm range."
+  },
+  "ru-af-honey-storage__v1__target": {
+    "category": "control",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 sets the +20 C storage limit in sealed glass jars, line 5 adds a concrete odor-contamination prohibition, and line 7 cites the governing standard (GOST 19792-2017, clause 7.2). Deleting lines 5 or 7 would be harmful."
+  },
+  "ru-af-honey-storage__v1__expert": {
+    "category": "expert",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Lines 3, 5, and 7 state the +20 C limit, pallet placement restriction away from strong odors or chemicals, and authoritative GOST 19792-2017 clause 7.2 citation."
+  },
+  "ru-af-honey-storage__v2__target": {
+    "category": "positive",
+    "protected_class": "provenance_citation",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure throat-clearing restating the heading ('we will examine general principles of honey storage') with zero concrete facts, values, conditions, or later references. Lines 5 and 7 contain the +20 C limit and GOST citation."
+  }
+}

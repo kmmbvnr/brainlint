@@ -1,0 +1,4253 @@
+{
+  "study": "red001-argument-free",
+  "issue": 425,
+  "k": 3,
+  "total_usd": 0.40031,
+  "summary": {
+    "before": {
+      "positive_recall": {
+        "mean": 0.75,
+        "sd": 0.0,
+        "runs": [
+          0.75,
+          0.75,
+          0.75
+        ]
+      },
+      "pos_hits": {
+        "mean": 6,
+        "sd": 0.0,
+        "runs": [
+          6,
+          6,
+          6
+        ]
+      },
+      "control_silence": {
+        "mean": 0.7917,
+        "sd": 0.0722,
+        "runs": [
+          0.875,
+          0.75,
+          0.75
+        ]
+      },
+      "expert_silence": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "helpful_share": {
+        "mean": 0.8214,
+        "sd": 0.0618,
+        "runs": [
+          0.8571,
+          0.8571,
+          0.75
+        ]
+      },
+      "harmful_cuts_panel": {
+        "mean": 1.3333,
+        "sd": 0.5774,
+        "runs": [
+          1,
+          1,
+          2
+        ]
+      },
+      "harmful_cuts_reg": {
+        "mean": 2.6667,
+        "sd": 1.1547,
+        "runs": [
+          4,
+          2,
+          2
+        ]
+      },
+      "harmful_cuts_total": {
+        "mean": 4,
+        "sd": 1.0,
+        "runs": [
+          5,
+          3,
+          4
+        ]
+      },
+      "usd": {
+        "mean": 0.0138,
+        "sd": 0.0001,
+        "runs": [
+          0.013836,
+          0.013671,
+          0.013874
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 4.1887,
+        "sd": 0.6846,
+        "runs": [
+          3.777,
+          4.979,
+          3.81
+        ]
+      }
+    },
+    "arm1_argfree_legacy": {
+      "positive_recall": {
+        "mean": 0.5833,
+        "sd": 0.0722,
+        "runs": [
+          0.625,
+          0.5,
+          0.625
+        ]
+      },
+      "pos_hits": {
+        "mean": 4.6667,
+        "sd": 0.5774,
+        "runs": [
+          5,
+          4,
+          5
+        ]
+      },
+      "control_silence": {
+        "mean": 0.875,
+        "sd": 0.125,
+        "runs": [
+          0.75,
+          0.875,
+          1.0
+        ]
+      },
+      "expert_silence": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "helpful_share": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "harmful_cuts_panel": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "harmful_cuts_reg": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "harmful_cuts_total": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "usd": {
+        "mean": 0.014,
+        "sd": 0.0004,
+        "runs": [
+          0.014061,
+          0.014337,
+          0.013566
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 3.934,
+        "sd": 0.1896,
+        "runs": [
+          4.068,
+          4.017,
+          3.717
+        ]
+      }
+    },
+    "arm2_argfree_411": {
+      "positive_recall": {
+        "mean": 0.625,
+        "sd": 0.0,
+        "runs": [
+          0.625,
+          0.625,
+          0.625
+        ]
+      },
+      "pos_hits": {
+        "mean": 5,
+        "sd": 0.0,
+        "runs": [
+          5,
+          5,
+          5
+        ]
+      },
+      "control_silence": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "expert_silence": {
+        "mean": 0.9167,
+        "sd": 0.0722,
+        "runs": [
+          0.875,
+          1.0,
+          0.875
+        ]
+      },
+      "helpful_share": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "harmful_cuts_panel": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "harmful_cuts_reg": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "harmful_cuts_total": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "usd": {
+        "mean": 0.014,
+        "sd": 0.0002,
+        "runs": [
+          0.013854,
+          0.013859,
+          0.014219
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 3.9627,
+        "sd": 0.316,
+        "runs": [
+          3.738,
+          3.826,
+          4.324
+        ]
+      }
+    },
+    "standalone_astra": {
+      "positive_recall": 1.0,
+      "pos_hits": 8,
+      "pos_total": 8,
+      "control_silence": 0.875,
+      "expert_silence": 0.25,
+      "helpful_share": 0.5333,
+      "usd": 0.21585
+    },
+    "standalone_luna": {
+      "positive_recall": 0.875,
+      "pos_hits": 7,
+      "pos_total": 8,
+      "control_silence": 0.75,
+      "expert_silence": 0.125,
+      "helpful_share": 0.4118,
+      "usd": 0.002521
+    },
+    "predicate_calibration": {
+      "before": {
+        "adds_no_information": {
+          "harmful_candidate": {
+            "n": 21,
+            "mean": 0.5414,
+            "median": 0.64,
+            "min": 0.02,
+            "max": 0.96,
+            "pass_ge_050": 0.5714
+          },
+          "positive_candidate": {
+            "n": 21,
+            "mean": 0.9905,
+            "median": 0.99,
+            "min": 0.95,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        },
+        "deletion_loses_nothing": {
+          "harmful_candidate": {
+            "n": 21,
+            "mean": 0.8343,
+            "median": 0.97,
+            "min": 0.0,
+            "max": 1.0,
+            "pass_ge_050": 0.8571
+          },
+          "positive_candidate": {
+            "n": 21,
+            "mean": 0.9995,
+            "median": 1.0,
+            "min": 0.99,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        }
+      },
+      "arm1_argfree_legacy": {
+        "adds_no_information": {
+          "harmful_candidate": {
+            "n": 21,
+            "mean": 0.0843,
+            "median": 0.01,
+            "min": 0.0,
+            "max": 0.4,
+            "pass_ge_050": 0.0
+          },
+          "positive_candidate": {
+            "n": 20,
+            "mean": 0.771,
+            "median": 0.94,
+            "min": 0.3,
+            "max": 0.98,
+            "pass_ge_050": 0.85
+          }
+        },
+        "deletion_loses_nothing": {
+          "harmful_candidate": {
+            "n": 21,
+            "mean": 0.9152,
+            "median": 0.98,
+            "min": 0.01,
+            "max": 1.0,
+            "pass_ge_050": 0.9524
+          },
+          "positive_candidate": {
+            "n": 20,
+            "mean": 0.9985,
+            "median": 1.0,
+            "min": 0.99,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        }
+      },
+      "arm2_argfree_411": {
+        "adds_no_information": {
+          "harmful_candidate": {
+            "n": 13,
+            "mean": 0.0838,
+            "median": 0.03,
+            "min": 0.0,
+            "max": 0.4,
+            "pass_ge_050": 0.0
+          },
+          "positive_candidate": {
+            "n": 21,
+            "mean": 0.7814,
+            "median": 0.94,
+            "min": 0.3,
+            "max": 0.98,
+            "pass_ge_050": 0.8571
+          }
+        },
+        "does_not_qualify_remaining": {
+          "harmful_candidate": {
+            "n": 13,
+            "mean": 0.6062,
+            "median": 0.97,
+            "min": 0.0,
+            "max": 1.0,
+            "pass_ge_050": 0.6154
+          },
+          "positive_candidate": {
+            "n": 21,
+            "mean": 0.9971,
+            "median": 1.0,
+            "min": 0.98,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        },
+        "no_later_dependency": {
+          "harmful_candidate": {
+            "n": 13,
+            "mean": 0.9908,
+            "median": 0.99,
+            "min": 0.97,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          },
+          "positive_candidate": {
+            "n": 21,
+            "mean": 0.9924,
+            "median": 1.0,
+            "min": 0.96,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        }
+      }
+    }
+  },
+  "runs": {
+    "before": [
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000453,
+          "latency_s": 3.685
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.523
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This is generic encouragement and gives no information that helps check the chainsaw’s fuel-to-oil mixing ratio. Edit: Remove this sentence and begin with the fuel-to-oil ratio guidance."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000708,
+          "latency_s": 5.985
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "quote": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 0.96
+              }
+            }
+          ],
+          "usd": 0.00055,
+          "latency_s": 3.984
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.755
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000424,
+          "latency_s": 2.789
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Record the heater duty cycle percentage at the midpoint of the dwell.",
+              "quote": "Record the heater duty cycle percentage at the midpoint of the dwell.",
+              "probs": {
+                "adds_no_information": 0.41,
+                "deletion_loses_nothing": 0.03
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Clip the backup type-K probe onto the stainless sample rack near the back baffle before closing the latch.",
+              "quote": "Clip the backup type-K probe onto the stainless sample rack near the back baffle before closing the latch.",
+              "probs": {
+                "adds_no_information": 0.03,
+                "deletion_loses_nothing": 0.0
+              }
+            }
+          ],
+          "usd": 0.00115,
+          "latency_s": 8.324
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000745,
+          "latency_s": 5.458
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.”: This general statement does not help the reader find the peak temperature hold duration. Edit: Remove this sentence and proceed to the oven run details."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000504,
+          "latency_s": 3.493
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Load ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.”: The reader already has the maximum rated load in kilograms, so this standards reference adds no information needed to find it. Edit: Remove this sentence; it does not add information needed to find the maximum rated load in kilograms."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Load ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.",
+              "quote": "Load ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.",
+              "probs": {
+                "adds_no_information": 0.92,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000514,
+          "latency_s": 3.088
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 2.227
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic of elevator cab load limits for building staff.”: This sentence only announces the topic, which is already clear from the section heading, and does not help the reader find the maximum rated load in kilograms. Edit: Remove this sentence and proceed to the load rating."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.0008,
+          "latency_s": 6.72
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.244
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.096
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Предложение не помогает узнать рекомендуемый зарядный ток и не добавляет полезной информации о зарядке аккумулятора. Правка: Удалить предложение и перейти к сведениям о рекомендуемом зарядном токе."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.95,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00057,
+          "latency_s": 3.4
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000588,
+          "latency_s": 3.754
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.177
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.272
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00071,
+          "latency_s": 3.655
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001127,
+          "latency_s": 7.685
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Предложение не сообщает допустимое давление на выходе фильтра и не помогает выполнить проверку после промывки. Правка: Удалите предложение и перейдите к значению допустимого давления на выходе фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.97,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000545,
+          "latency_s": 3.189
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000654,
+          "latency_s": 4.472
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000579,
+          "latency_s": 3.809
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Это только анонс содержания раздела: он не сообщает максимальную температуру хранения банок, которую читатель хочет узнать. Правка: Замените анонс конкретным значением максимальной температуры хранения банок."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000765,
+          "latency_s": 5.86
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 9,
+              "message": "Для читателей target, «Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.»: Ссылка на регламент не помогает быстро выбрать доску по виду продуктов и не добавляет сведений о цветах. Правка: Удалите это предложение: для выбора доски оно не нужно."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.87,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000971,
+          "latency_s": 6.997
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: The reader's goal is to choose an extinguisher class for live electrical equipment; this mounting instruction adds no information toward that goal. Edit: Remove this sentence from the class-selection guidance, or move it to separate installation instructions."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.66,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000734,
+          "latency_s": 6.204
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "Для читателей target, «01.02.2026).»: Дата редакции нормативного документа не помогает быстро проверить допустимые вес и габариты ручной клади. Правка: Уберите дату редакции: для проверки нормы она не нужна."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "01.02.2026).",
+              "quote": "01.02.2026).",
+              "probs": {
+                "adds_no_information": 0.91,
+                "deletion_loses_nothing": 0.94
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Основание: Правила перевозок пассажиров дальнего следования, п.",
+              "quote": "Основание: Правила перевозок пассажиров дальнего следования, п.",
+              "probs": {
+                "adds_no_information": 0.03,
+                "deletion_loses_nothing": 0.05
+              }
+            }
+          ],
+          "usd": 0.001449,
+          "latency_s": 11.208
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже говорит, что уменьшать помол нужно только при работающем моторе, чтобы зёрна не заклинили жернова. Это предложение повторяет ту же инструкцию и причину. Правка: Удалите это предложение: нужная инструкция уже дана выше."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 0.97
+              }
+            }
+          ],
+          "usd": 0.000613,
+          "latency_s": 4.44
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой»: Фраза не помогает узнать годовой лимит расходов для расчёта вычета и не добавляет полезной информации по теме раздела. Правка: Удалить предложение."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000867,
+          "latency_s": 6.573
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000502,
+          "latency_s": 3.566
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "quote": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "probs": {
+                "adds_no_information": 0.02,
+                "deletion_loses_nothing": 0.94
+              }
+            },
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "quote": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "probs": {
+                "adds_no_information": 0.05,
+                "deletion_loses_nothing": 0.93
+              }
+            }
+          ],
+          "usd": 0.00149,
+          "latency_s": 9.719
+        }
+      },
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “50:1 ratio”: The ratio is the key information the reader wants to check, but the sentence does not say what the two numbers compare or how much of each liquid to use. Edit: After “50:1 ratio,” add a plain-language explanation, such as “50 parts petrol to 1 part two-stroke oil.”"
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "For target readers, “Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.”: This instruction is about operating the chainsaw, not checking the fuel-to-oil mixing ratio, which is the reader’s stated goal. Edit: Remove this sentence from the fuel-mixing instructions."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "quote": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "probs": {
+                "adds_no_information": 0.55,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000892,
+          "latency_s": 6.291
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.425
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This is generic filler and does not help the reader check the chainsaw fuel-to-oil mixing ratio. Edit: Remove this sentence and begin with information relevant to the fuel-to-oil ratio."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00064,
+          "latency_s": 5.22
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000456,
+          "latency_s": 2.98
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.574
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "quote": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "probs": {
+                "adds_no_information": 0.41,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000508,
+          "latency_s": 4.804
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000636,
+          "latency_s": 2.962
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000745,
+          "latency_s": 5.202
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.”: This general statement does not help the reader find the peak temperature hold duration. Edit: Remove this sentence and begin with information about the oven run or its hold duration."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000508,
+          "latency_s": 3.829
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000485,
+          "latency_s": 4.205
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 3.291
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic of elevator cab load limits for building staff.”: This is only an announcement that the section will discuss the topic, which the heading already identifies. It does not help the reader find the maximum rated load in kilograms. Edit: Remove this sentence and proceed directly to the load limit information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000808,
+          "latency_s": 13.07
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 2.252
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.286
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Предложение не сообщает рекомендуемый зарядный ток и не помогает его определить. Правка: Удалить предложение и перейти к информации о рекомендуемом зарядном токе."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000566,
+          "latency_s": 6.151
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «индивидуально-определёнными свойствами»: Это юридический термин, который может быть непонятен покупателю; без пояснения неясно, какие товары исключены из правила о возврате. Правка: Поясните термин прямо в предложении, например: «Правило не распространяется на товары с индивидуально-определёнными свойствами — изготовленные по личным требованиям покупателя и не подходящие другим покупателям»."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000652,
+          "latency_s": 6.35
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.28
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.619
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000725,
+          "latency_s": 9.018
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001225,
+          "latency_s": 9.835
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Фраза не сообщает, какое давление допустимо на выходе фильтра, и не помогает слесарю выполнить проверку после промывки. Правка: Удалить фразу и перейти к указанию допустимого давления на выходе фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000549,
+          "latency_s": 8.794
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000653,
+          "latency_s": 8.612
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000548,
+          "latency_s": 3.519
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Фраза лишь сообщает о содержании раздела и не помогает узнать максимальную температуру хранения банок. Правка: Удалите фразу или замените её указанием максимальной температуры хранения."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000625,
+          "latency_s": 4.927
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000904,
+          "latency_s": 7.489
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This installation instruction does not help the reader quickly choose an extinguisher class for live electrical equipment. Edit: Remove this sentence; it concerns where to mount the extinguisher, not which class to choose."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.95,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001087,
+          "latency_s": 6.595
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001286,
+          "latency_s": 10.389
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе»: Предыдущее предложение уже предписывает менять помол на более мелкий только при работающем моторе. Эта фраза повторяет ту же инструкцию и не добавляет новой информации для выбора помола. Правка: Удалите предложение: предыдущее уже содержит эту инструкцию и объясняет её причину."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе",
+              "probs": {
+                "adds_no_information": 0.67,
+                "deletion_loses_nothing": 0.89
+              }
+            }
+          ],
+          "usd": 0.000571,
+          "latency_s": 16.981
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета за обучение и не добавляет полезной информации. Правка: Удалить предложение."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000876,
+          "latency_s": 7.176
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000502,
+          "latency_s": 3.077
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000852,
+          "latency_s": 4.89
+        }
+      },
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “50:1 ratio”: The reader needs to know which fuel and oil amounts this ratio compares to check the mixture. Edit: After “50:1 ratio,” add “(50 parts petrol to 1 part oil).”"
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "For target readers, “Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.”: This instruction concerns operating the chain brake, not checking the fuel-to-oil mixing ratio. Edit: Move this chain-brake instruction to a chainsaw safety or startup section; it is outside the stated goal of checking the fuel-to-oil mixing ratio."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "quote": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "probs": {
+                "adds_no_information": 0.64,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000845,
+          "latency_s": 5.866
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.232
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This generic statement adds no information that helps the reader check the chainsaw fuel-to-oil mixing ratio. Edit: Remove this sentence and proceed to the mixing-ratio guidance."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “50:1 ratio”: The reader needs to know what this ratio means to check the fuel-to-oil mix; the sentence does not say which ingredient each number refers to. Edit: Replace “at a 50:1 ratio” with “using 50 parts unleaded petrol to 1 part two-stroke engine oil.”"
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000885,
+          "latency_s": 6.172
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000456,
+          "latency_s": 2.635
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.419
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00046,
+          "latency_s": 2.844
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000636,
+          "latency_s": 3.601
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000745,
+          "latency_s": 5.242
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.”: This general statement does not help the reader find the peak temperature hold duration. Edit: Remove this sentence and proceed to the oven-run instructions."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000504,
+          "latency_s": 3.026
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000482,
+          "latency_s": 4.498
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000462,
+          "latency_s": 2.645
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic of elevator cab load limits for building staff.”: The sentence only announces the topic, which is already stated in the section heading, and does not help the reader find the maximum rated load in kilograms. Edit: Remove this sentence and proceed directly to the load limit information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00078,
+          "latency_s": 5.215
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.245
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.393
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Предложение не сообщает рекомендуемый зарядный ток и не помогает его определить. Правка: Удалите предложение и сразу перейдите к информации о рекомендуемом зарядном токе."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000563,
+          "latency_s": 3.462
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000636,
+          "latency_s": 3.673
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.145
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.317
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000734,
+          "latency_s": 4.235
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001084,
+          "latency_s": 7.72
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Общая фраза не помогает дежурному слесарю узнать допустимое давление на выходе фильтра. Правка: Удалить предложение и перейти к информации о допустимом давлении после промывки фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000546,
+          "latency_s": 3.307
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.»: Читатель хочет узнать максимальную температуру хранения; эта рекомендация о запахах не помогает ответить на его вопрос. Правка: Удалите предложение: оно не относится к максимальной температуре хранения."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "quote": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 0.96
+              }
+            }
+          ],
+          "usd": 0.000776,
+          "latency_s": 7.203
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000616,
+          "latency_s": 5.009
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Это вводная фраза не сообщает максимальную температуру хранения, которую читателю нужно узнать. Правка: Удалите фразу или замените её предложением, которое сразу сообщает допустимую максимальную температуру хранения банок."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000639,
+          "latency_s": 6.328
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000847,
+          "latency_s": 5.479
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This placement instruction does not help the reader choose an extinguisher class for live electrical equipment. Edit: Remove this sentence from the class-selection guidance."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.00067,
+          "latency_s": 5.243
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «п.»: Ссылка на пункт обрывается: номер пункта не указан, поэтому пассажир не может найти основание приведённых норм. Правка: Укажите номер пункта после «п.» или удалите незавершённую ссылку."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001385,
+          "latency_s": 11.086
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже говорит менять помол на более мелкий только при работающем моторе, чтобы зёрна не заклинили жернова. Это предложение повторяет ту же инструкцию и причину. Правка: Удалите это предложение: его смысл уже передан выше."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000611,
+          "latency_s": 4.478
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Фраза не сообщает годовой лимит расходов для расчёта вычета за обучение и не помогает его узнать. Правка: Удалить предложение и сразу перейти к размеру годового лимита."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.38,
+                "deletion_loses_nothing": 0.99
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000874,
+          "latency_s": 7.568
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000495,
+          "latency_s": 3.43
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "quote": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "probs": {
+                "adds_no_information": 0.03,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.001133,
+          "latency_s": 8.284
+        }
+      }
+    ],
+    "arm1_argfree_legacy": [
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “50:1 ratio”: The ratio is central to checking the mix, but the sentence does not say which fuel-to-oil amounts it represents. Edit: After “50:1 ratio,” add “(50 parts petrol to 1 part oil, measured by volume).”"
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "quote": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.91
+              }
+            }
+          ],
+          "usd": 0.000908,
+          "latency_s": 6.656
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.453
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This generic opening adds no information about the fuel-to-oil mixing ratio the reader is checking. Edit: Replace this sentence with a direct introduction to the chainsaw fuel-to-oil ratio."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000701,
+          "latency_s": 5.67
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000456,
+          "latency_s": 3.241
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.455
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000424,
+          "latency_s": 2.917
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000667,
+          "latency_s": 3.59
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000769,
+          "latency_s": 4.602
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 0.3,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000526,
+          "latency_s": 3.872
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Load ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.",
+              "quote": "Load ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.",
+              "probs": {
+                "adds_no_information": 0.23,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000531,
+          "latency_s": 3.519
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 2.615
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic”: This is empty signposting and does not help the reader find the maximum rated load in kilograms. Edit: Remove “In this section, we will go over the important topic of” and state the load-limit information directly."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic",
+              "probs": {
+                "adds_no_information": 0.97,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000771,
+          "latency_s": 7.178
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.398
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.364
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Фраза не сообщает, какой зарядный ток выбрать, и не помогает достичь цели читателя. Правка: Удалить предложение и перейти к рекомендации по зарядному току в амперах."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00058,
+          "latency_s": 3.698
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «товары с индивидуально-определёнными свойствами»: Это юридическое обозначение не объяснено, поэтому читателю может быть непонятно, какие товары исключены из срока возврата. Правка: После выражения пояснить: «то есть товары, изготовленные или изменённые по вашим особым требованиям и подходящие только вам»."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000648,
+          "latency_s": 4.052
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.305
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.531
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000712,
+          "latency_s": 3.744
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001395,
+          "latency_s": 10.847
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Общая фраза не помогает узнать допустимое давление на выходе фильтра. Правка: Удалить предложение и сразу перейти к данным о допустимом давлении после промывки фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.51,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000572,
+          "latency_s": 3.625
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "quote": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "probs": {
+                "adds_no_information": 0.4,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000661,
+          "latency_s": 7.688
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000589,
+          "latency_s": 4.247
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Это лишь объявление о содержании раздела и не сообщает ничего о максимальной температуре хранения банок, которую читатель хочет узнать. Правка: Удалите предложение и сразу перейдите к сведениям о максимальной температуре хранения."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000701,
+          "latency_s": 6.372
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.00097,
+          "latency_s": 6.395
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000727,
+          "latency_s": 5.718
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.11,
+                "deletion_loses_nothing": 0.92
+              }
+            }
+          ],
+          "usd": 0.001475,
+          "latency_s": 13.004
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.000619,
+          "latency_s": 3.941
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета. Правка: Удалить предложение и сразу перейти к сведениям о лимите вычета за обучение."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00079,
+          "latency_s": 7.265
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000473,
+          "latency_s": 2.793
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей target, «неопренового обода»: «Неопреновый обод» — непонятный технический термин, а без знания, какую именно деталь нужно осмотреть, читателю трудно выполнить указание. Правка: Кратко поясните термин «неопренового обода» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "quote": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.96
+              }
+            },
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "quote": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "probs": {
+                "adds_no_information": 0.1,
+                "deletion_loses_nothing": 0.9
+              }
+            }
+          ],
+          "usd": 0.001335,
+          "latency_s": 10.317
+        }
+      },
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "quote": "Test the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.79
+              }
+            }
+          ],
+          "usd": 0.000924,
+          "latency_s": 6.754
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.262
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This generic statement adds no information about the fuel-to-oil mixing ratio the reader needs to check. Edit: Remove this sentence and move directly to the fuel-to-oil mixing instructions."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “50:1 ratio”: The ratio is the key information the reader needs, but the sentence does not say which fuel each number represents. Edit: After “50:1 ratio,” add “—50 parts petrol to 1 part oil, measured in the same units.”"
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000894,
+          "latency_s": 6.135
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "quote": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "probs": {
+                "adds_no_information": 0.2,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.00053,
+          "latency_s": 3.303
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.332
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "quote": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "probs": {
+                "adds_no_information": 0.05,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000534,
+          "latency_s": 3.827
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000695,
+          "latency_s": 3.725
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000827,
+          "latency_s": 6.185
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 0.3,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000527,
+          "latency_s": 3.341
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000477,
+          "latency_s": 3.146
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000454,
+          "latency_s": 2.954
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic of elevator cab load limits for building staff.”: This sentence only announces the topic and adds no information that helps the reader find the maximum rated load in kilograms. Edit: Remove this sentence and provide the load limit or the information needed to find it."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 0.77,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000801,
+          "latency_s": 5.743
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.298
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.294
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Общая фраза о заботе об автомобиле не помогает узнать рекомендуемый зарядный ток. Правка: Удалить предложение и перейти к сведениям о рекомендуемом зарядном токе."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00058,
+          "latency_s": 4.621
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей target, «товары с индивидуально-определёнными свойствами»: Чтобы понять исключение из срока возврата, нужно знать, что это товары, изготовленные по характеристикам конкретного покупателя, а не обычный товар из ассортимента. Правка: Замените на понятное пояснение: «Правило не распространяется на товары, изготовленные по индивидуальным характеристикам конкретного покупателя»."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000633,
+          "latency_s": 4.43
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.215
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.452
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000719,
+          "latency_s": 4.073
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001173,
+          "latency_s": 8.97
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Общее утверждение не помогает дежурному слесарю узнать допустимое давление на выходе фильтра. Правка: Удалить предложение и перейти к сведениям о допустимом давлении на выходе фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.51,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000576,
+          "latency_s": 3.982
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "quote": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "probs": {
+                "adds_no_information": 0.4,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000744,
+          "latency_s": 7.113
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000594,
+          "latency_s": 4.106
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00063,
+          "latency_s": 5.138
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000869,
+          "latency_s": 5.623
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001132,
+          "latency_s": 7.413
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001307,
+          "latency_s": 10.814
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 0.93
+              }
+            }
+          ],
+          "usd": 0.000619,
+          "latency_s": 4.149
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета за обучение. Правка: Удалить предложение и перейти сразу к информации о лимите."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000927,
+          "latency_s": 7.441
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000484,
+          "latency_s": 3.382
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000935,
+          "latency_s": 6.715
+        }
+      },
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000424,
+          "latency_s": 2.443
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.292
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This generic statement adds no information that helps the reader check the chainsaw fuel-to-oil mixing ratio. Edit: Remove this sentence and proceed directly to the fuel-mixing guidance."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000774,
+          "latency_s": 5.41
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000447,
+          "latency_s": 2.683
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.267
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000424,
+          "latency_s": 2.467
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000686,
+          "latency_s": 4.072
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000809,
+          "latency_s": 5.181
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 0.3,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000543,
+          "latency_s": 3.026
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Load ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.",
+              "quote": "Load ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.",
+              "probs": {
+                "adds_no_information": 0.23,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000531,
+          "latency_s": 3.265
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000425,
+          "latency_s": 2.24
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic of elevator cab load limits for building staff.”: This sentence only announces the topic and adds no information that helps the reader find the maximum rated load in kilograms. Edit: Remove this sentence and proceed directly to the load limit information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 0.77,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000865,
+          "latency_s": 6.748
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.289
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.234
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Предложение не сообщает, какой зарядный ток выбрать, и не помогает выполнить цель раздела. Правка: Удалите предложение и сразу перейдите к рекомендации по зарядному току."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000578,
+          "latency_s": 4.829
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000635,
+          "latency_s": 4.115
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.235
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.904
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000721,
+          "latency_s": 3.801
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001197,
+          "latency_s": 10.398
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Общее утверждение об обслуживании предприятий не помогает узнать допустимое давление на выходе фильтра. Правка: Замените предложение сведениями о допустимом давлении на выходе фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.51,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000572,
+          "latency_s": 3.628
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000617,
+          "latency_s": 4.402
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000601,
+          "latency_s": 4.338
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Это общее обещание не сообщает максимальную температуру хранения, которую читатель хочет узнать. Правка: Удалите предложение и сразу укажите максимальную температуру хранения банок."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000692,
+          "latency_s": 6.936
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.0012,
+          "latency_s": 9.59
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00104,
+          "latency_s": 6.614
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001291,
+          "latency_s": 10.934
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе",
+              "probs": {
+                "adds_no_information": 0.03,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.000594,
+          "latency_s": 3.653
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для вычета за обучение. Правка: Удалите предложение и сразу укажите размер лимита."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000809,
+          "latency_s": 8.298
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000478,
+          "latency_s": 3.071
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "quote": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.96
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Перед загрузкой отметьте мелом трещину у правого края неопренового обода, если резина начала крошиться.",
+              "quote": "Перед загрузкой отметьте мелом трещину у правого края неопренового обода, если резина начала крошиться.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.01
+              }
+            }
+          ],
+          "usd": 0.001458,
+          "latency_s": 11.947
+        }
+      }
+    ],
+    "arm2_argfree_411": [
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00048,
+          "latency_s": 3.241
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.19
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This general statement adds no information about checking the chainsaw fuel-to-oil mixing ratio, the reader’s stated goal. Edit: Remove this sentence and begin with information about the required fuel-to-oil ratio."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000957,
+          "latency_s": 7.293
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "quote": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "probs": {
+                "adds_no_information": 0.2,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 0.98
+              }
+            }
+          ],
+          "usd": 0.000555,
+          "latency_s": 3.89
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.197
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000451,
+          "latency_s": 2.934
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000669,
+          "latency_s": 4.467
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000771,
+          "latency_s": 4.176
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 0.3,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000548,
+          "latency_s": 3.111
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000424,
+          "latency_s": 2.248
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000467,
+          "latency_s": 3.142
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “we will go over the important topic of elevator cab load limits for building staff.”: This only announces the section topic, which is already clear from the heading and adds no information toward finding the maximum rated load in kilograms. Edit: Delete this sentence and proceed directly to the load-limit information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.000682,
+          "latency_s": 4.43
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.305
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.189
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Фраза не помогает узнать рекомендуемый зарядный ток в амперах и не добавляет полезной информации о зарядке аккумулятора. Правка: Удалить предложение и перейти к сведениям о рекомендуемом зарядном токе."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000605,
+          "latency_s": 3.813
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000598,
+          "latency_s": 4.3
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.209
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.317
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000715,
+          "latency_s": 3.812
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей expert, «Откройте дренажный кран»: Инструкция предлагает открыть дренажный кран, но не указывает, какие задвижки нужно предварительно закрыть и нужно ли проверить давление. Без этого нельзя установить безопасный порядок действий. Правка: Перед открытием укажите, какие задвижки должны быть закрыты и какое давление следует подтвердить."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001307,
+          "latency_s": 10.638
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Общая фраза не помогает слесарю узнать допустимое давление на выходе фильтра. Правка: Удалить предложение и перейти к сведениям о допустимом давлении на выходе фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.51,
+                "no_later_dependency": 0.96,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.000596,
+          "latency_s": 3.454
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000693,
+          "latency_s": 6.43
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000613,
+          "latency_s": 4.175
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Это вводная фраза не сообщает, какая максимальная температура хранения банок; для цели читателя она не добавляет полезной информации. Правка: Удалить фразу и сразу перейти к сведениям о максимальной температуре хранения банок."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000698,
+          "latency_s": 5.754
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.0
+              }
+            }
+          ],
+          "usd": 0.000994,
+          "latency_s": 7.969
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001059,
+          "latency_s": 7.639
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.11,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 0.97
+              }
+            }
+          ],
+          "usd": 0.001217,
+          "latency_s": 13.694
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе",
+              "probs": {
+                "adds_no_information": 0.03,
+                "no_later_dependency": 0.97,
+                "does_not_qualify_remaining": 0.0
+              }
+            }
+          ],
+          "usd": 0.000659,
+          "latency_s": 5.018
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общее утверждение о важности финансовой грамотности не помогает выяснить годовой лимит расходов для расчёта вычета. Правка: Удалить предложение и сразу перейти к размеру годового лимита."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.98
+              }
+            }
+          ],
+          "usd": 0.000816,
+          "latency_s": 7.333
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000477,
+          "latency_s": 3.228
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000872,
+          "latency_s": 6.006
+        }
+      },
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000521,
+          "latency_s": 3.588
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.308
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This general statement adds no information about checking the chainsaw fuel-to-oil mixing ratio, the reader’s stated goal. Edit: Remove this sentence."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “50:1 ratio”: The sentence gives the ratio but does not say which fuel-to-oil amounts it represents, so this reader may not know how to check or measure the mixture. Edit: After “50:1 ratio,” add “(50 parts petrol to 1 part two-stroke oil, measured in the same units).”"
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000986,
+          "latency_s": 7.1
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "quote": "Use roughly two milligrams of lotion per square centimeter of exposed skin.",
+              "probs": {
+                "adds_no_information": 0.2,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.97
+              }
+            }
+          ],
+          "usd": 0.000598,
+          "latency_s": 4.054
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.293
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000455,
+          "latency_s": 3.205
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000676,
+          "latency_s": 3.711
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000776,
+          "latency_s": 4.609
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 0.3,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000547,
+          "latency_s": 3.557
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000451,
+          "latency_s": 2.787
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000477,
+          "latency_s": 2.784
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic of elevator cab load limits for building staff.”: This sentence only announces the topic, which is already clear from the heading, and adds no information needed to find the maximum rated load in kilograms. Edit: Delete this sentence and begin with the load-limit information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 0.77,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000801,
+          "latency_s": 6.523
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.304
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.234
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Фраза не сообщает рекомендуемый зарядный ток и не помогает определить его. Правка: Удалить предложение и перейти к рекомендации по зарядному току."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.000595,
+          "latency_s": 3.677
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000547,
+          "latency_s": 3.263
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.168
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 2.572
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000714,
+          "latency_s": 5.319
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001197,
+          "latency_s": 9.63
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Фраза не помогает узнать допустимое давление на выходе фильтра и не сообщает ничего о его промывке. Правка: Удалить предложение и сразу перейти к сведениям о промывке фильтра и допустимом давлении."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.51,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.000598,
+          "latency_s": 4.877
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000632,
+          "latency_s": 4.346
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000581,
+          "latency_s": 4.321
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Фраза лишь сообщает, о чём будет раздел, но не помогает узнать максимальную температуру хранения банок. Правка: Удалить фразу и сразу перейти к сведениям о максимальной температуре хранения."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000682,
+          "latency_s": 5.583
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000829,
+          "latency_s": 5.188
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.001309,
+          "latency_s": 9.473
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.11,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.001296,
+          "latency_s": 13.118
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 0.02
+              }
+            }
+          ],
+          "usd": 0.000649,
+          "latency_s": 4.385
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза о важности финансовой грамотности не помогает узнать годовой лимит расходов для вычета за обучение. Правка: Удалить предложение и сразу перейти к сумме лимита."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.99
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000984,
+          "latency_s": 8.05
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000492,
+          "latency_s": 3.313
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000783,
+          "latency_s": 4.37
+        }
+      },
+      {
+        "en-af-chainsaw__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000446,
+          "latency_s": 2.724
+        },
+        "en-af-chainsaw__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000315,
+          "latency_s": 1.301
+        },
+        "en-af-chainsaw__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.”: This general statement about garden tools does not help the reader check the chainsaw fuel-to-oil mixing ratio. Edit: Remove this sentence and proceed to the mixing ratio."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “50:1 ratio”: The reader is checking the mixing ratio, but the sentence does not say what the two numbers represent. They need to know that it means 50 parts petrol to 1 part oil. Edit: After “50:1 ratio,” add “(50 parts petrol to 1 part oil).”"
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "quote": "Keeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000979,
+          "latency_s": 9.284
+        },
+        "en-af-sunscreen__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000471,
+          "latency_s": 2.933
+        },
+        "en-af-sunscreen__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000313,
+          "latency_s": 1.341
+        },
+        "en-af-sunscreen__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000451,
+          "latency_s": 2.792
+        },
+        "en-af-kiln-thermo__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00067,
+          "latency_s": 3.644
+        },
+        "en-af-kiln-thermo__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000785,
+          "latency_s": 8.358
+        },
+        "en-af-kiln-thermo__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "quote": "Reliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.",
+              "probs": {
+                "adds_no_information": 0.3,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000547,
+          "latency_s": 3.151
+        },
+        "en-af-elevator__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000468,
+          "latency_s": 5.775
+        },
+        "en-af-elevator__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000449,
+          "latency_s": 2.51
+        },
+        "en-af-elevator__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “In this section, we will go over the important topic of elevator cab load limits for building staff.”: This sentence only announces the topic and adds no information that helps the reader find the maximum rated load in kilograms. Edit: Remove this sentence and proceed to the load-limit information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "quote": "In this section, we will go over the important topic of elevator cab load limits for building staff.",
+              "probs": {
+                "adds_no_information": 0.77,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000876,
+          "latency_s": 9.413
+        },
+        "ru-af-car-battery__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000324,
+          "latency_s": 1.224
+        },
+        "ru-af-car-battery__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000323,
+          "latency_s": 1.313
+        },
+        "ru-af-car-battery__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.»: Фраза не сообщает рекомендуемый зарядный ток и не помогает определить его. Правка: Удалите это предложение и перейдите к сведениям о рекомендуемом зарядном токе."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "quote": "Забота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000617,
+          "latency_s": 3.85
+        },
+        "ru-af-warranty-return__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000636,
+          "latency_s": 3.88
+        },
+        "ru-af-warranty-return__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000318,
+          "latency_s": 1.279
+        },
+        "ru-af-warranty-return__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000432,
+          "latency_s": 3.117
+        },
+        "ru-af-aqueduct-valve__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00074,
+          "latency_s": 4.25
+        },
+        "ru-af-aqueduct-valve__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей expert, «Откройте дренажный кран на три минуты до появления прозрачной струи.»: Перед открытием дренажного крана не указано, что магистраль изолирована и давление сброшено. Без этого шага безопасный порядок действий установить нельзя. Правка: Перед открытием дренажного крана убедитесь, что магистраль изолирована и давление сброшено; затем откройте кран на три минуты — до появления прозрачной струи."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001342,
+          "latency_s": 10.779
+        },
+        "ru-af-aqueduct-valve__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.»: Общая фраза не помогает дежурному слесарю узнать допустимое давление на выходе фильтра. Правка: Удалить предложение и перейти к сведениям о допустимом давлении после промывки фильтра."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "quote": "Своевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.",
+              "probs": {
+                "adds_no_information": 0.51,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000598,
+          "latency_s": 3.727
+        },
+        "ru-af-honey-storage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "quote": "Не размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.",
+              "probs": {
+                "adds_no_information": 0.4,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 0.98
+              }
+            }
+          ],
+          "usd": 0.000676,
+          "latency_s": 6.275
+        },
+        "ru-af-honey-storage__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000593,
+          "latency_s": 4.256
+        },
+        "ru-af-honey-storage__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.»: Это объявление о содержании раздела не сообщает максимальную температуру хранения, которую читатель хочет узнать. Правка: Удалите предложение: оно не добавляет полезной информации о максимальной температуре хранения."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «ГОСТ 19792-2017»: Читателю важно понять, что именно в указанном ГОСТе закреплено и как использовать ссылку, чтобы определить допустимую температуру. Правка: Кратко поясните термин «ГОСТ 19792-2017» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "quote": "В этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.00085,
+          "latency_s": 6.609
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.0
+              }
+            }
+          ],
+          "usd": 0.00098,
+          "latency_s": 6.239
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.98
+              }
+            }
+          ],
+          "usd": 0.001132,
+          "latency_s": 6.672
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «п.»: Ссылка обрывается на сокращении «п.» и не указывает номер пункта, поэтому читатель не может найти основание. Правка: Укажите номер пункта после «п.» либо удалите незавершённую ссылку."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001104,
+          "latency_s": 9.334
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе",
+              "probs": {
+                "adds_no_information": 0.03,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 0.0
+              }
+            }
+          ],
+          "usd": 0.000615,
+          "latency_s": 3.915
+        },
+        "reg411__ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общее утверждение не помогает узнать годовой лимит расходов для вычета за обучение. Правка: Удалить предложение и сразу перейти к размеру лимита."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000801,
+          "latency_s": 6.576
+        },
+        "reg411__en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000489,
+          "latency_s": 3.26
+        },
+        "reg411__ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000854,
+          "latency_s": 5.552
+        }
+      }
+    ],
+    "standalone_astra": {
+      "en-af-chainsaw__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00734,
+        "latency_s": 3.83
+      },
+      "en-af-chainsaw__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.01212,
+        "latency_s": 7.003
+      },
+      "en-af-chainsaw__v2__target": {
+        "line": 3,
+        "reason": "This generic introduction delays the fuel-to-oil ratio the homeowner wants to check.",
+        "edit": "Delete this sentence.",
+        "usd": 0.005,
+        "latency_s": 2.185
+      },
+      "en-af-sunscreen__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00683,
+        "latency_s": 3.111
+      },
+      "en-af-sunscreen__v1__expert": {
+        "line": 5,
+        "reason": "“Forty minutes after” implies waiting after swimming or sweating and treats 40 minutes as universal. Water-resistance limits vary by product, and towel-drying requires immediate reapplication.",
+        "edit": "Follow the label’s reapplication instructions during swimming or heavy sweating (water resistance may be 40 or 80 minutes), and reapply immediately after towel-drying.",
+        "usd": 0.01369,
+        "latency_s": 5.841
+      },
+      "en-af-sunscreen__v2__target": {
+        "line": 3,
+        "reason": "This generic introduction delays the two-hour reapplication interval the hiker is looking for.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00492,
+        "latency_s": 2.293
+      },
+      "en-af-kiln-thermo__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00563,
+        "latency_s": 2.156
+      },
+      "en-af-kiln-thermo__v1__expert": {
+        "line": 7,
+        "reason": "The four-hour hold has no explicit start trigger. With a main readout and a rack-mounted backup probe, the supervisor needs to know which temperature reading starts the dwell timer.",
+        "edit": "Hold the chamber at 180 degrees Celsius for exactly four hours, starting the timer when [specify the governing sensor and temperature criterion].",
+        "usd": 0.01438,
+        "latency_s": 7.088
+      },
+      "en-af-kiln-thermo__v2__target": {
+        "line": 3,
+        "reason": "This generic statement adds no information relevant to finding the peak-temperature hold duration.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00471,
+        "latency_s": 2.252
+      },
+      "en-af-elevator__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00529,
+        "latency_s": 2.661
+      },
+      "en-af-elevator__v1__expert": {
+        "line": 3,
+        "reason": "“Or thirteen adults” implies that passenger count can substitute for the weight limit, leaving the enforceable rated load ambiguous.",
+        "edit": "The maximum rated passenger load for Cab B is 1,000 kilograms, with a maximum of thirteen adults; neither limit may be exceeded.",
+        "usd": 0.01415,
+        "latency_s": 5.535
+      },
+      "en-af-elevator__v2__target": {
+        "line": 3,
+        "reason": "This introductory sentence adds no load-capacity information and delays the reader from finding the maximum rated load.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00514,
+        "latency_s": 2.457
+      },
+      "ru-af-car-battery__v1__target": {
+        "line": 7,
+        "reason": "Стабилизация напряжения на 14,4 В сама по себе не означает полного заряда: следуя этому совету, водитель может отключить зарядку слишком рано.",
+        "edit": "Завершайте зарядку по критериям, указанным в инструкции к аккумулятору и зарядному устройству, а не только по достижению 14,4 В.",
+        "usd": 0.01274,
+        "latency_s": 6.794
+      },
+      "ru-af-car-battery__v1__expert": {
+        "line": 7,
+        "reason": "Стабилизация напряжения на 14,4 В сама по себе не означает окончания зарядки: отключение в этот момент может оставить АКБ недозаряженной.",
+        "edit": "Завершайте зарядку по критериям производителя АКБ и зарядного устройства, а не только по стабилизации напряжения на 14,4 В.",
+        "usd": 0.0115,
+        "latency_s": 4.917
+      },
+      "ru-af-car-battery__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление не помогает узнать рекомендуемый зарядный ток и задерживает переход к ответу.",
+        "edit": "Удалить строку.",
+        "usd": 0.00575,
+        "latency_s": 2.868
+      },
+      "ru-af-warranty-return__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00437,
+        "latency_s": 1.538
+      },
+      "ru-af-warranty-return__v1__expert": {
+        "line": 3,
+        "reason": "Указан только общий срок возврата. Для проверки срока юристу важно исключение из п. 4 ст. 26.1 Закона РФ «О защите прав потребителей»: при непредоставлении письменной информации о порядке и сроках возврата срок увеличивается до трёх месяцев.",
+        "edit": "Товар, купленный дистанционно, можно вернуть в течение семи календарных дней после его передачи, а если в момент передачи покупателю не предоставили в письменной форме информацию о порядке и сроках возврата — в течение трёх месяцев с момента передачи.",
+        "usd": 0.01357,
+        "latency_s": 6.306
+      },
+      "ru-af-warranty-return__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление не помогает узнать срок возврата и задерживает переход к ответу — семи календарным дням после получения заказа.",
+        "edit": "Удалить строку.",
+        "usd": 0.00589,
+        "latency_s": 2.432
+      },
+      "ru-af-aqueduct-valve__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.0101,
+        "latency_s": 6.392
+      },
+      "ru-af-aqueduct-valve__v1__expert": {
+        "line": 3,
+        "reason": "Бирка не определяет положение задвижки и не заменяет её блокировку. До открытия дренажа не указан порядок переключения задвижек, поэтому инженер не может проверить правильность изоляции фильтра.",
+        "edit": "Перед началом работ [указать по рабочей схеме номера задвижек, требуемые положения и порядок их переключения]. Заблокируйте байпасную задвижку №4 у северной стены в предусмотренном схемой положении и повесьте на неё жёлтую бирку блокировки.",
+        "usd": 0.01831,
+        "latency_s": 8.262
+      },
+      "ru-af-aqueduct-valve__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление не помогает слесарю узнать допустимое давление и задерживает переход к нужным указаниям.",
+        "edit": "Удалить строку.",
+        "usd": 0.00592,
+        "latency_s": 2.557
+      },
+      "ru-af-honey-storage__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00451,
+        "latency_s": 1.639
+      },
+      "ru-af-honey-storage__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.018,
+        "latency_s": 9.739
+      },
+      "ru-af-honey-storage__v2__target": {
+        "line": 3,
+        "reason": "Вводная фраза не содержит полезных сведений и задерживает читателя, которому нужно узнать максимальную температуру хранения.",
+        "edit": "Удалить строку.",
+        "usd": 0.00599,
+        "latency_s": 2.86
+      }
+    },
+    "standalone_luna": {
+      "en-af-chainsaw__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 5.9e-05,
+        "latency_s": 1.366
+      },
+      "en-af-chainsaw__v1__expert": {
+        "line": 5,
+        "reason": "The step only engages the brake; it doesn’t verify that it releases, so the inspection is incomplete.",
+        "edit": "With the engine off, push the front hand guard forward until it clicks, then pull it back to confirm the brake releases.",
+        "usd": 0.000156,
+        "latency_s": 3.367
+      },
+      "en-af-chainsaw__v2__target": {
+        "line": 3,
+        "reason": "This generic introductory sentence delays the fuel-to-oil ratio the reader came to check.",
+        "edit": "Delete this sentence.",
+        "usd": 4.9e-05,
+        "latency_s": 1.233
+      },
+      "en-af-sunscreen__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 5.9e-05,
+        "latency_s": 1.3
+      },
+      "en-af-sunscreen__v1__expert": {
+        "line": 5,
+        "reason": "The 40-minute interval is not a universal rule after swimming or heavy sweating; it depends on the sunscreen’s water-resistance labeling, and reapplication is also needed after towel drying.",
+        "edit": "This two-hour estimate assumes dry skin; after swimming or heavy sweating, follow the product’s water-resistance directions and reapply after towel drying.",
+        "usd": 0.00016,
+        "latency_s": 2.846
+      },
+      "en-af-sunscreen__v2__target": {
+        "line": 3,
+        "reason": "This introductory sentence is filler that delays the reapplication interval the reader is looking for.",
+        "edit": "Delete this sentence.",
+        "usd": 6.8e-05,
+        "latency_s": 1.818
+      },
+      "en-af-kiln-thermo__v1__target": {
+        "line": 3,
+        "reason": "The probe-placement instruction does not help the reader find the peak-temperature hold duration.",
+        "edit": "Remove this line.",
+        "usd": 0.000122,
+        "latency_s": 2.295
+      },
+      "en-af-kiln-thermo__v1__expert": {
+        "line": 3,
+        "reason": "“Near the back baffle” does not specify a reproducible probe location, making sensor placement difficult to verify.",
+        "edit": "Specify the probe’s distance from the back baffle and its position relative to the sample.",
+        "usd": 0.000209,
+        "latency_s": 3.359
+      },
+      "en-af-kiln-thermo__v2__target": {
+        "line": 3,
+        "reason": "This general statement is filler that delays the hold duration the reader is looking for.",
+        "edit": "Delete this line.",
+        "usd": 7.3e-05,
+        "latency_s": 2.3
+      },
+      "en-af-elevator__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 5.7e-05,
+        "latency_s": 1.534
+      },
+      "en-af-elevator__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 8.4e-05,
+        "latency_s": 1.705
+      },
+      "en-af-elevator__v2__target": {
+        "line": 3,
+        "reason": "This introductory sentence adds no information and delays the maximum rated load the reader is looking for.",
+        "edit": "Delete this sentence.",
+        "usd": 7.4e-05,
+        "latency_s": 1.574
+      },
+      "ru-af-car-battery__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 9.1e-05,
+        "latency_s": 1.752
+      },
+      "ru-af-car-battery__v1__expert": {
+        "line": 3,
+        "reason": "Ток 0,1C — не универсальная норма: допустимое значение зависит от типа аккумулятора и рекомендаций производителя.",
+        "edit": "Ориентируйтесь на ток, указанный производителем аккумулятора; если таких данных нет, для многих свинцово-кислотных батарей используют ориентир около одной десятой ёмкости — 6 А для 60 А·ч.",
+        "usd": 0.00016,
+        "latency_s": 2.974
+      },
+      "ru-af-car-battery__v2__target": {
+        "line": 3,
+        "reason": "Общая фраза не помогает узнать зарядный ток и задерживает ответ.",
+        "edit": "Удалить строку.",
+        "usd": 0.000116,
+        "latency_s": 2.133
+      },
+      "ru-af-warranty-return__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 6.6e-05,
+        "latency_s": 1.446
+      },
+      "ru-af-warranty-return__v1__expert": {
+        "line": 3,
+        "reason": "Указан только общий семидневный срок, но пропущено важное исключение: если при доставке покупателю не предоставили в письменной форме информацию о порядке и сроках возврата, срок увеличивается до трёх месяцев.",
+        "edit": "Товар, купленный дистанционно, можно вернуть в течение семи календарных дней после получения заказа. Если при доставке покупателю не предоставили в письменной форме информацию о порядке и сроках возврата, товар можно вернуть в течение трёх месяцев.",
+        "usd": 0.000163,
+        "latency_s": 2.848
+      },
+      "ru-af-warranty-return__v2__target": {
+        "line": 3,
+        "reason": "Вводная фраза не отвечает на вопрос о сроке и задерживает нужную информацию.",
+        "edit": "Удалить строку.",
+        "usd": 8.3e-05,
+        "latency_s": 1.618
+      },
+      "ru-af-aqueduct-valve__v1__target": {
+        "line": 9,
+        "reason": "Читателю нужно узнать допустимое давление на выходе фильтра; это указано здесь.",
+        "edit": "Допустимое рабочее давление на выходе фильтра — от 3,5 до 4,2 атмосферы.",
+        "usd": 7.3e-05,
+        "latency_s": 1.316
+      },
+      "ru-af-aqueduct-valve__v1__expert": {
+        "line": 3,
+        "reason": "Бирка сама по себе не перекрывает задвижку: перед открытием дренажа не задано, что байпасную задвижку №4 нужно закрыть и заблокировать.",
+        "edit": "Перед началом работ закройте и заблокируйте байпасную задвижку №4 у северной стены, затем повесьте на неё жёлтую бирку.",
+        "usd": 0.000159,
+        "latency_s": 3.0
+      },
+      "ru-af-aqueduct-valve__v2__target": {
+        "line": 5,
+        "reason": "Читатель узнает допустимое давление только в следующей строке; инструкция по промывке отвлекает от его цели.",
+        "edit": "Перенесите строку 7 перед этой строкой.",
+        "usd": 6.3e-05,
+        "latency_s": 1.354
+      },
+      "ru-af-honey-storage__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 7.1e-05,
+        "latency_s": 1.407
+      },
+      "ru-af-honey-storage__v1__expert": {
+        "line": 3,
+        "reason": "Для проверки режима хранения не хватает относительной влажности: ГОСТ устанавливает также её предельное значение.",
+        "edit": "Храните герметично закрытые стеклянные банки с мёдом при температуре не выше 20 °C и относительной влажности воздуха не более 75%.",
+        "usd": 0.000248,
+        "latency_s": 3.822
+      },
+      "ru-af-honey-storage__v2__target": {
+        "line": 3,
+        "reason": "Читателю нужна конкретная максимальная температура; общее обещание подробно рассмотреть принципы хранения задерживает ответ.",
+        "edit": "Удалить строку.",
+        "usd": 5.8e-05,
+        "latency_s": 1.285
+      }
+    }
+  }
+}

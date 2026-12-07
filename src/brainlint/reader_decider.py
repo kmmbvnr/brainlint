@@ -820,6 +820,7 @@ class LunaDecider:
                     is_misconception = signal.rule_id == "MIS001"
                     check_sound = signal.rule_id == "LOD002"
                     check_term_edit = signal.rule_id == "LOD003"
+                    argfree_body: dict[str, Any] | None = None
                     if is_red1:
                         sec_after_sents = [
                             s for s in sentences[idx + 1 :] if s.section == sent.section
@@ -831,9 +832,31 @@ class LunaDecider:
                             f"{s.id}: {s.text}" for s in sec_after_sents
                         ]
                         s3_input["code_after_sentence"] = sec_after_code
+                        # Hide Stage 2 reason/edit from adds_no_information (#410, #425).
+                        argfree_input = {
+                            **s3_input,
+                            "candidate_finding": {
+                                "rule": signal.rule_id,
+                                "quote": signal.quote,
+                            },
+                        }
+                        argfree_body = {
+                            "model": DECISIONS_MODEL,
+                            "input": json.dumps(argfree_input, ensure_ascii=False, sort_keys=True),
+                            "questions": [
+                                {
+                                    "type": "predicate",
+                                    "name": "adds_no_information",
+                                    "instructions": STAGE3_RED001_PREDICATES["adds_no_information"],
+                                }
+                            ],
+                        }
                         s3_questions = [
-                            {"type": "predicate", "name": name, "instructions": instr}
-                            for name, instr in STAGE3_RED001_PREDICATES.items()
+                            {
+                                "type": "predicate",
+                                "name": "deletion_loses_nothing",
+                                "instructions": STAGE3_RED001_PREDICATES["deletion_loses_nothing"],
+                            }
                         ]
                     elif is_red2:
                         s3_questions = [
@@ -863,15 +886,37 @@ class LunaDecider:
                         "questions": s3_questions,
                     }
                     names = [q["name"] for q in s3_questions]
-                    jobs.append((step, reader, signal, s3_body, names, has_lookahead, next_ids))
+                    jobs.append(
+                        (
+                            step,
+                            reader,
+                            signal,
+                            s3_body,
+                            names,
+                            has_lookahead,
+                            next_ids,
+                            argfree_body,
+                        )
+                    )
 
         if jobs:
             # Execute independent Stage 3 Decisions calls concurrently.
             def _eval(job):
-                step, reader, _sig, s3_body, names, _hl, _nids = job
-                return self.goal.answers(
-                    s3_body, names, f"stage3 gate for {step.sentence.id}, {reader.persona_id}"
+                step, reader, _sig, s3_body, names, _hl, _nids, argfree_body = job
+                probs = dict(
+                    self.goal.answers(
+                        s3_body, names, f"stage3 gate for {step.sentence.id}, {reader.persona_id}"
+                    )
                 )
+                if argfree_body is not None:
+                    probs.update(
+                        self.goal.answers(
+                            argfree_body,
+                            ["adds_no_information"],
+                            f"stage3 adds for {step.sentence.id}, {reader.persona_id}",
+                        )
+                    )
+                return probs
 
             if len(jobs) == 1:
                 results = [_eval(jobs[0])]
@@ -885,7 +930,7 @@ class LunaDecider:
             touched: list[tuple[str, Any]] = []
             seen_touched: set[tuple[str, str]] = set()
 
-            for (step, reader, signal, _b, _n, has_lookahead, next_ids), probs in zip(
+            for (step, reader, signal, _b, _n, has_lookahead, next_ids, _af), probs in zip(
                 jobs, results, strict=True
             ):
                 sent = step.sentence
