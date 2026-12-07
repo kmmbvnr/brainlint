@@ -1,0 +1,250 @@
+{
+  "study": "stage2-per-rule-step1",
+  "issue": 409,
+  "summary": {
+    "golden": {
+      "n_docs": 30,
+      "total_s1_cells": 432,
+      "total_s2_calls": 185,
+      "multi_rule_s2_cells": 75,
+      "multi_rule_pct_of_s2": 40.5,
+      "multi_rule_pct_of_s1": 17.4,
+      "per_rule_s2_calls": 290,
+      "extra_s2_calls": 105,
+      "extra_s2_calls_per_doc": 3.5,
+      "s2_call_multiplier": 1.57,
+      "est_extra_usd_per_doc": 0.0026,
+      "top_rule_combos": [
+        {
+          "combo": [
+            "LOD002",
+            "LOD003"
+          ],
+          "count": 30
+        },
+        {
+          "combo": [
+            "LOD002",
+            "LOD003",
+            "REF001"
+          ],
+          "count": 16
+        },
+        {
+          "combo": [
+            "LOD002",
+            "LOD003",
+            "MIS001"
+          ],
+          "count": 7
+        },
+        {
+          "combo": [
+            "LOD003",
+            "REF001"
+          ],
+          "count": 6
+        },
+        {
+          "combo": [
+            "LOD003",
+            "MIS001"
+          ],
+          "count": 5
+        },
+        {
+          "combo": [
+            "LOD002",
+            "LOD003",
+            "MIS001",
+            "REF001"
+          ],
+          "count": 3
+        },
+        {
+          "combo": [
+            "LOD002",
+            "REF001"
+          ],
+          "count": 2
+        },
+        {
+          "combo": [
+            "LOD002",
+            "RED001"
+          ],
+          "count": 2
+        }
+      ],
+      "lost_expected_on_multi_rule": 1,
+      "masked_by_other_rule": 1,
+      "lost_examples": [
+        {
+          "doc": "en-02-missing-bridge",
+          "sid": "s3",
+          "pid": "novice",
+          "passing_rules": [
+            "LOD002",
+            "MIS001"
+          ],
+          "chosen_rule": "LOD003",
+          "expected_rules": [
+            "LOD002"
+          ],
+          "masked_by_another_rule": true
+        }
+      ]
+    },
+    "d9": {
+      "n_docs": 12,
+      "total_s1_cells": 1056,
+      "total_s2_calls": 451,
+      "multi_rule_s2_cells": 117,
+      "multi_rule_pct_of_s2": 25.9,
+      "multi_rule_pct_of_s1": 11.1,
+      "per_rule_s2_calls": 609,
+      "extra_s2_calls": 158,
+      "extra_s2_calls_per_doc": 13.2,
+      "s2_call_multiplier": 1.35,
+      "est_extra_usd_per_doc": 0.0099,
+      "top_rule_combos": [
+        {
+          "combo": [
+            "LOD003",
+            "MIS001"
+          ],
+          "count": 41
+        },
+        {
+          "combo": [
+            "LOD003",
+            "REF001"
+          ],
+          "count": 21
+        },
+        {
+          "combo": [
+            "LOD002",
+            "LOD003",
+            "MIS001",
+            "REF001"
+          ],
+          "count": 9
+        },
+        {
+          "combo": [
+            "LOD002",
+            "LOD003"
+          ],
+          "count": 7
+        },
+        {
+          "combo": [
+            "LOD003",
+            "MIS001",
+            "REF001"
+          ],
+          "count": 6
+        },
+        {
+          "combo": [
+            "LOD002",
+            "LOD003",
+            "REF001"
+          ],
+          "count": 4
+        },
+        {
+          "combo": [
+            "MIS001",
+            "RED001"
+          ],
+          "count": 4
+        },
+        {
+          "combo": [
+            "MIS001",
+            "REF001"
+          ],
+          "count": 4
+        }
+      ],
+      "lost_expected_on_multi_rule": 5,
+      "masked_by_other_rule": 2,
+      "lost_examples": [
+        {
+          "doc": "airlint-reviewer-en-astra",
+          "sid": "s71",
+          "pid": "airlint-reviewer-en-astra",
+          "passing_rules": [
+            "LOD003",
+            "MIS001"
+          ],
+          "chosen_rule": "MIS001",
+          "expected_rules": [
+            "LOD003"
+          ],
+          "masked_by_another_rule": true
+        },
+        {
+          "doc": "airlint-reviewer-en-luna",
+          "sid": "s37",
+          "pid": "airlint-reviewer-en-luna",
+          "passing_rules": [
+            "LOD002",
+            "LOD003",
+            "MIS001",
+            "REF001"
+          ],
+          "chosen_rule": "none",
+          "expected_rules": [
+            "LOD003"
+          ],
+          "masked_by_another_rule": false
+        },
+        {
+          "doc": "brainlint-reviewer-ru-astra",
+          "sid": "s17",
+          "pid": "brainlint-reviewer-ru-astra",
+          "passing_rules": [
+            "LOD003",
+            "MIS001"
+          ],
+          "chosen_rule": "none",
+          "expected_rules": [
+            "LOD003"
+          ],
+          "masked_by_another_rule": false
+        },
+        {
+          "doc": "brainlint-reviewer-ru-luna",
+          "sid": "s1",
+          "pid": "brainlint-reviewer-ru-luna",
+          "passing_rules": [
+            "LOD003",
+            "REF001"
+          ],
+          "chosen_rule": "none",
+          "expected_rules": [
+            "REF001"
+          ],
+          "masked_by_another_rule": false
+        },
+        {
+          "doc": "tutorial-event-loop-en-terra",
+          "sid": "s9",
+          "pid": "tutorial-event-loop-en-terra",
+          "passing_rules": [
+            "LOD002",
+            "LOD003"
+          ],
+          "chosen_rule": "MIS001",
+          "expected_rules": [
+            "LOD003"
+          ],
+          "masked_by_another_rule": true
+        }
+      ]
+    }
+  }
+}

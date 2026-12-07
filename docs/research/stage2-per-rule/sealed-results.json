@@ -1,0 +1,2864 @@
+{
+  "study": "stage2-per-rule",
+  "issue": 409,
+  "k": 3,
+  "total_usd": 0.421928,
+  "summary": {
+    "decide_v7": {
+      "positive_recall": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "control_silence": {
+        "mean": 0.7619,
+        "sd": 0.0824,
+        "runs": [
+          0.8571,
+          0.7143,
+          0.7143
+        ]
+      },
+      "expert_silence": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "helpful_share": {
+        "mean": 0.8455,
+        "sd": 0.0472,
+        "runs": [
+          0.9,
+          0.8182,
+          0.8182
+        ]
+      },
+      "cooccur_both_found": {
+        "mean": 1,
+        "sd": 0.0,
+        "runs": [
+          1,
+          1,
+          1
+        ]
+      },
+      "same_sent_second_recovered": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "usd": {
+        "mean": 0.0149,
+        "sd": 0.0004,
+        "runs": [
+          0.01441,
+          0.015058,
+          0.015108
+        ]
+      },
+      "usd_per_doc": {
+        "mean": 0.0006,
+        "sd": 0.0,
+        "runs": [
+          0.0006,
+          0.000627,
+          0.000629
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 4.5293,
+        "sd": 0.6368,
+        "runs": [
+          5.261,
+          4.227,
+          4.1
+        ]
+      },
+      "per_rule": {
+        "LOD002": {
+          "total": 3,
+          "mean_hits": 3,
+          "hits_runs": [
+            3,
+            3,
+            3
+          ],
+          "mean_fp": 0,
+          "fp_runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "LOD003": {
+          "total": 6,
+          "mean_hits": 4.67,
+          "hits_runs": [
+            5,
+            4,
+            5
+          ],
+          "mean_fp": 3.67,
+          "fp_runs": [
+            2,
+            4,
+            5
+          ]
+        },
+        "MIS001": {
+          "total": 1,
+          "mean_hits": 1,
+          "hits_runs": [
+            1,
+            1,
+            1
+          ],
+          "mean_fp": 0,
+          "fp_runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "REF001": {
+          "total": 2,
+          "mean_hits": 1.33,
+          "hits_runs": [
+            1,
+            2,
+            1
+          ],
+          "mean_fp": 0,
+          "fp_runs": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "per_rule_verbatim": {
+      "positive_recall": {
+        "mean": 0.8519,
+        "sd": 0.1697,
+        "runs": [
+          0.8889,
+          1.0,
+          0.6667
+        ]
+      },
+      "control_silence": {
+        "mean": 0.5238,
+        "sd": 0.0824,
+        "runs": [
+          0.5714,
+          0.4286,
+          0.5714
+        ]
+      },
+      "expert_silence": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "helpful_share": {
+        "mean": 0.6197,
+        "sd": 0.1044,
+        "runs": [
+          0.6667,
+          0.6923,
+          0.5
+        ]
+      },
+      "cooccur_both_found": {
+        "mean": 1,
+        "sd": 0.0,
+        "runs": [
+          1,
+          1,
+          1
+        ]
+      },
+      "same_sent_second_recovered": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "usd": {
+        "mean": 0.0187,
+        "sd": 0.0003,
+        "runs": [
+          0.018429,
+          0.018654,
+          0.018958
+        ]
+      },
+      "usd_per_doc": {
+        "mean": 0.0008,
+        "sd": 0.0,
+        "runs": [
+          0.000768,
+          0.000777,
+          0.00079
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 4.3323,
+        "sd": 0.0399,
+        "runs": [
+          4.326,
+          4.296,
+          4.375
+        ]
+      },
+      "per_rule": {
+        "LOD002": {
+          "total": 3,
+          "mean_hits": 2.33,
+          "hits_runs": [
+            2,
+            3,
+            2
+          ],
+          "mean_fp": 2,
+          "fp_runs": [
+            2,
+            1,
+            3
+          ]
+        },
+        "LOD003": {
+          "total": 6,
+          "mean_hits": 4.33,
+          "hits_runs": [
+            5,
+            5,
+            3
+          ],
+          "mean_fp": 4.33,
+          "fp_runs": [
+            4,
+            4,
+            5
+          ]
+        },
+        "MIS001": {
+          "total": 1,
+          "mean_hits": 0.33,
+          "hits_runs": [
+            0,
+            0,
+            1
+          ],
+          "mean_fp": 0,
+          "fp_runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "REF001": {
+          "total": 2,
+          "mean_hits": 1.67,
+          "hits_runs": [
+            2,
+            2,
+            1
+          ],
+          "mean_fp": 1,
+          "fp_runs": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "per_rule_lod003_def": {
+      "positive_recall": {
+        "mean": 0.8519,
+        "sd": 0.0641,
+        "runs": [
+          0.7778,
+          0.8889,
+          0.8889
+        ]
+      },
+      "control_silence": {
+        "mean": 0.6667,
+        "sd": 0.0825,
+        "runs": [
+          0.7143,
+          0.7143,
+          0.5714
+        ]
+      },
+      "expert_silence": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "helpful_share": {
+        "mean": 0.6768,
+        "sd": 0.0463,
+        "runs": [
+          0.6364,
+          0.7273,
+          0.6667
+        ]
+      },
+      "cooccur_both_found": {
+        "mean": 1,
+        "sd": 0.0,
+        "runs": [
+          1,
+          1,
+          1
+        ]
+      },
+      "same_sent_second_recovered": {
+        "mean": 0,
+        "sd": 0.0,
+        "runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "usd": {
+        "mean": 0.0194,
+        "sd": 0.0003,
+        "runs": [
+          0.019629,
+          0.01899,
+          0.019468
+        ]
+      },
+      "usd_per_doc": {
+        "mean": 0.0008,
+        "sd": 0.0,
+        "runs": [
+          0.000818,
+          0.000791,
+          0.000811
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 4.47,
+        "sd": 0.1161,
+        "runs": [
+          4.576,
+          4.346,
+          4.488
+        ]
+      },
+      "per_rule": {
+        "LOD002": {
+          "total": 3,
+          "mean_hits": 2.67,
+          "hits_runs": [
+            2,
+            3,
+            3
+          ],
+          "mean_fp": 1.67,
+          "fp_runs": [
+            1,
+            2,
+            2
+          ]
+        },
+        "LOD003": {
+          "total": 6,
+          "mean_hits": 3.67,
+          "hits_runs": [
+            4,
+            3,
+            4
+          ],
+          "mean_fp": 4,
+          "fp_runs": [
+            5,
+            4,
+            3
+          ]
+        },
+        "MIS001": {
+          "total": 1,
+          "mean_hits": 0.67,
+          "hits_runs": [
+            0,
+            1,
+            1
+          ],
+          "mean_fp": 0,
+          "fp_runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "REF001": {
+          "total": 2,
+          "mean_hits": 1.67,
+          "hits_runs": [
+            2,
+            2,
+            1
+          ],
+          "mean_fp": 1,
+          "fp_runs": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "standalone_astra": {
+      "positive_recall": 0.7778,
+      "pos_hits": 7,
+      "pos_total": 9,
+      "control_silence": 0.1429,
+      "ctrl_silent": 1,
+      "ctrl_total": 7,
+      "expert_silence": 0.5,
+      "exp_silent": 4,
+      "exp_total": 8,
+      "helpful_share": 0.3684,
+      "emitted_cases": 19,
+      "usd": 0.25932,
+      "usd_per_doc": 0.010805,
+      "mean_latency_s": 5.149
+    },
+    "standalone_luna": {
+      "positive_recall": 1.0,
+      "pos_hits": 9,
+      "pos_total": 9,
+      "control_silence": 0.0,
+      "ctrl_silent": 0,
+      "ctrl_total": 7,
+      "expert_silence": 0.125,
+      "exp_silent": 1,
+      "exp_total": 8,
+      "helpful_share": 0.3913,
+      "emitted_cases": 23,
+      "usd": 0.003904,
+      "usd_per_doc": 0.000163,
+      "mean_latency_s": 2.396
+    }
+  },
+  "runs": {
+    "decide_v7": [
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000708,
+          "latency_s": 10.08
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “autolyse”: The reader does not know what an autolyse is, so they cannot tell what to do during the forty-minute wait or why the starter and salt are added afterward. Edit: Briefly explain the term where it appears, for example: “Let the dough rest, covered, for forty minutes (an autolyse, a rest that lets the flour absorb water) before folding in the starter and salt.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “proofing basket”: The reader may not know what a proofing basket is, but needs to identify the container for this step. Edit: Add a brief gloss: “a proofing basket, a basket that supports the dough as it rises.”"
+            }
+          ],
+          "usd": 0.000907,
+          "latency_s": 10.791
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 4.094
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000453,
+          "latency_s": 7.133
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Читателю неизвестно, что такое пирометрический конус и как он помогает определить окончание обжига; без объяснения он не сможет понять назначение этого шага. Правка: Рядом со смотровым окошком обязательно поставьте пирометрический конус — небольшой керамический индикатор, который при достижении нужного режима обжига изгибается — на глиняной подставке."
+            }
+          ],
+          "usd": 0.000666,
+          "latency_s": 8.699
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 4.734
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “vang”: The reader has not learned what a vang is, so they cannot tell what to ease. Edit: Change to “Pull those lines tight before easing the vang (the control that pulls the boom downward) so the sail keeps its shape in gusts.”"
+            }
+          ],
+          "usd": 0.000802,
+          "latency_s": 11.065
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: The earlier sentence does not introduce any lines, so the reader cannot tell which lines to pull tight. Edit: Name the lines before referring to them—for example, “Pull the [name of the lines] tight…”"
+            }
+          ],
+          "usd": 0.000706,
+          "latency_s": 9.409
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.464
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «переведите диафрагму с f/2 на f/4.»: Читатель считает, что увеличение числа f расширяет отверстие и пропускает больше света. Здесь это заблуждение не исправлено, поэтому указание непонятно и может привести к обратному результату. Правка: Добавьте пояснение: «При f/4 отверстие диафрагмы уже, чем при f/2, поэтому объектив пропускает меньше света; прикройте диафрагму до f/4». Затем объясните, что такое кома-аберрация, например: «Кома-аберрация — это искажение звёзд у краёв кадра, из-за которого они выглядят как маленькие кометы»."
+            }
+          ],
+          "usd": 0.000741,
+          "latency_s": 4.045
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.777
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000475,
+          "latency_s": 3.122
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “Therefore, pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor.”: The sentence does not explain how the air bubbles mentioned earlier cause the pedal to travel farther before the brakes engage. Edit: Add that air bubbles compress when the pedal is pressed, so the pedal must travel farther before enough pressure reaches the brake pads to clamp the rotor."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: A reader who has never serviced hydraulic brakes may not know that a bleeder valve is a small outlet on the brake caliper used to let air and fluid escape. Without that explanation, the instruction is difficult to follow. Edit: Immediately before this instruction, explain that a bleeder valve is a small outlet on the caliper that lets air and brake fluid escape when opened."
+            }
+          ],
+          "usd": 0.001194,
+          "latency_s": 8.359
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 1.689
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A reader who has never serviced hydraulic brakes may not know what a wheel caliper is, and the sentence relies on that part being identifiable in order to understand why replacing it can introduce air. Edit: At the first mention, explain that a wheel caliper is the brake part at the wheel that presses the brake pads against the rotor."
+            }
+          ],
+          "usd": 0.000856,
+          "latency_s": 5.994
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Связь между сушкой и изменением формы не объяснена: читатель не знает, почему край чаши стал овальным. Правка: Добавьте связующее объяснение: «При высыхании берёза усыхает поперёк волокон неравномерно, поэтому её верхний край превратился в заметный овал вместо ровной окружности»."
+            }
+          ],
+          "usd": 0.000657,
+          "latency_s": 4.412
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.711
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000221,
+          "latency_s": 1.213
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.001177,
+          "latency_s": 7.087
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: PPFD is unfamiliar, and the instruction depends on knowing what it measures to set the lamp correctly. Edit: Define PPFD at its first use, for example: “Keep the photosynthetic photon flux density (PPFD)—the amount of plant-usable light reaching a given area—between 200 and 300 at leaf height during the first three weeks.”"
+            }
+          ],
+          "usd": 0.000616,
+          "latency_s": 4.131
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000452,
+          "latency_s": 2.887
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 2.149
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Термин незнаком читателю, а предложение не объясняет, что он означает. Без этого непонятно, какое свойство воды может влиять на вкус эспрессо. Правка: Сразу после термина поясните: «Карбонатная буферность — это способность воды сопротивляться изменению кислотности»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки.»: Связь между высокой карбонатной буферностью воды и приглушённым вкусом не объяснена. Читатель не знает, как это свойство воды влияет на кислотность эспрессо. Правка: Добавьте причинный переход: «Поэтому эспрессо на такой воде получается плоским: карбонаты связывают часть кислот, и яркая фруктовая кислинка становится менее заметной»."
+            }
+          ],
+          "usd": 0.001027,
+          "latency_s": 7.014
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000491,
+          "latency_s": 3.209
+        }
+      },
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000687,
+          "latency_s": 6.473
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “autolyse”: The reader does not know what an autolyse is, so they cannot tell what the dough should do during the forty-minute wait. Edit: Define “autolyse” briefly in plain words where it appears, keeping the term."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “proofing basket”: A first-time bread baker may not know that a proofing basket is a container used to hold dough while it rises, and the instruction depends on having one. Edit: Write “a floured proofing basket, a basket that holds the dough while it rises.”"
+            }
+          ],
+          "usd": 0.000962,
+          "latency_s": 6.664
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 1.9
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000453,
+          "latency_s": 2.821
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Читателю неизвестен пирометрический конус, а предложение требует установить его, не объясняя, что это и как он помогает контролировать окончание обжига. Правка: Добавьте пояснение при первом упоминании: «пирометрический конус — небольшой керамический индикатор, который при нагреве постепенно изгибается и показывает, достигла ли печь нужного режима»."
+            }
+          ],
+          "usd": 0.000654,
+          "latency_s": 4.604
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.854
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: The earlier sentence does not introduce any lines, so the reader cannot tell which lines to pull tight. Edit: Name the lines here, or introduce them before this sentence."
+            }
+          ],
+          "usd": 0.000745,
+          "latency_s": 5.374
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: The earlier sentence does not introduce any lines, so the reader cannot tell which ones to pull tight. Edit: Name the lines and introduce them before this instruction—for example, explain which rigging lines you mean and where to find them."
+            }
+          ],
+          "usd": 0.000702,
+          "latency_s": 4.499
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.57
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «переведите диафрагму с f/2 на f/4»: Читатель считает, что увеличение числа диафрагмы расширяет отверстие и пропускает больше света. Инструкция не исправляет это заблуждение и противоречит ему. Правка: Добавьте пояснение: «Переведите диафрагму с f/2 на f/4: отверстие станет меньше, поэтому света попадёт меньше»."
+            }
+          ],
+          "usd": 0.000581,
+          "latency_s": 4.504
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.712
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000342,
+          "latency_s": 3.447
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: “Wheel caliper” is a technical brake part this reader may not know, and the sentence gives no explanation of what it is. Edit: At first use, write “wheel caliper, the part that squeezes the brake pads against the wheel’s rotor.”"
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “Therefore, pressing the pedal sends it halfway to the floor”: The sentence jumps from air bubbles entering the brake tubing to excessive pedal travel without explaining the connection: trapped air compresses when the pedal is pressed, delaying the pads from clamping the rotor. Edit: Explain that trapped air compresses under pressure, so the pedal must travel farther before the pads clamp the rotor."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: A first-time brake-maintenance reader may not know that a bleeder valve is the outlet used to release trapped air and fluid from the brake system. Edit: At the first mention, explain that a bleeder valve is a small screw on the caliper that opens an outlet for trapped air and brake fluid; for example: “Flush fresh fluid through each bleeder valve—the small screw on the caliper that lets air and fluid escape—until a clear stream flows without bubbles.”"
+            }
+          ],
+          "usd": 0.001279,
+          "latency_s": 8.946
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 1.879
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A reader who has never serviced hydraulic brakes may not know what a wheel caliper is, though it is central to understanding why replacing it can let air into the brake system. Edit: Define “wheel caliper” here, for example: “the wheel caliper, the part that presses the brake pads against the rotor,” before explaining that air can enter the tubing when it is removed and replaced."
+            }
+          ],
+          "usd": 0.001299,
+          "latency_s": 9.833
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Из предыдущего предложения известно лишь, что чаша две недели находилась в тёплой сухой комнате. Не объяснено, как высыхание берёзы изменило форму края и почему круг стал овалом, поэтому причинная связь остаётся неясной. Правка: Добавьте связующее объяснение: «За это время древесина высохла и усохла неодинаково в разных направлениях, поэтому её верхний край превратился в заметный овал вместо ровной окружности»."
+            }
+          ],
+          "usd": 0.000646,
+          "latency_s": 4.449
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.776
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000221,
+          "latency_s": 0.89
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “umol/m2/s”: This measurement unit is essential for interpreting the target, but its notation is unexplained for a first-time indoor gardener. Edit: Add a plain-language gloss after the unit: “umol/m2/s (a measure of how much light lands on each square meter of leaves every second).”"
+            }
+          ],
+          "usd": 0.00165,
+          "latency_s": 9.866
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: The reader does not know what PPFD measures, so they cannot use the 200–300 target to set the lamp height. Edit: Write: “Keep the PPFD (the amount of plant-usable light reaching the leaves each second) between 200 and 300 at leaf height during the first three weeks.”"
+            }
+          ],
+          "usd": 0.000646,
+          "latency_s": 4.208
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000423,
+          "latency_s": 2.036
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.591
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Термин незнаком, а без пояснения непонятно, какое свойство воды названо слишком высоким и как оно может влиять на вкус эспрессо. Правка: После термина добавьте пояснение: «карбонатную буферность — способность растворённых карбонатов смягчать изменения кислотности воды»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским»: Связь между высокой карбонатной буферностью воды и плоским вкусом здесь не объяснена. Читателю нужно знать, что содержащиеся в воде бикарбонаты нейтрализуют часть кислот кофе, поэтому фруктовая кислинка становится менее заметной. Правка: Добавьте причинное пояснение: «Бикарбонаты в такой воде нейтрализуют часть кислот кофе, поэтому эспрессо получается плоским и почти лишённым яркой фруктовой кислинки»."
+            }
+          ],
+          "usd": 0.00102,
+          "latency_s": 6.83
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000487,
+          "latency_s": 3.733
+        }
+      },
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000898,
+          "latency_s": 7.769
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “autolyse”: The reader does not know what an autolyse is, so they cannot tell what to do during the forty-minute wait. Edit: Let the dough rest for forty minutes after mixing the flour and water, before folding in the starter and salt; this rest is called an autolyse."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “proofing basket”: The reader needs to know what a proofing basket is to place the shaped loaf in it, but the term is not explained. Edit: Add a brief gloss, such as “a proofing basket, a bowl-like basket that supports the dough as it rises,” before or after “proofing basket.”"
+            }
+          ],
+          "usd": 0.000878,
+          "latency_s": 4.911
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 1.388
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000453,
+          "latency_s": 2.614
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Термин незнаком читателю, а без объяснения непонятно, зачем ставить конус и как он помогает определить окончание обжига. Правка: Рядом со смотровым окошком обязательно поставьте пирометрический конус — небольшой указатель, который размягчается и сгибается, когда обжиг достиг заданной степени, — на глиняной подставке."
+            }
+          ],
+          "usd": 0.000717,
+          "latency_s": 5.043
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.91
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “vang”: The reader does not know what a vang is, but needs to understand it to ease it safely while turning downwind. Edit: Immediately before “the vang,” explain that the vang is the line or tackle that pulls the boom downward; for example: “Pull those lines tight before easing the vang—the line that pulls the boom downward—so the sail keeps its shape in gusts.”"
+            }
+          ],
+          "usd": 0.000712,
+          "latency_s": 4.24
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: The earlier sentence mentions the mainsail swinging outward, but never introduces any lines for the reader to pull. Edit: Name the lines here or introduce them before this sentence, for example: “Pull the sail-control lines tight…”"
+            }
+          ],
+          "usd": 0.000696,
+          "latency_s": 4.728
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 2.228
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «переведите диафрагму с f/2 на f/4»: У читателя есть активное заблуждение: он считает, что увеличение числа f расширяет отверстие и пропускает больше света. Здесь переход с f/2 на f/4 представлен как способ уменьшить количество света, но это противоречие не разъяснено. Правка: Добавьте пояснение: «Переведите диафрагму с f/2 на f/4: чем больше число f, тем меньше отверстие диафрагмы и тем меньше света попадает на матрицу»."
+            }
+          ],
+          "usd": 0.00061,
+          "latency_s": 3.959
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.538
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кома-аберрацию»: Термин незнаком, а для выбора диафрагмы важно понять, какое искажение исчезает при переходе на f/4. Пояснение после тире описывает его проявление, но не объясняет, что это за аберрация. Правка: Кратко поясните термин «кома-аберрацию» простыми словами прямо в этом месте, сохранив сам термин."
+            }
+          ],
+          "usd": 0.000513,
+          "latency_s": 2.907
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: The reader may not know what a wheel caliper is, yet understanding the sentence depends on knowing which brake part is being removed and replaced. Edit: Immediately after “wheel caliper,” add a plain-language gloss such as “the part that squeezes the brake pads against the wheel’s rotor.”"
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “Therefore, pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor.”: The sentence jumps from air bubbles entering the tubing to long pedal travel without explaining the connection: the bubbles compress when the pedal is pressed, delaying the force that moves the brake pads. Edit: Add the missing link: “The air bubbles compress when you press the pedal, so it travels halfway to the floor before the brake pads clamp the rotor.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: The reader may not know that a bleeder valve is the small outlet on a brake caliper used to let fluid and trapped air escape. Edit: Define it inline: “Flush fresh fluid through each bleeder valve—the small outlet on the caliper that lets fluid and trapped air escape—until a clear stream flows without bubbles.”"
+            }
+          ],
+          "usd": 0.001278,
+          "latency_s": 8.245
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 1.968
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A reader who has never serviced hydraulic brakes may not know what a wheel caliper is, making it harder to understand what was replaced. Edit: After “wheel caliper,” add a brief explanation such as “the clamp that presses the brake pads against the wheel’s rotor.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “rotor”: The reader may not know that the rotor is the spinning brake disc that the pads squeeze, so the sentence’s description of how braking happens may be unclear. Edit: Replace “the rotor” with “the spinning brake disc (rotor).”"
+            }
+          ],
+          "usd": 0.001051,
+          "latency_s": 8.363
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Связь сушки с изменением формы здесь обозначена словом «поэтому», но промежуточное объяснение пропущено: читатель не узнаёт, как потеря влаги берёзой меняет форму края чаши. Правка: Добавьте короткую связку: «При сушке древесина теряет влагу и усыхает; поскольку разные участки чаши усыхают неодинаково, её верхний край превратился в заметный овал вместо ровной окружности»."
+            }
+          ],
+          "usd": 0.000617,
+          "latency_s": 3.97
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.985
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000221,
+          "latency_s": 1.295
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.001548,
+          "latency_s": 10.098
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: PPFD is unfamiliar, and the instruction depends on knowing what it measures to set the lamp safely. Edit: Define PPFD here—for example, “photosynthetic photon flux density, the amount of plant-usable light reaching a given area”—before giving the target range."
+            }
+          ],
+          "usd": 0.000604,
+          "latency_s": 3.582
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000423,
+          "latency_s": 2.194
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.725
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Термин незнаком читателю, а из предложения непонятно, какое свойство воды он обозначает. Без этого нельзя понять, почему состав воды может влиять на вкус эспрессо. Правка: Сразу после термина поясните его простыми словами: «карбонатная буферность — способность воды сопротивляться изменению кислотности благодаря растворённым карбонатам»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским»: Связь между карбонатной буферностью воды и плоским вкусом эспрессо не объяснена: читателю неоткуда понять, как одно приводит к другому. Правка: Добавьте связующее объяснение: например, что высокая карбонатная буферность смягчает воспринимаемую кислотность кофе, из-за чего вкус кажется менее ярким."
+            }
+          ],
+          "usd": 0.000996,
+          "latency_s": 7.647
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000632,
+          "latency_s": 4.096
+        }
+      }
+    ],
+    "per_rule_verbatim": [
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “so the metal baking pot traps steam evenly”: The slash does not make the pot trap steam; the sentence connects the cut to the pot’s separate role without explaining how they relate. Edit: Replace “so the metal baking pot traps steam evenly” with “to help the loaf expand; the covered metal baking pot will trap steam.”"
+            }
+          ],
+          "usd": 0.000838,
+          "latency_s": 6.298
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “autolyse”: The reader does not know what an autolyse is, and the sentence gives no explanation of what to do during this step. Edit: Let the dough rest for forty minutes (an autolyse, when flour and water rest together) before folding in the starter and salt."
+            }
+          ],
+          "usd": 0.001028,
+          "latency_s": 4.022
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 1.888
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000795,
+          "latency_s": 5.356
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Вы не знаете, что такое пирометрический конус, а без этого непонятно, что именно нужно поставить у окошка для контроля окончания обжига. Правка: Рядом со смотровым окошком обязательно поставьте на глиняной подставке пирометрический конус — небольшой керамический индикатор, который размягчается и изгибается при достижении заданной температуры."
+            }
+          ],
+          "usd": 0.00122,
+          "latency_s": 4.964
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.836
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those lines” refers to lines that have not been introduced in the preceding text. Edit: Replace “those lines” with the names of the lines, or introduce them before this instruction."
+            }
+          ],
+          "usd": 0.001201,
+          "latency_s": 6.011
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those lines” refers to lines that have not been introduced earlier, so the reader cannot identify what to pull. Edit: Name the lines or introduce them before this instruction."
+            }
+          ],
+          "usd": 0.001262,
+          "latency_s": 6.545
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.602
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кома-аберрацию»: Читатель не знает, что такое кома-аберрация, а здесь это понятие важно для понимания того, какой дефект снимка должна уменьшить настройка. Правка: При первом упоминании поясните: «кома-аберрацию — размытие звёзд у краёв кадра, из-за которого они выглядят как маленькие кометы»."
+            }
+          ],
+          "usd": 0.001389,
+          "latency_s": 5.952
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.825
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000404,
+          "latency_s": 1.983
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A car owner new to hydraulic brakes may not know that a wheel caliper is the part that presses the brake pads against the rotor. That matters here because the sentence describes removing and replacing it. Edit: Replace “wheel caliper” with “brake caliper, the part that presses the brake pads against the rotor.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “rotor”: The reader may not know what a rotor is, and understanding what the brake pads clamp helps explain why air in the system can make the pedal travel farther. Edit: Define “rotor” briefly in plain words where it appears, keeping the term."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: A basic driveway mechanic may not know what a bleeder valve is or where to find it, so the instruction is difficult to carry out. Edit: Define “bleeder valve” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "usd": 0.001954,
+          "latency_s": 9.631
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 2.648
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A reader who has never serviced hydraulic brakes may not know what a wheel caliper is, and the sentence relies on that part to explain when air enters the tubing. Edit: Define “wheel caliper” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "usd": 0.001063,
+          "latency_s": 6.288
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Из предыдущего предложения известно лишь, что чаша сохла в тёплой сухой комнате; не объяснено, как сушка изменила форму края. Нужна связующая причина: древесина при высыхании усыхает неодинаково в разных направлениях. Правка: Добавить связку: «При высыхании древесина усыхает неодинаково в разных направлениях, поэтому её верхний край превратился в заметный овал вместо ровной окружности»."
+            }
+          ],
+          "usd": 0.000615,
+          "latency_s": 4.587
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.908
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000326,
+          "latency_s": 1.822
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 9,
+              "message": "For novice readers, “if the upper leaves begin to curl upward”: The instruction treats upward leaf curl as a sign that the lamp is too close, but that link is not established for this reader. Edit: Add a brief cue that upward leaf curl can indicate excessive light intensity before recommending raising the hooks."
+            }
+          ],
+          "usd": 0.001517,
+          "latency_s": 10.06
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: PPFD is unfamiliar to this reader, and the sentence gives a target value without explaining what it measures or how to interpret it when positioning the lamp. Edit: Write “photosynthetic photon flux density (PPFD), the amount of plant-usable light reaching the leaves per second,” before giving the target range."
+            }
+          ],
+          "usd": 0.000614,
+          "latency_s": 2.946
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000556,
+          "latency_s": 3.732
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.764
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Читатель не знает, что такое карбонатная буферность; без объяснения ему непонятно, какое свойство воды здесь названо и почему оно важно для кофе. Правка: После термина добавьте краткое пояснение: «карбонатную буферность — способность растворённых карбонатов нейтрализовать кислоты и сдерживать изменение кислотности воды»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки.»: Из предыдущего предложения читатель знает только, что буферность высока, но не понимает, как она влияет на вкус. Нужен связующий шаг: буферность смягчает кислотность кофе, из-за чего фруктовая кислинка ощущается слабее. Правка: Добавьте пояснение: «Высокая карбонатная буферность нейтрализует часть кислот кофе, поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки»."
+            }
+          ],
+          "usd": 0.000925,
+          "latency_s": 6.535
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000461,
+          "latency_s": 3.611
+        }
+      },
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “so the metal baking pot traps steam evenly.”: The sentence links slashing the dough to the pot trapping steam, but does not explain how the slash affects steam; the pot, not the slash, traps it. Edit: Change the purpose to “to help the loaf expand evenly,” and state separately that baking it in a covered metal pot traps steam."
+            }
+          ],
+          "usd": 0.001072,
+          "latency_s": 6.971
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “autolyse”: The reader does not know what an autolyse is, and the instruction depends on understanding what to do during the forty-minute wait. Edit: Replace “autolyse” with “rest,” or explain it here: “Let the dough rest for forty minutes (this is called an autolyse) before folding in the starter and salt.”"
+            }
+          ],
+          "usd": 0.001071,
+          "latency_s": 4.464
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 2.037
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «смотровым окошком»: Смотровое окошко печи ранее не упоминалось, поэтому читателю неясно, где его искать. Правка: Добавьте перед этим предложением, что у печи есть смотровое окошко, или уточните, где оно расположено."
+            }
+          ],
+          "usd": 0.000713,
+          "latency_s": 4.439
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Вы впервые обжигаете глину и не знаете, что такое пирометрический конус. Без этого непонятно, как он помогает определить окончание обжига. Правка: Рядом со смотровым окошком обязательно поставьте пирометрический конус — небольшой керамический конус, который размягчается и изгибается при достижении заданного режима обжига, — на глиняной подставке."
+            }
+          ],
+          "usd": 0.001118,
+          "latency_s": 5.664
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.936
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “the mainsail”: The definite phrase refers to a specific sail that has not been introduced for this reader. Edit: Introduce the mainsail before this sentence, or briefly identify it here, such as “the large sail behind the mast (the mainsail).”"
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those” refers to lines that have not been introduced earlier for this reader. Edit: Name the lines before referring to them, for example: “Pull the control lines tight before easing the vang...”"
+            }
+          ],
+          "usd": 0.001567,
+          "latency_s": 7.471
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those” points to lines that have not been introduced for this reader. Edit: Replace “those lines” with a brief identification of the lines to pull."
+            }
+          ],
+          "usd": 0.001521,
+          "latency_s": 6.674
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.673
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кома-аберрацию»: Вы не знаете, что такое кома-аберрация, а здесь она названа как причина менять настройки объектива без объяснения. Чтобы выполнить шаг и понимать, какой дефект нужно уменьшить, необходимо пояснить термин. Правка: После «кома-аберрацию» добавьте пояснение: «— искажение, при котором звёзды у краёв кадра выглядят как кометы»."
+            }
+          ],
+          "usd": 0.001153,
+          "latency_s": 4.654
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.348
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000406,
+          "latency_s": 2.496
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: The reader may not know what a wheel caliper is, and needs to understand what part is being replaced to follow why air gets into the brake tubing. Edit: Replace “wheel caliper” with “brake caliper, the part that squeezes the brake pads against the wheel’s rotor” so the term is explained where it appears."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor”: The sentence does not explain how air bubbles in the brake tubing cause this pedal behavior. A novice reader may not know that trapped air compresses, delaying the transfer of force to the brakes. Edit: Add the connecting mechanism, for example: “Because trapped air compresses instead of transmitting force directly, pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: A reader who has never serviced hydraulic brakes may not know that a bleeder valve is the small valve on the brake caliper that lets trapped air and fluid out. Edit: Add a brief gloss at first mention: “bleeder valve (the small valve on the caliper that lets air and fluid out).”"
+            }
+          ],
+          "usd": 0.001628,
+          "latency_s": 8.887
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 2.025
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: The reader may not know what a wheel caliper is, and understanding the part being replaced helps explain why air can enter the brake tubing. Edit: Add a brief gloss: “the wheel caliper, the clamp that presses the brake pads against the wheel’s rotor,”"
+            }
+          ],
+          "usd": 0.001013,
+          "latency_s": 6.175
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Связь между сушкой и превращением окружности в овал не объяснена: новичку не очевидно, что древесина при высыхании усыхает неодинаково в разных направлениях. Правка: Добавьте механизм: «При высыхании берёза усыхала неодинаково в разных направлениях, поэтому её верхний край превратился в заметный овал вместо ровной окружности»."
+            }
+          ],
+          "usd": 0.000612,
+          "latency_s": 4.495
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.625
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000326,
+          "latency_s": 1.754
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “200 to 300 umol/m2/s”: The target uses an unexplained technical unit, so the reader cannot tell what the numbers measure. Edit: Write “200 to 300 umol/m²/s (micromoles of plant-usable light reaching each square meter of leaf each second).”"
+            }
+          ],
+          "usd": 0.001328,
+          "latency_s": 8.402
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: PPFD is unfamiliar, and the sentence gives a target range without explaining what it measures. The reader needs to know this to set the lamp for the seedlings. Edit: Replace “PPFD” with “light intensity reaching the leaves” or add a brief plain-language explanation, such as “PPFD (the amount of usable light reaching the leaves).”"
+            }
+          ],
+          "usd": 0.000878,
+          "latency_s": 3.705
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000623,
+          "latency_s": 4.869
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.901
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Термин незнаком читателю, а предложение не объясняет, что он означает. Без этого трудно понять, какая именно характеристика воды может повлиять на вкус эспрессо. Правка: Кратко поясните термин «карбонатную буферность» простыми словами прямо в этом месте, сохранив сам термин."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки.»: Связь между высокой карбонатной буферностью и ослаблением фруктовой кислинки не объяснена; читатель не знает, что означает этот термин и как он влияет на вкус. Правка: Добавьте короткое пояснение: например, что карбонатная буферность нейтрализует кислоты, поэтому яркая фруктовая кислинка ослабевает."
+            }
+          ],
+          "usd": 0.000908,
+          "latency_s": 5.698
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000456,
+          "latency_s": 3.75
+        }
+      },
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “before sprinkling salt over the surface.”: Sprinkling salt on the surface does not explain how to incorporate it into the dough, which is needed to complete this step. Edit: Add an instruction to work the salt into the dough after sprinkling it over the surface."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “so the metal baking pot traps steam evenly”: The slash does not make the pot trap steam; the sentence skips the role of the slash and incorrectly links it to the pot’s steam-trapping function. Edit: Change the ending to “to help the loaf expand as it bakes; the covered metal pot will trap steam.”"
+            }
+          ],
+          "usd": 0.000917,
+          "latency_s": 7.296
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “the starter and salt”: “The starter and salt” refers to ingredients that have not been introduced earlier. Edit: Introduce the starter and salt before this step, or change the phrase to identify them as ingredients to add."
+            }
+          ],
+          "usd": 0.001048,
+          "latency_s": 4.307
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 1.769
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000608,
+          "latency_s": 4.016
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Вы не знаете, что такое пирометрический конус, а предложение требует поставить его рядом с окошком. Без пояснения непонятно, что именно нужно установить и как это помогает контролировать окончание обжига. Правка: Рядом со смотровым окошком обязательно поставьте пирометрический конус — небольшой керамический индикатор, который размягчается и сгибается при достижении заданного режима обжига, — на глиняной подставке."
+            }
+          ],
+          "usd": 0.001311,
+          "latency_s": 5.439
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.907
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “mainsail”: The reader has no sail-rigging vocabulary, and the sentence does not explain what the mainsail is. They need to know which sail to watch as it swings outward. Edit: Steer smoothly away from the wind until the mainsail, the large sail attached to the boat’s mast and boom, begins to swing outward over the side of the boat."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “vang”: You do not know what a vang is, and this step asks you to ease it without explaining how to identify it or what it does. Edit: Pull those lines tight before easing the vang, the line or tackle that controls the boom’s downward pull, so the sail keeps its shape in gusts."
+            }
+          ],
+          "usd": 0.001532,
+          "latency_s": 6.553
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those lines” refers to lines that have not been introduced earlier, so the reader cannot identify what to pull. Edit: Replace “those lines” with the name of the lines, or introduce them before this instruction."
+            }
+          ],
+          "usd": 0.001726,
+          "latency_s": 9.282
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.476
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «переведите диафрагму с f/2 на f/4»: Это противоречит убеждению читателя, что увеличение числа диафрагмы расширяет отверстие и пропускает больше света. В предложении не поясняется, что при переходе с f/2 на f/4 отверстие уменьшается и света проходит меньше. Правка: Добавьте пояснение: «При f/4 отверстие диафрагмы меньше, чем при f/2, поэтому света проходит меньше»."
+            }
+          ],
+          "usd": 0.001323,
+          "latency_s": 6.257
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.622
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000415,
+          "latency_s": 2.246
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: The reader may not know what a wheel caliper is, but needs to understand which brake part is being replaced to follow why air bubbles enter the tubing. Edit: Replace “wheel caliper” with “brake caliper, the part that presses the brake pads against the wheel’s rotor.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “the rotor”: A basic car owner may not know that the rotor is the spinning disc the brake pads press against. Edit: Change this to “the brake pads clamp the rotor, the spinning disc attached to the wheel.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: The reader needs to know what a bleeder valve is to carry out this instruction, but the sentence does not explain it. Edit: Add a plain-language gloss at first use: “Flush fresh fluid through each bleeder valve (the small screw that lets air and fluid out of the brake caliper) until a clear stream flows without bubbles.”"
+            }
+          ],
+          "usd": 0.001701,
+          "latency_s": 9.119
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 1.745
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: The reader may not know what a wheel caliper is, and the sentence relies on that part to explain when air bubbles enter the brake tubing. Edit: Define “wheel caliper” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "usd": 0.000944,
+          "latency_s": 5.656
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Связь между сушкой и превращением окружности в овал не объяснена: читателю нужно знать, что древесина при высыхании усыхает неодинаково в разных направлениях. Правка: Добавьте перед выводом короткое пояснение: «При высыхании берёза усыхала неодинаково в разных направлениях» — и свяжите это с овальной формой края."
+            }
+          ],
+          "usd": 0.000593,
+          "latency_s": 4.303
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.463
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000326,
+          "latency_s": 1.789
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “umol/m2/s”: The target value uses a technical unit that is not explained. The reader needs to understand it to use the light target. Edit: Add a plain-language gloss after the unit: “umol/m2/s means micromoles of light per square meter per second.”"
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 9,
+              "message": "For novice readers, “if the upper leaves begin to curl upward”: The instruction treats upward-curling leaves as a sign that the lamp should be raised, but does not explain that this symptom may indicate excessive light or heat from a lamp placed too close. The reader cannot tell why this adjustment is appropriate. Edit: Add a brief qualifying link, such as: “If the upper leaves begin to curl upward from excess light or heat, raise the hanging hooks by five centimeters.”"
+            }
+          ],
+          "usd": 0.001581,
+          "latency_s": 9.958
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “the first three weeks”: “The first three weeks” refers to a period that has not been introduced earlier. Edit: Replace “the first three weeks” with a phrase that identifies when this period begins, such as “the first three weeks after planting.”"
+            }
+          ],
+          "usd": 0.000737,
+          "latency_s": 3.411
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000564,
+          "latency_s": 3.949
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.961
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Читатель не знает, что означает «карбонатная буферность», поэтому не поймёт, какое именно свойство воды описано. Правка: Поясните термин при первом употреблении: «Вода из артезианской скважины нередко имеет слишком высокую карбонатную буферность — способность содержащихся в ней карбонатов смягчать изменения кислотности воды»."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским»: Связь между высокой карбонатной буферностью воды и плоским вкусом не объяснена: читателю без знаний химии воды неясно, как буферность влияет на кислотность напитка. Правка: Добавьте краткое пояснение: «Карбонатная буферность нейтрализует часть кислот, поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки»."
+            }
+          ],
+          "usd": 0.000926,
+          "latency_s": 6.088
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000445,
+          "latency_s": 3.383
+        }
+      }
+    ],
+    "per_rule_lod003_def": [
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “make one clean diagonal slash across the top”: The dough has only been mixed and left to rise in a bowl, so the reader has not been told to shape it or place it in the baking pot before slashing its top. Edit: Add a step to shape the risen dough and place it in the preheated baking pot before this instruction."
+            }
+          ],
+          "usd": 0.000871,
+          "latency_s": 6.907
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “the starter and salt”: The starter and salt are referred to as known ingredients, but neither has been introduced earlier. Edit: Introduce the starter and salt before this step, or change the wording to identify them as ingredients to add."
+            }
+          ],
+          "usd": 0.00103,
+          "latency_s": 3.94
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 1.715
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000782,
+          "latency_s": 4.514
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Вы впервые обжигаете изделия и не знаете, что такое пирометрический конус; без пояснения непонятно, как он помогает определить окончание обжига. Правка: Рядом со смотровым окошком обязательно поставьте на глиняной подставке пирометрический конус — небольшой конус из специальной глины, который при достижении нужной температуры размягчается и наклоняется."
+            }
+          ],
+          "usd": 0.00111,
+          "latency_s": 4.388
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.677
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those lines” refers to lines that have not been introduced earlier. Edit: Introduce the lines before this sentence, or name them here instead of referring to “those lines.”"
+            }
+          ],
+          "usd": 0.001479,
+          "latency_s": 6.577
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: The demonstrative refers to lines that have not been introduced for this reader. Edit: Name the lines or introduce them before giving this instruction."
+            }
+          ],
+          "usd": 0.002038,
+          "latency_s": 10.241
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.762
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «кома-аберрацию»: Читатель не знает, что такое кома-аберрация, а здесь это понятие объясняет, почему нужно менять диафрагму. Правка: После «кома-аберрацию» добавьте пояснение: «искажение, из-за которого звёзды у краёв кадра выглядят вытянутыми, как маленькие кометы»."
+            }
+          ],
+          "usd": 0.001467,
+          "latency_s": 6.066
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.762
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000428,
+          "latency_s": 2.516
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A wheel caliper is an essential brake part, but this reader may not know what it is; without a plain explanation, the reason air enters during its replacement may be unclear. Edit: Small air bubbles often enter the brake tubing whenever a wheel caliper—the clamp that presses the brake pads against the wheel—is unbolted and replaced."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “rotor”: The reader may not know what a rotor is, and the sentence relies on it to describe how the brake pads work. Edit: Change “the rotor” to “the rotor, the metal disc the brake pads squeeze.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: The reader may not know that a bleeder valve is the small opening on a brake caliper used to let trapped air and fluid out, which is essential to understanding this step. Edit: Replace “each bleeder valve” with “each small brake-caliper valve used to release trapped air and fluid.”"
+            }
+          ],
+          "usd": 0.002064,
+          "latency_s": 11.851
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 1.785
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A wheel caliper is an unfamiliar brake part, and the sentence assumes the reader knows what it is to understand when air can enter the brake tubing. Edit: Replace “wheel caliper” with “brake caliper, the part at the wheel that squeezes the brake pads against the rotor.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “brake pads clamp the rotor”: The reader has not yet been told what the brake pads or rotor are, so this clause relies on unfamiliar brake-part terminology to explain what happens when the pedal is pressed. Edit: Define “brake pads clamp the rotor” briefly in plain words where it appears, keeping the term."
+            }
+          ],
+          "usd": 0.001231,
+          "latency_s": 9.095
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Связь между сушкой и овальной формой не объяснена: читатель не может понять, почему край изменился именно так. Нужно указать, что древесина при усушке сокращается неодинаково в разных направлениях. Правка: При сушке древесина усыхала неодинаково в разных направлениях, поэтому верхний край чаши превратился в заметный овал вместо ровной окружности."
+            }
+          ],
+          "usd": 0.00063,
+          "latency_s": 5.787
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.535
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000326,
+          "latency_s": 1.673
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.001099,
+          "latency_s": 5.801
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: PPFD is an unfamiliar technical term, and its value determines how much light to provide, but the sentence does not explain what it measures. Edit: Replace “PPFD” with “light intensity at the leaves (PPFD, the amount of usable light reaching a given area each second)” so the reader knows what the 200–300 range refers to."
+            }
+          ],
+          "usd": 0.000805,
+          "latency_s": 3.396
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.00062,
+          "latency_s": 5.282
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.46
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Вы не знаете этот термин, а в предложении не объясняется, что он означает. Без этого трудно понять, какое свойство воды влияет на вкус эспрессо. Правка: Кратко поясните термин «карбонатную буферность» простыми словами прямо в этом месте, сохранив сам термин."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки.»: Не объяснено, как высокая карбонатная буферность влияет на вкус: читатель без знаний химии воды не может сам вывести, почему она ослабляет фруктовую кислинку. Правка: Добавить связующее объяснение: «Карбонатная буферность нейтрализует часть кислот, поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки»."
+            }
+          ],
+          "usd": 0.000936,
+          "latency_s": 6.295
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000452,
+          "latency_s": 3.792
+        }
+      },
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “for a forty-minute warm rise cycle”: The mixture contains only flour and water so far, so it cannot rise without a leavening agent such as yeast or starter. Edit: Add the yeast or starter before covering the bowl, or change “warm rise cycle” to describe a rest that does not imply rising."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “so the metal baking pot traps steam evenly”: The slash does not make the pot trap steam; the sentence skips the connection between scoring the loaf and allowing it to expand during baking. Edit: Replace the phrase with “so the loaf can expand as it bakes; the covered metal pot will trap steam.”"
+            }
+          ],
+          "usd": 0.000839,
+          "latency_s": 6.82
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “the starter and salt”: The starter and salt are referred to as known ingredients, but neither has been introduced in the earlier sentence. Edit: Introduce the starter and salt before this step, or change the phrase to “some starter and salt.”"
+            }
+          ],
+          "usd": 0.001077,
+          "latency_s": 4.221
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 1.481
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.00069,
+          "latency_s": 3.799
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Термин незнаком читателю, а предложение требует установить этот предмет для контроля окончания обжига, не объясняя, что он показывает. Правка: Рядом со смотровым окошком обязательно поставьте на глиняную подставку пирометрический конус — специальный керамический индикатор, который размягчается и наклоняется при достижении заданной температуры."
+            }
+          ],
+          "usd": 0.001045,
+          "latency_s": 4.469
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.772
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those lines” refers to lines that have not been introduced earlier, so the reader cannot tell which lines to pull. Edit: Name the lines before referring to them—for example, “Pull the control lines tight...”"
+            }
+          ],
+          "usd": 0.001491,
+          "latency_s": 6.689
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those lines” refers to lines that have not been introduced earlier, so I cannot tell which lines to pull. Edit: Name the lines to pull, or introduce them before this instruction."
+            }
+          ],
+          "usd": 0.001759,
+          "latency_s": 9.699
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.388
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «переведите диафрагму с f/2 на f/4»: Читатель считает, что при увеличении числа f отверстие расширяется и света становится больше. Здесь переход на f/4 назван способом уменьшить количество света, но это противоречие не объяснено. Правка: Добавьте пояснение: «При переходе с f/2 на f/4 отверстие диафрагмы сужается, поэтому света попадает меньше»."
+            }
+          ],
+          "usd": 0.001405,
+          "latency_s": 5.842
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.936
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000343,
+          "latency_s": 2.723
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A reader who has never serviced hydraulic brakes may not know what a wheel caliper is, and it is central to understanding how changing one can let air into the brake tubing. Edit: Replace “wheel caliper” with “brake caliper, the part at the wheel that squeezes the brake pads against the rotor.”"
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor”: The sentence jumps from air bubbles being present in the tubing to the pedal traveling a long way before the pads clamp. This reader needs the connecting mechanism: air compresses under pressure, delaying pressure transfer to the caliper. Edit: Add that the trapped air compresses when the pedal is pressed, delaying pressure from reaching the caliper and making the pedal travel farther before the pads clamp the rotor."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: “Bleeder valve” is an unfamiliar brake-system term, and the instruction depends on knowing which part to use. Edit: Replace “each bleeder valve” with “each small valve on the brake caliper used to let air and fluid out.”"
+            }
+          ],
+          "usd": 0.001798,
+          "latency_s": 8.831
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 1.657
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A reader who has never serviced hydraulic brakes may not know what a wheel caliper is, and the part is central to understanding why replacing it can let air into the brake tubing. Edit: Replace “a wheel caliper” with “a wheel caliper, the part that presses the brake pads against the wheel’s rotor.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “rotor”: The reader may not know that the rotor is the spinning disc the brake pads grip, so this part of the sentence may be hard to follow. Edit: Write “the brake pads clamp the rotor, the spinning disc attached to the wheel.”"
+            }
+          ],
+          "usd": 0.001331,
+          "latency_s": 7.588
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Из предыдущего предложения известно лишь, что чаша сохла в тёплой сухой комнате. Не объяснено, почему усушка изменила форму края именно с окружности на овал. Правка: Перед выводом добавьте механизм: «При сушке древесина усаживается поперёк волокон неодинаково, поэтому её верхний край превратился в заметный овал вместо ровной окружности»."
+            }
+          ],
+          "usd": 0.000623,
+          "latency_s": 4.444
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.695
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000326,
+          "latency_s": 1.679
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.001099,
+          "latency_s": 6.103
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: PPFD is an unfamiliar technical term, and the sentence gives a target range without explaining what it measures, so the reader cannot use it to set the lamp. Edit: Write “photosynthetic photon flux density (PPFD)—the amount of plant-usable light reaching a given area each second—between 200 and 300” instead."
+            }
+          ],
+          "usd": 0.000797,
+          "latency_s": 3.211
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000555,
+          "latency_s": 3.655
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.831
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Термин незнаком читателю, а без его значения непонятно, какое именно свойство воды может быть слишком высоким. Правка: Напишите: «Вода из артезианской скважины нередко имеет слишком высокую карбонатную буферность — способность нейтрализовать кислоты и сглаживать кислотность»"
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки.»: Не объяснено, как высокая карбонатная буферность воды влияет на вкус: читатель не может вывести из предыдущего предложения, почему напиток теряет фруктовую кислинку. Правка: Добавьте связующее объяснение: «Карбонаты связывают часть кислот, поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки»."
+            }
+          ],
+          "usd": 0.000959,
+          "latency_s": 8.684
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000592,
+          "latency_s": 4.086
+        }
+      },
+      {
+        "en-s2-sourdough__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “so the metal baking pot traps steam evenly”: The slash does not explain how the pot traps steam; that depends on the pot enclosing the dough during baking. Edit: Replace the causal clause with: “Then place the dough in a covered metal baking pot to trap steam during baking.”"
+            }
+          ],
+          "usd": 0.001191,
+          "latency_s": 7.334
+        },
+        "en-s2-sourdough__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “the starter and salt”: The starter and salt are referenced as ingredients to fold in, but neither has been introduced earlier, so the reader may not know what to add. Edit: Introduce the starter and salt before this step, or name them here with the amounts to add."
+            }
+          ],
+          "usd": 0.00099,
+          "latency_s": 4.338
+        },
+        "en-s2-sourdough__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000317,
+          "latency_s": 1.843
+        },
+        "ru-s2-ceramics__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000831,
+          "latency_s": 5.564
+        },
+        "ru-s2-ceramics__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «пирометрический конус»: Читатель не знает, что это за предмет, хотя его нужно установить для контроля окончания обжига. Правка: Рядом со смотровым окошком обязательно поставьте пирометрический конус — небольшой керамический индикатор, который при достижении нужного нагрева размягчается и сгибается, — на глиняной подставке."
+            }
+          ],
+          "usd": 0.001109,
+          "latency_s": 4.431
+        },
+        "ru-s2-ceramics__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000327,
+          "latency_s": 1.658
+        },
+        "en-s2-sailing__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “vang”: The reader has explicitly never encountered “vang,” and needs to know what it is to adjust it safely. Edit: Add a plain-language gloss at first use: “Pull those lines tight before easing the vang, the line that holds the sail’s lower edge down, so the sail keeps its shape in gusts.”"
+            }
+          ],
+          "usd": 0.001495,
+          "latency_s": 7.595
+        },
+        "en-s2-sailing__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “those lines”: “Those lines” refers to lines that have not been introduced in the earlier text. Edit: Replace “those lines” with the names of the lines to tighten."
+            }
+          ],
+          "usd": 0.001715,
+          "latency_s": 8.388
+        },
+        "en-s2-sailing__v3__expert": {
+          "diagnostics": [],
+          "usd": 0.000316,
+          "latency_s": 1.802
+        },
+        "ru-s2-optics__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "MIS001",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «переведите диафрагму с f/2 на f/4»: Вы считаете, что увеличение числа f расширяет отверстие и пропускает больше света. Здесь переход с f/2 на f/4 уменьшает отверстие и количество света, но это противоречие не объяснено. Правка: Добавьте пояснение: «При увеличении числа f отверстие диафрагмы сужается, поэтому света проходит меньше»."
+            }
+          ],
+          "usd": 0.001292,
+          "latency_s": 5.295
+        },
+        "ru-s2-optics__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.605
+        },
+        "ru-s2-optics__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000318,
+          "latency_s": 2.34
+        },
+        "en-s2-hydraulic__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: A wheel caliper is a specialized brake part, and the sentence does not explain what it is. The reader needs to understand which part was replaced to follow why air can enter the brake tubing. Edit: At first mention, write “wheel caliper (the part that presses the brake pads against the wheel’s rotor).”"
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “Therefore, pressing the pedal sends it halfway to the floor before the brake pads clamp the rotor.”: The sentence links air in the brake tubing to the pedal traveling halfway before the pads clamp, but it does not explain that trapped air compresses when the pedal is pressed, delaying the hydraulic pressure that moves the pads. Edit: Add that trapped air compresses under pedal pressure, so pressure reaches the caliper later and the pedal must travel farther before the pads clamp the rotor."
+            },
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For novice readers, “bleeder valve”: The reader has not been told what a bleeder valve is or how it helps remove air from the brake system. Edit: Replace “each bleeder valve” with “each bleeder valve, a small valve on the caliper that lets trapped air and brake fluid escape.”"
+            }
+          ],
+          "usd": 0.001972,
+          "latency_s": 9.501
+        },
+        "en-s2-hydraulic__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000312,
+          "latency_s": 1.842
+        },
+        "en-s2-hydraulic__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For novice readers, “wheel caliper”: This reader has never serviced hydraulic brakes, and “wheel caliper” is an essential brake-system term that is not explained here. Edit: Add a brief gloss, such as “wheel caliper (the part that presses the brake pads against the rotor),” after “wheel caliper.”"
+            }
+          ],
+          "usd": 0.001017,
+          "latency_s": 6.809
+        },
+        "ru-s2-woodturning__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому её верхний край превратился в заметный овал вместо ровной окружности.»: Из предыдущего предложения известно только, что чаша сохла в тёплой сухой комнате. Не объяснено, почему при сушке верхний край меняет форму именно на овал. Правка: Добавьте связующее объяснение: «При сушке древесина усаживается неодинаково в разных направлениях, поэтому её верхний край превратился в заметный овал вместо ровной окружности»."
+            }
+          ],
+          "usd": 0.000633,
+          "latency_s": 4.525
+        },
+        "ru-s2-woodturning__v1__expert": {
+          "diagnostics": [],
+          "usd": 0.000321,
+          "latency_s": 1.86
+        },
+        "ru-s2-woodturning__v2__novice": {
+          "diagnostics": [],
+          "usd": 0.000326,
+          "latency_s": 1.801
+        },
+        "en-s2-table-spec__v1__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 9,
+              "message": "For novice readers, “if the upper leaves begin to curl upward”: The instruction treats upward-curling leaves as evidence that the hooks are too low, but the reader has not been given that connection or a way to distinguish it from other causes. Edit: Add a brief cue linking the symptom to lamp heat, such as: “Raise the hanging hooks by five centimeters if the upper leaves begin to curl upward and feel warm to the touch.”"
+            }
+          ],
+          "usd": 0.001617,
+          "latency_s": 10.261
+        },
+        "en-s2-table-spec__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For novice readers, “PPFD”: PPFD is an unfamiliar technical term, and the sentence gives a target range without explaining what it measures. Edit: Write: “Keep the PPFD—the amount of plant-usable light reaching the leaves—between 200 and 300 at leaf height during the first three weeks.”"
+            }
+          ],
+          "usd": 0.000767,
+          "latency_s": 3.82
+        },
+        "en-s2-table-spec__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000574,
+          "latency_s": 4.342
+        },
+        "ru-s2-espresso-water__v1__novice": {
+          "diagnostics": [],
+          "usd": 0.000334,
+          "latency_s": 1.494
+        },
+        "ru-s2-espresso-water__v2__novice": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "Для читателей novice, «карбонатную буферность»: Термин незнаком, а предложение не объясняет, что он означает; без этого непонятно, какое свойство воды описано. Правка: Кратко поясните термин «карбонатную буферность» простыми словами прямо в этом месте, сохранив сам термин."
+            },
+            {
+              "rule_id": "LOD002",
+              "severity": "warning",
+              "line": 5,
+              "message": "Для читателей novice, «Поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки.»: Связь между высокой карбонатной буферностью и менее яркой кислинкой не объяснена: читателю без знаний химии воды не очевидно, как состав воды меняет вкус эспрессо. Правка: Добавьте механизм: «Буферные соединения воды нейтрализуют часть кислот кофе, поэтому эспрессо на такой воде получается плоским и почти лишённым яркой фруктовой кислинки»."
+            }
+          ],
+          "usd": 0.000917,
+          "latency_s": 5.998
+        },
+        "ru-s2-espresso-water__v2__expert": {
+          "diagnostics": [],
+          "usd": 0.000443,
+          "latency_s": 3.272
+        }
+      }
+    ],
+    "standalone_astra": {
+      "en-s2-sourdough__v1__novice": {
+        "line": 5,
+        "reason": "Only flour and water have been mixed, so calling this a “warm rise cycle” misleadingly suggests the dough should rise. This step is a covered rest to let the flour absorb water.",
+        "edit": "Replace “for a forty-minute warm rise cycle” with “and let the dough rest for forty minutes to allow the flour to absorb the water”.",
+        "usd": 0.01039,
+        "latency_s": 5.033
+      },
+      "en-s2-sourdough__v2__novice": {
+        "line": 5,
+        "reason": "The reader does not know “autolyse,” so they need to know that this step simply means letting the flour-and-water mixture rest.",
+        "edit": "Replace “Let the dough complete a forty-minute autolyse” with “Let the flour-and-water mixture rest for forty minutes (this rest is called an autolyse)”.",
+        "usd": 0.00732,
+        "latency_s": 3.154
+      },
+      "en-s2-sourdough__v2__expert": {
+        "line": 7,
+        "reason": "The instructions jump from adding starter and salt to shaping, omitting bulk fermentation and leaving the production schedule incomplete.",
+        "edit": "Before shaping, bulk-ferment the dough until sufficiently aerated, incorporating folds as needed.",
+        "usd": 0.00818,
+        "latency_s": 3.331
+      },
+      "ru-s2-ceramics__v1__novice": {
+        "line": 5,
+        "reason": "Конус объяснён, но не сказано, как выбрать подходящий: конусы разных номеров рассчитаны на разные режимы обжига. Новичок может взять произвольный конус и неверно определить момент отключения нагрева.",
+        "edit": "Перед установкой выберите конус с номером, рекомендованным производителем вашей глины для данного обжига и скорости нагрева.",
+        "usd": 0.014,
+        "latency_s": 6.914
+      },
+      "ru-s2-ceramics__v2__novice": {
+        "line": 5,
+        "reason": "Новичку неизвестно, что такое пирометрический конус и как по нему проверить результат обжига.",
+        "edit": "Рядом со смотровым окошком поставьте на глиняной подставке пирометрический конус — индикатор, который изгибается под совместным действием температуры и времени нагрева. Выберите номер конуса для режима обжига вашей глины; после остывания печи сравните его изгиб с образцом в инструкции производителя, чтобы проверить, достигнута ли нужная степень обжига.",
+        "usd": 0.01036,
+        "latency_s": 5.298
+      },
+      "ru-s2-ceramics__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00813,
+        "latency_s": 4.528
+      },
+      "en-s2-sailing__v1__novice": {
+        "line": 3,
+        "reason": "“Mainsail” is the first undefined rigging term; this reader needs to know which sail to watch.",
+        "edit": "Replace “mainsail” with “mainsail (the large sail behind the boat’s upright pole, or mast)”.",
+        "usd": 0.0131,
+        "latency_s": 6.615
+      },
+      "en-s2-sailing__v2__novice": {
+        "line": 3,
+        "reason": "The reader knows no rigging terms, so “mainsail” needs identifying before they can follow what to watch.",
+        "edit": "Replace “the mainsail” with “the mainsail (the boat’s main, usually largest sail)”.",
+        "usd": 0.00898,
+        "latency_s": 3.869
+      },
+      "en-s2-sailing__v3__expert": {
+        "line": 5,
+        "reason": "“Pull those sheets steady” suggests sheeting in and omits the easing step as the boat bears away, leaving the downwind trim order unclear.",
+        "edit": "Ease the sheets as you bear away, then adjust the vang to hold the boom down in gusts.",
+        "usd": 0.01133,
+        "latency_s": 5.568
+      },
+      "ru-s2-optics__v1__novice": {
+        "line": 5,
+        "reason": "Новичку не знакома кома-аберрация, а связь числа диафрагмы с размером отверстия противоречит его представлению. Кроме того, переход на f/4 не гарантирует полного устранения аберрации.",
+        "edit": "Переведите диафрагму с f/2 на f/4: большее число означает меньшее отверстие и меньше света. Это также поможет уменьшить кома-аберрацию — искажение, из-за которого звёзды по углам кадра выглядят как кометы с хвостами.",
+        "usd": 0.01121,
+        "latency_s": 4.086
+      },
+      "ru-s2-optics__v1__expert": {
+        "line": 5,
+        "reason": "Прикрытие с f/2 до f/4 может уменьшить кому, но не гарантирует её устранения: результат зависит от объектива. Потеря света здесь — побочный эффект, а не цель.",
+        "edit": "Чтобы уменьшить кома-аберрацию по углам кадра, попробуйте прикрыть диафрагму с f/2 до f/4 и проверьте результат на пробном кадре; при этом количество света за ту же выдержку уменьшится в четыре раза.",
+        "usd": 0.00995,
+        "latency_s": 6.45
+      },
+      "ru-s2-optics__v2__novice": {
+        "line": 5,
+        "reason": "Переход с f/2 на f/4 не гарантирует устранения кома-аберрации: эффект зависит от объектива. Читатель может ошибочно принять f/4 за универсальную настройку для чётких звёзд.",
+        "edit": "Заменить «но убирает кома-аберрацию» на «но обычно уменьшает кома-аберрацию».",
+        "usd": 0.01499,
+        "latency_s": 6.231
+      },
+      "en-s2-hydraulic__v1__novice": {
+        "line": 5,
+        "reason": "The reader has not been told why air in the brake lines causes extra pedal travel. The missing link is that air compresses, while brake fluid transmits pressure with very little compression; “halfway to the floor” is also not a fixed outcome.",
+        "edit": "Unlike brake fluid, trapped air compresses when you press the pedal, so some pedal travel compresses the bubbles instead of applying the brakes. This can make the pedal feel spongy and travel farther than normal.",
+        "usd": 0.01202,
+        "latency_s": 5.913
+      },
+      "en-s2-hydraulic__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.0099,
+        "latency_s": 6.038
+      },
+      "en-s2-hydraulic__v2__novice": {
+        "line": 3,
+        "reason": "The reader may not know that replacing a caliper requires opening the hydraulic circuit. Unbolting the caliper alone does not let air into the brake tubing.",
+        "edit": "Small air bubbles can enter the brake tubing when the brake-fluid hose is disconnected to replace a caliper.",
+        "usd": 0.01426,
+        "latency_s": 7.419
+      },
+      "ru-s2-woodturning__v1__novice": {
+        "line": 5,
+        "reason": "Слово «поэтому» скрывает ключевой шаг: новичку не объяснено, почему при сушке чаша не просто уменьшается, а становится овальной.",
+        "edit": "При сушке древесина теряет влагу и усыхает неодинаково в разных направлениях относительно волокон и годичных колец, поэтому верхний край чаши стал заметно овальным вместо круглого.",
+        "usd": 0.00847,
+        "latency_s": 3.328
+      },
+      "ru-s2-woodturning__v1__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00918,
+        "latency_s": 4.457
+      },
+      "ru-s2-woodturning__v2__novice": {
+        "line": 5,
+        "reason": "Не указано, как волокна расположены в чаше, поэтому новичку непонятно, почему разные диаметры усыхают по-разному. Само различие усушки вдоль и поперёк волокон ещё не объясняет овал без этого условия.",
+        "edit": "Если волокна идут поперёк чаши, один диаметр её края направлен вдоль волокон, а другой — поперёк. При сушке древесина усыхает поперёк волокон во много раз сильнее, чем вдоль, поэтому эти диаметры уменьшаются неодинаково.",
+        "usd": 0.01242,
+        "latency_s": 5.069
+      },
+      "en-s2-table-spec__v1__novice": {
+        "line": 7,
+        "reason": "PPFD is defined, but the reader is not told how to check this target or use it to set lamp height; measuring the leaf-to-lamp distance alone does not give PPFD.",
+        "edit": "After the table, add: “Use a PPFD meter at leaf level to check this target; its readings use the units shown here. Raise the lamp to lower the reading, or lower it to increase the reading.”",
+        "usd": 0.01511,
+        "latency_s": 7.581
+      },
+      "en-s2-table-spec__v2__novice": {
+        "line": 5,
+        "reason": "PPFD is undefined, so a reader without plant-lighting knowledge cannot interpret the target range or use it to set lamp height.",
+        "edit": "Replace with: “Keep PPFD—the amount of plant-usable light reaching the leaves—between 200 and 300 µmol/m²/s during the first three weeks. Adjust the lamp height using a PPFD meter at leaf level or the lamp maker’s PPFD chart.”",
+        "usd": 0.00962,
+        "latency_s": 4.148
+      },
+      "en-s2-table-spec__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00961,
+        "latency_s": 5.922
+      },
+      "ru-s2-espresso-water__v1__novice": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00793,
+        "latency_s": 3.996
+      },
+      "ru-s2-espresso-water__v2__novice": {
+        "line": 3,
+        "reason": "Термин «карбонатная буферность» не объяснён: читатель без знаний химии воды не поймёт, как она связана с исчезновением кислинки в эспрессо.",
+        "edit": "Вода из артезианской скважины нередко имеет слишком высокую карбонатную буферность — способность нейтрализовать кислоты благодаря растворённым в ней гидрокарбонатам и карбонатам.",
+        "usd": 0.00937,
+        "latency_s": 2.819
+      },
+      "ru-s2-espresso-water__v2__expert": {
+        "line": 7,
+        "reason": "Мягкость воды не гарантирует низкой щёлочности: разбавление мягкой бутилированной водой не обязательно заметно снизит карбонатную буферность.",
+        "edit": "Смешайте исходную воду пополам с бутилированной водой с заведомо низкой щёлочностью (карбонатной буферностью) и повторите пробу.",
+        "usd": 0.01349,
+        "latency_s": 5.798
+      }
+    },
+    "standalone_luna": {
+      "en-s2-sourdough__v1__novice": {
+        "line": 5,
+        "reason": "Calling this a “warm rise cycle” suggests the dough is fermenting, but no yeast has been added; this step is a flour-and-water rest before adding salt.",
+        "edit": "Cover the bowl with a damp kitchen towel and let the flour-and-water mixture rest for forty minutes before sprinkling salt over the surface.",
+        "usd": 0.000131,
+        "latency_s": 2.003
+      },
+      "en-s2-sourdough__v2__novice": {
+        "line": 5,
+        "reason": "“Autolyse” is unexplained bread-making vocabulary, so the reader may not know what to do during this step.",
+        "edit": "Let the flour-and-water mixture rest for forty minutes (this rest is called an autolyse), then fold in the starter and salt.",
+        "usd": 0.000111,
+        "latency_s": 1.743
+      },
+      "en-s2-sourdough__v2__expert": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.000106,
+        "latency_s": 1.546
+      },
+      "ru-s2-ceramics__v1__novice": {
+        "line": 5,
+        "reason": "Не сказано, какой именно конус нужен: разные конусы сгибаются при разном суммарном нагреве, поэтому без выбора подходящего нельзя определить окончание обжига.",
+        "edit": "Рядом со смотровым окошком поставьте пирометрический конус, подобранный для нужного режима обжига: это тонкая глиняная пирамидка, которая сгибается при достижении соответствующего суммарного нагрева.",
+        "usd": 0.000269,
+        "latency_s": 4.017
+      },
+      "ru-s2-ceramics__v2__novice": {
+        "line": 5,
+        "reason": "«Пирометрический конус» не объяснён, хотя это единственный названный способ проконтролировать ход обжига.",
+        "edit": "Рядом со смотровым окошком поставьте пирометрический конус на глиняной подставке: он изгибается при достижении заданного теплового воздействия, и по его изгибу можно судить о завершении обжига.",
+        "usd": 0.000153,
+        "latency_s": 2.215
+      },
+      "ru-s2-ceramics__v2__expert": {
+        "line": 5,
+        "reason": "Конус установлен, но дальше не сказано, как использовать его для контроля температуры; текст сразу переходит к окончанию программы.",
+        "edit": "Добавить после этой строки: «Во время обжига наблюдайте за конусом через смотровое окошко и контролируйте его изгиб.»",
+        "usd": 0.000238,
+        "latency_s": 3.552
+      },
+      "en-s2-sailing__v1__novice": {
+        "line": 5,
+        "reason": "“Vang” is an undefined rigging term, so the reader cannot tell what to adjust when turning downwind.",
+        "edit": "Pull those lines tight before easing the vang (the line or tackle that controls the boom’s downward movement) so the sail keeps its shape in gusts.",
+        "usd": 6.8e-05,
+        "latency_s": 1.233
+      },
+      "en-s2-sailing__v2__novice": {
+        "line": 5,
+        "reason": "“Those lines” has no earlier referent, and “lower boom strap” is unexplained rigging terminology, so the student cannot tell what to adjust.",
+        "edit": "Ease the mainsheet (the line that controls the sail) as it swings outward; loosen the vang (the strap or line that pulls the boom down) only if needed.",
+        "usd": 0.000287,
+        "latency_s": 4.072
+      },
+      "en-s2-sailing__v3__expert": {
+        "line": 5,
+        "reason": "“Pull those sheets” suggests hauling them in, which conflicts with the mainsail swinging outward and obscures the downwind trim order.",
+        "edit": "Ease the mainsheet and jib sheet smoothly as the sail swings outward, then adjust the vang to hold the boom down in gusts.",
+        "usd": 0.000202,
+        "latency_s": 2.718
+      },
+      "ru-s2-optics__v1__novice": {
+        "line": 5,
+        "reason": "«Кома-аберрация» не объяснена, а переход с f/2 на f/4 может усилить заблуждение о том, что большее число диафрагмы пропускает больше света.",
+        "edit": "Чтобы уменьшить количество света (при f/4 отверстие диафрагмы меньше, чем при f/2) и уменьшить кому — вытягивание звёзд у краёв кадра, — переведите диафрагму с f/2 на f/4.",
+        "usd": 0.000203,
+        "latency_s": 2.828
+      },
+      "ru-s2-optics__v1__expert": {
+        "line": 5,
+        "reason": "Прикрытие диафрагмы обычно уменьшает кому по краям, но не гарантирует её полного устранения.",
+        "edit": "Заменить «убрать кома-аберрацию» на «уменьшить кому по углам кадра».»",
+        "usd": 0.000115,
+        "latency_s": 1.666
+      },
+      "ru-s2-optics__v2__novice": {
+        "line": 5,
+        "reason": "Фраза «убирает кома-аберрацию» обещает, что переход на f/4 полностью устранит искажение; обычно он лишь уменьшает его, причём результат зависит от объектива.",
+        "edit": "Замените «убирает кома-аберрацию» на «может уменьшить кома-аберрацию». ",
+        "usd": 0.000199,
+        "latency_s": 2.906
+      },
+      "en-s2-hydraulic__v1__novice": {
+        "line": 5,
+        "reason": "The passage does not explain how air bubbles make the pedal travel farther; a reader new to hydraulic brakes may not know that air compresses while brake fluid transmits force.",
+        "edit": "Therefore, because air compresses while brake fluid transmits force, pressing the pedal can send it farther toward the floor before the brake pads clamp the rotor.",
+        "usd": 0.000147,
+        "latency_s": 2.198
+      },
+      "en-s2-hydraulic__v1__expert": {
+        "line": 3,
+        "reason": "Unbolting and replacing a caliper does not itself admit air; air can enter when the hydraulic circuit is opened.",
+        "edit": "Small air bubbles can enter the brake tubing when a caliper is replaced and its hydraulic connection is opened.",
+        "usd": 0.000142,
+        "latency_s": 1.982
+      },
+      "en-s2-hydraulic__v2__novice": {
+        "line": 7,
+        "reason": "The passage explains that air compresses, but skips the connecting step between that compression and the pedal traveling farther: some of the pedal’s movement compresses the air instead of applying pressure to the caliper.",
+        "edit": "L7: Therefore, some of the pedal’s movement compresses the trapped air instead of pushing fluid to the caliper, so the pedal can travel unusually far before the brake pads clamp the rotor.",
+        "usd": 8.2e-05,
+        "latency_s": 1.563
+      },
+      "ru-s2-woodturning__v1__novice": {
+        "line": 5,
+        "reason": "Овализация подана как очевидное следствие сушки, но не объяснено, почему она происходит; читатель не поймёт причину изменения формы.",
+        "edit": "При сушке древесина усыхает неодинаково в разных направлениях, поэтому верхний край может стать заметным овалом вместо ровной окружности.",
+        "usd": 0.000122,
+        "latency_s": 1.778
+      },
+      "ru-s2-woodturning__v1__expert": {
+        "line": 5,
+        "reason": "Связь между сушкой и овальной формой края не объяснена: для краткого объяснения стоит назвать неравномерную усушку древесины поперёк волокон.",
+        "edit": "По мере высыхания берёза усаживается поперёк волокон неодинаково, поэтому верхний край может стать заметным овалом вместо ровной окружности.",
+        "usd": 0.000176,
+        "latency_s": 2.932
+      },
+      "ru-s2-woodturning__v2__novice": {
+        "line": 5,
+        "reason": "Усадка поперёк волокон сама по себе не объясняет, почему круглый край становится овальным: важно, что направление волокон и годичных колец относительно разных участков края различается.",
+        "edit": "При потере влаги древесина усыхает поперёк волокон во много раз сильнее, чем вдоль них; поскольку на разных участках края направления волокон и годичных колец различаются, усадка по диаметру выходит неодинаковой.",
+        "usd": 0.000216,
+        "latency_s": 3.239
+      },
+      "en-s2-table-spec__v1__novice": {
+        "line": 3,
+        "reason": "The reader is told to measure the lamp-to-leaf distance, but no target distance or method for using that measurement is given. The PPFD target later does not tell them how high to position the lamp.",
+        "edit": "Measure the distance from the leaf tips to the lamp bar, then adjust the lamp height until a PPFD meter reads 200 to 300 umol/m2/s at the leaves.",
+        "usd": 0.000243,
+        "latency_s": 3.337
+      },
+      "en-s2-table-spec__v2__novice": {
+        "line": 5,
+        "reason": "“PPFD” is undefined, and without its units the reader cannot tell what light level to aim for when positioning the lamp.",
+        "edit": "Keep the PPFD (a measure of light reaching the leaves) between 200 and 300 µmol/m²/s at leaf height during the first three weeks.",
+        "usd": 0.000123,
+        "latency_s": 1.802
+      },
+      "en-s2-table-spec__v2__expert": {
+        "line": 5,
+        "reason": "The PPFD range has no units, so the reader cannot verify the target light level.",
+        "edit": "Specify the PPFD units, for example: “Keep the PPFD between 200 and 300 µmol·m⁻²·s⁻¹ at leaf height during the first three weeks.”",
+        "usd": 0.000103,
+        "latency_s": 1.476
+      },
+      "ru-s2-espresso-water__v1__novice": {
+        "line": 3,
+        "reason": "Накипь упомянута без объяснения, что её образуют растворённые в воде минералы; связь состава воды со вкусом кофе для читателя остаётся неясной.",
+        "edit": "Заменить на: «Растворённые в водопроводной воде минералы могут оставлять накипь на стенках бойлера уже через месяц, а их количество влияет и на вкус эспрессо». ",
+        "usd": 0.000182,
+        "latency_s": 2.48
+      },
+      "ru-s2-espresso-water__v2__novice": {
+        "line": 3,
+        "reason": "«Карбонатная буферность» — специальный термин; без пояснения читателю непонятно, что именно в воде влияет на вкус.",
+        "edit": "Заменить на: «Вода из артезианской скважины нередко содержит много карбонатов — веществ, которые нейтрализуют кислоты и смягчают их вкус».",
+        "usd": 0.000122,
+        "latency_s": 1.829
+      },
+      "ru-s2-espresso-water__v2__expert": {
+        "line": 5,
+        "reason": "Высокая карбонатная буферность может приглушать воспринимаемую кислотность, но сама по себе не гарантирует плоский вкус или отсутствие фруктовых нот.",
+        "edit": "Поэтому эспрессо на такой воде может казаться менее ярким по кислотности; итоговый вкус зависит и от других свойств воды и кофе.",
+        "usd": 0.000164,
+        "latency_s": 2.394
+      }
+    }
+  }
+}
