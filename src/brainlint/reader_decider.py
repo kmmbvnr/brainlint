@@ -183,6 +183,11 @@ STAGE3_PREDICATES = {
         "replacing it with a plain alternative and stating why, rather than routing around it "
         "to explain a different nearby term or symbol?"
     ),
+    "edit_consistent_with_text": (
+        "For this LOD003 undefined-term finding, is the proposed edit factually consistent "
+        "with earlier_context and current_sentence — i.e., it does NOT contradict, reverse, "
+        "or distort any fact, scope, or limitation stated in the text?"
+    ),
 }
 
 STAGE3_MISCONCEPTION_PREDICATES = {
@@ -847,7 +852,10 @@ class LunaDecider:
                             for name, instr in STAGE3_PREDICATES.items()
                             if (name != "not_resolved_immediately" or has_lookahead)
                             and (name != "edit_logically_sound" or check_sound)
-                            and (name != "edit_resolves_term" or check_term_edit)
+                            and (
+                                name not in ("edit_resolves_term", "edit_consistent_with_text")
+                                or check_term_edit
+                            )
                         ]
                     s3_body = {
                         "model": DECISIONS_MODEL,
@@ -913,6 +921,9 @@ class LunaDecider:
                 check_term_edit = signal.rule_id == "LOD003"
                 p_sound = probs.get("edit_logically_sound", 1.0) if check_sound else 1.0
                 p_term_edit = probs.get("edit_resolves_term", 1.0) if check_term_edit else 1.0
+                p_edit_cons = (
+                    probs.get("edit_consistent_with_text", 1.0) if check_term_edit else 1.0
+                )
 
                 blocker_floor = (
                     self.gate_covered if (is_relevance or is_misconception) else self.gate_blocker
@@ -950,10 +961,14 @@ class LunaDecider:
                         decision.withdrawn[signal.rule_id] = ["gate"]
                     continue
 
-                if check_term_edit and (p_term_edit is None or p_term_edit < self.gate_sound):
-                    # Preserve the valid LOD003 detection but replace a misaligned edit so the
-                    # author is directed to explain the exact quoted term rather than routing
-                    # around it (#374).
+                if check_term_edit and (
+                    p_term_edit is None
+                    or p_term_edit < self.gate_sound
+                    or p_edit_cons is None
+                    or p_edit_cons < self.gate_sound
+                ):
+                    # Preserve the valid LOD003 detection but replace a misaligned (#374) or
+                    # text-contradicting (#405) edit with a neutral plain-words gloss directive.
                     signal.note = (
                         f"Кратко поясните термин «{signal.quote}» простыми словами прямо в этом "
                         "месте, сохранив сам термин."

@@ -1455,3 +1455,67 @@ def test_red002_stage3_uses_dedicated_off_goal_predicate(monkeypatch, tmp_path):
     assert len(res.diagnostics) == 1
     assert res.diagnostics[0].rule_id == "RED002"
     assert seen_qnames == [["off_goal"]]
+
+
+def test_lod003_contradictory_edit_falls_back_to_neutral_gloss(monkeypatch, tmp_path):
+    """#405: Contradictory LOD003 edit triggers non-destructive neutral-gloss fallback."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+
+    text = (
+        "The backup daemon is strictly read-only and never modifies source files.\n\n"
+        "Enable the merkle index to speed up nightly verification.\n"
+    )
+    personas = [
+        {
+            "id": "novice",
+            "audience": "primary",
+            "stereotype": "Junior admin",
+            "goal": "Configure nightly verification",
+        }
+    ]
+    cfg = _base_config(personas, lang="en")
+    seen_qnames: list[list[str]] = []
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            seen_qnames.append([q["name"] for q in body["questions"]])
+            return _preds(
+                {
+                    "genuine_blocker": 0.90,
+                    "not_already_covered": 0.95,
+                    "edit_resolves_term": 0.92,
+                    "edit_consistent_with_text": 0.02,
+                },
+                body,
+            )
+        if "merkle index" in inp["current_sentence"]:
+            return _preds({"LOD003": 0.95, "stumble": 0.85}, body)
+        return _preds({}, body)
+
+    def stage2_fn(req):
+        return {
+            "rule": "LOD003",
+            "quote": "merkle index",
+            "reason": "Undefined term merkle index.",
+            "edit": "Explain merkle index as a tool that overwrites corrupted source files.",
+            "taught_terms": [],
+            "addressed_misconceptions": [],
+        }
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    res = lint(
+        make_source("daemon.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    assert len(res.diagnostics) == 1
+    assert res.diagnostics[0].rule_id == "LOD003"
+    assert "edit_consistent_with_text" in seen_qnames[0]
+    assert "Define “merkle index” briefly in plain words" in res.diagnostics[0].message
+    assert "overwrites corrupted source files" not in res.diagnostics[0].message
