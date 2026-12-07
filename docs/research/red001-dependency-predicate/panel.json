@@ -1,0 +1,191 @@
+{
+  "study": "red001-dependency-predicate",
+  "issue": 411,
+  "description": "Fresh 8-topic EN/RU sealed panel (24 cases) for #411 covering narrow-goal concrete instructions, caveats/hedges/attributions on remaining claims, long-distance (>=3 sentence) antecedents, provenance/lookup controls, genuine empty filler positives, and expert controls.",
+  "topics": [
+    {
+      "id": "en-dep-roofing",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Homeowner replacing damaged asphalt shingles on a garden shed.",
+          "goal": "Check which nail length to buy at the hardware store.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Licensed roofing contractor verifying shed specs.",
+          "goal": "Check fastener sizing and warranty requirements.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Shed Shingle Fasteners\n\nInspect the wooden roof deck for soft rot spots before opening the shingle bundle.\n\nUse galvanized roofing nails at least 32 millimeters long so the tips penetrate fully through the plywood sheathing.\n\nKeep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+        "v2": "# Shed Shingle Fasteners\n\nTaking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.\n\nUse galvanized roofing nails at least 32 millimeters long so the tips penetrate fully through the plywood sheathing.\n\nKeep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs."
+      }
+    },
+    {
+      "id": "en-dep-allergy",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Parent reading an over-the-counter antihistamine dosing summary.",
+          "goal": "Find the evening tablet dose for an adult.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Community pharmacist reviewing patient handout wording.",
+          "goal": "Confirm the dosing guidance and clinical caveats.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Evening Antihistamine Dosing\n\nAdults take one 10-milligram tablet with water shortly before bedtime.\n\nThese figures apply only to healthy adults with normal kidney function and are not medical advice for patients with renal impairment.\n\nDo not exceed one tablet in any twenty-four-hour period.",
+        "v2": "# Evening Antihistamine Dosing\n\nSeasonal allergies affect millions of people around the world every spring and autumn.\n\nAdults take one 10-milligram tablet with water shortly before bedtime.\n\nDo not exceed one tablet in any twenty-four-hour period."
+      }
+    },
+    {
+      "id": "en-dep-bridge-cable",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Junior structural inspector reviewing a pedestrian footbridge checklist.",
+          "goal": "Check the final tension reading limit.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Senior bridge maintenance engineer.",
+          "goal": "Verify tension inspection order.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Suspension Cable Inspection\n\nStart by zeroing the portable load cell against the brass reference ring bolted to the north abutment.\n\nRecord the ambient air temperature in degrees Celsius at deck height.\n\nWalk to mid-span and photograph the saddle clamp bolts for surface rust.\n\nCheck that the hanger rod nuts sit flush with the painted witness marks.\n\nReturn to that north abutment ring and verify the gauge still reads zero within 0.2 kilonewtons.",
+        "v2": "# Suspension Cable Inspection\n\nCareful bridge maintenance plays a vital role in keeping public infrastructure safe and reliable for everyone.\n\nRecord the ambient air temperature in degrees Celsius at deck height.\n\nCheck that the hanger rod nuts sit flush with the painted witness marks.\n\nVerify the cable tension stays below 45 kilonewtons across all four main spans."
+      }
+    },
+    {
+      "id": "en-dep-freezer",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Cafe manager setting up a new chest freezer for pastry dough.",
+          "goal": "Find the target storage temperature setting.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Commercial kitchen equipment technician.",
+          "goal": "Check storage limits and citation.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Pastry Dough Freezer Settings\n\nSet the thermostat dial to minus 18 degrees Celsius for laminated butter dough.\n\nLeave at least five centimeters of air gap behind the condenser grille against the back wall.\n\nTemperature thresholds follow Food Safety Code Bulletin FS-412, Section 4.3.",
+        "v2": "# Pastry Dough Freezer Settings\n\nGood frozen storage habits are an essential cornerstone of any successful neighborhood bakery.\n\nSet the thermostat dial to minus 18 degrees Celsius for laminated butter dough.\n\nTemperature thresholds follow Food Safety Code Bulletin FS-412, Section 4.3."
+      }
+    },
+    {
+      "id": "ru-dep-greenhouse",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Дачник, настраивающий автоматическую форточку в теплице из поликарбоната.",
+          "goal": "Узнать температуру, при которой форточка должна открываться.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Агроном тепличного хозяйства.",
+          "goal": "Проверить пороги проветривания и условия установки.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Настройка автопроветривания теплицы\n\nЗакрепите стальной цилиндр привода строго вдали от прямых солнечных лучей, чтобы он измерял температуру воздуха, а не нагревался сам.\n\nОтрегулируйте шток так, чтобы створка начинала приоткрываться при плюс 22 градусах Цельсия.\n\nПри ночных заморозках ниже нуля обязательно снимайте цилиндр и уносите его в тёплое помещение.",
+        "v2": "# Настройка автопроветривания теплицы\n\nВыращивание собственных овощей на даче всегда приносит особое удовольствие и радует всю семью свежим урожаем.\n\nОтрегулируйте шток так, чтобы створка начинала приоткрываться при плюс 22 градусах Цельсия.\n\nПри ночных заморозках ниже нуля обязательно снимайте цилиндр и уносите его в тёплое помещение."
+      }
+    },
+    {
+      "id": "ru-dep-tax-deduction",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Сотрудник, проверяющий сумму социального налогового вычета за обучение.",
+          "goal": "Узнать максимальный годовой лимит расходов для расчёта вычета.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Налоговый консультант.",
+          "goal": "Проверить лимит и оговорки к расчёту.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Лимит вычета за обучение\n\nМаксимальная сумма расходов на собственное обучение, с которой возвращается 13 процентов, составляет 150 000 рублей в год.\n\nУказанный лимит действует только для расходов, понесённых начиная с 2024 года; за более ранние годы применяется прежний порог 120 000 рублей.\n\nПодать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+        "v2": "# Лимит вычета за обучение\n\nФинансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.\n\nМаксимальная сумма расходов на собственное обучение, с которой возвращается 13 процентов, составляет 150 000 рублей в год.\n\nПодать декларацию можно через личный кабинет налогоплательщика в течение трёх лет."
+      }
+    },
+    {
+      "id": "ru-dep-kayak-hatch",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Турист-водник, проверяющий герметичность байдарки перед выходом на озеро.",
+          "goal": "Проверить порядок укладки сухого гермомешка.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инструктор по морскому каякингу.",
+          "goal": "Проверить последовательность проверки отсеков.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Проверка носового отсека\n\nПеред загрузкой отметьте мелом трещину у правого края неопренового обода, если резина начала крошиться.\n\nУложите тяжёлые консервы ближе к центру лодки вдоль киля.\n\nЗакройте гермомешок с одеждой на три плотных оборота и защёлкните фастекс.\n\nПроверьте, что страховочный трос крышки не перекручен под багажником.\n\nПри повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+        "v2": "# Проверка носового отсека\n\nВодные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.\n\nУложите тяжёлые консервы ближе к центру лодки вдоль киля.\n\nЗакройте гермомешок с одеждой на три плотных оборота и защёлкните фастекс."
+      }
+    },
+    {
+      "id": "ru-dep-boiler-pressure",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Владелец частного дома, проверяющий манометр настенного газового котла.",
+          "goal": "Узнать рабочее давление в системе отопления.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Сервисный инженер по газовым котлам.",
+          "goal": "Проверить нормы давления и источник регламента.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Давление в контуре отопления\n\nНа холодном котле стрелка манометра должна находиться в диапазоне от 1,2 до 1,5 бара.\n\nЕсли давление упало ниже 0,8 бара, откройте кран подпитки внизу корпуса и медленно доведите показатель до нормы.\n\nДопуски приведены по сервисному регламенту производителя СР-208, раздел 6.",
+        "v2": "# Давление в контуре отопления\n\nВ этом разделе мы подробно поговорим о том, как важно следить за давлением в контуре отопления.\n\nНа холодном котле стрелка манометра должна находиться в диапазоне от 1,2 до 1,5 бара.\n\nДопуски приведены по сервисному регламенту производителя СР-208, раздел 6."
+      }
+    }
+  ]
+}

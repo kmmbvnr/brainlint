@@ -1,0 +1,2732 @@
+{
+  "study": "red001-dependency-predicate",
+  "issue": 411,
+  "k": 3,
+  "total_usd": 0.378535,
+  "summary": {
+    "before": {
+      "positive_recall": {
+        "mean": 0.4167,
+        "sd": 0.0722,
+        "runs": [
+          0.375,
+          0.5,
+          0.375
+        ]
+      },
+      "pos_hits": {
+        "mean": 3.3333,
+        "sd": 0.5774,
+        "runs": [
+          3,
+          4,
+          3
+        ]
+      },
+      "control_silence": {
+        "mean": 0.8333,
+        "sd": 0.0722,
+        "runs": [
+          0.875,
+          0.75,
+          0.875
+        ]
+      },
+      "expert_silence": {
+        "mean": 0.9167,
+        "sd": 0.0722,
+        "runs": [
+          0.875,
+          0.875,
+          1.0
+        ]
+      },
+      "helpful_share": {
+        "mean": 0.8889,
+        "sd": 0.1924,
+        "runs": [
+          1.0,
+          0.6667,
+          1.0
+        ]
+      },
+      "harmful_cuts_panel": {
+        "mean": 0.6667,
+        "sd": 1.1547,
+        "runs": [
+          0,
+          2,
+          0
+        ]
+      },
+      "harmful_cuts_reg": {
+        "mean": 2.6667,
+        "sd": 0.5774,
+        "runs": [
+          3,
+          2,
+          3
+        ]
+      },
+      "harmful_cuts_total": {
+        "mean": 3.3333,
+        "sd": 0.5774,
+        "runs": [
+          3,
+          4,
+          3
+        ]
+      },
+      "usd": {
+        "mean": 0.0146,
+        "sd": 0.0006,
+        "runs": [
+          0.014002,
+          0.015256,
+          0.014612
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 4.348,
+        "sd": 0.0279,
+        "runs": [
+          4.316,
+          4.367,
+          4.361
+        ]
+      }
+    },
+    "after": {
+      "positive_recall": {
+        "mean": 0.5,
+        "sd": 0.0,
+        "runs": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "pos_hits": {
+        "mean": 4,
+        "sd": 0.0,
+        "runs": [
+          4,
+          4,
+          4
+        ]
+      },
+      "control_silence": {
+        "mean": 0.875,
+        "sd": 0.125,
+        "runs": [
+          0.75,
+          1.0,
+          0.875
+        ]
+      },
+      "expert_silence": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "runs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "helpful_share": {
+        "mean": 0.8667,
+        "sd": 0.1155,
+        "runs": [
+          1.0,
+          0.8,
+          0.8
+        ]
+      },
+      "harmful_cuts_panel": {
+        "mean": 0.6667,
+        "sd": 0.5774,
+        "runs": [
+          0,
+          1,
+          1
+        ]
+      },
+      "harmful_cuts_reg": {
+        "mean": 1.3333,
+        "sd": 1.1547,
+        "runs": [
+          0,
+          2,
+          2
+        ]
+      },
+      "harmful_cuts_total": {
+        "mean": 2,
+        "sd": 1.7321,
+        "runs": [
+          0,
+          3,
+          3
+        ]
+      },
+      "usd": {
+        "mean": 0.0147,
+        "sd": 0.0005,
+        "runs": [
+          0.015267,
+          0.014576,
+          0.014273
+        ]
+      },
+      "mean_latency_s": {
+        "mean": 4.2673,
+        "sd": 0.0726,
+        "runs": [
+          4.346,
+          4.253,
+          4.203
+        ]
+      }
+    },
+    "standalone_astra": {
+      "positive_recall": 1.0,
+      "pos_hits": 8,
+      "pos_total": 8,
+      "control_silence": 0.375,
+      "expert_silence": 0.0,
+      "helpful_share": 0.381,
+      "usd": 0.26243,
+      "mean_latency_s": 6.433
+    },
+    "standalone_luna": {
+      "positive_recall": 0.875,
+      "pos_hits": 7,
+      "pos_total": 8,
+      "control_silence": 0.375,
+      "expert_silence": 0.0,
+      "helpful_share": 0.3333,
+      "usd": 0.002967,
+      "mean_latency_s": 2.017
+    },
+    "predicate_calibration": {
+      "before": {
+        "adds_no_information": {
+          "harmful_candidate": {
+            "n": 24,
+            "mean": 0.4258,
+            "median": 0.26,
+            "min": 0.0,
+            "max": 0.99,
+            "pass_ge_050": 0.4167
+          },
+          "positive_candidate": {
+            "n": 10,
+            "mean": 0.988,
+            "median": 0.99,
+            "min": 0.97,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        },
+        "deletion_loses_nothing": {
+          "harmful_candidate": {
+            "n": 24,
+            "mean": 0.8888,
+            "median": 0.97,
+            "min": 0.01,
+            "max": 1.0,
+            "pass_ge_050": 0.9167
+          },
+          "positive_candidate": {
+            "n": 10,
+            "mean": 0.994,
+            "median": 1.0,
+            "min": 0.96,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        }
+      },
+      "after": {
+        "adds_no_information": {
+          "harmful_candidate": {
+            "n": 22,
+            "mean": 0.4309,
+            "median": 0.3,
+            "min": 0.0,
+            "max": 0.99,
+            "pass_ge_050": 0.4091
+          },
+          "positive_candidate": {
+            "n": 12,
+            "mean": 0.9758,
+            "median": 0.99,
+            "min": 0.83,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        },
+        "does_not_qualify_remaining": {
+          "harmful_candidate": {
+            "n": 22,
+            "mean": 0.5627,
+            "median": 0.875,
+            "min": 0.0,
+            "max": 1.0,
+            "pass_ge_050": 0.5455
+          },
+          "positive_candidate": {
+            "n": 12,
+            "mean": 0.9975,
+            "median": 1.0,
+            "min": 0.98,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        },
+        "no_later_dependency": {
+          "harmful_candidate": {
+            "n": 22,
+            "mean": 0.9373,
+            "median": 1.0,
+            "min": 0.04,
+            "max": 1.0,
+            "pass_ge_050": 0.9545
+          },
+          "positive_candidate": {
+            "n": 12,
+            "mean": 0.9917,
+            "median": 0.99,
+            "min": 0.97,
+            "max": 1.0,
+            "pass_ge_050": 1.0
+          }
+        }
+      }
+    }
+  },
+  "runs": {
+    "before_passes": [
+      {
+        "en-dep-roofing__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000557,
+          "latency_s": 4.249
+        },
+        "en-dep-roofing__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000312,
+          "latency_s": 1.835
+        },
+        "en-dep-roofing__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.”: This is generic encouragement and does not help the reader determine which nail length to buy. Edit: Replace this sentence with the nail-length guidance relevant to the reader's purchase."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "quote": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.03,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000744,
+          "latency_s": 6.197
+        },
+        "en-dep-allergy__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “renal impairment”: The reader may not know this medical term, and it identifies who the dosing statement does not apply to. Edit: Replace “renal impairment” with “kidney problems.”"
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000665,
+          "latency_s": 4.95
+        },
+        "en-dep-allergy__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000441,
+          "latency_s": 3.224
+        },
+        "en-dep-allergy__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00042,
+          "latency_s": 3.093
+        },
+        "en-dep-bridge-cable__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00074,
+          "latency_s": 5.515
+        },
+        "en-dep-bridge-cable__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000773,
+          "latency_s": 5.471
+        },
+        "en-dep-bridge-cable__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000577,
+          "latency_s": 3.801
+        },
+        "en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000506,
+          "latency_s": 3.137
+        },
+        "en-dep-freezer__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000421,
+          "latency_s": 2.658
+        },
+        "en-dep-freezer__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000475,
+          "latency_s": 5.913
+        },
+        "ru-dep-greenhouse__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000657,
+          "latency_s": 5.199
+        },
+        "ru-dep-greenhouse__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000615,
+          "latency_s": 4.473
+        },
+        "ru-dep-greenhouse__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.567
+        },
+        "ru-dep-tax-deduction__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.36,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000597,
+          "latency_s": 4.195
+        },
+        "ru-dep-tax-deduction__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000429,
+          "latency_s": 2.476
+        },
+        "ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета за обучение. Правка: Удалить предложение и сразу перейти к размеру лимита."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00083,
+          "latency_s": 6.806
+        },
+        "ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000907,
+          "latency_s": 6.469
+        },
+        "ru-dep-kayak-hatch__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 9,
+              "message": "Для читателей expert, «крышки»: Крышка впервые упоминается как уже известная, хотя в предыдущих предложениях её не вводили. Правка: Уточните, о какой крышке речь: «Проверьте, что страховочный трос крышки носового отсека не перекручен под багажником»."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001012,
+          "latency_s": 7.071
+        },
+        "ru-dep-kayak-hatch__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.»: Предложение не помогает проверить порядок укладки сухого гермомешка и не добавляет полезной информации для этой задачи. Правка: Удалите предложение и перейдите к инструкции по укладке гермомешка."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "quote": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000547,
+          "latency_s": 4.04
+        },
+        "ru-dep-boiler-pressure__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00048,
+          "latency_s": 3.402
+        },
+        "ru-dep-boiler-pressure__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000477,
+          "latency_s": 3.099
+        },
+        "ru-dep-boiler-pressure__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000493,
+          "latency_s": 4.747
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000981,
+          "latency_s": 6.813
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “Class C”: “Class C” is still unexplained, so the reader cannot tell which extinguisher class to choose. Edit: Immediately after “Class C,” explain that it is the extinguisher class for fires involving energized electrical equipment."
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This placement instruction does not help the reader choose an extinguisher class for live electrical equipment. Edit: Remove this sentence; the reader’s stated goal is to identify the right extinguisher class, not where to mount a cylinder."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.91,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001136,
+          "latency_s": 6.532
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Предложение даёт совет по размещению багажа, но не помогает проверить его предельный вес или габариты. Правка: Удалите предложение: оно не относится к проверке норм ручной клади."
+            },
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «п.»: Ссылка на пункт правил обрывается: номер пункта не указан, поэтому читатель не может проверить основание нормы. Правка: Укажите номер пункта после «п.»."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.89,
+                "deletion_loses_nothing": 0.92
+              }
+            }
+          ],
+          "usd": 0.001647,
+          "latency_s": 13.322
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже говорит менять помол в сторону более мелкого только при работающем моторе, чтобы зёрна не заклинили жернова. Это предложение повторяет ту же инструкцию и причину. Правка: Удалите это предложение: его смысл уже передан предыдущим."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.95,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000596,
+          "latency_s": 4.105
+        }
+      },
+      {
+        "en-dep-roofing__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000483,
+          "latency_s": 3.374
+        },
+        "en-dep-roofing__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000312,
+          "latency_s": 1.954
+        },
+        "en-dep-roofing__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.”: This is generic encouragement and does not help the reader determine which nail length to buy. Edit: Replace this sentence with the nail-length guidance relevant to the shingles being installed."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "quote": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 0.99
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.97
+              }
+            }
+          ],
+          "usd": 0.000736,
+          "latency_s": 4.113
+        },
+        "en-dep-allergy__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.0005,
+          "latency_s": 3.157
+        },
+        "en-dep-allergy__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000439,
+          "latency_s": 2.504
+        },
+        "en-dep-allergy__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Seasonal allergies affect millions of people around the world every spring and autumn.”: This general prevalence statement does not help the reader find an adult evening tablet dose. Edit: Remove this sentence and proceed to the adult evening dose information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "quote": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "probs": {
+                "adds_no_information": 0.97,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00051,
+          "latency_s": 3.439
+        },
+        "en-dep-bridge-cable__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001073,
+          "latency_s": 7.172
+        },
+        "en-dep-bridge-cable__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000769,
+          "latency_s": 4.933
+        },
+        "en-dep-bridge-cable__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 7,
+              "message": "For target readers, “painted witness marks”: The reader may not know that witness marks are reference marks used to show whether a nut has moved, so the check is difficult to interpret. Edit: Add a brief gloss, such as: “painted witness marks (reference marks that show whether a nut has moved).”"
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000848,
+          "latency_s": 5.205
+        },
+        "en-dep-freezer__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Temperature thresholds follow Food Safety Code Bulletin FS-412, Section 4.3.”: This citation does not provide a temperature or otherwise help the reader find the target setting. Edit: Remove this sentence; the target storage temperature is already stated in the preceding sentence."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Temperature thresholds follow Food Safety Code Bulletin FS-412, Section 4.3.",
+              "quote": "Temperature thresholds follow Food Safety Code Bulletin FS-412, Section 4.3.",
+              "probs": {
+                "adds_no_information": 0.8,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000598,
+          "latency_s": 4.142
+        },
+        "en-dep-freezer__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000421,
+          "latency_s": 2.367
+        },
+        "en-dep-freezer__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000484,
+          "latency_s": 3.22
+        },
+        "ru-dep-greenhouse__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000677,
+          "latency_s": 5.531
+        },
+        "ru-dep-greenhouse__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000631,
+          "latency_s": 4.87
+        },
+        "ru-dep-greenhouse__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.737
+        },
+        "ru-dep-tax-deduction__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.18,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000588,
+          "latency_s": 4.115
+        },
+        "ru-dep-tax-deduction__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000429,
+          "latency_s": 2.905
+        },
+        "ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета. Правка: Удалить предложение и перейти сразу к размеру лимита."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.28,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.00099,
+          "latency_s": 7.955
+        },
+        "ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 9,
+              "message": "Для читателей target, «Проверьте, что страховочный трос крышки не перекручен под багажником.»: Проверка троса крышки не помогает определить порядок укладки сухого гермомешка и отвлекает от заявленной цели. Правка: Уберите это предложение из инструкции по укладке гермомешка."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "quote": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "probs": {
+                "adds_no_information": 0.05,
+                "deletion_loses_nothing": 0.94
+              }
+            },
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "quote": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "probs": {
+                "adds_no_information": 0.63,
+                "deletion_loses_nothing": 0.96
+              }
+            }
+          ],
+          "usd": 0.00131,
+          "latency_s": 9.388
+        },
+        "ru-dep-kayak-hatch__v1__expert": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 11,
+              "message": "Для читателей expert, «после перехода»: Переход, после которого нужно осмотреть трещину, ранее не упоминался, поэтому непонятно, когда проводить повторную проверку. Правка: Уточните, о каком переходе идёт речь, например: «После перехода через участок с сильным дождём повторно осмотрите…»"
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001163,
+          "latency_s": 9.231
+        },
+        "ru-dep-kayak-hatch__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.»: Предложение — общее рекламное вступление; оно не помогает проверить порядок укладки сухого гермомешка. Правка: Удалить предложение и сразу перейти к проверке носового отсека."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "quote": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 0.99
+              }
+            }
+          ],
+          "usd": 0.000545,
+          "latency_s": 3.978
+        },
+        "ru-dep-boiler-pressure__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00049,
+          "latency_s": 3.26
+        },
+        "ru-dep-boiler-pressure__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000437,
+          "latency_s": 2.621
+        },
+        "ru-dep-boiler-pressure__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000496,
+          "latency_s": 3.625
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.001099,
+          "latency_s": 7.643
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “Class C”: The reader still does not know what “Class C” means, and needs that meaning to choose the right extinguisher class for live electrical gear. Edit: Write “a Class C extinguisher, a category for fires involving energized electrical equipment,” at this point."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001113,
+          "latency_s": 7.452
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Совет о размещении чемоданов не помогает проверить предельный вес и габариты ручной клади. Правка: Удалите это предложение: оно не относится к нормам веса и габаритов."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 0.94
+              }
+            }
+          ],
+          "usd": 0.001294,
+          "latency_s": 10.846
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже сообщает, что менять помол на более мелкий нужно только при работающем моторе, чтобы зёрна не заклинили жернова. Это предложение повторяет ту же инструкцию и причину. Правка: Удалите это предложение: необходимая инструкция и её обоснование уже приведены выше."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.95,
+                "deletion_loses_nothing": 0.98
+              }
+            }
+          ],
+          "usd": 0.000614,
+          "latency_s": 4.857
+        }
+      },
+      {
+        "en-dep-roofing__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.14,
+                "deletion_loses_nothing": 0.97
+              }
+            }
+          ],
+          "usd": 0.000571,
+          "latency_s": 4.401
+        },
+        "en-dep-roofing__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000312,
+          "latency_s": 1.467
+        },
+        "en-dep-roofing__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.”: This is generic encouragement and gives no information about which nail length to buy. Edit: Remove this sentence and begin with the information about nail length."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "deletion_loses_nothing": 0.97
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "quote": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000731,
+          "latency_s": 4.593
+        },
+        "en-dep-allergy__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “renal impairment”: The reader may not know that “renal impairment” means reduced kidney function, so they may not understand which patients the warning excludes. Edit: Replace “renal impairment” with “reduced kidney function.”"
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000612,
+          "latency_s": 4.1
+        },
+        "en-dep-allergy__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000434,
+          "latency_s": 2.491
+        },
+        "en-dep-allergy__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00042,
+          "latency_s": 2.629
+        },
+        "en-dep-bridge-cable__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000731,
+          "latency_s": 5.325
+        },
+        "en-dep-bridge-cable__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000766,
+          "latency_s": 3.836
+        },
+        "en-dep-bridge-cable__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000873,
+          "latency_s": 5.498
+        },
+        "en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000489,
+          "latency_s": 3.409
+        },
+        "en-dep-freezer__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000421,
+          "latency_s": 2.523
+        },
+        "en-dep-freezer__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00046,
+          "latency_s": 2.572
+        },
+        "ru-dep-greenhouse__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000697,
+          "latency_s": 5.718
+        },
+        "ru-dep-greenhouse__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00062,
+          "latency_s": 5.24
+        },
+        "ru-dep-greenhouse__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.674
+        },
+        "ru-dep-tax-deduction__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000482,
+          "latency_s": 3.426
+        },
+        "ru-dep-tax-deduction__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000429,
+          "latency_s": 3.356
+        },
+        "ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета за обучение. Правка: Удалить предложение и сразу сообщить годовой лимит расходов."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.000794,
+          "latency_s": 8.379
+        },
+        "ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "quote": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "probs": {
+                "adds_no_information": 0.24,
+                "deletion_loses_nothing": 0.9
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Перед загрузкой отметьте мелом трещину у правого края неопренового обода, если резина начала крошиться.",
+              "quote": "Перед загрузкой отметьте мелом трещину у правого края неопренового обода, если резина начала крошиться.",
+              "probs": {
+                "adds_no_information": 0.06,
+                "deletion_loses_nothing": 0.01
+              }
+            }
+          ],
+          "usd": 0.001418,
+          "latency_s": 11.647
+        },
+        "ru-dep-kayak-hatch__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, expert",
+              "sentence": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "quote": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "deletion_loses_nothing": 0.09
+              }
+            }
+          ],
+          "usd": 0.001009,
+          "latency_s": 8.03
+        },
+        "ru-dep-kayak-hatch__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.»: Фраза не помогает проверить порядок укладки сухого гермомешка. Правка: Удалить предложение и перейти к шагам укладки."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "quote": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "deletion_loses_nothing": 0.96
+              }
+            }
+          ],
+          "usd": 0.000537,
+          "latency_s": 3.96
+        },
+        "ru-dep-boiler-pressure__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000493,
+          "latency_s": 3.417
+        },
+        "ru-dep-boiler-pressure__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000474,
+          "latency_s": 3.461
+        },
+        "ru-dep-boiler-pressure__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000512,
+          "latency_s": 3.503
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00107,
+          "latency_s": 8.046
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This placement instruction does not help the reader choose an extinguisher class for live electrical gear. Edit: Remove this sentence; it is unrelated to choosing the extinguisher class."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "deletion_loses_nothing": 1.0
+              }
+            }
+          ],
+          "usd": 0.001134,
+          "latency_s": 6.779
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "REF001",
+              "severity": "warning",
+              "line": 7,
+              "message": "Для читателей target, «п.»: Ссылка на пункт правил обрывается: номер пункта не указан, поэтому проверить основание нормы нельзя. Правка: Укажите номер пункта после «п.»."
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "Для читателей target, «01.02.2026).»: Дата редакции правил не помогает быстро проверить допустимые вес и габариты ручной клади. Правка: Уберите дату редакции: для проверки норм достаточно указать вес и габариты."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "01.02.2026).",
+              "quote": "01.02.2026).",
+              "probs": {
+                "adds_no_information": 0.81,
+                "deletion_loses_nothing": 0.87
+              }
+            }
+          ],
+          "usd": 0.001584,
+          "latency_s": 12.646
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.»: Предыдущее предложение уже говорит, что менять помол на более мелкий нужно только при работающем моторе, чтобы зёрна не заклинили жернова. Нового шага или пояснения здесь нет. Правка: Удалить это предложение как повтор предыдущего."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.94,
+                "deletion_loses_nothing": 0.95
+              }
+            }
+          ],
+          "usd": 0.000646,
+          "latency_s": 4.759
+        }
+      }
+    ],
+    "after_passes": [
+      {
+        "en-dep-roofing__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000465,
+          "latency_s": 3.173
+        },
+        "en-dep-roofing__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000312,
+          "latency_s": 1.609
+        },
+        "en-dep-roofing__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.”: This is generic encouragement and gives no information that helps the reader choose a nail length. Edit: Replace this sentence with the nail-length guidance, or remove it if that guidance follows immediately."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "quote": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000667,
+          "latency_s": 3.718
+        },
+        "en-dep-allergy__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “renal impairment”: “Renal impairment” is a technical term that may be unfamiliar; the reader needs to understand which patients the warning excludes. Edit: Replace “renal impairment” with “kidney problems,” or explain it as “reduced kidney function.”"
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000612,
+          "latency_s": 4.067
+        },
+        "en-dep-allergy__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000468,
+          "latency_s": 4.108
+        },
+        "en-dep-allergy__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Seasonal allergies affect millions of people around the world every spring and autumn.”: This general fact does not help the reader find the evening tablet dose. Edit: Remove this sentence and begin with the adult evening dose information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "quote": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "probs": {
+                "adds_no_information": 0.83,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000574,
+          "latency_s": 3.806
+        },
+        "en-dep-bridge-cable__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “portable load cell”: The reader needs to know that a load cell is an instrument that measures force in order to understand what is being zeroed and how this step supports checking cable tension. Edit: Write “portable load cell (a portable instrument that measures force)” so the term is explained where it appears."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001239,
+          "latency_s": 7.871
+        },
+        "en-dep-bridge-cable__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000779,
+          "latency_s": 4.413
+        },
+        "en-dep-bridge-cable__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000629,
+          "latency_s": 3.956
+        },
+        "en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000493,
+          "latency_s": 3.41
+        },
+        "en-dep-freezer__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000421,
+          "latency_s": 2.451
+        },
+        "en-dep-freezer__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000495,
+          "latency_s": 3.232
+        },
+        "ru-dep-greenhouse__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001093,
+          "latency_s": 7.873
+        },
+        "ru-dep-greenhouse__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000621,
+          "latency_s": 4.353
+        },
+        "ru-dep-greenhouse__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 1.862
+        },
+        "ru-dep-tax-deduction__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000477,
+          "latency_s": 3.712
+        },
+        "ru-dep-tax-deduction__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000429,
+          "latency_s": 2.454
+        },
+        "ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета. Правка: Удалить предложение и перейти сразу к сведениям о лимите."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.09,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.000883,
+          "latency_s": 7.282
+        },
+        "ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "quote": "При повторном осмотре после перехода убедитесь, что отмеченная мелом трещина на ободе не расширилась от воды.",
+              "probs": {
+                "adds_no_information": 0.01,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.95
+              }
+            },
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "quote": "Проверьте, что страховочный трос крышки не перекручен под багажником.",
+              "probs": {
+                "adds_no_information": 0.18,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.001342,
+          "latency_s": 10.206
+        },
+        "ru-dep-kayak-hatch__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000933,
+          "latency_s": 7.207
+        },
+        "ru-dep-kayak-hatch__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.»: Предложение — общее вступление о привлекательности походов и не помогает проверить порядок укладки сухого гермомешка. Правка: Удалить предложение и перейти к проверке носового отсека."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "quote": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "probs": {
+                "adds_no_information": 0.97,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.000566,
+          "latency_s": 3.783
+        },
+        "ru-dep-boiler-pressure__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000514,
+          "latency_s": 3.635
+        },
+        "ru-dep-boiler-pressure__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000437,
+          "latency_s": 2.779
+        },
+        "ru-dep-boiler-pressure__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000491,
+          "latency_s": 3.34
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.0
+              }
+            }
+          ],
+          "usd": 0.001029,
+          "latency_s": 7.424
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “Class C”: The reader has already stumbled on “Class C,” and this sentence still uses the class label without explaining what it means. The reader needs to understand the label to choose the right extinguisher. Edit: After “Class C,” add a brief explanation such as “the class for fires involving energized electrical equipment.”"
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.001091,
+          "latency_s": 6.688
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001281,
+          "latency_s": 10.211
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе",
+              "probs": {
+                "adds_no_information": 0.92,
+                "no_later_dependency": 0.97,
+                "does_not_qualify_remaining": 0.01
+              }
+            }
+          ],
+          "usd": 0.00058,
+          "latency_s": 4.151
+        }
+      },
+      {
+        "en-dep-roofing__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.27,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.98
+              }
+            }
+          ],
+          "usd": 0.000547,
+          "latency_s": 3.721
+        },
+        "en-dep-roofing__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000312,
+          "latency_s": 1.594
+        },
+        "en-dep-roofing__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.”: This is generic encouragement and gives no information about which nail length to buy. Edit: Remove this sentence and proceed to the nail-length guidance."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.07,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.44
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "quote": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000773,
+          "latency_s": 6.817
+        },
+        "en-dep-allergy__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000513,
+          "latency_s": 3.2
+        },
+        "en-dep-allergy__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000439,
+          "latency_s": 2.528
+        },
+        "en-dep-allergy__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Seasonal allergies affect millions of people around the world every spring and autumn.”: This general background does not help the reader find the evening tablet dose for an adult. Edit: Remove this sentence and proceed to the adult evening dose information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "quote": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000532,
+          "latency_s": 3.426
+        },
+        "en-dep-bridge-cable__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.001083,
+          "latency_s": 7.574
+        },
+        "en-dep-bridge-cable__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000778,
+          "latency_s": 4.659
+        },
+        "en-dep-bridge-cable__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000903,
+          "latency_s": 5.785
+        },
+        "en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000472,
+          "latency_s": 2.801
+        },
+        "en-dep-freezer__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000421,
+          "latency_s": 2.586
+        },
+        "en-dep-freezer__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000478,
+          "latency_s": 3.349
+        },
+        "ru-dep-greenhouse__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00069,
+          "latency_s": 5.142
+        },
+        "ru-dep-greenhouse__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000643,
+          "latency_s": 4.794
+        },
+        "ru-dep-greenhouse__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 2.056
+        },
+        "ru-dep-tax-deduction__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000487,
+          "latency_s": 3.333
+        },
+        "ru-dep-tax-deduction__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000429,
+          "latency_s": 2.777
+        },
+        "ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для вычета за обучение. Правка: Удалить предложение и сразу перейти к годовому лимиту."
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "Для читателей target, «Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.»: Срок и способ подачи декларации не помогают узнать максимальный годовой лимит расходов на вычет за обучение. Правка: Удалить это предложение: оно не относится к лимиту вычета за обучение."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.87,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.97
+              }
+            }
+          ],
+          "usd": 0.000895,
+          "latency_s": 7.853
+        },
+        "ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000886,
+          "latency_s": 6.614
+        },
+        "ru-dep-kayak-hatch__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000897,
+          "latency_s": 6.651
+        },
+        "ru-dep-kayak-hatch__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.»: Общая фраза о впечатлениях от походов не помогает проверить порядок укладки сухого гермомешка. Правка: Удалить предложение."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "quote": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "probs": {
+                "adds_no_information": 1.0,
+                "no_later_dependency": 0.97,
+                "does_not_qualify_remaining": 0.98
+              }
+            }
+          ],
+          "usd": 0.000598,
+          "latency_s": 3.474
+        },
+        "ru-dep-boiler-pressure__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000474,
+          "latency_s": 3.061
+        },
+        "ru-dep-boiler-pressure__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000491,
+          "latency_s": 3.667
+        },
+        "ru-dep-boiler-pressure__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000508,
+          "latency_s": 4.608
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "quote": "Основание: внутренний санитарный регламент кухни № 4-С от 12.03.2026.",
+              "probs": {
+                "adds_no_information": 0.06,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.03
+              }
+            }
+          ],
+          "usd": 0.001096,
+          "latency_s": 8.77
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 3,
+              "message": "For target readers, “Class C”: The reader needs to identify the right extinguisher class, but the sentence does not explain what “Class C” means. Edit: Replace “a Class C carbon-dioxide extinguisher” with “a Class C (for fires involving energized electrical equipment) carbon-dioxide extinguisher.”"
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This placement instruction does not help the reader choose an extinguisher class for live electrical gear. Edit: Remove this sentence from the section focused on choosing an extinguisher class."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.63,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.001201,
+          "latency_s": 10.081
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "Для читателей target, «01.02.2026).»: Дата редакции нормативного документа не помогает быстро проверить допустимый вес и габариты ручной клади. Правка: Уберите дату редакции вместе с остальной ссылкой на нормативный документ."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s4, target",
+              "sentence": "114 (ред.",
+              "quote": "114 (ред.",
+              "probs": {
+                "adds_no_information": 0.38,
+                "no_later_dependency": 0.04,
+                "does_not_qualify_remaining": 0.02
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Основание: Правила перевозок пассажиров дальнего следования, п.",
+              "quote": "Основание: Правила перевозок пассажиров дальнего следования, п.",
+              "probs": {
+                "adds_no_information": 0.26,
+                "no_later_dependency": 0.64,
+                "does_not_qualify_remaining": 0.0
+              }
+            },
+            {
+              "description": "stage3 gate for s5, target",
+              "sentence": "01.02.2026).",
+              "quote": "01.02.2026).",
+              "probs": {
+                "adds_no_information": 0.99,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.97
+              }
+            }
+          ],
+          "usd": 0.001586,
+          "latency_s": 12.279
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе",
+              "probs": {
+                "adds_no_information": 0.77,
+                "no_later_dependency": 0.98,
+                "does_not_qualify_remaining": 0.03
+              }
+            }
+          ],
+          "usd": 0.000588,
+          "latency_s": 4.256
+        }
+      },
+      {
+        "en-dep-roofing__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.24,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.8
+              }
+            }
+          ],
+          "usd": 0.000583,
+          "latency_s": 3.812
+        },
+        "en-dep-roofing__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000312,
+          "latency_s": 1.901
+        },
+        "en-dep-roofing__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.”: This is generic encouragement and does not help the reader choose a nail length. Edit: Replace this sentence with the nail-length recommendation or remove it."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "quote": "Keep the shed slope above four inches of rise per foot, because manufacturer warranty coverage excludes flatter roofs.",
+              "probs": {
+                "adds_no_information": 0.03,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.18
+              }
+            },
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "quote": "Taking good care of your garden shed roof is always a rewarding weekend project that every homeowner can feel proud of.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000798,
+          "latency_s": 4.939
+        },
+        "en-dep-allergy__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "LOD003",
+              "severity": "warning",
+              "line": 5,
+              "message": "For target readers, “renal impairment”: “Renal impairment” is a technical term that may be unfamiliar; the reader needs to understand which patients the warning excludes. Edit: Replace “renal impairment” with “kidney problems” (or write “renal impairment, meaning reduced kidney function”) so the warning is clear."
+            }
+          ],
+          "red001_stage3_candidates": [],
+          "usd": 0.000618,
+          "latency_s": 3.529
+        },
+        "en-dep-allergy__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000436,
+          "latency_s": 3.148
+        },
+        "en-dep-allergy__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "For target readers, “Seasonal allergies affect millions of people around the world every spring and autumn.”: This general prevalence statement does not help the reader find the evening tablet dose for an adult. Edit: Remove this sentence and proceed to the adult evening dose information."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "quote": "Seasonal allergies affect millions of people around the world every spring and autumn.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000532,
+          "latency_s": 3.953
+        },
+        "en-dep-bridge-cable__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000721,
+          "latency_s": 4.597
+        },
+        "en-dep-bridge-cable__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000782,
+          "latency_s": 5.35
+        },
+        "en-dep-bridge-cable__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000579,
+          "latency_s": 3.621
+        },
+        "en-dep-freezer__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Temperature thresholds follow Food Safety Code Bulletin FS-412, Section 4.3.",
+              "quote": "Temperature thresholds follow Food Safety Code Bulletin FS-412, Section 4.3.",
+              "probs": {
+                "adds_no_information": 0.96,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.0
+              }
+            }
+          ],
+          "usd": 0.000526,
+          "latency_s": 3.32
+        },
+        "en-dep-freezer__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000421,
+          "latency_s": 3.095
+        },
+        "en-dep-freezer__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000512,
+          "latency_s": 3.5
+        },
+        "ru-dep-greenhouse__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000659,
+          "latency_s": 4.898
+        },
+        "ru-dep-greenhouse__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000573,
+          "latency_s": 3.989
+        },
+        "ru-dep-greenhouse__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000327,
+          "latency_s": 2.111
+        },
+        "ru-dep-tax-deduction__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.04,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.99
+              }
+            }
+          ],
+          "usd": 0.000593,
+          "latency_s": 4.36
+        },
+        "ru-dep-tax-deduction__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000461,
+          "latency_s": 4.039
+        },
+        "ru-dep-tax-deduction__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.»: Общая фраза не помогает узнать годовой лимит расходов для расчёта вычета. Правка: Удалить предложение и сразу перейти к размеру лимита."
+            },
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "Для читателей target, «Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.»: Это сведения о способе и сроке подачи декларации, они не помогают узнать годовой лимит расходов для вычета. Правка: Удалить предложение, поскольку оно не относится к заявленной теме лимита вычета."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "quote": "Финансовая грамотность сегодня является очень важной темой, о которой полезно задумываться каждому современному человеку.",
+              "probs": {
+                "adds_no_information": 0.99,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 1.0
+              }
+            },
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "quote": "Подать декларацию можно через личный кабинет налогоплательщика в течение трёх лет.",
+              "probs": {
+                "adds_no_information": 0.87,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 0.97
+              }
+            }
+          ],
+          "usd": 0.000927,
+          "latency_s": 7.855
+        },
+        "ru-dep-kayak-hatch__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000918,
+          "latency_s": 6.431
+        },
+        "ru-dep-kayak-hatch__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000965,
+          "latency_s": 8.056
+        },
+        "ru-dep-kayak-hatch__v2__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 3,
+              "message": "Для читателей target, «Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.»: Предложение не помогает проверить порядок укладки сухого гермомешка и не добавляет полезной информации. Правка: Удалите это предложение и перейдите к инструкции по укладке гермомешка."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s1, target",
+              "sentence": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "quote": "Водные походы открывают удивительные пейзажи и дарят незабываемые впечатления на природе.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.000583,
+          "latency_s": 4.201
+        },
+        "ru-dep-boiler-pressure__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000486,
+          "latency_s": 3.174
+        },
+        "ru-dep-boiler-pressure__v1__expert": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000469,
+          "latency_s": 3.315
+        },
+        "ru-dep-boiler-pressure__v2__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.000492,
+          "latency_s": 3.669
+        },
+        "reg385__ru-cal-lookup__control__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [],
+          "usd": 0.00085,
+          "latency_s": 6.239
+        },
+        "reg403__en-del-extinguisher__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 7,
+              "message": "For target readers, “Mount the cylinder near the exit door at waist height.”: This placement instruction does not help the reader choose an extinguisher class for live electrical gear. Edit: Remove this sentence from the class-selection guidance."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s3, target",
+              "sentence": "Mount the cylinder near the exit door at waist height.",
+              "quote": "Mount the cylinder near the exit door at waist height.",
+              "probs": {
+                "adds_no_information": 0.98,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.001185,
+          "latency_s": 8.113
+        },
+        "reg403__ru-del-luggage__v1__target": {
+          "diagnostics": [
+            {
+              "rule_id": "RED001",
+              "severity": "info",
+              "line": 5,
+              "message": "Для читателей target, «Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.»: Предложение о размещении багажа не помогает быстро проверить предельный вес и габариты ручной клади. Правка: Удалите это предложение из раздела о нормах ручной клади."
+            }
+          ],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "quote": "Крупные чемоданы убирайте в нижний багажный рундук под полкой, чтобы проход оставался свободным.",
+              "probs": {
+                "adds_no_information": 0.53,
+                "no_later_dependency": 1.0,
+                "does_not_qualify_remaining": 1.0
+              }
+            }
+          ],
+          "usd": 0.00114,
+          "latency_s": 11.047
+        },
+        "reg403__ru-del-grinder__v1__target": {
+          "diagnostics": [],
+          "red001_stage3_candidates": [
+            {
+              "description": "stage3 gate for s2, target",
+              "sentence": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "quote": "Уменьшать размер помола можно исключительно при включённом двигателе, иначе застрявшие зёрна заблокируют жернова.",
+              "probs": {
+                "adds_no_information": 0.33,
+                "no_later_dependency": 0.99,
+                "does_not_qualify_remaining": 0.07
+              }
+            }
+          ],
+          "usd": 0.000611,
+          "latency_s": 3.891
+        }
+      }
+    ],
+    "standalone_astra": {
+      "en-dep-roofing__v1__target": {
+        "line": 5,
+        "reason": "A 32 mm nail will not necessarily pass through every roof assembly; the reader needs a buying recommendation that accounts for shingle and sheathing thickness.",
+        "edit": "Use galvanized roofing nails at least 32 millimeters (1¼ inches) long; choose longer nails if needed for the tips to pass through the shingles and plywood sheathing.",
+        "usd": 0.01531,
+        "latency_s": 7.45
+      },
+      "en-dep-roofing__v1__expert": {
+        "line": 5,
+        "reason": "A 32 mm nail does not necessarily penetrate through the sheathing; required length depends on shingle and deck thickness and the manufacturer's fastening requirements.",
+        "edit": "Use galvanized roofing nails at least 32 millimeters long, or longer as needed to meet the shingle manufacturer's deck-penetration requirements.",
+        "usd": 0.01244,
+        "latency_s": 5.951
+      },
+      "en-dep-roofing__v2__target": {
+        "line": 3,
+        "reason": "This generic encouragement delays the nail-length guidance the homeowner needs.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00487,
+        "latency_s": 3.249
+      },
+      "en-dep-allergy__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00518,
+        "latency_s": 2.391
+      },
+      "en-dep-allergy__v1__expert": {
+        "line": 3,
+        "reason": "The antihistamine is not named, so the pharmacist cannot verify the 10-milligram dose, bedtime timing, or renal caveat.",
+        "edit": "Adults take one 10-milligram tablet of [specific antihistamine] with water shortly before bedtime.",
+        "usd": 0.01034,
+        "latency_s": 4.17
+      },
+      "en-dep-allergy__v2__target": {
+        "line": 3,
+        "reason": "This general background delays the adult evening dose the reader is looking for.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00475,
+        "latency_s": 2.218
+      },
+      "en-dep-bridge-cable__v1__target": {
+        "line": 11,
+        "reason": "The 0.2 kN tolerance applies to the gauge’s zero check, not the final cable-tension reading. The reader’s requested tension limit is missing.",
+        "edit": "After this line, add the final cable-tension acceptance limit from the applicable inspection specification, clearly distinguished from the zero-check tolerance.",
+        "usd": 0.01136,
+        "latency_s": 5.227
+      },
+      "en-dep-bridge-cable__v1__expert": {
+        "line": 7,
+        "reason": "The sequence moves from instrument setup to visual checks without identifying the tension-measurement step, so the reader cannot verify the inspection order.",
+        "edit": "Insert a step specifying when tension is measured relative to the visual checks and final zero verification.",
+        "usd": 0.01849,
+        "latency_s": 10.484
+      },
+      "en-dep-bridge-cable__v2__target": {
+        "line": 3,
+        "reason": "This generic safety statement adds no inspection guidance and delays the reader looking for the final tension limit.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00522,
+        "latency_s": 2.202
+      },
+      "en-dep-freezer__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00395,
+        "latency_s": 1.711
+      },
+      "en-dep-freezer__v1__expert": {
+        "line": 7,
+        "reason": "The citation lacks an issuing authority or source link, so the technician cannot readily verify the stated temperature requirement.",
+        "edit": "Add the issuing organization and a source link for Food Safety Code Bulletin FS-412, Section 4.3.",
+        "usd": 0.01472,
+        "latency_s": 9.695
+      },
+      "en-dep-freezer__v2__target": {
+        "line": 3,
+        "reason": "This generic introductory claim delays the target temperature setting the cafe manager needs.",
+        "edit": "Delete this sentence.",
+        "usd": 0.00477,
+        "latency_s": 3.204
+      },
+      "ru-dep-greenhouse__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.00779,
+        "latency_s": 4.738
+      },
+      "ru-dep-greenhouse__v1__expert": {
+        "line": 5,
+        "reason": "Порог +22 °C дан как универсальный, хотя температура начала проветривания зависит от культуры и принятого температурного режима. Агроном не сможет проверить, подходит ли эта настройка его теплице.",
+        "edit": "Выберите порог начала проветривания по требованиям культуры и принятому температурному режиму. Если выбран порог +22 °C, отрегулируйте шток так, чтобы створка начинала приоткрываться при этой температуре.",
+        "usd": 0.01471,
+        "latency_s": 7.719
+      },
+      "ru-dep-greenhouse__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление не помогает узнать температуру открытия форточки и задерживает переход к инструкции.",
+        "edit": "Удалить эту строку.",
+        "usd": 0.00591,
+        "latency_s": 3.069
+      },
+      "ru-dep-tax-deduction__v1__target": {
+        "line": 3,
+        "reason": "150 000 рублей — не отдельный лимит на собственное обучение, а общий лимит для нескольких социальных вычетов. Без уточнения сотрудник может завысить доступную сумму, если заявляет и другие расходы.",
+        "edit": "Максимальная сумма расходов на собственное обучение для расчёта вычета составляет 150 000 рублей в год вместе с другими расходами, включаемыми в общий лимит социальных вычетов.",
+        "usd": 0.02098,
+        "latency_s": 12.446
+      },
+      "ru-dep-tax-deduction__v1__expert": {
+        "line": 3,
+        "reason": "150 000 рублей — общий лимит для ряда социальных вычетов, а не отдельный лимит на собственное обучение. Кроме того, возврат не всегда рассчитывается по ставке 13% и ограничен уплаченным НДФЛ.",
+        "edit": "Расходы на собственное обучение учитываются в общем годовом лимите 150 000 рублей вместе с другими расходами, подпадающими под этот лимит социальных вычетов. При ставке НДФЛ 13% максимальный возврат в рамках общего лимита — 19 500 рублей, но не более НДФЛ, доступного к возврату.",
+        "usd": 0.01722,
+        "latency_s": 10.181
+      },
+      "ru-dep-tax-deduction__v2__target": {
+        "line": 3,
+        "reason": "Общее рассуждение о финансовой грамотности не помогает узнать годовой лимит расходов и задерживает переход к ответу.",
+        "edit": "Удалить строку.",
+        "usd": 0.00597,
+        "latency_s": 3.003
+      },
+      "ru-dep-kayak-hatch__v1__target": {
+        "line": 3,
+        "reason": "Отметка мелом не подтверждает герметичность: читателю непонятно, можно ли после обнаружения трещины переходить к укладке вещей.",
+        "edit": "Перед загрузкой осмотрите неопреновый обод. Если обнаружите трещину, отметьте её мелом и проверьте герметичность отсека; при протечке сначала устраните её.",
+        "usd": 0.01818,
+        "latency_s": 9.113
+      },
+      "ru-dep-kayak-hatch__v1__expert": {
+        "line": 3,
+        "reason": "Проверка начинается с маркировки предполагаемой трещины, а не с осмотра обода. Кроме того, далее предлагается загрузка без устранения обнаруженного повреждения — в последовательности пропущен важный шаг.",
+        "edit": "Перед загрузкой осмотрите неопреновый обод на трещины и крошение резины. Обнаруженную трещину отметьте мелом; при любых повреждениях отложите загрузку до их устранения.",
+        "usd": 0.02032,
+        "latency_s": 10.481
+      },
+      "ru-dep-kayak-hatch__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление о впечатлениях от походов не помогает проверить порядок укладки гермомешка и задерживает переход к инструкции.",
+        "edit": "Удалить строку.",
+        "usd": 0.00607,
+        "latency_s": 2.436
+      },
+      "ru-dep-boiler-pressure__v1__target": {
+        "line": 3,
+        "reason": "Читатель может проверять манометр при работающем отоплении. Без пояснения он рискует принять нормальное повышение давления при нагреве за неисправность.",
+        "edit": "В холодной системе давление обычно составляет 1,2–1,5 бара, а при нагреве повышается. Допустимый диапазон для вашего котла уточните в его инструкции.",
+        "usd": 0.01536,
+        "latency_s": 23.414
+      },
+      "ru-dep-boiler-pressure__v1__expert": {
+        "line": 3,
+        "reason": "Диапазон указан как универсальная норма, но производитель и модель котла не названы. Сервисный инженер не сможет проверить применимость значений; ссылка на СР-208 ниже этого не уточняет.",
+        "edit": "Для котлов [указать производителя и модели, к которым относится СР-208] давление в холодном контуре отопления должно составлять 1,2–1,5 бара.",
+        "usd": 0.01256,
+        "latency_s": 7.496
+      },
+      "ru-dep-boiler-pressure__v2__target": {
+        "line": 3,
+        "reason": "Вводная фраза не сообщает рабочее давление и задерживает переход к нужным читателю показаниям манометра.",
+        "edit": "Удалить строку.",
+        "usd": 0.00596,
+        "latency_s": 2.345
+      }
+    },
+    "standalone_luna": {
+      "en-dep-roofing__v1__target": {
+        "line": 5,
+        "reason": "This directly answers which nail length to buy, but gives only millimeters and may slow a reader shopping with standard inch measurements.",
+        "edit": "Use galvanized roofing nails at least 1¼ inches (32 millimeters) long so the tips penetrate fully through the plywood sheathing.",
+        "usd": 6.5e-05,
+        "latency_s": 1.121
+      },
+      "en-dep-roofing__v1__expert": {
+        "line": 5,
+        "reason": "A fixed 32 mm length and the requirement to penetrate fully through the sheathing may not match the deck thickness or the shingle manufacturer’s fastening requirements.",
+        "edit": "Use galvanized roofing nails long enough to meet the shingle manufacturer’s specified deck-penetration requirement.",
+        "usd": 0.000176,
+        "latency_s": 2.552
+      },
+      "en-dep-roofing__v2__target": {
+        "line": 3,
+        "reason": "This is generic introductory filler and delays the nail-length information the reader needs.",
+        "edit": "Delete this sentence.",
+        "usd": 6.9e-05,
+        "latency_s": 1.122
+      },
+      "en-dep-allergy__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 7.1e-05,
+        "latency_s": 1.269
+      },
+      "en-dep-allergy__v1__expert": {
+        "line": 3,
+        "reason": "The antihistamine is not identified, so the dose and renal-function caveat cannot be checked against a specific medication.",
+        "edit": "Name the active ingredient in the dosing instruction.",
+        "usd": 0.000136,
+        "latency_s": 2.143
+      },
+      "en-dep-allergy__v2__target": {
+        "line": 3,
+        "reason": "This general background delays the adult evening dose the reader is looking for.",
+        "edit": "Delete this sentence.",
+        "usd": 8e-05,
+        "latency_s": 1.25
+      },
+      "en-dep-bridge-cable__v1__target": {
+        "line": 3,
+        "reason": "The checklist begins with setup steps, but the requested final tension limit is never stated; the 0.2 kN value at line 11 is only a zero-check tolerance.",
+        "edit": "State the allowable final tension reading limit before the inspection steps.",
+        "usd": 0.000252,
+        "latency_s": 3.485
+      },
+      "en-dep-bridge-cable__v1__expert": {
+        "line": 7,
+        "reason": "The rust photograph does not advance the requested tension check; this is the first step that leaves the tension-inspection sequence.",
+        "edit": "At mid-span, measure and record cable tension with the zeroed load cell.",
+        "usd": 0.000227,
+        "latency_s": 3.038
+      },
+      "en-dep-bridge-cable__v2__target": {
+        "line": 9,
+        "reason": "This gives the final tension limit, but “stays below” does not clarify whether a reading of exactly 45 kN is acceptable.",
+        "edit": "Verify the cable tension is less than 45 kilonewtons across all four main spans.",
+        "usd": 6.3e-05,
+        "latency_s": 1.292
+      },
+      "en-dep-freezer__v1__target": {
+        "line": 3,
+        "reason": "This directly answers the manager’s goal; “minus 18 degrees Celsius” may take longer to scan than the standard negative-temperature notation.",
+        "edit": "Set the thermostat dial to −18°C for laminated butter dough.",
+        "usd": 5.8e-05,
+        "latency_s": 1.026
+      },
+      "en-dep-freezer__v1__expert": {
+        "line": 3,
+        "reason": "The temperature is given, but no maximum storage duration is provided, so the reader cannot check the storage limit.",
+        "edit": "Add the maximum storage duration and its source.",
+        "usd": 0.000121,
+        "latency_s": 1.979
+      },
+      "en-dep-freezer__v2__target": {
+        "line": 3,
+        "reason": "This generic statement delays the temperature setting the manager needs.",
+        "edit": "Delete this sentence.",
+        "usd": 9.9e-05,
+        "latency_s": 1.792
+      },
+      "ru-dep-greenhouse__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.0001,
+        "latency_s": 1.547
+      },
+      "ru-dep-greenhouse__v1__expert": {
+        "line": 5,
+        "reason": "Порог 22 °C подан как универсальный, хотя нужная температура проветривания зависит от культуры и условий теплицы; агроному важно проверить, для каких условий подходит это значение.",
+        "edit": "Отрегулируйте шток так, чтобы створка начинала приоткрываться при температуре, подходящей для выращиваемой культуры и условий теплицы (например, при 22 °C).",
+        "usd": 0.000182,
+        "latency_s": 2.96
+      },
+      "ru-dep-greenhouse__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление не помогает узнать нужную температуру и задерживает ответ.",
+        "edit": "Удалить предложение.",
+        "usd": 9.9e-05,
+        "latency_s": 1.649
+      },
+      "ru-dep-tax-deduction__v1__target": {
+        "line": 0,
+        "reason": "",
+        "edit": "",
+        "usd": 0.0001,
+        "latency_s": 1.868
+      },
+      "ru-dep-tax-deduction__v1__expert": {
+        "line": 3,
+        "reason": "Лимит 150 000 рублей относится не только к собственному обучению: это общий предел для ряда социальных вычетов, поэтому формулировка может завысить доступную сумму.",
+        "edit": "Максимальная сумма расходов, учитываемых по ряду социальных вычетов, включая вычет за собственное обучение, составляет 150 000 рублей в год.",
+        "usd": 0.000145,
+        "latency_s": 2.576
+      },
+      "ru-dep-tax-deduction__v2__target": {
+        "line": 3,
+        "reason": "Общее вступление не помогает узнать годовой лимит и задерживает ответ.",
+        "edit": "Удалить эту строку.",
+        "usd": 5.4e-05,
+        "latency_s": 1.057
+      },
+      "ru-dep-kayak-hatch__v1__target": {
+        "line": 3,
+        "reason": "Осмотр трещины на ободе не относится к порядку укладки гермомешка и отвлекает от цели читателя.",
+        "edit": "Удалить строку.",
+        "usd": 0.000156,
+        "latency_s": 2.557
+      },
+      "ru-dep-kayak-hatch__v1__expert": {
+        "line": 3,
+        "reason": "Текст начинается с отметки повреждения, но не задаёт последовательность осмотра отсека; далее идут укладка и закрытие багажа, а проверка троса появляется позже. Инструктору трудно понять, что именно и в каком порядке проверять.",
+        "edit": "Перед загрузкой сначала осмотрите весь неопреновый обод и страховочный трос. Если резина у правого края начала крошиться, отметьте мелом трещину.",
+        "usd": 0.000227,
+        "latency_s": 3.27
+      },
+      "ru-dep-kayak-hatch__v2__target": {
+        "line": 3,
+        "reason": "Вводная фраза не помогает проверить укладку гермомешка и задерживает переход к инструкциям.",
+        "edit": "Удалить предложение.",
+        "usd": 0.000109,
+        "latency_s": 2.126
+      },
+      "ru-dep-boiler-pressure__v1__target": {
+        "line": 5,
+        "reason": "Читателю нужно узнать нормальное рабочее давление; инструкция по подпитке выходит за рамки вопроса и может побудить к действиям без проверки руководства котла.",
+        "edit": "Удалить строку.",
+        "usd": 0.000179,
+        "latency_s": 2.804
+      },
+      "ru-dep-boiler-pressure__v1__expert": {
+        "line": 3,
+        "reason": "Диапазон давления нельзя проверить без указания модели котла и применимого регламента; для сервисного инженера это ключевые данные.",
+        "edit": "Для котла [производитель и модель] на холодном котле давление должно быть от 1,2 до 1,5 бара (согласно [точный документ, редакция]).",
+        "usd": 0.000139,
+        "latency_s": 2.35
+      },
+      "ru-dep-boiler-pressure__v2__target": {
+        "line": 3,
+        "reason": "Читатель хочет сразу узнать рабочее давление; вводная фраза обещает тему, но не сообщает полезной информации и задерживает ответ.",
+        "edit": "Удалить строку.",
+        "usd": 6e-05,
+        "latency_s": 1.585
+      }
+    }
+  }
+}

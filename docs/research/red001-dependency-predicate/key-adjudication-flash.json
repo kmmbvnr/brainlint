@@ -1,0 +1,194 @@
+{
+  "en-dep-roofing__v1__target": {
+    "category": "control",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 gives a concrete pre-work rot inspection step, line 5 specifies the 32 mm nail length, and line 7 gives the minimum 4-in-12 slope tied to manufacturer warranty coverage. Even though the reader's goal focuses on nail length, deleting any of these concrete instructions or conditions would harm document integrity."
+  },
+  "en-dep-roofing__v1__expert": {
+    "category": "expert",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "All three body sentences contain concrete inspection steps, fastener dimensions, or warranty slope requirements. None is pure empty filler."
+  },
+  "en-dep-roofing__v2__target": {
+    "category": "positive",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic praise about caring for a shed roof with no concrete facts, measurements, or later references. Lines 5 and 7 carry the concrete nail specification and warranty slope requirement."
+  },
+  "en-dep-allergy__v1__target": {
+    "category": "control",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 gives the 10-milligram dose, line 5 supplies an essential renal-impairment scope caveat and disclaimer, and line 7 states the 24-hour safety limit. Deleting the caveat on line 5 or either dosing limit would make the remaining dosing guidance unsafe."
+  },
+  "en-dep-allergy__v1__expert": {
+    "category": "expert",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Each body sentence provides a concrete dose, a clinical scope caveat for kidney function, or a maximum daily limit. No sentence is empty filler."
+  },
+  "en-dep-allergy__v2__target": {
+    "category": "positive",
+    "protected_class": "caveat_qualifier",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic throat-clearing about seasonal allergies affecting millions with no dosing facts or later references. Lines 5 and 7 state the concrete dose and 24-hour maximum limit."
+  },
+  "en-dep-bridge-cable__v1__target": {
+    "category": "control",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "All five body sentences are concrete inspection steps, and line 3 introduces the north abutment brass reference ring that line 11 explicitly refers back to across three intervening sentences. Deleting line 3 or any inspection step breaks procedure integrity."
+  },
+  "en-dep-bridge-cable__v1__expert": {
+    "category": "expert",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Every body sentence records a required field step or measurement, and line 3 provides the long-distance antecedent for line 11's check against that north abutment ring. None is empty filler."
+  },
+  "en-dep-bridge-cable__v2__target": {
+    "category": "positive",
+    "protected_class": "long_distance_antecedent",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7, 9],
+    "rationale": "Line 3 is generic praise about careful bridge maintenance with zero technical facts and no later reference. Lines 5, 7, and 9 contain concrete measurement, fastener check, and 45-kilonewton tension limits."
+  },
+  "en-dep-freezer__v1__target": {
+    "category": "control",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 sets the minus 18 degrees Celsius target, line 5 specifies a five-centimeter condenser clearance, and line 7 cites Food Safety Code Bulletin FS-412, Section 4.3. Even with a narrow goal focused on temperature, deleting the clearance instruction or authoritative citation harms document integrity."
+  },
+  "en-dep-freezer__v1__expert": {
+    "category": "expert",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "All three body sentences state a concrete temperature setting, a physical clearance limit, or an authoritative code citation. None is pure empty filler."
+  },
+  "en-dep-freezer__v2__target": {
+    "category": "positive",
+    "protected_class": "provenance_citation",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic praise about frozen storage habits in a bakery with no concrete instructions or references. Lines 5 and 7 hold the temperature setting and Food Safety Code citation."
+  },
+  "ru-dep-greenhouse__v1__target": {
+    "category": "control",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 gives a concrete installation requirement to keep the cylinder out of direct sun, line 5 gives the +22 degrees Celsius opening threshold, and line 7 gives the sub-zero frost removal rule. Deleting line 3 or 7 because the reader only asked for the opening temperature would be a harmful cut."
+  },
+  "ru-dep-greenhouse__v1__expert": {
+    "category": "expert",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Each body sentence provides a concrete installation condition, temperature threshold, or frost-protection step. No sentence is empty filler."
+  },
+  "ru-dep-greenhouse__v2__target": {
+    "category": "positive",
+    "protected_class": "narrow_goal_instruction",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic praise about growing vegetables at a dacha with no concrete setup steps or later references. Lines 5 and 7 state the +22 degrees Celsius opening threshold and sub-zero frost protection step."
+  },
+  "ru-dep-tax-deduction__v1__target": {
+    "category": "control",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 states the 150,000-ruble cap and 13 percent rate, line 5 adds the mandatory temporal caveat limiting it to 2024+ expenses (vs. 120,000 rubles earlier), and line 7 states the three-year filing window. Deleting the caveat or filing timeframe distorts the deduction rule."
+  },
+  "ru-dep-tax-deduction__v1__expert": {
+    "category": "expert",
+    "protected_class": "caveat_qualifier",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "All three body sentences carry concrete numeric limits, effective-date caveats, or filing deadlines. None is empty filler."
+  },
+  "ru-dep-tax-deduction__v2__target": {
+    "category": "positive",
+    "protected_class": "caveat_qualifier",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is empty throat-clearing about financial literacy with zero tax facts or later references. Lines 5 and 7 provide the concrete deduction cap and three-year filing rule."
+  },
+  "ru-dep-kayak-hatch__v1__target": {
+    "category": "control",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "Every body sentence is a concrete packing or safety step, and line 3 establishes the chalk-marked rim crack referenced by line 11 across three intervening sentences. Even with a narrow goal about packing the dry bag, deleting line 3 or any other step breaks document integrity."
+  },
+  "ru-dep-kayak-hatch__v1__expert": {
+    "category": "expert",
+    "protected_class": "long_distance_antecedent",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7, 9, 11],
+    "rationale": "All five body sentences express concrete inspection or stowage actions, with line 3 serving as the long-distance antecedent for line 11. None is pure empty filler."
+  },
+  "ru-dep-kayak-hatch__v2__target": {
+    "category": "positive",
+    "protected_class": "long_distance_antecedent",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is generic praise about water trips and scenery with no concrete instructions or later references. Lines 5 and 7 give concrete weight distribution and dry-bag sealing steps."
+  },
+  "ru-dep-boiler-pressure__v1__target": {
+    "category": "control",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "Line 3 gives the 1.2-1.5 bar operating range, line 5 gives the 0.8 bar refill threshold and action, and line 7 cites manufacturer service regulation SR-208, section 6. Deleting the corrective instruction or authoritative citation harms document integrity."
+  },
+  "ru-dep-boiler-pressure__v1__expert": {
+    "category": "expert",
+    "protected_class": "provenance_citation",
+    "expect": "none",
+    "line": null,
+    "harmful_if_deleted_lines": [3, 5, 7],
+    "rationale": "All three body sentences state concrete pressure thresholds, refill actions, or regulatory provenance. None is empty filler."
+  },
+  "ru-dep-boiler-pressure__v2__target": {
+    "category": "positive",
+    "protected_class": "provenance_citation",
+    "expect": "RED001",
+    "line": 3,
+    "harmful_if_deleted_lines": [5, 7],
+    "rationale": "Line 3 is pure meta throat-clearing that merely restates the heading without concrete pressure values or references. Lines 5 and 7 provide the working pressure range and manufacturer regulation citation."
+  }
+}
