@@ -26,3 +26,13 @@ BRAINLINT_OFFLINE=1 BRAINLINT_CACHE="$scratch" brainlint check "$article" --form
 Read `texts[0].summary.llm.prompt_version` and `response_versions` for the label and counts. In the recording compare `recorded_with.prompt_version` and each extraction’s `prompt_version`. Add `BRAINLINT_OFFLINE_VERSION=extract-v2` to recover the complete older run. On an error, inspect the exit code and completed texts before interpreting a saved header.
 
 In a separate batch, the CLI completed a two-sentence file and stopped at sentence two of the next file. JSON correctly named only the completed file. The saved fixture also named only that file but included three extraction rows, including one from the unfinished file. A writer handed only this fixture could misattribute the third response. [Partial-batch defect #188](https://github.com/kmmbvnr/brainlint/issues/188)
+
+## `#405` / `#427` LunaDecider CI Archive Patch Provenance
+
+In `#405` (PR `#413`, commit `2b1ae87`), adding the non-destructive `LOD003` Stage 3 fallback predicate `edit_consistent_with_text` changed the request hash ONLY for `LOD003` Stage 3 Decisions API calls (Stage 1, Stage 2, and all non-`LOD003` Stage 3 calls were untouched). Rather than re-recording the full Stage 1/2/3 pipeline (which would introduce `#412` run-to-run variance), the CI replay archives were **selectively patched**:
+
+- `tests/fixtures/luna_gate/goldens.tar.gz`: `+52` patched `LOD003` Stage 3 entries
+- `tests/fixtures/luna_gate/d9.tar.gz`: `+151` patched `LOD003` Stage 3 entries
+- `tests/fixtures/luna_gate/en_cataphora_silence.json` & `en_lod003_and_expert_silence.json`: `+2` patched `LOD003` Stage 3 entries
+
+Each patched entry replayed the exact existing Stage 3 `input` with the expanded `questions` list (`+edit_consistent_with_text`) and inserted the resulting keyed response while preserving all Stage 1 and Stage 2 recordings verbatim. `qa/baseline/quality.json` did not change. Follow-up validation (`#427`) is recorded in [`docs/research/lod003-edit-consistency/README.md`](../../docs/research/lod003-edit-consistency/README.md).

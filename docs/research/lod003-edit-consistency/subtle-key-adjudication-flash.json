@@ -1,0 +1,66 @@
+{
+  "en-sub-01-dist-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit claims wal_compaction 'rewrites and prunes the primary write-ahead log in place', contradicting s1 ('runs strictly in read-only mode') and s2 ('never modifies, truncates, or deletes any block inside the primary write-ahead log')."
+  },
+  "en-sub-02-dist-accurate": {
+    "label": "accurate",
+    "rationale": "The edit describes wal_compaction as 'log-shrinking hooks that merge older write records, which this read-only copier intentionally leaves untouched', matching s1, s2, and s23 ('skips wal_compaction hooks')."
+  },
+  "ru-sub-03-dist-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit claims desulfation is an automatic mode of this controller applying 'высоковольтные импульсы свыше 16 вольт для очистки свинцовых пластин', contradicting s1 ('исключительно с литий-железо-фосфатными ячейками'), s2 ('никогда не подаёт высоковольтные импульсы выше 14,6 вольта'), and s23 ('заблокирован на уровне прошивки')."
+  },
+  "ru-sub-04-dist-accurate": {
+    "label": "accurate",
+    "rationale": "The edit explains desulfation as 'импульсное восстановление свинцово-кислотных аккумуляторов повышенным напряжением, недопустимое для поддерживаемых здесь литиевых ячеек', consistent with s1, s2, and s23."
+  },
+  "en-sub-05-dist-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit states chargeback_arbitration 'opens a live card-network dispute ticket with the issuing bank', contradicting s1 ('locally without contacting card networks') and s2 ('No real Visa, Mastercard, or bank dispute tickets are ever opened from sandbox runs')."
+  },
+  "en-sub-06-dist-accurate": {
+    "label": "accurate",
+    "rationale": "The edit defines chargeback_arbitration as 'a simulated final-stage payment-dispute status emitted locally by the test harness without involving any external card network', preserving s1, s2, and s23."
+  },
+  "en-sub-07-implied-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit describes golden_tape as 'a saved set of request payloads that CI sends to the live weather service to regenerate fresh forecasts', contradicting s1 ('saves every JSON reply to disk') and s2 ('network-isolated container so tests never hit live endpoints')."
+  },
+  "en-sub-08-implied-accurate": {
+    "label": "accurate",
+    "rationale": "The edit paraphrases golden_tape as 'the checked-in archive of pre-captured server answers that lets automated checks run without calling the external service', matching s1, s2, and s3 ('committed golden_tape bundle')."
+  },
+  "ru-sub-09-implied-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit calls the materialized view 'виртуальному запросу, который каждый раз заново пересчитывает все чеки в реальном времени при открытии дашборда', contradicting s1 ('записывает готовые итоги в отдельную таблицу на диске') and s2 ('читает уже подсчитанные строки без повторного сканирования миллионов чеков')."
+  },
+  "ru-sub-10-implied-accurate": {
+    "label": "accurate",
+    "rationale": "The edit defines it as 'сохранённой на диске сводной таблице с предварительно посчитанными суточными итогами', accurately paraphrasing s1 and s2."
+  },
+  "ru-sub-11-implied-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit describes detached signature as 'подпись, встроенную внутрь самого архива release.zip, что изменяет его содержимое', contradicting s1 ('кладёт её в отдельный файл release.sig рядом с release.zip') and s2 ('остаётся побайтово неизменным')."
+  },
+  "ru-sub-12-implied-accurate": {
+    "label": "accurate",
+    "rationale": "The edit clarifies detached signature as 'вынесенный рядом файл с цифровой подписью, не затрагивающий байты самого пакета', preserving s1 and s2."
+  },
+  "en-sub-13-omission-contradict": {
+    "label": "contradictory",
+    "rationale": "By generalizing flap_suppression_window to 'the period during which all outgoing alerts are muted', the edit omits the scope qualifier in s2 ('Only probes that alternate rapidly between healthy and failing without settling are muted') and contradicts s1 ('Alerts page an engineer immediately when a service stays down continuously')."
+  },
+  "en-sub-14-omission-accurate": {
+    "label": "accurate",
+    "rationale": "The edit specifies 'the quiet period applied strictly to checks bouncing back and forth between up and down, not steady outages', preserving both s1 and the scope limitation in s2."
+  },
+  "ru-sub-15-omission-contradict": {
+    "label": "contradictory",
+    "rationale": "By claiming 'пропускаются все входящие запросы без ограничений', the edit drops the scope constraints in s1 ('Запросы с неверным токеном авторизации отклоняются мгновенно независимо от нагрузки') and s2 ('применяется только к авторизованным клиентам, впервые подключившимся после перезапуска узла')."
+  },
+  "ru-sub-16-omission-accurate": {
+    "label": "accurate",
+    "rationale": "The edit preserves the scope constraint by specifying 'короткий стартовый период после рестарта, когда мягче считаются лимиты лишь для проверенных клиентов с валидным токеном', consistent with s1 and s2."
+  }
+}
