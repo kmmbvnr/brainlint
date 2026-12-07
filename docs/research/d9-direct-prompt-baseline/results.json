@@ -1,0 +1,1530 @@
+{
+  "study": "d9-direct-prompt-baseline",
+  "live_usd": 1.340536,
+  "results": {
+    "decide_v7": {
+      "arm": "decide_v7",
+      "exact": 15,
+      "overlaps": 16,
+      "docs_hit": 9,
+      "warnings": 125,
+      "overlaps_per_warning": 0.128,
+      "per_rule_marks": {
+        "LOD003": 19,
+        "LOD001": 2,
+        "RED002": 6,
+        "RED001": 1,
+        "REF001": 1,
+        "LOD002": 3,
+        "none": 2
+      },
+      "per_rule_exact": {
+        "LOD003": 15
+      },
+      "per_rule_overlap": {
+        "LOD003": 14,
+        "LOD001": 1,
+        "LOD002": 1
+      },
+      "per_rule_warnings": {
+        "LOD003": 110,
+        "MIS001": 13,
+        "REF001": 2
+      },
+      "hit_marks_exact": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "airlint-reviewer-en-astra#m2:LOD003@L45",
+        "airlint-reviewer-en-astra#m3:LOD003@L47",
+        "airlint-reviewer-en-luna#m2:LOD003@L68",
+        "airlint-reviewer-en-luna#m3:LOD003@L95",
+        "airlint-reviewer-en-terra#m2:LOD003@L87",
+        "airlint-reviewer-en-terra#m3:LOD003@L110",
+        "airlint-reviewer-ru-luna#m3:LOD003@L50",
+        "airlint-reviewer-ru-luna#m4:LOD003@L85",
+        "airlint-reviewer-ru-luna#m5:LOD003@L98",
+        "brainlint-reviewer-en-terra#m2:LOD003@L95",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "brainlint-reviewer-ru-luna#m3:LOD003@L78",
+        "brainlint-reviewer-ru-terra#m3:LOD003@L31",
+        "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+      ],
+      "hit_marks_overlap": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "airlint-reviewer-en-astra#m2:LOD003@L45",
+        "airlint-reviewer-en-astra#m3:LOD003@L47",
+        "airlint-reviewer-en-luna#m1:LOD001@L64",
+        "airlint-reviewer-en-luna#m2:LOD003@L68",
+        "airlint-reviewer-en-luna#m3:LOD003@L95",
+        "airlint-reviewer-en-terra#m2:LOD003@L87",
+        "airlint-reviewer-en-terra#m3:LOD003@L110",
+        "airlint-reviewer-ru-luna#m3:LOD003@L50",
+        "airlint-reviewer-ru-luna#m4:LOD003@L85",
+        "brainlint-reviewer-en-terra#m2:LOD003@L95",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "brainlint-reviewer-ru-luna#m3:LOD003@L78",
+        "brainlint-reviewer-ru-terra#m2:LOD002@L27",
+        "brainlint-reviewer-ru-terra#m3:LOD003@L31",
+        "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+      ],
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "exact": 3,
+          "overlaps": 3,
+          "warnings": 19,
+          "marks": 3
+        },
+        "airlint-reviewer-en-luna": {
+          "exact": 2,
+          "overlaps": 3,
+          "warnings": 23,
+          "marks": 5
+        },
+        "airlint-reviewer-en-terra": {
+          "exact": 2,
+          "overlaps": 2,
+          "warnings": 27,
+          "marks": 3
+        },
+        "airlint-reviewer-ru-luna": {
+          "exact": 3,
+          "overlaps": 2,
+          "warnings": 12,
+          "marks": 5
+        },
+        "brainlint-reviewer-en-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 7,
+          "marks": 2
+        },
+        "brainlint-reviewer-ru-astra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 2,
+          "marks": 1
+        },
+        "brainlint-reviewer-ru-luna": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 14,
+          "marks": 5
+        },
+        "brainlint-reviewer-ru-terra": {
+          "exact": 1,
+          "overlaps": 2,
+          "warnings": 6,
+          "marks": 3
+        },
+        "tutorial-db-index-en-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 6,
+          "marks": 2
+        },
+        "tutorial-event-loop-en-terra": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 5,
+          "marks": 1
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 0,
+          "marks": 1
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 4,
+          "marks": 3
+        }
+      },
+      "usd_total": 0.4918,
+      "usd_per_doc": 0.041,
+      "wall_s": 446.2
+    },
+    "direct_luna_5rules": {
+      "arm": "direct_luna_5rules",
+      "model": "gpt-6-luna",
+      "n_rules": 5,
+      "exact": 4,
+      "overlaps": 3,
+      "docs_hit": 4,
+      "warnings": 17,
+      "overlaps_per_warning": 0.1765,
+      "per_rule_exact": {
+        "LOD003": 4
+      },
+      "per_rule_overlap": {
+        "LOD003": 3
+      },
+      "per_rule_warnings": {
+        "LOD003": 13,
+        "MIS001": 3,
+        "REF001": 1
+      },
+      "hit_marks_exact": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "brainlint-reviewer-en-terra#m2:LOD003@L95",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "tutorial-event-loop-en-terra#m1:LOD003@L43"
+      ],
+      "hit_marks_overlap": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "tutorial-event-loop-en-terra#m1:LOD003@L43"
+      ],
+      "usd_total": 0.007056,
+      "usd_per_doc": 0.000588,
+      "wall_s": 19.18,
+      "mean_doc_latency_s": 5.51,
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 3,
+          "marks": 3,
+          "usd": 0.000648,
+          "latency_s": 8.147,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 25,
+              "quote": "phonemes",
+              "reason": "This phonetics term is used without explanation; the reader needs to know what the representation contains to review this stage.",
+              "edit": "Define phonemes briefly as the speech sounds represented in the spoken form."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 37,
+              "quote": "stress clashes or long unstressed runs",
+              "reason": "The reader is unfamiliar with prosody, and this does not explain what stress means or how these patterns make speech harder to articulate.",
+              "edit": "Briefly define stress as emphasis on a syllable, and explain what kind of clash or run the check detects."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 39,
+              "quote": "predicted pitch contour, pitch range",
+              "reason": "These are specialized prosody terms, and the sentence does not explain what aspects of a sentence's melody they refer to.",
+              "edit": "Explain that pitch contour is how a voice rises and falls, and pitch range is the span between its high and low pitches."
+            }
+          ]
+        },
+        "airlint-reviewer-en-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 0,
+          "marks": 5,
+          "usd": 0.000412,
+          "latency_s": 2.915,
+          "findings": []
+        },
+        "airlint-reviewer-en-terra": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 3,
+          "marks": 3,
+          "usd": 0.000843,
+          "latency_s": 9.452,
+          "findings": [
+            {
+              "rule_id": "MIS001",
+              "line": 11,
+              "quote": "The design combines language-specific pronunciation and syntax with a language-independent speech and breath model.",
+              "reason": "This conflicts with the belief that a prose linter is only a set of word-matching regular expressions, but does not explicitly say that Airlint uses more than pattern matching.",
+              "edit": "Add a brief contrast stating that Airlint analyzes pronunciation, syntax, and simulated speech rather than relying only on word-pattern matches."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 81,
+              "quote": "Token → Syllable → Phoneme",
+              "reason": "“Phoneme” is a specialized phonetics term that this reader does not know, and the diagram gives no definition.",
+              "edit": "Define a phoneme inline, for example: “a speech sound, such as /s/.”"
+            },
+            {
+              "rule_id": "MIS001",
+              "line": 86,
+              "quote": "Pronunciation variants and unknown words are handled conservatively: articulation checks abstain on guessed or unknown readings and require support across dictionary variants.",
+              "reason": "The reader believes syllables and stress can be inferred from spelling. This describes dictionary-based pronunciation handling without explicitly correcting that belief or explaining why spelling alone is insufficient.",
+              "edit": "State that spelling does not reliably determine pronunciation, syllables, or stress, so Airlint uses dictionary pronunciations and abstains when readings are uncertain."
+            }
+          ]
+        },
+        "airlint-reviewer-ru-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 1,
+          "marks": 5,
+          "usd": 0.000747,
+          "latency_s": 7.292,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 30,
+              "quote": "произношение, ударение и фонетическое представление",
+              "reason": "«Фонетическое представление» — специализированное понятие, а дальнейшая схема не объясняет, что именно в него входит.",
+              "edit": "Кратко поясните, что фонетическое представление — это запись звуков речи в виде фонем, например."
+            }
+          ]
+        },
+        "brainlint-reviewer-en-terra": {
+          "exact": 1,
+          "overlaps": 0,
+          "warnings": 1,
+          "marks": 2,
+          "usd": 0.000578,
+          "latency_s": 5.536,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 95,
+              "quote": "concept overlay",
+              "reason": "The guide gives overlay levels but does not explain what the overlay represents or how it affects a persona’s knowledge.",
+              "edit": "Add a brief definition, such as: “A concept overlay assigns each persona a knowledge level for each concept, which the decision stage uses when evaluating sentences.”"
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-astra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 3,
+          "marks": 1,
+          "usd": 0.000611,
+          "latency_s": 5.274,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 21,
+              "quote": "понятия, которые читатель знает на уровне 0–1",
+              "reason": "The meaning of the knowledge levels is not explained until line 45, so this example is unclear when first encountered.",
+              "edit": "Briefly define the levels here, or move the explanation from line 45 before this example."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 41,
+              "quote": "без BOM",
+              "reason": "BOM is an unexplained encoding acronym, and whether it is included affects how coordinates should be interpreted.",
+              "edit": "Spell out BOM as a byte-order mark and briefly explain its relevance to offsets."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 56,
+              "quote": "окно скуки эксперта",
+              "reason": "This specialized metaphor is not defined, leaving unclear what the three-to-five-sentence window measures.",
+              "edit": "Explain what counts as this window and how it is used, or replace the phrase with a concrete description."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 1,
+          "marks": 5,
+          "usd": 0.000817,
+          "latency_s": 5.145,
+          "findings": [
+            {
+              "rule_id": "REF001",
+              "line": 104,
+              "quote": "по решению D18",
+              "reason": "D18 is cited as a decision, but this document has not introduced what that identifier refers to.",
+              "edit": "Briefly identify D18 as a documented design decision, or replace the citation with the relevant behavior."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-terra": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 0,
+          "marks": 3,
+          "usd": 0.000594,
+          "latency_s": 4.258,
+          "findings": []
+        },
+        "tutorial-db-index-en-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 3,
+          "marks": 2,
+          "usd": 0.000593,
+          "latency_s": 6.069,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 32,
+              "quote": "`JOIN` conditions",
+              "reason": "The reader may not know what a JOIN is, but the text lists it as a query pattern that can benefit from an index without explaining it.",
+              "edit": "Add a brief gloss, such as “JOIN conditions (how a query matches rows across tables).”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 33,
+              "quote": "`ORDER BY` clauses",
+              "reason": "The reader may not know that ORDER BY sorts query results, so its relevance to indexes is unclear.",
+              "edit": "Write “ORDER BY clauses (which sort results)” or briefly explain the term."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 34,
+              "quote": "`GROUP BY` clauses",
+              "reason": "GROUP BY is an unexplained SQL term, and the reader may not understand what kind of query it describes.",
+              "edit": "Write “GROUP BY clauses (which group rows by shared values)” or briefly explain the term."
+            }
+          ]
+        },
+        "tutorial-event-loop-en-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 1,
+          "marks": 1,
+          "usd": 0.000419,
+          "latency_s": 3.861,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 43,
+              "quote": "awaitable operation",
+              "reason": "“Awaitable” is a specialized term, and saying that `await` waits for an awaitable does not explain what qualifies as one.",
+              "edit": "Briefly define it, for example: “An awaitable is an operation that can pause while it waits and later provide a result.”"
+            }
+          ]
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 0,
+          "marks": 1,
+          "usd": 0.000241,
+          "latency_s": 2.283,
+          "findings": []
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 1,
+          "marks": 3,
+          "usd": 0.000553,
+          "latency_s": 5.832,
+          "findings": [
+            {
+              "rule_id": "MIS001",
+              "line": 50,
+              "quote": "Сертификат помогает проверить личность сервера.",
+              "reason": "The reader believes a certificate or browser lock means the site is safe. This explains identity checking but does not clarify that it says nothing by itself about whether the site is trustworthy or harmless.",
+              "edit": "Add that a valid certificate does not guarantee the site itself is safe or trustworthy."
+            }
+          ]
+        }
+      }
+    },
+    "direct_astra_5rules": {
+      "arm": "direct_astra_5rules",
+      "model": "gpt-6-astra",
+      "n_rules": 5,
+      "exact": 15,
+      "overlaps": 15,
+      "docs_hit": 10,
+      "warnings": 52,
+      "overlaps_per_warning": 0.2885,
+      "per_rule_exact": {
+        "LOD003": 15
+      },
+      "per_rule_overlap": {
+        "LOD003": 14,
+        "LOD001": 1
+      },
+      "per_rule_warnings": {
+        "LOD003": 46,
+        "MIS001": 3,
+        "REF001": 2,
+        "LOD002": 1
+      },
+      "hit_marks_exact": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "airlint-reviewer-en-astra#m2:LOD003@L45",
+        "airlint-reviewer-en-astra#m3:LOD003@L47",
+        "airlint-reviewer-en-luna#m2:LOD003@L68",
+        "airlint-reviewer-en-luna#m3:LOD003@L95",
+        "airlint-reviewer-en-terra#m2:LOD003@L87",
+        "airlint-reviewer-en-terra#m3:LOD003@L110",
+        "airlint-reviewer-ru-luna#m4:LOD003@L85",
+        "airlint-reviewer-ru-luna#m5:LOD003@L98",
+        "brainlint-reviewer-en-terra#m2:LOD003@L95",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "brainlint-reviewer-ru-luna#m2:LOD003@L65",
+        "brainlint-reviewer-ru-terra#m1:LOD003@L25",
+        "tutorial-event-loop-en-terra#m1:LOD003@L43",
+        "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+      ],
+      "hit_marks_overlap": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "airlint-reviewer-en-astra#m2:LOD003@L45",
+        "airlint-reviewer-en-astra#m3:LOD003@L47",
+        "airlint-reviewer-en-luna#m1:LOD001@L64",
+        "airlint-reviewer-en-luna#m2:LOD003@L68",
+        "airlint-reviewer-en-luna#m3:LOD003@L95",
+        "airlint-reviewer-en-terra#m3:LOD003@L110",
+        "airlint-reviewer-ru-luna#m4:LOD003@L85",
+        "airlint-reviewer-ru-luna#m5:LOD003@L98",
+        "brainlint-reviewer-en-terra#m2:LOD003@L95",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "brainlint-reviewer-ru-luna#m2:LOD003@L65",
+        "brainlint-reviewer-ru-terra#m1:LOD003@L25",
+        "tutorial-event-loop-en-terra#m1:LOD003@L43",
+        "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+      ],
+      "usd_total": 0.65561,
+      "usd_per_doc": 0.054634,
+      "wall_s": 38.85,
+      "mean_doc_latency_s": 11.25,
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "exact": 3,
+          "overlaps": 3,
+          "warnings": 9,
+          "marks": 3,
+          "usd": 0.0651,
+          "latency_s": 16.302,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 18,
+              "quote": "breath group’s",
+              "reason": "The reader has not yet been told what a breath group is; the definition at line 41 arrives too late for this first use.",
+              "edit": "Introduce it here as speech between two simulated breaths or air refills, not necessarily a sentence."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 25,
+              "quote": "phonemes",
+              "reason": "This phonetics term is unfamiliar to the reader and is not defined in or near the row.",
+              "edit": "Write “phonemes (individual speech-sound units, distinct from written letters).”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 37,
+              "quote": "stress clashes or long unstressed runs",
+              "reason": "The reader lacks the speech-stress concept needed to understand what ART003 detects.",
+              "edit": "Explain that stress is emphasis on a syllable, a clash places emphasized syllables next to each other, and an unstressed run has many syllables without emphasis."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 38,
+              "quote": "repeated falling cadences",
+              "reason": "The reader cannot tell what measurable feature makes a cadence ‘falling.’",
+              "edit": "Briefly define the falling-cadence pattern that RHY003 actually measures, including whether it uses stress, timing, or pitch."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 39,
+              "quote": "predicted pitch contour, pitch range",
+              "reason": "These acoustic features are used as known despite the reader’s lack of speech-analysis background.",
+              "edit": "Write “predicted pitch contour (how voice pitch rises and falls) and pitch range (the distance between its low and high values).”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 45,
+              "quote": "dependency-based checks",
+              "reason": "The reader is not told what grammatical dependencies are or what evidence these checks add.",
+              "edit": "Explain that the model links words by grammatical relationships, such as subject to verb, and that checks can use those links."
+            },
+            {
+              "rule_id": "MIS001",
+              "line": 47,
+              "quote": "contextual stress placement",
+              "reason": "Computing stress from context conflicts with the reader’s belief that stress can simply be read off spelling, but the text never explicitly corrects that belief.",
+              "edit": "State that spelling alone does not reliably determine syllables or stress; pronunciation resources and, in Russian, context are needed."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 47,
+              "quote": "grapheme-to-phoneme conversion",
+              "reason": "The reader has not been given the meaning of grapheme or this conversion step.",
+              "edit": "Replace with “conversion from written letters to speech sounds.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 47,
+              "quote": "phonological word",
+              "reason": "The distinction between a written word and a phonological word is essential to this example but remains unexplained.",
+              "edit": "Explain that the preposition and following word can be treated as one pronunciation unit rather than two separate written words."
+            }
+          ]
+        },
+        "airlint-reviewer-en-luna": {
+          "exact": 2,
+          "overlaps": 3,
+          "warnings": 9,
+          "marks": 5,
+          "usd": 0.07993,
+          "latency_s": 14.994,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "quote": "breath groups",
+              "reason": "The reader does not know what unit of speech a breath group represents.",
+              "edit": "Define breath groups as stretches of speech spoken between breaths."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 45,
+              "quote": "stress",
+              "reason": "The phonetic meaning of stress is not explained for this reader.",
+              "edit": "Add a short definition: stress is the relative emphasis placed on a syllable when speaking."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 64,
+              "quote": "CMUdict pronunciations",
+              "reason": "The reader cannot tell what CMUdict provides or how it relates to the written words.",
+              "edit": "Describe CMUdict as a pronunciation dictionary that maps written words to speech sounds and syllable stress."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 64,
+              "quote": "optional Kokoro predictions",
+              "reason": "Neither Kokoro nor what it predicts is identified here; the explanation comes much later.",
+              "edit": "Replace with 'optional timing and pitch predictions from the Kokoro speech model'."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "grapheme-to-phoneme conversion",
+              "reason": "The reader lacks the phonetics background needed to understand this processing step.",
+              "edit": "Gloss it as conversion from written letters to speech sounds."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "optional Silero predictions",
+              "reason": "The reader has not been told what Silero is or what these predictions contain.",
+              "edit": "Replace with 'optional timing and pitch predictions from the Silero speech model'."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 68,
+              "quote": "phonemes",
+              "reason": "This is a central data-model unit, but its meaning is not defined for a reader unfamiliar with phonetics.",
+              "edit": "Define phonemes as distinct speech-sound units, rather than written letters."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 83,
+              "quote": "pitch-contour monotony",
+              "reason": "The reader cannot infer what a pitch contour measures or what makes it monotonous.",
+              "edit": "Explain that this checks for overly repetitive patterns of rising and falling voice pitch."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 95,
+              "quote": "repeated onset",
+              "reason": "Onset has a specialized syllable-related meaning that this reader does not know.",
+              "edit": "Explain onset as the consonant sound or sounds at the beginning of a syllable."
+            }
+          ]
+        },
+        "airlint-reviewer-en-terra": {
+          "exact": 2,
+          "overlaps": 1,
+          "warnings": 7,
+          "marks": 3,
+          "usd": 0.0748,
+          "latency_s": 13.349,
+          "findings": [
+            {
+              "rule_id": "MIS001",
+              "line": 11,
+              "quote": "The design combines language-specific pronunciation and syntax with a language-independent speech and breath model.",
+              "reason": "This conflicts with the reader's regex-only model without explicitly correcting it.",
+              "edit": "Add: “Airlint is not just regular expressions over words: rules inspect a simulated reading built from pronunciation, syntax, timing, and breath data.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 62,
+              "quote": "air-tank simulation and breath groups",
+              "reason": "Neither concept has been explained at this point; the definitions arrive much later.",
+              "edit": "Add a brief explanation before the diagram: “The air-tank simulation tracks an estimated breath supply; breath groups are stretches of speech between refills.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 81,
+              "quote": "Phoneme",
+              "reason": "The reader lacks phonetics knowledge, and this foundational data unit is never defined.",
+              "edit": "Introduce the diagram with: “A syllable is a spoken beat within a word; a phoneme is a distinct speech sound, not a written letter.”"
+            },
+            {
+              "rule_id": "MIS001",
+              "line": 86,
+              "quote": "uses pySBD segmentation, numeral expansion, and a bundled CMU pronunciation dictionary.",
+              "reason": "The pronunciation pipeline conflicts with the reader's belief that spelling directly determines syllable and stress counts, but the text does not correct that belief.",
+              "edit": "Add: “Syllable counts and stress—the emphasis placed on particular syllables—come from pronunciation, not directly from spelling; dictionary variants can therefore matter.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 86,
+              "quote": "dependency-based syntax",
+              "reason": "The reader is not given the meaning of this specialized parsing concept or what information it adds.",
+              "edit": "Explain it as “grammatical links between words, such as which noun is the subject of a verb.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 87,
+              "quote": "rule-based grapheme-to-phoneme conversion",
+              "reason": "The conversion terminology and subsequent G2P abbreviation assume phonetics knowledge.",
+              "edit": "Write “rule-based conversion from written letters to speech sounds (grapheme-to-phoneme conversion, or G2P).”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 110,
+              "quote": "repeated falls",
+              "reason": "The table does not identify what falls; the reader cannot distinguish falling pitch from other rhythm or breath behavior.",
+              "edit": "Replace “repeated falls” with a plain-language description of the falling pattern the rule actually measures."
+            }
+          ]
+        },
+        "airlint-reviewer-ru-luna": {
+          "exact": 2,
+          "overlaps": 2,
+          "warnings": 5,
+          "marks": 5,
+          "usd": 0.07476,
+          "latency_s": 13.36,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 43,
+              "quote": "Phoneme",
+              "reason": "The reader has no phonetics background, and the hierarchy introduces Phoneme without explaining what it represents.",
+              "edit": "Add a brief gloss: “Syllable — слог; Phoneme — фонема, звуковая единица языка, представленная в модели произношения.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "дыхательные группы",
+              "reason": "The air-tank model was explained, but the units into which speech is grouped for breathing were not. These units later become rule inputs.",
+              "edit": "Define breathing groups as stretches of speech between modeled opportunities to take a breath."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 85,
+              "quote": "CMUdict",
+              "reason": "The reader is not told what this resource supplies to the English pronunciation pipeline.",
+              "edit": "Describe CMUdict as a bundled English pronunciation dictionary containing phoneme sequences and stress information."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 98,
+              "quote": "Однообразие интонационных контуров; для этой проверки требуется backend с данными о pitch.",
+              "reason": "Neither intonation contours nor pitch is defined. The earlier mention of tone height does not explicitly connect it to these terms.",
+              "edit": "Explain that pitch means voice tone height and an intonation contour is its pattern of change across a phrase."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 146,
+              "quote": "Путь с `auto`, `rules` и `tts` может отличаться.",
+              "reason": "These configuration values have not been introduced or mapped to the previously described model levels. The reader cannot identify which execution paths the review checklist concerns.",
+              "edit": "Name the setting these values belong to and briefly explain each value, including how `auto` selects a backend."
+            }
+          ]
+        },
+        "brainlint-reviewer-en-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 3,
+          "marks": 2,
+          "usd": 0.04827,
+          "latency_s": 7.795,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 95,
+              "quote": "`3` (automated chunk)",
+              "reason": "“Automated chunk” is a reading-research concept, not an explanation of what knowledge level 3 means for this reader.",
+              "edit": "Explain level 3 in plain language, including how analysis treats a concept at that level."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 102,
+              "quote": "Cold references",
+              "reason": "The reader has no reading-research background, and this label does not explain the memory problem MEM001 targets or distinguish it from a dangling reference.",
+              "edit": "Define a cold reference as a reference to previously introduced material that the persona is assumed no longer to remember readily."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 139,
+              "quote": "expert-boredom window",
+              "reason": "This parameter has not been introduced. Its sentence count alone does not explain what is measured within the window or how it affects a finding.",
+              "edit": "Briefly explain what the expert-boredom window measures and which rule or decision uses it before describing the change from three to five sentences."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-astra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 2,
+          "marks": 1,
+          "usd": 0.04267,
+          "latency_s": 7.727,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 21,
+              "quote": "знает на уровне 0–1",
+              "reason": "The knowledge scale has not been introduced, so the reader cannot interpret which concepts count toward the limit.",
+              "edit": "Define the levels here: “не знает (уровень 0) или знает только по названию (уровень 1)”."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 56,
+              "quote": "окно скуки эксперта",
+              "reason": "This unexplained metric is needed to understand what the threshold change measures. Giving its length in sentences does not explain what is counted or what triggers a finding.",
+              "edit": "Briefly define which sentence properties are tracked within this window and how the window affects the rule before describing the change from three sentences to five."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-luna": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 4,
+          "marks": 5,
+          "usd": 0.07484,
+          "latency_s": 11.9,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 63,
+              "quote": "риторическая роль",
+              "reason": "The reader does not know discourse theory, and the extracted feature is named without explaining what it represents.",
+              "edit": "Define it as the sentence’s function in the explanation, with examples such as introducing a claim, giving an example, or drawing a conclusion."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "часть знаний со временем может стать «холодной»",
+              "reason": "The cognitive meaning of “cold” knowledge is unexplained. The reader cannot tell whether knowledge levels decrease, concepts are forgotten, or accessibility changes.",
+              "edit": "Explain what becoming “cold” means for the persona’s state and how it differs from not knowing a concept."
+            },
+            {
+              "rule_id": "REF001",
+              "line": 104,
+              "quote": "по решению D18",
+              "reason": "D18 has not been introduced or linked to a source, so the reviewer cannot locate the decision supporting this behavior.",
+              "edit": "Identify D18 as an entry in the decision log in `docs/CONCEPT.md` and provide a link or section reference here."
+            },
+            {
+              "rule_id": "REF001",
+              "line": 153,
+              "quote": "решение D17",
+              "reason": "This decision identifier appears without an earlier introduction or a source location.",
+              "edit": "Link D17 to its entry in `docs/CONCEPT.md` when first citing it."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 2,
+          "marks": 3,
+          "usd": 0.04633,
+          "latency_s": 6.575,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 23,
+              "quote": "риторическую роль",
+              "reason": "A reader unfamiliar with discourse theory cannot tell what kind of sentence information this extraction field represents.",
+              "edit": "Explain that this is the sentence’s function in the explanation, such as introducing a claim, giving an example, or drawing a conclusion."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 25,
+              "quote": "активность понятий",
+              "reason": "This cognitive-model concept is not explained. The reader cannot distinguish it from the reader’s knowledge of a concept or understand what state is updated.",
+              "edit": "Define concept activity as how readily a previously introduced concept is currently available to the reader, distinct from whether the reader knows it."
+            }
+          ]
+        },
+        "tutorial-db-index-en-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 3,
+          "marks": 2,
+          "usd": 0.03695,
+          "latency_s": 9.381,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 27,
+              "quote": "query planning",
+              "reason": "An ORM-only reader has not been told what query planning means; its explanation comes much later.",
+              "edit": "Replace with “choosing how to execute the query, including whether to use an index (query planning).”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 32,
+              "quote": "`JOIN` conditions",
+              "reason": "The reader has not been introduced to SQL joins or the columns used to match rows across tables.",
+              "edit": "Expand to “`JOIN` conditions, which match rows from different tables—for example, matching an order’s `user_id` to a user’s `id`.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 34,
+              "quote": "`GROUP BY` clauses",
+              "reason": "SQL grouping is not explained, and an ORM-only reader cannot be assumed to know what these clauses do.",
+              "edit": "Expand to “Sometimes `GROUP BY` clauses, which group rows with matching values to calculate summaries, such as the number of orders per user.”"
+            }
+          ]
+        },
+        "tutorial-event-loop-en-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 5,
+          "marks": 1,
+          "usd": 0.04746,
+          "latency_s": 16.008,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 13,
+              "quote": "async def greet(name):",
+              "reason": "This reader has never used async; the new function syntax is not explained until after the example and its output.",
+              "edit": "Before the example, explain that `async def` defines a coroutine function whose body does not run merely because it is called."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 15,
+              "quote": "await asyncio.sleep(1)",
+              "reason": "Neither `await` nor the async delay has been introduced, so the reader cannot interpret the example's central operation.",
+              "edit": "Before the example, explain that this line pauses the coroutine for one second while allowing the loop's thread to run other tasks, unlike `time.sleep`."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 20,
+              "quote": "await asyncio.gather(",
+              "reason": "The reader does not yet know that `gather` schedules the greetings to make progress concurrently and waits for both.",
+              "edit": "Introduce `asyncio.gather` before the example or add a comment explaining that it runs the greetings concurrently and waits for both to finish."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 26,
+              "quote": "asyncio.run(main())",
+              "reason": "The example uses the async program's entry point before explaining how it starts and manages the event loop.",
+              "edit": "Add an inline comment explaining that `asyncio.run` creates the loop, runs `main`, and closes the loop afterward."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 43,
+              "quote": "an awaitable operation",
+              "reason": "“Awaitable” is a new technical category; neither this sentence nor the following two explains what qualifies.",
+              "edit": "Define an awaitable as an object that can be used with `await`, such as a coroutine object returned by calling an `async def` function."
+            }
+          ]
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 0,
+          "marks": 1,
+          "usd": 0.02016,
+          "latency_s": 5.706,
+          "findings": []
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 3,
+          "marks": 3,
+          "usd": 0.04434,
+          "latency_s": 11.873,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 37,
+              "quote": "открытый ключ сервера",
+              "reason": "A reader unfamiliar with cryptography cannot distinguish this key from the keys that encrypt HTTP traffic, especially given their active misconception.",
+              "edit": "Explain that a public key can be shared, is paired with a private key kept by the server, and in modern TLS helps verify proof of possession of that private key rather than encrypting HTTP traffic."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 45,
+              "quote": "цепочка подписей",
+              "reason": "The text introduces a certificate signed by one trusted organization, but does not explain digital signatures or why several certificates form a chain. This blocks understanding of a relevant certificate-error check.",
+              "edit": "Explain that a digital signature lets the browser verify who issued a certificate and whether it was altered. Describe the chain from the server certificate through intermediate issuers to a root trusted by the browser; note that missing intermediate certificates can cause validation errors."
+            },
+            {
+              "rule_id": "LOD002",
+              "line": 63,
+              "quote": "сообщения рукопожатия не были незаметно изменены.",
+              "reason": "Exchanging messages protected by the derived keys does not by itself explain how earlier handshake messages are checked for alteration.",
+              "edit": "Explain that the concluding messages include a key-protected check computed over the preceding handshake messages, so differing records of that exchange cause verification to fail."
+            }
+          ]
+        }
+      }
+    },
+    "direct_astra_11rules": {
+      "arm": "direct_astra_11rules",
+      "model": "gpt-6-astra",
+      "n_rules": 11,
+      "exact": 15,
+      "overlaps": 15,
+      "docs_hit": 10,
+      "warnings": 46,
+      "overlaps_per_warning": 0.3261,
+      "per_rule_exact": {
+        "LOD003": 15
+      },
+      "per_rule_overlap": {
+        "LOD003": 14,
+        "LOD001": 1
+      },
+      "per_rule_warnings": {
+        "LOD003": 40,
+        "LOD001": 1,
+        "MIS001": 4,
+        "REF001": 1
+      },
+      "hit_marks_exact": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "airlint-reviewer-en-astra#m2:LOD003@L45",
+        "airlint-reviewer-en-luna#m2:LOD003@L68",
+        "airlint-reviewer-en-luna#m3:LOD003@L95",
+        "airlint-reviewer-en-terra#m2:LOD003@L87",
+        "airlint-reviewer-en-terra#m3:LOD003@L110",
+        "airlint-reviewer-ru-luna#m4:LOD003@L85",
+        "airlint-reviewer-ru-luna#m5:LOD003@L98",
+        "brainlint-reviewer-en-terra#m2:LOD003@L95",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "brainlint-reviewer-ru-luna#m2:LOD003@L65",
+        "brainlint-reviewer-ru-luna#m3:LOD003@L78",
+        "brainlint-reviewer-ru-terra#m3:LOD003@L31",
+        "tutorial-event-loop-en-terra#m1:LOD003@L43",
+        "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+      ],
+      "hit_marks_overlap": [
+        "airlint-reviewer-en-astra#m1:LOD003@L25",
+        "airlint-reviewer-en-astra#m2:LOD003@L45",
+        "airlint-reviewer-en-luna#m1:LOD001@L64",
+        "airlint-reviewer-en-luna#m2:LOD003@L68",
+        "airlint-reviewer-en-luna#m3:LOD003@L95",
+        "airlint-reviewer-en-terra#m3:LOD003@L110",
+        "airlint-reviewer-ru-luna#m4:LOD003@L85",
+        "airlint-reviewer-ru-luna#m5:LOD003@L98",
+        "brainlint-reviewer-en-terra#m2:LOD003@L95",
+        "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+        "brainlint-reviewer-ru-luna#m2:LOD003@L65",
+        "brainlint-reviewer-ru-luna#m3:LOD003@L78",
+        "brainlint-reviewer-ru-terra#m3:LOD003@L31",
+        "tutorial-event-loop-en-terra#m1:LOD003@L43",
+        "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+      ],
+      "usd_total": 0.67787,
+      "usd_per_doc": 0.056489,
+      "wall_s": 37.54,
+      "mean_doc_latency_s": 10.99,
+      "per_doc": {
+        "airlint-reviewer-en-astra": {
+          "exact": 2,
+          "overlaps": 2,
+          "warnings": 6,
+          "marks": 3,
+          "usd": 0.07038,
+          "latency_s": 15.406,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 18,
+              "quote": "each predicted breath group’s duration and air use",
+              "reason": "The reader does not yet know what a breath group is or that air use is a simulation. The definition arrives only at line 41.",
+              "edit": "Add: “A breath group is speech between simulated breaths; air use measures consumption of a modeled breath budget.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 25,
+              "quote": "phonemes",
+              "reason": "This phonetics term is not explained for a reader without phonetics knowledge.",
+              "edit": "Replace with “phonemes (individual speech-sound units, rather than written letters)”."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 37,
+              "quote": "stress clashes or long unstressed runs",
+              "reason": "The reader has not been taught spoken stress or what constitutes a clash or an unstressed run.",
+              "edit": "Explain that stress is spoken syllable emphasis, that clashes place emphasized syllables next to one another, and that unstressed runs lack that emphasis. Note that these patterns depend on pronunciation, not spelling alone."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 38,
+              "quote": "repeated falling cadences",
+              "reason": "The reader lacks the prosody knowledge needed to identify what pattern this rule measures.",
+              "edit": "Define the specific pattern Airlint calls a falling cadence in plain language, including which features of successive groups the rule compares."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 45,
+              "quote": "delimited modifiers; an explicitly installed spaCy model adds dependency-based checks",
+              "reason": "Neither the grammatical construction nor the dependency evidence is explained, leaving the reviewer unable to understand the difference between the two syntax backends.",
+              "edit": "Give an example of a delimited modifier and explain that dependency-based checks use parsed grammatical links between words, naming a check those links enable."
+            },
+            {
+              "rule_id": "LOD001",
+              "line": 47,
+              "quote": "contextual stress placement and `ё` restoration, then rule-based grapheme-to-phoneme conversion",
+              "reason": "Several unfamiliar Russian pronunciation operations are chained together without explaining their roles. The following sentence adds another undefined concept, “phonological word,” rather than unpacking them.",
+              "edit": "Explain the sequence as choosing syllable emphasis from context, restoring the Russian letter ё where written е omits it, and converting letters to speech sounds. Explain that a preposition and the following word can be treated as one pronunciation unit."
+            }
+          ]
+        },
+        "airlint-reviewer-en-luna": {
+          "exact": 2,
+          "overlaps": 3,
+          "warnings": 10,
+          "marks": 5,
+          "usd": 0.08741,
+          "latency_s": 15.155,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 5,
+              "quote": "breath groups",
+              "reason": "The reader does not know what unit of speech this names, and the nearby text does not define it.",
+              "edit": "Define breath groups as stretches of speech spoken between breaths."
+            },
+            {
+              "rule_id": "MIS001",
+              "line": 39,
+              "quote": "Airlint transforms a source document into a reading model and runs rules over that model",
+              "reason": "This conflicts with the reader's regex-only model of prose linting without explicitly correcting it.",
+              "edit": "Add: \"Rather than merely matching words with regular expressions, rules inspect a shared representation of how the text would be spoken.\""
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 45,
+              "quote": "stress",
+              "reason": "The reader lacks the phonetic meaning of stress, which later affects timing and rule findings.",
+              "edit": "Explain that stress is the relative emphasis placed on a syllable when a word is spoken."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 64,
+              "quote": "CMUdict pronunciations",
+              "reason": "The resource name does not tell this reader what pronunciation information the backend obtains.",
+              "edit": "Describe CMUdict as a pronunciation dictionary supplying speech-sound sequences and syllable stress, rather than deriving these directly from spelling."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 64,
+              "quote": "optional Kokoro predictions",
+              "reason": "Neither Kokoro nor the quantities it predicts are explained here; their explanation comes much later.",
+              "edit": "Replace with \"optional timing and pitch predictions from the Kokoro speech model.\""
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "grapheme-to-phoneme conversion",
+              "reason": "This specialized operation is unfamiliar to a developer without phonetics knowledge.",
+              "edit": "Add \"conversion from written letters to speech sounds.\""
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "optional Silero predictions",
+              "reason": "The reader cannot tell what Silero predicts or what role it plays in the backend.",
+              "edit": "Replace with \"optional timing and pitch predictions from the Silero speech model.\""
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 68,
+              "quote": "phonemes",
+              "reason": "The data model introduces phonemes as constituent objects without explaining what they represent.",
+              "edit": "Define phonemes as individual speech-sound units, distinct from written letters."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 83,
+              "quote": "pitch-contour monotony",
+              "reason": "The reader has no explanation of a pitch contour, so this module description does not identify the behavior being checked.",
+              "edit": "Explain that the check detects overly repetitive patterns of the voice rising and falling in pitch."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 95,
+              "quote": "repeated onset",
+              "reason": "Onset has a specialized syllable-related meaning that this reader does not know.",
+              "edit": "Replace with \"repeated syllable-initial consonant sounds\" or define onset alongside the example."
+            }
+          ]
+        },
+        "airlint-reviewer-en-terra": {
+          "exact": 2,
+          "overlaps": 1,
+          "warnings": 6,
+          "marks": 3,
+          "usd": 0.06908,
+          "latency_s": 11.556,
+          "findings": [
+            {
+              "rule_id": "MIS001",
+              "line": 11,
+              "quote": "The design combines language-specific pronunciation and syntax with a language-independent speech and breath model.",
+              "reason": "The reader believes prose linting is regex matching over words. This describes a different architecture without explicitly correcting that assumption.",
+              "edit": "Add: “Airlint is not just regex matching over written words: its rules also consume pronunciation data and a simulated reading.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 62,
+              "quote": "air-tank simulation and breath groups",
+              "reason": "Neither concept has been introduced, so the reader cannot interpret this pipeline stage until the later simulation section.",
+              "edit": "Add a brief gloss here: “simulated breath supply and speech spans between refills.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 81,
+              "quote": "Phoneme",
+              "reason": "This unfamiliar phonetics concept is presented as a known unit in the data hierarchy; its later use in timing calculations does not define it.",
+              "edit": "After the diagram, explain that a phoneme is a speech-sound unit, not a written letter, and that syllables contain these units."
+            },
+            {
+              "rule_id": "MIS001",
+              "line": 86,
+              "quote": "uses pySBD segmentation, numeral expansion, and a bundled CMU pronunciation dictionary.",
+              "reason": "The reader assumes syllable and stress counts can be obtained from spelling. Naming a pronunciation dictionary does not explicitly correct that assumption or explain its relevance.",
+              "edit": "Explain that spelling alone does not reliably determine syllables or stress, so English analysis uses dictionary pronunciations where available."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 87,
+              "quote": "stress placement, and rule-based grapheme-to-phoneme conversion",
+              "reason": "The reader lacks the phonetics background needed to understand these operations; the later abbreviation “G2P” does not explain them.",
+              "edit": "Gloss stress placement as identifying emphasized syllables and grapheme-to-phoneme conversion (G2P) as converting written letters into estimated speech sounds."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 110,
+              "quote": "repeated falls",
+              "reason": "The table does not say what falls—pitch, stress, or something in the breath simulation—so this rule purpose is opaque to the reader.",
+              "edit": "Replace “repeated falls” with a plain-language description of the falling pattern the rule actually detects, specifying what falls and across which units."
+            }
+          ]
+        },
+        "airlint-reviewer-ru-luna": {
+          "exact": 2,
+          "overlaps": 2,
+          "warnings": 5,
+          "marks": 5,
+          "usd": 0.07839,
+          "latency_s": 13.319,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 43,
+              "quote": "Token → Syllable → Phoneme",
+              "reason": "The reader knows programming structures but not phonetics. The hierarchy introduces Phoneme without explaining what it represents or how it differs from a written letter.",
+              "edit": "Gloss the hierarchy as tokens containing syllables and syllables containing phonemes; explain that phonemes are sound units rather than letters."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "дыхательные группы",
+              "reason": "This is an undefined unit of the breathing model. The reader cannot tell which stretches of text are grouped together, although AIR rules later measure their length.",
+              "edit": "Define a breathing group as a stretch read between breaths, and state how the model identifies its boundaries."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 85,
+              "quote": "CMUdict",
+              "reason": "The resource is named without explaining its contents or role. A backend developer unfamiliar with speech processing cannot infer what pronunciation.py obtains from it.",
+              "edit": "Identify CMUdict as an English pronunciation dictionary that maps words to sound sequences and stress information."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 98,
+              "quote": "Однообразие интонационных контуров; для этой проверки требуется backend с данными о pitch.",
+              "reason": "Neither 'intonation contour' nor 'pitch' is connected to the earlier mention of tone height. The reader cannot determine what data this rule compares or requires.",
+              "edit": "Explain that pitch means voice tone height and that an intonation contour is its pattern of change across a phrase."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 146,
+              "quote": "Путь с `auto`, `rules` и `tts` может отличаться.",
+              "reason": "These configuration values have not been introduced as modes or tied to a setting. The following checklist does not explain their selection behavior, leaving the reviewer unable to identify the required execution paths.",
+              "edit": "Name the setting that accepts these values and briefly explain which analysis path each value selects, including how auto chooses and when fallback is permitted."
+            }
+          ]
+        },
+        "brainlint-reviewer-en-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 3,
+          "marks": 2,
+          "usd": 0.0525,
+          "latency_s": 10.368,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 95,
+              "quote": "pace thresholds",
+              "reason": "The guide does not explain what aspect of reading pace these thresholds measure or constrain, so this reader cannot interpret that part of a persona configuration.",
+              "edit": "State what the pace thresholds limit and identify the relevant configuration fields."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 95,
+              "quote": "3` (automated chunk)",
+              "reason": "“Automated chunk” is a reading-research concept unfamiliar to this reader; the label does not explain what knowledge level 3 means for extraction or rule decisions.",
+              "edit": "Explain level 3 in plain language and state how rules should treat concepts at that level."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 108,
+              "quote": "the divergence matrix",
+              "reason": "No matrix has been introduced, and the reader cannot tell what its rows, columns, or values represent when reviewing report output.",
+              "edit": "Describe what `texts[].summary.personas` records, including its dimensions and the meaning of its values."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-astra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 2,
+          "marks": 1,
+          "usd": 0.04925,
+          "latency_s": 9.434,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 21,
+              "quote": "понятия, которые читатель знает на уровне 0–1",
+              "reason": "The numeric knowledge levels have not been defined yet, so the reader cannot interpret what the displayed count measures.",
+              "edit": "Explain here that 0 means unfamiliar and 1 means having heard the name without understanding the concept."
+            },
+            {
+              "rule_id": "MIS001",
+              "line": 37,
+              "quote": "`Extractor` возвращает одну общую `Extraction` на предложение; `Decider` интерпретирует её отдельно для каждого читателя.",
+              "reason": "The component names do not explicitly correct the reader’s beliefs that the model judges difficulty and that each persona requires a separate model call. The reader could interpret Decider as making those calls.",
+              "edit": "Explicitly distinguish extraction from reader-specific evaluation: explain which component would use the model, that its extraction is shared across personas, and that reader-specific decisions do not require separate model calls. Preserve the distinction between the planned model backend and the current replay backend."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-luna": {
+          "exact": 2,
+          "overlaps": 2,
+          "warnings": 3,
+          "marks": 5,
+          "usd": 0.07472,
+          "latency_s": 11.495,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 65,
+              "quote": "часть знаний со временем может стать «холодной»",
+              "reason": "“Cold” knowledge is a specialized state in the reader model, but the reader is not told what changes or how this affects later checks.",
+              "edit": "Explain what makes knowledge “cold” and how a later mention is treated differently from a mention of an unknown concept."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 78,
+              "quote": "`load_ceiling` и `informativeness_floor` — пороги анализа.",
+              "reason": "Calling these fields analysis thresholds does not explain what they measure. Their meaning matters when reviewing rule logic, especially the unfamiliar notion of informativeness.",
+              "edit": "Define the quantity bounded by each field, which direction triggers a finding, and whether those calculations are implemented or only planned."
+            },
+            {
+              "rule_id": "REF001",
+              "line": 104,
+              "quote": "по решению D18",
+              "reason": "D18 is cited before the decision log or its location has been introduced, leaving the reviewer without a usable source for this extraction contract.",
+              "edit": "Identify the source at first mention: “по решению D18 в журнале решений docs/CONCEPT.md”."
+            }
+          ]
+        },
+        "brainlint-reviewer-ru-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 2,
+          "marks": 3,
+          "usd": 0.04891,
+          "latency_s": 6.151,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 23,
+              "quote": "риторическую роль",
+              "reason": "This discourse-analysis concept is not explained for a reader unfamiliar with discourse theory, leaving part of the extraction output unclear.",
+              "edit": "Add a brief gloss in Russian: «риторическую роль — функцию предложения в объяснении, например определение, пример или вывод»."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 31,
+              "quote": "начальные уровни знаний понятий от 0 до 3",
+              "reason": "The numerical knowledge scale is introduced without explaining its levels. The reviewer cannot tell how persona knowledge should affect rule decisions.",
+              "edit": "Define what each value from 0 to 3 means according to the project's persona schema, either here or in a short adjacent table."
+            }
+          ]
+        },
+        "tutorial-db-index-en-luna": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 3,
+          "marks": 2,
+          "usd": 0.03713,
+          "latency_s": 8.736,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 27,
+              "quote": "query planning",
+              "reason": "This ORM-only reader has not been told what query planning means. Its explanation comes much later.",
+              "edit": "Replace with “deciding how to execute the query—for example, whether to use an index or scan the table.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 32,
+              "quote": "`JOIN` conditions",
+              "reason": "The reader may have loaded related records through an ORM without knowing what a SQL JOIN does.",
+              "edit": "Add “—conditions that match related rows across tables, such as matching an order’s user_id to a user’s id.”"
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 34,
+              "quote": "`GROUP BY` clauses",
+              "reason": "SQL grouping has not been explained, and ORM experience alone does not establish familiarity with it.",
+              "edit": "Add “—grouping rows to calculate results per category, such as the number of orders per user.”"
+            }
+          ]
+        },
+        "tutorial-event-loop-en-terra": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 4,
+          "marks": 1,
+          "usd": 0.04764,
+          "latency_s": 15.506,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 13,
+              "quote": "async def greet(name):",
+              "reason": "This synchronous Python reader encounters `async def` before learning how it differs from `def`; the explanation comes only after the example and its output.",
+              "edit": "Before the example, explain that `async def` defines a coroutine function whose execution is managed by asyncio, and that calling it does not immediately run its body."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 15,
+              "quote": "await asyncio.sleep(1)",
+              "reason": "Neither `await` nor the async delay has been introduced, so the reader cannot yet interpret this line or distinguish it from a thread-blocking sleep.",
+              "edit": "Before the example, explain that this line pauses the current coroutine for about one second while allowing the event-loop thread to run other tasks."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 20,
+              "quote": "await asyncio.gather(",
+              "reason": "The example relies on `gather` to arrange overlapping execution, but its role is not explained until the later keyword list.",
+              "edit": "Introduce `gather` before the example as the operation that runs the supplied coroutines concurrently and waits for all of them to finish."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 43,
+              "quote": "an awaitable operation",
+              "reason": "“Awaitable” is used to explain `await` without identifying what objects can be awaited. The following bullets reuse the term rather than define it.",
+              "edit": "Add: “An awaitable is an object accepted by `await`, such as the coroutine object returned by calling an `async def` function.”"
+            }
+          ]
+        },
+        "tutorial-git-rebase-ru-astra": {
+          "exact": 0,
+          "overlaps": 0,
+          "warnings": 0,
+          "marks": 1,
+          "usd": 0.01969,
+          "latency_s": 3.928,
+          "findings": []
+        },
+        "tutorial-tls-handshake-ru-luna": {
+          "exact": 1,
+          "overlaps": 1,
+          "warnings": 2,
+          "marks": 3,
+          "usd": 0.04277,
+          "latency_s": 10.8,
+          "findings": [
+            {
+              "rule_id": "LOD003",
+              "line": 37,
+              "quote": "открытый ключ сервера",
+              "reason": "The reader has no cryptography background, and the text does not explain what makes this key public or what it is used for.",
+              "edit": "Explain that this key may be shared publicly and, in modern TLS, lets the browser verify proof that the server holds the corresponding private key. Distinguish it from the keys used to encrypt HTTP traffic."
+            },
+            {
+              "rule_id": "LOD003",
+              "line": 45,
+              "quote": "цепочка подписей",
+              "reason": "Only a certificate signed by one certification authority has been introduced. The reader cannot yet understand a chain of signatures or diagnose an incomplete certificate chain.",
+              "edit": "Explain that the server certificate can be signed by an intermediate authority whose certificate leads to a trusted root. Add that the server must supply the necessary intermediate certificates."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "comparison": {
+    "decide_v7_only_vs_astra5": [
+      "airlint-reviewer-en-terra#m2:LOD003@L87",
+      "airlint-reviewer-ru-luna#m3:LOD003@L50",
+      "brainlint-reviewer-ru-luna#m3:LOD003@L78",
+      "brainlint-reviewer-ru-terra#m2:LOD002@L27",
+      "brainlint-reviewer-ru-terra#m3:LOD003@L31"
+    ],
+    "astra5_only_vs_decide_v7": [
+      "airlint-reviewer-ru-luna#m5:LOD003@L98",
+      "brainlint-reviewer-ru-luna#m2:LOD003@L65",
+      "brainlint-reviewer-ru-terra#m1:LOD003@L25",
+      "tutorial-event-loop-en-terra#m1:LOD003@L43"
+    ],
+    "both_decide_v7_and_astra5": [
+      "airlint-reviewer-en-astra#m1:LOD003@L25",
+      "airlint-reviewer-en-astra#m2:LOD003@L45",
+      "airlint-reviewer-en-astra#m3:LOD003@L47",
+      "airlint-reviewer-en-luna#m1:LOD001@L64",
+      "airlint-reviewer-en-luna#m2:LOD003@L68",
+      "airlint-reviewer-en-luna#m3:LOD003@L95",
+      "airlint-reviewer-en-terra#m3:LOD003@L110",
+      "airlint-reviewer-ru-luna#m4:LOD003@L85",
+      "brainlint-reviewer-en-terra#m2:LOD003@L95",
+      "brainlint-reviewer-ru-astra#m1:LOD003@L21",
+      "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+    ],
+    "decide_v7_only_vs_astra11": [
+      "airlint-reviewer-en-astra#m3:LOD003@L47",
+      "airlint-reviewer-en-terra#m2:LOD003@L87",
+      "airlint-reviewer-ru-luna#m3:LOD003@L50",
+      "brainlint-reviewer-ru-terra#m2:LOD002@L27"
+    ],
+    "astra11_only_vs_decide_v7": [
+      "airlint-reviewer-ru-luna#m5:LOD003@L98",
+      "brainlint-reviewer-ru-luna#m2:LOD003@L65",
+      "tutorial-event-loop-en-terra#m1:LOD003@L43"
+    ],
+    "luna5_only_vs_decide_v7": [
+      "tutorial-event-loop-en-terra#m1:LOD003@L43"
+    ],
+    "decide_v7_only_vs_luna5": [
+      "airlint-reviewer-en-astra#m2:LOD003@L45",
+      "airlint-reviewer-en-astra#m3:LOD003@L47",
+      "airlint-reviewer-en-luna#m1:LOD001@L64",
+      "airlint-reviewer-en-luna#m2:LOD003@L68",
+      "airlint-reviewer-en-luna#m3:LOD003@L95",
+      "airlint-reviewer-en-terra#m2:LOD003@L87",
+      "airlint-reviewer-en-terra#m3:LOD003@L110",
+      "airlint-reviewer-ru-luna#m3:LOD003@L50",
+      "airlint-reviewer-ru-luna#m4:LOD003@L85",
+      "brainlint-reviewer-en-terra#m2:LOD003@L95",
+      "brainlint-reviewer-ru-luna#m3:LOD003@L78",
+      "brainlint-reviewer-ru-terra#m2:LOD002@L27",
+      "brainlint-reviewer-ru-terra#m3:LOD003@L31",
+      "tutorial-tls-handshake-ru-luna#m1:LOD003@L45"
+    ]
+  }
+}
