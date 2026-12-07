@@ -1,0 +1,703 @@
+{
+  "study": "recording-noise",
+  "issue": 412,
+  "costs": {
+    "run1": {
+      "goldens_usd": 0.0972,
+      "d9_usd": 0.493995,
+      "total_usd": 0.591195,
+      "elapsed_s": 513.31
+    },
+    "run2": {
+      "goldens_usd": 0.088143,
+      "d9_usd": 0.489609,
+      "total_usd": 0.577752,
+      "elapsed_s": 502.3
+    }
+  },
+  "total_usd": 1.168947,
+  "luna_golden": {
+    "LOD001": {
+      "hits": {
+        "runs": [
+          1,
+          1,
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          2,
+          2,
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      }
+    },
+    "LOD002": {
+      "hits": {
+        "runs": [
+          2,
+          2,
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          1,
+          1,
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          2,
+          3,
+          3
+        ],
+        "min": 2,
+        "max": 3,
+        "span": 1
+      }
+    },
+    "LOD003": {
+      "hits": {
+        "runs": [
+          4,
+          4,
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          17,
+          14,
+          20
+        ],
+        "min": 14,
+        "max": 20,
+        "span": 6
+      }
+    },
+    "MEM001": {
+      "hits": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          4,
+          4,
+          4
+        ],
+        "min": 4,
+        "max": 4,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      }
+    },
+    "MIS001": {
+      "hits": {
+        "runs": [
+          4,
+          4,
+          3
+        ],
+        "min": 3,
+        "max": 4,
+        "span": 1
+      },
+      "misses": {
+        "runs": [
+          0,
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 1,
+        "span": 1
+      },
+      "false_positives": {
+        "runs": [
+          4,
+          5,
+          4
+        ],
+        "min": 4,
+        "max": 5,
+        "span": 1
+      }
+    },
+    "QUD001": {
+      "hits": {
+        "runs": [
+          1,
+          1,
+          1
+        ],
+        "min": 1,
+        "max": 1,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          3,
+          3,
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      }
+    },
+    "QUD002": {
+      "hits": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "min": 6,
+        "max": 6,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      }
+    },
+    "QUD003": {
+      "hits": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          3,
+          3,
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      }
+    },
+    "RED001": {
+      "hits": {
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "min": 6,
+        "max": 6,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          12,
+          12,
+          12
+        ],
+        "min": 12,
+        "max": 12,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          2,
+          3,
+          2
+        ],
+        "min": 2,
+        "max": 3,
+        "span": 1
+      }
+    },
+    "RED002": {
+      "hits": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          2,
+          2,
+          2
+        ],
+        "min": 2,
+        "max": 2,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      }
+    },
+    "REF001": {
+      "hits": {
+        "runs": [
+          3,
+          3,
+          3
+        ],
+        "min": 3,
+        "max": 3,
+        "span": 0
+      },
+      "misses": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      },
+      "false_positives": {
+        "runs": [
+          2,
+          1,
+          3
+        ],
+        "min": 1,
+        "max": 3,
+        "span": 2
+      }
+    },
+    "ok": {
+      "hits": {
+        "runs": [
+          283,
+          285,
+          278
+        ],
+        "min": 278,
+        "max": 285,
+        "span": 7
+      },
+      "misses": {
+        "runs": [
+          19,
+          17,
+          24
+        ],
+        "min": 17,
+        "max": 24,
+        "span": 7
+      },
+      "false_positives": {
+        "runs": [
+          0,
+          0,
+          0
+        ],
+        "min": 0,
+        "max": 0,
+        "span": 0
+      }
+    }
+  },
+  "luna_d9": {
+    "exact": {
+      "runs": [
+        15,
+        12,
+        16
+      ],
+      "min": 12,
+      "max": 16,
+      "span": 4
+    },
+    "overlaps": {
+      "runs": [
+        16,
+        12,
+        19
+      ],
+      "min": 12,
+      "max": 19,
+      "span": 7
+    },
+    "docs_hit": {
+      "runs": [
+        9,
+        9,
+        10
+      ],
+      "min": 9,
+      "max": 10,
+      "span": 1
+    },
+    "warnings": {
+      "runs": [
+        125,
+        110,
+        116
+      ],
+      "min": 110,
+      "max": 125,
+      "span": 15
+    }
+  },
+  "d9_per_doc": {
+    "airlint-reviewer-en-astra": {
+      "exact": [
+        3,
+        3,
+        3
+      ],
+      "overlaps": [
+        3,
+        2,
+        3
+      ],
+      "warnings": [
+        19,
+        19,
+        16
+      ]
+    },
+    "airlint-reviewer-en-luna": {
+      "exact": [
+        2,
+        1,
+        2
+      ],
+      "overlaps": [
+        3,
+        2,
+        4
+      ],
+      "warnings": [
+        23,
+        22,
+        23
+      ]
+    },
+    "airlint-reviewer-en-terra": {
+      "exact": [
+        2,
+        2,
+        2
+      ],
+      "overlaps": [
+        2,
+        1,
+        2
+      ],
+      "warnings": [
+        27,
+        17,
+        20
+      ]
+    },
+    "airlint-reviewer-ru-luna": {
+      "exact": [
+        3,
+        2,
+        2
+      ],
+      "overlaps": [
+        2,
+        2,
+        2
+      ],
+      "warnings": [
+        12,
+        8,
+        10
+      ]
+    },
+    "brainlint-reviewer-en-terra": {
+      "exact": [
+        1,
+        1,
+        1
+      ],
+      "overlaps": [
+        1,
+        1,
+        1
+      ],
+      "warnings": [
+        7,
+        4,
+        7
+      ]
+    },
+    "brainlint-reviewer-ru-astra": {
+      "exact": [
+        1,
+        0,
+        1
+      ],
+      "overlaps": [
+        1,
+        0,
+        1
+      ],
+      "warnings": [
+        2,
+        0,
+        4
+      ]
+    },
+    "brainlint-reviewer-ru-luna": {
+      "exact": [
+        1,
+        1,
+        3
+      ],
+      "overlaps": [
+        1,
+        1,
+        3
+      ],
+      "warnings": [
+        14,
+        11,
+        13
+      ]
+    },
+    "brainlint-reviewer-ru-terra": {
+      "exact": [
+        1,
+        1,
+        1
+      ],
+      "overlaps": [
+        2,
+        1,
+        1
+      ],
+      "warnings": [
+        6,
+        6,
+        6
+      ]
+    },
+    "tutorial-db-index-en-luna": {
+      "exact": [
+        0,
+        0,
+        0
+      ],
+      "overlaps": [
+        0,
+        0,
+        0
+      ],
+      "warnings": [
+        6,
+        4,
+        2
+      ]
+    },
+    "tutorial-event-loop-en-terra": {
+      "exact": [
+        0,
+        0,
+        0
+      ],
+      "overlaps": [
+        0,
+        1,
+        0
+      ],
+      "warnings": [
+        5,
+        4,
+        2
+      ]
+    },
+    "tutorial-git-rebase-ru-astra": {
+      "exact": [
+        0,
+        0,
+        0
+      ],
+      "overlaps": [
+        0,
+        0,
+        1
+      ],
+      "warnings": [
+        0,
+        3,
+        2
+      ]
+    },
+    "tutorial-tls-handshake-ru-luna": {
+      "exact": [
+        1,
+        1,
+        1
+      ],
+      "overlaps": [
+        1,
+        1,
+        1
+      ],
+      "warnings": [
+        4,
+        12,
+        11
+      ]
+    }
+  },
+  "flip_rates": {
+    "golden": {
+      "stage1_trigger": {
+        "flips": 15,
+        "total_cells": 432,
+        "flip_rate": 0.0347
+      },
+      "stage2_rule_choice": {
+        "flips": 37,
+        "common_cells_ge2": 183,
+        "flip_rate": 0.2022
+      },
+      "stage3_gate_pass": {
+        "flips": 24,
+        "common_cells_ge2": 91,
+        "flip_rate": 0.2637
+      },
+      "final_sentence_persona_rule": {
+        "flips": 44,
+        "total_cells": 2160,
+        "flip_rate_all_cells": 0.0204,
+        "ever_fired_cells": 85,
+        "flip_rate_among_fired": 0.5176
+      }
+    },
+    "d9": {
+      "stage1_trigger": {
+        "flips": 287,
+        "total_cells": 1056,
+        "flip_rate": 0.2718
+      },
+      "stage2_rule_choice": {
+        "flips": 130,
+        "common_cells_ge2": 420,
+        "flip_rate": 0.3095
+      },
+      "stage3_gate_pass": {
+        "flips": 52,
+        "common_cells_ge2": 150,
+        "flip_rate": 0.3467
+      },
+      "final_sentence_persona_rule": {
+        "flips": 164,
+        "total_cells": 5280,
+        "flip_rate_all_cells": 0.0311,
+        "ever_fired_cells": 210,
+        "flip_rate_among_fired": 0.781
+      }
+    }
+  }
+}
