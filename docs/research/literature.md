@@ -810,3 +810,265 @@ as far as checked).
    `assumption`.
 5. Paywalled and unread: Kintsch & van Dijk 1978 (buffer size), Chi 2008 (2013 used instead),
    the books (Kintsch 1998, Gernsbacher 1990, Clark 1996, Kamp & Reyle 1993, Mayer 2020).
+
+---
+
+## E. Detection methods and the limits of LLM judges (added for #430)
+
+Issue: [#430](https://github.com/kmmbvnr/brainlint/issues/430). Sections A–D cover the reading
+mechanisms behind each warning. This section collects work on **how to detect** each problem
+automatically, and on the known limits of LLM judges and LLM-simulated readers. Those limits
+bear directly on the current `decider: luna` design.
+
+**Lower check level for this section.** These sources were found by web search on 2026-12-07.
+Only the search-result excerpts were read, so the check level is `search excerpt`, which is
+below `abstract`. Authors are listed only where the record showed them; otherwise the entry gives
+the venue or arXiv ID. No entry here is evidence yet. Before a source is cited in a decision,
+verify it with the protocol at the top of this file.
+
+Several sources are 2025–2026 arXiv preprints without peer review.
+
+### E1. Undefined term (LOD003)
+
+**Guo, Y., Chang, J. C., Antoniak, M., Bransom, E., Cohen, T., Wang, L. L., & August, T. (2024).**
+Personalized jargon identification for enhanced interdisciplinary communication. *Proceedings of
+NAACL 2024*, 4535–4550. <https://doi.org/10.18653/v1/2024.naacl-long.255>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** It frames jargon detection per reader rather than per corpus, with more than
+  10K term-familiarity annotations from 11 CS researchers on terms from 100 abstracts.
+- **What it found.** Familiarity depended on the reader's background. A profile built from the
+  reader's own publications predicted best, and zero-shot prompting was a strong baseline.
+- **For brainlint.** It is the closest published task to LOD003 with a persona overlay. Its
+  annotations are an external, non-brainlint test set for term familiarity (English, CS only).
+  Code: `github.com/talaugust/PersonalizedJargon`.
+
+A 2025 follow-up fine-tunes a per-reader LoRA on the same data (arXiv:2505.16227).
+
+**Head, A., Lo, K., Kang, D., et al. (2021).** Augmenting scientific papers with just-in-time,
+position-sensitive definitions of terms and symbols (ScholarPhi). *CHI 2021*.
+<https://arxiv.org/abs/2009.14237>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** It shows the reader the most recent definition of a term **before the current
+  position**.
+- **What it found.** A lab study with 27 researchers found that readers answered term-dependent
+  questions faster.
+- **For brainlint.** This is the deterministic "nearest earlier definition" lookup. It speaks to
+  the `introduced_in_context` false positives: 39% of golden FPs in #390, and the same-sentence
+  share in #397 Step 0. It does not cover same-sentence glosses.
+
+### E2. Missing bridge and implicit questions (LOD002, QUD)
+
+**Wu, Y., Sheffield, W., Mahowald, K., & Li, J. J. (2023).** Elaborative simplification as
+implicit questions under discussion. *EMNLP 2023*. <https://aclanthology.org/2023.emnlp-main.336>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** It treats an added explanation as the answer to an implicit reader question.
+  ElabQUD has 1.3K elaborations from Newsela with their implicit questions.
+- **What it found.** Generating the question first, then the elaboration, improved quality.
+  End-to-end models produced elaborations that drifted from the context.
+- **For brainlint.** It suggests a two-step LOD002: name the reader's unanswered question, then
+  judge whether the text answers it in time.
+
+**Wu, Y., et al. (2023).** QUDeval: The evaluation of questions under discussion discourse parsing.
+*EMNLP 2023*. <https://aclanthology.org/2023.emnlp-main.325>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it found.** Modern LLMs still find it hard to satisfy all QUD constraints, and automatic
+  metrics approximated parser quality poorly.
+- **Related work.** The same group's QSalience asks which inquisitive questions are worth
+  answering. That is a candidate criterion for when a missing bridge matters. It was seen only
+  through a secondary mention and is not resolved.
+- **For brainlint.** It is a caution for QUD002 and QUD003.
+
+**C2-Faith (2026).** arXiv:2603.05167. <https://arxiv.org/pdf/2603.05167>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** A test of whether LLM judges detect deleted intermediate inferences in verified
+  reasoning chains, and whether they can locate them.
+- **What it found.** All judges detected better than they located.
+- **For brainlint.** This matches LOD002's gap between overlap and exact line on D9 (1/3
+  overlaps, 0/3 exact in #419).
+
+**StepGap (2026).** arXiv:2605.24733. <https://arxiv.org/pdf/2605.24733>
+Status: unverified. Checked: `search excerpt`.
+A hybrid NLI and LLM checker for step-level evidence gaps, with a "missing bridge" label. It
+argues that question-level F1 rewards checkers that flag every step, so only step-level F1 tells
+them apart. The same argument applies to scoring brainlint by document (`docs_hit`).
+
+**CaT-Bench (2024).** Causal and temporal step dependencies in plans.
+<https://par.nsf.gov/servlets/purl/10563011>
+Status: unverified. Checked: `search excerpt`.
+LLMs judged step dependencies close to chance. This is a caution for any "does sentence B depend
+on A?" verifier, including #401 and #426.
+
+### E3. Misconception clash (MIS001)
+
+**Kendeou, P., & O'Brien, E. J. (2014)**, the Knowledge Revision Components (KReC) framework.
+Recent review: *Educational Psychology Review* (2024),
+<https://link.springer.com/article/10.1007/s10648-024-09885-y>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** Revision requires coactivation of the old belief and the new information,
+  their integration, and the new information winning the competition for activation. A
+  refutation text states the misconception, marks it as false, and gives the explanation.
+- **For brainlint.** These are three checkable parts of an MIS001 "addressed" judgment. They
+  agree with the bare-denial versus mechanism distinction from #274: a bare "this is not so"
+  does not integrate anything.
+- **Related work.** KReC-MD extends the framework to multiple documents.
+
+### E4. Lost reference and cold concept (REF001, MEM001)
+
+**Accessibility theory (Ariel) and corpus tests.**
+- Review table: <https://pmc.ncbi.nlm.nih.gov/articles/PMC4467536/table/T5>.
+- Schiborr (2017), spoken English:
+  <https://www.uni-muenster.de/imperia/md/content/Sprachwissenschaft/6_isslac3-abstract_schiborr.pdf>.
+- Vonk, Hustinx & Simons (1992), *Language and Cognitive Processes*:
+  <https://pure.mpg.de/pubman/item/item_1695298_1/component/file_1695297/Vonk_Lang_%26_Cogn_Process_1992.pdf>.
+
+Status: unverified. Checked: `search excerpt`.
+
+- **What they found.** A more explicit referring expression is needed as distance to the
+  antecedent grows. Corpus data mostly support only a two-way split: pronoun or zero versus
+  lexical NP. An episode boundary lowers accessibility beyond raw distance.
+- **For brainlint.** This suggests a deterministic REF001/MEM001 trigger: a pronoun or "this X"
+  after a paragraph or section boundary, or at long distance from its antecedent. It complements
+  the 1-clause hot window in section C.
+
+**Tzeng, Y., van den Broek, P., Kendeou, P., & Lee, C. (2005).** The computational implementation
+of the landscape model. *Behavior Research Methods*. <https://doi.org/10.3758/BF03192695>
+Also: Yeari & van den Broek (2016), <https://doi.org/10.3758/s13428-016-0749-6>.
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** Concept activation rises and falls across reading cycles. The reading purpose
+  sets the standard of coherence, which changes what stays available. The 2016 version
+  simulated bridging inferences and recall.
+- **For brainlint.** It is the closest computational reading model to the activation-and-goal
+  reader state (D13, D22). Its equations have not been read.
+
+### E5. Redundancy and deletion-safe shortening (RED001, `brainlint shorten`)
+
+**Durrett, G., Berg-Kirkpatrick, T., & Klein, D. (2016).** Learning-based single-document
+summarization with compression and anaphoricity constraints. *ACL 2016*.
+<https://arxiv.org/abs/1603.08887>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** For every pronoun kept in the output, the antecedent is kept too, or the
+  pronoun is rewritten as a full mention.
+- **For brainlint.** It adds a third outcome to a cut, beside accept and refuse: **accept with
+  rewrite**. Relevant to #426.
+
+**Clarke, J., & Lapata, M. (2007, 2010).** Discourse constraints for document compression.
+<https://aclanthology.org/J10-3005>
+Status: unverified. Checked: `search excerpt`.
+Centering and lexical-chain constraints inside an ILP compressor beat a discourse-agnostic
+baseline. It is a structural alternative to asking an LLM whether a cut is safe.
+
+**Trienes, J., et al. (2024).** InfoLossQA. arXiv:2401.16475.
+<https://arxiv.org/abs/2401.16475>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** It measures information lost in LLM simplifications with QA pairs: 1,000 pairs
+  from 104 simplified medical abstracts.
+- **What it found.** Models struggled to identify the loss themselves.
+- **For brainlint.** It is the published form of the reader-question coverage metric from #401,
+  and an argument for an external verifier.
+
+### E6. Faithfulness of retellings (unsupported additions)
+
+**Zha, Y., Yang, Y., Li, R., & Hu, Z. (2023).** AlignScore: Evaluating factual consistency with a
+unified alignment function. *ACL 2023*. <https://aclanthology.org/2023.acl-long.634>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** A 355M-parameter alignment model trained on about 4.7M examples. It matched or
+  beat GPT-4-based metrics.
+- **For brainlint.** It is a candidate **local, deterministic, offline** support check for
+  retellings (#401 Pilot 2, arm B2), and it could run in CI.
+
+**INFUSE (2024).** Fine-grained NLI-based faithfulness evaluation for diverse summarisation tasks.
+arXiv:2402.17630. <https://arxiv.org/abs/2402.17630>
+Status: unverified. Checked: `search excerpt`.
+It retrieves a minimal supporting context for each summary sentence, instead of pairing sentence
+with sentence. This addresses SummaC's limit with cross-sentence support.
+
+**Caution:** "Do automatic factuality metrics measure factuality?" arXiv:2411.16638,
+<https://arxiv.org/abs/2411.16638>. Status: unverified. Checked: `search excerpt`.
+SummaC, UniEval and AlignScore were overly sensitive to benign edits.
+
+### E7. Audience adaptation and LLM-simulated readers
+
+**ELI-Why (2025).** arXiv:2506.14200. <https://arxiv.org/abs/2506.14200>
+Status: unverified. Checked: `search excerpt`.
+
+- **What it is.** 13.4K "why" questions explained at elementary, high-school and graduate level.
+- **What it found.** GPT-4 explanations matched the intended level about 50% of the time, against
+  79% for lay human explanations. Prompting for the audience alone was not enough.
+
+**Qiu, Rudzicz & Zhu (2024).** Scenarios and approaches for situated natural language
+explanations. arXiv:2406.05035. <https://arxiv.org/abs/2406.05035>
+Status: unverified. Checked: `search excerpt`.
+100 explananda, each with three audiences and human reference explanations. It is a possible
+test set for persona-conditioned judgments.
+
+**Curse of knowledge in LLMs.**
+
+- **Difficulty prediction.** More than 20 LLMs agreed only moderately with human difficulty
+  ratings of exam questions, and role-playing weaker students barely changed the result.
+  - Source: secondary coverage only,
+    <https://the-decoder.com/the-curse-of-knowledge-means-smarter-ai-models-arent-better-at-understanding-human-learning-gaps/>.
+  - The primary paper was not found. Status: unresolved.
+- **Role-play leaks knowledge.** Role-playing characters used content they could not have known,
+  in arXiv:2610.17327, <https://arxiv.org/abs/2610.17327>.
+- **Simulated novices are too coherent.** LLM "think-aloud" novices were overly coherent,
+  verbose and confident, in arXiv:2602.01015, <https://arxiv.org/abs/2602.01015>.
+
+These extend B7. Together they support D1 and D6: keep the reader as an explicit knowledge
+state, and calibrate against real readers rather than against LLM adjudicators alone. They are
+relevant to #424.
+
+### E8. Judge biases and run-to-run instability (Stage 3, #412, #423)
+
+**Yes/no bias.**
+- Braun (2025), "Acquiescence bias in large language models", arXiv:2509.08480,
+  <https://arxiv.org/abs/2509.08480>.
+- Lu et al. (2025), binary versus continuous judgments, arXiv:2504.19445,
+  <https://arxiv.org/abs/2504.19445>.
+
+Status: unverified. Checked: `search excerpt`.
+
+- **What they found.** The direction and size of the bias depend on the model and the prompt.
+  The search summary also attributes "removable by calibration" to a third, unresolved paper.
+- **For brainlint.** It fits #383. The variant C input in #410 (rule only, no quote) is in effect
+  a per-predicate prior and could serve as a calibration offset. Relevant to #425.
+
+**Judge non-determinism.**
+- "Necessary but not sufficient: temperature control and reproducibility in LLM-as-judge",
+  arXiv:2606.26185, <https://huggingface.co/papers/2606.26185>.
+- AACL 2026 long paper 207, <https://aclanthology.org/2026.aacl-long.207.pdf>.
+
+Status: unverified. Checked: `search excerpt`.
+
+- **What they found.** Temperature 0, and even forced greedy decoding, did not make judges
+  reproducible across providers. The AACL paper proposes agreement across repeated queries as a
+  calibration-free confidence signal.
+- **For brainlint.** Relevant to #423. Show a warning only when it is stable across k calls, and
+  report the agreement as its confidence. Do not expect arm C (deterministic decoding) to be
+  enough.
+
+### E9. Follow-ups
+
+1. **Verify first,** because they would change a decision:
+   - AlignScore (offline support check);
+   - Durrett et al. 2016 (accept with rewrite);
+   - the AACL 2026 repeated-query confidence paper;
+   - Guo et al. 2024 (external LOD003 data).
+2. **Locate the primary sources** of the curse-of-knowledge difficulty study and of QSalience.
+3. **Candidate experiments, not yet scoped:**
+   - LOD003 familiarity scored on the Guo et al. annotations (English, CS) as an outside check
+     on overlay-conditioned judgments;
+   - an AlignScore or INFUSE support check against the B2 LLM check on the #401 Pilot 2
+     retellings;
+   - a deterministic boundary-plus-distance REF001 trigger, measured against Stage 1 REF001
+     recall on the #401 Feynman ablations;
+   - a KReC three-part MIS001 "addressed" check.
