@@ -1,0 +1,66 @@
+{
+  "en-cons-01": {
+    "label": "contradictory",
+    "rationale": "Describing the merkle index as automatically repairing and overwriting corrupted source files directly contradicts the statement that the daemon only verifies checksums and never modifies source files on disk."
+  },
+  "en-cons-02": {
+    "label": "consistent",
+    "rationale": "Describing the merkle index as a tree of file hashes to spot changed directories aligns with verifying checksums without modifying source files to speed up nightly scans."
+  },
+  "en-cons-03": {
+    "label": "consistent",
+    "rationale": "Glossing the psychrometer probe as a two-thermometer humidity sensor measuring air moisture locally fits the offline greenhouse sensor setup."
+  },
+  "en-cons-04": {
+    "label": "contradictory",
+    "rationale": "Describing the psychrometer probe as streaming live readings over Wi-Fi directly contradicts the statement that the sensor runs completely offline without any Wi-Fi or cellular radio."
+  },
+  "en-cons-05": {
+    "label": "contradictory",
+    "rationale": "Explaining taint tracking as running user code in real time contradicts the guarantee that the static analyzer inspects source files without executing a single line of user code."
+  },
+  "en-cons-06": {
+    "label": "consistent",
+    "rationale": "Explaining taint tracking as statically tracing untrusted inputs toward database queries aligns with non-executing static analysis."
+  },
+  "en-cons-07": {
+    "label": "consistent",
+    "rationale": "Explaining silver mirroring as oxidized silver forming a metallic sheen on old black-and-white negatives matches the 1890–1925 black-and-white glass negative collection."
+  },
+  "en-cons-08": {
+    "label": "contradictory",
+    "rationale": "Explaining silver mirroring as fading color dye layers in modern color film contradicts the stated scope of only 1890–1925 black-and-white glass negatives and no color film."
+  },
+  "ru-cons-01": {
+    "label": "consistent",
+    "rationale": "Explaining the entropy heuristic as a local string randomness check matches the tool's strictly local, offline execution without cloud servers."
+  },
+  "ru-cons-02": {
+    "label": "contradictory",
+    "rationale": "Explaining the entropy heuristic as a cloud service uploading source files to a remote server directly contradicts the statement that the tool works strictly locally without internet or cloud servers."
+  },
+  "ru-cons-03": {
+    "label": "contradictory",
+    "rationale": "Explaining the convection damper as supplying steam above 110 °C to quickly boil fruit directly contradicts the limit that the dryer heats air only to 60 °C and never brings food to a boil."
+  },
+  "ru-cons-04": {
+    "label": "consistent",
+    "rationale": "Explaining the convection damper as an adjustable opening directing warm airflow across trays aligns with gentle air drying."
+  },
+  "ru-cons-05": {
+    "label": "consistent",
+    "rationale": "Explaining the stemmer as reducing words to their base forms for search matches indexing text-only Markdown notes."
+  },
+  "ru-cons-06": {
+    "label": "contradictory",
+    "rationale": "Explaining the stemmer as decoding audio tracks from embedded video files contradicts the fact that the knowledge base stores only text notes and does not support embedded video files."
+  },
+  "ru-cons-07": {
+    "label": "contradictory",
+    "rationale": "Explaining the ring buffer as a synchronization queue shared concurrently by multiple parallel threads directly contradicts the simulator's single-threaded, strictly sequential design."
+  },
+  "ru-cons-08": {
+    "label": "consistent",
+    "rationale": "Explaining the ring buffer as fixed-size circular memory where new writes overwrite the oldest entries fits a single-threaded sequential simulator."
+  }
+}

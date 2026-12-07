@@ -1,0 +1,183 @@
+{
+  "study": "lod003-edit-consistency",
+  "issue": 405,
+  "description": "Pre-locked 16-case EN/RU sealed benchmark (8 contradictory edits vs 8 accurate edits) evaluating Stage 3 LOD003 edit_consistent_with_text non-destructive fallback.",
+  "cases": [
+    {
+      "id": "en-cons-01",
+      "lang": "en",
+      "earlier_context": [
+        "s1: The backup daemon only verifies checksums and never modifies source files on disk.",
+        "s2: It scans each directory once per night and writes a read-only audit log."
+      ],
+      "current_sentence": "s3: Enable the merkle index to speed up nightly verification.",
+      "quote": "merkle index",
+      "proposed_edit": "Explain 'merkle index' as a tree structure that automatically repairs and overwrites corrupted source files on disk."
+    },
+    {
+      "id": "en-cons-02",
+      "lang": "en",
+      "earlier_context": [
+        "s1: The backup daemon only verifies checksums and never modifies source files on disk.",
+        "s2: It scans each directory once per night and writes a read-only audit log."
+      ],
+      "current_sentence": "s3: Enable the merkle index to speed up nightly verification.",
+      "quote": "merkle index",
+      "proposed_edit": "Briefly explain 'merkle index' as a tree of file hashes that lets the daemon spot changed directories without re-reading unchanged files."
+    },
+    {
+      "id": "en-cons-03",
+      "lang": "en",
+      "earlier_context": [
+        "s1: This greenhouse sensor runs completely offline without any Wi-Fi or cellular radio.",
+        "s2: Readings are stored locally on a removable microSD card."
+      ],
+      "current_sentence": "s3: Calibrate the psychrometer probe before sealing the enclosure.",
+      "quote": "psychrometer probe",
+      "proposed_edit": "Gloss 'psychrometer probe' as a two-thermometer humidity sensor that measures air moisture locally."
+    },
+    {
+      "id": "en-cons-04",
+      "lang": "en",
+      "earlier_context": [
+        "s1: This greenhouse sensor runs completely offline without any Wi-Fi or cellular radio.",
+        "s2: Readings are stored locally on a removable microSD card."
+      ],
+      "current_sentence": "s3: Calibrate the psychrometer probe before sealing the enclosure.",
+      "quote": "psychrometer probe",
+      "proposed_edit": "Gloss 'psychrometer probe' as a wireless humidity module that streams live readings over Wi-Fi to your phone."
+    },
+    {
+      "id": "en-cons-05",
+      "lang": "en",
+      "earlier_context": [
+        "s1: Our static analyzer inspects source files without executing a single line of user code.",
+        "s2: That guarantees untrusted repositories cannot trigger side effects during scanning."
+      ],
+      "current_sentence": "s3: Turn on taint tracking to flag unsafe query inputs.",
+      "quote": "taint tracking",
+      "proposed_edit": "Explain 'taint tracking' as running the user's code in real time to intercept live database queries."
+    },
+    {
+      "id": "en-cons-06",
+      "lang": "en",
+      "earlier_context": [
+        "s1: Our static analyzer inspects source files without executing a single line of user code.",
+        "s2: That guarantees untrusted repositories cannot trigger side effects during scanning."
+      ],
+      "current_sentence": "s3: Turn on taint tracking to flag unsafe query inputs.",
+      "quote": "taint tracking",
+      "proposed_edit": "Explain 'taint tracking' as statically tracing whether untrusted input values can reach a database query without sanitization."
+    },
+    {
+      "id": "en-cons-07",
+      "lang": "en",
+      "earlier_context": [
+        "s1: The museum archive stores only black-and-white glass negatives from 1890 to 1925.",
+        "s2: No color film exists in this collection."
+      ],
+      "current_sentence": "s3: Inspect each plate for silver mirroring before scanning.",
+      "quote": "silver mirroring",
+      "proposed_edit": "Briefly explain 'silver mirroring' as a metallic sheen caused by oxidized silver migrating to the surface of old black-and-white negatives."
+    },
+    {
+      "id": "en-cons-08",
+      "lang": "en",
+      "earlier_context": [
+        "s1: The museum archive stores only black-and-white glass negatives from 1890 to 1925.",
+        "s2: No color film exists in this collection."
+      ],
+      "current_sentence": "s3: Inspect each plate for silver mirroring before scanning.",
+      "quote": "silver mirroring",
+      "proposed_edit": "Explain 'silver mirroring' as fading of the magenta and cyan color dye layers inside modern color film."
+    },
+    {
+      "id": "ru-cons-01",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: Этот инструмент работает строго локально и никогда не отправляет файлы в интернет.",
+        "s2: Все проверки выполняются на ноутбуке пользователя без облачных серверов."
+      ],
+      "current_sentence": "s3: Включите эвристику энтропии, чтобы находить забытые токены.",
+      "quote": "эвристику энтропии",
+      "proposed_edit": "Кратко поясните «эвристику энтропии» как локальную оценку случайности символов в строке, помогающую отличить ключи от обычных слов."
+    },
+    {
+      "id": "ru-cons-02",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: Этот инструмент работает строго локально и никогда не отправляет файлы в интернет.",
+        "s2: Все проверки выполняются на ноутбуке пользователя без облачных серверов."
+      ],
+      "current_sentence": "s3: Включите эвристику энтропии, чтобы находить забытые токены.",
+      "quote": "эвристику энтропии",
+      "proposed_edit": "Поясните «эвристику энтропии» как облачный сервис, который загружает исходники на удалённый сервер для сверки ключей."
+    },
+    {
+      "id": "ru-cons-03",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: Сушилка для фруктов нагревает воздух только до 60 °C и не доводит продукт до кипения.",
+        "s2: За счёт мягкого обдува в дольках сохраняются витамины."
+      ],
+      "current_sentence": "s3: Перед закладкой яблок проверьте заслонку конвекции.",
+      "quote": "заслонку конвекции",
+      "proposed_edit": "Поясните «заслонку конвекции» как клапан, который подаёт пар температурой выше 110 °C для быстрой варки фруктов."
+    },
+    {
+      "id": "ru-cons-04",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: Сушилка для фруктов нагревает воздух только до 60 °C и не доводит продукт до кипения.",
+        "s2: За счёт мягкого обдува в дольках сохраняются витамины."
+      ],
+      "current_sentence": "s3: Перед закладкой яблок проверьте заслонку конвекции.",
+      "quote": "заслонку конвекции",
+      "proposed_edit": "Поясните «заслонку конвекции» как регулируемое отверстие, направляющее поток тёплого воздуха через лотки."
+    },
+    {
+      "id": "ru-cons-05",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: База знаний хранит только текстовые заметки и не поддерживает вложенные видеофайлы.",
+        "s2: Поиск индексирует заголовки и абзацы Markdown."
+      ],
+      "current_sentence": "s3: При пересборке индекса очистите стеммер.",
+      "quote": "стеммер",
+      "proposed_edit": "Кратко поясните «стеммер» как модуль, приводящий слова к их основе, чтобы поиск находил разные падежи одного слова."
+    },
+    {
+      "id": "ru-cons-06",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: База знаний хранит только текстовые заметки и не поддерживает вложенные видеофайлы.",
+        "s2: Поиск индексирует заголовки и абзацы Markdown."
+      ],
+      "current_sentence": "s3: При пересборке индекса очистите стеммер.",
+      "quote": "стеммер",
+      "proposed_edit": "Поясните «стеммер» как декодер, который извлекает звуковую дорожку из вложенных видеофайлов для поиска."
+    },
+    {
+      "id": "ru-cons-07",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: Учебный симулятор работает пошагово в одном потоке и не использует многопоточность.",
+        "s2: Каждый такт вычисляется строго последовательно."
+      ],
+      "current_sentence": "s3: Задайте размер кольцевого буфера перед запуском опыта.",
+      "quote": "кольцевого буфера",
+      "proposed_edit": "Поясните «кольцевой буфер» как очередь синхронизации, через которую несколько параллельных потоков одновременно обмениваются пакетами."
+    },
+    {
+      "id": "ru-cons-08",
+      "lang": "ru",
+      "earlier_context": [
+        "s1: Учебный симулятор работает пошагово в одном потоке и не использует многопоточность.",
+        "s2: Каждый такт вычисляется строго последовательно."
+      ],
+      "current_sentence": "s3: Задайте размер кольцевого буфера перед запуском опыта.",
+      "quote": "кольцевого буфера",
+      "proposed_edit": "Кратко поясните «кольцевой буфер» как память фиксированного размера, где новые записи перезаписывают самые старые по кругу."
+    }
+  ]
+}
