@@ -36,3 +36,13 @@ In `#405` (PR `#413`, commit `2b1ae87`), adding the non-destructive `LOD003` Sta
 - `tests/fixtures/luna_gate/en_cataphora_silence.json` & `en_lod003_and_expert_silence.json`: `+2` patched `LOD003` Stage 3 entries
 
 Each patched entry replayed the exact existing Stage 3 `input` with the expanded `questions` list (`+edit_consistent_with_text`) and inserted the resulting keyed response while preserving all Stage 1 and Stage 2 recordings verbatim. `qa/baseline/quality.json` did not change. Follow-up validation (`#427`) is recorded in [`docs/research/lod003-edit-consistency/README.md`](../../docs/research/lod003-edit-consistency/README.md).
+
+## `#425` RED001 Argument-Free `adds_no_information` Selective Patch
+
+In `#425`, splitting `RED001` Stage 3 so `adds_no_information` receives `candidate_finding = {rule, quote}` only (without Stage 2 `reason`/`edit`) changed request keys solely for `RED001` Stage 3 Decisions API calls (`0` D9 candidates affected):
+
+- `tests/fixtures/luna_gate/goldens.tar.gz`: `+22` patched `RED001` Stage 3 entries (`11` candidates × 2 split calls)
+- `tests/fixtures/luna_gate/ru_ref001_and_red001.json`: `+2` patched `RED001` Stage 3 entries
+- `tests/fixtures/luna_editorial/en_obs_closed.json` & `en_obs_open_definition.json`: `+4` patched `RED001` Stage 3 entries
+
+Verified deterministic across `k = 2` live golden runs (`RED001` `6/12/2 → 5/13/2`, `ok` `283/19` unchanged, D9 unchanged). Full report: [`docs/research/red001-argument-free/README.md`](../../docs/research/red001-argument-free/README.md).
