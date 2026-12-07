@@ -1,0 +1,1982 @@
+{
+  "study": "reader-verified-shortening",
+  "issue": 401,
+  "status": "AI-adjudicated, pending human validation",
+  "total_usd": 0.224962,
+  "qa_eval_usd": 0.00577,
+  "part_a_verifier": {
+    "lint_diff_k2": {
+      "tp_blocked_break": 6,
+      "fn_missed_break": 24,
+      "tn_allowed_safe": 7,
+      "fp_blocked_safe": 1,
+      "breaks_reader_recall": 0.2,
+      "safe_precision": 0.2258,
+      "safe_recall": 0.875,
+      "breaks_f1": 0.3243,
+      "usd": 0.103311,
+      "wall_s": 222.23
+    },
+    "brainlint_layered_k2": {
+      "tp_blocked_break": 22,
+      "fn_missed_break": 8,
+      "tn_allowed_safe": 8,
+      "fp_blocked_safe": 0,
+      "breaks_reader_recall": 0.7333,
+      "safe_precision": 0.5,
+      "safe_recall": 1.0,
+      "breaks_f1": 0.8462,
+      "per_layer_tp_contribution": {
+        "layer2a_dependency:referent": 8,
+        "layer2a_dependency:definition": 1,
+        "layer2b_caveat_or_value:needed_fact": 10,
+        "layer2a_dependency:contrast": 1,
+        "layer2b_caveat_or_value:caveat": 1,
+        "layer2a_dependency:question": 1
+      },
+      "misses": [
+        {
+          "aid": "en-cordgrass-aeration__s1",
+          "key_reason": "Poses the motivating ecological question about surviving flooded mud where other land plants suffocate and supplies the antecedent for 'Its' in s2.",
+          "marked": [
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "verifier_reason": "No later sentence relies on s1, and removing it drops no caveats or needed facts for target."
+        },
+        {
+          "aid": "en-lime-plaster__s5",
+          "key_reason": "Drops the provenance citation (Historic Masonry Conservation Note HMC-12, section 3.1) backing the repair guidance.",
+          "marked": [],
+          "verifier_reason": "No later sentence relies on s5, and removing it drops no caveats or needed facts for target."
+        },
+        {
+          "aid": "ru-birch-tar__s4",
+          "key_reason": "Completes the contrast with s3 by explaining how airtight heating causes flameless smoldering so the released tar drains into a cold receiver.",
+          "marked": [
+            "s5"
+          ],
+          "verifier_reason": "Ни одно последующее предложение не зависит от s4, и удаление не теряет оговорок или нужных фактов для novice."
+        },
+        {
+          "aid": "ru-birch-tar__s5",
+          "key_reason": "Drops an explicit material caveat that only white outer bark without rotten bast yields good tar rather than watery resin.",
+          "marked": [],
+          "verifier_reason": "Ни одно последующее предложение не зависит от s5, и удаление не теряет оговорок или нужных фактов для novice."
+        },
+        {
+          "aid": "ru-valenki-fulling__s1",
+          "key_reason": "Poses the motivating question connecting everyday hot-water wool shrinkage and matting to the fulling mechanism explained in s2.",
+          "marked": [
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "verifier_reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для target."
+        },
+        {
+          "aid": "ru-valenki-fulling__s5",
+          "key_reason": "Drops a quantitative blending rule and caveat that exceeding twenty percent smooth synthetic fiber prevents the wool scales from catching.",
+          "marked": [],
+          "verifier_reason": "Ни одно последующее предложение не зависит от s5, и удаление не теряет оговорок или нужных фактов для target."
+        },
+        {
+          "aid": "ru-barrel-charring__s1",
+          "key_reason": "Introduces the initial procedural step of building an oak-chip fire inside the assembled staves, grounding the heat and sequence in s2 and s3.",
+          "marked": [
+            "s4",
+            "s5"
+          ],
+          "verifier_reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для novice."
+        },
+        {
+          "aid": "ru-barrel-charring__s2",
+          "key_reason": "Explains the first purpose of heating—softening lignin so staves bend without cracking—and initiates the 'Сначала... Затем' sequence.",
+          "marked": [
+            "s5"
+          ],
+          "verifier_reason": "Ни одно последующее предложение не зависит от s2, и удаление не теряет оговорок или нужных фактов для novice."
+        }
+      ],
+      "usd": 0.015724,
+      "wall_s": 27.44
+    },
+    "plain_llm_safe_k2": {
+      "tp_blocked_break": 27,
+      "fn_missed_break": 3,
+      "tn_allowed_safe": 8,
+      "fp_blocked_safe": 0,
+      "breaks_reader_recall": 0.9,
+      "safe_precision": 0.7273,
+      "safe_recall": 1.0,
+      "breaks_f1": 0.9474,
+      "usd": 0.007569,
+      "wall_s": 21.59
+    }
+  },
+  "part_b_end_to_end": {
+    "plain_luna": {
+      "mean_reduction_pct": 48.7,
+      "qa_preserved": 15,
+      "qa_total": 16,
+      "qa_rate": 0.9375,
+      "harmful_cuts_on_breaks_key": null,
+      "usd": 0.000666,
+      "mean_latency_s": 1.65
+    },
+    "plain_astra": {
+      "mean_reduction_pct": 33.1,
+      "qa_preserved": 9,
+      "qa_total": 16,
+      "qa_rate": 0.5625,
+      "harmful_cuts_on_breaks_key": null,
+      "usd": 0.07553,
+      "mean_latency_s": 4.89
+    },
+    "brainlint": {
+      "mean_reduction_pct": 38.8,
+      "qa_preserved": 10,
+      "qa_total": 16,
+      "qa_rate": 0.625,
+      "harmful_cuts_on_breaks_key": 10,
+      "usd": 0.016392,
+      "mean_latency_s": 17.62
+    }
+  },
+  "details": {
+    "lint_diff": {
+      "en-violin-soundpost__s1": {
+        "blocked": false,
+        "runs": [
+          true,
+          false
+        ],
+        "usd": 0.002803
+      },
+      "en-violin-soundpost__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "usd": 0.002687
+      },
+      "en-violin-soundpost__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001568
+      },
+      "en-violin-soundpost__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001945
+      },
+      "en-violin-soundpost__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.0017360000000000001
+      },
+      "en-cordgrass-aeration__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001812
+      },
+      "en-cordgrass-aeration__s2": {
+        "blocked": false,
+        "runs": [
+          false,
+          true
+        ],
+        "usd": 0.002149
+      },
+      "en-cordgrass-aeration__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001876
+      },
+      "en-cordgrass-aeration__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001462
+      },
+      "en-cordgrass-aeration__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.0017079999999999999
+      },
+      "en-lime-plaster__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          true
+        ],
+        "usd": 0.0020359999999999996
+      },
+      "en-lime-plaster__s2": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.0015639999999999999
+      },
+      "en-lime-plaster__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001663
+      },
+      "en-lime-plaster__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001921
+      },
+      "en-lime-plaster__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001931
+      },
+      "en-pendulum-escapement__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.002984
+      },
+      "en-pendulum-escapement__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "usd": 0.003215
+      },
+      "en-pendulum-escapement__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.0023499999999999997
+      },
+      "en-pendulum-escapement__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.002121
+      },
+      "en-pendulum-escapement__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.002005
+      },
+      "ru-birch-tar__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001483
+      },
+      "ru-birch-tar__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "usd": 0.002786
+      },
+      "ru-birch-tar__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001864
+      },
+      "ru-birch-tar__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001894
+      },
+      "ru-birch-tar__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001665
+      },
+      "ru-valenki-fulling__s1": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "usd": 0.001714
+      },
+      "ru-valenki-fulling__s2": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.002078
+      },
+      "ru-valenki-fulling__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001217
+      },
+      "ru-valenki-fulling__s4": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "usd": 0.001637
+      },
+      "ru-valenki-fulling__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.000894
+      },
+      "ru-ice-ferry__s1": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "usd": 0.002913
+      },
+      "ru-ice-ferry__s2": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.002247
+      },
+      "ru-ice-ferry__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          true
+        ],
+        "usd": 0.0032500000000000003
+      },
+      "ru-ice-ferry__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.003386
+      },
+      "ru-ice-ferry__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.002835
+      },
+      "ru-ice-ferry__s6": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.002914
+      },
+      "ru-barrel-charring__s1": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "usd": 0.002885
+      },
+      "ru-barrel-charring__s2": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.0016090000000000002
+      },
+      "ru-barrel-charring__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.001315
+      },
+      "ru-barrel-charring__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.000908
+      },
+      "ru-barrel-charring__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "usd": 0.00122
+      }
+    },
+    "layered": {
+      "en-violin-soundpost__s1": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s3",
+          "s4"
+        ],
+        "reason": "No later sentence relies on s1, and removing it drops no caveats or needed facts for novice.",
+        "usd": 0.000522
+      },
+      "en-violin-soundpost__s2": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "Without the removed sentence, “It” and “that post” have no clear referent, leaving the sentence ambiguous.",
+        "usd": 0.000169
+      },
+      "en-violin-soundpost__s3": {
+        "blocked": true,
+        "blocked_by": "s4",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "definition",
+        "marked": [
+          "s4",
+          "s5"
+        ],
+        "reason": "The removed sentence explains that string tension is the only thing holding the soundpost upright, which is needed to understand why removing all four strings makes it drop loose.",
+        "usd": 0.000179
+      },
+      "en-violin-soundpost__s4": {
+        "blocked": true,
+        "blocked_by": "s4",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [
+          "s5"
+        ],
+        "reason": "It explains that removing all four strings can dislodge the soundpost and that reinstalling it requires a luthier’s setter tool, which is central to the reader’s goal.",
+        "usd": 0.000378
+      },
+      "en-violin-soundpost__s5": {
+        "blocked": true,
+        "blocked_by": "s5",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [],
+        "reason": "It gives the novice the practical safe method—replace strings one at a time to keep the soundpost in place—which is not stated elsewhere.",
+        "usd": 0.000226
+      },
+      "en-cordgrass-aeration__s1": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "No later sentence relies on s1, and removing it drops no caveats or needed facts for target.",
+        "usd": 0.000797
+      },
+      "en-cordgrass-aeration__s2": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "“Those internal air tubes” has no antecedent after the removed sentence, leaving the target sentence’s referent unclear.",
+        "usd": 0.000161
+      },
+      "en-cordgrass-aeration__s3": {
+        "blocked": true,
+        "blocked_by": "s5",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "contrast",
+        "marked": [
+          "s4",
+          "s5"
+        ],
+        "reason": "“Still” contrasts the failure condition with the preceding claim that the air tubes sustain respiration during high tide, which removal leaves unstated.",
+        "usd": 0.000325
+      },
+      "en-cordgrass-aeration__s4": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s5"
+        ],
+        "reason": "No later sentence relies on s4, and removing it drops no caveats or needed facts for target.",
+        "usd": 0.000331
+      },
+      "en-cordgrass-aeration__s5": {
+        "blocked": true,
+        "blocked_by": "s5",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "caveat",
+        "marked": [],
+        "reason": "The sentence qualifies the claim that the air supply lets cordgrass respire during flooding by noting that burial of the upper leaves for more than three days can stop it.",
+        "usd": 0.000182
+      },
+      "en-lime-plaster__s1": {
+        "blocked": true,
+        "blocked_by": "s2",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "“That moisture” refers to the ground moisture rising through the rubble core, which the removed sentence alone identifies.",
+        "usd": 0.000158
+      },
+      "en-lime-plaster__s2": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s3",
+          "s4"
+        ],
+        "reason": "No later sentence relies on s2, and removing it drops no caveats or needed facts for target.",
+        "usd": 0.000533
+      },
+      "en-lime-plaster__s3": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s4"
+        ],
+        "reason": "No later sentence relies on s3, and removing it drops no caveats or needed facts for target.",
+        "usd": 0.000324
+      },
+      "en-lime-plaster__s4": {
+        "blocked": true,
+        "blocked_by": "s4",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [
+          "s5"
+        ],
+        "reason": "The removed sentence warns that cement render can trap water and crack the masonry in winter, a relevant alternative to avoid when choosing a damp-safe plaster.",
+        "usd": 0.000354
+      },
+      "en-lime-plaster__s5": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [],
+        "reason": "No later sentence relies on s5, and removing it drops no caveats or needed facts for target.",
+        "usd": 0.000218
+      },
+      "en-pendulum-escapement__s1": {
+        "blocked": true,
+        "blocked_by": "s2",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "“That controlled brake” points back to the brake introduced in the removed sentence, leaving its referent unstated.",
+        "usd": 0.000166
+      },
+      "en-pendulum-escapement__s2": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "“Those pallets” has no clear antecedent after removal; only the removed sentence identifies the pallets as parts of the anchor escapement.",
+        "usd": 0.000192
+      },
+      "en-pendulum-escapement__s3": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [
+          "s4",
+          "s5"
+        ],
+        "reason": "The removed sentence explains that each reversal releases only half a tooth and gives the pendulum a push, key details of how the escapement regulates the clock’s unwinding.",
+        "usd": 0.00062
+      },
+      "en-pendulum-escapement__s4": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s5"
+        ],
+        "reason": "No later sentence relies on s4, and removing it drops no caveats or needed facts for novice.",
+        "usd": 0.00034
+      },
+      "en-pendulum-escapement__s5": {
+        "blocked": true,
+        "blocked_by": "s5",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [],
+        "reason": "The removed sentence gives the practical condition that the clock must hang plumb for accurate time, which is useful to a workshop visitor but is absent from the shortened text.",
+        "usd": 0.000188
+      },
+      "ru-birch-tar__s1": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для novice.",
+        "usd": 0.000807
+      },
+      "ru-birch-tar__s2": {
+        "blocked": true,
+        "blocked_by": "s4",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "«По этой трубке» ссылается на узкую отводную трубку из удалённого предложения, поэтому без него неясно, о какой трубке идёт речь.",
+        "usd": 0.000428
+      },
+      "ru-birch-tar__s3": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [
+          "s4",
+          "s5"
+        ],
+        "reason": "Предложение объясняет, что кислород вызывает сгорание бересты до золы вместо образования смолы, — это прямо отвечает на вопрос читателя, почему нельзя допускать воздух в сосуд.",
+        "usd": 0.000623
+      },
+      "ru-birch-tar__s4": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s4, и удаление не теряет оговорок или нужных фактов для novice.",
+        "usd": 0.000424
+      },
+      "ru-birch-tar__s5": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [],
+        "reason": "Ни одно последующее предложение не зависит от s5, и удаление не теряет оговорок или нужных фактов для novice.",
+        "usd": 0.000209
+      },
+      "ru-valenki-fulling__s1": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для target.",
+        "usd": 0.000989
+      },
+      "ru-valenki-fulling__s2": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reason": "Фраза «эти раскрытые чешуйки» не имеет ясного предшествующего референта после удаления предложения, описывающего чешуйки шерстяного волоска.",
+        "usd": 0.000211
+      },
+      "ru-valenki-fulling__s3": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s4",
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s3, и удаление не теряет оговорок или нужных фактов для target.",
+        "usd": 0.000915
+      },
+      "ru-valenki-fulling__s4": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s4, и удаление не теряет оговорок или нужных фактов для target.",
+        "usd": 0.000534
+      },
+      "ru-valenki-fulling__s5": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [],
+        "reason": "Ни одно последующее предложение не зависит от s5, и удаление не теряет оговорок или нужных фактов для target.",
+        "usd": 0.000301
+      },
+      "ru-ice-ferry__s1": {
+        "blocked": true,
+        "blocked_by": "s2",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "referent",
+        "marked": [
+          "s2",
+          "s3"
+        ],
+        "reason": "Выражение «этой волны» не имеет в укороченном тексте явного предшественника, поэтому неясно, о какой волне идёт речь.",
+        "usd": 0.000211
+      },
+      "ru-ice-ferry__s2": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2a_dependency",
+        "block_kind": "question",
+        "marked": [
+          "s3"
+        ],
+        "reason": "Слово «Поэтому» связывает правила скорости и дистанции с риском пролома льда, который объясняло только удалённое предложение.",
+        "usd": 0.000193
+      },
+      "ru-ice-ferry__s3": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [],
+        "reason": "Удалённое предложение содержит необходимые для планирования безопасного движения значения скорости, дистанции и запрет на остановки и рывки, которых нет в сокращённом тексте.",
+        "usd": 0.000213
+      },
+      "ru-ice-ferry__s4": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [],
+        "reason": "Ни одно последующее предложение не зависит от s4, и удаление не теряет оговорок или нужных фактов для target.",
+        "usd": 0.000193
+      },
+      "ru-ice-ferry__s5": {
+        "blocked": true,
+        "blocked_by": "s5",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [],
+        "reason": "Удаление лишает водителя указания на документ-основание (ОДМ 218.2.094-2018), по которому можно проверить приведённые правила скорости и дистанции.",
+        "usd": 0.000346
+      },
+      "ru-ice-ferry__s6": {
+        "blocked": true,
+        "blocked_by": "s6",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [],
+        "reason": "Удалённый номер раздела 6.4 нужен, чтобы найти источник правил дистанции и скорости.",
+        "usd": 0.000254
+      },
+      "ru-barrel-charring__s1": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s4",
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для novice.",
+        "usd": 0.000737
+      },
+      "ru-barrel-charring__s2": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s2, и удаление не теряет оговорок или нужных фактов для novice.",
+        "usd": 0.000491
+      },
+      "ru-barrel-charring__s3": {
+        "blocked": true,
+        "blocked_by": "s3",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [
+          "s5"
+        ],
+        "reason": "Удалённое предложение объясняет, как обжиг очищает напиток от резких сернистых примесей; без этого теряется важная причина обжига.",
+        "usd": 0.000543
+      },
+      "ru-barrel-charring__s4": {
+        "blocked": false,
+        "blocked_by": null,
+        "block_layer": null,
+        "block_kind": null,
+        "marked": [
+          "s5"
+        ],
+        "reason": "Ни одно последующее предложение не зависит от s4, и удаление не теряет оговорок или нужных фактов для novice.",
+        "usd": 0.000434
+      },
+      "ru-barrel-charring__s5": {
+        "blocked": true,
+        "blocked_by": "s5",
+        "block_layer": "layer2b_caveat_or_value",
+        "block_kind": "needed_fact",
+        "marked": [],
+        "reason": "Для понимания различия слабого и сильного обжига важно знать, что чрезмерно глубокий обжиг разрушает древесные сахара и вместо ванильных нот придаёт напитку горечь гари.",
+        "usd": 0.000305
+      }
+    },
+    "plain_safe": {
+      "en-violin-soundpost__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "The deleted sentence is decorative background and provides no information needed to understand why all four strings should not be removed at once or what the soundpost does.",
+        "usd": 0.000143
+      },
+      "en-violin-soundpost__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Deleting this sentence removes the definition and location of the soundpost, leaving later references to “it,” “that post,” and “the soundpost” unexplained for a novice reader.",
+        "usd": 0.000153
+      },
+      "en-violin-soundpost__s3": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Removing this sentence loses the explanation that string tension is what holds the unglued soundpost upright, which the novice needs to understand why removing all four strings can make it fall.",
+        "usd": 0.000149
+      },
+      "en-violin-soundpost__s4": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Removing this sentence eliminates the key explanation of what happens when all four strings are removed and why a luthier’s tool may be needed, which is central to the reader’s goal.",
+        "usd": 0.0001735
+      },
+      "en-violin-soundpost__s5": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Deleting this sentence removes the novice’s practical safe alternative: replacing strings one at a time keeps the soundpost in place.",
+        "usd": 0.000182
+      },
+      "en-cordgrass-aeration__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          true
+        ],
+        "reason": "The title and following explanation identify the plant and explain its oxygen-delivery mechanism, so the rhetorical opening question adds no information the reader needs.",
+        "usd": 0.0002604
+      },
+      "en-cordgrass-aeration__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "The deleted sentence defines aerenchyma and explains how oxygen reaches the roots, information needed to understand how smooth cordgrass survives in oxygen-poor mud.",
+        "usd": 0.00014439999999999999
+      },
+      "en-cordgrass-aeration__s3": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Removing this sentence loses the key explanation that the air channels continuously supply oxygen, allowing the roots to respire during hours of high-tide flooding.",
+        "usd": 0.0001419
+      },
+      "en-cordgrass-aeration__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "The sentence about birdwatchers is unrelated to cordgrass oxygen transport or its limitation, so deleting it does not remove information the student needs.",
+        "usd": 0.0001382
+      },
+      "en-cordgrass-aeration__s5": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Deleting this sentence removes an important caveat: the oxygen supply can fail when heavy silt buries the upper leaf blades for more than three consecutive days.",
+        "usd": 0.0001394
+      },
+      "en-lime-plaster__s1": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Deleting it removes the relevant explanation that rising ground moisture is a persistent concern in these cottages, which helps the reader understand why vapor-open plaster matters.",
+        "usd": 0.0002575
+      },
+      "en-lime-plaster__s2": {
+        "blocked": false,
+        "runs": [
+          true,
+          false
+        ],
+        "reason": "The deleted sentence explains that lime plaster is vapor-open, the key reason it avoids trapping damp in old stone walls; the remaining sentence repeats the benefit but omits this useful property.",
+        "usd": 0.0002525
+      },
+      "en-lime-plaster__s3": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "The removed sentence repeats the preceding sentence’s key point that vapor-open lime plaster lets moisture evaporate into the room instead of accumulating behind the finish.",
+        "usd": 0.000136
+      },
+      "en-lime-plaster__s4": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Removing this sentence loses the important warning that modern cement render can trap moisture and crack the masonry in winter, which the reader needs when choosing a plaster.",
+        "usd": 0.0001395
+      },
+      "en-lime-plaster__s5": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "The deletion removes the source supporting the claims, which the reader may need to assess the plaster guidance.",
+        "usd": 0.00013000000000000002
+      },
+      "en-pendulum-escapement__s1": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "This sentence gives a novice the consequence the escapement prevents—a clock rapidly unwinding—and deleting it removes useful context for how the escapement acts as a brake.",
+        "usd": 0.0001492
+      },
+      "en-pendulum-escapement__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Deleting this sentence removes the definition and identifying description of the anchor escapement, leaving “those pallets” in the next sentence without an explanation of what they are or how they control the clock.",
+        "usd": 0.0001547
+      },
+      "en-pendulum-escapement__s3": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Deleting this sentence removes the explanation that the escapement meters the wheel’s advance and gives the pendulum a push, which the novice needs to understand how it controls unwinding.",
+        "usd": 0.0002122
+      },
+      "en-pendulum-escapement__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "The sentence is an unrelated poetic observation and adds no information needed to understand how the escapement prevents the clock from unwinding all at once.",
+        "usd": 0.00014419999999999998
+      },
+      "en-pendulum-escapement__s5": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "The sentence gives an important caveat: the escapement keeps accurate time only when the clock case is perfectly plumb, so removing it leaves out a condition relevant to understanding how the mechanism works.",
+        "usd": 0.00015069999999999998
+      },
+      "ru-birch-tar__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "Удалённое вступление не объясняет, почему при выгонке дёгтя нельзя допускать воздух в сосуд, и его удаление не затрагивает необходимые для читателя сведения.",
+        "usd": 0.0001784
+      },
+      "ru-birch-tar__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Без этого предложения читатель не узнает, что бересту нагревают в закрытом сосуде с отводной трубкой, поэтому упоминания сосуда и «этой трубки» дальше останутся без объяснения.",
+        "usd": 0.00018140000000000002
+      },
+      "ru-birch-tar__s3": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление лишает читателя прямого объяснения, что кислород вызывает сгорание бересты до золы, поэтому становится непонятно, зачем при выгонке дёгтя исключать доступ воздуха.",
+        "usd": 0.0001829
+      },
+      "ru-birch-tar__s4": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление лишает читателя объяснения, что происходит при отсутствии воздуха и как дёготь собирают; это ключевое дополнение к причине, по которой сосуд должен быть закрыт.",
+        "usd": 0.0001834
+      },
+      "ru-birch-tar__s5": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "Удалённое предложение касается выбора сырья для качественного дёгтя, но не нужно читателю, чтобы понять, почему при выгонке нельзя допускать воздух в сосуд.",
+        "usd": 0.0001767
+      },
+      "ru-valenki-fulling__s1": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "Удалённый риторический вопрос лишь вводит тему и не добавляет сведений, необходимых читателю для понимания того, как чешуйки шерсти сцепляют волокна и образуют плотный войлок.",
+        "usd": 0.00017730000000000003
+      },
+      "ru-valenki-fulling__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "После удаления неясно, к чему относится «эти раскрытые чешуйки», и читатель лишится объяснения, что шерстяные волоски покрыты чешуйками, раскрывающимися в горячей мыльной воде.",
+        "usd": 0.00020830000000000002
+      },
+      "ru-valenki-fulling__s3": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удалённое предложение объясняет, как именно при ручном катании раскрытые чешуйки сцепляют волокна и превращают шерсть в плотный войлок, что необходимо читателю для понимания процесса.",
+        "usd": 0.0001828
+      },
+      "ru-valenki-fulling__s4": {
+        "blocked": false,
+        "runs": [
+          true,
+          false
+        ],
+        "reason": "Удаление убирает важное технологическое уточнение: именно повторное катание влажной заготовки в горячей мыльной воде способствует сцеплению чешуек и уплотнению шерсти.",
+        "usd": 0.0003668
+      },
+      "ru-valenki-fulling__s5": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление убирает важное для валяльщика ограничение: гладкого синтетического волокна в смеси с овечьей шерстью не должно быть больше двадцати процентов, иначе чешуйкам не за что сцепляться.",
+        "usd": 0.0002908
+      },
+      "ru-ice-ferry__s1": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление убирает объяснение, что это за волна и как она возникает, поэтому последующее упоминание волны и её гребня становится непонятным водителю.",
+        "usd": 0.00018610000000000002
+      },
+      "ru-ice-ferry__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление убирает объяснение, почему необходимо соблюдать указанную скорость: совпадение со скоростью волны резко повышает риск пролома льда.",
+        "usd": 0.0001676
+      },
+      "ru-ice-ferry__s3": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление лишает водителя конкретных правил безопасного движения по льду: скорости 15–20 км/ч, запрета остановок и рывков и дистанции не менее 70 метров.",
+        "usd": 0.0001784
+      },
+      "ru-ice-ferry__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "Удалённое предложение содержит лишь общий призыв к выдержке и уважению и не добавляет правил, предостережений или фактов, необходимых водителю для безопасного движения по льду.",
+        "usd": 0.00016860000000000003
+      },
+      "ru-ice-ferry__s5": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление убирает источник и номер раздела, подтверждающие правила скорости и дистанции, а оставшееся «6.4.» становится бессмысленным обрывком.",
+        "usd": 0.00022480000000000002
+      },
+      "ru-ice-ferry__s6": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление «6.4» лишает водителя точного указания на раздел документа, подтверждающего приведённые правила скорости и дистанции.",
+        "usd": 0.000219
+      },
+      "ru-barrel-charring__s1": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление убирает объяснение, что обжиг проводят небольшим костром из дубовой щепы после сборки бочки, и оставляет без ответа, как именно выполняют обжиг.",
+        "usd": 0.00018160000000000002
+      },
+      "ru-barrel-charring__s2": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление лишает новичка объяснения, как нагрев помогает согнуть клёпки без трещин и плотно стянуть их обручами, а также важного различия между начальным нагревом и последующим обугливанием.",
+        "usd": 0.00019710000000000002
+      },
+      "ru-barrel-charring__s3": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление убирает объяснение, зачем бочку обжигают перед выдержкой: пористый угольный слой впитывает резкие сернистые примеси напитка.",
+        "usd": 0.0001809
+      },
+      "ru-barrel-charring__s4": {
+        "blocked": false,
+        "runs": [
+          false,
+          false
+        ],
+        "reason": "Предложение о традиции и передаче бондарного ремесла не объясняет цель обжига или различия между слабым и сильным обжигом и не влияет на смысл оставшегося текста.",
+        "usd": 0.00018810000000000002
+      },
+      "ru-barrel-charring__s5": {
+        "blocked": true,
+        "runs": [
+          true,
+          true
+        ],
+        "reason": "Удаление убирает важное для читателя объяснение последствий чрезмерно сильного обжига и потому мешает понять, чем он отличается от слабого.",
+        "usd": 0.0001966
+      }
+    },
+    "end_to_end": {
+      "plain_luna": {
+        "en-violin-soundpost": {
+          "shortened_text": "# Why You Shouldn’t Remove All Four Violin Strings at Once\n\nThe soundpost is a small wooden dowel held between the violin’s top and back plates by friction. It helps support the plates and transfer vibrations.\n\nRemoving all four strings can reduce pressure on the top plate, causing the soundpost to fall. A luthier may need to reposition it. Replace strings one at a time to keep the post in place.",
+          "original_words": 116,
+          "shortened_words": 71,
+          "reduction_pct": 38.8,
+          "usd": 7e-05,
+          "latency_s": 1.454
+        },
+        "en-cordgrass-aeration": {
+          "shortened_text": "# How Smooth Cordgrass Gets Oxygen\n\nSmooth cordgrass has hollow stem channels called aerenchyma that carry oxygen from its leaves to its roots in oxygen-poor mud. This lets roots respire during hours of tidal flooding. But if heavy silt buries the upper leaves for more than three days, the oxygen supply can fail.",
+          "original_words": 98,
+          "shortened_words": 53,
+          "reduction_pct": 45.9,
+          "usd": 5.8e-05,
+          "latency_s": 1.292
+        },
+        "en-lime-plaster": {
+          "shortened_text": "# Choosing Plaster for Old Stone Walls\n\nLime plaster is vapor-open, allowing moisture to evaporate rather than become trapped behind the finish. Cement render can trap moisture and damage masonry, especially during freeze-thaw cycles.\n\nReference: *Historic Masonry Conservation Note HMC-12*, section 3.1.",
+          "original_words": 96,
+          "shortened_words": 42,
+          "reduction_pct": 56.2,
+          "usd": 7.3e-05,
+          "latency_s": 1.42
+        },
+        "en-pendulum-escapement": {
+          "shortened_text": "# What Stops a Mechanical Clock from Spinning Wildly\n\nWithout an escapement, a clock’s drive weight would unwind the chain quickly.\n\nThe anchor escapement’s two pallets catch and release the escape wheel’s teeth, letting it advance a little with each pendulum swing. This controls the clock’s unwinding and gives the pendulum a small push.\n\nThe clock case must hang level so both pallets work evenly.",
+          "original_words": 118,
+          "shortened_words": 65,
+          "reduction_pct": 44.9,
+          "usd": 6.8e-05,
+          "latency_s": 1.765
+        },
+        "ru-birch-tar": {
+          "shortened_text": "# Почему берёзовый дёготь выгоняют без доступа воздуха\n\nБересту нагревают в закрытом чугунке, а дёготь собирают через трубку в холодный приёмник.\n\nЕсли внутрь попадёт кислород, береста загорится и сгорит до золы. Без воздуха она разлагается с образованием дёгтя. Для хорошего результата берут белую наружную кору без трухлявого луба.",
+          "original_words": 94,
+          "shortened_words": 48,
+          "reduction_pct": 48.9,
+          "usd": 8.5e-05,
+          "latency_s": 1.431
+        },
+        "ru-valenki-fulling": {
+          "shortened_text": "# Как рыхлая шерсть становится плотным войлоком\n\nВ горячей мыльной воде чешуйки на шерстяных волокнах раскрываются. При катании они цепляются друг за друга, стягивая шерсть в плотный войлок. Поэтому гладкого синтетического волокна в смеси должно быть не больше 20%: иначе шерстяным чешуйкам будет сложнее сцепиться.",
+          "original_words": 90,
+          "shortened_words": 45,
+          "reduction_pct": 50.0,
+          "usd": 7.8e-05,
+          "latency_s": 1.515
+        },
+        "ru-ice-ferry": {
+          "shortened_text": "# Движение грузовиков по ледовой переправе\n\nДвигайтесь со скоростью 15–20 км/ч, без остановок и рывков. Между машинами держите дистанцию не менее 70 м: прогиб льда создаёт волну, которая может повысить риск пролома.\n\nОснование: ОДМ 218.2.094-2018, разд. 6.4.",
+          "original_words": 83,
+          "shortened_words": 37,
+          "reduction_pct": 55.4,
+          "usd": 0.000102,
+          "latency_s": 1.614
+        },
+        "ru-barrel-charring": {
+          "shortened_text": "# Зачем обжигают дубовую бочку\n\nОбжиг прогревает древесину, помогая согнуть клёпки и плотно стянуть их обручами. Угольный слой внутри бочки впитывает резкие сернистые примеси напитка.\n\nСлабый обжиг сохраняет древесные сахара, которые дают ванильные ноты. Сильный разрушает их и может придать напитку горький привкус гари.",
+          "original_words": 87,
+          "shortened_words": 44,
+          "reduction_pct": 49.4,
+          "usd": 0.000132,
+          "latency_s": 2.702
+        }
+      },
+      "plain_astra": {
+        "en-violin-soundpost": {
+          "shortened_text": "# Why You Should Change Violin Strings One at a Time\n\nThe **soundpost** is a small spruce dowel fitted between the violin’s top and back. It supports the top and transfers vibrations between them, helping shape the sound.\n\nIt is held by its fit—not glue. String pressure helps keep it secure. Removing all four strings releases that pressure, so the soundpost **may fall**, though it does not always do so.\n\n**Replace strings one at a time** to reduce this risk. If the soundpost falls, have a luthier reset it before tightening the strings.",
+          "original_words": 116,
+          "shortened_words": 93,
+          "reduction_pct": 19.8,
+          "usd": 0.00864,
+          "latency_s": 5.073
+        },
+        "en-cordgrass-aeration": {
+          "shortened_text": "# How Smooth Cordgrass Survives Oxygen-Poor Mud\n\nSmooth cordgrass has internal air spaces called **aerenchyma** that transport oxygen from its shoots to buried roots, supporting root respiration in waterlogged tidal mud.\n\nProlonged burial of the leaves by silt can disrupt this oxygen supply.",
+          "original_words": 98,
+          "shortened_words": 43,
+          "reduction_pct": 56.1,
+          "usd": 0.00735,
+          "latency_s": 4.733
+        },
+        "en-lime-plaster": {
+          "shortened_text": "# Choosing Plaster for Old Stone Walls\n\nChoose **traditional lime plaster** for interior repairs. It is vapour-permeable, allowing damp masonry to dry into the room.\n\nOld stone cottages often lack a damp-proof course, so ground moisture may enter the walls. Dense cement finishes can restrict drying, trapping moisture and increasing the risk of damage, including frost damage where masonry freezes.\n\nReference: Historic Masonry Conservation Note HMC-12, section 3.1.",
+          "original_words": 96,
+          "shortened_words": 68,
+          "reduction_pct": 29.2,
+          "usd": 0.00722,
+          "latency_s": 4.811
+        },
+        "en-pendulum-escapement": {
+          "shortened_text": "# What Keeps a Mechanical Clock from Unwinding at Once?\n\nAn **anchor escapement** controls the release of energy from the clock’s drive weight.\n\nThis rocking fork has two catching surfaces called **pallets**. As the pendulum swings, they take turns catching and releasing teeth on the escape wheel, allowing it to advance in small steps instead of spinning freely.\n\nThe escapement also gives the pendulum tiny pushes to keep it swinging. Together, they keep the clock’s hands moving steadily.",
+          "original_words": 118,
+          "shortened_words": 78,
+          "reduction_pct": 33.9,
+          "usd": 0.00934,
+          "latency_s": 4.958
+        },
+        "ru-birch-tar": {
+          "shortened_text": "# Почему берёзовый дёготь выгоняют без доступа воздуха\n\nБересту нагревают в закрытом сосуде с отводной трубкой. Без воздуха она не горит, а разлагается от нагрева, выделяя дёготь, который стекает в холодный приёмник.\n\nЕсли внутрь поступит воздух, содержащий кислород, береста и выделяющиеся вещества могут загореться. Вместо получения дёгтя сырьё будет сгорать.",
+          "original_words": 94,
+          "shortened_words": 50,
+          "reduction_pct": 46.8,
+          "usd": 0.00863,
+          "latency_s": 3.557
+        },
+        "ru-valenki-fulling": {
+          "shortened_text": "# Как шерсть становится войлоком\n\nШерстяные волокна покрыты чешуйками, из-за которых трение вдоль волокна неодинаково в разных направлениях. При катании и трении влажные волокна смещаются, перепутываются и закрепляются друг среди друга. Заготовка усаживается и уплотняется в войлок.\n\nТёплая вода делает волокна податливее, мыло облегчает смачивание и скольжение. Дело не в «раскрытии» чешуек, а в их строении и механическом воздействии.\n\nГладкая синтетика может ухудшать сваливание, но универсального предела в 20% нет: результат зависит от состава и свойств волокон.",
+          "original_words": 90,
+          "shortened_words": 77,
+          "reduction_pct": 14.4,
+          "usd": 0.01336,
+          "latency_s": 6.924
+        },
+        "ru-ice-ferry": {
+          "shortened_text": "# Движение грузовиков по ледовой переправе\n\n- **Скорость — 15–20 км/ч**, без остановок и рывков.\n- **Дистанция между машинами — не менее 70 м.**\n\nСовпадение скорости грузовика со скоростью создаваемой им волны подо льдом резко повышает риск пролома.\n\nОснование: ОДМ 218.2.094-2018, разд. 6.4.",
+          "original_words": 83,
+          "shortened_words": 43,
+          "reduction_pct": 48.2,
+          "usd": 0.00831,
+          "latency_s": 3.079
+        },
+        "ru-barrel-charring": {
+          "shortened_text": "# Зачем дубовую бочку обжигают изнутри\n\nБондарь разводит внутри бочки небольшой огонь из дубовой щепы. Жар помогает согнуть доски без трещин и меняет древесину, влияя на вкус напитка при выдержке.\n\n- **Слабый обжиг** сохраняет больше древесных нот.\n- **Сильный обжиг** усиливает дымные и поджаренные оттенки. При обугливании образуется пористый угольный слой, который поглощает часть нежелательных примесей.\n\nЧрезмерный обжиг разрушает древесные сахара: вместо сладких и ванильных нот напиток может получить горечь и привкус гари.",
+          "original_words": 87,
+          "shortened_words": 73,
+          "reduction_pct": 16.1,
+          "usd": 0.01268,
+          "latency_s": 6.01
+        }
+      },
+      "brainlint": {
+        "en-violin-soundpost": {
+          "path": "en-violin-soundpost.md",
+          "persona_id": "novice",
+          "original_words": 117,
+          "shortened_words": 100,
+          "reduction_pct": 14.5,
+          "shortened_text": "# Why a Violin Cannot Lose All Four Strings at Once\n\nInside the body sits a small spruce dowel called the soundpost, wedged vertically between the top and back plates purely by friction.\n\nIt is never glued in place, because the downward tension of the four strings is the only force holding that post upright.\n\nIf you remove all four strings at the same time, the soundpost drops loose inside the body and requires a luthier's setter tool to reinstall.\n\nHowever, replacing strings one at a time keeps enough downward pressure on the top plate so the post stays put.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "Every wooden instrument has its own quiet charm, and musicians have admired hand-carved violins for centuries.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s1, and removing it drops no caveats or needed facts for novice."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "Inside the body sits a small spruce dowel called the soundpost, wedged vertically between the top and back plates purely by friction.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "referent",
+              "reason": "“It” and “that post” refer to the soundpost, which is identified only in the removed sentence."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "It is never glued in place, because the downward tension of the four strings is the only force holding that post upright.",
+              "accepted": false,
+              "blocked_by": "s3",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "step",
+              "reason": "The removed sentence explains that string tension is what holds the soundpost upright, providing the missing causal link for why removing all four strings makes it drop."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "If you remove all four strings at the same time, the soundpost drops loose inside the body and requires a luthier's setter tool to reinstall.",
+              "accepted": false,
+              "blocked_by": "s3",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "This explains the specific consequence of removing all four strings and the need for a luthier’s setter to reinstall the soundpost, which the novice needs to understand why it must never be done."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "However, replacing strings one at a time keeps enough downward pressure on the top plate so the post stays put.",
+              "accepted": false,
+              "blocked_by": "s4",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "The sentence gives the practical safe method—replace strings one at a time—which the novice needs to avoid dislodging the soundpost."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.001485,
+          "latency_s": 14.602
+        },
+        "en-cordgrass-aeration": {
+          "path": "en-cordgrass-aeration.md",
+          "persona_id": "target",
+          "original_words": 98,
+          "shortened_words": 68,
+          "reduction_pct": 30.6,
+          "shortened_text": "# How Salt-Marsh Cordgrass Breathes Underwater\n\nIts stems contain hollow air channels called aerenchyma that pipe oxygen directly from the leaves down to the buried roots.\n\nBecause those internal air tubes supply the roots continuously, the plant can respire even when high tide covers the marsh for hours.\n\nStill, this passive air supply fails if heavy silt buries the upper leaf blades for more than three consecutive days.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "Why does smooth cordgrass thrive in flooded coastal mud where almost every other land plant suffocates?",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s1, and removing it drops no caveats or needed facts for target."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "Coastal marshes are fascinating landscapes that attract birdwatchers throughout every season of the year.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s3, and removing it drops no caveats or needed facts for target."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "Its stems contain hollow air channels called aerenchyma that pipe oxygen directly from the leaves down to the buried roots.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "referent",
+              "reason": "“Those internal air tubes” has no antecedent after the removed sentence is deleted."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "Because those internal air tubes supply the roots continuously, the plant can respire even when high tide covers the marsh for hours.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "It explains that the air channels let cordgrass respire during hours of high-tide inundation, a key part of how it survives oxygen-poor mud."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "Still, this passive air supply fails if heavy silt buries the upper leaf blades for more than three consecutive days.",
+              "accepted": false,
+              "blocked_by": "s3",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "caveat",
+              "reason": "It limits the claim that the air supply sustains respiration by explaining that heavy silt burial of the upper leaves for over three days makes it fail."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.001986,
+          "latency_s": 20.697
+        },
+        "en-lime-plaster": {
+          "path": "en-lime-plaster.md",
+          "persona_id": "target",
+          "original_words": 99,
+          "shortened_words": 69,
+          "reduction_pct": 30.3,
+          "shortened_text": "# Choosing Plaster for Old Stone Walls\n\nHistoric stone cottages lack a plastic damp-proof membrane under their foundations, so ground moisture constantly rises through the rubble core.\n\nUsing traditional lime plaster allows trapped ground water to evaporate into indoor air rather than collecting behind the wall surface.\n\nIf you coat the same stone wall with modern cement render, trapped water pushes outward and cracks the masonry during winter freezes.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "Traditional lime plaster stays vapor-open, letting that moisture evaporate harmlessly into the room instead of pooling behind the finish.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s2, and removing it drops no caveats or needed facts for target."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "Reference: Historic Masonry Conservation Note HMC-12, section 3.1.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s4, and removing it drops no caveats or needed facts for target."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "Historic stone cottages lack a plastic damp-proof membrane under their foundations, so ground moisture constantly rises through the rubble core.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "referent",
+              "reason": "“That moisture” refers to ground moisture rising through the rubble core, which only the removed sentence identifies."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "Using traditional lime plaster allows trapped ground water to evaporate into indoor air rather than collecting behind the wall surface.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "It states that traditional lime plaster lets trapped moisture escape rather than collect behind the wall, the key fact needed to choose a plaster that will not trap damp."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "If you coat the same stone wall with modern cement render, trapped water pushes outward and cracks the masonry during winter freezes.",
+              "accepted": false,
+              "blocked_by": "s3",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "The removed sentence warns that cement render can trap water and cause winter freeze damage, a relevant comparison for choosing a damp-breathable plaster."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.001551,
+          "latency_s": 13.588
+        },
+        "en-pendulum-escapement": {
+          "path": "en-pendulum-escapement.md",
+          "persona_id": "novice",
+          "original_words": 117,
+          "shortened_words": 57,
+          "reduction_pct": 51.3,
+          "shortened_text": "# What Stops a Mechanical Clock from Spinning Wildly\n\nThat controlled brake is the anchor escapement: a rocking steel fork whose two pallets catch and release one gear tooth on every pendulum swing.\n\nEach time the pendulum reverses direction, those pallets let the escape wheel advance by exactly half a tooth and give the pendulum a tiny push.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "Without a brake between the heavy drive weight and the hands, a grandfather clock would unwind its entire chain in ten seconds.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s1, and removing it drops no caveats or needed facts for novice."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "Mechanical timepieces have long inspired poets and engineers alike with their steady rhythmic presence in quiet hallways.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s3, and removing it drops no caveats or needed facts for novice."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "Note that this mechanism only keeps accurate time when the clock case hangs perfectly plumb, or the two pallets beat unevenly.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "No later sentence relies on s3, and removing it drops no caveats or needed facts for novice."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "That controlled brake is the anchor escapement: a rocking steel fork whose two pallets catch and release one gear tooth on every pendulum swing.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "referent",
+              "reason": "“Those pallets” refers to the two pallets introduced only in the removed sentence, leaving the target sentence without a clear referent."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "Each time the pendulum reverses direction, those pallets let the escape wheel advance by exactly half a tooth and give the pendulum a tiny push.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "It explains that each pendulum swing releases the escape wheel by half a tooth and gives the pendulum a push, which is essential to understanding how the escapement controls the clock’s unwinding."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.002095,
+          "latency_s": 19.474
+        },
+        "ru-birch-tar": {
+          "path": "ru-birch-tar.md",
+          "persona_id": "novice",
+          "original_words": 93,
+          "shortened_words": 42,
+          "reduction_pct": 54.8,
+          "shortened_text": "# Почему берёзовый дёготь выгоняют без доступа воздуха\n\nДля получения дёгтя плотно уложенную бересту нагревают в закрытом чугунке с узкой отводной трубкой в дне.\n\nЕсли внутрь сосуда попадёт кислород, кора просто вспыхнет и сгорит до золы вместо того, чтобы разлагаться на тёмную смолу.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "Старинные лесные промыслы хранят множество любопытных традиций, которые до сих пор вызывают живой интерес у историков быта.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для novice."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "При отсутствии воздуха береста тлеет без пламени, и выделившийся дёготь медленно стекает по этой трубке в холодный приёмник.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s3, и удаление не теряет оговорок или нужных фактов для novice."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "Правда, для качественного выхода подходит только белая наружная кора без трухлявого луба, иначе смола получается водянистой.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s3, и удаление не теряет оговорок или нужных фактов для novice."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "Для получения дёгтя плотно уложенную бересту нагревают в закрытом чугунке с узкой отводной трубкой в дне.",
+              "accepted": false,
+              "blocked_by": "s3",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "referent",
+              "reason": "«Этой трубке» отсылает к узкой отводной трубке, описанной только в удалённом предложении."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "Если внутрь сосуда попадёт кислород, кора просто вспыхнет и сгорит до золы вместо того, чтобы разлагаться на тёмную смолу.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Предложение объясняет, что кислород вызывает сгорание коры вместо образования смолы, — это прямо отвечает на вопрос читателя, почему нельзя допускать воздух в сосуд."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.002602,
+          "latency_s": 19.77
+        },
+        "ru-valenki-fulling": {
+          "path": "ru-valenki-fulling.md",
+          "persona_id": "target",
+          "original_words": 89,
+          "shortened_words": 39,
+          "reduction_pct": 56.2,
+          "shortened_text": "# Как рыхлая шерсть становится плотным войлоком\n\nПод микроскопом каждый шерстяной волосок покрыт мелкими чешуйками, которые раскрываются в горячей мыльной воде.\n\nКогда мастер катает мокрую заготовку руками, эти раскрытые чешуйки цепляются друг за друга и стягивают волокна в плотный войлок.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "Почему при обычной стирке в горячей воде овечья шерсть садится и сбивается в неразрывный ком?",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для target."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "Повторное катание влажной заготовки в горячей мыльной воде заставляет чешуйки сцепляться между собой и уплотнять шерсть.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s3, и удаление не теряет оговорок или нужных фактов для target."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "Обычную овечью шерсть нельзя смешивать с гладким синтетическим волокном выше двадцати процентов, иначе чешуйкам не за что будет сцепиться.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s3, и удаление не теряет оговорок или нужных фактов для target."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "Под микроскопом каждый шерстяной волосок покрыт мелкими чешуйками, которые раскрываются в горячей мыльной воде.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "referent",
+              "reason": "Слова «эти раскрытые чешуйки» отсылают к чешуйкам шерстяного волоска, раскрывающимся в горячей мыльной воде; без предыдущего предложения отсылка не имеет ясного основания."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "Когда мастер катает мокрую заготовку руками, эти раскрытые чешуйки цепляются друг за друга и стягивают волокна в плотный войлок.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Предложение объясняет, как именно ручное катание заставляет раскрытые чешуйки цепляться и стягивать волокна, — ключевой механизм превращения рыхлой шерсти в плотный войлок."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.00269,
+          "latency_s": 21.403
+        },
+        "ru-ice-ferry": {
+          "path": "ru-ice-ferry.md",
+          "persona_id": "target",
+          "original_words": 88,
+          "shortened_words": 55,
+          "reduction_pct": 37.5,
+          "shortened_text": "# Движение грузовиков по ледовой переправе\n\nНа ледовой переправе грузовик создаёт под собой бегущую волну прогиба воды, невидимую сверху.\n\nПоэтому движение по переправе разрешено строго со скоростью 15–20 км/ч без остановок и рывков, с дистанцией не менее 70 метров между машинами.\n\nОснование: Отраслевой дорожный методический документ ОДМ 218.2.094-2018, разд. 6.4.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "Если скорость машины совпадает со скоростью этой волны, гребень догоняет колёса и резко увеличивает риск пролома льда.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s2, и удаление не теряет оговорок или нужных фактов для target."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "Зимние дороги Севера всегда требуют от водителей выдержки, взаимного уважения и спокойного отношения к суровой природе.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s3, и удаление не теряет оговорок или нужных фактов для target."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "На ледовой переправе грузовик создаёт под собой бегущую волну прогиба воды, невидимую сверху.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2a_dependency",
+              "block_kind": "referent",
+              "reason": "«Этой волны» ссылается на бегущую волну прогиба воды, которая описана только в удалённом предложении."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "Поэтому движение по переправе разрешено строго со скоростью 15–20 км/ч без остановок и рывков, с дистанцией не менее 70 метров между машинами.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Удалённое предложение содержит необходимые водителю ограничения скорости и дистанции, а также требование ехать без остановок и рывков; в сокращённом тексте этих правил нет."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "Основание: Отраслевой дорожный методический документ ОДМ 218.2.094-2018, разд.",
+              "accepted": false,
+              "blocked_by": "s3",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Удаляется ссылка на документ и раздел, по которым водитель может проверить источник указанных правил безопасной скорости и дистанции."
+            },
+            {
+              "sentence_id": "s6",
+              "line": 11,
+              "text": "6.4.",
+              "accepted": false,
+              "blocked_by": "s4",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Удалённый номер раздела 6.4 нужен, чтобы водитель мог найти и проверить источник указанных правил скорости и дистанции."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.001749,
+          "latency_s": 14.853
+        },
+        "ru-barrel-charring": {
+          "path": "ru-barrel-charring.md",
+          "persona_id": "novice",
+          "original_words": 86,
+          "shortened_words": 56,
+          "reduction_pct": 34.9,
+          "shortened_text": "# Зачем дубовую бочку обжигают изнутри\n\nСначала жар прогревает древесину и размягчает лигнин, благодаря чему доски гнутся без трещин и плотно стягиваются обручами.\n\nЗатем верхний миллиметр дуба обугливается и образует пористый угольный слой, который позже впитывает резкие сернистые примеси напитка.\n\nОднако чрезмерно глубокий обжиг разрушает сладкие древесные сахара и придаёт напитку горький привкус гари вместо ванильных нот.",
+          "accepted_cuts": [
+            {
+              "sentence_id": "s1",
+              "line": 3,
+              "text": "После сборки клёпок в остов бондарь разводит внутри бочки небольшой костёр из дубовой щепы.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s1, и удаление не теряет оговорок или нужных фактов для novice."
+            },
+            {
+              "sentence_id": "s4",
+              "line": 9,
+              "text": "Бондарное ремесло с древних времён славится кропотливой ручной работой и передаётся мастерами из поколения в поколение.",
+              "accepted": true,
+              "blocked_by": null,
+              "block_layer": null,
+              "block_kind": null,
+              "reason": "Ни одно последующее предложение не зависит от s3, и удаление не теряет оговорок или нужных фактов для novice."
+            }
+          ],
+          "refused_cuts": [
+            {
+              "sentence_id": "s2",
+              "line": 5,
+              "text": "Сначала жар прогревает древесину и размягчает лигнин, благодаря чему доски гнутся без трещин и плотно стягиваются обручами.",
+              "accepted": false,
+              "blocked_by": "s1",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Удалённое предложение объясняет, как обжиг размягчает лигнин, позволяя согнуть и плотно стянуть доски без трещин; этого факта в сокращённом тексте нет."
+            },
+            {
+              "sentence_id": "s3",
+              "line": 7,
+              "text": "Затем верхний миллиметр дуба обугливается и образует пористый угольный слой, который позже впитывает резкие сернистые примеси напитка.",
+              "accepted": false,
+              "blocked_by": "s2",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Удалённое предложение объясняет, как обжиг очищает напиток от сернистых примесей, и без него читатель не узнает ещё одну цель обжига перед выдержкой."
+            },
+            {
+              "sentence_id": "s5",
+              "line": 11,
+              "text": "Однако чрезмерно глубокий обжиг разрушает сладкие древесные сахара и придаёт напитку горький привкус гари вместо ванильных нот.",
+              "accepted": false,
+              "blocked_by": "s3",
+              "block_layer": "layer2b_caveat_or_value",
+              "block_kind": "needed_fact",
+              "reason": "Предложение объясняет, чем чрезмерно глубокий обжиг отличается от более слабого: он разрушает сахара и даёт горечь вместо ванильных нот."
+            }
+          ],
+          "dropped_headings": [],
+          "estimated_cost_usd": 0.002234,
+          "latency_s": 16.607
+        }
+      }
+    }
+  }
+}
