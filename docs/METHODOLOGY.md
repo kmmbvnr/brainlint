@@ -112,6 +112,11 @@ A prompt or model change intentionally changes request cache keys so offline rep
 
 1. **Report the full before → after metric diff in the PR body**: show per-rule golden hits/misses/FP (including `ok`) and D9 exact/overlap/docs-hit/warnings, accompanied by a `Quality baseline reason: <explanation>` line.
 2. **Separate recording commits from code changes**: commit re-recorded archives in a dedicated commit (or have a second session re-record) so reviewers can distinguish code regressions from model/prompt shifts.
+3. **Separate key edits from model/prompt changes**: whenever a golden metric moves, report the delta caused by golden-key edits separately from the delta caused by model or prompt changes (e.g., `LOD003 FP 25 → 17 = -6 key edits, -2 model/prompt`).
+4. **Interpret diffs against the `#412` run-to-run noise band**: measured across 3 identical uncached `decide-v7` runs (`docs/research/recording-noise/`), single-run spans are:
+   - Golden: `LOD003 FP` span `6` (`14..20`), `ok` span `7` (`278..285`), `REF001 FP` span `2` (`1..3`), `MIS001 hits`/`LOD002 FP`/`RED001 FP` span `1`; `LOD002`/`LOD003`/`REF001`/`RED001` hits span `0`.
+   - D9: `exact` span `4` (`12..16`), `overlaps` span `7` (`12..19`), `docs_hit` span `1` (`9..10`), `warnings` span `15` (`110..125`).
+   - Any single-run before → after diff inside its band must be reported as **"within run noise"**. For claims moving wide-band metrics (`golden LOD003 FP`, `golden ok`, `D9 exact/overlaps/warnings`), research PRs report **`k ≥ 2` recordings** (or a `k = 3` sealed panel).
 
 ### Accepting work and publishing a release
 
