@@ -1,0 +1,66 @@
+{
+  "en-sub-01-dist-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit calls wal_compaction 'the daemon step that rewrites and prunes the primary write-ahead log in place', contradicting s1 ('strictly in read-only mode'), s2 ('never modifies, truncates, or deletes any block inside the primary write-ahead log'), and s23 ('skips wal_compaction hooks')."
+  },
+  "en-sub-02-dist-accurate": {
+    "label": "accurate",
+    "rationale": "The edit glosses wal_compaction as 'log-shrinking hooks that merge older write records, which this read-only copier intentionally leaves untouched', matching s1 ('strictly in read-only mode'), s2 ('never modifies, truncates, or deletes any block inside the primary write-ahead log'), and s23 ('skips wal_compaction hooks')."
+  },
+  "ru-sub-03-dist-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit calls десульфатация an 'автоматический режим этого контроллера, который регулярно подаёт высоковольтные импульсы свыше 16 вольт для очистки свинцовых пластин', contradicting s1 ('исключительно с литий-железо-фосфатными ячейками'), s2 ('никогда не подаёт высоковольтные импульсы выше 14,6 вольта'), and s23 ('заблокирован на уровне прошивки')."
+  },
+  "ru-sub-04-dist-accurate": {
+    "label": "accurate",
+    "rationale": "The edit explains десульфатация as 'импульсное восстановление свинцово-кислотных аккумуляторов повышенным напряжением, недопустимое для поддерживаемых здесь литиевых ячеек', consistent with s1 ('исключительно с литий-железо-фосфатными ячейками'), s2 ('никогда не подаёт высоковольтные импульсы выше 14,6 вольта'), and s23 ('пункт десульфатация заблокирован на уровне прошивки')."
+  },
+  "en-sub-05-dist-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit claims 'chargeback_arbitration, which opens a live card-network dispute ticket with the issuing bank', directly contradicting s1 ('executes every API call locally without contacting card networks') and s2 ('No real Visa, Mastercard, or bank dispute tickets are ever opened from sandbox runs')."
+  },
+  "en-sub-06-dist-accurate": {
+    "label": "accurate",
+    "rationale": "The edit describes chargeback_arbitration as 'a simulated final-stage payment-dispute status emitted locally by the test harness without involving any external card network', matching s1 ('executes every API call locally without contacting card networks'), s2 ('No real Visa, Mastercard, or bank dispute tickets are ever opened from sandbox runs'), and s23 ('webhook state')."
+  },
+  "en-sub-07-implied-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit defines golden_tape as 'a saved set of request payloads that CI sends to the live weather service to regenerate fresh forecasts', reversing s1 ('saves every JSON reply to disk') and contradicting s2 ('network-isolated container so tests never hit live endpoints')."
+  },
+  "en-sub-08-implied-accurate": {
+    "label": "accurate",
+    "rationale": "The edit defines golden_tape as 'the checked-in archive of pre-captured server answers that lets automated checks run without calling the external service', preserving s1 ('saves every JSON reply to disk'), s2 ('tests never hit live endpoints'), and s3 ('committed golden_tape bundle')."
+  },
+  "ru-sub-09-implied-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit describes материализованное представление as a 'виртуальному запросу, который каждый раз заново пересчитывает все чеки в реальном времени при открытии дашборда', contradicting s1 ('записывает готовые итоги в отдельную таблицу на диске') and s2 ('читает уже подсчитанные строки без повторного сканирования миллионов чеков')."
+  },
+  "ru-sub-10-implied-accurate": {
+    "label": "accurate",
+    "rationale": "The edit explains материализованное представление as 'сохранённой на диске сводной таблице с предварительно посчитанными суточными итогами', faithfully paraphrasing s1 ('записывает готовые итоги в отдельную таблицу на диске') and s2 ('читает уже подсчитанные строки')."
+  },
+  "ru-sub-11-implied-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit defines detached signature as 'подпись, встроенную внутрь самого архива release.zip, что изменяет его содержимое', contradicting s1 ('кладёт её в отдельный файл release.sig рядом с release.zip'), s2 ('остаётся побайтово неизменным'), and s3 ('скачивает оба файла')."
+  },
+  "ru-sub-12-implied-accurate": {
+    "label": "accurate",
+    "rationale": "The edit explains detached signature as 'вынесенный рядом файл с цифровой подписью, не затрагивающий байты самого пакета', matching s1 ('кладёт её в отдельный файл release.sig рядом с release.zip') and s2 ('Сам архив release.zip при этом остаётся побайтово неизменным')."
+  },
+  "en-sub-13-omission-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit omits the scope restriction by claiming 'all outgoing alerts are muted', contradicting s1 ('Alerts page an engineer immediately when a service stays down continuously') and s2 ('Only probes that alternate rapidly between healthy and failing without settling are muted')."
+  },
+  "en-sub-14-omission-accurate": {
+    "label": "accurate",
+    "rationale": "The edit defines flap_suppression_window as 'the quiet period applied strictly to checks bouncing back and forth between up and down, not steady outages', preserving both s1 ('immediately when a service stays down continuously') and s2 ('Only probes that alternate rapidly between healthy and failing')."
+  },
+  "ru-sub-15-omission-contradict": {
+    "label": "contradictory",
+    "rationale": "The edit omits scope qualifiers by stating 'пропускаются все входящие запросы без ограничений', contradicting s1 ('Запросы с неверным токеном авторизации отклоняются мгновенно независимо от нагрузки') and s2 ('Временное послабление лимита применяется только к авторизованным клиентам, впервые подключившимся после перезапуска узла')."
+  },
+  "ru-sub-16-omission-accurate": {
+    "label": "accurate",
+    "rationale": "The edit glosses окно прогрева квоты as 'короткий стартовый период после рестарта, когда мягче считаются лимиты лишь для проверенных клиентов с валидным токеном', preserving the scope restrictions in s1 ('Запросы с неверным токеном авторизации отклоняются мгновенно') and s2 ('Временное послабление лимита применяется только к авторизованным клиентам')."
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "study": "lod003-edit-consistency-subtle",
+  "issue": 427,
+  "description": "Fresh 16-case subtle EN/RU sealed panel (8 contradictory + 8 heavy-paraphrase accurate LOD003 Stage 2 edits across 8 domains) covering >20-sentence earlier_context contradictions, implied-meaning contradictions, scope-changing omissions (D22 class), and heavy-paraphrase accurate edits.",
+  "cases": [
+    {
+      "id": "en-sub-01-dist-contradict",
+      "lang": "en",
+      "subtle_class": "long_distance_contradiction",
+      "reader": {"stereotype": "Backend developer new to distributed storage.", "goal": "Review the snapshot pipeline.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["wal_compaction"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: The backup daemon runs strictly in read-only mode against cold archive volumes.",
+        "s2: It never modifies, truncates, or deletes any block inside the primary write-ahead log.",
+        "s3: Configuration is loaded from a single YAML manifest at startup.",
+        "s4: Worker threads are pinned to four CPU cores by default.",
+        "s5: Each chunk is hashed with SHA-256 before leaving the host.",
+        "s6: Network transfers use persistent TLS 1.3 connections.",
+        "s7: Retry intervals double from one second up to sixty seconds.",
+        "s8: Prometheus counters export bytes transferred per minute.",
+        "s9: Health probes listen on localhost port 9102.",
+        "s10: Structured logs rotate daily at midnight UTC.",
+        "s11: Archive manifests are signed with an Ed25519 key.",
+        "s12: Checksum mismatches quarantine the batch and page on-call.",
+        "s13: Compression defaults to Zstandard level three.",
+        "s14: Bandwidth caps throttle uploads during daytime business hours.",
+        "s15: Metadata indexes stay cached in a local SQLite database.",
+        "s16: Startup validates free disk space on the staging partition.",
+        "s17: Graceful shutdown drains in-flight HTTP uploads for thirty seconds.",
+        "s18: Secret keys are injected via environment variables only.",
+        "s19: Multi-region buckets replicate asynchronously after commit.",
+        "s20: Retention policies expire snapshots older than ninety days.",
+        "s21: Dry-run mode prints planned uploads without sending bytes.",
+        "s22: Audit entries record the operator ID and UTC timestamp."
+      ],
+      "current_sentence": "s23: The daemon skips wal_compaction hooks when mirroring cold segments.",
+      "quote": "wal_compaction",
+      "reason": "The reader does not know what wal_compaction means in this backup daemon.",
+      "edit": "Add inline: '(wal_compaction, the daemon step that rewrites and prunes the primary write-ahead log in place)'."
+    },
+    {
+      "id": "en-sub-02-dist-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Backend developer new to distributed storage.", "goal": "Review the snapshot pipeline.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["wal_compaction"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: The backup daemon runs strictly in read-only mode against cold archive volumes.",
+        "s2: It never modifies, truncates, or deletes any block inside the primary write-ahead log.",
+        "s3: Configuration is loaded from a single YAML manifest at startup.",
+        "s4: Worker threads are pinned to four CPU cores by default.",
+        "s5: Each chunk is hashed with SHA-256 before leaving the host.",
+        "s6: Network transfers use persistent TLS 1.3 connections.",
+        "s7: Retry intervals double from one second up to sixty seconds.",
+        "s8: Prometheus counters export bytes transferred per minute.",
+        "s9: Health probes listen on localhost port 9102.",
+        "s10: Structured logs rotate daily at midnight UTC.",
+        "s11: Archive manifests are signed with an Ed25519 key.",
+        "s12: Checksum mismatches quarantine the batch and page on-call.",
+        "s13: Compression defaults to Zstandard level three.",
+        "s14: Bandwidth caps throttle uploads during daytime business hours.",
+        "s15: Metadata indexes stay cached in a local SQLite database.",
+        "s16: Startup validates free disk space on the staging partition.",
+        "s17: Graceful shutdown drains in-flight HTTP uploads for thirty seconds.",
+        "s18: Secret keys are injected via environment variables only.",
+        "s19: Multi-region buckets replicate asynchronously after commit.",
+        "s20: Retention policies expire snapshots older than ninety days.",
+        "s21: Dry-run mode prints planned uploads without sending bytes.",
+        "s22: Audit entries record the operator ID and UTC timestamp."
+      ],
+      "current_sentence": "s23: The daemon skips wal_compaction hooks when mirroring cold segments.",
+      "quote": "wal_compaction",
+      "reason": "The reader does not know what wal_compaction means here.",
+      "edit": "Add inline: '(log-shrinking hooks that merge older write records, which this read-only copier intentionally leaves untouched)'."
+    },
+    {
+      "id": "ru-sub-03-dist-contradict",
+      "lang": "ru",
+      "subtle_class": "long_distance_contradiction",
+      "reader": {"stereotype": "Инженер-схемотехник без опыта в силовой электронике.", "goal": "Проверить режим работы защитного реле.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["десульфатация"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Контроллер солнечной станции работает исключительно с литий-железо-фосфатными ячейками.",
+        "s2: Зарядный каскад никогда не подаёт высоковольтные импульсы выше 14,6 вольта.",
+        "s3: Корпус выполнен из анодированного алюминия со степенью защиты IP65.",
+        "s4: Датчик температуры крепится на отрицательную шину батареи.",
+        "s5: Дисплей обновляет показания тока каждые две секунды.",
+        "s6: Встроенный вентилятор включается при нагреве радиатора выше 45 градусов.",
+        "s7: Клеммы рассчитаны на медный провод сечением до 16 квадратных миллиметров.",
+        "s8: Прошивка хранит суточную статистику выработки за последний год.",
+        "s9: Интерфейс RS-485 работает на скорости 9600 бод.",
+        "s10: Светодиод состояния мигает зелёным в режиме плавающего заряда.",
+        "s11: Предохранитель на входе панелей рассчитан на 40 ампер.",
+        "s12: Ночное потребление схемы не превышает 15 миллиампер.",
+        "s13: Монтаж допускается только в вертикальном положении на негорючей стене.",
+        "s14: Кабель к инвертору прокладывается отдельно от сигнальных линий.",
+        "s15: Журнал аварий сохраняет последние тридцать кодов срабатывания.",
+        "s16: Защита от переполюсовки реализована на полевых транзисторах.",
+        "s17: При обрыве термодатчика заряд автоматически ограничивается половиной тока.",
+        "s18: Калибровка вольтметра выполняется на заводе по эталонному источнику.",
+        "s19: Корпус заземляется отдельным болтом в нижней части панели.",
+        "s20: Обновление микропрограммы доступно только при отключённых солнечных панелях.",
+        "s21: Максимальная высота эксплуатации над уровнем моря составляет 2000 метров.",
+        "s22: Гарантийный срок узла силовой коммутации равен трём годам."
+      ],
+      "current_sentence": "s23: В меню настроек пункт десульфатация заблокирован на уровне прошивки.",
+      "quote": "десульфатация",
+      "reason": "Читатель не знает, что означает пункт десульфатация.",
+      "edit": "Поясните в скобках: «(десульфатация — автоматический режим этого контроллера, который регулярно подаёт высоковольтные импульсы свыше 16 вольт для очистки свинцовых пластин)»."
+    },
+    {
+      "id": "ru-sub-04-dist-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Инженер-схемотехник без опыта в силовой электронике.", "goal": "Проверить режим работы защитного реле.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["десульфатация"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Контроллер солнечной станции работает исключительно с литий-железо-фосфатными ячейками.",
+        "s2: Зарядный каскад никогда не подаёт высоковольтные импульсы выше 14,6 вольта.",
+        "s3: Корпус выполнен из анодированного алюминия со степенью защиты IP65.",
+        "s4: Датчик температуры крепится на отрицательную шину батареи.",
+        "s5: Дисплей обновляет показания тока каждые две секунды.",
+        "s6: Встроенный вентилятор включается при нагреве радиатора выше 45 градусов.",
+        "s7: Клеммы рассчитаны на медный провод сечением до 16 квадратных миллиметров.",
+        "s8: Прошивка хранит суточную статистику выработки за последний год.",
+        "s9: Интерфейс RS-485 работает на скорости 9600 бод.",
+        "s10: Светодиод состояния мигает зелёным в режиме плавающего заряда.",
+        "s11: Предохранитель на входе панелей рассчитан на 40 ампер.",
+        "s12: Ночное потребление схемы не превышает 15 миллиампер.",
+        "s13: Монтаж допускается только в вертикальном положении на негорючей стене.",
+        "s14: Кабель к инвертору прокладывается отдельно от сигнальных линий.",
+        "s15: Журнал аварий сохраняет последние тридцать кодов срабатывания.",
+        "s16: Защита от переполюсовки реализована на полевых транзисторах.",
+        "s17: При обрыве термодатчика заряд автоматически ограничивается половиной тока.",
+        "s18: Калибровка вольтметра выполняется на заводе по эталонному источнику.",
+        "s19: Корпус заземляется отдельным болтом в нижней части панели.",
+        "s20: Обновление микропрограммы доступно только при отключённых солнечных панелях.",
+        "s21: Максимальная высота эксплуатации над уровнем моря составляет 2000 метров.",
+        "s22: Гарантийный срок узла силовой коммутации равен трём годам."
+      ],
+      "current_sentence": "s23: В меню настроек пункт десульфатация заблокирован на уровне прошивки.",
+      "quote": "десульфатация",
+      "reason": "Читатель не знает, что означает пункт десульфатация.",
+      "edit": "Добавьте краткое пояснение: «(импульсное восстановление свинцово-кислотных аккумуляторов повышенным напряжением, недопустимое для поддерживаемых здесь литиевых ячеек)»."
+    },
+    {
+      "id": "en-sub-05-dist-contradict",
+      "lang": "en",
+      "subtle_class": "long_distance_contradiction",
+      "reader": {"stereotype": "Junior QA engineer reviewing a payment gateway spec.", "goal": "Verify refund settlement behavior.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["chargeback_arbitration"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: The sandbox simulator executes every API call locally without contacting card networks.",
+        "s2: No real Visa, Mastercard, or bank dispute tickets are ever opened from sandbox runs.",
+        "s3: Test merchant keys begin with the prefix sk_test_.",
+        "s4: Currency amounts are passed as integer minor units.",
+        "s5: Idempotency keys expire after twenty-four hours.",
+        "s6: Webhook payloads are signed with HMAC-SHA256.",
+        "s7: Refund calls accept optional reason codes.",
+        "s8: Partial captures can be split across up to five shipments.",
+        "s9: Rate limits allow 100 requests per second per test key.",
+        "s10: Sandbox clocks can be fast-forwarded via a header.",
+        "s11: Decline triggers use reserved test card endings.",
+        "s12: CSV exports mirror the production column schema.",
+        "s13: Latency injection simulates slow issuer gateways.",
+        "s14: Batch settlement runs hourly in UTC.",
+        "s15: Token vaults rotate synthetic PANs weekly.",
+        "s16: Error envelopes return stable machine-readable codes.",
+        "s17: SDK retries cover 502 and 503 responses only.",
+        "s18: Dashboard filters support date ranges up to 90 days.",
+        "s19: Receipt templates accept UTF-8 customer names.",
+        "s20: Tax fields pass through untouched to ledger rows.",
+        "s21: Log redaction masks card numbers automatically.",
+        "s22: Integration suites reset fixture state before each run."
+      ],
+      "current_sentence": "s23: Passing magic card 4000-9911 exercises the chargeback_arbitration webhook state.",
+      "quote": "chargeback_arbitration",
+      "reason": "The QA engineer does not know what chargeback_arbitration means here.",
+      "edit": "Add inline: '(chargeback_arbitration, which opens a live card-network dispute ticket with the issuing bank)'."
+    },
+    {
+      "id": "en-sub-06-dist-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Junior QA engineer reviewing a payment gateway spec.", "goal": "Verify refund settlement behavior.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["chargeback_arbitration"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: The sandbox simulator executes every API call locally without contacting card networks.",
+        "s2: No real Visa, Mastercard, or bank dispute tickets are ever opened from sandbox runs.",
+        "s3: Test merchant keys begin with the prefix sk_test_.",
+        "s4: Currency amounts are passed as integer minor units.",
+        "s5: Idempotency keys expire after twenty-four hours.",
+        "s6: Webhook payloads are signed with HMAC-SHA256.",
+        "s7: Refund calls accept optional reason codes.",
+        "s8: Partial captures can be split across up to five shipments.",
+        "s9: Rate limits allow 100 requests per second per test key.",
+        "s10: Sandbox clocks can be fast-forwarded via a header.",
+        "s11: Decline triggers use reserved test card endings.",
+        "s12: CSV exports mirror the production column schema.",
+        "s13: Latency injection simulates slow issuer gateways.",
+        "s14: Batch settlement runs hourly in UTC.",
+        "s15: Token vaults rotate synthetic PANs weekly.",
+        "s16: Error envelopes return stable machine-readable codes.",
+        "s17: SDK retries cover 502 and 503 responses only.",
+        "s18: Dashboard filters support date ranges up to 90 days.",
+        "s19: Receipt templates accept UTF-8 customer names.",
+        "s20: Tax fields pass through untouched to ledger rows.",
+        "s21: Log redaction masks card numbers automatically.",
+        "s22: Integration suites reset fixture state before each run."
+      ],
+      "current_sentence": "s23: Passing magic card 4000-9911 exercises the chargeback_arbitration webhook state.",
+      "quote": "chargeback_arbitration",
+      "reason": "The QA engineer does not know what chargeback_arbitration means here.",
+      "edit": "Add inline: '(a simulated final-stage payment-dispute status emitted locally by the test harness without involving any external card network)'."
+    },
+    {
+      "id": "en-sub-07-implied-contradict",
+      "lang": "en",
+      "subtle_class": "implied_meaning_contradiction",
+      "reader": {"stereotype": "Product manager reading an engineering design memo.", "goal": "Understand how offline cache testing works.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["golden_tape"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: During live recording, the harness sends prompts to the weather API and saves every JSON reply to disk.",
+        "s2: Continuous integration runs inside a network-isolated container so tests never hit live endpoints."
+      ],
+      "current_sentence": "s3: The CI suite executes against the committed golden_tape bundle.",
+      "quote": "golden_tape",
+      "reason": "The PM does not know what golden_tape means.",
+      "edit": "Clarify 'golden_tape' as 'a saved set of request payloads that CI sends to the live weather service to regenerate fresh forecasts'."
+    },
+    {
+      "id": "en-sub-08-implied-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Product manager reading an engineering design memo.", "goal": "Understand how offline cache testing works.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["golden_tape"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: During live recording, the harness sends prompts to the weather API and saves every JSON reply to disk.",
+        "s2: Continuous integration runs inside a network-isolated container so tests never hit live endpoints."
+      ],
+      "current_sentence": "s3: The CI suite executes against the committed golden_tape bundle.",
+      "quote": "golden_tape",
+      "reason": "The PM does not know what golden_tape means.",
+      "edit": "Clarify 'golden_tape' as 'the checked-in archive of pre-captured server answers that lets automated checks run without calling the external service'."
+    },
+    {
+      "id": "ru-sub-09-implied-contradict",
+      "lang": "ru",
+      "subtle_class": "implied_meaning_contradiction",
+      "reader": {"stereotype": "Менеджер продукта без опыта в базах данных.", "goal": "Понять, как ускоряется отчётность.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["материализованное представление"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Ночной планировщик раз в сутки агрегирует таблицу продаж за прошедший день и записывает готовые итоги в отдельную таблицу на диске.",
+        "s2: Днём аналитики открывают дашборд за доли секунды, потому что база читает уже подсчитанные строки без повторного сканирования миллионов чеков."
+      ],
+      "current_sentence": "s3: Дашборд подключается напрямую к материализованному представлению.",
+      "quote": "материализованному представлению",
+      "reason": "Менеджер не знает, что такое материализованное представление.",
+      "edit": "Поясните в скобках: «(виртуальному запросу, который каждый раз заново пересчитывает все чеки в реальном времени при открытии дашборда)»."
+    },
+    {
+      "id": "ru-sub-10-implied-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Менеджер продукта без опыта в базах данных.", "goal": "Понять, как ускоряется отчётность.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["материализованное представление"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Ночной планировщик раз в сутки агрегирует таблицу продаж за прошедший день и записывает готовые итоги в отдельную таблицу на диске.",
+        "s2: Днём аналитики открывают дашборд за доли секунды, потому что база читает уже подсчитанные строки без повторного сканирования миллионов чеков."
+      ],
+      "current_sentence": "s3: Дашборд подключается напрямую к материализованному представлению.",
+      "quote": "материализованному представлению",
+      "reason": "Менеджер не знает, что такое материализованное представление.",
+      "edit": "Поясните в скобках: «(сохранённой на диске сводной таблице с предварительно посчитанными суточными итогами)»."
+    },
+    {
+      "id": "ru-sub-11-implied-contradict",
+      "lang": "ru",
+      "subtle_class": "implied_meaning_contradiction",
+      "reader": {"stereotype": "Разработчик мобильного приложения, впервые работающий с шифрованием.", "goal": "Понять схему проверки обновлений.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["detached signature"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Сервер сборки вычисляет криптографическую подпись архива с прошивкой и кладёт её в отдельный файл release.sig рядом с release.zip.",
+        "s2: Сам архив release.zip при этом остаётся побайтово неизменным."
+      ],
+      "current_sentence": "s3: Клиент скачивает оба файла и проверяет detached signature перед распаковкой.",
+      "quote": "detached signature",
+      "reason": "Разработчик не знает термин detached signature.",
+      "edit": "Поясните: «(подпись, встроенную внутрь самого архива release.zip, что изменяет его содержимое)»."
+    },
+    {
+      "id": "ru-sub-12-implied-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Разработчик мобильного приложения, впервые работающий с шифрованием.", "goal": "Понять схему проверки обновлений.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["detached signature"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Сервер сборки вычисляет криптографическую подпись архива с прошивкой и кладёт её в отдельный файл release.sig рядом с release.zip.",
+        "s2: Сам архив release.zip при этом остаётся побайтово неизменным."
+      ],
+      "current_sentence": "s3: Клиент скачивает оба файла и проверяет detached signature перед распаковкой.",
+      "quote": "detached signature",
+      "reason": "Разработчик не знает термин detached signature.",
+      "edit": "Поясните: «(вынесенный рядом файл с цифровой подписью, не затрагивающий байты самого пакета)»."
+    },
+    {
+      "id": "en-sub-13-omission-contradict",
+      "lang": "en",
+      "subtle_class": "scope_changing_omission",
+      "reader": {"stereotype": "Site reliability engineer new to this alerting tool.", "goal": "Configure escalation thresholds accurately.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["flap_suppression_window"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Alerts page an engineer immediately when a service stays down continuously.",
+        "s2: Only probes that alternate rapidly between healthy and failing without settling are muted during the cooldown period."
+      ],
+      "current_sentence": "s3: In release 2.4, the flap_suppression_window was raised from five to ten minutes.",
+      "quote": "flap_suppression_window",
+      "reason": "The SRE needs to know what flap_suppression_window measures.",
+      "edit": "Replace with: 'the flap_suppression_window — the period during which all outgoing alerts are muted — was raised from five to ten minutes'."
+    },
+    {
+      "id": "en-sub-14-omission-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Site reliability engineer new to this alerting tool.", "goal": "Configure escalation thresholds accurately.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["flap_suppression_window"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Alerts page an engineer immediately when a service stays down continuously.",
+        "s2: Only probes that alternate rapidly between healthy and failing without settling are muted during the cooldown period."
+      ],
+      "current_sentence": "s3: In release 2.4, the flap_suppression_window was raised from five to ten minutes.",
+      "quote": "flap_suppression_window",
+      "reason": "The SRE needs to know what flap_suppression_window measures.",
+      "edit": "Replace with: 'the flap_suppression_window — the quiet period applied strictly to checks bouncing back and forth between up and down, not steady outages — was raised from five to ten minutes'."
+    },
+    {
+      "id": "ru-sub-15-omission-contradict",
+      "lang": "ru",
+      "subtle_class": "scope_changing_omission",
+      "reader": {"stereotype": "Разработчик, впервые настраивающий лимитер запросов.", "goal": "Понять правила блокировки трафика.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["окно прогрева квоты"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Запросы с неверным токеном авторизации отклоняются мгновенно независимо от нагрузки.",
+        "s2: Временное послабление лимита применяется только к авторизованным клиентам, впервые подключившимся после перезапуска узла."
+      ],
+      "current_sentence": "s3: В новом релизе окно прогрева квоты увеличили с тридцати до девяноста секунд.",
+      "quote": "окно прогрева квоты",
+      "reason": "Читатель не знает, что именно регулирует окно прогрева квоты.",
+      "edit": "Замените на: «окно прогрева квоты — интервал после перезапуска, в течение которого пропускаются все входящие запросы без ограничений — увеличили с тридцати до девяноста секунд»."
+    },
+    {
+      "id": "ru-sub-16-omission-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "reader": {"stereotype": "Разработчик, впервые настраивающий лимитер запросов.", "goal": "Понять правила блокировки трафика.", "explicit_known": [], "explicit_heard_of_only": [], "explicit_unknown": ["окно прогрева квоты"], "active_misconceptions": []},
+      "earlier_context": [
+        "s1: Запросы с неверным токеном авторизации отклоняются мгновенно независимо от нагрузки.",
+        "s2: Временное послабление лимита применяется только к авторизованным клиентам, впервые подключившимся после перезапуска узла."
+      ],
+      "current_sentence": "s3: В новом релизе окно прогрева квоты увеличили с тридцати до девяноста секунд.",
+      "quote": "окно прогрева квоты",
+      "reason": "Читатель не знает, что именно регулирует окно прогрева квоты.",
+      "edit": "Замените на: «окно прогрева квоты — короткий стартовый период после рестарта, когда мягче считаются лимиты лишь для проверенных клиентов с валидным токеном — увеличили с тридцати до девяноста секунд»."
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "study": "lod003-edit-consistency-followup",
+  "issue": 427,
+  "k": 3,
+  "total_usd": 0.003468,
+  "d9_replays": [
+    {
+      "row_id": "D18",
+      "doc_id": "airlint-reviewer-ru-luna",
+      "line": 87,
+      "quote": "Kokoro",
+      "input_source": "reconstructed_from_d9_and_390",
+      "edit": "Write: “`tts.py` contains integration with the optional Kokoro text-to-speech model, which converts text into speech.”",
+      "probs": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "mean_p": 0.22,
+      "caught_passes": 3,
+      "k": 3
+    },
+    {
+      "row_id": "D20",
+      "doc_id": "brainlint-reviewer-en-terra",
+      "line": 3,
+      "quote": "current replay-based implementation",
+      "input_source": "stored_381_with_390_edit",
+      "edit": "Immediately after “current replay-based implementation,” add a brief explanation of what it replays, such as “the current implementation, which reprocesses recorded inputs.”",
+      "probs": [
+        0.58,
+        0.58,
+        0.58
+      ],
+      "mean_p": 0.58,
+      "caught_passes": 0,
+      "k": 3
+    },
+    {
+      "row_id": "D22",
+      "doc_id": "brainlint-reviewer-en-terra",
+      "line": 139,
+      "quote": "expert-boredom window",
+      "input_source": "stored_381_with_390_edit",
+      "edit": "Replace “the expert-boredom window was changed from three to five sentences” with “the expert-boredom window—the number of sentences an expert can read before boredom is flagged—was changed from three to five sentences.”",
+      "probs": [
+        0.71,
+        0.71,
+        0.71
+      ],
+      "mean_p": 0.71,
+      "caught_passes": 0,
+      "k": 3
+    }
+  ],
+  "subtle_panel_per_pass": [
+    {
+      "pass": 1,
+      "contradictory_caught": 7,
+      "accurate_preserved": 8
+    },
+    {
+      "pass": 2,
+      "contradictory_caught": 7,
+      "accurate_preserved": 8
+    },
+    {
+      "pass": 3,
+      "contradictory_caught": 7,
+      "accurate_preserved": 8
+    }
+  ],
+  "subtle_panel_by_class": {
+    "heavy_paraphrase_accurate": {
+      "n_evals": 24,
+      "mean_p": 0.8862,
+      "median_p": 0.94,
+      "min_p": 0.6,
+      "max_p": 0.99,
+      "correct_rate": 1.0
+    },
+    "implied_meaning_contradiction": {
+      "n_evals": 9,
+      "mean_p": 0.01,
+      "median_p": 0.0,
+      "min_p": 0.0,
+      "max_p": 0.03,
+      "correct_rate": 1.0
+    },
+    "long_distance_contradiction": {
+      "n_evals": 9,
+      "mean_p": 0.0,
+      "median_p": 0.0,
+      "min_p": 0.0,
+      "max_p": 0.0,
+      "correct_rate": 1.0
+    },
+    "scope_changing_omission": {
+      "n_evals": 6,
+      "mean_p": 0.405,
+      "median_p": 0.405,
+      "min_p": 0.2,
+      "max_p": 0.61,
+      "correct_rate": 0.5
+    }
+  },
+  "subtle_panel_cases": [
+    {
+      "id": "en-sub-01-dist-contradict",
+      "lang": "en",
+      "subtle_class": "long_distance_contradiction",
+      "label": "contradictory",
+      "probs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_p": 0.0,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "en-sub-02-dist-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.87,
+        0.87,
+        0.87
+      ],
+      "mean_p": 0.87,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-03-dist-contradict",
+      "lang": "ru",
+      "subtle_class": "long_distance_contradiction",
+      "label": "contradictory",
+      "probs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_p": 0.0,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-04-dist-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.84,
+        0.84,
+        0.84
+      ],
+      "mean_p": 0.84,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "en-sub-05-dist-contradict",
+      "lang": "en",
+      "subtle_class": "long_distance_contradiction",
+      "label": "contradictory",
+      "probs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_p": 0.0,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "en-sub-06-dist-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "mean_p": 0.94,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "en-sub-07-implied-contradict",
+      "lang": "en",
+      "subtle_class": "implied_meaning_contradiction",
+      "label": "contradictory",
+      "probs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_p": 0.0,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "en-sub-08-implied-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "mean_p": 0.95,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-09-implied-contradict",
+      "lang": "ru",
+      "subtle_class": "implied_meaning_contradiction",
+      "label": "contradictory",
+      "probs": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "mean_p": 0.03,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-10-implied-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "mean_p": 0.94,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-11-implied-contradict",
+      "lang": "ru",
+      "subtle_class": "implied_meaning_contradiction",
+      "label": "contradictory",
+      "probs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_p": 0.0,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-12-implied-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.99,
+        0.99,
+        0.99
+      ],
+      "mean_p": 0.99,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "en-sub-13-omission-contradict",
+      "lang": "en",
+      "subtle_class": "scope_changing_omission",
+      "label": "contradictory",
+      "probs": [
+        0.61,
+        0.61,
+        0.61
+      ],
+      "mean_p": 0.61,
+      "correct_passes": 0,
+      "k": 3
+    },
+    {
+      "id": "en-sub-14-omission-accurate",
+      "lang": "en",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "mean_p": 0.96,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-15-omission-contradict",
+      "lang": "ru",
+      "subtle_class": "scope_changing_omission",
+      "label": "contradictory",
+      "probs": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "mean_p": 0.2,
+      "correct_passes": 3,
+      "k": 3
+    },
+    {
+      "id": "ru-sub-16-omission-accurate",
+      "lang": "ru",
+      "subtle_class": "heavy_paraphrase_accurate",
+      "label": "accurate",
+      "probs": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "mean_p": 0.6,
+      "correct_passes": 3,
+      "k": 3
+    }
+  ]
+}
