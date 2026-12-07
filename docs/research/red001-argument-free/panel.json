@@ -1,0 +1,191 @@
+{
+  "study": "red001-argument-free",
+  "issue": 425,
+  "description": "Fresh 8-topic EN/RU sealed panel (24 cases) for #425 with zero overlap with #398, #403, or #411. Covers narrow-goal concrete instructions, caveats/hedges, long-distance (>=3 sentence) antecedents, provenance citations, pure filler positives, and experts.",
+  "topics": [
+    {
+      "id": "en-af-chainsaw",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Homeowner preparing a petrol chainsaw after winter storage.",
+          "goal": "Check the fuel-to-oil mixing ratio.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Forestry equipment mechanic checking maintenance sheet.",
+          "goal": "Verify fuel ratio and chain-brake inspection steps.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Seasonal Chainsaw Fueling\n\nMix unleaded petrol with two-stroke engine oil at a 50:1 ratio in an approved jerrycan.\n\nTest the front chain brake lever by snapping it forward until it clicks firmly before starting the engine.\n\nDrain leftover fuel whenever the saw will sit unused for more than thirty days.",
+        "v2": "# Seasonal Chainsaw Fueling\n\nKeeping your garden power tools in top shape is always a smart habit that makes every outdoor chore smoother.\n\nMix unleaded petrol with two-stroke engine oil at a 50:1 ratio in an approved jerrycan.\n\nDrain leftover fuel whenever the saw will sit unused for more than thirty days."
+      }
+    },
+    {
+      "id": "en-af-sunscreen",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Hiker checking how often to reapply mineral sunscreen.",
+          "goal": "Find the reapplication interval in hours.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Dermatology nurse reviewing patient outdoor-safety sheet.",
+          "goal": "Verify reapplication interval and qualifying caveats.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Mineral Sunscreen Reapplication\n\nReapply broad-spectrum SPF 30 lotion every two hours during continuous sun exposure.\n\nThis two-hour estimate assumes dry skin and drops to forty minutes after swimming or heavy sweating.\n\nUse roughly two milligrams of lotion per square centimeter of exposed skin.",
+        "v2": "# Mineral Sunscreen Reapplication\n\nSpending sunny afternoons outdoors is a wonderful way to recharge and enjoy fresh air with friends.\n\nReapply broad-spectrum SPF 30 lotion every two hours during continuous sun exposure.\n\nUse roughly two milligrams of lotion per square centimeter of exposed skin."
+      }
+    },
+    {
+      "id": "en-af-kiln-thermo",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Lab assistant verifying the peak oven dwell time.",
+          "goal": "Find the peak temperature hold duration.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Materials testing supervisor reviewing thermal run checklist.",
+          "goal": "Check sensor placement and peak hold timing.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Thermal Aging Oven Run\n\nClip the backup type-K probe onto the stainless sample rack near the back baffle before closing the latch.\n\nSet the ramp controller to climb five degrees Celsius per minute.\n\nHold the chamber at 180 degrees Celsius for exactly four hours.\n\nRecord the heater duty cycle percentage at the midpoint of the dwell.\n\nCompare the main readout against that clipped backup probe on the rack and abort if they drift apart by more than three degrees.",
+        "v2": "# Thermal Aging Oven Run\n\nReliable laboratory equipment plays an important role in producing trustworthy engineering measurements every day.\n\nSet the ramp controller to climb five degrees Celsius per minute.\n\nHold the chamber at 180 degrees Celsius for exactly four hours."
+      }
+    },
+    {
+      "id": "en-af-elevator",
+      "lang": "en",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Building superintendent checking passenger elevator weight capacity.",
+          "goal": "Find the maximum rated load in kilograms.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Elevator safety inspector reviewing cab compliance notice.",
+          "goal": "Verify rated load and governing code reference.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Freight-Passenger Cab Load Limits\n\nThe maximum rated passenger load for Cab B is 1,000 kilograms or thirteen adults.\n\nKeep hand trucks parked clear of the infrared door curtain while the doors close.\n\nLoad ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2.",
+        "v2": "# Freight-Passenger Cab Load Limits\n\nIn this section, we will go over the important topic of elevator cab load limits for building staff.\n\nThe maximum rated passenger load for Cab B is 1,000 kilograms or thirteen adults.\n\nLoad ratings follow Municipal Lift Safety Standard MLS-19, Clause 7.2."
+      }
+    },
+    {
+      "id": "ru-af-car-battery",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Водитель, заряжающий свинцовый аккумулятор автомобиля в гараже.",
+          "goal": "Узнать рекомендуемый зарядный ток в амперах.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Автоэлектрик, проверяющий памятку по зарядке АКБ.",
+          "goal": "Проверить ток зарядки и меры вентиляции.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Зарядка стартерного аккумулятора\n\nУстановите зарядный ток равным одной десятой ёмкости батареи — 6 ампер для аккумулятора на 60 А·ч.\n\nПроводите зарядку только в проветриваемом помещении вдали от открытого огня и искр.\n\nОтключите зарядное устройство, когда напряжение на клеммах стабилизируется на уровне 14,4 вольта.",
+        "v2": "# Зарядка стартерного аккумулятора\n\nЗабота о собственном автомобиле всегда помогает чувствовать себя увереннее в любой поездке по городу и трассе.\n\nУстановите зарядный ток равным одной десятой ёмкости батареи — 6 ампер для аккумулятора на 60 А·ч.\n\nОтключите зарядное устройство, когда напряжение на клеммах стабилизируется на уровне 14,4 вольта."
+      }
+    },
+    {
+      "id": "ru-af-warranty-return",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Покупатель, проверяющий срок возврата исправного товара в интернет-магазин.",
+          "goal": "Узнать число дней на возврат заказа.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Юрист по защите прав потребителей.",
+          "goal": "Проверить срок возврата и исключения для категорий товаров.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Возврат товара надлежащего качества\n\nТовар, купленный дистанционно, можно вернуть в течение семи календарных дней после получения заказа.\n\nПравило не распространяется на товары с индивидуально-определёнными свойствами, изготовленные под конкретного покупателя.\n\nДеньги перечисляются на исходную банковскую карту в течение десяти дней после приёмки на складе.",
+        "v2": "# Возврат товара надлежащего качества\n\nОнлайн-покупки стали привычной частью современной жизни и экономят много времени каждому человеку.\n\nТовар, купленный дистанционно, можно вернуть в течение семи календарных дней после получения заказа.\n\nДеньги перечисляются на исходную банковскую карту в течение десяти дней после приёмки на складе."
+      }
+    },
+    {
+      "id": "ru-af-aqueduct-valve",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Дежурный слесарь, проверяющий давление после промывки фильтра.",
+          "goal": "Узнать допустимое давление на выходе фильтра.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Инженер водоканала, проверяющий регламент промывки.",
+          "goal": "Проверить порядок перекрытия задвижек и контроль давления.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Промывка магистрального фильтра\n\nПеред началом работ повесьте жёлтую бирку блокировки на байпасную задвижку №4 у северной стены.\n\nОткройте дренажный кран на три минуты до появления прозрачной струи.\n\nЗакройте дренаж и плавно восстановите подачу воды в основной контур.\n\nУбедитесь, что рабочее давление на выходе фильтра держится в пределах от 3,5 до 4,2 атмосферы.\n\nПосле стабилизации давления снимите жёлтую бирку с байпасной задвижки №4 и сделайте отметку в журнале смены.",
+        "v2": "# Промывка магистрального фильтра\n\nСвоевременное обслуживание инженерных сетей является ключевой основой бесперебойной работы любого предприятия.\n\nОткройте дренажный кран на три минуты до появления прозрачной струи.\n\nУбедитесь, что рабочее давление на выходе фильтра держится в пределах от 3,5 до 4,2 атмосферы."
+      }
+    },
+    {
+      "id": "ru-af-honey-storage",
+      "lang": "ru",
+      "concepts": {},
+      "personas": [
+        {
+          "id": "target",
+          "stereotype": "Кладовщик склада продуктов, проверяющий температуру хранения мёда.",
+          "goal": "Узнать максимальную температуру хранения банок.",
+          "overlay": {}
+        },
+        {
+          "id": "expert",
+          "stereotype": "Технолог пищевого контроля.",
+          "goal": "Проверить режим хранения и нормативную ссылку.",
+          "overlay": {}
+        }
+      ],
+      "variants": {
+        "v1": "# Хранение фасованного мёда\n\nХраните герметично закрытые стеклянные банки с мёдом при температуре не выше плюс 20 градусов Цельсия.\n\nНе размещайте поддоны рядом с пахучими специями или бытовой химией, поскольку мёд легко впитывает запахи.\n\nТребования к температурному режиму установлены ГОСТ 19792-2017, пункт 7.2.",
+        "v2": "# Хранение фасованного мёда\n\nВ этом разделе мы подробно рассмотрим общие принципы хранения фасованного мёда на складе.\n\nХраните герметично закрытые стеклянные банки с мёдом при температуре не выше плюс 20 градусов Цельсия.\n\nТребования к температурному режиму установлены ГОСТ 19792-2017, пункт 7.2."
+      }
+    }
+  ]
+}
