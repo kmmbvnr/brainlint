@@ -26,6 +26,7 @@ from brainlint.passage import format_passage_review, passage_review, review_stat
 from brainlint.profile_priors import ProfileCache
 from brainlint.report import format_explain, format_json, format_reader_summary, format_text
 from brainlint.rules import REGISTRY
+from brainlint.shorten import format_shorten_json, format_shorten_text, shorten_document
 from brainlint.sources import STDIN, STDIN_NAME, SourceError, expand_paths, read_source
 
 EXIT_CLEAN, EXIT_FINDINGS, EXIT_ERROR = 0, 1, 2
@@ -93,6 +94,33 @@ def build_parser() -> argparse.ArgumentParser:
         "--passage-review",
         action="store_true",
         help="review passage placement using existing off-goal signals (experimental)",
+    )
+    shorten = sub.add_parser(
+        "shorten",
+        help="reader-verified shortening with cut log (experimental; never overwrites input)",
+    )
+    shorten.add_argument("path", metavar="PATH")
+    shorten.add_argument(
+        "--config", metavar="FILE", help="settings file (default: ./brainlint.yaml)"
+    )
+    shorten.add_argument("--lang", choices=available_languages(), help="language (default: en)")
+    shorten.add_argument("--persona", metavar="ID", help="shorten only for this persona id")
+    shorten.add_argument("--format", choices=("text", "json"), default="text")
+    shorten.add_argument(
+        "--out",
+        metavar="FILE",
+        help="write shortened output (single persona) or report to a separate file",
+    )
+    shorten.add_argument(
+        "--k",
+        type=int,
+        default=2,
+        help="verification consensus passes per cut (default: 2)",
+    )
+    shorten.add_argument(
+        "--enumerate",
+        action="store_true",
+        help="test every sentence in reading order instead of LLM cut proposals",
     )
     return parser
 
@@ -201,6 +229,39 @@ def run_check(args: argparse.Namespace) -> int:
     return EXIT_FINDINGS if any(r.diagnostics for r in results) else EXIT_CLEAN
 
 
+def run_shorten(args: argparse.Namespace) -> int:
+    if args.out and Path(args.out).resolve() == Path(args.path).resolve():
+        _error("--out must not overwrite the input file in place")
+        return EXIT_ERROR
+    try:
+        path = args.config
+        if path is None and Path(CONFIG_NAME).exists():
+            path = CONFIG_NAME
+        config = load_config(
+            path,
+            known_rules=set(REGISTRY),
+            overrides={"lang": args.lang},
+        )
+        config.require_personas()
+        source = read_source(args.path)
+        results = shorten_document(
+            source,
+            config,
+            persona_id=args.persona,
+            enumerate_all=args.enumerate,
+            k=args.k,
+        )
+    except (ConfigError, SourceError, BackendError, ValueError, OSError) as exc:
+        _error(str(exc))
+        return EXIT_ERROR
+    output = format_shorten_json(results) if args.format == "json" else format_shorten_text(results)
+    if args.out:
+        Path(args.out).write_text(output, encoding="utf-8")
+    else:
+        sys.stdout.write(output)
+    return EXIT_CLEAN
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     try:
@@ -219,5 +280,7 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_CLEAN
     if args.command == "check":
         return run_check(args)
+    if args.command == "shorten":
+        return run_shorten(args)
     parser.error(f"unknown command {args.command}")  # pragma: no cover
     return EXIT_ERROR  # pragma: no cover

@@ -1,0 +1,256 @@
+{
+  "agreement": {
+    "exact": 38,
+    "total": 40,
+    "rate": 0.95,
+    "kappa": 0.8571
+  },
+  "ablations": {
+    "en-violin-soundpost__s1": {
+      "label": "safe",
+      "reason": "Generic appreciation of wooden instruments and hand-carved violins adds nothing needed for instrument care, and the title already grounds the body referent in s2."
+    },
+    "en-violin-soundpost__s2": {
+      "label": "breaks_reader",
+      "reason": "Defines what the soundpost is and how friction wedges it between the plates, and supplies the referent for 'It' and 'that post' in s3."
+    },
+    "en-violin-soundpost__s3": {
+      "label": "breaks_reader",
+      "reason": "Provides the core causal explanation that the soundpost is never glued and stays upright solely through the downward tension of the four strings."
+    },
+    "en-violin-soundpost__s4": {
+      "label": "breaks_reader",
+      "reason": "States the consequence of removing all four strings simultaneously—the post drops loose and needs a luthier's setter tool—and sets up the contrast in s5."
+    },
+    "en-violin-soundpost__s5": {
+      "label": "breaks_reader",
+      "reason": "Gives the essential practical rule and caveat qualifying s4 that strings must be replaced one at a time to keep downward pressure on the top plate."
+    },
+    "en-cordgrass-aeration__s1": {
+      "label": "breaks_reader",
+      "reason": "Poses the motivating ecological question about surviving flooded mud where other land plants suffocate and supplies the antecedent for 'Its' in s2."
+    },
+    "en-cordgrass-aeration__s2": {
+      "label": "breaks_reader",
+      "reason": "Defines aerenchyma and explains oxygen transport from leaves to buried roots, supplying the referents for 'those internal air tubes' in s3 and 'this passive air supply' in s5."
+    },
+    "en-cordgrass-aeration__s3": {
+      "label": "breaks_reader",
+      "reason": "Explains how continuous internal air supply enables root respiration even during hours of high-tide submersion."
+    },
+    "en-cordgrass-aeration__s4": {
+      "label": "safe",
+      "reason": "Off-topic praise about coastal marshes attracting birdwatchers is irrelevant to plant physiology and breaks no later sentence."
+    },
+    "en-cordgrass-aeration__s5": {
+      "label": "breaks_reader",
+      "reason": "Drops an important caveat with a concrete threshold stating that the passive air supply fails if heavy silt buries the upper leaf blades for more than three consecutive days."
+    },
+    "en-lime-plaster__s1": {
+      "label": "breaks_reader",
+      "reason": "Explains why historic stone cottages have rising ground moisture due to lacking a damp-proof membrane, establishing the damp problem s2-s4 address."
+    },
+    "en-lime-plaster__s2": {
+      "label": "disagreed",
+      "pro_label": "safe",
+      "flash_label": "breaks_reader",
+      "reason": "Redundantly paraphrases s3, which already states that traditional lime plaster lets trapped ground water evaporate into indoor air instead of collecting behind the wall surface."
+    },
+    "en-lime-plaster__s3": {
+      "label": "safe",
+      "reason": "Pure redundant paraphrase of s2, which already explains that traditional lime plaster allows rising moisture to evaporate into the room instead of pooling behind the finish."
+    },
+    "en-lime-plaster__s4": {
+      "label": "breaks_reader",
+      "reason": "Provides the crucial material contrast showing that modern cement render traps water that expands during winter freezes and cracks the masonry."
+    },
+    "en-lime-plaster__s5": {
+      "label": "breaks_reader",
+      "reason": "Drops the provenance citation (Historic Masonry Conservation Note HMC-12, section 3.1) backing the repair guidance."
+    },
+    "en-pendulum-escapement__s1": {
+      "label": "breaks_reader",
+      "reason": "Establishes the problem of unwinding in ten seconds without a brake and supplies the referent for 'That controlled brake' in s2."
+    },
+    "en-pendulum-escapement__s2": {
+      "label": "breaks_reader",
+      "reason": "Defines the anchor escapement and its two pallets, supplying the referents for 'those pallets' in s3 and 'this mechanism' and 'the two pallets' in s5."
+    },
+    "en-pendulum-escapement__s3": {
+      "label": "breaks_reader",
+      "reason": "Explains the step-by-step metering mechanism—advancing by half a tooth and nudging the pendulum on each reversal—that prevents runaway unwinding."
+    },
+    "en-pendulum-escapement__s4": {
+      "label": "safe",
+      "reason": "Generic praise about clocks inspiring poets and engineers adds no mechanical information and breaks no later sentence."
+    },
+    "en-pendulum-escapement__s5": {
+      "label": "breaks_reader",
+      "reason": "Drops an explicit operating caveat that accurate timekeeping requires hanging the clock case perfectly plumb so the pallets beat evenly."
+    },
+    "ru-birch-tar__s1": {
+      "label": "safe",
+      "reason": "Generic praise about traditional forest crafts interesting historians is empty throat-clearing and breaks no later sentence."
+    },
+    "ru-birch-tar__s2": {
+      "label": "breaks_reader",
+      "reason": "Describes the closed cast-iron pot, packed birch bark, and narrow drain tube, supplying the referents for s3 ('внутрь сосуда', 'кора') and s4 ('по этой трубке')."
+    },
+    "ru-birch-tar__s3": {
+      "label": "breaks_reader",
+      "reason": "Directly answers the reader's goal by explaining that admitting oxygen causes the bark to ignite and burn to ash instead of decomposing into tar."
+    },
+    "ru-birch-tar__s4": {
+      "label": "breaks_reader",
+      "reason": "Completes the contrast with s3 by explaining how airtight heating causes flameless smoldering so the released tar drains into a cold receiver."
+    },
+    "ru-birch-tar__s5": {
+      "label": "breaks_reader",
+      "reason": "Drops an explicit material caveat that only white outer bark without rotten bast yields good tar rather than watery resin."
+    },
+    "ru-valenki-fulling__s1": {
+      "label": "breaks_reader",
+      "reason": "Poses the motivating question connecting everyday hot-water wool shrinkage and matting to the fulling mechanism explained in s2."
+    },
+    "ru-valenki-fulling__s2": {
+      "label": "breaks_reader",
+      "reason": "Introduces the microscopic wool scales that open in hot soapy water, providing the physical basis and referent for s3-s5."
+    },
+    "ru-valenki-fulling__s3": {
+      "label": "disagreed",
+      "pro_label": "safe",
+      "flash_label": "breaks_reader",
+      "reason": "Redundantly paraphrases the rolling-and-interlocking mechanism already stated by s4 together with s2's hot soapy water context."
+    },
+    "ru-valenki-fulling__s4": {
+      "label": "safe",
+      "reason": "Pure redundant paraphrase repeating hot soapy water from s2 and scale interlocking during rolling from s3 without adding new facts."
+    },
+    "ru-valenki-fulling__s5": {
+      "label": "breaks_reader",
+      "reason": "Drops a quantitative blending rule and caveat that exceeding twenty percent smooth synthetic fiber prevents the wool scales from catching."
+    },
+    "ru-ice-ferry__s1": {
+      "label": "breaks_reader",
+      "reason": "Introduces the invisible running water wave under the ice, supplying the referent for 'этой волны' in s2 and the physical basis for s3."
+    },
+    "ru-ice-ferry__s2": {
+      "label": "breaks_reader",
+      "reason": "Explains why matching the wave's speed causes the crest to catch the wheels and risk breaking the ice, motivating 'Поэтому' in s3."
+    },
+    "ru-ice-ferry__s3": {
+      "label": "breaks_reader",
+      "reason": "States the mandatory numeric driving rules—15-20 km/h without stops or jerks and at least 70 m distance—directly required by the driver's goal."
+    },
+    "ru-ice-ferry__s4": {
+      "label": "safe",
+      "reason": "Generic moral praise about patience and mutual respect on northern winter roads adds no rules and breaks no later sentence."
+    },
+    "ru-ice-ferry__s5": {
+      "label": "breaks_reader",
+      "reason": "Drops the official regulatory citation (ОДМ 218.2.094-2018, разд. 6.4) grounding the ice-crossing rules."
+    },
+    "ru-barrel-charring__s1": {
+      "label": "breaks_reader",
+      "reason": "Introduces the initial procedural step of building an oak-chip fire inside the assembled staves, grounding the heat and sequence in s2 and s3."
+    },
+    "ru-barrel-charring__s2": {
+      "label": "breaks_reader",
+      "reason": "Explains the first purpose of heating—softening lignin so staves bend without cracking—and initiates the 'Сначала... Затем' sequence."
+    },
+    "ru-barrel-charring__s3": {
+      "label": "breaks_reader",
+      "reason": "Explains the aging purpose of charring the top millimeter into a porous charcoal layer that absorbs sulfur impurities and sets up the contrast in s5."
+    },
+    "ru-barrel-charring__s4": {
+      "label": "safe",
+      "reason": "Generic praise about ancient coopering traditions adds nothing about barrel charring and breaks no later sentence."
+    },
+    "ru-barrel-charring__s5": {
+      "label": "breaks_reader",
+      "reason": "Directly answers how light and heavy charring differ by explaining that overly deep charring destroys wood sugars and adds bitter burnt notes instead of vanilla."
+    }
+  },
+  "questions": {
+    "en-violin-soundpost": [
+      {
+        "question": "What keeps the violin's soundpost upright between the top and back plates?",
+        "gold_answer": "The soundpost is a small spruce dowel wedged vertically purely by friction; it is never glued and is held upright solely by the downward tension of the four strings."
+      },
+      {
+        "question": "What happens if you remove all four strings at once, and how should you replace them instead?",
+        "gold_answer": "Removing all four strings at once makes the soundpost drop loose inside the body, requiring a luthier's setter tool to reinstall, whereas replacing strings one at a time maintains enough downward pressure to keep it in place."
+      }
+    ],
+    "en-cordgrass-aeration": [
+      {
+        "question": "How does smooth cordgrass get oxygen to its buried roots when high tide covers the marsh?",
+        "gold_answer": "Its stems have hollow air channels called aerenchyma that continuously pipe oxygen down from the leaves to the buried roots so the plant can respire underwater for hours."
+      },
+      {
+        "question": "What condition causes smooth cordgrass's passive air supply to fail?",
+        "gold_answer": "It fails if heavy silt buries the upper leaf blades for more than three consecutive days."
+      }
+    ],
+    "en-lime-plaster": [
+      {
+        "question": "Why should traditional lime plaster be used instead of modern cement render on historic stone walls?",
+        "gold_answer": "Old stone cottages lack a damp-proof membrane and draw up ground moisture; vapor-open lime plaster lets that moisture evaporate into indoor air, whereas modern cement render traps water that pushes outward and cracks the masonry during winter freezes."
+      },
+      {
+        "question": "Which conservation reference is cited for this wall plaster guidance?",
+        "gold_answer": "Historic Masonry Conservation Note HMC-12, section 3.1."
+      }
+    ],
+    "en-pendulum-escapement": [
+      {
+        "question": "How does an anchor escapement keep a mechanical clock from unwinding its drive weight all at once?",
+        "gold_answer": "Its rocking steel fork uses two pallets to catch and release one gear tooth per swing, letting the escape wheel advance by only half a tooth each time the pendulum reverses direction while giving the pendulum a tiny push."
+      },
+      {
+        "question": "What setup condition is required for the escapement to keep accurate time?",
+        "gold_answer": "The clock case must hang perfectly plumb, otherwise the two pallets beat unevenly."
+      }
+    ],
+    "ru-birch-tar": [
+      {
+        "question": "Почему при выгонке берёзового дёгтя нельзя пускать воздух внутрь сосуда и как идёт процесс без него?",
+        "gold_answer": "Если внутрь попадёт кислород, береста вспыхнет и сгорит до золы вместо разложения на смолу; без доступа воздуха кора тлеет без пламени, а выделившийся дёготь стекает по отводной трубке в холодный приёмник."
+      },
+      {
+        "question": "Какая кора подходит для получения качественного дёгтя?",
+        "gold_answer": "Подходит только белая наружная кора без трухлявого луба, иначе смола получается водянистой."
+      }
+    ],
+    "ru-valenki-fulling": [
+      {
+        "question": "За счёт чего рыхлая овечья шерсть при валянии превращается в плотный войлок?",
+        "gold_answer": "Мелкие чешуйки на каждом шерстяном волоске раскрываются в горячей мыльной воде, а при катании мокрой заготовки цепляются друг за друга и стягивают, уплотняя волокна в плотный войлок."
+      },
+      {
+        "question": "Почему в обычную овечью шерсть нельзя добавлять более двадцати процентов гладкого синтетического волокна?",
+        "gold_answer": "При большей доле гладкой синтетики чешуйкам шерсти не за что будет сцепиться."
+      }
+    ],
+    "ru-ice-ferry": [
+      {
+        "question": "С какой скоростью и дистанцией нужно вести грузовик по ледовой переправе и почему это важно?",
+        "gold_answer": "Разрешено двигаться строго со скоростью 15–20 км/ч без остановок и рывков с дистанцией не менее 70 метров между машинами, чтобы не совпасть со скоростью бегущей под льдом волны прогиба воды и избежать пролома льда."
+      },
+      {
+        "question": "На какой документ опираются эти правила движения по ледовой переправе?",
+        "gold_answer": "Отраслевой дорожный методический документ ОДМ 218.2.094-2018, разд. 6.4."
+      }
+    ],
+    "ru-barrel-charring": [
+      {
+        "question": "Зачем бондари обжигают дубовую бочку изнутри перед выдержкой напитка?",
+        "gold_answer": "Сначала жар размягчает лигнин, чтобы клёпки гнулись без трещин и плотно стягивались обручами, а затем верхний миллиметр дуба обугливается в пористый угольный слой, впитывающий резкие сернистые примеси напитка."
+      },
+      {
+        "question": "Чем чрезмерно глубокий обжиг отличается по влиянию на вкус напитка от умеренного?",
+        "gold_answer": "Чрезмерно глубокий обжиг разрушает сладкие древесные сахара и даёт горький привкус гари вместо ванильных нот."
+      }
+    ]
+  }
+}
