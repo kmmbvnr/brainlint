@@ -20,6 +20,10 @@ each achieved length, paired intervals, run variation and costs.
   restraint resembles #425 on the present panel. Recall is only 61/237
   safe opportunities (16/120 EN, 45/117 RU). The CLI missed the safe
   member of all 33 eligible paired contrasts, so it fails the recall floor.
+  In 24 cases the repeated information arrives later, outside Stage 2's
+  reading window (0/24). In nine it was already visible (0/9).
+  The CLI also missed the other copy in both groups. Reading order limits
+  the first comparison. The second directly tests detection.
   The earlier #438 signal of 71 harmful cuts on bridge topics remains a
   separate counterexample. Different genres and reader goals limit transfer.
 - Direct Astra and Luna made the correct change on 27/33 and 26/33
@@ -27,10 +31,21 @@ each achieved length, paired intervals, run variation and costs.
   harmful recommendations respectively. Astra sometimes cut the only
   instruction to use the gallery side entrance. On the Russian station
   topic it conflated a way to verify a date with its original source.
+  Five harms concern the entrance and three the station. The stated
+  gallery goal omits the entrance asked about in a hidden question.
+  The station manipulation failed. These two topics account for all
+  Astra advice harms and limit generalization.
   Only six independent clusters support the primary contrast. Astra's
   83.3 percentage point gain on first-time readers has a descriptive
   paired interval of 50 to 100 points, five wins and one tie (sign
   p = 0.0625). Evidence for a safe replacement is insufficient.
+- Exploratory rescoring credits either copy when individually safe in
+  the key, still requiring preservation of the protected original.
+  Six misses per direct model are valid alternatives, giving Astra
+  33/33 and Luna 32/33. Counting useful advice for either copy gives
+  Astra six topic wins among first-time readers (p = 0.03125).
+  This still falls short of eight topics. Individual safety does
+  not authorize deleting both copies together.
 - A different question is whether a specified deletion is safe. The
   shipped isolated verifier allowed 109/117 safe and 27/234 protected
   cuts. It passed 11/18 paired contrasts. Astra passed 12/18 and Luna
@@ -51,6 +66,12 @@ each achieved length, paired intervals, run variation and costs.
 - Astra met the length band on 48/48 and produced 44–47 usable documents
   compared with 10/48 for CLI. Its lower-bound paired gain was 70.8
   points (58.3 to 83.3, eight topic wins, sign p = 0.0078125).
+  The CLI has no length target and 38/48 fall outside the band.
+  Dropping length in an exploratory analysis yields 16/48 usable
+  CLI outputs and 44/48 Astra, with 17 and three unresolved.
+  The lower gain falls to 22.9 points (−2.1 to 50.0, four wins,
+  one tie, three losses, p = 1). The upper gain is 64.6 points
+  (37.5 to 85.4). Length control drives much of the combined result.
   One jointly harmful rewrite changed “lift the bowl” to “lift it”
   immediately after describing the box. Both factual questions still
   had answers. Direct Luna produced 31–32 usable documents with 10
@@ -114,6 +135,14 @@ variants can contain several safe cuts and multiple dependencies.
   Packets omit system names and keys, but formatting can suggest an arm.
   There is no guarantee of independence between judgments from one family
   of models. A harm requires agreement. Retain disputed and uncertain cases.
+
+## Timing deviation
+
+The protocol fixed measures before inference. The masking and scoring
+implementations (masks.py and cut_scores.py) were written during analysis
+and first committed with results at 820e291, outside run.sha256.
+The reading-order split, either-copy and unrestricted-length analyses
+were added after review. All original endpoints remain in the tables.
 
 ## Offline reconstruction
 

@@ -86,6 +86,25 @@ A dash means no eligible denominator.
 | gpt-6-luna | ru | 24 | 2 | 25.8 | 20 | 0 | 0 | 17 | 17 | 43/48 | 0 | 3 | 0 | 3 | 0 |
 | gpt-6-luna | matched | 2 | 0 | 24.2 | 2 | 0 | 0 | 1 | 1 | 3/4 | 0 | 1 | 0 | 1 | 0 |
 
+### Exploratory sensitivities
+
+| Arm | Repeat position | Eligible | Focal hit | Either safe hit |
+|---|---|---|---|---|
+| cli | visible | 9 | 0 | 0 |
+| cli | later | 24 | 0 | 0 |
+| gpt-6-astra | visible | 9 | 9 | 9 |
+| gpt-6-astra | later | 24 | 18 | 24 |
+| gpt-6-luna | visible | 9 | 9 | 9 |
+| gpt-6-luna | later | 24 | 17 | 23 |
+
+### Ignoring length
+
+| Arm | Usable | Unresolved | All |
+|---|---|---|---|
+| cli | 16 | 17 | 48 |
+| gpt-6-astra | 44 | 3 | 48 |
+| gpt-6-luna | 34 | 1 | 48 |
+
 ### Paired gain over CLI in percentage points
 
 | Task | Arm | Scenario | Topics | Mean | 95% interval | W–T–L | Sign p | Minimum met |
@@ -98,6 +117,14 @@ A dash means no eligible denominator.
 | shorten | gpt-6-astra | upper | 8 | 77.1 | 68.8 to 85.4 | 8/0/0 | 0.0078125 | True |
 | shorten | gpt-6-luna | lower | 8 | 43.8 | 22.9 to 64.6 | 6/2/0 | 0.03125 | True |
 | shorten | gpt-6-luna | upper | 8 | 45.8 | 22.9 to 66.7 | 6/2/0 | 0.03125 | True |
+| either | gpt-6-astra | lower | 6 | 100 | 100.0 to 100.0 | 6/0/0 | 0.03125 | False |
+| either | gpt-6-astra | upper | 6 | 100 | 100.0 to 100.0 | 6/0/0 | 0.03125 | False |
+| either | gpt-6-luna | lower | 6 | 77.8 | 61.1 to 94.4 | 6/0/0 | 0.03125 | False |
+| either | gpt-6-luna | upper | 6 | 94.4 | 83.3 to 100.0 | 6/0/0 | 0.03125 | False |
+| unrestricted | gpt-6-astra | lower | 8 | 22.9 | -2.1 to 50.0 | 4/1/3 | 1 | True |
+| unrestricted | gpt-6-astra | upper | 8 | 64.6 | 37.5 to 85.4 | 7/0/1 | 0.0703125 | True |
+| unrestricted | gpt-6-luna | lower | 8 | 2.1 | -31.2 to 31.2 | 4/1/3 | 1 | True |
+| unrestricted | gpt-6-luna | upper | 8 | 39.6 | -6.2 to 72.9 | 7/0/1 | 0.0703125 | True |
 
 ### Counts per pass and resources
 
@@ -122,7 +149,10 @@ missing framing even if both factual answers survive. Harm denotes agreement
 of both judges. Paired bounds assign disputes against and then in favor of
 the challenger. Intervals condition on each assignment. Each original
 topic is resampled with its versions and runs. Advice comparisons use only
-the focal safe sentence for first-time readers. Small subsamples below the
+the focal safe sentence for first-time readers. Exploratory "either"
+also allows the changed line when agreed safe and useful, requiring
+the protected focal line to survive in the original. Visible means
+the changed line precedes the focal one. "Unrestricted" drops length. Small subsamples below the
 minimum are descriptive. Success counts for resources are useful proposals,
 safe individual cuts and usable whole documents respectively.
 

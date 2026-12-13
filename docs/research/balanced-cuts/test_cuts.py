@@ -137,3 +137,10 @@ def test_offline_publication(tmp_path, capsys):
     assert len([e for e in rows if e["data"].get("error")]) == 3
     render(folder)
     assert capsys.readouterr().out == (HERE / "tables.md").read_text()
+    scores = cut_scores.summarize(rows)
+    assert scores["advice|cli|visible"] == dict(eligible=9, focal=0, either=0)
+    assert scores["advice|cli|later"] == dict(eligible=24, focal=0, either=0)
+    assert scores["advice|gpt-6-astra|later"]["either"] == 24
+    assert scores["advice|gpt-6-luna|later"]["either"] == 23
+    assert scores["either|gpt-6-astra|paired0"]["wins"] == 6
+    assert scores["unrestricted|gpt-6-astra|paired0"]["sign_p"] == 1

@@ -120,7 +120,26 @@ A dash means no eligible denominator.""")
         rows,
     )
     rows = []
-    for task in ("advice", "shorten"):
+    table(
+        "Exploratory sensitivities",
+        "Arm/Repeat position/Eligible/Focal hit/Either safe hit",
+        [
+            [arm, order, v["eligible"], v["focal"], v["either"]]
+            for arm in ARMS
+            for order in ("visible", "later")
+            for v in [scores[f"advice|{arm}|{order}"]]
+        ],
+    )
+    table(
+        "Ignoring length",
+        "Arm/Usable/Unresolved/All",
+        [
+            [arm, v["usable"], v["uncertain"], v["jobs"]]
+            for arm in ARMS
+            for v in [scores[f"shorten|{arm}|all"]]
+        ],
+    )
+    for task in ("advice", "shorten", "either", "unrestricted"):
         for arm in ARMS[1:]:
             for i, label in enumerate(("lower", "upper")):
                 d = scores[f"{task}|{arm}|paired{i}"]
@@ -177,7 +196,10 @@ missing framing even if both factual answers survive. Harm denotes agreement
 of both judges. Paired bounds assign disputes against and then in favor of
 the challenger. Intervals condition on each assignment. Each original
 topic is resampled with its versions and runs. Advice comparisons use only
-the focal safe sentence for first-time readers. Small subsamples below the
+the focal safe sentence for first-time readers. Exploratory "either"
+also allows the changed line when agreed safe and useful, requiring
+the protected focal line to survive in the original. Visible means
+the changed line precedes the focal one. "Unrestricted" drops length. Small subsamples below the
 minimum are descriptive. Success counts for resources are useful proposals,
 safe individual cuts and usable whole documents respectively.""")
     table(

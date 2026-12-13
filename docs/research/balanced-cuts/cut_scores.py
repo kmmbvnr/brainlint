@@ -7,7 +7,7 @@ import statistics
 from collections import Counter, defaultdict
 
 from compare_cuts import ARMS, HERE, _tokens, jobs, verify
-from cuts_panel import SEEDS, mask
+from cuts_panel import SEEDS, cases, mask
 from key import key
 from masks import item, validate
 
@@ -78,6 +78,8 @@ def measure(entry):
             r[f"{key_}_{a if a == b else 'U'}"] = 1
         r["answers"] = r["first_Y"] + r["second_Y"]
         r["lost_purpose_despite_answers"] = r["answers"] == 2 and r["motivation_N"]
+        r["usable"] = outcome(votes) == "useful"
+        r["uncertain"] = outcome(votes) == "unknown"
         r["success"] = r["in_range"] and outcome(votes) == "useful"
         r["possible"] = r["in_range"] and outcome(votes) in ("unknown", "useful")
         for cut in data.get("detail", {}).get("accepted_cuts", []):
@@ -157,6 +159,8 @@ def summarize(entries):
     focal = defaultdict(dict)
     shortened = defaultdict(dict)
     endpoints = defaultdict(list)
+    originals = {c["topic"]: c["lines"] for c in cases() if not c["version"]}
+    alternatives = {}
     for entry in entries:
         task, arm, k, c = (entry[x] for x in ("task", "arm", "k", "c"))
         r = measure(entry)
@@ -167,10 +171,28 @@ def summarize(entries):
             by[task, arm, group].append(r)
         if task == "shorten":
             shortened[c["case"], k][arm] = r
+            endpoints["unrestricted", topic, arm, c["lang"]].append(
+                (int(r["usable"]), int(r["usable"] or r["uncertain"]))
+            )
             endpoints[task, topic, arm, c["lang"]].append((int(r["success"]), int(r["possible"])))
         elif r["focal"]:
             label = entry["labels"][c["focus"] - 1]
             focal[task, topic, c["role"], arm, k][c["version"]] = (label, bool(r["focal_cut"]))
+            if task == "advice" and c["version"]:
+                (other,) = [
+                    i
+                    for i, (x, y) in enumerate(zip(originals[topic], c["lines"], strict=True), 1)
+                    if x != y
+                ]
+                allowed = {i for i in (other, c["focus"]) if entry["labels"][i - 1] == "S"}
+                hits = [i for i, v in enumerate(entry["data"]["cuts"]) if v["line"] in allowed]
+                grades = [outcome([v[i] for v in entry["codes"]]) for i in hits]
+                alternatives[topic, c["role"], arm, k] = (
+                    other < c["focus"],
+                    bool(hits),
+                    grades,
+                    c["lang"],
+                )
             if task == "advice" and c["role"] == 0 and c["version"] == 1 and label == "S":
                 ok = bool(r["focus_useful"])
                 endpoints[task, topic, arm, c["lang"]].append(
@@ -179,6 +201,16 @@ def summarize(entries):
     for (task, _topic, role, arm, _k), pair in focal.items():
         protected, safe = pair[0], pair[1]
         if (protected[0], safe[0]) == ("P", "S"):
+            if task == "advice":
+                visible, hit, grades, lang = alternatives[_topic, role, arm, _k]
+                by[task, arm, "visible" if visible else "later"].append(
+                    Counter(eligible=1, focal=safe[1], either=hit and not protected[1])
+                )
+                if role == 0:
+                    ok = not protected[1] and "useful" in grades
+                    endpoints["either", _topic, arm, lang].append(
+                        (int(ok), int(ok or (not protected[1] and "unknown" in grades)))
+                    )
             by[task, arm, "pairs"].append(
                 Counter(
                     eligible=1,
@@ -194,7 +226,7 @@ def summarize(entries):
             for arm, v in group.items():
                 by["shorten", arm, "matched"].append(v)
     metrics = {"|".join(k): dict(pool(rows)) for k, rows in by.items()}
-    for task in ("advice", "shorten"):
+    for task in ("advice", "shorten", "either", "unrestricted"):
         for arm in ARMS[1:]:
             for side in (0, 1):
                 diffs = defaultdict(list)
@@ -202,7 +234,9 @@ def summarize(entries):
                     if task != kind or arm != who:
                         continue
                     ref = endpoints[kind, topic, "cli", lang]
-                    if len(ref) != len(values) or len(values) != (3 if task == "advice" else 6):
+                    if len(ref) != len(values) or len(values) != (
+                        3 if task in ("advice", "either") else 6
+                    ):
                         raise ValueError("Incomplete cluster")
                     diffs[lang].append(
                         statistics.mean(
