@@ -18,6 +18,12 @@ with a term probability of 0.01. Standard topic 2 stays out at 0.45.
 Access at the positive target was stable across repeats for both masks
 even when the underlying score changed.
 
+Seven topics stopped at the shipped screen in all three runs. Only
+topics 9 and 5 (0.59 and 0.63) enter at 0.50. Topic 2 remains at
+0.45. Topics 0, 7, 12 and 13 score just 0.01–0.08. The latter four
+would need a different way to find terms for selective review. The
+small-frame miss on topic 13 persists even with full access.
+
 We held Astra's output fixed and removed advice on inaccessible lines.
 These masks still benefit from full context. Applying the shipped screen
 to a different prompt or changing reader state could give other results.
@@ -43,6 +49,16 @@ Both fall short of 12 useful. Direct Luna helped on 21 standard and
 On local texts it drew six joint needless-request judgments. CLI had
 three harmful local actions, one under LOD003 and two under other
 labels. All three included unsupported claims.
+
+Across 48 positives CLI lost 21 at screening, six at judgment and five
+at final verification. Four judgment losses were REF001 deliveries on
+local topics 8 and 10. Both judges accepted two and rejected two as
+harmful. Crediting any label on the target line yields 20 hits and 14
+confirmed useful, versus 16 and 12 under the primary exact rule.
+Astra masks cannot predict new CLI judgments at 0.50. Holding earlier
+state and all other decisions fixed, six newly accessible readings
+could raise CLI to at most 22 exact hits versus 45 for Astra. There is
+little reason to rerun CLI solely for that change.
 
 ## Check the whole document
 
@@ -78,6 +94,11 @@ and 476 seconds for 12 while serving other rules too. Total upper cost
 $1.0355891 for 903 requests across 432 jobs, no failures. With higher
 cost per useful result than CLI, control alerts and no D9 comparison,
 retain defaults under [#437](../../METHODOLOGY.md). Retire this panel.
+
+Keep direct Luna with separate verification as the low-cost challenger.
+It found 41 confirmed benefits versus 45 at about 1/60 of the cost,
+but three harms, six needless requests and more control alerts make
+raw delivery unsafe. The proposed verification is untested.
 
 ## Offline verification
 

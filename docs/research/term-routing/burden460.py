@@ -38,5 +38,51 @@ def audit():
         print(*key, dict(counts))
 
 
+def trace():
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+
+    from run460 import shipped
+    from score460 import proposal
+
+    from brainlint.reader_decider import LunaDecider
+
+    votes = {s: json.loads((HERE / f"votes-{s}.json").read_text()) for s in SEEDS}
+    counts = Counter()
+    decide = LunaDecider.decide
+    for c, a, _, d in entries():
+        if a != "cli" or not c["gap"]:
+            continue
+        rules = []
+
+        def diagnostic(self, *args, record=rules, **kwargs):
+            decision = decide(self, *args, **kwargs)
+            record.append([x.rule_id for x in decision.candidates])
+            return decision
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(LunaDecider, "decide", diagnostic),
+        ):
+            replay = shipped(None, c, Path(folder), d["recording"])
+        assert replay["findings"] == d["findings"]
+        target = [f for f in d["findings"] if f["line"] == 3]
+        counts.update(
+            access=3 in d["selected"],
+            proposed="LOD003" in rules[2],
+            delivered=any(f["rule"] == "LOD003" for f in target),
+            any_hit=bool(target),
+        )
+        any_label = [dict(f, rule="LOD003") for f in target]
+        # Score the original masked text. Labels are hidden from judges.
+        for f, g in zip(target, any_label, strict=True):
+            assert proposal(c, f) == proposal(c, g)
+        r = measure(c, dict(d, findings=any_label), votes)
+        counts.update(good=r["good"], harm=r["harm"])
+    print(dict(counts))
+
+
 if __name__ == "__main__":
     audit()
+    trace()
