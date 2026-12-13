@@ -1,5 +1,6 @@
 """Offline unit tests and full archive replay for #473."""
 
+import itertools
 import json
 
 import pytest
@@ -21,7 +22,7 @@ def test_chunk_document_respects_code_fences():
     assert chunks[0][0] == 1
     assert chunks[-1][1] == len(lines)
     # Contiguous and non-overlapping
-    for prev, nxt in zip(chunks[:-1], chunks[1:], strict=True):
+    for prev, nxt in itertools.pairwise(chunks):
         assert prev[1] + 1 == nxt[0]
     # Code fence line is never a chunk start
     fence_heading_line = lines.index("## Not a heading inside code") + 1

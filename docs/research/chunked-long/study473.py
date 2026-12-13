@@ -81,9 +81,7 @@ def _valid_item(r):
     return (
         isinstance(r, dict)
         and type(r.get("line")) is int
-        and all(
-            isinstance(r.get(t), str) and r[t].strip() for t in ("quote", "reason", "action")
-        )
+        and all(isinstance(r.get(t), str) and r[t].strip() for t in ("quote", "reason", "action"))
     )
 
 
@@ -104,7 +102,10 @@ def intact(raw):
     if not isinstance(rows, list):
         return False, []
     items = [
-        {key: r[key].strip() if isinstance(r[key], str) else r[key] for key in ("line", "quote", "reason", "action")}
+        {
+            key: r[key].strip() if isinstance(r[key], str) else r[key]
+            for key in ("line", "quote", "reason", "action")
+        }
         for r in rows
         if _valid_item(r)
     ]

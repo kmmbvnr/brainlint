@@ -92,8 +92,7 @@ def display(folder, votes, links):
             )
             for r, judge in zip(vs, ["luna", "astra"], strict=True):
                 stats[judge] += int(
-                    all(r[x] == "yes" for x in ("need", "correct", "useful"))
-                    and r["harm"] == "no"
+                    all(r[x] == "yes" for x in ("need", "correct", "useful")) and r["harm"] == "no"
                 )
         for n, (x, y) in marks(k).items():
             relation = x[1] if x[1] == y[1] else "disputed"

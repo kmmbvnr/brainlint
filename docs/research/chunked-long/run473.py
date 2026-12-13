@@ -52,7 +52,10 @@ One primary marked need line (or 0) per proposal ID. Do not invent line numbers.
 def load_openai_key():
     if os.environ.get("OPENAI_API_KEY"):
         return
-    for candidate in (REPO_ROOT / ".env", Path("/Users/kmmbvnr/Workspace/Playground/11-brainlint/.env")):
+    for candidate in (
+        REPO_ROOT / ".env",
+        Path("/Users/kmmbvnr/Workspace/Playground/11-brainlint/.env"),
+    ):
         if candidate.exists():
             for line in candidate.read_text(encoding="utf-8").splitlines():
                 if "=" in line and not line.strip().startswith("#"):
@@ -84,9 +87,7 @@ def claude_session(folder, model, content, limit, use_bridge=False, timeout=360)
     ]
     if use_bridge:
         cfg = dict(
-            mcpServers=dict(
-                review=dict(command=sys.executable, args=[str(HERE / "bridge473.py")])
-            )
+            mcpServers=dict(review=dict(command=sys.executable, args=[str(HERE / "bridge473.py")]))
         )
         cmd += ["--mcp-config", encode(cfg), "--allowedTools", "mcp__review__brainlint"]
     proc = subprocess.run(
@@ -124,7 +125,7 @@ def run_first_readers():
 
     RAW.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(RAW / "mark.db", 5_000_000)
-    # Two independent reader passes: seed 153 (gpt-6-astra) and seed 924 (gpt-6-astra, reversed/shuffled)
+    # Two independent reader passes: seed 153 and seed 924 (shuffled order)
     for seed in READERS:
         out_path = HERE / f"first{seed}.json"
         if out_path.exists():
@@ -180,7 +181,10 @@ def run_first_readers():
                         ],
                         text=dict(
                             format=dict(
-                                name="first_marks", type="json_schema", schema=item_schema, strict=True
+                                name="first_marks",
+                                type="json_schema",
+                                schema=item_schema,
+                                strict=True,
                             )
                         ),
                     )
@@ -208,7 +212,9 @@ def run_first_readers():
             cs, ce = parsed["clean_start"], parsed["clean_end"]
             clean = [cs, ce] if (1 <= cs <= ce <= n_lines) else []
             results[k] = dict(needs=needs, clean=clean)
-        out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        out_path.write_text(
+            json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         print(f"Wrote {out_path.name}")
     # Print shared mark summary
     total_shared = 0
@@ -249,7 +255,7 @@ def run_probes():
     import openai
 
     RAW.mkdir(parents=True, exist_ok=True)
-    for seed, model in SEEDS.items():
+    for _seed, model in SEEDS.items():
         p = RAW / f"quota-{model}.json"
         if not p.exists():
             with openai.OpenAI(max_retries=0, timeout=60) as sdk:
@@ -260,11 +266,7 @@ def run_probes():
                     max_output_tokens=16,
                     input="Reply OK.",
                 )
-            hdrs = {
-                k.lower(): v
-                for k, v in raw_resp.headers.items()
-                if "ratelimit" in k.lower()
-            }
+            hdrs = {k.lower(): v for k, v in raw_resp.headers.items() if "ratelimit" in k.lower()}
             usage = raw_resp.parse().usage.model_dump()
             p.write_text(encode([hdrs, usage]), encoding="utf-8")
             print(f"quota-{model}:", hdrs.get("x-ratelimit-remaining-requests"), flush=True)
@@ -276,8 +278,8 @@ def run_trial(t):
     p = RAW / (name + ".json")
     if p.exists():
         return
-    ledger = Ledger(RAW / "sonnet.db", 15_000_000)
-    limit = 0.25 if a in ("A", "B") else 0.85
+    ledger = Ledger(RAW / "sonnet.db", 18_000_000)
+    limit = 0.30 if a in ("A", "B") else 1.50
     row = ledger.reserve(name, MODEL, int(limit * 1e6))
     start = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
@@ -287,7 +289,7 @@ def run_trial(t):
             state = chunk473.init(DOCS[k], PROFILES[k], lang=k[:2])
             state_path = Path(tmp) / "reading.json"
             state_path.write_text(encode(state), encoding="utf-8")
-            d = claude_session(tmp, MODEL, "brainlint start", limit, use_bridge=True, timeout=480)
+            d = claude_session(tmp, MODEL, "brainlint start", limit, use_bridge=True, timeout=600)
             final_state = json.loads(state_path.read_text(encoding="utf-8"))
             trace_path = Path(tmp) / "trace"
             d["chunks"] = final_state["chunks"]
@@ -296,7 +298,9 @@ def run_trial(t):
             d["findings"] = chunk473.report(final_state) if d["complete"] else []
             d["steps"] = final_state["steps"]
             d["trace_len"] = (
-                len(trace_path.read_text(encoding="utf-8").splitlines()) if trace_path.exists() else 0
+                len(trace_path.read_text(encoding="utf-8").splitlines())
+                if trace_path.exists()
+                else 0
             )
     d["seconds"] = time.monotonic() - start
     p.write_text(encode(d), encoding="utf-8")
@@ -306,7 +310,10 @@ def run_trial(t):
         if a == "C"
         else f"err={d['error']}"
     )
-    print(f"{name:10} {status:22} turns={d['turns']:2} ${d['usd']:.4f} {d['seconds']:.1f}s", flush=True)
+    print(
+        f"{name:10} {status:22} turns={d['turns']:2} ${d['usd']:.4f} {d['seconds']:.1f}s",
+        flush=True,
+    )
 
 
 def run_links():
@@ -400,7 +407,9 @@ def run_links():
             for uid in g["proposals"]:
                 mapping.setdefault(uid, 0)
             links[k] = mapping
-        out_path.write_text(json.dumps(links, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        out_path.write_text(
+            json.dumps(links, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         print(f"Wrote {out_path.name}")
 
 
@@ -410,7 +419,7 @@ def run_judge(t):
 
     s, i, p = t
     data = params(p, s)
-    ledger = Ledger(RAW / "judge.db", 12_000_000)
+    ledger = Ledger(RAW / "judge.db", 15_000_000)
     rate = 10 if s == 428 else 0.1
     bound = (len(encode(data).encode()) + 4096) * 1.25 * rate + 3800 * rate * 5
     for j in range(3):
@@ -457,7 +466,7 @@ if __name__ == "__main__":
     elif mode == "--read":
         verify()
         RAW.mkdir(parents=True, exist_ok=True)
-        with ThreadPoolExecutor(6) as pool:
+        with ThreadPoolExecutor(4) as pool:
             list(pool.map(run_trial, tasks()))
     elif mode == "--link":
         verify()
@@ -465,7 +474,9 @@ if __name__ == "__main__":
     elif mode == "--judge":
         verify()
         todo = [(s, i, p) for s in SEEDS for i, p in enumerate(packets(RAW, s))]
-        with ThreadPoolExecutor(6) as pool:
+        with ThreadPoolExecutor(3) as pool:
             list(pool.map(run_judge, todo))
     else:
-        raise SystemExit("Usage: run473.py --first | --freeze | --probe | --smoke | --read | --link | --judge")
+        raise SystemExit(
+            "Usage: run473.py --first | --freeze | --probe | --smoke | --read | --link | --judge"
+        )
