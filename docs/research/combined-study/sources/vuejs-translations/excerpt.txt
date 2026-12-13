@@ -1,0 +1,22 @@
+### Реактивный прокси и оригинальный объект {#reactive-proxy-vs-original}
+
+Во Vue 3 данные становятся реактивными благодаря использованию функционала [JavaScript Прокси](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy). Пользователи, перешедшие с Vue 2, должны знать о следующем поведении:
+
+```js
+export default {
+  data() {
+    return {
+      someObject: {}
+    }
+  },
+  mounted() {
+    const newObject = {}
+    this.someObject = newObject
+
+    console.log(newObject === this.someObject) // false
+  }
+}
+```
+
+При обращении к `this.someObject` после присвоения, значение является реактивным прокси, который оборачивает исходный `newObject`. **В отличие от Vue 2, исходный `newObject` остаётся нетронутым и не будет сделан реактивным: убедитесь, что всегда получаете доступ к реактивному состоянию как к свойству `this`.**.
+
