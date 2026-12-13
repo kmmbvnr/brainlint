@@ -41,3 +41,15 @@ def test_published_usage():
     assert sum(check_cost(r["arm"], r["calls"]) for r in data) == pytest.approx(2.331002)
     assert all(set(r) == {"doc", "arm", "k", "error", "flags", "calls", "seconds"} for r in data)
     assert sum(bool(r["error"]) for r in data) == 3
+
+
+def test_refit_and_peer_exclusion(monkeypatch):
+    import sensitivity441
+
+    rows = [(p, f"{p}-{w}", [1], [p], p + w) for p in range(1, 6) for w in range(3)]
+    flags = {p: p for p in range(1, 6)}
+    assert sensitivity441.slopes(rows, flags, 0)[0] == 1
+    monkeypatch.setattr(sensitivity441, "run", lambda data, other: other)
+    peers = sensitivity441.peer(rows)
+    assert peers[1, "1-0"] == 2.5
+    assert peers[1, "1-2"] == 1.5

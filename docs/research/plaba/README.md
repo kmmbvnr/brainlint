@@ -32,6 +32,36 @@ at 0.02151 (−0.07290 to 0.10739). Under a single-evidence-line
 restriction its quiz gain changes sign to −0.00100. On concordant
 response indices it is 0.00055. There were only 25 errors.
 
+## Exploratory checks added at review
+
+How sensitive is this endpoint? Replace the warning feature for each
+rating with the mean rating from the other two workers on that sentence.
+Keep the same controls, folds and worker exclusions. Even this privileged
+predictor reduced squared loss by just 0.05689 (−0.05458 to 0.15666).
+The CLI point gain is 38% of that benchmark. Peer ratings are noisy,
+unavailable at inference and do not set an upper bound. The primary
+null result is uninformative about the absence of a real signal.
+
+| System | Mean rating when silent | One or two runs | All runs | Adjusted slope, pair bootstrap | Worker bootstrap |
+|---|---|---|---|---|---|
+| CLI | 4.08 | 3.73 | 3.21 | −0.478 (−0.822 to −0.139) | −0.835 to −0.154 |
+| Luna | 4.03 | 3.54 | 3.15 | −0.469 (−0.820 to −0.086) | −0.793 to −0.131 |
+| Astra | 4.10 | 3.73 | 3.39 | −0.379 (−0.592 to −0.134) | −0.585 to −0.180 |
+
+All three trends agree. The raw means mix original and simplified
+versions. The slope adjusts for variant and text features. Each
+95% interval refits the pooled slope on 2,000 resamples of one
+cluster dimension at a time (seed 441). These are separate sensitivity
+checks and do not account for both sources of dependence together.
+[Aggregate counts and slopes](sensitivity.txt) include each rating bin.
+
+Splitting the predictor by label in separate models yields opposite
+directions across all three systems. On CLI, term alerts have slope
+−0.617 (pair interval −0.904 to −0.357, 80 flagged lines). Premise
+alerts have slope +0.686 (0.253 to 1.309, just 11 lines). This is a
+post hoc hypothesis. Sparse events, nonrandom topics and multiple
+comparisons preclude selection of a rule or architecture.
+
 ## Data and limits
 
 The [release](https://github.com/SDS-NLP/PLABA-EVAL/tree/153082e7d58b833d5e2f481b92fdcf9248c60d11)
@@ -94,6 +124,8 @@ python fetch441.py
 python predict441.py
 python analyze441.py > raw/rebuilt.txt
 diff -u results.txt raw/rebuilt.txt
+python sensitivity441.py > raw/sensitivity.txt
+diff -u sensitivity.txt raw/sensitivity.txt
 python -m pytest -q test_plaba.py
 ```
 
