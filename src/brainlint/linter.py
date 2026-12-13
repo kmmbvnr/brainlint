@@ -15,6 +15,7 @@ from brainlint.outcomes import reader_outcomes
 from brainlint.pipeline import SentenceStep, run
 from brainlint.procedure import ProcedureHistory
 from brainlint.reader_decider import LunaDecider
+from brainlint.resolution import notices
 from brainlint.rules import REGISTRY, Rule, all_rules
 from brainlint.rules.decider import RuleDecider
 from brainlint.rules.messages import message as reader_message
@@ -40,6 +41,7 @@ class Analysis:
 
     reader_outcomes: list[dict] = field(default_factory=list)
     decider: str = "code"
+    notices: list[Diagnostic] = field(default_factory=list)
 
     @property
     def sentences(self) -> list[Sentence]:
@@ -117,10 +119,20 @@ def analyze(
             text=source.text,
         )
     )
+    pauses = []
     if isinstance(decider, RuleDecider):
         finalize(steps, config, decider)
     elif isinstance(decider, LunaDecider):
-        decider.finalize(steps, config, code_blocks=source.code_blocks, text=source.text)
+        if config.llm["resolution_notices"]:
+            records = {}
+            decider.goal.gate_records = records
+            try:
+                decider.finalize(steps, config, code_blocks=source.code_blocks, text=source.text)
+            finally:
+                decider.goal.gate_records = None
+            pauses = list(notices(steps, config, decider, records, source))
+        else:
+            decider.finalize(steps, config, code_blocks=source.code_blocks, text=source.text)
     usage = getattr(extractor, "usage", None)
     summary = usage.to_dict() if usage is not None else None
     decider_usage = getattr(decider, "usage", None)
@@ -155,6 +167,7 @@ def analyze(
                 "events": final_states[row["reader"]].trace,
             }
     return Analysis(
+        notices=pauses,
         path=source.path,
         lang=config.lang,
         backend=config.backend,
@@ -507,6 +520,9 @@ def lint(
         **({"llm": analysis.usage} if analysis.usage is not None else {}),
         **ctx.summary,
     }
+    if analysis.notices:
+        diagnostics.extend(analysis.notices)
+        diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
     return LintResult(
         path=source.path,
         diagnostics=diagnostics,

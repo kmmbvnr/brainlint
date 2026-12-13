@@ -89,6 +89,7 @@ class DecisionsBackend:
         self.vote_k = vote_k
         self.cache = ResponseCache(cache_dir() / "decisions")
         self.usage = Usage(model=MODEL, pricing=pricing)
+        self.gate_records = None
         self.responses = {}
         self.replayed = 0
         self.refusals = 0
@@ -152,6 +153,10 @@ class DecisionsBackend:
             self.cache.put(cache_key, response)
         answers = {name: probability(response, name) for name in names}
         with self._lock:
+            if self.gate_records is not None and "not_resolved_immediately" in names:
+                payload = json.loads(body["input"])
+                rule = payload["candidate_finding"]["rule"]
+                self.gate_records[description, rule] = payload, answers.copy()
             self.responses[key] = response
             self.refusals += sum(p is None for p in answers.values())
         return answers

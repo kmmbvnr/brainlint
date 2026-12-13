@@ -41,6 +41,7 @@ llm:
   model: gpt-6-luna
   reasoning_effort: none    # reasoning.effort for Layer 1 extraction; null to omit
   decision_reasoning_effort: low   # reasoning.effort for per-reader Luna step judgment (D28)
+  resolution_notices: false       # Optional info when the next two sentences resolve a pause
   decision_screen_threshold: 0.70  # Stage 1 Decisions API recall screen threshold (D28)
   decision_gate_blocker: 0.30      # Stage 3 Decisions API genuine_blocker threshold (D28)
   decision_gate_covered: 0.50      # Stage 3 Decisions API not_already_covered threshold (D28)

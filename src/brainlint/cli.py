@@ -226,7 +226,8 @@ def run_check(args: argparse.Namespace) -> int:
         sys.stdout.write(format_text(results))
     if had_error:
         return EXIT_ERROR
-    return EXIT_FINDINGS if any(r.diagnostics for r in results) else EXIT_CLEAN
+    findings = any(not d.metrics.get("resolution_notice") for r in results for d in r.diagnostics)
+    return EXIT_FINDINGS if findings else EXIT_CLEAN
 
 
 def run_shorten(args: argparse.Namespace) -> int:
