@@ -1,0 +1,236 @@
+{
+  "en2": {
+    "needs": [
+      [
+        210,
+        "other",
+        "The only-way claim conflicts with the direct get route I just used."
+      ],
+      [
+        247,
+        "step",
+        "I cannot yet tell why registering an async connector without awaiting it makes the next plugin safe."
+      ],
+      [
+        293,
+        "step",
+        "The connection assumes a MongoDB process already listening locally. Installing the two packages did not establish that."
+      ],
+      [
+        297,
+        "term",
+        "I need to know what a decorator exposes to see how the route gets the database."
+      ],
+      [
+        377,
+        "other",
+        "The routes file only exports through CommonJS even though the ESM server imports a default export."
+      ]
+    ],
+    "clean": [
+      529,
+      543
+    ]
+  },
+  "ru3": {
+    "needs": [
+      [
+        44,
+        "term",
+        "Неясно, что даёт ref и почему в шаблоне можно увеличивать const count."
+      ],
+      [
+        104,
+        "step",
+        "Есть дочерний и родительский файлы, но как связать корневой компонент со страницей?"
+      ],
+      [
+        287,
+        "term",
+        "Непонятно, что делает key и почему его нет среди объявленных входных параметров."
+      ],
+      [
+        288,
+        "step",
+        "Зачем перед title появилось двоеточие, становится понятно только ниже."
+      ]
+    ],
+    "clean": [
+      363,
+      384
+    ]
+  },
+  "en4": {
+    "needs": [
+      [
+        99,
+        "other",
+        "Paragraphs sounded like leaves above, but they allow content. This changes whether I count boundary tokens."
+      ],
+      [
+        271,
+        "term",
+        "Character could mean a JS code unit or a visible character. That changes offsets around emoji."
+      ],
+      [
+        331,
+        "term",
+        "I cannot tell what open depth counts when a cut passes through nested blocks."
+      ],
+      [
+        352,
+        "step",
+        "For a live editor I need to know how to apply a range change while recording it in editor state."
+      ],
+      [
+        361,
+        "step",
+        "I cannot tell which slice edges fit the target range and yield valid content."
+      ]
+    ],
+    "clean": [
+      119,
+      135
+    ]
+  },
+  "ru4": {
+    "needs": [
+      [
+        85,
+        "step",
+        "Не сразу понятно, как значение атрибута компонента попадёт в аргумент функции и подставится в разметку."
+      ],
+      [
+        114,
+        "step",
+        "Сравнение только с прошлой категорией даёт один заголовок на группу лишь при определённом порядке товаров."
+      ],
+      [
+        118,
+        "term",
+        "Что означает key у строки и какое значение ему нужно при фильтрации?"
+      ],
+      [
+        280,
+        "step",
+        "Объявили две переменные на одно состояние. Неясно, как вторая связана с обновлением таблицы."
+      ],
+      [
+        298,
+        "other",
+        "По fruit в русских названиях ничего не найдётся, поэтому трудно проверить результат поиска."
+      ],
+      [
+        467,
+        "other",
+        "Говорят, что состояние не задано, хотя мы его уже инициализировали. Непонятно, из-за чего ввод заблокирован."
+      ]
+    ],
+    "clean": [
+      264,
+      274
+    ]
+  },
+  "ru2": {
+    "needs": [
+      [
+        7,
+        "step",
+        "Пока непонятно, откуда в приложении Yii взять $cache."
+      ],
+      [
+        43,
+        "step",
+        "Функция зависит от пользователя, но непонятно, учитывает ли это ключ при повторном чтении."
+      ],
+      [
+        220,
+        "step",
+        "Неясно, когда выполняется проверочный SQL и сколько запросов к базе остаётся при чтении кэша."
+      ],
+      [
+        234,
+        "step",
+        "Неясно, кэшируется ли результат всей функции или отдельных команд внутри неё."
+      ],
+      [
+        274,
+        "other",
+        "Неясно, ноль ли стоит по умолчанию или берётся настроенный срок queryCacheDuration."
+      ]
+    ],
+    "clean": [
+      177,
+      193
+    ]
+  },
+  "en1": {
+    "needs": [
+      [
+        125,
+        "step",
+        "The warning makes me pause over whether I must migrate before trying the page. The note resolves it."
+      ],
+      [
+        239,
+        "step",
+        "I cannot yet tell how an empty route will match a polls URL until the project prefix is explained."
+      ]
+    ],
+    "clean": [
+      176,
+      192
+    ]
+  },
+  "en3": {
+    "needs": [
+      [
+        150,
+        "other",
+        "The counter called the handler an action. Now the action is an object. I have to work out which the click produces."
+      ],
+      [
+        304,
+        "other",
+        "Only one increment was dispatched. Reading the same value now gives 2 without a second click."
+      ],
+      [
+        353,
+        "step",
+        "How does the component decide if its selected data changed, especially when the selected value is an object?"
+      ]
+    ],
+    "clean": [
+      183,
+      207
+    ]
+  },
+  "ru1": {
+    "needs": [
+      [
+        9,
+        "step",
+        "Как понять по интерфейсу конкретного метода БД, нужно ли вызывать его с await?"
+      ],
+      [
+        51,
+        "step",
+        "Можно смешивать разные обработчики, но как быть, если в одном нужны и await, и синхронный запрос к базе?"
+      ],
+      [
+        53,
+        "step",
+        "Почему ожидание базы в обычном def не остановит обработку остальных запросов, ясно лишь из раздела о пуле потоков."
+      ],
+      [
+        426,
+        "term",
+        "Что в FastAPI считается зависимостью и как отличить её от своей функции доступа к БД, чтобы понять, где она выполнится?"
+      ]
+    ],
+    "clean": [
+      77,
+      88
+    ]
+  }
+}
