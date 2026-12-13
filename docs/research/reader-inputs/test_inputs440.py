@@ -49,3 +49,37 @@ def test_visible(arm, tmp_path, monkeypatch):
     assert result["incremental"] == [["LOD002"]] * 4
     monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
     assert pipeline(None, c, arm, tmp_path, result["recording"]) == result
+
+
+def test_archive_and_readings(tmp_path):
+    from archive440 import HERE, check, jobs, patch, restore
+    from score440 import count, first
+
+    folder = tmp_path / "restored"
+    with patch("cuts_archive.jobs", jobs):
+        restore(HERE / "observations.jsonl.gz", folder)
+    calls, usd = check(folder)
+    assert calls == 5730 and round(usd, 7) == 2.8185731
+    assert count(first())["both"] == 55
+
+
+def test_scope_of_credit():
+    from score440 import SEEDS, measure, proposal, token
+
+    c = next(cases())
+    f = dict(line=3, rule="LOD002", reason="reason", edit="ask")
+    other = dict(f, rule="LOD003", edit="guess")
+    data = dict(calls=[], seconds=0, findings=[other, f, f])
+    votes = {
+        s: {
+            token(s, proposal(c, f)): ["yes"] * 4 + ["no"],
+            token(s, proposal(c, other)): ["no"] * 4 + ["yes"],
+        }
+        for s in SEEDS
+    }
+    r = measure(c, data, votes)
+    assert r["useful"] == 1 and r["rank"] == 2 and r["prior_harm"] == 1
+    assert r["harm"] == 1 and r["label_harm"] == 0
+    votes[SEEDS[0]][token(SEEDS[0], proposal(c, f))][0] = "uncertain"
+    r = measure(c, data, votes)
+    assert r["pending"] == 2 and r["possible"] and not r["useful"]
