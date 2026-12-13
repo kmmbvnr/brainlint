@@ -1577,3 +1577,164 @@ def test_red001_adds_no_information_hides_stage2_argument(monkeypatch, tmp_path)
     assert set(seen_s3["adds_no_information"].keys()) == {"rule", "quote"}
     assert "reason" in seen_s3["deletion_loses_nothing"]
     assert "edit" in seen_s3["deletion_loses_nothing"]
+
+
+def test_decisions_vote_k3_uses_median_probability(monkeypatch, tmp_path):
+    """Arm A (#423): decisions_vote_k=3 runs k independent calls and takes the median."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
+    from brainlint.goals import DecisionsBackend
+
+    seq = iter([0.20, 0.90, 0.40])  # median = 0.40 (< 0.70 screen threshold -> suppressed)
+    calls = 0
+
+    def decisions_fn(body):
+        nonlocal calls
+        calls += 1
+        return _preds({"LOD003": next(seq), "stumble": 0.10}, body)
+
+    cfg = load_config(
+        overrides={
+            "decider": "luna",
+            "llm": {"decisions_vote_k": 3},
+            "personas": [
+                {
+                    "id": "novice",
+                    "audience": "primary",
+                    "stereotype": "Beginner",
+                    "goal": "Read",
+                    "load_ceiling": 3,
+                    "informativeness_floor": 0,
+                }
+            ],
+        }
+    )
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=lambda _r: {"rule": "none"})
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client, vote_k=3)
+    res = goal.answers(
+        {
+            "model": "gpt-6-luna",
+            "input": '{"sentence": "Check the collet."}',
+            "questions": [{"type": "predicate", "name": "LOD003", "instructions": "q"}],
+        },
+        ["LOD003"],
+        "stage1 test",
+    )
+    assert calls == 3
+    assert res["LOD003"] == 0.40
+
+
+def test_stage2_vote_k3_majority_and_tie_to_none(monkeypatch, tmp_path):
+    """Arm B (#423): stage2_vote_k=3 picks majority rule and resolves ties to 'none'."""
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
+    from brainlint.backends import NullExtractor
+    from brainlint.goals import DecisionsBackend
+
+    text = "Tighten the collet.\n\nAdjust the gib.\n"
+    personas = [
+        {
+            "id": "novice",
+            "audience": "primary",
+            "stereotype": "Beginner",
+            "goal": "Use machine",
+            "load_ceiling": 3,
+            "informativeness_floor": 0,
+        }
+    ]
+    cfg = load_config(
+        overrides={
+            "decider": "luna",
+            "llm": {"stage2_vote_k": 3},
+            "personas": personas,
+        }
+    )
+    # s1 ("collet"): 2x LOD003, 1x none -> majority LOD003 wins!
+    # s2 ("gib"): 1x LOD003, 1x REF001, 1x none -> 3-way tie resolves to none!
+    s1_votes = iter(
+        [
+            {
+                "rule": "none",
+                "quote": "",
+                "reason": "",
+                "edit": "",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            },
+            {
+                "rule": "LOD003",
+                "quote": "collet",
+                "reason": "Undefined",
+                "edit": "Define collet",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            },
+            {
+                "rule": "LOD003",
+                "quote": "collet",
+                "reason": "Undefined",
+                "edit": "Define collet",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            },
+        ]
+    )
+    s2_votes = iter(
+        [
+            {
+                "rule": "LOD003",
+                "quote": "gib",
+                "reason": "Undefined",
+                "edit": "Define gib",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            },
+            {
+                "rule": "REF001",
+                "quote": "the gib",
+                "reason": "Dangling",
+                "edit": "Name gib",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            },
+            {
+                "rule": "none",
+                "quote": "",
+                "reason": "",
+                "edit": "",
+                "taught_terms": [],
+                "addressed_misconceptions": [],
+            },
+        ]
+    )
+
+    def decisions_fn(body):
+        inp = json.loads(body["input"])
+        if "candidate_finding" in inp:
+            return _preds(
+                {
+                    "genuine_blocker": 0.90,
+                    "not_already_covered": 0.90,
+                    "not_resolved_immediately": 0.90,
+                    "edit_resolves_term": 0.90,
+                    "edit_consistent_with_text": 0.95,
+                },
+                body,
+            )
+        return _preds({"LOD003": 0.95, "stumble": 0.10}, body)
+
+    def stage2_fn(req):
+        cur = json.loads(req["input"][1]["content"])["current_sentence"]
+        return next(s1_votes if "collet" in cur else s2_votes)
+
+    client = FakeLunaClient(decisions_fn=decisions_fn, stage2_fn=stage2_fn)
+    goal = DecisionsBackend(cfg.llm["pricing"], client=client)
+    res = lint(
+        make_source("shop.md", text, "markdown"),
+        cfg,
+        NullExtractor(client=client),
+        LunaDecider(cfg, client=client, goal=goal),
+    )
+    assert len(res.diagnostics) == 1
+    assert res.diagnostics[0].rule_id == "LOD003"
+    assert res.diagnostics[0].metrics["sentence"] == "s1"

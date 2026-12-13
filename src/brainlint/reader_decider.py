@@ -389,11 +389,16 @@ class LunaDecider:
     ) -> None:
         self.config = config
         self.client = client
-        self.goal = goal or DecisionsBackend(config.llm["pricing"], client=client)
+        self.goal = goal or DecisionsBackend(
+            config.llm["pricing"],
+            client=client,
+            vote_k=int(config.llm.get("decisions_vote_k", 1)),
+        )
         self.recordings = recordings
         self.cache = ResponseCache(cache_dir() / "reader_decisions")
         self.model = str(config.llm["model"])
         self.reasoning_effort = config.llm.get("decision_reasoning_effort", "low")
+        self.stage2_vote_k = max(1, int(config.llm.get("stage2_vote_k", 1)))
         self.store = bool(config.llm.get("store", False))
         self.screen_threshold = float(config.llm.get("decision_screen_threshold", 0.70))
         self.gate_blocker = float(config.llm.get("decision_gate_blocker", 0.30))
@@ -471,6 +476,7 @@ class LunaDecider:
         key = hashlib.sha256(
             json.dumps(cache_payload, ensure_ascii=False, sort_keys=True).encode()
         ).hexdigest()
+        cache_key = key if self.stage2_vote_k == 1 else f"{key}:v{self.stage2_vote_k}"
 
         if self.recordings is not None:
             if key not in self.recordings:
@@ -483,7 +489,7 @@ class LunaDecider:
                 self.responses[key] = data
             return data
 
-        cached = self.cache.get(key)
+        cached = self.cache.get(cache_key)
         if cached is not None:
             with self._lock:
                 self.usage.cache_hits += 1
@@ -516,30 +522,67 @@ class LunaDecider:
         if self.reasoning_effort is not None:
             params["reasoning"] = {"effort": self.reasoning_effort}
 
-        # Retry once on malformed JSON or refusal; abstain cleanly rather than aborting the run.
-        data: dict[str, Any] | None = None
-        for _attempt in range(2):
-            try:
-                response = self.client.responses.create(**params)
-            except Exception as exc:
-                raise BackendError(
-                    f"OpenAI reader decision request failed: {type(exc).__name__}"
-                ) from exc
-            self._record_usage(response)
-            raw_text = getattr(response, "output_text", None) or ""
-            try:
-                parsed = json.loads(raw_text)
-            except ValueError:
-                continue
-            if isinstance(parsed, dict) and "rule" in parsed:
-                data = parsed
-                break
+        def _call_once(_idx: int = 0) -> dict[str, Any] | None:
+            # Retry once on malformed JSON or refusal; abstain cleanly rather than aborting.
+            for _attempt in range(2):
+                try:
+                    response = self.client.responses.create(**params)
+                except Exception as exc:
+                    raise BackendError(
+                        f"OpenAI reader decision request failed: {type(exc).__name__}"
+                    ) from exc
+                self._record_usage(response)
+                raw_text = getattr(response, "output_text", None) or ""
+                try:
+                    parsed = json.loads(raw_text)
+                except ValueError:
+                    continue
+                if isinstance(parsed, dict) and "rule" in parsed:
+                    return parsed
+            return None
+
+        if self.stage2_vote_k == 1:
+            data = _call_once(0)
+        else:
+            with ThreadPoolExecutor(max_workers=self.stage2_vote_k) as pool:
+                votes = [
+                    r for r in pool.map(_call_once, range(self.stage2_vote_k)) if r is not None
+                ]
+            if not votes:
+                data = None
+            else:
+                rule_counts: dict[str, int] = {}
+                for v in votes:
+                    r = str(v.get("rule", "none"))
+                    rule_counts[r] = rule_counts.get(r, 0) + 1
+                winner, top_count = max(rule_counts.items(), key=lambda kv: kv[1])
+                if top_count > len(votes) / 2:
+                    data = next(v for v in votes if str(v.get("rule", "none")) == winner)
+                else:
+                    # Ties resolve to "none" (#423 Arm B), keeping majority state updates.
+                    taught_counts: dict[str, int] = {}
+                    addr_counts: dict[str, int] = {}
+                    for v in votes:
+                        for c in set(v.get("taught_terms") or []):
+                            taught_counts[c] = taught_counts.get(c, 0) + 1
+                        for m in set(v.get("addressed_misconceptions") or []):
+                            addr_counts[m] = addr_counts.get(m, 0) + 1
+                    half = len(votes) / 2
+                    data = {
+                        "rule": "none",
+                        "quote": "",
+                        "reason": "",
+                        "edit": "",
+                        "taught_terms": [c for c, n in taught_counts.items() if n > half],
+                        "addressed_misconceptions": [m for m, n in addr_counts.items() if n > half],
+                    }
+
         if data is None:
             with self._lock:
                 self.abstentions += 1
             return None
 
-        self.cache.put(key, data)
+        self.cache.put(cache_key, data)
         with self._lock:
             self.responses[key] = data
         return data
