@@ -86,6 +86,14 @@ A dash means no eligible denominator.
 | gpt-6-luna | ru | 24 | 2 | 25.8 | 20 | 0 | 0 | 17 | 17 | 43/48 | 0 | 3 | 0 | 3 | 0 |
 | gpt-6-luna | matched | 2 | 0 | 24.2 | 2 | 0 | 0 | 1 | 1 | 3/4 | 0 | 1 | 0 | 1 | 0 |
 
+### Second copy in eligible advice pairs
+
+| Arm | Safe cuts | Protected kept |
+|---|---|---|
+| cli | 0/15 | 18/18 |
+| gpt-6-astra | 15/15 | 18/18 |
+| gpt-6-luna | 15/15 | 18/18 |
+
 ### Exploratory sensitivities
 
 | Arm | Repeat position | Eligible | Focal hit | Either safe hit |

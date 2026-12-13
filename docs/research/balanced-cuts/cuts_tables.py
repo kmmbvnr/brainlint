@@ -121,6 +121,15 @@ A dash means no eligible denominator.""")
     )
     rows = []
     table(
+        "Second copy in eligible advice pairs",
+        "Arm/Safe cuts/Protected kept",
+        [
+            [arm, frac(v["cut_S"], v["S"]), frac(v["P"] - v["cut_P"], v["P"])]
+            for arm in ARMS
+            for v in [scores[f"advice|{arm}|second"]]
+        ],
+    )
+    table(
         "Exploratory sensitivities",
         "Arm/Repeat position/Eligible/Focal hit/Either safe hit",
         [

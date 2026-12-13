@@ -144,3 +144,6 @@ def test_offline_publication(tmp_path, capsys):
     assert scores["advice|gpt-6-luna|later"]["either"] == 23
     assert scores["either|gpt-6-astra|paired0"]["wins"] == 6
     assert scores["unrestricted|gpt-6-astra|paired0"]["sign_p"] == 1
+    for arm in cut_scores.ARMS:
+        second = scores[f"advice|{arm}|second"]
+        assert second == dict(S=15, P=18, cut_S=0 if arm == "cli" else 15, cut_P=0)

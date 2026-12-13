@@ -187,10 +187,13 @@ def summarize(entries):
                 allowed = {i for i in (other, c["focus"]) if entry["labels"][i - 1] == "S"}
                 hits = [i for i, v in enumerate(entry["data"]["cuts"]) if v["line"] in allowed]
                 grades = [outcome([v[i] for v in entry["codes"]]) for i in hits]
+                second = max(other, c["focus"])
                 alternatives[topic, c["role"], arm, k] = (
                     other < c["focus"],
                     bool(hits),
                     grades,
+                    entry["labels"][second - 1],
+                    any(v["line"] == second for v in entry["data"]["cuts"]),
                     c["lang"],
                 )
             if task == "advice" and c["role"] == 0 and c["version"] == 1 and label == "S":
@@ -202,7 +205,8 @@ def summarize(entries):
         protected, safe = pair[0], pair[1]
         if (protected[0], safe[0]) == ("P", "S"):
             if task == "advice":
-                visible, hit, grades, lang = alternatives[_topic, role, arm, _k]
+                visible, hit, grades, label, cut, lang = alternatives[_topic, role, arm, _k]
+                by[task, arm, "second"].append(Counter({label: 1, "cut_" + label: int(cut)}))
                 by[task, arm, "visible" if visible else "later"].append(
                     Counter(eligible=1, focal=safe[1], either=hit and not protected[1])
                 )

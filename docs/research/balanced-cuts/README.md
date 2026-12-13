@@ -22,8 +22,12 @@ each achieved length, paired intervals, run variation and costs.
   member of all 33 eligible paired contrasts, so it fails the recall floor.
   In 24 cases the repeated information arrives later, outside Stage 2's
   reading window (0/24). In nine it was already visible (0/9).
-  The CLI also missed the other copy in both groups. Reading order limits
-  the first comparison. The second directly tests detection.
+  A better test of incremental detection looks at the second mention,
+  whichever copy comes last. In all 15 cases where this copy was safe
+  to cut the reader had seen the first. CLI cut 0/15, Luna and Astra
+  each cut 15/15. All three preserved the second copy in the 18/18
+  cases where it carried protected information. Reading in order is
+  intentional and does not explain these 15 misses.
   The earlier #438 signal of 71 harmful cuts on bridge topics remains a
   separate counterexample. Different genres and reader goals limit transfer.
 - Direct Astra and Luna made the correct change on 27/33 and 26/33
