@@ -5,7 +5,9 @@
 
 ## Evaluation and decision
 
-**Keep off.** The 576 live readings produced eight notices, none with
+**This final gate cannot support a reliable pause notice.** The experiment
+does not establish whether authors would benefit from notices based
+on a genuine first reading. The 576 live readings produced eight notices, none with
 a move. Two independent AI judges agreed on six helpful observations
 and two harmful ones. A false interruption on a natural introduction
 would disrupt a valid sequence. Another notice misidentified a sentence
@@ -31,6 +33,42 @@ Of 16 term withdrawals at the target none qualified and of five reference
 withdrawals one qualified. The [exploratory replay](trace453.py)
 counts failures under the original target label. Lowering these checks
 would change the authorized behavior.
+
+### The final gate already knows the answer
+
+[Matched replay](hindsight453.py) · [Gate means by topic](hindsight.txt)
+
+The same request contains the following sentences, the blocker question
+and the soundness check. Even a reader who was blocked at first can
+look unblocked once the explanation is visible. Requiring the immediate
+resolution question to be the only veto therefore excludes much of
+the phenomenon we wanted to measure.
+
+| Rule | Explanation follows | At gate / readings | Mean blocker | Pass blocker | Pass soundness |
+|---|---|---|---|---|---|
+| LOD002 | No | 45/48 | 0.744 | 45/45 | 44/45 |
+| LOD002 | Yes | 46/48 | 0.068 | 3/46 | 5/46 |
+| LOD003 | No | 12/48 | 0.689 | 10/12 | — |
+| LOD003 | Yes | 14/48 | 0.121 | 2/14 | — |
+| MIS001 | No | 24/24 | 0.576 | 15/24 | — |
+| MIS001 | Yes | 24/24 | 0.122 | 1/24 | — |
+
+These are retired #438 and #463 recordings. Compare the same profile
+and prefix through the target, with or without the next explanation.
+#438 includes both uninformed profiles and three runs. The blocker
+threshold is 0.30 for premises and terms, 0.50 for misconceptions.
+The mean is conditional on a candidate reaching the gate. Individual
+proposals can differ. Where both conditions reached it, mean blocker
+scores fell in all eight premise topics, four term topics and eight
+misconception topics. MIS001 is a cross-check outside the feature.
+This is descriptive evidence of sensitivity to later context. A low
+retrospective score cannot establish a weak initial finding.
+
+A different experiment would record difficulty before showing later
+sentences, then check resolution and the usefulness of moving text
+separately. Six helpful notices among eight selected observations
+justify keeping that question open. They cannot estimate the utility
+of recovering all the excluded pauses.
 
 ### Moves and controls
 
@@ -112,6 +150,7 @@ export PYTHONPATH=../../..:../../../src BRAINLINT_OFFLINE=1
 python panel453.py | diff -u screen.txt -
 python archive453.py
 python score453.py --pack
+python hindsight453.py | diff -u hindsight.txt -
 python trace453.py | diff -u losses.json -
 python report453.py | diff -u tables.md -
 python -m pytest -q test_pauses453.py ../../../tests/test_resolution_notices.py
