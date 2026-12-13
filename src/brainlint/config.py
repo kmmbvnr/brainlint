@@ -143,8 +143,6 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
     if not isinstance(llm, dict):
         raise ConfigError("llm must be a mapping")
     _check_keys(llm, defaults["llm"], "llm")
-    if type(llm.get("resolution_notices")) is not bool:
-        raise ConfigError("llm.resolution_notices must be a boolean")
     if llm.get("backend") not in BACKENDS:
         raise ConfigError(
             f"llm.backend must be one of {', '.join(BACKENDS)}, got {llm.get('backend')!r}"

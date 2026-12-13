@@ -1,0 +1,361 @@
+diff --git a/src/brainlint/cli.py b/src/brainlint/cli.py
+index 69e6cac..67196aa 100644
+--- a/src/brainlint/cli.py
++++ b/src/brainlint/cli.py
+@@ -229 +229,2 @@ def run_check(args: argparse.Namespace) -> int:
+-    return EXIT_FINDINGS if any(r.diagnostics for r in results) else EXIT_CLEAN
++    findings = any(not d.metrics.get("resolution_notice") for r in results for d in r.diagnostics)
++    return EXIT_FINDINGS if findings else EXIT_CLEAN
+diff --git a/src/brainlint/config.py b/src/brainlint/config.py
+index 3721001..e5a9224 100644
+--- a/src/brainlint/config.py
++++ b/src/brainlint/config.py
+@@ -145,0 +146,2 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
++    if type(llm.get("resolution_notices")) is not bool:
++        raise ConfigError("llm.resolution_notices must be a boolean")
+diff --git a/src/brainlint/defaults.yaml b/src/brainlint/defaults.yaml
+index 5cd2fe2..9cb0a1d 100644
+--- a/src/brainlint/defaults.yaml
++++ b/src/brainlint/defaults.yaml
+@@ -43,0 +44 @@ llm:
++  resolution_notices: false       # Optional info when the next two sentences resolve a pause
+diff --git a/src/brainlint/goals.py b/src/brainlint/goals.py
+index 166d5b5..fa4998c 100644
+--- a/src/brainlint/goals.py
++++ b/src/brainlint/goals.py
+@@ -91,0 +92 @@ class DecisionsBackend:
++        self.gate_records = None
+@@ -154,0 +156,4 @@ class DecisionsBackend:
++            if self.gate_records is not None and "not_resolved_immediately" in names:
++                payload = json.loads(body["input"])
++                rule = payload["candidate_finding"]["rule"]
++                self.gate_records[description, rule] = payload, answers.copy()
+diff --git a/src/brainlint/linter.py b/src/brainlint/linter.py
+index 4ae372b..a4d9e3a 100644
+--- a/src/brainlint/linter.py
++++ b/src/brainlint/linter.py
+@@ -17,0 +18 @@ from brainlint.reader_decider import LunaDecider
++from brainlint.resolution import notices
+@@ -42,0 +44 @@ class Analysis:
++    notices: list[Diagnostic] = field(default_factory=list)
+@@ -119,0 +122 @@ def analyze(
++    pauses = []
+@@ -123 +126,10 @@ def analyze(
+-        decider.finalize(steps, config, code_blocks=source.code_blocks, text=source.text)
++        if config.llm["resolution_notices"]:
++            records = {}
++            decider.goal.gate_records = records
++            try:
++                decider.finalize(steps, config, code_blocks=source.code_blocks, text=source.text)
++            finally:
++                decider.goal.gate_records = None
++            pauses = list(notices(steps, config, decider, records, source))
++        else:
++            decider.finalize(steps, config, code_blocks=source.code_blocks, text=source.text)
+@@ -157,0 +170 @@ def analyze(
++        notices=pauses,
+@@ -509,0 +523,3 @@ def lint(
++    if analysis.notices:
++        diagnostics.extend(analysis.notices)
++        diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
+diff --git a/src/brainlint/resolution.py b/src/brainlint/resolution.py
+new file mode 100644
+index 0000000..d243aeb
+--- /dev/null
++++ b/src/brainlint/resolution.py
+@@ -0,0 +1,155 @@
++"""Optional, read-only reporting of a pause repaired by a following sentence."""
++
++from __future__ import annotations
++
++import json
++
++from brainlint.diagnostics import Diagnostic, LineIndex, Severity
++from brainlint.goals import MODEL
++from brainlint.reader_decider import match_key
++
++RULES = {"LOD002", "LOD003", "REF001"}
++QUESTIONS = {
++    "interrupts": (
++        "Does this reader need the missing information to understand or act at the current "
++        "sentence? Exclude normal introductions, questions setting up answers, rhetorical "
++        "questions, lead-ins to examples or lists, and deliberate previews."
++    ),
++    "first": (
++        "Does the FIRST following sentence itself supply the specific missing explanation "
++        "or referent? Mere repetition, related material or code elsewhere is insufficient."
++    ),
++    "second": (
++        "Does the SECOND following sentence supply the specific missing explanation or referent "
++        "that the first did not? Answer no if absent or if only a code block resolves it."
++    ),
++    "movable": (
++        "Can the complete resolving sentence be moved verbatim just before the current sentence "
++        "without breaking an antecedent, order of operations, logic, formatting or flow? "
++        "Answer no if the resolver depends on the current or intervening sentence."
++    ),
++}
++
++
++def _eligible(rule, scores, decider):
++    thresholds = {
++        "genuine_blocker": decider.gate_blocker,
++        "not_already_covered": decider.gate_covered,
++    }
++    if rule == "LOD002":
++        thresholds["edit_logically_sound"] = decider.gate_sound
++    if rule == "LOD003":
++        thresholds.update(
++            edit_resolves_term=decider.gate_sound, edit_consistent_with_text=decider.gate_sound
++        )
++    resolved = scores.get("not_resolved_immediately")
++    return (
++        resolved is not None
++        and resolved < decider.gate_resolved
++        and all(scores.get(k) is not None and scores[k] >= v for k, v in thresholds.items())
++    )
++
++
++def _locate(goal, payload):
++    # A combined lookahead veto alone cannot identify a particular sentence.
++    data = {k: v for k, v in payload.items() if k != "candidate_finding"}
++    data["immediate_next_sentences"] = data["immediate_next_sentences"][:2]
++    data["difficulty"] = {k: v for k, v in payload["candidate_finding"].items() if k != "edit"}
++    body = dict(
++        model=MODEL,
++        input=json.dumps(data, ensure_ascii=False, sort_keys=True),
++        questions=[dict(type="predicate", name=k, instructions=v) for k, v in QUESTIONS.items()],
++    )
++    p = goal.answers(body, list(QUESTIONS), "resolution notice")
++    if any(p[k] is None for k in ("interrupts", "first", "second")) or p["interrupts"] < 0.70:
++        return None
++    first, second = p["first"], p["second"]
++    if first >= 0.70 and second < 0.50:
++        offset = 0
++    elif first < 0.50 and second >= 0.70 and len(data["immediate_next_sentences"]) == 2:
++        offset = 1
++    else:
++        return None
++    return offset, p["movable"] is not None and p["movable"] >= 0.90
++
++
++def notices(steps, config, decider, records, source):
++    groups = {}
++    seen = set()
++    for i, step in enumerate(steps):
++        sent = step.sentence
++        if sent.text.rstrip().rstrip('”»"’').endswith(("?", ":")):
++            continue
++        for reader in step.personas:
++            pid = reader.persona_id
++            decision = reader.decision
++            for sig in decision.signals:
++                if sig.rule_id == "LOD003":
++                    seen.add((pid, sent.section, match_key(sig.quote)))
++            for sig in decision.candidates:
++                rule = sig.rule_id
++                targets = decision.withdrawn.get(rule, [])
++                if rule not in RULES or not targets or not config.rule(rule).enabled:
++                    continue
++                if rule == "LOD003" and (pid, sent.section, match_key(sig.quote)) in seen:
++                    continue
++                if i + 1 >= len(steps) or steps[i + 1].sentence.id != targets[0]:
++                    continue
++                # Link to the exact gate call in this run, including its persona.
++                record = records.get((f"stage3 gate for {sent.id}, {pid}", rule))
++                if not record:
++                    continue
++                payload, scores = record
++                if not _eligible(rule, scores, decider):
++                    continue
++                location = _locate(decider.goal, payload)
++                if location is None:
++                    continue
++                offset, move = location
++                if offset >= len(targets):
++                    continue
++                repair = steps[i + 1 + offset].sentence
++                if repair.id != targets[offset] or repair.section != sent.section:
++                    continue
++                move = move and not sent.protected_table_entry and not repair.protected_table_entry
++                groups.setdefault((rule, sent.span, repair.span, move), []).append(pid)
++    index = LineIndex(source.text)
++    for (rule, span, repair, move), ids in groups.items():
++        line, col = index.position(span[0])
++        end_line, end_col = index.position(span[1])
++        later, later_col = index.position(repair[0])
++        ru = config.lang == "ru"
++        people = ", ".join(ids)
++        msg = (
++            f"Читатель ({people}) останавливается на строке {line}, столбце {col}. "
++            f"Пояснение на строке {later}, столбце {later_col}."
++            if ru
++            else f"Reader ({people}) pauses at line {line}, column {col}. "
++            f"The explanation follows at line {later}, column {later_col}."
++        )
++        action = ""
++        if move:
++            action = (
++                "Перенесите поясняющее предложение перед этим предложением."
++                if ru
++                else "Move the explaining sentence before this sentence."
++            )
++        yield Diagnostic(
++            rule,
++            Severity.INFO,
++            (msg + " " + action).strip(),
++            source.path,
++            *span,
++            line,
++            col,
++            end_line,
++            end_col,
++            dict(
++                resolution_notice=True,
++                personas=ids,
++                resolution_line=later,
++                resolution_column=later_col,
++                resolution_span=repair,
++                edit=action,
++            ),
++        )
+diff --git a/tests/test_resolution_notices.py b/tests/test_resolution_notices.py
+new file mode 100644
+index 0000000..d562287
+--- /dev/null
++++ b/tests/test_resolution_notices.py
+@@ -0,0 +1,134 @@
++import json
++
++import pytest
++
++from brainlint import cli, llm
++from brainlint.config import ConfigError, load_config
++from tests.test_reader_decider import FakeLunaClient, _preds
++
++
++def check(
++    monkeypatch,
++    tmp_path,
++    capsys,
++    *,
++    rule="LOD003",
++    suffix=".",
++    enabled=True,
++    changes=None,
++    lang="en",
++):
++    changes = changes or {}
++    monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-used")
++    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
++    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "cache"))
++    start = "Choose the amber lot" if lang == "en" else "Выберите янтарную партию"
++    doc = tmp_path / "guide.md"
++    text = (
++        "An amber lot contains peaches."
++        if lang == "en"
++        else "В ящиках лежат фрукты.\nЯнтарной называют партию персиков."
++    )
++    doc.write_text(start + suffix + ("\n\n" if suffix == ":" else "\n") + text + "\n")
++    cfg = tmp_path / "cfg.yaml"
++    cfg.write_text(
++        json.dumps(
++            dict(
++                lang=lang,
++                llm=dict(resolution_notices=enabled),
++                personas=[
++                    dict(
++                        id="new",
++                        audience="primary",
++                        stereotype="Beginner",
++                        goal="Sort fruit",
++                        load_ceiling=3,
++                        informativeness_floor=0,
++                    )
++                ],
++            )
++        )
++    )
++
++    def answers(body):
++        p = json.loads(body["input"])
++        values = {rule: float(p["current_sentence"].startswith(start))}
++        values.update(
++            genuine_blocker=0.9,
++            not_already_covered=0.91,
++            not_resolved_immediately=0.07,
++            edit_logically_sound=0.95,
++            edit_resolves_term=0.95,
++            edit_consistent_with_text=0.95,
++            interrupts=0.9,
++            first=float(lang == "en"),
++            second=float(lang == "ru"),
++            movable=0.95,
++        )
++        return _preds(dict(values, **changes), body)
++
++    client = FakeLunaClient(
++        decisions_fn=answers,
++        stage2_fn=lambda _: dict(
++            rule=rule,
++            quote=start,
++            reason="Meaning missing",
++            edit="Do not copy this",
++            taught_terms=[],
++            addressed_misconceptions=[],
++        ),
++    )
++    monkeypatch.setattr(llm, "make_openai_client", lambda *_a, **_k: client)
++    rec = tmp_path / "rec.json"
++    args = ["check", str(doc), "--config", str(cfg), "--format", "json"]
++    code = cli.main([*args, "--record", str(rec)])
++    data = json.loads(capsys.readouterr().out)
++    assert code == 0
++    monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
++    assert cli.main([*args, "--backend", "replay", "--fixtures", str(rec)]) == 0
++    assert json.loads(capsys.readouterr().out)["diagnostics"] == data["diagnostics"]
++    return data, client
++
++
++@pytest.mark.parametrize("lang", ["en", "ru"])
++@pytest.mark.parametrize("rule", ["LOD002", "LOD003", "REF001"])
++def test_optional_notice(monkeypatch, tmp_path, capsys, lang, rule):
++    data, _ = check(monkeypatch, tmp_path, capsys, rule=rule, lang=lang)
++    (d,) = data["diagnostics"]
++    assert d["severity"] == "info" and d["rule_id"] == rule and d["line"] == 1
++    assert d["metrics"]["resolution_line"] == (2 if lang == "en" else 3)
++    assert d["metrics"]["edit"] and "Do not copy" not in d["message"]
++
++
++@pytest.mark.parametrize(
++    "kw",
++    [
++        dict(enabled=False),
++        dict(suffix="?"),
++        dict(suffix=":"),
++        dict(changes=dict(genuine_blocker=0.2)),
++        dict(changes=dict(not_already_covered=None)),
++        dict(changes=dict(edit_resolves_term=0.1)),
++        dict(changes=dict(edit_consistent_with_text=0.1)),
++        dict(rule="LOD002", changes=dict(edit_logically_sound=0.2)),
++        dict(changes=dict(interrupts=0.2)),
++        dict(changes=dict(second=0.9)),
++        dict(changes=dict(first=None)),
++    ],
++)
++def test_no_pause(monkeypatch, tmp_path, capsys, kw):
++    data, client = check(monkeypatch, tmp_path, capsys, **kw)
++    assert data["diagnostics"] == []
++    if not kw.get("enabled", True):
++        assert len(client.decisions_requests) == 3
++
++
++def test_no_move(monkeypatch, tmp_path, capsys):
++    data, _ = check(monkeypatch, tmp_path, capsys, changes=dict(movable=None))
++    assert data["diagnostics"][0]["metrics"]["edit"] == ""
++
++
++def test_default_off():
++    assert load_config().llm["resolution_notices"] is False
++    with pytest.raises(ConfigError):
++        load_config(overrides={"llm": {"resolution_notices": "false"}})

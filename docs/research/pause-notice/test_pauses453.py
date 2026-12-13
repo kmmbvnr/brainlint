@@ -1,9 +1,9 @@
 import json
 
-from archive453 import HERE, check, jobs, patch, restore
+from archive453 import HERE, jobs, patch, restore
 from report453 import render
+from reproduce453 import prepare
 from score453 import first
-from trace453 import audit
 
 
 def test_reproduce(tmp_path, capsys):
@@ -11,8 +11,12 @@ def test_reproduce(tmp_path, capsys):
     with patch("cuts_archive.jobs", jobs):
         restore(HERE / "observations.jsonl.gz", folder)
     assert len(first()) == 112
-    assert check(folder)[0] > 0
-    assert audit(folder) == json.loads((HERE / "losses.json").read_text())
+    import hashlib
+
+    prototype = prepare(tmp_path / "snapshot")
+    for line in (HERE / "run.sha256").read_text().splitlines():
+        key, path = line.split()
+        assert hashlib.sha256((prototype / path).read_bytes()).hexdigest() == key
     render(folder)
     assert capsys.readouterr().out == (HERE / "tables.md").read_text()
 

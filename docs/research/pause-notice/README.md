@@ -105,9 +105,11 @@ recordings replayed on and off with identical ordinary diagnostics,
 exit status, reader outcomes, signals, events and load. The off replay
 does not estimate the latency of an independent live baseline.
 
-## How to use the experiment
+## Archived prototype
 
-With the Luna decider, add this to the project configuration.
+The owner chose to retain only the study. The CLI has no new setting.
+The following configuration belongs exclusively to the [archived
+prototype](prototype.patch) used for this experiment.
 
 ```yaml
 llm:
@@ -141,17 +143,16 @@ No additional calls are made with the setting off.
 
 ## Offline reproduction
 
-From a clean checkout at the study revision, use the project dependencies
-and run these commands from this directory. The raw directory is scratch
-space. Each recording is replayed with the setting both on and off.
+At this revision with project dependencies installed, run the following
+from this directory. The script copies the source and tests to a temporary
+directory, applies the frozen study patch there and verifies its hashes.
+It regenerates the screen and tables, replays all recordings with the
+option on and off and runs the 19 experimental CLI tests. The separate
+hindsight audit uses the unmodified CLI. No API calls are required.
 
 ```sh
 export PYTHONPATH=../../..:../../../src BRAINLINT_OFFLINE=1
-python panel453.py | diff -u screen.txt -
-python archive453.py
-python score453.py --pack
+python reproduce453.py
 python hindsight453.py | diff -u hindsight.txt -
-python trace453.py | diff -u losses.json -
-python report453.py | diff -u tables.md -
-python -m pytest -q test_pauses453.py ../../../tests/test_resolution_notices.py
+python -m pytest -q test_pauses453.py
 ```
