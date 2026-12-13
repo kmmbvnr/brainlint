@@ -3,9 +3,22 @@
 [Decision #422](https://github.com/kmmbvnr/brainlint/issues/422) · [Protocol](protocol.md) ·
 [Sources and licenses](sources.md) · [Results](tables.md) · [Frozen code](long422.py)
 
-**Stop before building the CLI.** B produced a higher share of useful
-comments with substantially fewer messages. It missed the required
-recall gain and produced harmful advice. C rejected one bad anchor
+**Inconclusive about the rules.** A asked an open question. B asked
+for “the first place” («первое место»). Scoring both on recall of all
+marked needs confounds structured criteria with how many problems the
+model was asked to find. The frozen numerical gate was missed. A fair
+test is still needed before a build. Product work stays on hold.
+
+| Findings per complete reading | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 0 | 0 | 1 | 0 | 1 | 3 | 3 | 2 | 12 |
+| B | 3 | 7 | 4 | 2 | 4 | 1 | 0 | 0 | 2 |
+
+B responses explicitly said “Это первое место, где…” (ru4, run 3)
+and “This is the first place…” (en4, run 1, intact item in an incomplete
+response). B matched as many marked needs with 2.6 times fewer messages.
+This is a reason to test equal priority budgets separately. It does
+not establish better prioritization. C rejected one bad anchor
 and left both harmful actions in place. The condition for a help-only
 cold start was not met. No such test ran. Real-host usability, multiple
 profiles and the value of CI remain open.
