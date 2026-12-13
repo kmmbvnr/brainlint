@@ -143,3 +143,80 @@ def test_complete_matrix(tmp_path):
         )
         assert r["primary"][0]["summary"]["all_marks"] == 8
         assert data[rule]["paired"]["gpt-6-astra"]["ties"] == 8
+
+
+def test_unresolved_bounds_and_minority_harm():
+    from actions import SEEDS, proposal
+    from panel import digest, encode
+    from score_matched import aggregate
+
+    a, b, c, d = [r for r in readings() if r["primary"]][:4]
+    finding = dict(line=a["focus"], rule=a["rule"], reason="gap", edit="proposed link")
+    votes = {
+        s: {digest(str(s) + encode(proposal(a, finding)))[:16]: ["yes"] * 4 + [harm]}
+        for s, harm in zip(SEEDS, ("yes", "no"), strict=True)
+    }
+    result = aggregate(
+        [a, b, c, d],
+        {
+            a["case"]: dict(findings=[finding] * 2, seconds=1, calls=[]),
+            b["case"]: dict(findings=[], seconds=1, calls=[]),
+            c["case"]: dict(error="refusal", seconds=1, calls=[]),
+        },
+        votes,
+    )
+    assert result["recall_bounds"] == dict(lower_hits=0, upper_hits=3, opportunities=4)
+    assert result["counts"]["minority_harm"] == 2
+    assert result["counts"]["silent_misses"] == 1
+    assert result["summary"]["missing"] == result["summary"]["invalid"] == 1
+    assert result["summary"]["useful_recall"] is None
+    assert result["reviewed_topics"] == 0
+
+
+def test_replay_detects_missing_and_bad_spend(tmp_path):
+    from replay_matched import check_cost, replay
+
+    with pytest.raises(ValueError, match="Missing 3456"):
+        replay(tmp_path)
+    row = dict(model="gpt-6-astra", input=150, output=20, written=0, upper_usd=0.0025)
+    assert check_cost("gpt-6-astra", [row]) == 0.0025
+    with pytest.raises(ValueError, match="Unexpected arm model"):
+        check_cost("cli", [row])
+    with pytest.raises(ValueError, match="Cost mismatch"):
+        check_cost("gpt-6-astra", [{**row, "upper_usd": 0}])
+
+
+def test_nonempty_cli_replays_final_edit(tmp_path, monkeypatch):
+    monkeypatch.delenv("BRAINLINT_OFFLINE", raising=False)
+    monkeypatch.setenv("BRAINLINT_CACHE", str(tmp_path / "local"))
+    c = next(x for x in readings() if x["rule"] == "LOD003")
+
+    def respond(body):
+        inp = json.loads(body["input"])
+        return _preds(
+            dict(
+                genuine_blocker=0.98,
+                not_already_covered=0.98,
+                not_resolved_immediately=0.98,
+                LOD003=0.99 if inp["current_sentence"] == c["lines"][c["focus"] - 1] else 0.01,
+            ),
+            body,
+        )
+
+    client = FakeLunaClient(
+        decisions_fn=respond,
+        stage2_fn=lambda _: dict(
+            rule="LOD003",
+            quote="drifts",
+            reason="Local meaning is missing.",
+            edit="Define drifts.",
+            taught_terms=[],
+            addressed_misconceptions=[],
+        ),
+    )
+    a = production(client, c, tmp_path)
+    (finding,) = a["findings"]
+    assert finding["line"] == c["focus"] and finding["rule"] == "LOD003"
+    assert finding["edit"] and finding["edit"] in finding["message"]
+    monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
+    assert a == production(None, c, tmp_path, a["recording"])

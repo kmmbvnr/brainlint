@@ -71,6 +71,8 @@ def variation(rows):
     for name in ("rule_recall", "useful_recall", "helpful_share", "harmful"):
         metrics = [r["summary"][name] for r in rows]
         valid = all(not (r["summary"]["invalid"] or r["summary"]["missing"]) for r in rows)
+        if name != "rule_recall" and any(r["summary"]["unjudged"] for r in rows):
+            continue
         if valid and all(m and m["value"] is not None for m in metrics):
             values = [m["value"] for m in metrics]
             out[name] = dict(

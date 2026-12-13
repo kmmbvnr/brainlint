@@ -14,10 +14,14 @@ from run import ARMS, verify
 from tests.editorial_score import Mark, Review, score
 
 
+def ballots_for(item, votes):
+    return [votes[s][digest(str(s) + encode(item))[:16]][:5] for s in SEEDS]
+
+
 def review(item, votes, mark):
     if votes is None:
         return None
-    a, b = [votes[s][digest(str(s) + encode(item))[:16]][:5] for s in SEEDS]
+    a, b = ballots_for(item, votes)
     if a[4] == b[4] == "yes":
         return Review(False, False, True, mark)
     if a != b or "uncertain" in a:
@@ -33,6 +37,7 @@ def result(c, data, votes):
     hits = []
     harmful = []
     pending = []
+    minority_harm = []
     checks = []
     exact = []
     for i, f in enumerate(findings):
@@ -41,6 +46,8 @@ def result(c, data, votes):
         checks.append(rating)
         if rating is None:
             pending.append(i)
+            if votes and any(row[4] == "yes" for row in ballots_for(proposal(c, f), votes)):
+                minority_harm.append(i)
         elif rating.harmful:
             harmful.append(i)
         elif rating.useful and target == 0:
@@ -64,6 +71,7 @@ def result(c, data, votes):
         hits=hits,
         harmful=harmful,
         pending=pending,
+        minority_harm=minority_harm,
         checks=checks,
         exact=exact,
         withdrawn_at_repair=withdrawn_at_repair,
@@ -78,16 +86,20 @@ def aggregate(cases, run, votes):
     metrics = Counter()
     times = []
     first = []
+    reviewed_topics = set()
+    confirmed = possible = 0
     for c in cases:
         case = c["case"]
         key[case] = [Mark(c["first"], c["rule"])] if c["gap"] else []
         data = run.get(case)
         if data is None:
+            possible += int(c["gap"])
             continue
         times.append(data["seconds"])
         metrics["cost_upper_usd"] += sum(call.get("upper_usd", 0) for call in data["calls"])
         r = result(c, data, votes)
         if r is None:
+            possible += int(c["gap"])
             raw[case] = {"error": True}
             continue
         findings = data["findings"]
@@ -95,6 +107,12 @@ def aggregate(cases, run, votes):
         for i, rating in enumerate(r["checks"]):
             if rating is not None:
                 labels[case, i] = rating
+                reviewed_topics.add(c["topic"])
+        metrics["minority_harm"] += len(r["minority_harm"])
+        confirmed += int(bool(r["hits"]))
+        possible += int(
+            bool(r["hits"]) or any(findings[i]["line"] == c["first"] for i in r["pending"])
+        )
         if r["hits"]:
             rank = r["hits"][0]
             first.append(rank + 1)
@@ -110,9 +128,20 @@ def aggregate(cases, run, votes):
                 metrics["expert_alerts"] += bool(findings)
         metrics["unknown_actions"] += len(r["pending"])
     summary = score(key, raw, labels)
-    n = summary["useful_recall"]["numerator"] if summary["useful_recall"] else None
+    denominator = summary["all_marks"]
+    incomplete = bool(summary["invalid"] or summary["missing"])
+    n = (
+        summary["useful_recall"]["numerator"]
+        if summary["useful_recall"] and not incomplete
+        else None
+    )
+    # Never present complete-case rates as a decision on an incomplete panel.
+    if incomplete:
+        summary["useful_recall"] = None
     return dict(
         summary=summary,
+        recall_bounds=dict(lower_hits=confirmed, upper_hits=possible, opportunities=denominator),
+        reviewed_topics=len(reviewed_topics),
         counts=dict(metrics),
         first_ranks=first,
         mean_latency_s=statistics.mean(times) if times else None,
@@ -164,6 +193,7 @@ def compare(cases, runs, challenger, votes):
 
 
 def report(folder, votes=None):
+    verify("scoring.sha256")
     verify("first.sha256")
     verify("run.sha256")
     runs = defaultdict(dict)

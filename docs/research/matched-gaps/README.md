@@ -58,3 +58,19 @@ From this directory with the project environment active, export
 `python panel.py` for the 300-shuffle screens, `python prefix.py`
 for ballot counts and `python -m pytest -q test_study.py` for the offline
 checks. Model execution is opt-in and requires a separate issue budget.
+
+For a completed run, `python replay_matched.py` checks 3,456 expected records,
+replays the 1,152 CLI traces and final diagnostics offline, and recomputes
+the upper cost from usage. Inspect the ledger separately on interrupted
+runs because unmatched reservations can include requests without usage.
+Run `python actions.py` once to create two independent masked files.
+Identical reader, text, location, diagnosis and edit receive the same vote
+within each session. Each emission still counts in the original order.
+
+After collecting both ballots, `python score_matched.py` checks coverage
+and reports rates, raw counts, complete groups, stability and paired
+intervals. With neither ballot it reports technical metrics only. Missing
+or invalid responses suppress the point estimate of useful recall. The
+lower bound counts confirmed hits and the upper bound adds at most one hit
+per missing positive or positive with an unresolved edit at the required
+location. A dissenting harm vote stays visible even without consensus.
