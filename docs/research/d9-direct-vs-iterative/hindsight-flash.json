@@ -1,0 +1,47 @@
+{
+  "H01": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "Neither knowledge levels 0–3 nor load/informativeness thresholds introduced at L31 are defined or explained anywhere later in L34–L125 (L77, L93, L114, and L118 only mention load or thresholds without defining them)."
+  },
+  "H02": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "The mark_note quotes meta-preamble text from L1 while anchored to L65 (a quote/line anchoring mismatch), and neither L1 nor L65's terms ('дыхательные группы', 'карта дыхания') are defined after L67."
+  },
+  "H03": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "At L50, 'бак воздуха' is glossed inline while 'фонемы' and pronunciation-rule durations are never defined later in L53–L177 (L64 only lists 'фонем' in a file table)."
+  },
+  "H04": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "L43 defines 'await' using the undefined term 'awaitable' ('awaitable operation'), which is never defined or explained anywhere in L46–L80."
+  },
+  "H05": {
+    "cause": "hindsight_explained_later",
+    "later_explanation_lines": [143, 171],
+    "note": "L78 introduces `load_ceiling` and `informativeness_floor` only as 'пороги анализа', whereas L171 later explicitly explains what the load threshold measures (concepts at knowledge levels 0–1 compared to 'порог нагрузки 2') and L143 links `RED001` to excess or lack of new information."
+  },
+  "H06": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "Neither 'интонационные контуры' nor 'pitch' from L98 is defined or explained anywhere in L101–L177."
+  },
+  "H07": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "L25's reader-model elements ('активность понятий', 'знания', 'вопросы') are not explicitly defined or explained later in L28–L125 (L31 only mentions initial levels 0–3, and L94/L97 only list `MEM001` and `QUD001`–`QUD003` names in a table)."
+  },
+  "H08": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "The missing causal bridge at L27 regarding sentence-window aggregation and the subsequent pass ('последующий проход') is not explained later in L30–L125 (L115 merely repeats the reminder and L123 only cites D16/D23 without explanation)."
+  },
+  "H09": {
+    "cause": "not_hindsight_other",
+    "later_explanation_lines": [],
+    "note": "Neither 'G2P' / 'grapheme-to-phoneme' nor 'dictionary transcription' at L87 is defined or explained later in L90–L159."
+  }
+}

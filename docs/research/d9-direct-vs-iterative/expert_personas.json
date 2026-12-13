@@ -1,0 +1,149 @@
+{
+  "study": "issue-424-d9-direct-vs-iterative",
+  "description": "Per-document expert personas for all 12 D9 documents (same goal as original D9 persona, expert stereotype, overlay=3 on every domain concept, zero misconceptions).",
+  "personas": {
+    "airlint-reviewer-en-astra": {
+      "stereotype": "Senior Airlint core maintainer and speech/TTS engineer fluent in Python linters, phonetics, prosody, G2P, IPA, Kokoro/TTS pipelines, and Airlint's rule engine.",
+      "concepts": {
+        "prosody": {}, "phonetics": {}, "phoneme": {}, "grapheme_to_phoneme": {"aliases": ["G2P"]},
+        "ipa": {}, "kokoro": {}, "tts": {}, "ssml": {}, "stress_mark": {}, "syllable_count": {},
+        "cadence": {}, "breath_group": {}, "rhythm": {}, "pauses": {}, "airlint_rule": {},
+        "diagnostic_span": {}, "ast_pipeline": {}, "punctuation_prosody": {}
+      }
+    },
+    "airlint-reviewer-en-luna": {
+      "stereotype": "Senior Airlint core maintainer and speech/TTS engineer fluent in Python linters, phonetics, prosody, G2P, IPA, Kokoro/TTS pipelines, and Airlint's rule engine.",
+      "concepts": {
+        "prosody": {}, "phonetics": {}, "phoneme": {}, "grapheme_to_phoneme": {"aliases": ["G2P"]},
+        "ipa": {}, "kokoro": {}, "tts": {}, "ssml": {}, "stress_mark": {}, "syllable_count": {},
+        "cadence": {}, "breath_group": {}, "rhythm": {}, "pauses": {}, "airlint_rule": {},
+        "diagnostic_span": {}, "ast_pipeline": {}, "punctuation_prosody": {}, "flesch": {},
+        "lexicon": {}
+      }
+    },
+    "airlint-reviewer-en-terra": {
+      "stereotype": "Senior Airlint core maintainer and speech/TTS engineer fluent in Python linters, phonetics, prosody, G2P, IPA, Kokoro/TTS pipelines, and Airlint's rule engine.",
+      "concepts": {
+        "prosody": {}, "phonetics": {}, "phoneme": {}, "grapheme_to_phoneme": {"aliases": ["G2P"]},
+        "ipa": {}, "kokoro": {}, "tts": {}, "ssml": {}, "stress_mark": {}, "syllable_count": {},
+        "cadence": {}, "breath_group": {}, "rhythm": {}, "pauses": {}, "airlint_rule": {},
+        "diagnostic_span": {}, "ast_pipeline": {}, "punctuation_prosody": {}, "lexicon": {}
+      }
+    },
+    "airlint-reviewer-ru-luna": {
+      "stereotype": "Ведущий мейнтейнер Airlint и инженер по синтезу речи (TTS): свободно владеет Python-линтерами, фонетикой, просодией, G2P, IPA, движком Kokoro и архитектурой правил Airlint.",
+      "concepts": {
+        "prosody": {"label": "просодия"}, "phonetics": {"label": "фонетика"},
+        "phoneme": {"label": "фонема"}, "g2p": {"label": "G2P"}, "ipa": {"label": "IPA"},
+        "kokoro": {"label": "Kokoro"}, "tts": {"label": "TTS"}, "ssml": {"label": "SSML"},
+        "stress_mark": {"label": "ударение"}, "syllables": {"label": "слогоделение"},
+        "rhythm": {"label": "ритм"}, "breath_group": {"label": "дыхательная группа"},
+        "pauses": {"label": "паузация"}, "airlint_rule": {"label": "правило Airlint"},
+        "diagnostic": {"label": "диагностика"}, "lexicon": {"label": "лексикон"},
+        "pipeline": {"label": "конвейер анализа"}
+      }
+    },
+    "brainlint-reviewer-en-terra": {
+      "stereotype": "Senior brainlint core maintainer and cognitive-discourse researcher fluent in Kintsch Construction-Integration, QUD theory, ACT-R memory decay, replay fixtures, extraction schemas, and rule pipelines.",
+      "concepts": {
+        "kintsch_ci": {}, "construction_integration": {}, "qud": {},
+        "question_under_discussion": {}, "act_r": {}, "cognitive_load": {}, "working_memory": {},
+        "persona_overlay": {}, "misconception": {}, "anaphora": {}, "cataphora": {},
+        "replay_fixture": {}, "extraction_pipeline": {}, "reader_state": {}, "decider": {},
+        "lod001": {}, "lod002": {}, "lod003": {}, "mem001": {}, "mis001": {},
+        "qud001": {}, "qud002": {}, "qud003": {}, "red001": {}, "red002": {}, "ref001": {},
+        "boredom_window": {}
+      }
+    },
+    "brainlint-reviewer-ru-astra": {
+      "stereotype": "Ведущий мейнтейнер brainlint и исследователь когнитивной психологии чтения: свободно владеет моделью Кинча (CI), теорией QUD, ACT-R, replay-фикстурами, экстрактором и конвейером правил brainlint.",
+      "concepts": {
+        "kintsch_ci": {"label": "модель Кинча"}, "construction_integration": {},
+        "qud": {"label": "QUD"}, "act_r": {"label": "ACT-R"},
+        "cognitive_load": {"label": "когнитивная нагрузка"},
+        "working_memory": {"label": "рабочая память"},
+        "persona_overlay": {"label": "оверлей персоны"},
+        "misconception": {"label": "заблуждение"}, "anaphora": {"label": "анафора"},
+        "cataphora": {"label": "катафора"}, "replay_fixture": {"label": "replay-фикстура"},
+        "extractor": {"label": "экстрактор"}, "reader_state": {"label": "состояние читателя"},
+        "decider": {}, "lod001": {}, "lod002": {}, "lod003": {}, "mem001": {}, "mis001": {},
+        "qud001": {}, "qud002": {}, "qud003": {}, "red001": {}, "red002": {}, "ref001": {}
+      }
+    },
+    "brainlint-reviewer-ru-luna": {
+      "stereotype": "Ведущий мейнтейнер brainlint и исследователь когнитивной психологии чтения: свободно владеет моделью Кинча (CI), теорией QUD, ACT-R, replay-фикстурами, экстрактором и конвейером правил brainlint.",
+      "concepts": {
+        "kintsch_ci": {"label": "модель Кинча"}, "construction_integration": {},
+        "qud": {"label": "QUD"}, "act_r": {"label": "ACT-R"},
+        "cognitive_load": {"label": "когнитивная нагрузка"},
+        "working_memory": {"label": "рабочая память"},
+        "persona_overlay": {"label": "оверлей персоны"},
+        "misconception": {"label": "заблуждение"}, "anaphora": {"label": "анафора"},
+        "cataphora": {"label": "катафора"}, "replay_fixture": {"label": "replay-фикстура"},
+        "extractor": {"label": "экстрактор"}, "reader_state": {"label": "состояние читателя"},
+        "decider": {}, "lod001": {}, "lod002": {}, "lod003": {}, "mem001": {}, "mis001": {},
+        "qud001": {}, "qud002": {}, "qud003": {}, "red001": {}, "red002": {}, "ref001": {}
+      }
+    },
+    "brainlint-reviewer-ru-terra": {
+      "stereotype": "Ведущий мейнтейнер brainlint и исследователь когнитивной психологии чтения: свободно владеет моделью Кинча (CI), теорией QUD, ACT-R, replay-фикстурами, экстрактором и конвейером правил brainlint.",
+      "concepts": {
+        "kintsch_ci": {"label": "модель Кинча"}, "construction_integration": {},
+        "qud": {"label": "QUD"}, "act_r": {"label": "ACT-R"},
+        "cognitive_load": {"label": "когнитивная нагрузка"},
+        "working_memory": {"label": "рабочая память"},
+        "persona_overlay": {"label": "оверлей персоны"},
+        "misconception": {"label": "заблуждение"}, "anaphora": {"label": "анафора"},
+        "cataphora": {"label": "катафора"}, "replay_fixture": {"label": "replay-фикстура"},
+        "extractor": {"label": "экстрактор"}, "reader_state": {"label": "состояние читателя"},
+        "decider": {}, "lod001": {}, "lod002": {}, "lod003": {}, "mem001": {}, "mis001": {},
+        "qud001": {}, "qud002": {}, "qud003": {}, "red001": {}, "red002": {}, "ref001": {}
+      }
+    },
+    "tutorial-db-index-en-luna": {
+      "stereotype": "Senior PostgreSQL database internals engineer fluent in B-tree indexes, composite indexes, leftmost prefix rules, covering indexes, index-only scans, heap fetches, EXPLAIN ANALYZE, cardinality, and selectivity.",
+      "concepts": {
+        "b_tree": {}, "composite_index": {}, "leftmost_prefix": {}, "covering_index": {},
+        "index_only_scan": {}, "sequential_scan": {}, "full_table_scan": {}, "heap_fetch": {},
+        "explain_analyze": {}, "cardinality": {}, "selectivity": {}, "write_amplification": {},
+        "sort_order": {}, "range_predicate": {}, "equality_predicate": {}
+      }
+    },
+    "tutorial-event-loop-en-terra": {
+      "stereotype": "Senior Python systems engineer fluent in asyncio, event loops, coroutines, async/await, tasks, futures, non-blocking sockets, epoll/kqueue selectors, GIL, and cooperative multitasking.",
+      "concepts": {
+        "event_loop": {}, "asyncio": {}, "coroutine": {}, "async_await": {}, "task": {},
+        "future": {}, "non_blocking_io": {}, "cooperative_multitasking": {},
+        "preemptive_multitasking": {}, "gil": {}, "epoll": {}, "kqueue": {},
+        "blocking_call": {}, "executor": {}, "concurrency_vs_parallelism": {}
+      }
+    },
+    "tutorial-git-rebase-ru-astra": {
+      "stereotype": "Опытный инженер по Git: свободно работает с графом коммитов, rebase, interactive rebase, fast-forward merge, cherry-pick, SHA-хэшами, force-with-lease и reflog.",
+      "concepts": {
+        "git_rebase": {"label": "rebase"}, "git_merge": {"label": "merge"},
+        "fast_forward": {"label": "fast-forward"}, "commit_graph": {"label": "граф коммитов"},
+        "commit_hash": {"label": "хэш коммита"}, "linear_history": {"label": "линейная история"},
+        "merge_conflict": {"label": "конфликт слияния"},
+        "force_with_lease": {"label": "force-with-lease"}, "reflog": {"label": "reflog"},
+        "cherry_pick": {"label": "cherry-pick"}, "upstream": {}, "head": {"label": "HEAD"}
+      }
+    },
+    "tutorial-tls-handshake-ru-luna": {
+      "stereotype": "Ведущий инженер по информационной безопасности и криптографии: свободно владеет TLS 1.2/1.3, X.509-сертификатами, цепочкой доверия PKI, CA, ECDHE, асимметричным и симметричным шифрованием, SNI, ALPN и AEAD.",
+      "concepts": {
+        "tls": {"label": "TLS"}, "tls_handshake": {"label": "TLS-рукопожатие"},
+        "x509": {"label": "X.509"}, "certificate": {"label": "сертификат"},
+        "trust_chain": {"label": "цепочка доверия"}, "pki": {"label": "PKI"},
+        "ca": {"label": "удостоверяющий центр"}, "sni": {"label": "SNI"},
+        "alpn": {"label": "ALPN"}, "ecdhe": {"label": "ECDHE"},
+        "diffie_hellman": {"label": "Диффи-Хеллман"},
+        "symmetric_encryption": {"label": "симметричное шифрование"},
+        "asymmetric_encryption": {"label": "асимметричное шифрование"},
+        "session_key": {"label": "сеансовый ключ"}, "aead": {"label": "AEAD"},
+        "cipher_suite": {"label": "набор шифров"}, "client_hello": {"label": "ClientHello"},
+        "server_hello": {"label": "ServerHello"}, "digital_signature": {"label": "цифровая подпись"}
+      }
+    }
+  }
+}

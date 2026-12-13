@@ -1,0 +1,342 @@
+{
+  "W085": {
+    "utility": "helpful",
+    "note": "Phoneme is undefined in L63-L82 for a reviewer with no phonetics background and a spelling-based misconception, and introducing it as a speech-sound unit rather than a letter directly aids comprehension."
+  },
+  "W086": {
+    "utility": "helpful",
+    "note": "Neither earlier context nor L23-L24 defines what rule signals represent, so clarifying that they record per-sentence, per-reader rule outcomes helps a reviewer distinguish signals from extractions and diagnostics."
+  },
+  "W087": {
+    "utility": "helpful",
+    "note": "CMUdict is not explained anywhere in the excerpt for a Russian backend developer without phonetics background, and glossing it as an English pronunciation dictionary clarifies what pronunciation.py uses."
+  },
+  "W088": {
+    "utility": "helpful",
+    "note": "L60 does not explain how protecting the final messages verifies earlier handshake messages were unaltered, and adding the handshake-transcript check value provides the missing causal bridge accurately."
+  },
+  "W089": {
+    "utility": "unnecessary",
+    "note": "The Question column in the same table row ('Do successive sentences have unusually similar melodies?') already conveys what 'pitch contour' means in context."
+  },
+  "W090": {
+    "utility": "unnecessary",
+    "note": "For a Python developer familiar with linters, 'backend lookup' in lang/__init__.py right after listing the language backends is trivial and clear in context."
+  },
+  "W091": {
+    "utility": "helpful",
+    "note": "The excerpt introduces texts[].summary.personas as 'the divergence matrix' without explaining its structure or values, which a reviewer needs to interpret JSON reports."
+  },
+  "W092": {
+    "utility": "helpful",
+    "note": "L96 gives no plain-language gloss for 'predicted pitch contours', so defining it as voice rise-and-fall patterns helps a reviewer lacking prosody background understand what PRO compares."
+  },
+  "W093": {
+    "utility": "unnecessary",
+    "note": "'Articulation' is standard English in a read-aloud linter and is immediately exemplified in the same table row by dense consonant sequences, repeated onset, and stress patterns."
+  },
+  "W094": {
+    "utility": "helpful",
+    "note": "'Onset' has a specialized phonetic meaning (syllable-initial consonant sounds) not explained in the excerpt that a Python developer without phonetics training would miss."
+  },
+  "W095": {
+    "utility": "helpful",
+    "note": "'Phonemes' has not been defined earlier for this non-phoneticist reader who tends to equate speech with spelling, so concisely glossing syllables and phonemes clarifies the phonetics.py data model."
+  },
+  "W096": {
+    "utility": "harmful",
+    "note": "Replacing 'automated chunk' with 'a concept automatically divided into smaller parts' is factually wrong and actively misleads the reader about level 3 of the cognitive knowledge scale."
+  },
+  "W097": {
+    "utility": "unnecessary",
+    "note": "'Excessive breath demand' is already plain English reinforced by L26 ('spend simulated air') and the same row's question ('Can the phrase be carried comfortably?')."
+  },
+  "W098": {
+    "utility": "helpful",
+    "note": "'Фонемы' is never defined before L50 (L43 only names Phoneme in a diagram), so explaining it in place helps a non-phoneticist reviewer understand what spends simulated air."
+  },
+  "W099": {
+    "utility": "unnecessary",
+    "note": "Flagging 'current replay-based implementation' in the two-sentence overview at L3 before the dedicated status section is low-value noise for a Python developer, and the example wording ('reprocesses recorded inputs') is imprecise."
+  },
+  "W100": {
+    "utility": "helpful",
+    "note": "'Divergence matrix' is an unexplained term for the texts[].summary.personas JSON field, and summarizing what it records helps the reviewer understand JSON output."
+  },
+  "W101": {
+    "utility": "helpful",
+    "note": "'Окно скуки эксперта' is an undefined domain parameter for a developer unfamiliar with discourse theory, so briefly defining what it tracks and which rule uses it clarifies the threshold example."
+  },
+  "W102": {
+    "utility": "unnecessary",
+    "note": "'**effective** backend' is clear plain English right after L52 describes --backend auto falling back to rules, and is immediately paired with summary.duration_backend."
+  },
+  "W103": {
+    "utility": "helpful",
+    "note": "For a synchronous Django developer new to async, L43 uses 'awaitable operation' without defining it, so glossing 'awaitables' as coroutine objects or other waitable operations clarifies what asyncio.gather(...) accepts."
+  },
+  "W104": {
+    "utility": "helpful",
+    "note": "A front-end developer who only knows databases through an ORM has not been introduced to SQL GROUP BY in the excerpt, so a brief definition helps map ORM queries to indexable columns."
+  },
+  "W105": {
+    "utility": "unnecessary",
+    "note": "Column 2 of the exact same table row already explains what **PRO** checks ('Однообразие интонационных контуров...'), and the suggested English label '(prosody variation)' is awkward in a Russian table."
+  },
+  "W106": {
+    "utility": "unnecessary",
+    "note": "In the same sentence, 'If the tank runs dry, the simulator records an overflow' already makes the condition clear for a Python developer, while the edit speculates about a quantitative detail not stated in the excerpt."
+  },
+  "W107": {
+    "utility": "helpful",
+    "note": "Neither 'air-tank simulation' nor 'breath groups' has been introduced at L62 (their explanation only appears at L91), so a brief summary before the diagram helps the reviewer follow the pipeline."
+  },
+  "W108": {
+    "utility": "unnecessary",
+    "note": "'without executing directives or following includes' is self-explanatory in context for a Python developer and peripheral to reviewing a rule PR."
+  },
+  "W109": {
+    "utility": "unnecessary",
+    "note": "The very next sentence in L71 immediately illustrates what 'document boundaries' means ('Markdown headings and paragraphs... while list items and table cells...')."
+  },
+  "W110": {
+    "utility": "helpful",
+    "note": "L63 states the result is shared across personas without explicitly refuting the reader's active misconception that each persona makes a separate model call, especially right before step 2's per-persona decision."
+  },
+  "W111": {
+    "utility": "unnecessary",
+    "note": "L45 already makes clear that overlay maps concept IDs, concepts lists valid concepts when provided, and IDs have per-language labels and variants, which is clear to a Python developer."
+  },
+  "W112": {
+    "utility": "unnecessary",
+    "note": "L128 ('Optional components add model-backed behavior') combined with L130 ('English neural timing and pitch use Kokoro') already explains in context what Kokoro is and does."
+  },
+  "W113": {
+    "utility": "unnecessary",
+    "note": "WHERE filtering is already demonstrated by the SQL query in L12 and prose in L15, and is familiar to an ORM user."
+  },
+  "W114": {
+    "utility": "unnecessary",
+    "note": "Column 2 of the same table row already explains what **ART** checks, making an English '(articulation)' gloss in a Russian table redundant."
+  },
+  "W115": {
+    "utility": "unnecessary",
+    "note": "'Интонационные падения' is transparent everyday Russian in the rhythm row and does not require a separate gloss."
+  },
+  "W116": {
+    "utility": "unnecessary",
+    "note": "Heading L21 ('Клиент предлагает параметры') and the immediate bullet list in L25-29 ('В нём обычно есть...') already define what ClientHello carries."
+  },
+  "W117": {
+    "utility": "unnecessary",
+    "note": "L63 already lists what sentence extraction produces, and L116-117 ('extractor преобразует предложение в Extraction... decider соотносит извлечение') make the Extraction type clear to a Python developer."
+  },
+  "W118": {
+    "utility": "unnecessary",
+    "note": "L117 itself already defines decider verbatim as the component that compares the extraction with a persona's state and outputs rule signals."
+  },
+  "W119": {
+    "utility": "helpful",
+    "note": "At L18, neither 'breath group' nor simulated air use has been explained yet (the definition only arrives at L41), so introducing the unit early helps the reviewer interpret --explain output."
+  },
+  "W120": {
+    "utility": "helpful",
+    "note": "A front-end developer who has only used an ORM has not seen JOIN explained in the excerpt, and a concrete explanation clarifies which relation columns benefit from indexes."
+  },
+  "W121": {
+    "utility": "unnecessary",
+    "note": "The same sentence in L86 already introduces 'Pronunciation variants' before the colon, making 'dictionary variants' transparent in context."
+  },
+  "W122": {
+    "utility": "helpful",
+    "note": "At L64, 'Kokoro' has not yet been introduced (its role is only explained at L130), so identifying it as a speech model predicting timing and pitch clarifies the lang/en/ summary."
+  },
+  "W123": {
+    "utility": "helpful",
+    "note": "'Холодной' knowledge is an unexplained state in the reader model that a reviewer with no cognitive-psychology background cannot distinguish from forgetting or lower mastery."
+  },
+  "W124": {
+    "utility": "unnecessary",
+    "note": "L59 names test files for the reviewer to inspect and immediately summarizes what those cases jointly test ('does an edit that gives the reader a plausible breath change the result, without treating every comma as an inhale?')."
+  },
+  "W125": {
+    "utility": "unnecessary",
+    "note": "'Backend configuration' is trivial, standard software terminology for a Python developer and clear in L74."
+  },
+  "W126": {
+    "utility": "unnecessary",
+    "note": "L128 and L131 already establish in context that Silero is an optional neural model component used for Russian timing and pitch, and the suggested edit repeats 'timing and pitch'."
+  },
+  "W127": {
+    "utility": "unnecessary",
+    "note": "For a Python developer reviewing a text linter, 'spans' alongside lengths, positions, lines, and columns in L200 is standard and clear in context."
+  },
+  "W128": {
+    "utility": "unnecessary",
+    "note": "'Maximum permitted group duration' is plain English whose distinction from tank capacity is explicitly explained in L41 itself."
+  },
+  "W129": {
+    "utility": "helpful",
+    "note": "L78 mentions stress.py and multiple backends without correcting the reader's active misconception that Russian stress can always be determined by rule, and the edit avoids unsupported implementation claims."
+  },
+  "W130": {
+    "utility": "unnecessary",
+    "note": "Contrasting a 'full breath reset' at headings/paragraphs with sentence endings at list items/table cells in L71 is clear enough in plain English without needing a separate gloss."
+  },
+  "W131": {
+    "utility": "unnecessary",
+    "note": "The very next sentence in L68 ('It represents text as paragraphs and sentences containing tokens and pauses...') immediately defines the common data model."
+  },
+  "W132": {
+    "utility": "helpful",
+    "note": "The 0-3 knowledge scale has not been introduced before L21 (it appears much later in the document), so explaining levels 0-1 helps the reader understand which concepts count toward the limit."
+  },
+  "W133": {
+    "utility": "helpful",
+    "note": "Saying 'contextual stress placement' in L47 does not directly dispel the reader's active misconception that stress can be read off spelling, so clarifying that spelling alone is unreliable addresses the misconception."
+  },
+  "W134": {
+    "utility": "unnecessary",
+    "note": "'Высота тона' is plain, standard Russian for speech pitch in context ('речевые модели для оценки длительности и ... высоты тона')."
+  },
+  "W135": {
+    "utility": "helpful",
+    "note": "For a synchronous Django developer who has never used async, L42 explains what calling async def returns without explaining that a coroutine function can pause while waiting and resume later."
+  },
+  "W136": {
+    "utility": "unnecessary",
+    "note": "In L108, 'индексы Unicode code points в исходном Python str' is standard, trivial Python knowledge for a Python reviewer."
+  },
+  "W137": {
+    "utility": "helpful",
+    "note": "The 0-3 knowledge scale is not explained anywhere before L21, so defining levels 0 and 1 in place lets the reviewer interpret the --explain example."
+  },
+  "W138": {
+    "utility": "unnecessary",
+    "note": "After L73 explains source offsets, 'source span' in L84 is trivial, standard terminology for a Python developer familiar with linters."
+  },
+  "W139": {
+    "utility": "helpful",
+    "note": "A web developer without cryptography background has not yet been told what the 'shared secret' is or how it protects traffic at L29, and the brief edit clarifies both cleanly."
+  },
+  "W140": {
+    "utility": "helpful",
+    "note": "Without prosody background, bare 'repeated falls' in L110 does not indicate that pitch drops are meant, and the hedged edit clarifies the concept without inventing implementation claims."
+  },
+  "W141": {
+    "utility": "unnecessary",
+    "note": "The flagged phrase 'consonant junction \"sixth strict.\"' in L40 immediately provides a concrete, self-explanatory example right after L35."
+  },
+  "W142": {
+    "utility": "helpful",
+    "note": "'Риторическая роль' is an unexplained discourse-theory term for a reviewer unfamiliar with discourse theory, and a brief functional gloss clarifies what Extraction captures."
+  },
+  "W143": {
+    "utility": "unnecessary",
+    "note": "False positive for REF001 because the immediately preceding sentence in L153 explicitly states the exact rule that 'Это предусмотренное поведением проекта решение D17' names."
+  },
+  "W144": {
+    "utility": "helpful",
+    "note": "'Интегрированных элементов' is an unexplained cognitive-learning term for a reviewer without cognitive-psychology background, and the Russian gloss clarifies what LOD001 counts."
+  },
+  "W145": {
+    "utility": "unnecessary",
+    "note": "Within the 'leaky air tank' description in L72 ('air cost... refill the simulated tank'), 'air cost' is transparent in context."
+  },
+  "W146": {
+    "utility": "helpful",
+    "note": "Earlier L50 describes the air tank without defining 'дыхательные группы' or what boundaries separate them, so defining the term at L65 helps the reviewer understand engine.py and AIR rules."
+  },
+  "W147": {
+    "utility": "helpful",
+    "note": "'Phonological word' is specialized linguistics jargon not explained earlier that a non-phoneticist needs in order to understand why a vowelless preposition attaches to the next word."
+  },
+  "W148": {
+    "utility": "helpful",
+    "note": "'Grapheme-to-phoneme conversion' is specialized phonetics/TTS terminology not explained earlier or in lookahead for a reviewer without phonetics background."
+  },
+  "W149": {
+    "utility": "helpful",
+    "note": "'G2P' is introduced as an undefined abbreviation after an intervening parser sentence while 'grapheme-to-phoneme' two sentences earlier was also unglossed, so expanding and glossing it aids comprehension."
+  },
+  "W150": {
+    "utility": "helpful",
+    "note": "'Cold references' is unexplained in the rules table, leaving a reviewer without reading-research background unable to tell what memory condition MEM001 covers or how it differs from REF001."
+  },
+  "W151": {
+    "utility": "helpful",
+    "note": "Same unexplained MEM001 term as W150; replacing 'Cold references' with references to earlier material modeled as forgotten aligns with the project's memory concept and clarifies the table."
+  },
+  "W152": {
+    "utility": "harmful",
+    "note": "The warning misreads 'он' (brainlint) in L8 as the LLM and suggests telling the reader that the model simulates readers and uses their reactions, misleading the reviewer about extraction versus deterministic persona rules."
+  },
+  "W153": {
+    "utility": "helpful",
+    "note": "'Phoneme' appears in English in the data-structure diagram at L43 without definition for a Russian reviewer lacking phonetics background, and the Russian gloss clarifies it accurately."
+  },
+  "W154": {
+    "utility": "helpful",
+    "note": "L44 states tests are designed for offline mode without explicitly refuting the reader's active misconception that tests call the OpenAI API."
+  },
+  "W155": {
+    "utility": "helpful",
+    "note": "L27 ('you might define the same thing in a model or migration') does not explicitly dispel the reader's misconception that the ORM creates needed indexes automatically."
+  },
+  "W156": {
+    "utility": "helpful",
+    "note": "L78 labels load_ceiling and informativeness_floor only as 'пороги анализа' without explaining what either threshold measures or affects."
+  },
+  "W157": {
+    "utility": "helpful",
+    "note": "For a Python developer unfamiliar with linguistic parsing, 'dependency-based syntax' in L86 does not explain that spaCy extracts grammatical word-to-word links such as subject-to-verb relations."
+  },
+  "W158": {
+    "utility": "helpful",
+    "note": "'Breath groups' appears in the opening summary at L5 without definition (defined much later), so a brief gloss clarifies the core unit for a non-prosodist reviewer."
+  },
+  "W159": {
+    "utility": "unnecessary",
+    "note": "'Pitch and intonation' are ordinary everyday English words in the table Focus column next to the PRO description."
+  },
+  "W160": {
+    "utility": "unnecessary",
+    "note": "The very next sentence in L69 ('Non-prose regions are blanked rather than removed, preserving offsets.') already explains both what the same-length linting representation contains and why length alignment matters."
+  },
+  "W161": {
+    "utility": "helpful",
+    "note": "An ORM-only front-end developer has not seen JOIN explained in the excerpt, and adding a concrete multi-table matching example helps them identify columns to index."
+  },
+  "W162": {
+    "utility": "helpful",
+    "note": "'Automated chunk' is unexplained reading-research jargon for a Python developer, and the suggested plain-English gloss accurately explains overlay level 3."
+  },
+  "W163": {
+    "utility": "helpful",
+    "note": "'Stress clashes or long unstressed runs' is unexplained prosody jargon for a reader who thinks stress comes from spelling, and the edit accurately links it to spoken syllable emphasis rather than spelling."
+  },
+  "W164": {
+    "utility": "unnecessary",
+    "note": "After L45-L49 discuss syntax parsing choices and L55 names summary.duration_backend, syntax_backend is clear in context to a Python developer."
+  },
+  "W165": {
+    "utility": "helpful",
+    "note": "'Phonemes' has not been defined earlier in the excerpt for this non-phoneticist reviewer, so glossing it as individual speech sounds helps them understand why passages exhaust the air tank at different rates."
+  },
+  "W166": {
+    "utility": "helpful",
+    "note": "L37 describes only a single CA signature, leaving 'цепочка подписей' unexplained at L45, and explaining certificate chains directly supports the reader's goal of diagnosing certificate errors."
+  },
+  "W167": {
+    "utility": "helpful",
+    "note": "CMUdict is not explained earlier or in lookahead, so identifying it as an English word pronunciation dictionary clarifies lang/en/'s role."
+  },
+  "W168": {
+    "utility": "helpful",
+    "note": "L31 names 'пороги нагрузки и информативности' without explaining what either threshold measures, and the Russian gloss accurately summarizes complexity versus insufficient useful information."
+  },
+  "W169": {
+    "utility": "helpful",
+    "note": "As in W146, 'дыхательные группы' is not defined before L65 (L50 only describes the air tank), and adding a brief gloss of speech segments read in one breath helps the reviewer understand engine.py and breath_map.py."
+  }
+}
