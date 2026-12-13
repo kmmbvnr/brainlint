@@ -107,7 +107,7 @@ positive source topic for each task. Score additional variants and their expecte
 changes separately. A mirror translation, another persona or another run of the
 same source adds no independent topic.
 
-| Task | One success | Useful recall floor | Allowed loss against incumbent |
+| Task | One success | Useful recall floor | Allowed mean loss for a pass |
 |---|---|---:|---:|
 | Find and explain a reading gap | Locate the keyed need for that reader, diagnose it correctly and supply a sound repair | 50% | 0 percentage points |
 | Recommend a cut (including RED001) | Identify the keyed expendable text and give a useful, safe edit | 50% | 0 percentage points |
@@ -147,9 +147,16 @@ a single useful finding cannot meet that minimum.
    control and an expert control where silence is warranted. Include expert
    positives where the problem survives expertise. Run the
    [#434 shortcut screen](https://github.com/kmmbvnr/brainlint/issues/434).
-   Replace the panel if a control using only input structure reaches 80%
-   balanced accuracy, sources overlap across splits or a class is missing.
-   Inspect metadata warnings for actual exposure. Publish the within-topic shuffle results.
+   Replace panels with overlapping sources across splits, a missing class,
+   or **at least 80% balanced accuracy** from length, position or profile
+   alone. For the combined control require both that score and **at most
+   5%** of shuffled fits matching or exceeding it before requiring replacement.
+   Use [the audit script](../scripts/panel_audit.py) with 300 shuffles within
+   topic and profile, seed 434. Publish the count and denominator. At 80%,
+   15/300 triggers replacement and 16/300 does not. Inspect the individual
+   control scores even when the script flags the panel for review. Check
+   order, filenames and fixed counts for actual exposure to the evaluated
+   system. An unresolved leak or missing required shuffle blocks evaluation.
 3. **Compare identical tasks.** Run the shipped CLI (including the Luna path),
    candidate, standalone whole-document flagship (`gpt-6-astra`) and base
    (`gpt-6-luna`) on the same texts, readers, goals and output constraints.
@@ -183,11 +190,12 @@ language or rule.
 
 - **Fail** on any confirmed harmful candidate edit in any run, including known
   regressions. An earlier harmful suggestion still counts if a good one follows.
-  On a complete panel, require the task floor and **at least 50% helpful
-  share** in each language on every candidate pass. Check recall
-  before share so all-silent and one-hit candidates fail even with too few
-  outputs. Fail a measured drop in mean useful recall against the incumbent
-  in either language across the three runs. Fail a breached resource limit,
+  On a complete panel, apply the task floor to **mean useful recall across
+  three runs in each language**. Report the worst run too. This reduces the
+  effect of one miss on a four-topic split. Check recall before share so
+  all-silent and one-hit candidates fail even with too few outputs.
+  Require **at least 50% helpful share** per language in each adequately
+  supported pass. Fail a breached resource limit,
   stability target or false-alarm or volume cap. Review D9 extras and protected
   passages for actual false alarms.
   A lower warning count alone earns no credit.
@@ -200,11 +208,16 @@ language or rule.
   A harm dispute blocks promotion until independently resolved. Confirmed harm
   still fails. A comparator with no emissions has undefined share, so use a
   defined endpoint such as useful recall for that comparison.
+- **Compare recall in each language** even for a cost or latency claim.
+  Report the paired 95% interval for candidate minus incumbent. A negative
+  upper bound fails. A negative mean with an interval reaching zero gives
+  insufficient evidence. A nonnegative mean clears this guard only. It
+  cannot establish equivalence. Keep the allowed loss at zero because
+  no reader study has established an acceptable loss of useful advice.
 - **Pass** only if all requirements hold and the paired 95% interval for the
   primary benefit lies strictly on the favorable side of zero. An interval
   spanning or touching zero is insufficient. A demonstrated loss fails.
-  The zero-loss recall guard is a point-estimate rule, not a statistical claim
-  of equivalence. Publish the paired recall interval even for a cost claim.
+  A confirmed failure takes precedence over an inconclusive comparison.
 
 Report raw numerators and denominators per language and pass, mean ± SD across
 runs, and paired changes against each baseline. For the decision compare against
@@ -215,6 +228,14 @@ Use 10,000 paired bootstrap draws with a recorded seed and the 2.5th and
 97.5th percentiles. Recompute ratios from resampled totals.
 Undefined comparison intervals are insufficient. Show wins, ties and losses
 by topic so small samples and degenerate intervals remain visible.
+
+Eight topics often yield insufficient evidence. Percentile intervals can
+be too narrow with so few distinct outcomes. For a primary useful-recall
+claim also report an exact two-sided sign test on non-tied topic changes.
+Require more wins than losses and p ≤ 0.05 as well as a favorable
+interval for a pass. The sign test measures the balance of wins and losses,
+whereas the interval estimates the mean gain. Plan more topics up front
+for small effects. Do not append cases after inspecting the result.
 
 Report stability as the fraction of ever-emitted sentence, reader and rule
 combinations present in all three runs. With no emissions this fraction is
@@ -228,9 +249,10 @@ confidence interval nor a guarantee about another model.
 
 These illustrative gap-detection counts repeat in each pass. Assume balanced
 language splits, clear and expert controls, adequate judging, all caps met and
-no harm unless stated. The primary benefit is improved useful recall.
-The last two rows give percentile intervals for the paired gain in percentage
-points with seed 437, four draws per language and equal topic weights.
+no harm unless stated. The primary benefit is improved useful recall unless
+the row specifies cost. Recall intervals use percentage points,
+equal topic weights and Python `random.Random(437).choices` sampling EN
+then RU with replacement at the original sizes, wins or losses before ties.
 
 | Candidate successes | Useful / emitted | Other evidence | Decision |
 |---|---|---|---|
@@ -239,7 +261,11 @@ points with seed 437, four draws per language and equal topic weights.
 | 4/4 | 4/4 | Only four independent topics | Insufficient evidence |
 | 6/8 | 6/8 | One harmful edit before a useful one | Fail |
 | 6/8 | 6/8 | Incumbent 5/8, one win, seven ties, interval [0, 37.5] | Insufficient evidence |
-| 6/8 | 6/8 | Incumbent 2/8, two wins and two ties per language, interval [12.5, 87.5] | Pass |
+| 6/8 | 6/8 | Incumbent 2/8, two wins and two ties per language, interval [12.5, 87.5], sign p = 0.125 | Insufficient evidence |
+| 8/8 | 8/8 | Incumbent 1/8, three EN wins and one tie, four RU wins, interval [62.5, 100], sign p = 0.015625 | Pass |
+| 6/8 | 6/8 | Cost drops by $0.01 on every document, identical useful outcomes in both languages, savings interval [$0.01, $0.01] | Pass |
+| 6/8 | 6/8 | Same savings, one EN loss and three EN ties, RU unchanged, EN recall interval [−75, 0] | Insufficient evidence |
+| 10/16 | 10/16 | Same savings, four EN losses and four EN ties, six RU successes unchanged, EN recall interval [−87.5, −12.5] | Fail |
 
 The existing [D9 comparison](research/d9-direct-vs-iterative/README.md)
 can inform candidate selection. Its run-zero judgments on familiar documents
