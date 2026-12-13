@@ -11,6 +11,24 @@ or definition and preserve the original constraint. Verify that a
 revision still requires the same action before displaying it.
 **Keep both experimental routes out of defaults.**
 
+The [exploratory paired comparison](practical.md) added at review
+suggests a benefit over shipped edits. Against CLI the lower and upper
+gains on premises were +25.0 points (16.7 to 37.5, five wins, three
+ties, p = 0.0625) and +45.8 (29.2 to 62.5, seven wins, one tie,
+p = 0.015625). On terms both estimates were +33.3 (8.3 to 58.3,
+four wins, four ties, p = 0.125). There is no demonstrated advantage
+over direct Astra. The corresponding estimates against it range from
+−12.5 to +37.5 for premises and −20.8 to −4.2 for terms. With nine
+missed terms the best possible repair still reaches only 15/24.
+
+All 16 missing facts are invented local conventions. Asking for evidence
+is appropriate by construction and the forced insertion baseline is
+likely to invent a fact. Zero agreed needless requests in the ask arm
+cannot establish restraint for standard technical terms where a reliable
+general definition might suffice.
+
+### Predeclared stress comparison
+
 On the same shipped detections, same Luna model and same budget,
 changing only the instruction affects the result sharply.
 
@@ -63,7 +81,10 @@ On term positives they matched 7/8 and 6/8 respectively, agreeing on
 6/8. The dusk setting and seating arc elicited uncertainty. Retain
 both opportunities. Each reviewed 235 distinct visible proposals
 without notes before reviewing 72 with notes. Identical visible
-proposals receive the same ballot per judge. Repeated contexts may
+proposals receive the same ballot per judge. Reviewers grouped similar
+cases by topic and action, reusing notes and ratings. The 307 proposals
+have 97 and 89 distinct notes. These are not independent assessments
+of 307 unrelated problems. Repeated contexts may
 be recognizable. An insertion can be mistaken for a replacement.
 A judge can prefer clarification by construction when the fact is
 unknowable. This study measures editorial safety on induced omissions,
@@ -87,6 +108,8 @@ python score451.py --pack
 python score451.py --score
 python report451.py > raw/tables.md
 diff -u tables.md raw/tables.md
+python practical451.py > raw/practical.md
+diff -u practical.md raw/practical.md
 python -m pytest -q test_repairs451.py
 ```
 

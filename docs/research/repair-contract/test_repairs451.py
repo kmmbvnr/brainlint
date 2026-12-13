@@ -45,3 +45,8 @@ def test_tables(tmp_path, capsys):
     path.write_text(json.dumps(data))
     render(path)
     assert capsys.readouterr().out == (HERE / "tables.md").read_text()
+    from practical451 import practical
+
+    rows = practical(folder)
+    assert rows[0][3:6] == [25.0, 16.7, 37.5]
+    assert rows[6][3:6] == [33.3, 8.3, 58.3]
