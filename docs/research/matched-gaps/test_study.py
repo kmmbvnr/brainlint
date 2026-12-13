@@ -220,3 +220,69 @@ def test_nonempty_cli_replays_final_edit(tmp_path, monkeypatch):
     assert finding["edit"] and finding["edit"] in finding["message"]
     monkeypatch.setenv("BRAINLINT_OFFLINE", "1")
     assert a == production(None, c, tmp_path, a["recording"])
+
+
+def test_release_and_masking(tmp_path):
+    from actions import SEEDS, jobs, pack
+    from archive import extract, publish
+    from batches import blocks
+    from panel import encode
+    from tables import matched
+
+    source = tmp_path / "source"
+    source.mkdir()
+    restored = tmp_path / "restored"
+    restored.mkdir()
+    archive = tmp_path / "test.gz"
+    observations = {}
+    for name, c, arm, k in jobs():
+        findings = []
+        if c["primary"] and arm != "cli":
+            findings = [dict(line=c["first"], rule=c["rule"], reason="missing", edit="ask")]
+        row = dict(findings=findings, calls=[], seconds=1)
+        observations[arm, k, c["case"]] = row
+        (source / f"{name}.json").write_text(encode(row))
+    publish(source, archive)
+    extract(archive, restored)
+    batches = list(blocks(restored))
+    assert len(batches) == 15
+    for seed in SEEDS:
+        merged = {t: v for group in batches for t, v in group[seed].items()}
+        assert len(merged) == 16 == sum(len(group[seed]) for group in batches)
+        assert merged == pack(source, seed)
+        assert all(
+            set(v) == {"reader", "sentences", "line", "reason", "edit"} for v in merged.values()
+        )
+    cases = [c for c in readings() if c["rule"] == "LOD002"]
+    lower, upper = matched(cases, observations, None, "gpt-6-astra")
+    assert lower == dict(en=[0] * 4, ru=[0] * 4)
+    assert upper == dict(en=[1] * 4, ru=[1] * 4)
+
+
+def test_archived_tables_and_masks(tmp_path, monkeypatch, capsys):
+    import tables
+    from actions import SEEDS, pack, ratings
+    from archive import ARCHIVE, extract
+    from batches import blocks
+    from panel import HERE, digest, encode
+
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    extract(ARCHIVE, raw)
+    hashes = {}
+    for i, block in enumerate(blocks(raw), 1):
+        for s, items in block.items():
+            hashes[f"edits-{s}-{i}.jsonl"] = digest(
+                "".join(encode([k, v]) + "\n" for k, v in items.items())
+            )
+    assert hashes == {
+        name: h
+        for h, name in (line.split() for line in (HERE / "batches.sha256").read_text().splitlines())
+    }
+    for s in SEEDS:
+        name = f"ratings-{s}.json"
+        (tmp_path / name).write_bytes((HERE / name).read_bytes())
+        assert len(ratings(json.loads((HERE / name).read_text()), pack(raw, s))) == 1537
+    monkeypatch.setattr(tables, "HERE", tmp_path)
+    tables.main()
+    assert capsys.readouterr().out == (HERE / "tables.md").read_text()

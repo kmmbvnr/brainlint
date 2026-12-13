@@ -5,6 +5,78 @@ The experiment tests which missing premises (LOD002) and undefined terms
 [Protocol](protocol.md) · [Issue](https://github.com/kmmbvnr/brainlint/issues/438)
 · [Design decision](https://github.com/kmmbvnr/brainlint/issues/422)
 
+## Decision for #422
+
+**Keep the current defaults during research.** On these synthetic topics
+the direct flagship is the strongest candidate for *finding definitions*
+to send for a second check. Its ability to stay quiet when no edit is
+needed remains unresolved. For *missing premises*, test a request for
+evidence before proposing a concrete repair. All results are AI-reviewed.
+
+| Task | CLI useful hits | Direct Luna | Direct Astra | Verdict for a default switch |
+|---|---:|---:|---:|---|
+| LOD002 missing premise | 8–10/24 | 9–12/24 | 18–23/24 | Fail for both challengers due to confirmed harms |
+| LOD003 undefined term | 6–8/24 | 11–15/24 | 24/24 | Luna fails on harm. Astra has insufficient evidence for safe use |
+
+The denominator is eight primary topics times three runs. Ranges show
+the effect of unresolved edits. [Tables](tables.md) report each contrast,
+language, run, paired interval, stability, cost and first useful rank.
+The primary measure credits a useful diagnosis at the right line even if
+the rule label is wrong. The stricter complete-group test requires the
+correct label on definite positives. No arm passed all 24 readings of any
+one topic in any run. Each arm had 24 failed topic-runs per rule.
+
+### What changed the decision
+
+- **Missing premise.** CLI and Astra both located the correct rule and line
+  23/24 times. Astra's worst-case useful gain is 33.3 percentage points
+  (paired 95% interval 16.7 to 54.2), with five topic wins and three ties.
+  The two-sided sign test gives p = 0.0625. Two English topics have key
+  defects described below. On the control about course admission, Astra
+  turned an incidental email requirement into a new condition on who
+  wins the place (1-gpt-6-astra-07-early-0-0). The CLI sometimes supplied
+  a reason absent from the text, such as a flooded path being impassable
+  when only a local routing rule was known to the author (1-cli-03-missing-1-0).
+  Judges agreed on harmful advice 134 times for CLI, 73 for direct Luna
+  and three for Astra across all variants, including repeated runs.
+- **Undefined term.** Even the conservative paired estimate favors Astra
+  by 66.7 points (50.0 to 79.2, seven wins, one tie, p = 0.015625).
+  CLI labeled 4/24 correctly. Another 9/24 had a warning on the right
+  line under a different rule, including four useful repairs. One CLI
+  edit described a pattern fold as a curved mark without support
+  (2-cli-10-missing-0-0). CLI, direct Luna and Astra had 32, 60 and zero
+  jointly harmful findings across all variants. Six Astra findings still
+  have a minority harm flag. Astra alerted on 70/336 controls against
+  15/336 for CLI. Of the 72 individual Astra findings on those controls,
+  64 remain unresolved, five were judged useful and three unnecessary.
+  Calling all 70 readings false alarms would overstate the evidence.
+- **Timing.** With an incidental prior and a later repair, CLI withdrew
+  the expected rule near that repair in 46/48 bridge and 14/48 definition
+  readings. Zero visible exact warnings survived in either stratum and
+  zero useful moves were credited. A recorded lookahead includes every
+  candidate next sentence in the window. It cannot identify the exact
+  repairing sentence. Astra had no useful bridge moves confirmed and
+  four useful definition moves. Whole-document arms cannot supply blind
+  incremental traces. The 'late' criterion deliberately asks for action
+  even when the shipped two-sentence policy allows withdrawal.
+- **Limits.** Two judges agreed on all five axes for 1,028/1,537 distinct
+  proposals. Their agreement on harm alone was 1,424/1,537. They had
+  already read related examples and knew some conventions from other
+  variants. Neither judge saw the key or arm labels. The direct prompt
+  explicitly names two rules plus OTHER, while the CLI chooses among
+  its shipped rules. Architecture, label space and model vary together.
+  These results cannot isolate the benefit of state or justify a general
+  claim about real readers. Use #440 to separate those effects.
+
+### Run accounting
+
+The 3,456 jobs produced 1,540 findings in 11,728 API requests. Three
+scheduled smoke jobs ran first, followed by batches of up to 24 workers.
+The cost ledger and independent usage replay both give $10.910505 rounded
+up under a $20 cap. Times are per reading under concurrent load. All 1,152
+CLI recordings replayed to the same trace and final diagnostics. The panel
+is retired. The production tree and default settings are unchanged.
+
 ## Independent first readings
 
 Before any model comparison, two assistants in separate sessions without
@@ -74,3 +146,36 @@ or invalid responses suppress the point estimate of useful recall. The
 lower bound counts confirmed hits and the upper bound adds at most one hit
 per missing positive or positive with an unresolved edit at the required
 location. A dissenting harm vote stays visible even without consensus.
+
+### Recreate the released artifacts
+
+On a fresh checkout in this directory, with the offline environment above,
+run these commands once. The archive contains only the expected named JSON
+records. It excludes the live database, client configuration and caches.
+
+```sh
+shasum -a 256 -c first.sha256 run.sha256 scoring.sha256
+python archive.py
+python replay_matched.py
+python batches.py ./raw/masked
+(cd raw/masked && shasum -a 256 -c ../../batches.sha256)
+python score_matched.py > raw/report.json
+python audit_votes.py
+python tables.py > raw/tables.md
+diff -u tables.md raw/tables.md
+```
+
+The review used the same masks as actions.py, issued in blocks as the run
+progressed. Each block covers 240 consecutive jobs of the shuffled schedule
+except the short last block. The first scheduled job of each arm served as
+the live smoke check and retained its original position in the schedule.
+Within each block, opaque hashes determine a different order for each judge.
+Repeated identical proposals only appear in the first block where they occur.
+The collector checks both complete ballots against the unbatched mask.
+Neither system identities nor verdicts from the other judge were shown.
+
+The inference locks precede model execution. Batching, archive utilities
+and presentation tables were added during collection. They do not change
+the frozen inputs or primary scoring. The reported cost is a conservative
+estimate using historical rates for all inputs, including cache hits,
+with the additional billed cache-write allowance. It is not an invoice.
