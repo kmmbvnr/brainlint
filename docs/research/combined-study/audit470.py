@@ -2,6 +2,7 @@
 
 import gzip
 import json
+import math
 import re
 import sys
 import tempfile
@@ -84,9 +85,15 @@ def matches(folder):
 
 def costs(a, d):
     if a in ("A", "votes"):
+        for x in d["calls"]:
+            inp, out = {"gpt-6-luna": (0.1, 0.5), "gpt-6-astra": (10, 50)}[x["model"]]
+            total = (x["input"] + x.get("written", 0) * 0.25) * inp + x["output"] * out
+            assert math.isclose(total / 1e6, x["upper_usd"])
         return sum(x["upper_usd"] for x in d["calls"]), sum(
             x["input"] + x["output"] for x in d["calls"]
         )
+    for x in d["calls"]:
+        assert math.isclose(sum(m["costUSD"] for m in x["model"].values()), x["usd"])
     return sum(x["usd"] for x in d["calls"]), sum(
         x["usage"][k]
         for x in d["calls"]
@@ -107,6 +114,8 @@ def audit(folder, full=False):
         d = read(folder, k)
         names.append(k)
         replay(c, a, d, full)
+        if a == "A":
+            assert all(call["model"] == "gpt-6-luna" for call in d["calls"])
         totals[a] += costs(a, d)[0]
     votes = {}
     for s, model in JUDGES.items():
@@ -134,7 +143,21 @@ def audit(folder, full=False):
         assert set(data) == set(matches(folder)) and all(type(x) is bool for x in data.values())
         links.append(data)
     joint = {k: a and links[1][k] for k, a in links[0].items()}
-    assert sum(totals.values()) < 44.5
+    for smoke in ["smokeC", "smokeD"]:
+        names.append(smoke)
+        totals["smoke"] += costs(smoke[-1], read(folder, smoke))[0]
+    for model in JUDGES.values():
+        k = "quota-" + model
+        names.append(k)
+        limits, usage = read(folder, k)
+        assert int(limits["x-ratelimit-remaining-requests"]) >= len(votes[319])
+        assert int(limits["x-ratelimit-remaining-tokens"]) >= 2000000
+        totals["smoke"] += (
+            (usage["input_tokens"] + 5 * usage["output_tokens"])
+            * (10 if model == "gpt-6-astra" else 0.1)
+            / 1e6
+        )
+    assert sum(totals.values()) < 45
     return votes, joint, names, totals
 
 

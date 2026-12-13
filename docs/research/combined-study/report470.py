@@ -36,6 +36,7 @@ def render(folder, votes, links):
     totals = defaultdict(Counter)
     doc = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
     rules = defaultdict(Counter)
+    language_rules = defaultdict(Counter)
     cells = defaultdict(list)
     failures = []
     checker = defaultdict(Counter)
@@ -66,6 +67,7 @@ def render(folder, votes, links):
             doc[c["lang"]][c["topic"]][arm].update(row)
             for rule, v in byrule.items():
                 rules[arm, rule].update(v)
+                language_rules[arm, c["lang"], rule].update(v)
     for (arm, _), sets in cells.items():
         assert len(sets) == 3
         totals[arm].update(stable=len(set.intersection(*sets)), ever=len(set.union(*sets)))
@@ -88,6 +90,11 @@ def render(folder, votes, links):
         "By proposed rule",
         base,
         [(a + "-" + r, rules[a, r]) for a in order for r in sorted({x[1] for x in rules})],
+    )
+    section(
+        "By language and proposed rule where emitted",
+        base,
+        [("-".join(k), v) for k, v in sorted(language_rules.items())],
     )
     section(
         "By language",
