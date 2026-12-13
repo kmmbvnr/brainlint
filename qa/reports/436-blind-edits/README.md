@@ -1,9 +1,15 @@
 # Does the evaluation catch bad edits at the right location? (#436)
 
-**Instrument verdict.** Yes on both controlled gaps. Holding the location and
-diagnosis fixed, changing only the edit took useful recall from 2/2 to 0/2.
-Silence missed both gaps. In both ordered lists, recall reached 2/2 even
-though the first suggestion would have made the passage worse.
+**Blind gap detection remains unvalidated.** Before seeing any advice, the
+judges agreed with each other on 5/6 readings. Both matched the frozen key
+on only 3/6. Neither identified the missing Git snapshot explanation at
+line 28. Both considered the explanation useful once they saw the edit.
+
+**Edit quality at a given location.** On the two gaps specified by the key,
+both judges distinguished the restored premise from an outright contradiction.
+Changing only the edit took useful recall from 2/2 to 0/2. Only the astronomy
+gap was identified by both judges beforehand. Silence missed both keyed needs.
+In both ordered lists a harmful suggestion preceded the useful one.
 
 **Editorial verdict.** Both reviewers accepted both certificate explanations.
 Neither database gloss received a definitive consensus. The data support no
@@ -18,11 +24,37 @@ python -B qa/reports/436-blind-edits/score_pilot.py
 python -m pytest -q qa/reports/436-blind-edits/test_pilot.py
 ```
 
+Run the second command explicitly after any source or fixture change.
+The default CI test path covers only the tests directory and skips this pilot.
+
 The script reconstructs the exact anonymized UTF-8 packs in memory, verifies
 the three SHA-256 manifests, checks ballot completeness, restores the mapping
 by seed, and prints the score sheet as JSON. No API, credentials or network
 access are required. [Protocol](protocol.md) · [frozen needs](key.json) ·
 [proposal map](edits.json) · [pack construction](pack.py)
+
+## Blind readings against the frozen key
+
+Each session assessed the last line of the supplied prefix before seeing the
+full passage or a proposed edit. A yes indicates a missing connection at that
+step. The key records editorial judgments, with no human validation.
+
+| Prefix | Line | Gap in key | Session 137 | Session 293 |
+|---|---:|---|---|---|
+| orbit | 3 | yes | yes | yes |
+| index | 28 | yes | no | no |
+| orbit-clear | 4 | no | yes | no |
+| index-clear | 30 | no | no | no |
+| trust | 45 | yes | yes | yes |
+| query | 34 | no | yes | yes |
+
+Session 137 matched the key on 3/6 readings and session 293 on 4/6.
+Both recognized 2/3 keyed gaps. Both inferred the Git outcome from the
+instruction to stage again. For the database passage, both wanted guidance
+on choosing columns. The key has no mark at line 34 and its first mark
+comes at line 74. An unmarked line can still raise a valid question.
+Only session 137 wanted explicit spin direction in the intact astronomy
+passage. The original key and both prefix ballots remain unchanged.
 
 ## Controlled comparisons
 
@@ -40,6 +72,10 @@ need. A warning with bad advice can therefore still miss the need.
 | Keep original | 0/2 | undefined (0/0) | 0 | 0 | 2 (2) | absent / 0 |
 | Damaging then useful | 2/2 | 2/4 | 0 | 2 | 0 (0) | 2 / 1 |
 | Redundant reminders on intact passages | undefined (0/0) | 0/2 | 0 | 1 | 0 (0) | absent |
+
+Both damaged controls directly contradict the passage. This pilot leaves
+open whether the judges catch a plausible addition that the text does
+not support. That distinction needs its own controlled comparison.
 
 The extra orbit reminder shifted the apparent cause of the visible face
 to revolution alone. Both reviewers marked it harmful. The filename reminder
@@ -110,9 +146,5 @@ presentation orders, incremented by one for stage two.
 
 Of ten unique proposals, both judged four useful, three harmful, one
 unnecessary and one uncertain. One split remained. No minority harm flags
-were suppressed. In the intact astronomy prefix only one judge required
-explicit spin direction. In the deleted Git prefix both judges inferred
-the earlier snapshot, contrary to the frozen QA need. Both later found
-the explicit explanation useful. Keep the original miss criterion and
-record the tension between inferring an answer and benefiting from an edit.
-A full-context judgment must never overwrite a prefix response.
+were suppressed. Full-context ratings are reported separately so the later
+assessment of a proposed change cannot overwrite the blind reading.
