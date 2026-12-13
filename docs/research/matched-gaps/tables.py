@@ -209,6 +209,69 @@ def compare(rule, data):
     )
 
 
+def by_label(rule, cases, runs, votes):
+    rows = []
+    for arm in ARMS:
+        counts = Counter()
+        labels = {rule}
+        controls = 0
+        for c in cases:
+            for k in range(3):
+                row = runs[arm, k, c["case"]]
+                verdict = result(c, row, votes)
+                alerted = set()
+                target = set()
+                for f, v in zip(row["findings"], verdict["checks"], strict=True):
+                    label = f["rule"]
+                    labels.add(label)
+                    alerted.add(label)
+                    metric = (
+                        "open"
+                        if v is None
+                        else "harm"
+                        if v.harmful
+                        else "useful"
+                        if v.useful
+                        else "other"
+                    )
+                    counts[label, metric] += 1
+                    if c["primary"] and f["line"] == c["first"]:
+                        target.add(label)
+                if not c["gap"] and not c["uncertain"]:
+                    controls += 1
+                    for label in alerted:
+                        counts[label, "alert"] += 1
+                for label in target:
+                    counts[label, "hit"] += 1
+        for label in sorted(labels):
+            totals = [counts[label, key] for key in ("useful", "other", "open", "harm")]
+            rows.append(
+                [
+                    arm,
+                    label,
+                    fraction(counts[label, "hit"], 24),
+                    fraction(counts[label, "alert"], controls),
+                    sum(totals),
+                    *totals,
+                ]
+            )
+    table(
+        f"{rule} topics by emitted label (exploratory)",
+        [
+            "Arm",
+            "Label",
+            "Primary line",
+            "Control readings",
+            "Findings",
+            "Useful",
+            "Other",
+            "Open",
+            "Harm",
+        ],
+        rows,
+    )
+
+
 def main():
     folder = HERE / "raw"
     votes = {
@@ -221,6 +284,13 @@ def main():
     data = report(folder, votes)
     print("# Matched readings by rule")
     print("""
+Sections group readings by the topic key. All metrics except exact rule
+matches and the explicit label breakdown include other warning labels.
+The label breakdown was requested after seeing results. It counts each label
+once per reading for primary lines and controls. A reading can have multiple
+labels. Its four judgment columns count individual votes agreed by both
+judges or open disagreements, before the main scorer caps duplicate credit.
+
 These are repeated readings. Only eight topics per rule are independent.
 Primary counts use one designated reader per topic per run. EN and RU exclude
 conjectures. Sensitivity also excludes the two disputed English LOD002 topics.
@@ -236,6 +306,7 @@ uses judged findings only. SD uses three passes. First rank and cost per hit
 use confirmed target repairs. Cost ignores cache discounts.""")
     for rule in ("LOD002", "LOD003"):
         cases = [c for c in readings() if c["rule"] == rule]
+        by_label(rule, cases, runs, votes)
         contrasts(rule, cases, runs, votes)
         compare(rule, data[rule])
 

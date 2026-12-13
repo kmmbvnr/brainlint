@@ -9,14 +9,15 @@ The experiment tests which missing premises (LOD002) and undefined terms
 
 **Keep the current defaults during research.** On these synthetic topics
 the direct flagship is the strongest candidate for *finding definitions*
-to send for a second check. Its ability to stay quiet when no edit is
-needed remains unresolved. For *missing premises*, test a request for
+to send for a second check. Its LOD003 warnings stayed silent on all
+336 definition controls. Its LOD002 advice on those same controls
+needs separate evaluation. For *missing premises*, test a request for
 evidence before proposing a concrete repair. All results are AI-reviewed.
 
 | Task | CLI useful hits | Direct Luna | Direct Astra | Verdict for a default switch |
 |---|---:|---:|---:|---|
-| LOD002 missing premise | 8–10/24 | 9–12/24 | 18–23/24 | Fail for both challengers due to confirmed harms |
-| LOD003 undefined term | 6–8/24 | 11–15/24 | 24/24 | Luna fails on harm. Astra has insufficient evidence for safe use |
+| LOD002 missing premise | 8–10/24 | 9–12/24 | 18–23/24 | Both fail. LOD002 harms include 3 Astra and 61 Luna findings. |
+| LOD003 undefined term | 6–8/24 | 11–15/24 | 24/24 | Luna fails on harm. Astra LOD003 merits a separate test. Overall evidence is insufficient. |
 
 The denominator is eight primary topics times three runs. Ranges show
 the effect of unresolved edits. [Tables](tables.md) report each contrast,
@@ -25,6 +26,14 @@ The primary measure credits a useful diagnosis at the right line even if
 the rule label is wrong. The stricter complete-group test requires the
 correct label on definite positives. No arm passed all 24 readings of any
 one topic in any run. Each arm had 24 failed topic-runs per rule.
+
+### Exploratory split by emitted rule
+
+The primary table groups readings by **intended task** and credits any useful
+repair at the target. The [per-label tables](tables.md) are an exploratory
+analysis requested after unblinding. They separate what readers saw from
+what each rule emitted. Filtering by label after a run cannot simulate
+turning other rules off or establish a promotion decision.
 
 ### What changed the decision
 
@@ -37,8 +46,16 @@ one topic in any run. Each arm had 24 failed topic-runs per rule.
   wins the place (1-gpt-6-astra-07-early-0-0). The CLI sometimes supplied
   a reason absent from the text, such as a flooded path being impassable
   when only a local routing rule was known to the author (1-cli-03-missing-1-0).
-  Judges agreed on harmful advice 134 times for CLI, 73 for direct Luna
-  and three for Astra across all variants, including repeated runs.
+  Both primary systems found 23/24 exact locations. The useful-recall
+  difference concerns the edits. Two of Astra's three harms added an
+  email condition on topic 07. The third dismissed the stamp as a sorting
+  cue on topic 08. Across these topics the 134 jointly harmful CLI findings
+  include 59 LOD002, four LOD003 and **71 RED001**. The 91 RED001 deletion
+  suggestions (severity `info`) include 20 unresolved and zero agreed useful
+  edits. Direct arms had no dedicated redundancy rule. This makes aggregate
+  harm counts unsuitable for comparing bridge rules. Only 3/336 CLI
+  controls and 35/336 Astra controls received an LOD002 warning, compared
+  with 61 and 40 respectively under any label. See #439 for deletion tests.
 - **Undefined term.** Even the conservative paired estimate favors Astra
   by 66.7 points (50.0 to 79.2, seven wins, one tie, p = 0.015625).
   CLI labeled 4/24 correctly. Another 9/24 had a warning on the right
@@ -46,9 +63,15 @@ one topic in any run. Each arm had 24 failed topic-runs per rule.
   edit described a pattern fold as a curved mark without support
   (2-cli-10-missing-0-0). CLI, direct Luna and Astra had 32, 60 and zero
   jointly harmful findings across all variants. Six Astra findings still
-  have a minority harm flag. Astra alerted on 70/336 controls against
-  15/336 for CLI. Of the 72 individual Astra findings on those controls,
-  64 remain unresolved, five were judged useful and three unnecessary.
+  have a minority harm flag across labels. Of 118 Astra LOD003 findings,
+  117 were useful, one unresolved and zero jointly harmful. Astra located
+  23/24 primary targets under the exact label. LOD003 alone alerted on
+  0/336 controls for Astra and 1/336 for CLI. Across labels Astra alerted
+  on 70/336 controls against 15/336 for CLI. All 72 individual Astra
+  findings on those 70 readings were LOD002. Of these, 64 remain unresolved,
+  five were judged useful and three unnecessary. The key protects only
+  the focal need. Topic 15 leaves the player's colour unspecified and
+  topic 12 leaves cross-year household matching unexplained.
   Calling all 70 readings false alarms would overstate the evidence.
 - **Timing.** With an incidental prior and a later repair, CLI withdrew
   the expected rule near that repair in 46/48 bridge and 14/48 definition
@@ -64,7 +87,13 @@ one topic in any run. Each arm had 24 failed topic-runs per rule.
   already read related examples and knew some conventions from other
   variants. Neither judge saw the key or arm labels. The direct prompt
   explicitly names two rules plus OTHER, while the CLI chooses among
-  its shipped rules. Architecture, label space and model vary together.
+  its shipped rules. The direct prompt says “Do not invent facts”.
+  [Shipped Stage 2](../../../src/brainlint/reader_decider.py#L145)
+  requires an LOD003 edit to directly explain the quoted term. The reader
+  cannot infer fictional conventions from an unsupported use alone, so
+  this instruction pressures the CLI to supply a definition without evidence.
+  Test allowing an author clarification request while holding the model and
+  context fixed. Architecture, label space, edit instructions and model vary together.
   These results cannot isolate the benefit of state or justify a general
   claim about real readers. Use #440 to separate those effects.
 

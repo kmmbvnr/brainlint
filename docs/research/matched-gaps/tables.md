@@ -1,5 +1,12 @@
 # Matched readings by rule
 
+Sections group readings by the topic key. All metrics except exact rule
+matches and the explicit label breakdown include other warning labels.
+The label breakdown was requested after seeing results. It counts each label
+once per reading for primary lines and controls. A reading can have multiple
+labels. Its four judgment columns count individual votes agreed by both
+judges or open disagreements, before the main scorer caps duplicate credit.
+
 These are repeated readings. Only eight topics per rule are independent.
 Primary counts use one designated reader per topic per run. EN and RU exclude
 conjectures. Sensitivity also excludes the two disputed English LOD002 topics.
@@ -13,6 +20,21 @@ favors its comparator. Intervals and sign tests conditional on either extreme
 are sensitivity analyses. They cannot resolve a disagreement. Helpful share
 uses judged findings only. SD uses three passes. First rank and cost per hit
 use confirmed target repairs. Cost ignores cache discounts.
+
+### LOD002 topics by emitted label (exploratory)
+
+| Arm | Label | Primary line | Control readings | Findings | Useful | Other | Open | Harm |
+|---|---|---|---|---|---|---|---|---|
+| cli | LOD002 | 23/24 | 3/336 | 137 | 52 | 3 | 23 | 59 |
+| cli | LOD003 | 0/24 | 0/336 | 12 | 4 | 1 | 3 | 4 |
+| cli | RED001 | 0/24 | 57/336 | 91 | 0 | 0 | 20 | 71 |
+| cli | REF001 | 0/24 | 1/336 | 1 | 0 | 0 | 1 | 0 |
+| gpt-6-astra | LOD002 | 23/24 | 35/336 | 190 | 106 | 1 | 80 | 3 |
+| gpt-6-astra | LOD003 | 0/24 | 0/336 | 15 | 14 | 0 | 1 | 0 |
+| gpt-6-astra | OTHER | 0/24 | 5/336 | 13 | 6 | 0 | 7 | 0 |
+| gpt-6-luna | LOD002 | 20/24 | 49/336 | 210 | 67 | 16 | 66 | 61 |
+| gpt-6-luna | LOD003 | 0/24 | 7/336 | 16 | 6 | 1 | 8 | 1 |
+| gpt-6-luna | OTHER | 0/24 | 51/336 | 92 | 2 | 8 | 71 | 11 |
 
 ### LOD002 primary gain over CLI in percentage points
 
@@ -82,6 +104,21 @@ use confirmed target repairs. Cost ignores cache discounts.
 | cli | 7.2 / 14.4 | 56/106 | 5.91 | 0.5529 | 0.0108 | 38/51 | 2 |
 | gpt-6-astra | 12.5 / 7.2 | 63/82 | 3.36 | 4.4681 | 0.0438 | 94/102 | 0 |
 | gpt-6-luna | 21.7 / 12.5 | 53/174 | 2.15 | 0.0809 | 0.0012 | 59/67 | 0 |
+
+### LOD003 topics by emitted label (exploratory)
+
+| Arm | Label | Primary line | Control readings | Findings | Useful | Other | Open | Harm |
+|---|---|---|---|---|---|---|---|---|
+| cli | LOD002 | 4/24 | 1/336 | 43 | 8 | 3 | 15 | 17 |
+| cli | LOD003 | 4/24 | 1/336 | 28 | 19 | 1 | 1 | 7 |
+| cli | RED001 | 0/24 | 5/336 | 5 | 0 | 0 | 5 | 0 |
+| cli | REF001 | 5/24 | 8/336 | 37 | 15 | 9 | 5 | 8 |
+| gpt-6-astra | LOD002 | 3/24 | 70/336 | 136 | 22 | 4 | 110 | 0 |
+| gpt-6-astra | LOD003 | 23/24 | 0/336 | 118 | 117 | 0 | 1 | 0 |
+| gpt-6-astra | OTHER | 1/24 | 0/336 | 62 | 22 | 1 | 39 | 0 |
+| gpt-6-luna | LOD002 | 4/24 | 90/336 | 172 | 16 | 27 | 89 | 40 |
+| gpt-6-luna | LOD003 | 10/24 | 13/336 | 85 | 55 | 5 | 6 | 19 |
+| gpt-6-luna | OTHER | 5/24 | 9/336 | 77 | 30 | 7 | 39 | 1 |
 
 ### LOD003 primary gain over CLI in percentage points
 
