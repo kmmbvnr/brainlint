@@ -60,10 +60,12 @@ def evidence_spans(source, warning):
     return spans, False
 
 
-def measure(document, warnings, editorial):
+def measure(document, warnings, editorial, *, enabled=None):
     source = (CORPUS / document["document"]).read_text()
     anchors = [evidence_spans(source, w) for w in warnings]
     choices = {m: [] for m in ("rule_line", "overlap", "meaning")}
+    if enabled is not None:
+        choices["joint"] = []
     for i, mark in enumerate(document["marks"], 1):
         lo, hi = quote_span(source, mark)
         choices["rule_line"].append(
@@ -80,6 +82,18 @@ def measure(document, warnings, editorial):
                 if any(s < hi and lo < e for s, e in spans)
             ]
         )
+        if enabled is not None:
+            # Intersect candidates before assignment. Independent tie breaks can
+            # otherwise discard a warning satisfying both constraints.
+            choices["joint"].append(
+                [
+                    n
+                    for n in choices["rule_line"][-1]
+                    if mark["rule"] in enabled
+                    and n in choices["overlap"][-1]
+                    and not anchors[n - 1][1]
+                ]
+            )
         choices["meaning"].append(
             [n for n, row in enumerate(editorial, 1) if i in row.get("answers_marks", [])]
         )

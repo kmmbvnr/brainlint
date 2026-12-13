@@ -17,6 +17,7 @@ from pathlib import Path
 
 import yaml
 
+from tests.d9_report import Coverage
 from tests.golden_runner import PRIORITY, ROOT, evaluate
 from tests.golden_runner import score as score_golden
 
@@ -108,7 +109,17 @@ def all_rules_smoke():
     return len(res.diagnostics)
 
 
-def d9_metrics():
+def d9_matches(document, warnings, cfg, coverage):
+    enabled = {rid for rid, rule in cfg.rules.items() if rule.enabled}
+    matched, fallback = measure(document, warnings, [], enabled=enabled)
+    if coverage is not None:
+        coverage.add(document, warnings, cfg.rules, enabled, matched, fallback)
+    return matched
+
+
+def d9_metrics(coverage=None):
+    from brainlint.config import load_config
+
     with (D9 / "marks.csv").open() as stream:
         marks = defaultdict(list)
         for row in csv.DictReader(stream):
@@ -137,7 +148,8 @@ def d9_metrics():
                         row["rule"],
                         row["reader_question"],
                     )
-                matched, _ = measure(document, warnings, [])
+                cfg = load_config(str(root / "configs" / f"{name}.yaml"))
+                matched = d9_matches(document, warnings, cfg, coverage)
                 counts["exact"] += len(matched["rule_line"])
                 counts["overlaps"] += len(matched["overlap"])
                 counts["warnings"] += len(warnings)
@@ -187,7 +199,7 @@ def luna_golden_metrics():
     }
 
 
-def luna_d9_metrics():
+def luna_d9_metrics(coverage=None):
     """Replay recorded decider: luna responses on all 12 D9 documents offline (#381)."""
     from brainlint.config import load_config
     from brainlint.linter import lint
@@ -230,7 +242,7 @@ def luna_d9_metrics():
             )
             res = lint(read_source(str(CORPUS / f"{doc_id}.md"), "markdown"), cfg)
             warnings = [d.to_dict() for d in res.diagnostics]
-            matched, _ = measure(ann, warnings, [])
+            matched = d9_matches(ann, warnings, cfg, coverage)
             exact = len(matched["rule_line"])
             overlaps = len(matched["overlap"])
             counts["exact"] += exact
@@ -314,7 +326,8 @@ def main():
     cases = sorted((ROOT / "golden").glob("*.yaml"))
     assert len(cases) == 30
     luna_golden = luna_golden_metrics()
-    luna_d9 = luna_d9_metrics()
+    luna_report, legacy_report = Coverage(), Coverage()
+    luna_d9 = luna_d9_metrics(luna_report)
     totals = evaluate(cases)
     golden = {
         rule: dict(
@@ -324,7 +337,7 @@ def main():
         )
         for rule in sorted(set(PRIORITY) | totals.keys())
     }
-    d9 = d9_metrics()
+    d9 = d9_metrics(legacy_report)
     luna_count, luna_failures = luna_gate()
     all_rules_diags = all_rules_smoke()
     current = {
@@ -371,6 +384,8 @@ def main():
             f"LunaDecider offline smoke cases: "
             f"{luna_count - len(luna_failures)}/{luna_count} passed; "
             f"all-11-rules smoke check ok ({all_rules_diags} diagnostics).",
+            *luna_report.render("Luna"),
+            *legacy_report.render("Legacy code"),
             *failures,
         ]
     )
