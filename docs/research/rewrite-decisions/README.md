@@ -9,20 +9,23 @@
 The owner chooses the form of v1 after
 [#470](https://github.com/kmmbvnr/brainlint/issues/470). Keep both open.
 
-- **One skill folder with a small script.** The agent's own model reads
-  in fresh contexts. A local script releases text in order, checks quotes,
-  merges duplicates and saves records for CI. This is the next experiment.
-- **A programmatic core with a CLI.** Code manages state, dispatches
-  selected models and records decisions. A thin skill could invoke it.
-  Keep the shipped CLI as a baseline. Its results cannot establish
-  how a rebuilt core would perform.
+- **A CLI that guides the agent.** The tool prints one request at a
+  time, including instructions, visible text and answer format. The
+  host's model does the reading in fresh contexts. The tool verifies
+  and stores each answer before revealing more text. It returns a
+  bounded instruction per finding. No skill file, API key or network
+  access in the tool. This is the next experiment.
+- **A programmatic core.** Code manages state, dispatches selected
+  models directly and records decisions. Keep the shipped CLI as a
+  baseline. Its results cannot establish how a rebuilt core would perform.
 
-Prefer the skill if it adds confirmed value over one plain request on
-the same model, preserves coverage against CLI across rules and languages,
-keeps informed alerts and cost per benefit within the frozen limits
-and reproduces isolated readings on the host. Check whether the cheaper
-host retains those gains. If isolation or repeatability fails, prioritize
-testing scripted orchestration. If the plain request ties the skill,
+Prefer the guided CLI if an agent starting with just the command
+completes the protocol in isolation, adds confirmed value over one
+plain request on the same model, preserves coverage against the shipped
+CLI across rules and languages and keeps informed alerts and cost per
+benefit within the frozen limits. Check whether the cheaper host retains
+those gains. If isolation or repeatability fails, prioritize testing
+scripted orchestration. If the plain request ties the guided CLI,
 simplify before choosing either. Inconclusive results leave the choice
 open. Apply #437 separately before any promotion.
 
@@ -96,7 +99,7 @@ judge hit quota. On the original 205 proposals the planned pair gave
 CLI and sequential 12 and ten useful edits versus 17 and five with
 the replacement judge. The full comparison uses the replacement on
 every case. It cannot isolate the effect of prompt, host or model.
-A stronger native skill remains open. Both designs need offline replay.
+A stronger host model remains untested. Both designs need offline replay.
 
 1. **The cheap screen can discard the target.** I replayed shipped Stage 1
    and counted calls to Stage 2 at each premarked positive. In #455
@@ -146,7 +149,7 @@ runs are dependent. These panels are retired. [Counts by language](screen.txt).
 ## What to build
 
 Model names describe the tested baselines. The host supplies the model
-in a skill. For structural and deferred methods without a supported
+when the CLI guides the agent. For structural and deferred methods without a supported
 model comparison, no model selection follows. For each relation below, the verdict concerns the proposed new default.
 **Fail** means the observed route violates a gate. **Insufficient**
 means there is no qualifying test of the selected implementation.
