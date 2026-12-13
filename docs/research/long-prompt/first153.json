@@ -1,0 +1,191 @@
+{
+  "ru1": {
+    "needs": [
+      [
+        53,
+        "step",
+        "Как синхронный запрос к БД в def не задержит остальные запросы? Про пул потоков узнаю только в конце."
+      ]
+    ],
+    "clean": [
+      77,
+      88
+    ]
+  },
+  "en3": {
+    "needs": [
+      [
+        304,
+        "other",
+        "The store was at 1. The selector only reads value, so where did 2 come from?"
+      ]
+    ],
+    "clean": [
+      348,
+      354
+    ]
+  },
+  "en1": {
+    "needs": [
+      [
+        125,
+        "step",
+        "The server says to run migrate. I paused to check whether the first page depends on that, resolved at 137."
+      ],
+      [
+        239,
+        "step",
+        "I couldn't tell which URL an empty route would match until the project prefix and include were explained."
+      ]
+    ],
+    "clean": [
+      176,
+      180
+    ]
+  },
+  "ru4": {
+    "needs": [
+      [
+        118,
+        "term",
+        "Зачем строке key и что в нём должно быть, если компонент принимает только category?"
+      ],
+      [
+        280,
+        "step",
+        "Как из одного начального значения получаются два имени и за что отвечает второе? Разбираюсь только на шаге 5."
+      ],
+      [
+        298,
+        "other",
+        "По запросу fruit исчезнут все русские названия. Как понять, сработал ли фильтр?"
+      ],
+      [
+        467,
+        "other",
+        "Сказано, что состояние не задано, хотя я уже задал его через useState. Что именно мешает вводу?"
+      ]
+    ],
+    "clean": [
+      268,
+      272
+    ]
+  },
+  "en4": {
+    "needs": [
+      [
+        99,
+        "other",
+        "Paragraphs were described as leaves but have content. Does isLeaf include them when counting boundaries?"
+      ],
+      [
+        271,
+        "term",
+        "Does a character mean a JS string unit or a visible character when the range includes emoji?"
+      ],
+      [
+        352,
+        "step",
+        "I can't see how to apply the replacement as a transformation that keeps the editor's change record."
+      ],
+      [
+        361,
+        "step",
+        "What makes a slice's open ends compatible with the destination range and its schema?"
+      ]
+    ],
+    "clean": [
+      126,
+      135
+    ]
+  },
+  "ru2": {
+    "needs": [
+      [
+        43,
+        "step",
+        "При смене user_id должен ли я менять и ключ? Иначе можно вернуть данные прошлого пользователя."
+      ],
+      [
+        220,
+        "step",
+        "Когда Yii повторяет проверочный SQL и останется ли выигрыш от кэша?"
+      ],
+      [
+        231,
+        "step",
+        "Нужно ли отдельно привязывать кэш к соединению? Значение по умолчанию нахожу в конфигурации ниже."
+      ],
+      [
+        274,
+        "other",
+        "Неясно, 0 ли стоит по умолчанию или используется значение из конфигурации соединения."
+      ],
+      [
+        283,
+        "step",
+        "Не вижу, как задать зависимость от изменений в таблице для этого запроса."
+      ]
+    ],
+    "clean": [
+      180,
+      188
+    ]
+  },
+  "ru3": {
+    "needs": [
+      [
+        44,
+        "term",
+        "Что такое ref и почему значение const count можно менять в шаблоне через count++?"
+      ],
+      [
+        287,
+        "term",
+        "Что такое key у BlogPost, если из входных параметров объявлен только title?"
+      ],
+      [
+        432,
+        "step",
+        "Вызов emit написан прямо в setup. Когда он сработает и как это связано с нажатием кнопки?"
+      ]
+    ],
+    "clean": [
+      363,
+      384
+    ]
+  },
+  "en2": {
+    "needs": [
+      [
+        210,
+        "other",
+        "If register is the only way to add routes, how did fastify.get work directly in the first server?"
+      ],
+      [
+        248,
+        "step",
+        "Neither call is awaited. What guarantees the connection is ready before the routes load? Explained at 387."
+      ],
+      [
+        293,
+        "step",
+        "The example assumes a running local MongoDB. Installing the two npm packages leaves that prerequisite unresolved."
+      ],
+      [
+        297,
+        "term",
+        "What is a decorator here and how does it make the database available to the routes? Explained later."
+      ],
+      [
+        377,
+        "other",
+        "The routes file now exports only via CommonJS, but the ESM server imports its default export."
+      ]
+    ],
+    "clean": [
+      342,
+      356
+    ]
+  }
+}
