@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import statistics
 import threading
+from concurrent.futures import ThreadPoolExecutor
 
 from brainlint.backends import BackendError
 from brainlint.llm import ResponseCache, Usage, cache_dir, offline
@@ -79,9 +81,12 @@ def probability(response, name):
 
 
 class DecisionsBackend:
-    def __init__(self, pricing, *, client=None, recordings=None):
+    def __init__(self, pricing, *, client=None, recordings=None, vote_k: int = 1):
+        if vote_k < 1:
+            raise ValueError("vote_k must be >= 1")
         self.client = client
         self.recordings = recordings
+        self.vote_k = vote_k
         self.cache = ResponseCache(cache_dir() / "decisions")
         self.usage = Usage(model=MODEL, pricing=pricing)
         self.responses = {}
@@ -95,34 +100,56 @@ class DecisionsBackend:
         name = body["questions"][0]["name"]
         return self.answers(body, [name], f"RED002 decision for {sentence.id}, {persona.id}")[name]
 
+    def _post_once(self, body, names):
+        try:
+            response = self.client.post("/decisions", cast_to=dict, body=body)
+        except Exception as exc:
+            raise BackendError(f"OpenAI Decisions request failed: {type(exc).__name__}") from exc
+        usage = response.get("usage", {})
+        details = usage.get("input_tokens_details", {})
+        parsed = {name: probability(response, name) for name in names}
+        with self._lock:
+            self.written += details.get("cache_write_tokens", 0)
+            self.usage.add({**usage, "cached_input_tokens": details.get("cached_tokens", 0)})
+        return response, parsed
+
     def answers(self, body, names, description):
         key = request_key(body)
+        cache_key = key if self.vote_k == 1 else f"{key}:v{self.vote_k}"
         if self.recordings is not None:
             if key not in self.recordings:
                 raise BackendError(f"no recorded {description}")
             response = self.recordings[key]
             with self._lock:
                 self.replayed += 1
-        elif (response := self.cache.get(key)) is not None:
+        elif (response := self.cache.get(cache_key)) is not None:
             with self._lock:
                 self.usage.cache_hits += 1
         else:
             if offline() or self.client is None:
                 raise BackendError(f"no cached {description}")
-            try:
-                response = self.client.post("/decisions", cast_to=dict, body=body)
-            except Exception as exc:
-                raise BackendError(
-                    f"OpenAI Decisions request failed: {type(exc).__name__}"
-                ) from exc
-            usage = response.get("usage", {})
-            details = usage.get("input_tokens_details", {})
-            for name in names:
-                probability(response, name)
-            self.cache.put(key, response)
-            with self._lock:
-                self.written += details.get("cache_write_tokens", 0)
-                self.usage.add({**usage, "cached_input_tokens": details.get("cached_tokens", 0)})
+            if self.vote_k == 1:
+                response, _ = self._post_once(body, names)
+            else:
+                with ThreadPoolExecutor(max_workers=self.vote_k) as pool:
+                    replicates = list(
+                        pool.map(lambda _i: self._post_once(body, names), range(self.vote_k))
+                    )
+                agg_answers = []
+                for name in names:
+                    vals = [p[name] for _, p in replicates if p[name] is not None]
+                    if vals:
+                        agg_answers.append(
+                            {
+                                "type": "predicate",
+                                "name": name,
+                                "probability": float(statistics.median(vals)),
+                            }
+                        )
+                    else:
+                        agg_answers.append({"type": "refusal", "name": name})
+                response = {"answers": agg_answers}
+            self.cache.put(cache_key, response)
         answers = {name: probability(response, name) for name in names}
         with self._lock:
             self.responses[key] = response

@@ -1,0 +1,355 @@
+{
+  "study": "issue-423-stability",
+  "total_live_usd": 5.230215,
+  "arm_c_api_probe": {
+    "responses": {
+      "temperature_0": {
+        "supported": false,
+        "error": "BadRequestError: Error code: 400 - Unsupported parameter: 'temperature' is not supported with this model."
+      },
+      "reasoning_low_temperature_0": {
+        "supported": false,
+        "error": "BadRequestError: Error code: 400 - Unsupported parameter: 'temperature' is not supported with this model."
+      },
+      "seed_42": {
+        "supported": false,
+        "error": "TypeError: Responses.create() got an unexpected keyword argument 'seed'"
+      },
+      "extra_body_seed_42": {
+        "supported": false,
+        "error": "BadRequestError: Error code: 400 - Unknown parameter: 'seed'."
+      }
+    },
+    "decisions": {
+      "temperature_0": {
+        "supported": false,
+        "error": "BadRequestError: Error code: 400 - Unknown parameter: 'temperature'."
+      },
+      "seed_42": {
+        "supported": false,
+        "error": "BadRequestError: Error code: 400 - Unknown parameter: 'seed'."
+      }
+    }
+  },
+  "arms": {
+    "arm_a_decisions_median_k3": {
+      "n_runs": 3,
+      "d9_metrics": {
+        "exact": {
+          "runs": [
+            16,
+            13,
+            16
+          ],
+          "mean": 15,
+          "min": 13,
+          "max": 16
+        },
+        "overlaps": {
+          "runs": [
+            18,
+            17,
+            19
+          ],
+          "mean": 18,
+          "min": 17,
+          "max": 19
+        },
+        "docs_hit": {
+          "runs": [
+            11,
+            10,
+            10
+          ],
+          "mean": 10.33,
+          "min": 10,
+          "max": 11
+        },
+        "warnings": {
+          "runs": [
+            115,
+            118,
+            116
+          ],
+          "mean": 116.33,
+          "min": 115,
+          "max": 118
+        }
+      },
+      "golden_metrics": {
+        "LOD002": {
+          "hits": {
+            "runs": [
+              2,
+              2,
+              2
+            ],
+            "mean": 2,
+            "min": 2,
+            "max": 2
+          },
+          "misses": {
+            "runs": [
+              1,
+              1,
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1
+          },
+          "false_positives": {
+            "runs": [
+              4,
+              2,
+              2
+            ],
+            "mean": 2.67,
+            "min": 2,
+            "max": 4
+          }
+        },
+        "LOD003": {
+          "hits": {
+            "runs": [
+              4,
+              4,
+              4
+            ],
+            "mean": 4,
+            "min": 4,
+            "max": 4
+          },
+          "misses": {
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "false_positives": {
+            "runs": [
+              23,
+              29,
+              24
+            ],
+            "mean": 25.33,
+            "min": 23,
+            "max": 29
+          }
+        },
+        "MIS001": {
+          "hits": {
+            "runs": [
+              4,
+              3,
+              4
+            ],
+            "mean": 3.67,
+            "min": 3,
+            "max": 4
+          },
+          "misses": {
+            "runs": [
+              0,
+              1,
+              0
+            ],
+            "mean": 0.33,
+            "min": 0,
+            "max": 1
+          },
+          "false_positives": {
+            "runs": [
+              5,
+              6,
+              4
+            ],
+            "mean": 5,
+            "min": 4,
+            "max": 6
+          }
+        },
+        "REF001": {
+          "hits": {
+            "runs": [
+              3,
+              3,
+              3
+            ],
+            "mean": 3,
+            "min": 3,
+            "max": 3
+          },
+          "misses": {
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "false_positives": {
+            "runs": [
+              2,
+              2,
+              2
+            ],
+            "mean": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "RED001": {
+          "hits": {
+            "runs": [
+              6,
+              6,
+              7
+            ],
+            "mean": 6.33,
+            "min": 6,
+            "max": 7
+          },
+          "misses": {
+            "runs": [
+              12,
+              12,
+              11
+            ],
+            "mean": 11.67,
+            "min": 11,
+            "max": 12
+          },
+          "false_positives": {
+            "runs": [
+              1,
+              4,
+              3
+            ],
+            "mean": 2.67,
+            "min": 1,
+            "max": 4
+          }
+        },
+        "ok": {
+          "hits": {
+            "runs": [
+              277,
+              272,
+              278
+            ],
+            "mean": 275.67,
+            "min": 272,
+            "max": 278
+          },
+          "misses": {
+            "runs": [
+              25,
+              30,
+              24
+            ],
+            "mean": 26.33,
+            "min": 24,
+            "max": 30
+          },
+          "false_positives": {
+            "runs": [
+              0,
+              0,
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "flip_d9": {
+        "stage1_trigger": {
+          "flips": 320,
+          "total": 1056,
+          "flip_rate": 0.303
+        },
+        "stage2_rule_choice": {
+          "flips": 0,
+          "common_ge2": 0,
+          "flip_rate": 0.0
+        },
+        "stage3_gate_pass": {
+          "flips": 67,
+          "common_ge2": 165,
+          "flip_rate": 0.4061
+        },
+        "final": {
+          "ever_fired": 210,
+          "repro_3of3": 45,
+          "flips": 165,
+          "flip_rate": 0.7857,
+          "repro_rate": 0.2143
+        }
+      },
+      "flip_golden": {
+        "stage1_trigger": {
+          "flips": 13,
+          "total": 432,
+          "flip_rate": 0.0301
+        },
+        "stage2_rule_choice": {
+          "flips": 0,
+          "common_ge2": 0,
+          "flip_rate": 0.0
+        },
+        "stage3_gate_pass": {
+          "flips": 19,
+          "common_ge2": 96,
+          "flip_rate": 0.1979
+        },
+        "final": {
+          "ever_fired": 93,
+          "repro_3of3": 44,
+          "flips": 49,
+          "flip_rate": 0.5269,
+          "repro_rate": 0.4731
+        }
+      },
+      "mean_d9_usd": 1.2165,
+      "mean_d9_usd_per_doc": 0.1014,
+      "mean_goldens_usd": 0.2179,
+      "mean_d9_wall_s": 418.71,
+      "mean_d9_doc_lat_s": 120.32,
+      "total_arm_usd": 4.3033,
+      "per_run_costs": [
+        {
+          "run": 0,
+          "goldens_usd": 0.222931,
+          "d9_usd": 1.204686,
+          "total_usd": 1.427617,
+          "d9_wall_s": 393.29,
+          "d9_mean_doc_lat_s": 113.54
+        },
+        {
+          "run": 1,
+          "goldens_usd": 0.217676,
+          "d9_usd": 1.212218,
+          "total_usd": 1.429894,
+          "d9_wall_s": 421.73,
+          "d9_mean_doc_lat_s": 118.2
+        },
+        {
+          "run": 2,
+          "goldens_usd": 0.213156,
+          "d9_usd": 1.232592,
+          "total_usd": 1.445748,
+          "d9_wall_s": 441.12,
+          "d9_mean_doc_lat_s": 129.23
+        }
+      ]
+    }
+  }
+}

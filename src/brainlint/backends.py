@@ -296,7 +296,11 @@ def build_decider(config: Config, *, extractor: Extractor | None = None) -> Deci
             from brainlint.goals import DecisionsBackend
             from brainlint.reader_decider import LunaDecider
 
-            goal = DecisionsBackend(config.llm["pricing"], client=client)
+            goal = DecisionsBackend(
+                config.llm["pricing"],
+                client=client,
+                vote_k=int(config.llm.get("decisions_vote_k", 1)),
+            )
             return LunaDecider(config, client=client, goal=goal)
         return build_backends(config)[1]
     if config.uses_decisions:
@@ -317,12 +321,13 @@ def build_backends(
         from brainlint.llm import make_openai_client, make_openai_extractor
 
         if config.decider == "luna":
+            vote_k = int(config.llm.get("decisions_vote_k", 1))
             if not need_extraction:
                 client = make_openai_client(config.llm)
-                goal = DecisionsBackend(pricing, client=client)
+                goal = DecisionsBackend(pricing, client=client, vote_k=vote_k)
                 return NullExtractor(client=client), LunaDecider(config, client=client, goal=goal)
             extractor = make_openai_extractor(config.llm)
-            goal = DecisionsBackend(pricing, client=extractor.client)
+            goal = DecisionsBackend(pricing, client=extractor.client, vote_k=vote_k)
             return extractor, LunaDecider(config, client=extractor.client, goal=goal)
         extractor = make_openai_extractor(config.llm)
         goal = DecisionsBackend(pricing, client=extractor.client) if enabled else None
