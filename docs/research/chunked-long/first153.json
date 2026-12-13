@@ -1,0 +1,261 @@
+{
+  "ru2": {
+    "needs": [
+      [
+        113,
+        "step",
+        "Для зависимостей install предлагается привязать composer.lock к beforeInstall, хотя далее указано, что beforeInstall не поддерживает файловые зависимости. Непонятно, какую стадию настраивать."
+      ],
+      [
+        292,
+        "step",
+        "В разрешениях секретов отсутствует AWS_SECRET_ACCESS_KEY, используемая в примере. Показанная настройка гитерминизма не разрешает все объявленные секреты."
+      ],
+      [
+        320,
+        "other",
+        "AWS_SHARED_CREDENTIALS_FILE получает содержимое секрета, хотя ожидает путь к файлу credentials. Пример не объясняет это несоответствие."
+      ],
+      [
+        592,
+        "step",
+        "Не показано, как скачанный вне Git архив попадает в сборочный контейнер. Чтение файла шаблонизатором для cacheVersion само по себе не делает его доступным команде tar."
+      ]
+    ],
+    "clean": [
+      91,
+      95
+    ]
+  },
+  "en2": {
+    "needs": [
+      [
+        564,
+        "step",
+        "Why pinning is required to reuse this future across select calls is not explained until later."
+      ],
+      [
+        568,
+        "step",
+        "The earlier cancellation rule needs connecting to borrowing: dropping the losing mutable reference does not drop the underlying operation or its progress."
+      ],
+      [
+        673,
+        "step",
+        "The new conditional branch syntax and its role in preventing a completed future from being polled again are explained only later."
+      ],
+      [
+        681,
+        "step",
+        "Channel closure while done is true leaves both branches disabled. Without an else branch, select panics; this shutdown case is not addressed."
+      ]
+    ],
+    "clean": [
+      522,
+      535
+    ]
+  },
+  "ru1": {
+    "needs": [
+      [
+        60,
+        "step",
+        "Не объяснено, как стилизация обёртки позволяет оформить дочерний компонент, если локальные правила внутрь него не распространяются; для ненаследуемых свойств этого недостаточно."
+      ],
+      [
+        62,
+        "other",
+        "Утверждение о сохранении специфичности противоречит показанному добавлению атрибутов к селекторам и последующему пояснению о её увеличении. Это мешает предсказать конфликты с внешним CSS."
+      ],
+      [
+        395,
+        "step",
+        "Для обещанного фиолетового цвета нужна неуказанная стратегия локальных стилей: при стратегии по умолчанию локальный h1 с добавленным атрибутом специфичнее импортированного div > h1, поэтому победит красный."
+      ],
+      [
+        738,
+        "other",
+        "Точка с запятой внутри объекта конфигурации делает пример синтаксически некорректным: с такой настройкой сборка не запустится."
+      ]
+    ],
+    "clean": [
+      270,
+      275
+    ]
+  },
+  "en4": {
+    "needs": [
+      [
+        505,
+        "term",
+        "The exception to scope-based reuse depends on 'parametrized fixtures', which are not explained until much later."
+      ],
+      [
+        527,
+        "step",
+        "The example reads --keep-containers without explaining how this custom command-line option becomes available to pytest."
+      ],
+      [
+        747,
+        "step",
+        "The right-most parameter rule omits how fixture dependencies and scopes affect setup and teardown order."
+      ],
+      [
+        887,
+        "step",
+        "The cleanup guarantee assumes failed state-changing operations leave no changes; it is unclear when that assumption is safe for real setup operations."
+      ],
+      [
+        1046,
+        "step",
+        "It is not explained how this module-level fixture can resolve login when login is defined only inside the requesting test class."
+      ],
+      [
+        1065,
+        "step",
+        "This test uses base_url without requesting the fixture, so the shown test cannot obtain its value."
+      ],
+      [
+        1102,
+        "step",
+        "The added scenario requests login_page, but no such fixture has been defined or identified as an assumed dependency."
+      ],
+      [
+        1927,
+        "other",
+        "This second test_username definition replaces the first in the same module, so both illustrated fixture checks will not run."
+      ]
+    ],
+    "clean": [
+      16,
+      20
+    ]
+  },
+  "en3": {
+    "needs": [
+      [
+        711,
+        "other",
+        "Calling a group is described as executing tasks sequentially in the current process, conflicting with the earlier parallel background-execution examples."
+      ],
+      [
+        1008,
+        "step",
+        "The chord has no body callback, so it is unclear how this example produces the callback result and ChordError being demonstrated."
+      ],
+      [
+        1112,
+        "step",
+        "For a one-item input, the earlier group-unrolling rule implies that total receives a scalar rather than the iterable it expects. This case is not accounted for."
+      ],
+      [
+        1184,
+        "other",
+        "With one counter increment per header task, the counter cannot exceed the number of tasks, leaving the stated callback-triggering condition unexplained."
+      ]
+    ],
+    "clean": [
+      154,
+      169
+    ]
+  },
+  "ru3": {
+    "needs": [
+      [
+        26,
+        "step",
+        "Для выбора нужных узлов необходимо проверить или назначить им лейблы, но здесь не объясняется, как это сделать."
+      ],
+      [
+        162,
+        "step",
+        "Список пространств имен назван необязательным, затем требуется обязательно их указать. Непонятно, можно ли опустить namespaces; ответ появляется только в строке 230."
+      ],
+      [
+        164,
+        "term",
+        "Не объяснено, что топологический домен объединяет узлы с одинаковым значением лейбла topologyKey. Это необходимо для понимания того, как развести реплики именно по хостам; пример появляется ниже."
+      ]
+    ],
+    "clean": [
+      205,
+      210
+    ]
+  },
+  "en1": {
+    "needs": [
+      [
+        91,
+        "step",
+        "The first transform example does not explain when the hook runs or what its filter and handler inputs represent; hook timing and filtering are explained later."
+      ],
+      [
+        149,
+        "term",
+        "“Per-environment” is not explained locally, leaving unclear whether hooks run separately for different environments and whether plugin state is shared."
+      ],
+      [
+        181,
+        "other",
+        "The signature assigns 'build' and 'serve' to mode, but later examples use them as command values, making the dev/build distinction confusing."
+      ]
+    ],
+    "clean": [
+      629,
+      637
+    ]
+  },
+  "ru4": {
+    "needs": [
+      [
+        90,
+        "term",
+        "Не объяснено, что такое эффект Effector и чем он отличается от обычной асинхронной функции."
+      ],
+      [
+        109,
+        "other",
+        "Комментарий предлагает проверить messagesLoadFx, хотя далее определяется messageSendFx; приведённый тип также не соответствует аргументу SendMessage."
+      ],
+      [
+        295,
+        "term",
+        "Не объяснено, как useUnit обрабатывает смесь сторов и событий: откуда берутся значение состояния и функция обработчика."
+      ],
+      [
+        305,
+        "step",
+        "Рендер useList использует внешнее состояние messageDeleting без объявления зависимости. Необходимость keys объясняется только в разделе удаления."
+      ],
+      [
+        381,
+        "step",
+        "Импорт shared/api предполагает настроенное разрешение путей от src, но настройка проекта для таких импортов не описана."
+      ],
+      [
+        432,
+        "other",
+        "Предлагается отказаться от useEvent, которого в примере нет. Непонятно, относится ли это к используемому useUnit, который также читает состояния."
+      ],
+      [
+        541,
+        "step",
+        "В эффект передаётся author типа Session | null, хотя он требует Author. При strictNullChecks пример не проходит проверку; необходимое сужение появляется позже."
+      ],
+      [
+        604,
+        "other",
+        "messageSendFx используется как локальное имя, хотя ранее эффект доступен в модели через messageApi; отдельного импорта нет."
+      ],
+      [
+        642,
+        "other",
+        "Обработчик назван handleMessageDelete, но в ChatHistory ранее объявлен onMessageDelete. Новое имя не определено."
+      ]
+    ],
+    "clean": [
+      62,
+      71
+    ]
+  }
+}
