@@ -57,3 +57,29 @@ export PYTHONPATH=../../..:../../../src BRAINLINT_OFFLINE=1
 shasum -a 256 -c run.sha256
 python -m pytest -q test_guide470.py
 ```
+
+## Checkpoint while resolving conflicting scope updates
+
+The assigned grid has 192 cells. The snapshot holds 48 A, 27 B, 25 C
+and 27 D attempts. Five D attempts did not complete. The work queue
+stopped after the GitHub closure was discovered. No judge ballots yet.
+This is an unbalanced subset. Do not infer a winner. The chapter excerpt
+from Vue preserves the trailing blank source line in the frozen digest.
+
+To inspect the captured requests offline, use the following from this
+directory after setting the environment above.
+
+```sh
+python - <<'PY'
+import tempfile
+from pathlib import Path
+import audit470 as audit
+audit.ARCHIVE = Path("partial.jsonl.gz")
+with tempfile.TemporaryDirectory() as tmp:
+    folder = Path(tmp) / "raw"
+    audit.unpack(folder)
+    for name, case, arm, _ in audit.jobs():
+        if (folder / (name + ".json")).exists():
+            audit.replay(case, arm, audit.read(folder, name), True)
+PY
+```
