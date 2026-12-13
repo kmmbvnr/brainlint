@@ -20,3 +20,24 @@ def test_reader(tmp_path, monkeypatch):
         client, dict(reader=READER, lines=["A sentence.", "A second one."]), tmp_path
     ) == dict(findings=[])
     assert len(client.decisions_requests) == 2
+
+
+def test_published_usage():
+    import json
+
+    from predict441 import ARMS, HERE, PAIRS, verify
+    from replay_matched import check_cost
+
+    verify()
+    data = [json.loads(s) for s in (HERE / "flags.jsonl").read_text().splitlines()]
+    assert len(data) == 180
+    assert {(r["doc"], r["arm"], r["k"]) for r in data} == {
+        (f"text_{p:02d}{suffix}", arm, k)
+        for p in PAIRS
+        for suffix in ("", "_simp")
+        for arm in ARMS
+        for k in range(3)
+    }
+    assert sum(check_cost(r["arm"], r["calls"]) for r in data) == pytest.approx(2.331002)
+    assert all(set(r) == {"doc", "arm", "k", "error", "flags", "calls", "seconds"} for r in data)
+    assert sum(bool(r["error"]) for r in data) == 3
