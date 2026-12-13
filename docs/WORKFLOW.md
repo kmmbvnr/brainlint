@@ -69,6 +69,19 @@ texts, reads every flagged sentence in context as each persona would, and rates 
 positive / right place but bad message / missed). Results go into `qa/reports/` plus `bug`
 (role:dev) and tuning (role:research) issues with the exact text and expected behaviour.
 
+## Changing a default
+
+Follow the [promotion criteria](METHODOLOGY.md#numeric-promotion-bar-and-sealed-panel-lifecycle-361)
+for [#437](https://github.com/kmmbvnr/brainlint/issues/437). Exploration and
+offline regression checks can proceed without a promotion panel. Before
+unsealing a promotion panel, the PM records the task, thresholds, incumbent,
+primary benefit, resource limits and frozen artifacts in the issue. QA records
+the blind first reading separately from the edit verdict. Research reports
+the paired comparison and uncertainty by source topic. The PM records pass,
+fail or insufficient evidence and links the decision to
+[#422](https://github.com/kmmbvnr/brainlint/issues/422). Only a pass supports
+a default change. Keep the current setting in the other two cases.
+
 ## Rules
 
 - Every issue is concrete and closeable: one result, a checklist, a clear "done when".

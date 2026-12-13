@@ -92,17 +92,195 @@ warning, since a later correct remark can follow an earlier harmful instruction.
 
 #### Numeric promotion bar and sealed-panel lifecycle (#361)
 
-Promoting a rule or decider change to default (`enabled: true` or `decider:`) requires:
+Use three levels of evidence. **Explore** a hypothesis cheaply on known examples,
+including single runs or substituted components. **Check regressions** offline on
+the frozen goldens and D9. **Promote** a rule, severity or decider to a default
+only after the fresh comparison below. Neither exploration nor CI can authorize
+a change of default. Keep the current setting on failure or insufficient evidence.
 
-1. **Sealed non-mirrored panel:** At least **8 genuinely distinct topics** across both supported languages (`en` and `ru`, e.g., 4 EN + 4 RU) — mirror translations count as a single topic, never two. Freeze the panel, ground-truth key, and runner with SHA-256 *before* making any live API call. Once unsealed and scored, retire the panel from future gating and publish it.
-2. **End-to-end production path:** Promotion gates must run the shipped CLI/pipeline end-to-end (`decider: luna`). Studies using hand-written or substituted extractions are labeled diagnostic-only and cannot close a product promotion issue.
-3. **Mandatory standalone LLM baseline:** Every promotion benchmark includes whole-document standalone flagship (`gpt-6-astra`) and base (`gpt-6-luna`) baselines on the exact same sealed panel.
-4. **Separate metrics (never hide 0% recall behind silence):** Always report **positive recall**, **expert silence**, **clean-control silence**, **helpful share (precision of emitted findings)**, **harmful edits**, **cost (USD)**, and **latency (s)** separately.
-5. **Numeric bar & `k=3` variance check:**
-   - **0 harmful edits** across the panel;
-   - **Helpful share ≥ 50%** on emitted findings;
-   - Real-world long-document stress check (D9) showing bounded warning volume without false-alarm spam;
-   - **`k=3` independent uncached runs** reporting mean ± SD to expose run-to-run variance before locking defaults.
+##### What counts as useful
+
+Before testing, name the author task, the rule and the reader. Mark the first
+necessary connection missing at that point, its evidence and any later repair.
+Record clear cases and passages to preserve. Count one primary opportunity per
+positive source topic for each task. Score additional variants and their expected
+changes separately. A mirror translation, another persona or another run of the
+same source adds no independent topic.
+
+| Task | One success | Useful recall floor | Allowed mean loss for a pass |
+|---|---|---:|---:|
+| Find and explain a reading gap | Locate the keyed need for that reader, diagnose it correctly and supply a sound repair | 50% | 0 percentage points |
+| Recommend a cut (including RED001) | Identify the keyed expendable text and give a useful, safe edit | 50% | 0 percentage points |
+| Shorten a document | Deliver a usable document within the frozen length tolerance that preserves the required answers and protected content | 75% | 0 percentage points |
+
+Useful recall divides successes by all premarked opportunities. Silence on a
+positive is a miss. Count each need once. For shortening, positives are documents
+with a feasible reduction. Count unchanged or empty outputs as failures on those
+documents. Use separate controls where no safe reduction is possible.
+
+These are initial editorial risk limits for [#437](https://github.com/kmmbvnr/brainlint/issues/437),
+pending human validation. A reviewer should get help on at least half the known
+needs even when the system is selective. Replacing a whole document warrants
+a higher floor of six usable results in eight. In [#426](research/reader-verified-shortening-v2/README.md),
+all 18 answers survived despite five lost motivating questions. Check protected
+content independently of answer retention. Lower cost or latency cannot
+compensate for losing useful results.
+The 50% helpful-share minimum from #361 limits the author's review burden
+to one non-useful finding per useful finding. Four distinct reviewed topics
+are the smallest support consistent with four successes in eight. Repeating
+a single useful finding cannot meet that minimum.
+
+##### Freeze and run
+
+1. **PM records the decision criteria in the issue before results are visible.**
+   Name the incumbent, candidate, one primary benefit and its direction, tasks,
+   topic groups, baselines, controls, matching rules, uncertainty method, cost
+   and latency caps, a numeric D9 volume limit and the maximum tolerated
+   false alarms on D9 and on each clean and expert control set. Record the
+   stability target and live budget. Use the shipped setting as incumbent,
+   including an off setting for a newly enabled rule.
+   Hash the panel, key, code revisions, prompts, runner, judge instructions and
+   thresholds with SHA-256 before benchmark calls. Use fresh material across
+   multiple text families. Keep cases used for tuning out of the decision.
+2. **Require adequate coverage per task and rule.** Use at least eight independent
+   positive topics, including four EN and four RU, each with a paired clear
+   control and an expert control where silence is warranted. Include expert
+   positives where the problem survives expertise. Run the
+   [#434 shortcut screen](https://github.com/kmmbvnr/brainlint/issues/434).
+   Replace panels with overlapping sources across splits, a missing class,
+   or **at least 80% balanced accuracy** from length, position or profile
+   alone. For the combined control require both that score and **at most
+   5%** of shuffled fits matching or exceeding it before requiring replacement.
+   Use [the audit script](../scripts/panel_audit.py) with 300 shuffles within
+   topic and profile, seed 434. Publish the count and denominator. At 80%,
+   15/300 triggers replacement and 16/300 does not. Inspect the individual
+   control scores even when the script flags the panel for review. Check
+   order, filenames and fixed counts for actual exposure to the evaluated
+   system. An unresolved leak or missing required shuffle blocks evaluation.
+3. **Compare identical tasks.** Run the shipped CLI (including the Luna path),
+   candidate, standalone whole-document flagship (`gpt-6-astra`) and base
+   (`gpt-6-luna`) on the same texts, readers, goals and output constraints.
+   Run each arm three times independently with caching and replay disabled.
+   Match achieved lengths for shortening and retain out-of-range failures.
+   Keep prefix-only detection distinct from retrospective editing.
+4. **Blind the review.** Follow the [writer's rubric](../qa/RUBRIC.md) and
+   [#436 pilot](https://github.com/kmmbvnr/brainlint/issues/436). Two independent
+   judges read prefixes before seeing advice. Report each judge against the
+   frozen key as well as inter-judge agreement. Shuffle masked findings, apply
+   each proposed change to a fresh copy and judge location, diagnosis, action,
+   preservation and harm separately. Include plausible unsupported additions.
+   Never rewrite earlier judgments after revealing advice. In #436 both judges
+   missed the Git gap on first reading and later valued the repair.
+5. **Review every fresh output.** Helpful share divides independently useful
+   findings by all judged findings, including unnecessary advice and duplicates.
+   Credit a repeated repair once. For shortening use one delivered document as
+   one output. Require at least four judged outputs from distinct topics per
+   candidate pass, including two per language. Zero emissions give undefined
+   share. Preserve disagreements and any minority harm flag. Report misses,
+   unjudged counts and the first useful rank with all earlier harmful advice.
+   Report detection recall, clean and expert silence separately. Evaluate
+   silence only on cases keyed for silence.
+
+##### Decision and uncertainty
+
+Apply the checks separately to each proposed task and rule. First check harm
+and evidence completeness. Then check the absolute floors and regression
+limits. Finally check the primary benefit. Pooling cannot rescue a failed
+language or rule.
+
+- **Fail** on any confirmed harmful candidate edit in any run, including known
+  regressions. An earlier harmful suggestion still counts if a good one follows.
+  On a complete panel, apply the task floor to **mean useful recall across
+  three runs in each language**. Report the worst run too. This reduces the
+  effect of one miss on a four-topic split. Check recall before share so
+  all-silent and one-hit candidates fail even with too few outputs.
+  Require **at least 50% helpful share** per language in each adequately
+  supported pass. Fail a breached resource limit,
+  stability target or false-alarm or volume cap. Review D9 extras and protected
+  passages for actual false alarms.
+  A lower warning count alone earns no credit.
+- **Insufficient evidence** if a required arm, reading, judgment, control or run
+  is missing, an exposure problem remains, there are too few topics or a
+  disagreement could change the verdict. Missing or malformed responses cannot
+  count as abstentions. Report the best and worst bounds for disputed judgments.
+  After checking recall, require the minimum number of reviewed topics
+  and defined helpful share. Otherwise the evidence is insufficient.
+  A harm dispute blocks promotion until independently resolved. Confirmed harm
+  still fails. A comparator with no emissions has undefined share, so use a
+  defined endpoint such as useful recall for that comparison.
+- **Compare recall in each language** even for a cost or latency claim.
+  Report the paired 95% interval for candidate minus incumbent. A negative
+  upper bound fails. A negative mean with an interval reaching zero gives
+  insufficient evidence. A nonnegative mean clears this guard only. It
+  cannot establish equivalence. Keep the allowed loss at zero because
+  no reader study has established an acceptable loss of useful advice.
+- **Pass** only if all requirements hold and the paired 95% interval for the
+  primary benefit lies strictly on the favorable side of zero. An interval
+  spanning or touching zero is insufficient. A demonstrated loss fails.
+  A confirmed failure takes precedence over an inconclusive comparison.
+
+Report raw numerators and denominators per language and pass, mean ± SD across
+runs, and paired changes against each baseline. For the decision compare against
+the predeclared incumbent. Average over runs within topic, then resample whole
+source topics with replacement within language, keeping all variants, readers,
+runs and arms together. Assign mirrors to their original source stratum.
+Use 10,000 paired bootstrap draws with a recorded seed and the 2.5th and
+97.5th percentiles. Recompute ratios from resampled totals.
+Undefined comparison intervals are insufficient. Show wins, ties and losses
+by topic so small samples and degenerate intervals remain visible.
+
+Eight topics often yield insufficient evidence. Percentile intervals can
+be too narrow with so few distinct outcomes. For a primary useful-recall
+claim also report an exact two-sided sign test on non-tied topic changes.
+Require more wins than losses and p ≤ 0.05 as well as a favorable
+interval for a pass. The sign test measures the balance of wins and losses,
+whereas the interval estimates the mean gain. Plan more topics up front
+for small effects. Do not append cases after inspecting the result.
+
+Report stability as the fraction of ever-emitted sentence, reader and rule
+combinations present in all three runs. With no emissions this fraction is
+undefined. For shortening report agreement on
+retained content. Report USD per document and per credited useful result
+(undefined at zero), latency in seconds, cache conditions and concurrency.
+The observed #412 range describes three particular runs. It is neither a
+confidence interval nor a guarantee about another model.
+
+##### Worked decisions for #422
+
+These illustrative gap-detection counts repeat in each pass. Assume balanced
+language splits, clear and expert controls, adequate judging, all caps met and
+no harm unless stated. The primary benefit is improved useful recall unless
+the row specifies cost. Recall intervals use percentage points,
+equal topic weights and Python `random.Random(437).choices` sampling EN
+then RU with replacement at the original sizes, wins or losses before ties.
+
+| Candidate successes | Useful / emitted | Other evidence | Decision |
+|---|---|---|---|
+| 0/8 | 0/0 undefined | Silent on every positive | Fail |
+| 1/8 | 1/1 | Seven misses | Fail |
+| 4/4 | 4/4 | Only four independent topics | Insufficient evidence |
+| 6/8 | 6/8 | One harmful edit before a useful one | Fail |
+| 6/8 | 6/8 | Incumbent 5/8, one win, seven ties, interval [0, 37.5] | Insufficient evidence |
+| 6/8 | 6/8 | Incumbent 2/8, two wins and two ties per language, interval [12.5, 87.5], sign p = 0.125 | Insufficient evidence |
+| 8/8 | 8/8 | Incumbent 1/8, three EN wins and one tie, four RU wins, interval [62.5, 100], sign p = 0.015625 | Pass |
+| 6/8 | 6/8 | Cost drops by $0.01 on every document, identical useful outcomes in both languages, savings interval [$0.01, $0.01] | Pass |
+| 6/8 | 6/8 | Same savings, one EN loss and three EN ties, RU unchanged, EN recall interval [−75, 0] | Insufficient evidence |
+| 10/16 | 10/16 | Same savings, four EN losses and four EN ties, six RU successes unchanged, EN recall interval [−87.5, −12.5] | Fail |
+
+The existing [D9 comparison](research/d9-direct-vs-iterative/README.md)
+can inform candidate selection. Its run-zero judgments on familiar documents
+cannot establish fresh useful recall for every rule. The [stability experiment](research/stability/README.md)
+illustrates a failed predeclared target. Voting in arm A reproduced 21.4% of
+warnings across all three runs against a 60% target. Neither result authorizes
+a new default under this policy.
+
+Publish the panel and its results, including negative and inconclusive outcomes.
+Retire it once results are revealed, even after a failed run. Preserve the
+original key and report any correction separately. A patched recording validates only the replayed
+component. Use a fresh end-to-end panel for promotion. Record exceptions
+with reasons and PM approval before unsealing. A departure from these minima
+is exploratory only. Link the evidence and verdict back to
+[#422](https://github.com/kmmbvnr/brainlint/issues/422) for each affected rule.
 
 #### Re-recording rule for `LunaDecider` CI fixtures (#381)
 
@@ -113,10 +291,10 @@ A prompt or model change intentionally changes request cache keys so offline rep
 1. **Report the full before → after metric diff in the PR body**: show per-rule golden hits/misses/FP (including `ok`) and D9 exact/overlap/docs-hit/warnings, accompanied by a `Quality baseline reason: <explanation>` line.
 2. **Separate recording commits from code changes**: commit re-recorded archives in a dedicated commit (or have a second session re-record) so reviewers can distinguish code regressions from model/prompt shifts.
 3. **Separate key edits from model/prompt changes**: whenever a golden metric moves, report the delta caused by golden-key edits separately from the delta caused by model or prompt changes (e.g., `LOD003 FP 25 → 17 = -6 key edits, -2 model/prompt`).
-4. **Interpret diffs against the `#412` run-to-run noise band**: measured across 3 identical uncached `decide-v7` runs (`docs/research/recording-noise/`), single-run spans are:
+4. **Report the observed #412 range.** Three uncached runs of the same `decide-v7` revision ([recordings](research/recording-noise/README.md)) gave the following spans.
    - Golden: `LOD003 FP` span `6` (`14..20`), `ok` span `7` (`278..285`), `REF001 FP` span `2` (`1..3`), `MIS001 hits`/`LOD002 FP`/`RED001 FP` span `1`; `LOD002`/`LOD003`/`REF001`/`RED001` hits span `0`.
    - D9: `exact` span `4` (`12..16`), `overlaps` span `7` (`12..19`), `docs_hit` span `1` (`9..10`), `warnings` span `15` (`110..125`).
-   - Any single-run before → after diff inside its band must be reported as **"within run noise"**. For claims moving wide-band metrics (`golden LOD003 FP`, `golden ok`, `D9 exact/overlaps/warnings`), research PRs report **`k ≥ 2` recordings** (or a `k = 3` sealed panel).
+   - Any single-run before → after diff inside its band must be reported as **"within run noise"**. This historical label does not establish equivalence. A larger change alone does not establish an improvement. For claims moving wide-band metrics (`golden LOD003 FP`, `golden ok`, `D9 exact/overlaps/warnings`), research PRs report **`k ≥ 2` recordings** (or a `k = 3` sealed panel).
 
 ### Accepting work and publishing a release
 
