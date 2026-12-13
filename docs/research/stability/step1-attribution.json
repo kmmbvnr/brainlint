@@ -1,0 +1,97 @@
+{
+  "study": "issue-423-stability-step1-attribution",
+  "d9": {
+    "suite": "d9",
+    "stage1": {
+      "total": 1056,
+      "flips": 287,
+      "flip_rate": 0.2718,
+      "near_pm010": 248,
+      "far_gt010": 39
+    },
+    "stage2": {
+      "common_ge2": 420,
+      "flips": 130,
+      "flip_rate": 0.3095,
+      "rule_vs_none": 111,
+      "rule_vs_rule": 13,
+      "mixed_rule_and_none": 6
+    },
+    "stage3": {
+      "common_ge2": 150,
+      "flips": 52,
+      "flip_rate": 0.3467,
+      "near_pm010": 36,
+      "far_gt010": 16,
+      "flipping_predicates": {
+        "genuine_blocker": 35,
+        "not_already_covered": 24,
+        "not_resolved_immediately": 3,
+        "not_already_addressed": 3
+      },
+      "stage2_text_drift": {
+        "different_stage2_quote": 21,
+        "same_quote_diff_stage2_reason_or_edit": 31
+      }
+    },
+    "final_propagation": {
+      "ever_fired": 210,
+      "repro_3of3": 46,
+      "flips": 164,
+      "flip_rate": 0.781,
+      "repro_rate": 0.219,
+      "causes": {
+        "upstream_stage1_flip": 46,
+        "upstream_stage2_flip": 84,
+        "local_stage3_flip": 34
+      }
+    }
+  },
+  "golden": {
+    "suite": "golden",
+    "stage1": {
+      "total": 432,
+      "flips": 15,
+      "flip_rate": 0.0347,
+      "near_pm010": 13,
+      "far_gt010": 2
+    },
+    "stage2": {
+      "common_ge2": 183,
+      "flips": 37,
+      "flip_rate": 0.2022,
+      "rule_vs_none": 27,
+      "rule_vs_rule": 7,
+      "mixed_rule_and_none": 3
+    },
+    "stage3": {
+      "common_ge2": 91,
+      "flips": 26,
+      "flip_rate": 0.2857,
+      "near_pm010": 14,
+      "far_gt010": 12,
+      "flipping_predicates": {
+        "genuine_blocker": 8,
+        "not_already_covered": 11,
+        "not_resolved_immediately": 7,
+        "adds_no_information": 4,
+        "deletion_loses_nothing": 1
+      },
+      "stage2_text_drift": {
+        "different_stage2_quote": 10,
+        "same_quote_diff_stage2_reason_or_edit": 16
+      }
+    },
+    "final_propagation": {
+      "ever_fired": 85,
+      "repro_3of3": 39,
+      "flips": 46,
+      "flip_rate": 0.5412,
+      "repro_rate": 0.4588,
+      "causes": {
+        "local_stage3_flip": 22,
+        "upstream_stage2_flip": 24
+      }
+    }
+  }
+}

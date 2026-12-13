@@ -157,6 +157,10 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
         value = llm.get(key)
         if type(value) not in (int, float) or not 0 <= value <= 1:
             raise ConfigError(f"llm.{key} must be a number between 0 and 1")
+    for key in ("decisions_vote_k", "stage2_vote_k"):
+        value = llm.get(key, 1)
+        if type(value) is not int or value < 1:
+            raise ConfigError(f"llm.{key} must be a positive integer")
     personas = None
     if raw.get("personas"):
         try:
