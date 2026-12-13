@@ -83,3 +83,22 @@ def test_scope_of_credit():
     votes[SEEDS[0]][token(SEEDS[0], proposal(c, f))][0] = "uncertain"
     r = measure(c, data, votes)
     assert r["pending"] == 2 and r["possible"] and not r["useful"]
+
+
+def test_exposure(tmp_path, monkeypatch):
+    import exposure440
+    from archive440 import HERE, jobs, patch, restore
+    from score440 import entries
+
+    with patch("cuts_archive.jobs", jobs):
+        restore(HERE / "observations.jsonl.gz", tmp_path / "raw")
+    for seed in exposure440.SEEDS:
+        original = json.loads((HERE / f"original-edits-{seed}.json").read_text())
+        updates = json.loads((HERE / f"audit-{seed}.json").read_text())
+        (tmp_path / f"edits-{seed}.json").write_text(json.dumps(original | updates))
+    monkeypatch.setattr(exposure440, "HERE", tmp_path)
+    monkeypatch.setitem(entries.__globals__, "HERE", tmp_path)
+    results = exposure440.audit()
+    assert results["LOD002", "identical"] == 22
+    assert results["LOD003", "identical"] == 21
+    assert results["LOD002", "positive", "cli", "harm"] == 11

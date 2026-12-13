@@ -6,8 +6,7 @@
 ## Diagnostic result for #422
 
 Retain access to earlier sentences and explicit reader knowledge.
-The contribution from accumulated decisions remains uncertain on
-these short texts. Keep all substitutions experimental.
+These short texts did not test accumulated state across topics. Keep all substitutions experimental.
 
 ### Delivered advice
 
@@ -15,6 +14,19 @@ these short texts. Keep all substitutions experimental.
 |---|---|---|---|---|
 | Premise | 8/24 | 7/24 | +4.2 points in both (95% interval −8.3 to 20.8) | 22/24 |
 | Term | 15–18/24 | 15–17/24 | −8.3 (−33.3 to 8.3) to +12.5 (0 to 29.2) | 18–23/24 |
+
+The intended state comparison did not expose independent topics to
+different inputs. On positives only 2/24 premise and 3/24 term readings
+had learned terms or stumbles at the target, all in the namespaces
+topic. The remaining 22/24 and 21/24 Stage 1 payloads were identical
+between CLI and reset. These contrasts mostly measure run variation.
+[#455](https://github.com/kmmbvnr/brainlint/issues/455) requires longer
+passages and verified exposure before spending on a new test.
+
+Of the 20 CLI premise hits, eight useful edits survived review. Eleven
+were harmful, often supplying a premise as fact, and one was rejected
+without agreed harm. [#451](https://github.com/kmmbvnr/brainlint/issues/451)
+will isolate the effect of requesting evidence from the author.
 
 Neither comparison establishes a state advantage or equivalence. Removing
 topics with disputed controls gives +4.8 and 0 points on settled successes
@@ -40,6 +52,14 @@ When an explanation is absent but the reader explicitly knows it,
 the full pipeline raised the target alert at line three 0/24 times
 for each rule. Swapping the supplied background with another topic
 raised those counts to 17/24 for premises and 18/24 for terms.
+Reset also gave 0/24 on each. For the same informed readers direct
+Luna and Astra flagged the premise at line three 13/24 and 11/24 times,
+respectively, and the term 0/24 each. Both judges found four of Luna's
+13 harmful, rejected six others and left three unsettled. They rejected
+five of Astra's 11, accepted three and left three unsettled. These are
+edit ballots independent of the key. Explicit knowledge with the
+pipeline checks sufficed for restraint here. Direct systems differ in
+prompt and lack a second check, so attribution to a model is unwarranted.
 The paired control measures responsiveness to supplied information.
 It cannot establish that we know real readers' backgrounds.
 
@@ -135,6 +155,7 @@ python report440.py > raw/initial.md
 diff -u initial.md raw/initial.md
 python chunks440.py
 python score440.py --score
+python exposure440.py
 python report440.py > raw/tables.md
 diff -u tables.md raw/tables.md
 python -m pytest -q test_inputs440.py
