@@ -198,3 +198,16 @@ C0 and D0 are valid proposals before checking. Includes repeats.
 - GyverOLED 12 3 0 3
 - ruTS 0 0 0 0
 - amocrm-api-php 15 3 0 6
+
+## Exploratory diagnoses / messages by proposed rule
+
+| Rule | A | B | C0 | C | D0 | D |
+|---|---|---|---|---|---|---|
+| LOD002 | 0/1 | 8/17 | 16/27 | 10/13 | 6/39 | 6/8 |
+| LOD003 | 66/174 | 6/8 | 5/8 | 2/5 | 6/12 | 4/10 |
+| MIS001 | 3/4 | 5/6 | 7/12 | 2/3 | 6/14 | 3/6 |
+| RED001 | 0/16 | 0/0 | 0/0 | 0/0 | 0/1 | 0/0 |
+| REF001 | 1/5 | 0/1 | 1/1 | 0/0 | 3/9 | 3/5 |
+
+Distinct confirmed reader-lines across runs
+A 45 B/C0/D0 39 intersection 8

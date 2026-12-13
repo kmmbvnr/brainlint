@@ -43,6 +43,8 @@ def render(folder, votes, links):
     assert set(candidates) == set(links)
     for t, indexes in links.items():
         assert set(indexes) <= set(candidates[t]["needs"])
+    rules = defaultdict(Counter)
+    confirmed = defaultdict(set)
     totals = defaultdict(Counter)
     bydoc = defaultdict(lambda: defaultdict(lambda: defaultdict(Counter)))
     cells = defaultdict(list)
@@ -56,6 +58,11 @@ def render(folder, votes, links):
         for arm, findings in [(a, d["findings"])] + (
             [(a + "0", d["before"])] if "before" in d else []
         ):
+            for f in findings:
+                result = measure(c, [f], votes, links)
+                rules[f["rule"], arm].update(result)
+                if result["diagnosed"]:
+                    confirmed[arm].add((c["case"], f["line"]))
             r = measure(c, findings, votes, links)
             r["invalid"] = len(d.get("invalid", []))
             r["usd"] = sum(x["upper_usd"] for x in d["calls"])
@@ -184,6 +191,17 @@ def render(folder, votes, links):
                     ] += 3
                     pos["later"] += 3 * bool(later)
             print("-", name, pos["early"], pos["middle"], pos["end"], pos["later"])
+
+    print("\n## Exploratory diagnoses / messages by proposed rule")
+    rows = []
+    for rule in sorted({key[0] for key in rules}):
+        counts = [rules[rule, arm] for arm in ARMS]
+        rows.append([rule] + [f"{v['diagnosed']}/{v['alerts']}" for v in counts])
+    table("Rule " + " ".join(ARMS), rows)
+    skill = confirmed["B"] | confirmed["C0"] | confirmed["D0"]
+    cli = confirmed["A"]
+    print("\nDistinct confirmed reader-lines across runs")
+    print("A", len(cli), "B/C0/D0", len(skill), "intersection", len(cli & skill))
 
 
 if __name__ == "__main__":

@@ -4,11 +4,19 @@
 [Protocol](protocol.md) · [Methods and replay](methods.md) ·
 [Results](tables.md) · [Eight documents](sources.md) · [Skill](brainlint-study/SKILL.md)
 
-**Keep a programmatic detector and test a skill as an interface.**
-Replacing the CLI with the tested skill would lose confirmed diagnoses.
-The CLI also produced 200 messages with only 70 confirmed diagnoses.
-No arm is ready for promotion. None of these runs tests the proposed
-separation of Brainlint detection and an external model writing edits.
+**With gpt-6-luna at low effort, the CLI and the study skill found
+different problems.** Test complementary detectors. Keep a reproducible
+term check and evaluate a whole-text reader for missing steps and
+wrong expectations. Every arm missed most marked needs. Even the best
+matched only 12 of 90 opportunities and missed 78.
+
+On the [205 proposals with original ballots](sensitivity.md), Luna
+and Qwen confirmed 17 CLI diagnoses versus 12 for checked D. The
+useful edit gap nearly disappears (12 versus 10). Pairing Luna with
+Haiku on those same proposals yields 24 versus 10 diagnoses and 17
+versus five useful edits. Direction holds, magnitude depends on judges.
+Four recovered packets bring Qwen to 42 complete packets. The full
+analysis below pairs Luna with Haiku throughout.
 
 ## Detection comes first
 
@@ -34,6 +42,31 @@ and four of 48 Russian ones versus four and eight for A. Exact lines
 penalize nearby locations. Informed readers can have real needs.
 The rows are dependent, with only four documents per language.
 
+## Exploratory breakdown by proposed rule
+
+[Confirmed diagnoses / messages](tables.md#exploratory-diagnoses--messages-by-proposed-rule)
+include repeat runs. Judges saw reasons without rule labels.
+
+| Proposed rule | CLI | Whole reader before checking | Sequential reader before checking |
+|---|---:|---:|---:|
+| LOD003 | 66/174 | 5/8 | 6/12 |
+| LOD002 | 0/1 | 16/27 | 6/39 |
+| MIS001 | 3/4 | 7/12 | 6/14 |
+| REF001 | 1/5 | 1/1 | 3/9 |
+| RED001 | 0/16 | 0/0 | 0/1 |
+
+Across runs A had 45 distinct confirmed document/profile/line triples,
+B plus both unchecked readers had 39, with eight in common. Sharing
+a line need not mean identifying the same problem. Pooling three
+strategies gives extra opportunities. Test complementary coverage
+on fresh material before combining messages or estimating a gain.
+
+In [#424](../d9-direct-vs-iterative/README.md) direct Astra produced
+43 helpful warnings on 12 documents versus 44–47 for CLI. Different
+tasks and models prevent attributing this study's loss to the prompt,
+model or skill format. A stronger skill model and native agent host
+remain untested. No arm tests a diagnosis-only detector.
+
 ## Four comparisons
 
 - **Isolation.** C against B lost 0.104 confirmed diagnoses per reading
@@ -45,9 +78,11 @@ The rows are dependent, with only four documents per language.
   edits. A checker should preserve the initial observation separately
   when rejecting an edit. Before checking, location validation already
   rejected two outputs each for B and C and twelve for D.
-- **Reading in parts.** D versus C gained 0.042 confirmed diagnoses per
-  reading (−0.250 to 0.292). The checker still saw the full passage.
-  In a [post-freeze audit](delays.md), D recorded eight proposals linked
+- **Reading in parts.** Before checking, D found 21 confirmed diagnoses
+  and five keyed needs versus C's 29 and eight. The skill instructed
+  readers to keep pauses resolved later and the whole-text checker to
+  remove already resolved findings. Final D therefore cannot test
+  sequential detection. In a [post-freeze audit](delays.md), D recorded eight proposals linked
   to needs with later answers. Four were dropped. Three drops were the
   same amoCRM need in all three runs, first seen at line 3 and resolved
   at 44 in another part. C dropped three of four linked proposals. We
@@ -78,11 +113,7 @@ was low throughout. Only 22/112 ever flagged reader-lines in A and
 2/24 in D appeared in all three runs. See the [full tables](tables.md)
 for per-document costs, tokens, time, burden and missed needs by third.
 
-**The original second judge is incomplete.** The full descriptive
-comparison pairs Luna and Haiku. The [original Qwen subset](sensitivity.md)
-shows why judge choice matters. On 205 unique proposals with complete
-original ballots, the two pairings credit 10 versus five useful D lines
-and 12 versus 17 A lines. There are 125 unsettled A actions and 20
+There are 125 unsettled A actions and 20
 unsettled D actions in the full comparison. Absence of agreed harm is
 weak safety evidence. The observations cannot support a release or
 identify a best general model.
@@ -98,7 +129,7 @@ Total conservative bound $2.61 under the $25 cap.
 Use a script for repeatable runs, stable source positions, quote checks,
 profiles, saved inputs and CI exit status. Preserve an immutable record
 of the reader, need, evidence and earliest affected line. Later evidence
-can add a resolution span. It cannot change what was visible at first.
+can add a resolution span and a reason for suppressing display. It cannot change what was visible at first.
 An external writing model can use that record or request missing
 evidence. Its wording and safety are separate evaluation targets.
 No skill was installed. Retire these documents from fresh comparisons.
