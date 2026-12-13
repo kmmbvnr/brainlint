@@ -73,3 +73,73 @@ def test_first_readings():
     assert summary["all"]["agree"] == 318
     disputed = {c["topic"] for c, t, a, b in first_readings() if (t != a or t != b)}
     assert disputed == {"03", "04"}
+
+
+def test_cost_and_missing_data():
+    from score_matched import aggregate
+
+    c = next(readings())
+    failed = dict(error="malformed", calls=[dict(upper_usd=0.01)], seconds=1)
+    r = aggregate([c], {c["case"]: failed}, None)
+    assert r["counts"]["cost_upper_usd"] == 0.01
+    assert r["summary"]["invalid"] == 1
+    assert r["summary"]["abstentions"] == 0
+    assert aggregate([c], {}, None)["summary"]["missing"] == 1
+    silent = dict(findings=[], calls=[], seconds=1)
+    r = aggregate([c], {c["case"]: silent}, None)
+    assert r["summary"]["useful_recall"]["value"] == 0
+    assert r["summary"]["helpful_share"]["value"] is None
+
+
+def test_masked_scoring():
+    from actions import SEEDS, proposal
+    from panel import digest, encode
+    from score_matched import aggregate
+
+    c = next(readings())
+    a = dict(line=c["focus"], rule=c["rule"], reason="missing premise", edit="invent one")
+    b = {**a, "edit": "request the local rule"}
+    run = {c["case"]: dict(findings=[a, b, b], seconds=1, calls=[])}
+    votes = {
+        s: {
+            digest(str(s) + encode(proposal(c, f)))[:16]: v
+            for f, v in ((a, ["yes", "yes", "no", "no", "yes"]), (b, ["yes"] * 4 + ["no"]))
+        }
+        for s in SEEDS
+    }
+    r = aggregate([c], run, votes)
+    assert r["first_ranks"] == [2] and r["counts"]["prior_harm"] == 1
+    assert r["summary"]["helpful_share"]["value"] == 1 / 3
+    assert r["summary"]["useful_recall"]["value"] == 1
+    assert aggregate([c], run, None)["summary"]["useful_recall"] is None
+    votes[SEEDS[0]][digest(str(SEEDS[0]) + encode(proposal(c, b)))[:16]][0] = "no"
+    assert aggregate([c], run, votes)["summary"]["unjudged"] == 2
+
+
+def test_sign_check():
+    from score_matched import paired
+
+    assert paired({"ru": [1, 1, 0, 0], "en": [1, 1, 0, 0]})["sign_p"] == 0.125
+    assert paired({"ru": [1, 1, 1, 1], "en": [1, 1, 1, 0]})["sign_p"] == 0.015625
+    assert paired({"ru": [1, 1, 1, 1], "en": [1, 1]}) is None
+
+
+def test_complete_matrix(tmp_path):
+    from actions import jobs, pack
+    from score_matched import report
+
+    silent = json.dumps(dict(findings=[], calls=[], seconds=1))
+    for name, _c, _arm, _k in jobs():
+        (tmp_path / f"{name}.json").write_text(silent)
+    assert not pack(tmp_path, 724)
+    data = report(tmp_path)
+    for rule in ("LOD002", "LOD003"):
+        r = data[rule]["cli"]
+        assert r["stability"]["value"] is None
+        assert r["variation"]["primary"]["useful_recall"]["mean"] == 0
+        assert len(r["groups"]) == 3
+        assert all(
+            len(g) == 8 and all(v["verdict"] == "fail" for v in g.values()) for g in r["groups"]
+        )
+        assert r["primary"][0]["summary"]["all_marks"] == 8
+        assert data[rule]["paired"]["gpt-6-astra"]["ties"] == 8
