@@ -28,7 +28,7 @@ Existing software and defaults remain unchanged.
 | Rule | First implementation | Place in the rewrite |
 |---|---|---|
 | LOD003 | Full-document Astra proposals, prefix verification | First prototype |
-| LOD002 | Luna checks premise against prior facts and prefix | Second prototype |
+| LOD002 | Whole-text Luna candidates, prefix check against prior facts | Second prototype |
 | REF001 | Joint Luna review, explicit anchor check | Third prototype |
 | MIS001 | Incremental Luna with a belief record and separate verification | Alongside REF001, only with a supplied belief |
 | QUD002 | Extract questions and bind sources by reader and section | Experimental |
@@ -41,21 +41,31 @@ Existing software and defaults remain unchanged.
 
 ## Why change the original plan?
 
-On [eight long documents](https://github.com/kmmbvnr/brainlint/pull/468),
-the CLI delivered 70 jointly accepted diagnoses in 200 messages. A skill
-with isolated sequential readers and a whole-document checker delivered
-16 in 29. The checked whole-document reader delivered 14 in 21.
-These quieter alternatives merit testing for precision. They matched
-only four and five of 90 keyed opportunities respectively against 12
-for CLI. Those are 30 distinct needs read three times. The whole-text
-checker discarded 15 accepted diagnoses from 48 proposals. Preserve
-the first observation before checking later evidence.
+On [eight long documents](https://github.com/kmmbvnr/brainlint/pull/468)
+the CLI delivered 70 jointly accepted diagnoses in 200 messages.
+**66 of those 70 were terms.** A whole-text gpt-6-luna reader at low
+effort, before checking, identified 16 missing steps and seven belief
+conflicts versus zero and three for CLI under the proposed labels.
+Across repeats the CLI and pooled skill readers (B, C0, D0) covered 45
+and 39 confirmed reader-lines, sharing only eight. This exploratory
+breakdown motivates complementary detectors. It cannot establish gains
+from pooling strategies with different budgets.
 
-All arms also generated edits. The sequential arm produced eight jointly
-useful lines against 42 for CLI. Neither number measures standalone
-detection. The original second judge hit quota. The full comparison
-uses a replacement on every case. These are descriptive AI judgments
-on a study host, with no native skill deployment or proven winner.
+Before checking, the sequential reader matched five keyed needs
+versus eight for the whole reader. The checker was explicitly told to
+remove resolved findings. It discarded 15 accepted diagnoses from
+48 whole-reader proposals. Preserve the first observation before
+checking later evidence. Even CLI missed 78 of 90 opportunities
+(30 distinct needs read three times). No arm offers adequate coverage.
+
+All arms also generated edits. The checked sequential arm produced
+eight jointly useful lines against 42 for CLI. The original second
+judge hit quota. On the original 205 proposals the planned pair gave
+CLI and sequential 12 and ten useful edits versus 17 and five with
+the replacement judge. The full comparison uses the replacement on
+every case. It cannot isolate the effect of prompt, host or model.
+A stronger native skill remains open. Use the CLI for replay and
+automation regardless of which detector wins.
 
 1. **The cheap screen can discard the target.** I replayed shipped Stage 1
    and counted calls to Stage 2 at each premarked positive. In #455
@@ -146,8 +156,10 @@ at lower cost. Evaluate external writing on the same findings separately.
 
 ### LOD002 — missing premise
 
-Use an incremental Luna premise check at a conclusion or instruction,
-including implicit transitions. Carry the claim, the nearest supporting
+Run a whole-text Luna reader for candidate conclusions, instructions
+and implicit transitions. Independently check each against the prefix
+with incremental Luna. Compare with prefix-only discovery to measure
+what the whole reader overlooks when explanations come later. Carry the claim, the nearest supporting
 span and the explicit prior. When the connection is absent, record the unsupported
 step and its dependencies. Preserve uncertainty if several premises
 could connect them. Link any later support separately. In #440 the shipped and reset readers
@@ -178,7 +190,9 @@ control silence or increasing resources per confirmed diagnosis.
 
 ### MIS001 — stated misconception
 
-Use the existing incremental Luna judgment as the first baseline.
+Use incremental Luna to check the belief at the first prediction.
+Include whole-text conflict candidates from the same pass as LOD002
+and test the added coverage against the incremental baseline.
 Share candidate extraction with REF001 where possible. Keep a separate
 record for each explicit belief, the contradictory fact, any denial,
 and the mechanism needed at the next dependent prediction. Restrict
