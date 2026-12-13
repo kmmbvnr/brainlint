@@ -13,12 +13,30 @@ The controlled intervention fails the recall and harm requirements.
 When a term had been taught, adding its name to a three-sentence window
 cut target alarms from 10/24 to 0/24. All ten were English. Four topics
 improved and four tied (−41.7 points, stratified interval −50 to −33.3,
-two-sided sign p = 0.125). Russian silence here is uninformative. With
-no definition both short-window arms also missed all 12 Russian targets.
+two-sided sign p = 0.125). On all four Russian missing topics neither short-window arm
+reached a threshold. LOD003 ranged from 0.02 to 0.47. The judge never
+saw these sentences. With an injected stumble the same targets passed
+and received 11/12 final alerts. This contrast measures routing too.
+
+### What the screen decided
+
+[Archived probabilities](gates.md) repeat exactly in all three runs
+of every diagnostic case. For outcomes decided by the screen these
+repetitions add no independent evidence. The 12 vs 6 alerts below
+represent four topics versus two. Two topics crossed thresholds on
+other rules. An unrelated name moved topic 1 from 0.52 to 0.43 on
+LOD002 (limit 0.50), with LOD003 falling from 0.48 to 0.21. Topic 2
+fell from 0.74 to 0.47 on REF001 (limit 0.70) even as LOD003 rose
+from 0.33 to 0.45. The separate LOD003 threshold is 0.70.
+
+Across eight missing topics the LOD003 probability rose in five and
+fell in three. Two topics show a selective response to teaching. On 0
+and 3 the correct name moved the term score from 0.79 to 0.00 and
+0.73 to 0.48. Unrelated names gave 0.83 and 0.75 respectively.
 
 ### Does the effect depend on the right name?
 
-An unrelated taught name also reduced alerts, from 12/24 to 6/24 on
+The two threshold crossings reduced delivered alerts, from 12/24 to 6/24 on
 missing definitions. Confirmed useful edits fell from 5 to 2 and upper
 counts from 10 to 5. No-loss is unsupported. On both sets the empty
 window sees identical text at the target within each topic. Differences
@@ -26,8 +44,8 @@ between 10 and 12 can arise from repeated sampling.
 
 An exploratory difference of those two changes gives −16.7 points
 (−50 to +16.7, two topics in each direction, four ties, sign p = 1).
-Thus the study cannot separate accurate recall from more general
-suppression. The three English run counts per topic are below,
+There is no evidence of general term suppression from the unrelated name.
+The English run counts per topic are below,
 with each cell showing target alerts in three runs. All corresponding
 Russian cells are zero.
 
@@ -97,6 +115,8 @@ From this directory on a clean checkout
 export PYTHONPATH=../../..:../../../src BRAINLINT_OFFLINE=1
 python memory455.py
 python archive455.py
+python gates455.py > raw/gates.md
+diff -u gates.md raw/gates.md
 python score455.py --pack
 python score455.py --score
 python report455.py > raw/tables.md
