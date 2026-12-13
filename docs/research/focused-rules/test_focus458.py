@@ -59,3 +59,10 @@ def test_archived_calls(tmp_path, monkeypatch, capsys):
     path.write_text(json.dumps(report))
     render(path)
     assert capsys.readouterr().out == (HERE / "tables.md").read_text()
+    from trace458 import report as trace
+
+    counts = trace(folder)
+    assert counts["MIS001", True]["found"] == 18
+    assert counts["MIS001", True]["would_add"] == 7
+    assert not counts["MIS001", False]["would_add"]
+    assert counts["REF001", True]["hit"] == 20

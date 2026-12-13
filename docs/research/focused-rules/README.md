@@ -6,9 +6,10 @@
 
 Start with joint candidate review of references and explicit belief
 clashes. Retain separate evidence and verification for each. Run no
-belief check without a supplied belief. Use Luna for references when
-no belief is active, and prototype the shared Astra call where a
-misconception is in play. This conditional choice is an engineering
+belief check without a supplied belief. Test the existing Luna verification gate on
+fresh misconceptions before paying for an Astra replacement. Use joint
+Luna for reference candidates. Keep joint Astra as the challenger when
+a supplied misconception is in play. This conditional choice is an engineering
 hypothesis. We did not run the resulting router. No route qualifies
 as a replacement under #437.
 
@@ -30,6 +31,25 @@ controls and zero on informed controls. No advantage is established
 for doubling requests. In the CLI, eight of 13 harmful edits on the
 reference documents were REF001, three LOD003 and two LOD002.
 The CLI had 20 exact target hits but only 8–11 useful repairs.
+
+### Where the CLI loses a finding
+
+[Exploratory replay](trace458.py) at the target on 24 positives per rule
+
+| Rule | Passed screen | Judge proposed | Delivered |
+|---|---|---|---|
+| MIS001 | 18 | 18 | 4 |
+| REF001 | 21 | 20 | 20 |
+
+The final gate removes 14 proposed misconception warnings. Thirteen of
+those fell below 0.50 on genuine_blocker. Applying the existing 0.30
+floor for references as a diagnostic would admit seven more with every
+other check satisfied. Neither of two candidate controls would survive.
+This is a sensitivity analysis on exposed data. It does not establish
+safe advice or justify selecting a threshold. Test independently before
+any change. Two of four delivered warnings were harmful. As in
+[#451](../repair-contract/README.md), ask for missing evidence before
+inserting an unsupported policy.
 
 ### MIS001
 
@@ -72,7 +92,10 @@ four, reporting the consensual slice separately. The smaller slice has
 insufficient coverage for promotion. Each judge reviewed 237 distinct
 masked proposals grouped by 33 passage and reader contexts. Equivalent
 edits could share notes. AI judgments of unsupported claims need human
-calibration. No recruitment or tuning.
+calibration. In the photography example adding “also” to a correction
+changed the verdict from useful to harmful by implying permission for
+another category. A single word can affect this interpretation.
+No recruitment or tuning.
 
 The #434 structural screens peaked at 68.75%. Combined shuffled scores
 at least as high out of 300 were 200, 178 and 178 (MIS001 EN, RU,
@@ -93,6 +116,7 @@ Run in this directory on a clean checkout
 export PYTHONPATH=../../..:../../../src BRAINLINT_OFFLINE=1
 python focused458.py
 python archive458.py
+python trace458.py
 python score458.py --pack
 python score458.py --score
 python report458.py > raw/tables.md
