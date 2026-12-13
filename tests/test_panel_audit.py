@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from scripts.panel_audit import ROOT, Row, archived, audit, reproduce
+from scripts.panel_audit import ROOT, Row, archived, audit, check, main, reproduce
 
 
 def balanced():
@@ -36,7 +36,8 @@ def test_answer_metadata_never_enters_predictions():
     ]
     result = audit(leaked)
     assert result["controls"] == audit(rows)["controls"]
-    assert result["review"] == ["fixed target line", "label-like filename or ID"]
+    assert result["warnings"] == ["fixed target line", "label-like filename or ID"]
+    assert result["status"] == "pass"
 
 
 def test_group_split_and_duplicates():
@@ -64,3 +65,34 @@ def test_reproduction():
     panel = audit(list(archived(ROOT / "red001-argument-free")))
     assert panel["target_lines"] == {3: 8}
     assert panel["controls"]["order"]["correct"] == 24
+
+
+def test_profile_shortcut_with_minority_positives():
+    rows = [
+        Row(f"g{t}", f"Topic {t} version {v}", pr == "novice" and y == "1", profile=pr)
+        for t, labels in enumerate(["1000", "0111", "0101", "1010", "1100", "0011"])
+        for v, y in enumerate(labels)
+        for pr in ("novice", "expert")
+    ]
+    result = audit(rows)
+    assert result["status"] == "review"
+    assert "profile" in result["review"]
+    assert result["controls"]["profile"]["balanced_accuracy"] == pytest.approx(5 / 6)
+
+
+def test_paired_order_is_an_exposure_warning():
+    rows = [Row(str(g), f"Item {g} variation {i}", bool(i)) for g in range(6) for i in range(2)]
+    result = check(rows, 10)
+    assert result["warnings"] == ["fixed positive count", "order"]
+    assert result["status"] == "pass"
+    assert result["combined_shuffle"] == {"at_least": 10, "trials": 10, "seed": 434}
+
+
+@pytest.mark.parametrize("raw", ["{", "{}", '[{"group": 1, "positive": true,"text":"x"}]'])
+def test_invalid_input_is_not_review(tmp_path, monkeypatch, raw):
+    path = tmp_path / "panel.json"
+    path.write_text(raw)
+    monkeypatch.setattr("sys.argv", ["panel_audit", str(path)])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2

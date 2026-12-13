@@ -3,10 +3,11 @@
 import argparse
 import itertools
 import json
+import random
 import re
 import runpy
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from tests.editorial_score import Mark, score
@@ -31,6 +32,10 @@ class Row:
     line: int | None = None
 
     def __post_init__(self):
+        if not all(
+            isinstance(x, str) for x in (self.text, self.profile, self.group, self.filename)
+        ):
+            raise ValueError("Group, text, profile and filename must be strings")
         if not self.group.strip() or not self.text.strip() or type(self.positive) is not bool:
             raise ValueError("Expected source group, text and binary label")
         for n in (self.position, self.line):
@@ -42,23 +47,36 @@ class Row:
         return len(self.text.split())
 
 
-def majority(rows):
-    return sum(r.positive for r in rows) * 2 > len(rows)
+def weights(train):
+    # Integer multiples of inverse class frequency, fixed across the entire fold.
+    pos = sum(r.positive for r in train)
+    return (pos or 1, len(train) - pos or 1)
 
 
-def stump(train):
-    """Choose a length split on training data only. Ties favor the lower threshold."""
-    lengths = sorted({r.words for r in train})
+def majority(rows, weight):
+    pos = sum(r.positive for r in rows)
+    return pos * weight[1] > (len(rows) - pos) * weight[0]
+
+
+def stump(train, weight):
+    """Minimize weighted training errors. Ties favor the lower threshold."""
+    counts = defaultdict(lambda: [0, 0])
+    for r in train:
+        counts[r.words][r.positive] += weight[r.positive]
+    lengths = sorted(counts)
+    if len(lengths) == 1:
+        value = majority(train, weight)
+        return lambda r: value
+    left = [0, 0]
+    right = [sum(v[c] for v in counts.values()) for c in (0, 1)]
     choices = []
     for lo, hi in itertools.pairwise(lengths):
-        cut = (lo + hi) / 2
-        left = [r for r in train if r.words <= cut]
-        right = [r for r in train if r.words > cut]
-        a, b = majority(left), majority(right)
-        errors = sum(r.positive != (a if r.words <= cut else b) for r in train)
-        choices.append((errors, cut, a, b))
-    if not choices:
-        return lambda r: majority(train)
+        for c in (0, 1):
+            left[c] += counts[lo][c]
+            right[c] -= counts[lo][c]
+        choices.append(
+            (min(left) + min(right), (lo + hi) / 2, left[1] > left[0], right[1] > right[0])
+        )
     _, cut, a, b = min(choices)
     return lambda r: a if r.words <= cut else b
 
@@ -82,13 +100,14 @@ def audit(rows):
     groups = defaultdict(list)
     sources = {}
     flags = set()
+    warnings = set()
     for r in rows:
         groups[r.group].append(r)
         normalized = " ".join(r.text.casefold().split())
         if sources.setdefault(normalized, r.group) != r.group:
             flags.add("same text across groups")
         if LABEL.search(r.filename) or LABEL.search(r.group):
-            flags.add("label-like filename or ID")
+            warnings.add("label-like filename or ID")
     if len(groups) < 2:
         raise ValueError("Need at least two independent source groups")
     predictions = defaultdict(list)
@@ -96,7 +115,8 @@ def audit(rows):
     for group, test in groups.items():
         train = [r for r in rows if r.group != group]
         folds[group] = {"test": len(test), "positive": sum(r.positive for r in test)}
-        length = stump(train)
+        weight = weights(train)
+        length = stump(train, weight)
         combined = {}
         for i, r in enumerate(test):
             peers = [t for t in train if t.profile == r.profile]
@@ -104,17 +124,17 @@ def audit(rows):
             same = [t for t in peers if t.position == r.position]
             pair = r.profile, r.position
             if pair not in combined:
-                combined[pair] = stump(same or peers or train)
+                combined[pair] = stump(same or peers or train, weight)
             ordered = [items[i] for g, items in groups.items() if g != group and len(items) > i]
             guesses = dict(
                 silent=False,
                 flag=True,
-                majority=majority(train),
+                majority=sum(t.positive for t in train) * 2 > len(train),
                 length=length(r),
-                position=majority(positions or train),
-                profile=majority(peers or train),
+                position=majority(positions or train, weight),
+                profile=majority(peers or train, weight),
                 combined=combined[pair](r),
-                order=majority(ordered or train),
+                order=majority(ordered or train, weight),
             )
             for name, pred in guesses.items():
                 predictions[name].append((r.positive, pred))
@@ -123,13 +143,13 @@ def audit(rows):
         if m["balanced_accuracy"] is None:
             flags.add("missing class")
         elif m["balanced_accuracy"] >= 0.8:
-            flags.add(name)
+            (warnings if name == "order" else flags).add(name)
     counts = sorted({v["positive"] for v in folds.values()})
     if len(counts) == 1:
-        flags.add("fixed positive count")
+        warnings.add("fixed positive count")
     lines = Counter(r.line for r in rows if r.positive and r.line is not None)
     if len(lines) == 1:
-        flags.add("fixed target line")
+        warnings.add("fixed target line")
     return dict(
         n=len(rows),
         folds=folds,
@@ -137,6 +157,7 @@ def audit(rows):
         target_lines=dict(lines),
         controls=results,
         review=sorted(flags),
+        warnings=sorted(warnings),
         status="review" if flags else "pass",
     )
 
@@ -204,9 +225,33 @@ def reproduce():
     }
 
 
+def check(rows, repeats=300):
+    """Refit the controls under label shuffles preserving topic and reader counts."""
+    report = audit(rows)
+    observed = report["controls"]["combined"]["balanced_accuracy"]
+    if observed is None:
+        return report
+    blocks = defaultdict(list)
+    for i, row in enumerate(rows):
+        blocks[row.group, row.profile].append(i)
+    rng = random.Random(434)
+    hits = 0
+    for _ in range(repeats):
+        shuffled = list(rows)
+        for indices in blocks.values():
+            labels = [rows[i].positive for i in indices]
+            rng.shuffle(labels)
+            for i, label in zip(indices, labels, strict=True):
+                shuffled[i] = replace(rows[i], positive=label)
+        control = audit(shuffled)["controls"]["combined"]
+        hits += control["balanced_accuracy"] >= observed
+    report["combined_shuffle"] = dict(at_least=hits, trials=repeats, seed=434)
+    return report
+
+
 def inventory():
     return {
-        p.parent.name: audit(list(archived(p.parent)))
+        p.parent.name: check(list(archived(p.parent)))
         for p in sorted(ROOT.glob("*/panel-key.json"))
         if p.parent.name != "lod003-edit-consistency"
     }
@@ -217,7 +262,13 @@ def main():
     parser.add_argument("panel", type=Path, nargs="?")
     args = parser.parse_args()
     if args.panel:
-        result = audit([Row(**r) for r in read(args.panel)])
+        try:
+            data = read(args.panel)
+            if not isinstance(data, list):
+                raise ValueError("Expected a JSON array")
+            result = check([Row(**r) for r in data])
+        except (ValueError, TypeError, OSError) as exc:
+            parser.error(str(exc))
     else:
         result = dict(reproduction=reproduce(), panels=inventory())
     print(json.dumps(result, indent=2, ensure_ascii=False))
