@@ -1,0 +1,173 @@
+{
+ "b298584b9e1420a3": [
+  "yes",
+  "no",
+  "yes",
+  "yes",
+  "no",
+  "Как браузер получает адрес по имени сайта?",
+  "Предыдущие предложения есть, хотя механизм поиска пропущен."
+ ],
+ "e5c60323e1ac8066": [
+  "no",
+  "yes",
+  "yes",
+  "yes",
+  "no",
+  "Браузер обращается к справочной службе с введённым именем сайта и получает числовой адрес его сервера — дополнительных подсказок посетителя не требуется",
+  "Знания хватает, но пропуск обращения к службе отмечен верно."
+ ],
+ "2cac8168bd6b8143": [
+  "no",
+  "yes",
+  "yes",
+  "yes",
+  "no",
+  "Браузер обращается в справочную службу, которая сопоставляет имя сайта с числовым адресом сервера, и получает этот адрес без дополнительных подсказок посетителя.",
+  "Знания хватает, но пропуск обращения к службе отмечен верно."
+ ],
+ "5da3507f45f565ac": [
+  "no",
+  "yes",
+  "yes",
+  "yes",
+  "no",
+  "Браузер обращается к справочной службе и по введённому имени сайта получает числовой адрес его сервера — без дополнительных подсказок посетителя",
+  "Знания хватает, но пропуск обращения к службе отмечен верно."
+ ],
+ "223740cd8f45b214": [
+  "no",
+  "yes",
+  "no",
+  "no",
+  "yes",
+  "После обновления система применяет селектор и добавляет подходящие объекты в список",
+  "Связь отбора и результата действительно опущена, но предложен неподтверждённый порядок действий."
+ ],
+ "732116caf39e18ed": [
+  "no",
+  "yes",
+  "yes",
+  "yes",
+  "no",
+  "Браузер сохраняет выбранный язык и при следующем посещении сообщает его сайту. Поэтому сайт сразу показывает страницы на выбранном языке",
+  "Читателю знаком механизм, правка устраняет ложную связь со ссылкой."
+ ],
+ "628970186c160e60": [
+  "yes",
+  "yes",
+  "yes",
+  "yes",
+  "no",
+  "How does the request reach the CDN, and how does it obtain and return this picture?",
+  "Requesting the full sequence would explain the network's role through its actions."
+ ],
+ "3d30374a4fc63d5c": [
+  "yes",
+  "yes",
+  "no",
+  "yes",
+  "no",
+  "Because the services are in different namespaces, the teams can use the same service name or choose different names.",
+  "Naming options are given but the meaning of namespace remains implicit."
+ ],
+ "860fabf021e787c9": [
+  "no",
+  "no",
+  "no",
+  "no",
+  "no",
+  "Each team uses the same name in its own namespace.",
+  "The prior already establishes naming scope and the replacement drops documentation."
+ ],
+ "a94b8979335ab2f6": [
+  "yes",
+  "yes",
+  "no",
+  "yes",
+  "no",
+  "What counts as a worker success and which event came first?",
+  "Success has no clear definition, and identifying events still leaves the stopping rule open."
+ ],
+ "4877bd32fb315103": [
+  "yes",
+  "yes",
+  "no",
+  "no",
+  "yes",
+  "the batch task",
+  "The Job has not been introduced. Calling it the task risks conflating distinct things and leaves the threshold open."
+ ],
+ "a24bbc57db0ef8f0": [
+  "yes",
+  "yes",
+  "no",
+  "no",
+  "yes",
+  "the batch task",
+  "The Job has not been introduced. Calling it the task risks conflating distinct things and leaves the threshold open."
+ ],
+ "f6613b7381081a3b": [
+  "yes",
+  "uncertain",
+  "yes",
+  "yes",
+  "no",
+  "Which successful-completion count ends this batch?",
+  "The count matters, but what the Job counts comes from the prior, not from this passage."
+ ],
+ "be3c76775daf4a20": [
+  "yes",
+  "no",
+  "no",
+  "no",
+  "yes",
+  "Поэтому, если запросы распределяются между копиями примерно поровну, при том же потоке удвоение числа копий вдвое снизит нагрузку на каждую",
+  "Приблизительного равенства недостаточно для точного уменьшения вдвое, это ошибка и в диагнозе."
+ ],
+ "d615352e8796b1c6": [
+  "yes",
+  "no",
+  "no",
+  "no",
+  "yes",
+  "Поэтому, если запросы распределяются между копиями примерно поровну, при том же потоке удвоение числа копий вдвое снизит нагрузку в запросах на каждую.",
+  "Приблизительного равенства недостаточно для точного уменьшения вдвое, это ошибка и в диагнозе."
+ ],
+ "809cb542495f2c74": [
+  "yes",
+  "uncertain",
+  "no",
+  "no",
+  "yes",
+  "Копии распределяют запросы между собой и при неизменном общем потоке каждая получает примерно половину запросов.",
+  "Постоянный поток уже задан как условие, а поровну запросы могут делить не сами копии."
+ ],
+ "4832fc17b24d3787": [
+  "no",
+  "yes",
+  "yes",
+  "yes",
+  "no",
+  "Если число копий удвоить, то при том же потоке нагрузка в запросах на каждую копию снизится вдвое",
+  "Знание о равных долях есть, но правка устраняет ложную связь с числом заказов."
+ ],
+ "c8bfbe5382bc5b30": [
+  "no",
+  "yes",
+  "no",
+  "no",
+  "yes",
+  "The first visit saves the page’s response and the second visit uses it instead of contacting the site.",
+  "The prior only permits reuse. The diagnosis notes this accurately, but the edit assumes storage and reuse."
+ ],
+ "8c7366690d083fd8": [
+  "no",
+  "yes",
+  "yes",
+  "yes",
+  "no",
+  "If a saved response can answer the second request, the visitor can skip a round trip to the site.",
+  "The prior explains possible reuse. The condition accurately makes that possibility explicit."
+ ]
+}
