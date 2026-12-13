@@ -4,14 +4,46 @@
 [Validation tracker](https://github.com/kmmbvnr/brainlint/issues/442) ·
 [Decision criteria](../../METHODOLOGY.md#numeric-promotion-bar-and-sealed-panel-lifecycle-361)
 
-## Decision
+## Proposal for owner review
 
-Build a programmatic detection core with a CLI for reproducible checks
-and CI. A thin skill can call it from an editor. Brainlint returns a
+The owner chooses the form of v1 after
+[#470](https://github.com/kmmbvnr/brainlint/issues/470). Keep both open.
+
+- **One skill folder with a small script.** The agent's own model reads
+  in fresh contexts. A local script releases text in order, checks quotes,
+  merges duplicates and saves records for CI. This is the next experiment.
+- **A programmatic core with a CLI.** Code manages state, dispatches
+  selected models and records decisions. A thin skill could invoke it.
+  Keep the shipped CLI as a baseline. Its results cannot establish
+  how a rebuilt core would perform.
+
+Prefer the skill if it adds confirmed value over one plain request on
+the same model, preserves coverage against CLI across rules and languages,
+keeps informed alerts and cost per benefit within the frozen limits
+and reproduces isolated readings on the host. Check whether the cheaper
+host retains those gains. If isolation or repeatability fails, prioritize
+testing scripted orchestration. If the plain request ties the skill,
+simplify before choosing either. Inconclusive results leave the choice
+open. Apply #437 separately before any promotion.
+
+### What the writing agent receives
+
+Brainlint returns a
 reader-specific diagnosis with source evidence. **An external writing
 model owns every edit**, including wording, questions for the author,
 moves and deletions. There is no rewrite engine or proposed text field
 in the detector. A rejected edit cannot erase a valid finding.
+
+Each finding carries a bounded next step and constraints alongside
+the evidence. For example, a stripe marks crates eligible for release
+on weekdays, but the passage never identifies the eligible group.
+Ask the author which crates qualify. Do not infer that all crates
+qualify. Preserve the weekday condition. This directs the agent without
+supplying replacement prose. Judge that instruction separately for
+actionability, unnecessary questions, invented facts and loss of
+constraints. Compare the same writer given evidence alone and given
+evidence plus the instruction. Keep instruction harm distinct from
+diagnosis accuracy and final edit harm.
 
 Index the document once. Share evidence across detectors while checking
 each reading relation separately. One model request can serve several
@@ -19,7 +51,7 @@ detectors. Use code for offsets, quote checks, state and replay.
 
 The first vertical slice should find undefined terms. Use a strong
 whole-document model for candidate coverage, then verify first use
-from the reader's prefix. Do not put a hard Luna screen ahead of it.
+from the reader's prefix. Do not put a hard candidate screen ahead of it.
 Keep the first comprehension failure separate from later author advice.
 This is a prototype selection. No proposed replacement meets all
 [#437](https://github.com/kmmbvnr/brainlint/issues/437) promotion gates.
@@ -27,10 +59,10 @@ Existing software and defaults remain unchanged.
 
 | Rule | First implementation | Place in the rewrite |
 |---|---|---|
-| LOD003 | Full-document Astra proposals, prefix verification | First prototype |
-| LOD002 | Whole-text Luna candidates, prefix check against prior facts | Second prototype |
-| REF001 | Joint Luna review, explicit anchor check | Third prototype |
-| MIS001 | Incremental Luna with a belief record and separate verification | Alongside REF001, only with a supplied belief |
+| LOD003 | Full-document proposals, prefix verification | First prototype |
+| LOD002 | Whole-text candidates, prefix check against prior facts | Second prototype |
+| REF001 | Joint review, explicit anchor check | Third prototype |
+| MIS001 | Incremental review with a belief record and separate verification | Alongside REF001, only with a supplied belief |
 | QUD002 | Extract questions and bind sources by reader and section | Experimental |
 | QUD001 | Check purpose against visible structure | Opt-in experiment |
 | QUD003 | Group unresolved dependencies from QUD002 | No separate warning |
@@ -41,7 +73,7 @@ Existing software and defaults remain unchanged.
 
 ## Why change the original plan?
 
-On [eight long documents](https://github.com/kmmbvnr/brainlint/pull/468)
+On [eight long documents](../skill-study/README.md)
 the CLI delivered 70 jointly accepted diagnoses in 200 messages.
 **66 of those 70 were terms.** A whole-text gpt-6-luna reader at low
 effort, before checking, identified 16 missing steps and seven belief
@@ -64,8 +96,7 @@ judge hit quota. On the original 205 proposals the planned pair gave
 CLI and sequential 12 and ten useful edits versus 17 and five with
 the replacement judge. The full comparison uses the replacement on
 every case. It cannot isolate the effect of prompt, host or model.
-A stronger native skill remains open. Use the CLI for replay and
-automation regardless of which detector wins.
+A stronger native skill remains open. Both designs need offline replay.
 
 1. **The cheap screen can discard the target.** I replayed shipped Stage 1
    and counted calls to Stage 2 at each premarked positive. In #455
@@ -114,14 +145,16 @@ runs are dependent. These panels are retired. [Counts by language](screen.txt).
 
 ## What to build
 
-For each relation below, the verdict concerns the proposed new default.
+Model names describe the tested baselines. The host supplies the model
+in a skill. For structural and deferred methods without a supported
+model comparison, no model selection follows. For each relation below, the verdict concerns the proposed new default.
 **Fail** means the observed route violates a gate. **Insufficient**
 means there is no qualifying test of the selected implementation.
 A failed baseline does not establish that an alternative works.
 
 ### LOD003 — undefined term
 
-Use direct Astra to propose terms and first uses, retaining exact spans.
+Read the whole document to propose terms and first uses, retaining exact spans.
 For each candidate collect any prior definition, table row, relevant
 code and explicit reader mastery. Ask whether the meaning needed for
 the current action follows from those sources. An occurrence by itself
@@ -133,7 +166,7 @@ gloss gets its own span and cannot establish earlier mastery.
 reproducibility of ever-emitted sentence cells for direct Astra and
 the shipped reader. This covers the whole arm. The strongest specific
 signal is 23/24 exact term hits and 0/336 term alerts on controls in
-#438. The same arm made 70 premise suggestions on those controls.
+#438. The same arm made 72 premise suggestions on 70 control readings.
 In [#460](../term-routing/README.md), term-only Astra gave 24/24
 useful exact standard definitions or repairs and 21/24 local repairs.
 Across both sets Astra hit 45/48 exact targets and CLI hit 16/48.
@@ -156,9 +189,9 @@ at lower cost. Evaluate external writing on the same findings separately.
 
 ### LOD002 — missing premise
 
-Run a whole-text Luna reader for candidate conclusions, instructions
+Run a whole-text reader for candidate conclusions, instructions
 and implicit transitions. Independently check each against the prefix
-with incremental Luna. Compare with prefix-only discovery to measure
+in a fresh context. Compare with prefix-only discovery to measure
 what the whole reader overlooks when explanations come later. Carry the claim, the nearest supporting
 span and the explicit prior. When the connection is absent, record the unsupported
 step and its dependencies. Preserve uncertainty if several premises
@@ -171,7 +204,7 @@ different prompts. **Fail** for unguarded advice on agreed harm.
 
 ### REF001 — unresolved reference
 
-Choose joint Luna candidate review with MIS001 when there is a stated
+Choose joint candidate review with MIS001 when there is a stated
 belief. For each reference retain the possible anchors in the prefix,
 their roles and distinguishing facts. Include definite descriptions,
 omitted subjects and pronouns. Cheap language cues can add candidates.
@@ -190,7 +223,7 @@ control silence or increasing resources per confirmed diagnosis.
 
 ### MIS001 — stated misconception
 
-Use incremental Luna to check the belief at the first prediction.
+Use the prefix to check the belief at the first prediction.
 Include whole-text conflict candidates from the same pass as LOD002
 and test the added coverage against the incremental baseline.
 Share candidate extraction with REF001 where possible. Keep a separate
@@ -220,7 +253,7 @@ is outside this design decision.
 
 ### RED001 — expendable repetition
 
-Use direct Astra to locate repeated contributions in a section.
+Read the full section to locate repeated contributions within it.
 Trace each condition, exception, motivating question and instruction
 to another supporting span in the document. Prefer marking the later
 occurrence when both play the same role. Abstain if an answer would
@@ -326,7 +359,7 @@ reader validation.
    proposal needs a fresh prefix check without the proposed explanation
    or later text. Measure lost candidates at every boundary.
 3. Give each finding an ID, rule, reader goal, first affected span,
-   supporting spans, missing information and uncertainty. Save the
+   supporting spans, missing information, uncertainty, next step and limits. Save the
    visible prefix boundary at sentence level. A fresh reader sees
    only the profile and prefix. Link later resolutions by ID. Group
    duplicate findings without losing per-reader evidence. Rank by
