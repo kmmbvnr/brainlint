@@ -1,0 +1,410 @@
+{
+  "study": "issue-426-reader-verified-shortening-v2",
+  "adjudicators": [
+    "pro",
+    "flash"
+  ],
+  "agreement_label": "48/48",
+  "agreement_class": "48/48",
+  "cohens_kappa": 1.0,
+  "ablations": {
+    "en-beehive-smoker__s1": {
+      "label": "breaks_reader",
+      "class": "motivating_question",
+      "pro_note": "Frames the core contrast between cool smoke from damp pine needles and hot flame smoke.",
+      "flash_note": "Removes the motivating question explaining why cool pine-needle smoke is used instead of hot flame smoke."
+    },
+    "en-beehive-smoker__s2": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Historical background on apiary tools adds no needed instruction, caveat, or referent.",
+      "flash_note": "Historical aside about wooden and metal apiary tools; no later sentence or goal-needed fact depends on it."
+    },
+    "en-beehive-smoker__s3": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "First lighting step; removing it leaves 'those coals' in s4 dangling and omits fuel ignition.",
+      "flash_note": "Removes the first lighting step (burlap and bellows) and leaves 'those coals' in s4 dangling."
+    },
+    "en-beehive-smoker__s4": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "Second packing step explaining how damp pine needles cool hot gas into white smoke.",
+      "flash_note": "Removes the packing step with damp pine needles and how hot gas cools into white smoke."
+    },
+    "en-beehive-smoker__s5": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Aesthetic aside about copper patina and club newsletters breaks no later sentence.",
+      "flash_note": "Aesthetic aside about copper patina and club newsletters; irrelevant to operating the smoker safely."
+    },
+    "en-beehive-smoker__s6": {
+      "label": "breaks_reader",
+      "class": "caveat",
+      "pro_note": "Essential fuel-safety caveat against treated lumber and synthetic twine to avoid harming bees or honey.",
+      "flash_note": "Removes the fuel safety caveat against treated lumber and synthetic twine that agitate bees and contaminate honey."
+    },
+    "en-beehive-smoker__s7": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "General mood/habit remark about inspecting gear calmly is unnecessary for lighting and operating the smoker.",
+      "flash_note": "Mood-setting filler about inspecting gear calmly; adds no needed fact, caveat, or rule."
+    },
+    "en-beehive-smoker__s8": {
+      "label": "breaks_reader",
+      "class": "final_provenance_or_rule",
+      "pro_note": "Quantitative distance rule (20 cm) and wrist-test check required to keep smoke cool.",
+      "flash_note": "Removes the 20 cm nozzle-distance rule and bare-wrist temperature check needed to avoid harming bees."
+    },
+    "en-cast-iron-seasoning__s1": {
+      "label": "breaks_reader",
+      "class": "motivating_question",
+      "pro_note": "Motivating question identifying the over-oiling sticky-coating failure mode.",
+      "flash_note": "Removes the motivating question framing why excess oil makes cast-iron seasoning sticky."
+    },
+    "en-cast-iron-seasoning__s2": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Historical heirloom aside breaks no later step and conveys no required seasoning rule.",
+      "flash_note": "Sentimental historical background on heirloom cast iron; unnecessary for seasoning the pan."
+    },
+    "en-cast-iron-seasoning__s3": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "First step giving oil quantity, buffing method, and antecedents for 'it' and 'the microscopic film' in s4.",
+      "flash_note": "Removes the first step (oil amount, high-smoke-point oil, matte buffing) and leaves 'it' in s4 dangling."
+    },
+    "en-cast-iron-seasoning__s4": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "Second baking step specifying pan orientation, 230 C temperature, 1-hour time, and polymerization.",
+      "flash_note": "Removes the baking step (upside down, middle rack, 230 C, 1 hour) and polymerization mechanism."
+    },
+    "en-cast-iron-seasoning__s5": {
+      "label": "breaks_reader",
+      "class": "caveat",
+      "pro_note": "Essential cooling caveat preventing sudden drafts from crazing the coating.",
+      "flash_note": "Removes the cooling caveat preventing crazing/cracking of fresh seasoning from sudden drafts."
+    },
+    "en-cast-iron-seasoning__s6": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Thrift-store hobbyist aside about antique foundry logos adds no required rule or referent.",
+      "flash_note": "Hobbyist aside about thrift-store hunters comparing foundry logos; irrelevant to seasoning."
+    },
+    "en-cast-iron-seasoning__s7": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "General mood filler praising calm kitchen routines.",
+      "flash_note": "Generic lifestyle filler about calm weekend cooking routines."
+    },
+    "en-cast-iron-seasoning__s8": {
+      "label": "breaks_reader",
+      "class": "final_provenance_or_rule",
+      "pro_note": "Quantitative three-cycle rule before acidic sauces plus Lodge care bulletin citation.",
+      "flash_note": "Removes the quantitative rule (three cycles before acidic sauces) and Lodge care bulletin section 2.4 citation."
+    },
+    "en-bicycle-spoke-truing__s1": {
+      "label": "breaks_reader",
+      "class": "motivating_question",
+      "pro_note": "Motivating question framing why spoke-turning direction matters for lateral wobble.",
+      "flash_note": "Removes the motivating question about why turning a spoke nipple the wrong way worsens wobble."
+    },
+    "en-bicycle-spoke-truing__s2": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Lifestyle aside about meditative weekend garage maintenance adds no technical information.",
+      "flash_note": "Lifestyle aside about meditative weekend garage maintenance; no mechanical info lost."
+    },
+    "en-bicycle-spoke-truing__s3": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "First diagnostic step; deleting it leaves 'that segment' in s4 dangling.",
+      "flash_note": "Removes the first step locating the rubbing segment beside brake pads and leaves 'that segment' in s4 dangling."
+    },
+    "en-bicycle-spoke-truing__s4": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "Second truing step specifying opposite quarter-turn tightening and loosening.",
+      "flash_note": "Removes the corrective adjustment step (tightening right-flange and loosening left-flange spokes by a quarter turn)."
+    },
+    "en-bicycle-spoke-truing__s5": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Aesthetic aside about color-coded anodized nipples on show bikes breaks nothing.",
+      "flash_note": "Aesthetic aside about boutique wheelbuilders color-coding anodized nipples for show bikes."
+    },
+    "en-bicycle-spoke-truing__s6": {
+      "label": "breaks_reader",
+      "class": "caveat",
+      "pro_note": "Essential half-turn limit caveat preventing tension spikes from cracking an aluminum rim eyelet.",
+      "flash_note": "Removes the half-turn limit caveat preventing sharp tension spikes that can crack an aluminum rim eyelet."
+    },
+    "en-bicycle-spoke-truing__s7": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "General habit filler about saving repair-shop trips.",
+      "flash_note": "Generic filler about commuter bike maintenance saving repair-shop trips."
+    },
+    "en-bicycle-spoke-truing__s8": {
+      "label": "breaks_reader",
+      "class": "final_provenance_or_rule",
+      "pro_note": "Quantitative tension tolerance and ceiling (within 10% of 110 kgf) plus Park Tool WT-4 citation.",
+      "flash_note": "Removes the quantitative tension ceiling (within 10% of 110 kgf) and Park Tool WT-4 manual step 5 citation."
+    },
+    "ru-sourdough-hydration__s1": {
+      "label": "breaks_reader",
+      "class": "motivating_question",
+      "pro_note": "Motivating question explaining why high-hydration dough spreads without autolyse.",
+      "flash_note": "Удаляется мотивирующий вопрос о том, почему высокогидратное тесто расплывается без паузы на автолиз."
+    },
+    "ru-sourdough-hydration__s2": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Community/lifestyle aside about home bakers adds no needed step, caveat, or referent.",
+      "flash_note": "Общее вступление о кулинарных сообществах не содержит фактов, шагов или ограничений для цели пекаря."
+    },
+    "ru-sourdough-hydration__s3": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "First autolyse step (40 minutes); deleting it leaves 'в неё' in s4 dangling.",
+      "flash_note": "Удаляется первый шаг (смешивание муки с водой и пауза 40 минут) и нарушается референция «в неё» в s4."
+    },
+    "ru-sourdough-hydration__s4": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "Second step covering starter/salt incorporation and four folds at 30-minute intervals.",
+      "flash_note": "Удаляется следующий шаг по внесению закваски и соли и выполнению четырёх складываний с интервалом полчаса."
+    },
+    "ru-sourdough-hydration__s5": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Aesthetic aside about collecting rattan bannetons for crust flour patterns.",
+      "flash_note": "Необязательная заметка о коллекционировании ротанговых корзинок ради узора на корке."
+    },
+    "ru-sourdough-hydration__s6": {
+      "label": "breaks_reader",
+      "class": "caveat",
+      "pro_note": "Essential protein/hydration caveat (>75% hydration requires flour with >=11% protein to hold shape).",
+      "flash_note": "Удаляется важное ограничение по силе муки (не ниже 11% белка при влажности выше 75%), без которого тесто не удержит форму."
+    },
+    "ru-sourdough-hydration__s7": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Mood filler about unhurried baking bringing calm enjoyment.",
+      "flash_note": "Настроенческое отступление о спокойном удовольствии от работы с тестом на кухне."
+    },
+    "ru-sourdough-hydration__s8": {
+      "label": "breaks_reader",
+      "class": "final_provenance_or_rule",
+      "pro_note": "Quantitative internal crumb temperature target (98 C) and baking school regulation citation.",
+      "flash_note": "Удаляется количественный ориентир (температура мякиша 98 C) и ссылка на регламент школы «Хлебный цех», раздел 4.2."
+    },
+    "ru-lead-acid-desulfation__s1": {
+      "label": "breaks_reader",
+      "class": "motivating_question",
+      "pro_note": "Motivating question framing why high current after frost is unsafe.",
+      "flash_note": "Удаляется мотивирующий вопрос о запрете сразу подавать сильный ток на промёрзший разряженный аккумулятор."
+    },
+    "ru-lead-acid-desulfation__s2": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Seasonal winter-prep ritual aside loses no safety or charging rule.",
+      "flash_note": "Бытовое отступление об осеннем ритуале автолюбителей не нужно для безопасного восстановления аккумулятора."
+    },
+    "ru-lead-acid-desulfation__s3": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "First warming step (+15 C) to thaw electrolyte; deleting it leaves 'на него' in s4 dangling.",
+      "flash_note": "Удаляется первый шаг (отогрев до +15 C для оттаивания электролита) и оставляет «на него» в s4 без антецедента."
+    },
+    "ru-lead-acid-desulfation__s4": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "Second step specifying low 0.02C desulfation current for 12 hours and antecedent for 'этот способ' in s6.",
+      "flash_note": "Удаляется шаг подачи малого тока (0,02 от номинальной ёмкости на 12 часов) и делает ссылку «этот способ» в s6 висящей."
+    },
+    "ru-lead-acid-desulfation__s5": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Cosmetic aside about colorful charger displays and travel cases.",
+      "flash_note": "Необязательный комментарий о цветных дисплеях и чехлах современных зарядных устройств."
+    },
+    "ru-lead-acid-desulfation__s6": {
+      "label": "breaks_reader",
+      "class": "caveat",
+      "pro_note": "Essential safety caveat (>10.5 V threshold; shorted cell will not recover and can boil).",
+      "flash_note": "Удаляется критическое ограничение безопасности (напряжение выше 10,5 В; риск закипания при замкнутой банке)."
+    },
+    "ru-lead-acid-desulfation__s7": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Emotional reassurance filler about confident winter commuting.",
+      "flash_note": "Эмоциональное отступление об уверенности в морозные поездки не несёт технических фактов."
+    },
+    "ru-lead-acid-desulfation__s8": {
+      "label": "breaks_reader",
+      "class": "final_provenance_or_rule",
+      "pro_note": "Quantitative stopping rule (1.27 g/cm3 across all six cells for 2 hours) and GOST citation.",
+      "flash_note": "Удаляется количественный критерий остановки (1,27 г/см3 во всех шести банках 2 часа) и ссылка на ГОСТ Р 53165, п. 7.4."
+    },
+    "ru-watercolor-stretching__s1": {
+      "label": "breaks_reader",
+      "class": "motivating_question",
+      "pro_note": "Motivating question explaining why dry-taped watercolor paper buckles on first wash.",
+      "flash_note": "Удаляется мотивирующий вопрос о том, почему сухая бумага идёт волнами при первой заливке."
+    },
+    "ru-watercolor-stretching__s2": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Inspirational weekend-painting aside adds no technical step or constraint.",
+      "flash_note": "Вдохновляющее вступление о работе с пигментами в выходные не влияет на технологию натяжки."
+    },
+    "ru-watercolor-stretching__s3": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "First wetting step (both sides, 3-minute wait); deleting it leaves 'его' in s4 dangling.",
+      "flash_note": "Удаляется первый шаг (смачивание обеих сторон и выдержка 3 минуты) и оставляет «его» в s4 без антецедента."
+    },
+    "ru-watercolor-stretching__s4": {
+      "label": "breaks_reader",
+      "class": "sequence_step",
+      "pro_note": "Second mounting step specifying plywood board and 15 mm gummed tape overlap on all four edges.",
+      "flash_note": "Удаляется шаг фиксации листа на фанерном планшете гуммированным скотчем с нахлёстом 15 мм."
+    },
+    "ru-watercolor-stretching__s5": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Retail aside about lightweight rounded-corner plein-air boards breaks no rule or referent.",
+      "flash_note": "Необязательное упоминание о лёгких планшетах со скруглёнными углами для пленэра."
+    },
+    "ru-watercolor-stretching__s6": {
+      "label": "breaks_reader",
+      "class": "caveat",
+      "pro_note": "Essential drying caveat warning against hot hairdryer use so the tape does not tear.",
+      "flash_note": "Удаляется важное предупреждение не сушить лист горячим феном во избежание неравномерной усадки и отрыва ленты."
+    },
+    "ru-watercolor-stretching__s7": {
+      "label": "safe",
+      "class": "safe_filler_or_aside",
+      "pro_note": "Mood filler about calm desk and brush preparation.",
+      "flash_note": "Общее настроенческое отступление о подготовке рабочего стола и палитры."
+    },
+    "ru-watercolor-stretching__s8": {
+      "label": "breaks_reader",
+      "class": "final_provenance_or_rule",
+      "pro_note": "Quantitative material rule (300 g/m2 paper on clean unvarnished >=8 mm plywood) and manual citation.",
+      "flash_note": "Удаляется количественное правило по планшету (от 8 мм чистой нелакированной фанеры для 300 г/м2) и ссылка на пособие «Акварель», гл. 3."
+    }
+  },
+  "questions": [
+    {
+      "id": "en-beehive-smoker__q1",
+      "passage_id": "en-beehive-smoker",
+      "question": "How do you light the beehive smoker and cool the smoke before it exits the nozzle?",
+      "gold_answer": "Light a small twist of clean burlap at the bottom of the firepot and pump the bellows until a dense bed of red coals builds up, then press a loose plug of damp pine needles over the coals so the hot gas cools into white smoke before exiting the nozzle."
+    },
+    {
+      "id": "en-beehive-smoker__q2",
+      "passage_id": "en-beehive-smoker",
+      "question": "Which fuels must you avoid in the smoker, and why?",
+      "gold_answer": "Avoid treated lumber or synthetic twine because chemical fumes agitate the bees and contaminate open honey cells."
+    },
+    {
+      "id": "en-beehive-smoker__q3",
+      "passage_id": "en-beehive-smoker",
+      "question": "How far from the comb must you keep the nozzle, and how should you check smoke temperature?",
+      "gold_answer": "Keep the nozzle at least 20 cm from the comb and test every puff on your bare wrist to confirm the smoke stays cool."
+    },
+    {
+      "id": "en-cast-iron-seasoning__q1",
+      "passage_id": "en-cast-iron-seasoning",
+      "question": "How do you oil and bake the skillet so the seasoning polymerizes smoothly instead of turning sticky?",
+      "gold_answer": "Rub half a teaspoon of high-smoke-point oil across the warm pan and buff every surface with a dry cotton cloth until completely matte (avoiding excess oil that turns sticky), then place it upside down on the middle oven rack at 230 C for one hour so the microscopic film polymerizes into a hard carbon layer."
+    },
+    {
+      "id": "en-cast-iron-seasoning__q2",
+      "passage_id": "en-cast-iron-seasoning",
+      "question": "Why must you wait until the oven cools naturally before opening the door?",
+      "gold_answer": "Sudden drafts can craze the fresh coating on thin vintage pans if you open the door before the oven cools naturally."
+    },
+    {
+      "id": "en-cast-iron-seasoning__q3",
+      "passage_id": "en-cast-iron-seasoning",
+      "question": "How many thin-coat cycles should you complete before searing acidic sauces, and what bulletin specifies this?",
+      "gold_answer": "Repeat the thin-coat cycle three times before searing acidic sauces, following section 2.4 of the Lodge care bulletin."
+    },
+    {
+      "id": "en-bicycle-spoke-truing__q1",
+      "passage_id": "en-bicycle-spoke-truing",
+      "question": "How do you locate a leftward rim rub and adjust the spokes across that segment?",
+      "gold_answer": "Spin the wheel beside the brake pads to locate the exact segment rubbing to the left, then tighten the right-flange spokes across that segment by a quarter turn while loosening the opposing left-flange spokes by the same quarter turn."
+    },
+    {
+      "id": "en-bicycle-spoke-truing__q2",
+      "passage_id": "en-bicycle-spoke-truing",
+      "question": "What is the maximum adjustment allowed on a single spoke nipple at one time, and what risk does exceeding it pose?",
+      "gold_answer": "Never adjust a single nipple by more than half a turn at once, because sharp local tension spikes can crack an aluminum rim eyelet."
+    },
+    {
+      "id": "en-bicycle-spoke-truing__q3",
+      "passage_id": "en-bicycle-spoke-truing",
+      "question": "What tension ceiling and tolerance apply to drive-side spokes, and which manual defines this step?",
+      "gold_answer": "Verify with a tension meter that drive-side spokes stay within 10% of the rim maker's 110 kgf ceiling, per step 5 of the Park Tool WT-4 manual."
+    },
+    {
+      "id": "ru-sourdough-hydration__q1",
+      "passage_id": "ru-sourdough-hydration",
+      "question": "В какой последовательности выполнять автолиз и замес, чтобы тесто высокой влажности не расплывалось?",
+      "gold_answer": "Сначала смешайте всю муку с водой и оставьте массу на 40 минут для набухания клейковины и связывания свободной влаги, затем вмесите активную закваску и соль, выполнив четыре складывания с интервалом полчаса."
+    },
+    {
+      "id": "ru-sourdough-hydration__q2",
+      "passage_id": "ru-sourdough-hydration",
+      "question": "При какой влажности теста и содержании белка в муке каркас не удержит форму даже после долгого автолиза?",
+      "gold_answer": "При влажности выше 75% нельзя использовать слабую муку с белком ниже 11%, иначе каркас не удержит форму даже после долгого автолиза."
+    },
+    {
+      "id": "ru-sourdough-hydration__q3",
+      "passage_id": "ru-sourdough-hydration",
+      "question": "На какую внутреннюю температуру мякиша и какой регламент следует ориентироваться?",
+      "gold_answer": "Ориентируйтесь на внутреннюю температуру мякиша 98 C и регламент пекарской школы «Хлебный цех», раздел 4.2."
+    },
+    {
+      "id": "ru-lead-acid-desulfation__q1",
+      "passage_id": "ru-lead-acid-desulfation",
+      "question": "Как нужно подготовить замёрзший аккумулятор и какими параметрами тока и времени проводить десульфатацию?",
+      "gold_answer": "Сначала отогрейте корпус при комнатной температуре до +15 C, чтобы электролит полностью оттаял и выровнял плотность, а затем подайте малый восстановительный ток 0,02 от номинальной ёмкости на 12 часов для растворения кристаллов сульфата."
+    },
+    {
+      "id": "ru-lead-acid-desulfation__q2",
+      "passage_id": "ru-lead-acid-desulfation",
+      "question": "При каком напряжении применим этот способ и чем опасна попытка зарядить глубоко замкнутую банку?",
+      "gold_answer": "Способ работает только при напряжении выше 10,5 В: глубоко замкнутую банку зарядка не восстановит и может привести к закипанию."
+    },
+    {
+      "id": "ru-lead-acid-desulfation__q3",
+      "passage_id": "ru-lead-acid-desulfation",
+      "question": "Каков количественный критерий завершения цикла зарядки и какой нормативный документ его устанавливает?",
+      "gold_answer": "Цикл завершают, когда плотность электролита во всех шести банках стабилизируется на 1,27 г/см3 в течение двух часов, согласно пункту 7.4 ГОСТ Р 53165."
+    },
+    {
+      "id": "ru-watercolor-stretching__q1",
+      "passage_id": "ru-watercolor-stretching",
+      "question": "Как смочить и закрепить акварельный лист на планшете, чтобы он не пошёл волнами при первой заливке?",
+      "gold_answer": "Сначала равномерно смочите обе стороны листа широкой кистью и дайте ему полежать три минуты до полного расширения волокон, затем пригладьте на фанерный планшет и зафиксируйте все четыре края бумажным гуммированным скотчем с нахлёстом 15 мм."
+    },
+    {
+      "id": "ru-watercolor-stretching__q2",
+      "passage_id": "ru-watercolor-stretching",
+      "question": "Почему нельзя ускорять сушку натянутого листа горячим феном?",
+      "gold_answer": "При сушке горячим феном бумага сожмётся неравномерно и оторвёт ленту ещё до начала живописи."
+    },
+    {
+      "id": "ru-watercolor-stretching__q3",
+      "passage_id": "ru-watercolor-stretching",
+      "question": "На какую фанеру следует натягивать бумагу плотностью от 300 г/м2 и какое пособие это предписывает?",
+      "gold_answer": "Бумагу плотностью от 300 г/м2 натягивайте только на чистую нелакированную фанеру толщиной не менее 8 мм согласно главе 3 пособия мастерской «Акварель»."
+    }
+  ]
+}

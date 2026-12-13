@@ -1,4 +1,4 @@
-"""Offline unit tests for experimental reader-verified shortening (#401)."""
+"""Offline unit tests for experimental reader-verified shortening (#401, #426)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ from brainlint.shorten import (
     ShortenVerifier,
     format_shorten_json,
     format_shorten_text,
-    mark_dependent_candidates,
     remove_sentences_from_text,
     shorten_document,
 )
@@ -60,32 +59,6 @@ def _cfg(lang: str = "en"):
     )
 
 
-def test_layer1_marks_anaphor_and_unique_lexical_chain_en_and_ru():
-    en_text = (
-        "# Setup\n\n"
-        "A siphon tube draws water over the rim.\n\n"
-        "Fill it completely before opening the valve.\n\n"
-        "Check that the siphon stays submerged.\n"
-    )
-    _, en_sents = split_source(make_source("en.md", en_text, "markdown"))
-    marked = mark_dependent_candidates(en_sents, 0, "en")
-    by_id = {s.id: tags for s, tags in marked}
-    assert "anaphor" in by_id[en_sents[1].id]
-    assert "lexical_chain" in by_id[en_sents[2].id]
-
-    ru_text = (
-        "# Настройка\n\n"
-        "Сифонный шланг перекачивает воду через край.\n\n"
-        "Сначала полностью заполните его водой.\n\n"
-        "Следите, чтобы сифонный конец не выходил на воздух.\n"
-    )
-    _, ru_sents = split_source(make_source("ru.md", ru_text, "markdown"))
-    ru_marked = mark_dependent_candidates(ru_sents, 0, "ru")
-    ru_by_id = {s.id: tags for s, tags in ru_marked}
-    assert "anaphor" in ru_by_id[ru_sents[1].id]
-    assert "lexical_chain" in ru_by_id[ru_sents[2].id]
-
-
 def test_remove_sentences_drops_emptied_section_heading():
     text = "# Part One\n\nKeep this step.\n\n# Part Two\n\nFiller only.\n"
     src = make_source("doc.md", text, "markdown")
@@ -97,7 +70,7 @@ def test_remove_sentences_drops_emptied_section_heading():
     assert dropped == ["Part Two"]
 
 
-def test_verifier_requires_k2_consensus_and_blocks_caveat_and_dependency():
+def test_comparative_verifier_refuses_on_any_unsafe_and_records_blocker():
     text = (
         "# Water Filter\n\n"
         "Good habits matter every day.\n\n"
@@ -110,44 +83,57 @@ def test_verifier_requires_k2_consensus_and_blocks_caveat_and_dependency():
     secs, sents = split_source(src)
     persona = cfg.require_personas().personas[0]
 
-    # Noisy 1-of-2 YES on filler s1 must NOT block (requires k=2 consensus).
-    call_count = {"cav": 0}
+    # A single unsafe vote out of k=2 MUST refuse the cut (#426).
+    call_count = {"borderline": 0}
 
     def handler(name, payload, _idx):
-        if name == "shorten_dependency_check":
-            if (
-                "carbon cartridge" in payload["removed_sentence"]
-                and "Replace it" in payload["target_sentence"]
-            ):
+        assert name == "shorten_comparative_check"
+        assert "original_text" in payload and "shortened_text" in payload
+        assert "original_sentences" in payload
+        rem = payload["removed_sentence"]
+        if "Good habits" in rem:
+            return {
+                "safe": True,
+                "blocking_sentence_id": "",
+                "kind": "none",
+                "reason": "Pure filler.",
+            }
+        if "carbon cartridge" in rem:
+            call_count["borderline"] += 1
+            # 1 of 2 returns safe=False -> must still refuse!
+            if call_count["borderline"] == 1:
                 return {
-                    "relies": True,
-                    "what": "referent",
+                    "safe": False,
+                    "blocking_sentence_id": sents[3].id,
+                    "kind": "dependency",
                     "reason": "'it' refers to carbon cartridge.",
                 }
-            return {"relies": False, "what": "none", "reason": ""}
-        if name == "shorten_caveat_value_check":
-            if "Good habits" in payload["removed_sentence"]:
-                call_count["cav"] += 1
-                return {"blocks": call_count["cav"] == 1, "kind": "needed_fact", "reason": "noisy"}
-            if "cold tap water" in payload["removed_sentence"]:
-                return {"blocks": True, "kind": "caveat", "reason": "Limits scope to cold water."}
-            return {"blocks": False, "kind": "none", "reason": ""}
-        raise AssertionError(name)
+            return {"safe": True, "blocking_sentence_id": "", "kind": "none", "reason": "ok"}
+        if "cold tap water" in rem:
+            return {
+                "safe": False,
+                "blocking_sentence_id": "invalid_id",
+                "kind": "caveat",
+                "reason": "Limits scope to cold water.",
+            }
+        return {"safe": True, "blocking_sentence_id": "", "kind": "none", "reason": "ok"}
 
     verifier = ShortenVerifier(cfg, client=FakeShortenClient(handler), k=2)
-    # s1 filler: allowed despite 1-of-2 noisy YES
+    # s1 filler: 2/2 safe -> allowed
     v_filler = verifier.verify_cut(text, sents, secs, 0, persona)
     assert v_filler.allowed is True
-    # s2 antecedent: blocked by Layer 2a dependency on s4
+    # s2 antecedent: 1-of-2 unsafe -> refused with blocking sentence s4
     v_dep = verifier.verify_cut(text, sents, secs, 1, persona)
     assert v_dep.allowed is False
-    assert v_dep.block_layer == "layer2a_dependency"
+    assert v_dep.block_layer == "comparative"
+    assert v_dep.block_kind == "dependency"
     assert v_dep.blocked_by == sents[3].id
-    # s3 caveat: blocked by Layer 2b caveat check
+    # s3 caveat: invalid blocking_sentence_id falls back to cut sentence ID
     v_cav = verifier.verify_cut(text, sents, secs, 2, persona)
     assert v_cav.allowed is False
-    assert v_cav.block_layer == "layer2b_caveat_or_value"
+    assert v_cav.block_layer == "comparative"
     assert v_cav.block_kind == "caveat"
+    assert v_cav.blocked_by == sents[2].id
 
 
 def test_shorten_document_and_cli_never_overwrite_input(monkeypatch, tmp_path):
@@ -171,12 +157,20 @@ def test_shorten_document_and_cli_never_overwrite_input(monkeypatch, tmp_path):
     def handler(name, payload, _idx):
         if name == "shorten_propose_cuts":
             return {"candidates": ["s1", "s2"]}
-        if name == "shorten_dependency_check":
-            return {"relies": False, "what": "none", "reason": ""}
-        if name == "shorten_caveat_value_check":
+        if name == "shorten_comparative_check":
             if "12 Nm" in payload["removed_sentence"]:
-                return {"blocks": True, "kind": "needed_fact", "reason": "Torque value required."}
-            return {"blocks": False, "kind": "none", "reason": ""}
+                return {
+                    "safe": False,
+                    "blocking_sentence_id": "s2",
+                    "kind": "needed_fact",
+                    "reason": "Torque value required.",
+                }
+            return {
+                "safe": True,
+                "blocking_sentence_id": "",
+                "kind": "none",
+                "reason": "General framing filler.",
+            }
         raise AssertionError(name)
 
     fake = FakeShortenClient(handler)

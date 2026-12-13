@@ -1,18 +1,13 @@
-"""Experimental reader-verified shortening (#401).
+"""Experimental reader-verified shortening (#401, #426).
 
-An LLM (or explicit enumeration) proposes candidate sentence cuts, and a layered
-per-persona verifier checks each cut before accepting it:
+An LLM (or explicit enumeration) proposes candidate sentence cuts, and a comparative
+whole-passage per-persona verifier checks each cut before accepting it:
 
-- Layer 1 (deterministic, no LLM): marks later sentences in the same section (and the
-  first two sentences of the following section) that contain an anaphor/demonstrative
-  or reuse a content word whose only earlier occurrence was in the removed sentence.
-- Layer 2a (comparative dependency check, k >= 2 consensus): asks whether each marked
-  later sentence relies on something only the removed sentence provided (referent,
-  definition, motivating question, contrast, step, number, or source).
-- Layer 2b (caveat & self-value check, k >= 2 consensus): asks whether the removed
-  sentence hedges, limits, attributes, or corrects a claim that remains, or carries a
-  concrete fact, source, condition, lookup entry, example, or step needed for the
-  reader's goal that the remaining text does not state.
+- The verifier receives the full original text (with sentence IDs), the shortened
+  candidate text after removal, the removed sentence, and the reader profile/goal.
+- It runs k = 2 independent checks asking whether deleting the sentence is safe for
+  this reader without breaking any later sentence or losing a caveat or needed fact,
+  and refuses the cut on ANY unsafe verdict.
 
 Never modifies the user's input file in place; returns shortened text plus a complete
 accepted/refused cut log with blocking sentence and reason per persona.
@@ -37,255 +32,43 @@ if TYPE_CHECKING:
 
 _WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁё0-9]+")
 
-# General closed-class anaphors, demonstratives, and back-reference cues (EN + RU).
-_ANAPHOR_CUES: dict[str, frozenset[str]] = {
-    "en": frozenset(
-        {
-            "it",
-            "its",
-            "itself",
-            "they",
-            "them",
-            "their",
-            "theirs",
-            "this",
-            "these",
-            "those",
-            "that",
-            "such",
-            "above",
-            "former",
-            "latter",
-            "same",
-            "thereby",
-            "therefore",
-            "thus",
-            "hence",
-            "otherwise",
-            "instead",
-        }
-    ),
-    "ru": frozenset(
-        {
-            "он",
-            "она",
-            "оно",
-            "они",
-            "его",
-            "её",
-            "ее",
-            "их",
-            "ему",
-            "ей",
-            "им",
-            "ним",
-            "ней",
-            "ними",
-            "этот",
-            "эта",
-            "это",
-            "эти",
-            "этого",
-            "этой",
-            "этих",
-            "этим",
-            "эту",
-            "такой",
-            "такая",
-            "такое",
-            "такие",
-            "такого",
-            "таких",
-            "таким",
-            "тот",
-            "та",
-            "то",
-            "те",
-            "того",
-            "той",
-            "тех",
-            "выше",
-            "указанный",
-            "указанная",
-            "указанное",
-            "указанные",
-            "указанного",
-            "указанной",
-            "указанных",
-            "данный",
-            "данная",
-            "данное",
-            "данные",
-            "поэтому",
-            "иначе",
-            "также",
-            "напротив",
-            "однако",
-        }
-    ),
-}
-
-_STOPWORDS: dict[str, frozenset[str]] = {
-    "en": frozenset(
-        {
-            "with",
-            "from",
-            "that",
-            "this",
-            "they",
-            "them",
-            "their",
-            "have",
-            "been",
-            "were",
-            "will",
-            "would",
-            "could",
-            "should",
-            "into",
-            "onto",
-            "over",
-            "under",
-            "when",
-            "where",
-            "which",
-            "while",
-            "what",
-            "about",
-            "after",
-            "before",
-            "between",
-            "through",
-            "during",
-            "without",
-            "within",
-            "because",
-            "only",
-            "also",
-            "more",
-            "most",
-            "very",
-            "just",
-            "than",
-            "then",
-            "each",
-            "every",
-            "some",
-            "other",
-            "does",
-            "make",
-            "made",
-        }
-    ),
-    "ru": frozenset(
-        {
-            "быть",
-            "есть",
-            "было",
-            "были",
-            "будет",
-            "если",
-            "чтобы",
-            "когда",
-            "того",
-            "этого",
-            "этой",
-            "этих",
-            "через",
-            "после",
-            "перед",
-            "между",
-            "более",
-            "очень",
-            "только",
-            "также",
-            "может",
-            "можно",
-            "нужно",
-            "надо",
-            "всех",
-            "этом",
-            "свои",
-            "свой",
-            "своей",
-            "своих",
-            "который",
-            "которая",
-            "которое",
-            "которые",
-            "которого",
-            "которой",
-            "которых",
-            "просто",
-            "всегда",
-            "почти",
-            "потом",
-            "затем",
-        }
-    ),
-}
-
-DEPENDENCY_SYSTEM = (
+COMPARATIVE_VERIFY_SYSTEM = (
     "You are a strict comparative reading verifier checking whether deleting one sentence "
-    "(removed_sentence) breaks a specific later sentence (target_sentence) for the given reader.\n"
-    "You can see the original text, the shortened text after removal, removed_sentence, and "
-    "target_sentence.\n"
-    "Ask ONE narrow question: Does target_sentence rely on something that ONLY removed_sentence "
-    "provided — a referent, a definition, the motivating question it answers, a contrast, a "
-    "prerequisite step, or a concrete number/source it uses?\n"
-    "Return relies=true ONLY when removing removed_sentence leaves target_sentence broken, "
-    "dangling, ambiguous, or missing a prerequisite link for this reader. "
-    "Write a concise one-sentence reason in the document language."
+    "(removed_sentence) from an explanatory text is safe for the given reader.\n"
+    "You can see the full original text (and numbered sentence list), the shortened candidate "
+    "text after removal, removed_sentence, and the target reader's profile and goal.\n"
+    "Answer whether it is SAFE to delete removed_sentence without breaking any later sentence "
+    "or losing essential meaning for this reader.\n"
+    "Return safe=false if ANY of the following holds:\n"
+    "1. (dependency) Deleting removed_sentence leaves a later sentence dangling, ambiguous, "
+    "unmotivated, or missing a referent, definition, motivating question, contrast, sequential "
+    "step, or concrete number/source it relies on.\n"
+    "2. (caveat) removed_sentence hedges, limits, attributes, qualifies, or corrects a claim "
+    "that still remains in the shortened text, so removing it would make the remaining claim "
+    "overstated, unattributed, or misleading.\n"
+    "3. (needed_fact) removed_sentence carries a concrete fact, quantitative rule, source or "
+    "provenance citation, condition, lookup entry, example, or actionable step that this reader "
+    "needs for their goal and that the remaining text does not state.\n"
+    "Return safe=true (kind='none', blocking_sentence_id='') ONLY when deleting removed_sentence "
+    "is completely harmless — empty filler, throat-clearing, redundant paraphrase already covered "
+    "by the remaining text, or an optional aside this reader can lose without missing a needed "
+    "link, caveat, or fact.\n"
+    "If safe=false, set blocking_sentence_id to the ID of the later sentence that breaks (or "
+    "the ID of removed_sentence itself when the loss is a caveat or standalone needed fact), "
+    "and write a concise one-sentence reason in the document language."
 )
 
-DEPENDENCY_SCHEMA: dict[str, Any] = {
+COMPARATIVE_VERIFY_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["relies", "what", "reason"],
+    "required": ["safe", "blocking_sentence_id", "kind", "reason"],
     "properties": {
-        "relies": {"type": "boolean"},
-        "what": {
+        "safe": {"type": "boolean"},
+        "blocking_sentence_id": {"type": "string"},
+        "kind": {
             "type": "string",
-            "enum": [
-                "referent",
-                "definition",
-                "question",
-                "contrast",
-                "step",
-                "number_or_source",
-                "none",
-            ],
+            "enum": ["dependency", "caveat", "needed_fact", "none"],
         },
-        "reason": {"type": "string"},
-    },
-}
-
-CAVEAT_VALUE_SYSTEM = (
-    "You are a strict comparative reading verifier checking whether deleting one sentence "
-    "(removed_sentence) loses essential meaning even if no single later sentence explicitly "
-    "points back to it.\n"
-    "You can see the original text, the shortened text after removal, removed_sentence, and "
-    "the target reader's profile and goal.\n"
-    "Return blocks=true if EITHER:\n"
-    "1. (caveat) removed_sentence hedges, limits, attributes, qualifies, or corrects a claim "
-    "that still remains in the shortened text (removing it would make the remaining claim "
-    "overstated, unattributed, or misleading); OR\n"
-    "2. (needed_fact) removed_sentence carries a concrete fact, value, source/citation, "
-    "condition, lookup entry, example, or actionable step that this reader needs for their "
-    "goal and that the remaining text does NOT state.\n"
-    "Return blocks=false (kind='none') if removed_sentence is empty filler, pure throat-clearing, "
-    "redundant paraphrase already covered by the remaining text, or an optional aside this reader "
-    "can lose without missing a needed fact or qualification.\n"
-    "Write a concise one-sentence reason in the document language."
-)
-
-CAVEAT_VALUE_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["blocks", "kind", "reason"],
-    "properties": {
-        "blocks": {"type": "boolean"},
-        "kind": {"type": "string", "enum": ["caveat", "needed_fact", "none"]},
         "reason": {"type": "string"},
     },
 }
@@ -316,7 +99,6 @@ class CutVerdict:
     block_layer: str | None = None
     block_kind: str | None = None
     reason: str = ""
-    marked_sentences: list[str] = field(default_factory=list)
     usd: float = 0.0
 
 
@@ -363,54 +145,6 @@ class ShortenResult:
 
 def _tokens(text: str) -> list[str]:
     return [m.group(0).casefold() for m in _WORD_RE.finditer(text)]
-
-
-def _content_stems(text: str, lang: str) -> set[str]:
-    stops = _STOPWORDS.get(lang, _STOPWORDS["en"])
-    cues = _ANAPHOR_CUES.get(lang, _ANAPHOR_CUES["en"])
-    out: set[str] = set()
-    for tok in _tokens(text):
-        if len(tok) < 4 or tok in stops or tok in cues or tok.isdigit():
-            continue
-        # 5-char prefix handles basic EN/RU inflectional morphology without passage wordlists.
-        out.add(tok[:5] if len(tok) >= 6 else tok)
-    return out
-
-
-def mark_dependent_candidates(
-    sentences: list[Sentence], cut_idx: int, lang: str
-) -> list[tuple[Sentence, list[str]]]:
-    """Layer 1 deterministic pre-filter: mark later sentences with anaphor or lexical-chain link."""
-    cut_sent = sentences[cut_idx]
-    cues = _ANAPHOR_CUES.get(lang, _ANAPHOR_CUES["en"])
-    earlier_stems: set[str] = set()
-    for s in sentences[:cut_idx]:
-        earlier_stems.update(_content_stems(s.text, lang))
-    unique_cut_stems = _content_stems(cut_sent.text, lang) - earlier_stems
-
-    # Check all remaining sentences in the same section + up to 2 sentences in the next section.
-    scope: list[Sentence] = []
-    next_sec_count = 0
-    for s in sentences[cut_idx + 1 :]:
-        if s.section == cut_sent.section:
-            scope.append(s)
-        elif s.section == cut_sent.section + 1 and next_sec_count < 2:
-            scope.append(s)
-            next_sec_count += 1
-        elif s.section > cut_sent.section + 1:
-            break
-
-    marked: list[tuple[Sentence, list[str]]] = []
-    for target in scope:
-        tags: list[str] = []
-        toks = set(_tokens(target.text))
-        if toks & cues:
-            tags.append("anaphor")
-        if unique_cut_stems and (_content_stems(target.text, lang) & unique_cut_stems):
-            tags.append("lexical_chain")
-        if tags:
-            marked.append((target, tags))
-    return marked
 
 
 def remove_sentences_from_text(
@@ -515,7 +249,7 @@ def _call_structured(
 
 
 class ShortenVerifier:
-    """Layered per-persona cut verifier (Layer 1 pre-filter + Layer 2a/2b k-consensus)."""
+    """Comparative whole-passage per-persona cut verifier (k checks, refuse on any NO)."""
 
     def __init__(
         self,
@@ -547,106 +281,69 @@ class ShortenVerifier:
         language = lang or self.config.lang
         cut_sent = sentences[cut_idx]
         shortened_text, _ = remove_sentences_from_text(source_text, sentences, {cut_idx}, sections)
-        marked = mark_dependent_candidates(sentences, cut_idx, language)
-        marked_ids = [s.id for s, _ in marked]
+
         usage = Usage(model=self.model, pricing=self.pricing)
-
-        reader_ctx = {
-            "id": persona.id,
-            "stereotype": persona.stereotype,
-            "goal": persona.goal,
-        }
-
-        # Layer 2a: comparative dependency check on every Layer-1-marked later sentence (k runs).
-        for target_sent, _tags in marked:
-            payload = {
-                "language": language,
-                "reader": reader_ctx,
-                "original_text": source_text,
-                "shortened_text": shortened_text,
-                "removed_sentence": f"{cut_sent.id}: {cut_sent.text}",
-                "target_sentence": f"{target_sent.id}: {target_sent.text}",
-            }
-
-            def _dep_once(_i: int, p: dict[str, Any] = payload) -> dict[str, Any]:
-                return _call_structured(
-                    self.client,
-                    self.model,
-                    DEPENDENCY_SYSTEM,
-                    p,
-                    "shorten_dependency_check",
-                    DEPENDENCY_SCHEMA,
-                    usage,
-                )
-
-            if self.k == 1:
-                runs = [_dep_once(0)]
-            else:
-                with ThreadPoolExecutor(max_workers=min(self.max_workers, self.k)) as pool:
-                    runs = list(pool.map(_dep_once, range(self.k)))
-            if all(bool(r.get("relies")) for r in runs):
-                what = str(runs[0].get("what") or "dependency")
-                reason = str(runs[0].get("reason") or "").strip()
-                return CutVerdict(
-                    allowed=False,
-                    blocked_by=target_sent.id,
-                    block_layer="layer2a_dependency",
-                    block_kind=what,
-                    reason=reason,
-                    marked_sentences=marked_ids,
-                    usd=float(usage.estimated_cost_usd or 0.0),
-                )
-
-        # Layer 2b: caveat / qualification / goal-needed-fact check on removed_sentence (k runs).
-        caveat_payload = {
+        payload = {
             "language": language,
-            "reader": reader_ctx,
+            "reader": {
+                "id": persona.id,
+                "stereotype": persona.stereotype,
+                "goal": persona.goal,
+            },
             "original_text": source_text,
+            "original_sentences": [{"id": s.id, "text": s.text} for s in sentences],
             "shortened_text": shortened_text,
             "removed_sentence": f"{cut_sent.id}: {cut_sent.text}",
         }
 
-        def _cav_once(_i: int) -> dict[str, Any]:
+        def _check_once(_i: int) -> dict[str, Any]:
             return _call_structured(
                 self.client,
                 self.model,
-                CAVEAT_VALUE_SYSTEM,
-                caveat_payload,
-                "shorten_caveat_value_check",
-                CAVEAT_VALUE_SCHEMA,
+                COMPARATIVE_VERIFY_SYSTEM,
+                payload,
+                "shorten_comparative_check",
+                COMPARATIVE_VERIFY_SCHEMA,
                 usage,
             )
 
         if self.k == 1:
-            c_runs = [_cav_once(0)]
+            runs = [_check_once(0)]
         else:
             with ThreadPoolExecutor(max_workers=min(self.max_workers, self.k)) as pool:
-                c_runs = list(pool.map(_cav_once, range(self.k)))
+                runs = list(pool.map(_check_once, range(self.k)))
 
         usd_val = float(usage.estimated_cost_usd or 0.0)
-        if all(bool(r.get("blocks")) for r in c_runs):
-            kind = str(c_runs[0].get("kind") or "caveat")
-            reason = str(c_runs[0].get("reason") or "").strip()
+        valid_ids = {s.id for s in sentences}
+        unsafe_runs = [r for r in runs if not bool(r.get("safe"))]
+        if unsafe_runs:
+            first = unsafe_runs[0]
+            blk_id = str(first.get("blocking_sentence_id") or "").strip()
+            if blk_id not in valid_ids:
+                blk_id = cut_sent.id
+            kind = str(first.get("kind") or "dependency")
+            if kind == "none":
+                kind = "dependency"
+            reason = str(first.get("reason") or "").strip()
             return CutVerdict(
                 allowed=False,
-                blocked_by=cut_sent.id,
-                block_layer="layer2b_caveat_or_value",
+                blocked_by=blk_id,
+                block_layer="comparative",
                 block_kind=kind,
                 reason=reason,
-                marked_sentences=marked_ids,
                 usd=usd_val,
             )
 
         return CutVerdict(
             allowed=True,
             reason=(
-                f"Ни одно последующее предложение не зависит от {cut_sent.id}, и удаление "
-                f"не теряет оговорок или нужных фактов для {persona.id}."
-                if language == "ru"
-                else f"No later sentence relies on {cut_sent.id}, and removing it drops no "
-                f"caveats or needed facts for {persona.id}."
+                str(runs[0].get("reason") or "").strip()
+                or (
+                    f"Удаление {cut_sent.id} безопасно для {persona.id}."
+                    if language == "ru"
+                    else f"Deleting {cut_sent.id} is safe for {persona.id}."
+                )
             ),
-            marked_sentences=marked_ids,
             usd=usd_val,
         )
 
