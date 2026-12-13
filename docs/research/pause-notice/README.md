@@ -107,24 +107,11 @@ does not estimate the latency of an independent live baseline.
 
 ## Archived prototype
 
-The owner chose to retain only the study. The CLI has no new setting.
-The following configuration belongs exclusively to the [archived
-prototype](prototype.patch) used for this experiment.
-
-```yaml
-llm:
-  resolution_notices: true
-```
-
-It defaults to false. A notice is informational and points to the
-sentence where the reader pauses and the sentence that explains it.
-A move refers only to relocating the existing sentence intact. With
-insufficient evidence for a safe move, the notice has no suggested edit.
-An info-only pause leaves the exit code unchanged. Ordinary diagnostics
-continue to determine the exit status. In JSON look for
-`metrics.resolution_notice`, `resolution_line`, `resolution_column`,
-`resolution_span` and `edit`. For offline use record the opt-in check
-first. A prior recording may lack the additional verification response.
+The owner kept the study only. The setting was never shipped. The
+[archived patch](prototype.patch) includes the prototype and tests
+against base `a3251df`. The notice replay requires it. The separate
+[follow-up](https://github.com/kmmbvnr/brainlint/issues/467) depends
+on the long-document comparison in #464.
 
 ## Implementation
 
