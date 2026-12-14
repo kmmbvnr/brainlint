@@ -1,0 +1,204 @@
+{
+  "ru2": [
+    [
+      356,
+      1,
+      "«Доступные» до await можно понять как все доступные переменные. Только дальше ясно, что важны именно прочитанные фильтры."
+    ],
+    [
+      418,
+      2,
+      "Не сказано, что отмена отклоняет fetch. Обработчик ошибки из первого примера может вывести ошибку от старого запроса поверх новой загрузки."
+    ],
+    [
+      489,
+      2,
+      "Отсутствие синхронного ограничения легко понять как разрешение зарегистрировать отмену после ожидания ответа. Тогда смена фильтра за время ожидания уже пропущена."
+    ]
+  ],
+  "en3": [
+    [
+      314,
+      2,
+      "The session example returns a user even for a possibly absent ID per its signature. It leaves out how to handle a missing or invalid session before returning private data."
+    ],
+    [
+      445,
+      1,
+      "The guard switches from data.user to locals.user. Only much later is it clear that a hook has to supply this separately."
+    ],
+    [
+      646,
+      2,
+      "The general fetch dependency rule contradicts the server exception just above. Applying the URL example to a private server load would leave stale data."
+    ],
+    [
+      695,
+      1,
+      "Cookie and database changes are absent from the trigger list. I have to infer from the earlier session example and this list when to refresh manually."
+    ],
+    [
+      754,
+      2,
+      "‘Any load’ includes universal loads, yet requireLogin imports server-only request access. It cannot perform that check on a browser navigation."
+    ]
+  ],
+  "en1": [
+    [
+      478,
+      1,
+      "The absence of double underscores is presented as the test for implicit exact. I have to reconcile that with blog__name, where the separator crosses a relation."
+    ],
+    [
+      571,
+      2,
+      "Calling NULL an empty name suggests isnull will find empty strings. The sample Author.name does not even declare null=True."
+    ],
+    [
+      615,
+      2,
+      "The duplicate warning focuses on chaining. Even one filter can match several authors per entry, and there is no guidance on getting one row per entry before iterating."
+    ],
+    [
+      819,
+      2,
+      "The comments promise entries but the queries select Blog objects. Reusing this selection targets the wrong records."
+    ],
+    [
+      1695,
+      2,
+      "The claim that table scope is the only restriction suggests the sliced groups described earlier can also be updated. It omits the restriction on updating a slice."
+    ],
+    [
+      1706,
+      1,
+      "The example filters by a blog instance on Entry itself. I have to reconcile the one-table rule with filtering across a join such as blog__name."
+    ],
+    [
+      1720,
+      2,
+      "The save loop offers no way to prevent a partial group change if one save fails. Only asynchronous queries discuss transactions."
+    ],
+    [
+      1729,
+      2,
+      "The example says it increments entries in the blog but omits any blog filter. It increments entries in every blog."
+    ],
+    [
+      1838,
+      1,
+      "The reverse accessor entry_set differs from the reverse lookup entry. I have to revisit the lookup example to see which name goes in filter."
+    ],
+    [
+      1943,
+      2,
+      "The outcome of set depends on whether clear is available, but no criterion is given to tell whether the example keeps previous entries."
+    ]
+  ],
+  "ru3": [
+    [
+      299,
+      2,
+      "Для in выше обещано экранирование имени, здесь оно отрицается. Неясно, распространяется ли требование проверять пользовательский столбец и на in."
+    ],
+    [
+      325,
+      2,
+      "PHP empty пропустит поисковое значение '0', а filterWhere по указанным ниже правилам сохранит его. При замене одного варианта другим изменится выгрузка."
+    ],
+    [
+      346,
+      1,
+      "Поиск описан как «имя или email», но оба заполненных поля по правилу массива соединяются через AND. Показан только случай одного заполненного поля."
+    ],
+    [
+      662,
+      2,
+      "Обещано всего 100 строк в памяти без оговорки о буферизации результата драйвером. Размер пакета PHP сам по себе не гарантирует такой расход памяти."
+    ]
+  ],
+  "ru1": [
+    [
+      292,
+      1,
+      "Ошибка обещана сразу, но только позже выясняется, что это диагностика линтера. Без него пропущенная зависимость может остаться незамеченной."
+    ],
+    [
+      529,
+      1,
+      "Сначала повторную проверку обещают каждому компоненту при разработке. Только ниже появляется условие Strict Mode, важное при проверке логов."
+    ],
+    [
+      591,
+      2,
+      "Фраза о размонтировании только при разработке противоречит примеру ухода со страницы. В продакшене очистка при уходе тоже нужна."
+    ],
+    [
+      667,
+      2,
+      "«С тем же обработчиком» скрывает, что каждый запуск создаёт новую функцию. Для отписки нужна ссылка именно из соответствующего запуска."
+    ],
+    [
+      687,
+      2,
+      "Отмена и игнорирование представлены как взаимозаменяемые варианты. В конце выясняется, что отмены недостаточно при дальнейшей асинхронной обработке."
+    ],
+    [
+      865,
+      1,
+      "После удаления очистки оба начальных таймера Strict Mode могут вывести a. Обещанные пять логов не учитывают второй запуск."
+    ],
+    [
+      1597,
+      1,
+      "В списке запуск запроса стоит перед очисткой, хотя выше установлен обратный порядок. Приходится сверять последовательность."
+    ]
+  ],
+  "en2": [
+    [
+      328,
+      2,
+      "The advice to use a catch-all without content conflicts with the opening JSON-only rule. I cannot tell which non-JSON payloads would be checked."
+    ],
+    [
+      408,
+      2,
+      "The body coercion recipe enables allErrors across validators even though the baseline later warns against doing so. Copying the recipe changes more than the intended validation behavior."
+    ],
+    [
+      548,
+      1,
+      "Only a configuration comment explains removal of extra input keys. I have to revisit the body example to work out whether extras pass through, disappear or cause rejection."
+    ],
+    [
+      698,
+      2,
+      "The async validator must throw on failure despite the earlier blanket prohibition. It takes distinguishing an async hook from an async validator to avoid accepting a failed check."
+    ],
+    [
+      798,
+      2,
+      "The example never shows a returned object with extra fields and its serialized result. It leaves unclear whether listing properties alone prevents disclosure as opposed to request validation."
+    ],
+    [
+      830,
+      2,
+      "201 matches the exact rule, 2xx and default, each exposing different fields. The precedence is unstated."
+    ],
+    [
+      899,
+      1,
+      "The wildcard is shown only under default. It is unclear whether it covers an undeclared type for a status with its own content map."
+    ],
+    [
+      928,
+      2,
+      "The custom serializer ignores the schema and sends the image as well. The example does not warn that the declared field list no longer protects the response."
+    ],
+    [
+      1099,
+      2,
+      "The ‘Too young’ error has no corresponding minimum constraint, so the example cannot reject an underage numeric value."
+    ]
+  ]
+}
