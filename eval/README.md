@@ -74,7 +74,7 @@ version. Include a fresh plain-question baseline without the skill.
 
 ```text
 Where would this reader lose the thread? What should the author clarify or ask?
-Return up to 12 distinct findings as a JSON array with quote, reason and
+Return all distinct findings as a JSON array with quote, reason and
 action in the document's language. Quote the source exactly. Return [] if none.
 ```
 

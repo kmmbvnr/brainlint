@@ -47,8 +47,8 @@ For each candidate, look for the strongest evidence against it.
 
 ## Return a review
 
-Give up to 12 distinct findings in reading order unless the user specifies
-another budget. Combine symptoms with the same cause. Never fill a quota.
+Report all distinct, well-supported findings in reading order. Combine
+symptoms with the same cause. Limit the count only if the user asks.
 
 For each finding give a **quote**, **reason** and **action**.
 
