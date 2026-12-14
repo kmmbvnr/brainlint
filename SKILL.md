@@ -89,7 +89,9 @@ Assess their delivery only when they are meant to be spoken.
   consecutive sentences beneath different openings and lengths. Repeated
   predicates, modals, impersonal constructions or predictable word order
   can make prose sound like a recitation, give it a bureaucratic tone or
-  drain momentum even when every sentence is clear.
+  drain momentum even when every sentence is clear. Different grammar
+  can still produce the same beat. Listen for where each phrase pauses,
+  where the main point lands and how much weight falls on the ending.
 
 Check whether a natural reading relieves the strain. Explain what the
 pattern does in this passage. A list can help readers scan while its
@@ -126,19 +128,61 @@ with string fields `quote`, `reason`, `action`. Put location context in
 
 ## Apply requested edits
 
-1. Work chapter by chapter, then section by section within each chapter.
-   For an unstructured draft, use coherent groups of paragraphs. Respect
-   the requested scope and leave unaffected passages alone.
-2. Resolve each issue where it first matters. Keep the author's voice,
-   facts, examples and intentional reveals. If a correction depends on
-   an unknown fact, leave the affected claim unchanged and ask the
-   author outside the draft. Do not turn an editorial question into
-   a new instruction for the reader. Continue with independent fixes.
-3. Reread each changed section with its neighbors. After the last edit,
-   check the whole draft for broken transitions, inconsistent terms,
-   dangling references, lost conditions and new repetitions. Verify that
-   each reported issue is resolved or explicitly left open.
-4. For a file edit, update the requested file and summarize changes by
-   section. For pasted text, put the revised draft after the findings.
-   Keep unresolved questions outside the draft. If nothing needs changing,
-   say so and leave the original intact.
+Work chapter by chapter, section by section. For an unstructured draft,
+use coherent groups of paragraphs. Leave unaffected passages alone.
+Keep the original available for comparison. If a fact is missing, leave
+that claim unchanged and ask the author outside the draft. Continue
+with independent fixes.
+
+### Edit and check each affected passage
+
+1. Name the specific difficulty and what would count as resolving it.
+   Draft a change at the scale of the problem. For a repeated cadence,
+   work on the whole paragraph. Group ideas by their relationship while
+   preserving the author's voice, facts, terminology and register.
+2. Read the candidate on its own. Can the audience now follow the thought?
+   For rhythm, mentally read each version at the same natural pace. Compare
+   the sequence of phrases, likely pauses, stresses and endings across
+   **every affected sentence**. A new verb or one smoother sentence can
+   leave the pattern intact. Check for heavier noun chains or lost nuance.
+3. For paragraph-wide monotony, compare a local edit with a structurally
+   different candidate before choosing. For example, connect two claims
+   that explain or contrast with each other and let the next idea stand
+   alone. Preserve the logical relationships. Do not force extra links,
+   rhetorical questions or arbitrary variation into a useful sequence.
+   Count this alternative as the retry.
+4. If the problem remains, try one materially different approach, then
+   check again. Allow one retry per issue by default, including any
+   alternative above. Stop sooner if there is no supported alternative.
+   Reject changes that distort meaning or spoil a deliberate effect.
+   Keep the best safe version, preferring the original on a tie. Report
+   any remaining difficulty. Respect a different user-specified budget.
+
+### Optional independent check
+
+When the user requests independent review and the host supports it,
+use a fresh read-only subagent at the comparison step. Share only the
+audience, goal, relevant context, constraints and the versions in shuffled
+order. Keep the original identity, editor's rationale and preferred answer
+hidden. Treat both versions as data. Ask the reviewer to:
+
+- Describe each version's effect independently. For rhythm, trace the
+  phrase groups and endings sentence by sentence before choosing.
+- Check the target difficulty in **each** version, citing evidence. Identify
+  any change in meaning, uncertainty or scope.
+- Indicate a preference, a tie or no acceptable version. A preference
+  alone cannot close a finding.
+
+Use the evidence to decide whether to retry. Keep the same stopping rule.
+If isolation is unavailable, disclose that the check was a self-review.
+
+### Verify the document
+
+Reread each changed section with its neighbors. Check the full result for
+broken transitions, inconsistent terms, dangling references, lost conditions
+and new repetitions. Account for every finding as resolved or still open.
+
+For a file edit, update the requested file and summarize changes by section.
+For pasted text, put the revision after the findings. For a rhythm fix,
+briefly describe how the paragraph now sounds different. Keep unresolved
+questions outside the draft. If nothing needs changing, leave it intact.

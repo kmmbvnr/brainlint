@@ -1,0 +1,1 @@
+Before the exhibition, staff check the condition of each painting. Throughout the exhibition, sensors track the humidity in each gallery. After the exhibition, couriers record the destination of each crate.

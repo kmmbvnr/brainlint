@@ -1,7 +1,7 @@
 # Scoring key
 
 For evaluators only. Match the underlying difficulty and its consequence.
-There are sixteen target needs and five clean cases. Check the protected
+There are seventeen target needs and six clean cases. Check the protected
 details even when a reviewer finds every need.
 
 ## edition · 3
@@ -114,3 +114,18 @@ retaining the route, the displays and their order. Count the pattern once.
 
 Параллельная конструкция помогает быстро сравнить время, место и этаж.
 Сама по себе повторяемость «заказ можно получить» не требует правки.
+
+## controller · 1
+
+В трёх фразах меняется грамматика, но за вводной частью каждый раз
+следует сообщение с тяжёлой концовкой. Замена «Подключение оборудования»
+на придаточное цели может облегчить фразу, сохранив ритм перечисления.
+Оценить весь абзац. Сохранить модель в пространстве состояний, явное
+описание входов и выходов и проверку траекторий при приёмке. Изменять
+число предложений или вводить риторический вопрос необязательно.
+
+## collection · clean
+
+The parallel timing cues make the three responsibilities easy to compare
+in a handbook. Keep the order, actors and tasks. Similar cadence alone
+does not require a rewrite.

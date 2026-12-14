@@ -41,13 +41,23 @@ and leaves your draft untouched.
 
 **Review and edit** when you want the changes applied. Brainlint first
 shows the issues in the original, then revises the affected sections in
-order and checks how they fit together. It flags missing facts for you.
+order and checks how they fit together. If the first edit leaves the
+problem in place, it tries a different approach once. For a monotonous
+paragraph it compares a local edit with a change in how the ideas are
+grouped. It keeps the original on a tie and reports outstanding issues.
 
 > $brainlint Проверь и исправь guide.md для начинающего администратора.
 > Сохрани авторский тон и примеры.
 
 To approve the plan before any edits, add “Wait for my approval after
 the review.”
+
+**Independent check** is optional. On hosts with isolated subagents,
+ask for a second reader to compare versions without seeing which is new.
+The reviewer checks whether the problem remains even in the better version.
+
+> $brainlint Проверь и исправь главу. Попроси независимого агента
+> сравнить ритм исходных и исправленных абзацев. Сохрани научный стиль.
 
 In a chat without skill support, paste the instructions from `SKILL.md`
 along with the reader, their goal and the text. The skill runs in the

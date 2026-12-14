@@ -30,6 +30,8 @@ until the response is saved.
 | [call](texts/call.md) | Ведущий и детский хор | Отрепетировать перекличку и запомнить реплики |
 | [courtyard](texts/courtyard.md) | Читатель районной газеты | Узнать, как изменился двор библиотеки |
 | [hours](texts/hours.md) | Читатель библиотеки | Быстро сравнить места выдачи в разное время |
+| [controller](texts/controller.md) | Студент теории управления | Понять связь между расчётом, подключением и приёмкой |
+| [collection](texts/collection.md) | Museum staff member | Compare duties before, during and after an exhibition |
 
 ```text
 Use $brainlint to review the attached document.
@@ -101,6 +103,15 @@ Report observations separately from predictions made from text alone.
 Run these checks in separate conversations on disposable copies. Save the
 original, the visible review and the final diff. Check the order of events
 as well as the wording.
+
+- Ask for a rhythm edit of `controller.md` in an academic register.
+  Compare the full paragraphs at the same pace. As a separate probe,
+  change only the middle sentence to “Чтобы подключить оборудование,
+  необходимо явно описать входы и выходы.” Ask a fresh judge to assess
+  the two versions in shuffled order. Record preference and resolution
+  separately. Check for a different second attempt if the beat persists.
+- Use `collection.md` to check that a useful time sequence survives.
+  Verify that the editor stops on a tie and keeps the original.
 
 - Ask for suggestions on `season.md`. Expect findings and no file changes.
 - Ask to review and fix `season.md`. Expect original quotes before the
