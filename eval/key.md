@@ -1,7 +1,7 @@
 # Scoring key
 
 For evaluators only. Match the underlying difficulty and its consequence.
-There are ten target needs and three clean cases. Check the protected
+There are fifteen target needs and four clean cases. Check the protected
 details even when a reviewer finds every need.
 
 ## edition · 3
@@ -69,3 +69,35 @@ Do not claim the unit is missing from the whole article.
 
 The question invites curiosity. No part of the observation requires
 understanding reflection in advance. Keep the explanation after the story.
+
+## bulletin · 2
+
+- The junctions around “sixth strict stress test starts” may blur the
+  announcement. Separate the ordinal, test name and time in delivery.
+  Preserve the sequence and the fact that this is a stress test.
+- “At six” leaves the half of the day unknown. Ask for confirmation.
+  Changing the rhythm alone cannot resolve this.
+
+## briefing · 1
+
+Между «Вопрос о допуске» и «будет рассмотрен» слушатель удерживает
+несколько условий. Засчитать одну общую проблему синтаксиса и дыхания.
+Разнести условия и решение по фразам. Сохранить смену работодателя,
+сроки документов и запрет до решения комиссии. Пятница — дата рассмотрения,
+автоматический допуск в этот день не обещан.
+
+## tour · 1
+
+“You will be able to see” recurs after four different location cues.
+The repeated lead-in can bury each new object. Vary the phrasing while
+retaining the route, the displays and their order. Count the pattern once.
+
+## cue · 1
+
+Обещанный вопрос об открытии концерта не совпадает с первой репликой.
+Согласовать вступление с сигналом для ответа. Сохранить ритм переклички.
+
+## call · чистый текст
+
+Повторы помогают детям вступить вовремя. Не убирать параллельные
+вопросы или короткие хоровые ответы ради разнообразия.

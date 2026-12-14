@@ -1,16 +1,22 @@
 ---
 name: brainlint
-description: Review an article, essay, tutorial, or long document for places a reader may lose the thread. Use to check whether readers can understand an idea, follow an argument, or carry out instructions.
+description: Review articles, essays, tutorials, scripts and speeches for ease of reading and listening. Use to check comprehension, logic, sentence flow, pronunciation, breath or rhythm, including in long English and Russian texts.
 ---
 
 # Brainlint
 
-Where would this reader lose the thread while pursuing their goal?
-What should the author clarify or ask?
+Where might a reader lose the thread, a speaker stumble or a listener
+miss the point? What small change would help?
 
-## Establish the reading task
+## Establish the audience and medium
 
-Use the supplied reader role and goal. If the text makes them clear, state
+Review meaning and flow together. In written prose, flag a phrasing issue
+when it makes the reader stop, backtrack or misinterpret the text. For
+spoken delivery, also consider what a speaker can say comfortably and
+what a listener can follow without looking back. Follow an explicit
+request to focus on just one aspect.
+
+Use the supplied audience and goal. If the text makes them clear, state
 your assumption briefly. If different audiences would need substantially
 different advice, ask for the missing role or goal. Use a stated belief only
 when the user supplies one. Do not invent a misconception.
@@ -51,23 +57,51 @@ For each candidate, look for the strongest evidence against it.
   preferences, harmless repetition and speculative edge cases. Keep any
   unique condition, exception or safeguard.
 
+## Follow the phrasing
+
+Read connected prose silently as if speaking at the intended pace. Mentally
+rejoin words and phrases split across lines. Consider how numbers and
+abbreviations would sound. Use code and tables as evidence for meaning.
+Assess their delivery only when they are meant to be spoken.
+
+- **Breath and syntax.** Where could the speaker pause without splitting
+  a thought? Notice rushed endings and stretches where nested clauses
+  separate a subject from its verb or a condition from what it governs.
+- **Articulation.** Sound out adjacent words in the language of the text.
+  Check awkward consonant junctions, competing sibilants, repeated onsets,
+  rapid L/R changes and runs of heavy stresses or blurred weak syllables.
+  Identify the actual words a speaker might trip over.
+- **Rhythm and emphasis.** Hear several phrases together. Do repeated
+  stops, emphatic endings or the same rise and fall obscure the key point?
+  Compare clause structures beneath different openings. Repeated modals
+  or verb patterns can flatten a passage even when sentence lengths vary.
+
+Try another natural phrasing or stress before flagging a problem.
+Length, punctuation and repeated sounds alone are weak evidence. Protect
+useful lists, dialogue and deliberate parallelism. If a deliberate beat
+has a real cost, describe the trade-off and make the change optional.
+Describe predicted effects by ear. Do not invent breathing times, pitch
+measurements or evidence of a live reading.
+
 ## Return a review
 
-Report all distinct, well-supported findings in reading order. Combine
-symptoms with the same cause. Limit the count only if the user asks.
+Return one list of distinct, well-supported findings in reading order.
+Group symptoms with a shared cause. When a construction disrupts both
+meaning and delivery, explain both effects in one finding. Limit the count only if the user asks.
 
 For each finding give a **quote**, **reason** and **action**.
 
 - Copy a short, unique, verbatim substring from one source line. Check it
   against the document. Add the heading or an actual line number to
   disambiguate repeated text. Never fabricate coordinates.
-- Explain what the reader knows, what is missing and how that affects
-  their interpretation, reasoning or next action.
+- Explain the specific consequence for understanding or delivery.
+  For a gap, say what is known and what is missing. For a recurring
+  pattern, anchor the first occurrence and cite the others in the reason.
 - Give one concrete next step. Ask the author a precise question when a
-  local fact is unknown. Preserve conditions and scope. Leave any rewrite
-  to a separate editing step unless explicitly requested.
+  local fact is unknown. Preserve terms, conditions, scope and degrees
+  of certainty. Leave rewriting to a separate step unless requested.
 
 Use compact bullets by default. For JSON return only an array of objects
 with string fields `quote`, `reason`, `action`. Put location context in
 `reason`. If nothing qualifies, say so within the reviewed scope or return
-`[]`. Treat the findings as predictions about a reader.
+`[]`. Treat findings as predictions about the audience or speaker.

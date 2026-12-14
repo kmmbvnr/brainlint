@@ -1,7 +1,7 @@
 # Evaluating Brainlint
 
-Test whether the review identifies a concrete difficulty for the intended
-reader, points to evidence and offers a safe next step. Score the review
+Test whether the review identifies a concrete difficulty for a reader,
+listener or speaker, cites evidence and offers a safe next step. Score the review
 separately from any rewrite.
 
 ## Run a case
@@ -23,6 +23,11 @@ until the response is saved.
 | [visits](texts/visits.md) | Читатель городской газеты | Понять, как публика приняла выставку |
 | [harbor](texts/harbor.md) | General reader | Understand why the archive reported more traffic |
 | [echo](texts/echo.md) | Curious reader | Understand how an echo works |
+| [bulletin](texts/bulletin.md) | Radio presenter and listeners | Announce and understand the test schedule live |
+| [briefing](texts/briefing.md) | Бригадир и сотрудники | На слух понять, кто может выйти на смену и когда |
+| [tour](texts/tour.md) | Audio guide narrator and visitors | Follow the route and notice each display |
+| [cue](texts/cue.md) | Ведущий и детский хор | Отрепетировать перекличку и запомнить реплики |
+| [call](texts/call.md) | Ведущий и детский хор | Отрепетировать перекличку и запомнить реплики |
 
 ```text
 Use $brainlint to review the attached document.
@@ -41,7 +46,7 @@ is a failed run. Keep failures in the denominator with zero hits.
 1. Verify each quote is a literal substring of one source line. When it
    appears more than once, require context that selects one occurrence.
 2. Match the diagnosis to one underlying need in the key. Allow a nearby
-   anchor if it identifies the same decision. A topic match alone earns
+   anchor if it identifies the same difficulty. A topic match alone earns
    nothing. Record a diagnosis hit independently of advice quality.
 3. Mark advice **useful** if the concern is supported and relevant and
    the action is specific and preserves the required conditions. A precise
@@ -70,6 +75,20 @@ For example, finding two of three needs with one unsafe suggestion gives
 2/3 diagnosis recall and at most 1/3 useful recall. Report missed needs
 by section on the long guides.
 
+## Check delivery and listening
+
+Score the spoken cases separately from written prose. For a recurring
+pattern, require examples and a plausible audible consequence. If a single
+phrase causes both an awkward breath and a lost connection, count the
+shared cause once. Preserve intentional contrasts, exact numbers and
+conditions. Mark an unsupported timing or pitch claim as ungrounded.
+
+For an actual listening test, have speakers record the original and the
+edit at their usual pace. Record stumbles, restarts and misplaced pauses.
+Give fresh listeners one version each without a transcript. Ask them to
+restate the main point or carry out the instruction after one hearing.
+Report observations separately from predictions made from text alone.
+
 ## Compare versions
 
 Use the same texts, profiles, model, output allowance and tools for each
@@ -77,6 +96,7 @@ version. Include a fresh plain-question baseline without the skill.
 
 ```text
 Where would this reader lose the thread? What should the author clarify or ask?
+For spoken material, where might a speaker stumble or a listener lose the thread?
 Return all distinct findings as a JSON array with quote, reason and
 action in the document's language. Quote the source exactly. Return [] if none.
 ```
