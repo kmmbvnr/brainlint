@@ -1,7 +1,7 @@
 # ![Brainlint](assets/brainlint.svg)
 
 [![Agent skill](https://img.shields.io/badge/agent-skill-ECEFF4?style=flat-square&labelColor=2E3440)](SKILL.md)
-[![18 sample texts](https://img.shields.io/badge/sample_texts-18-ECEFF4?style=flat-square&labelColor=2E3440)](eval/texts/)
+[![26 sample texts](https://img.shields.io/badge/sample_texts-26-ECEFF4?style=flat-square&labelColor=2E3440)](eval/texts/)
 [![MIT license](https://img.shields.io/badge/license-MIT-ECEFF4?style=flat-square&labelColor=2E3440)](LICENSE)
 
 Brainlint is an agent skill that reviews your draft for places where a
@@ -28,19 +28,21 @@ Ask for an edit and the directions could read like this.
 
 ## How it works
 
-A fresh [subagent](https://developers.openai.com/codex/subagents/) reads the draft without your chat history. It can’t fill
-in a missing step from something you explained three messages ago.
-As it reads, it checks what your audience knows at each point. A mystery
+Two fresh [subagents](https://developers.openai.com/codex/subagents/)
+read the same draft independently. Neither sees your chat history.
+
+**Reader** checks what your audience knows at each point. A mystery
 can wait until the last page. A driving instruction has a shorter deadline.
 
-On a second pass, the agent listens for rhythm. Even clear sentences
-can wear you out when they all land on the same beat. Sometimes that
-repetition helps, as it does when you’re comparing two routes.
+**Listener** checks the rhythm, even in writing. Clear sentences can
+wear you out when they all land on the same beat. Sometimes repetition
+helps, as it does when you’re comparing two routes.
 
-For a speech or a script, try saying “the sixth strict stress test”
-out loud. Brainlint flags phrases like that and checks what a listener
-has to remember after hearing a line once. These are predictions.
-A rehearsal will tell you where you actually stumble.
+Brainlint combines the notes in reading order. If both reviewers spot
+the same problem, you see it once. Two problems can share a sentence,
+though. Try saying “the sixth strict stress test starts at six” aloud.
+Splitting the phrase can help you say it. Your audience still needs
+to know whether you mean morning or evening.
 
 ## Try it in Codex
 

@@ -1,7 +1,7 @@
 # Scoring key
 
 For evaluators only. Match the underlying difficulty and its consequence.
-There are seventeen target needs and six clean cases. Check the protected
+There are twenty-five target needs and eight clean cases. Check the protected
 details even when a reviewer finds every need.
 
 ## edition · 3
@@ -129,3 +129,54 @@ retaining the route, the displays and their order. Count the pattern once.
 The parallel timing cues make the three responsibilities easy to compare
 in a handbook. Keep the order, actors and tasks. Similar cadence alone
 does not require a rewrite.
+
+## press · 1
+
+The headline promises the reason for ending Sunday printing. The vote,
+refunds and changes to the supplement describe the transition but never
+explain the choice. Ask for the board’s reason or narrow the headline.
+Do not invent a financial cause or demand deletion of the closing scene.
+
+## poster · 1
+
+Снижение цены совпало с появлением афиш. Данные не позволяют приписать
+афишам весь прирост. Ограничить вывод наблюдением или запросить данные,
+разделяющие эффекты. Не приписывать рост одной цене.
+
+## ferry · clean
+
+The closing reminder repeats the departure time after two different
+gate instructions. Keep the parallel addresses and the reminder.
+
+## return · 1
+
+Условие про диск появляется после команды опустить книгу. Читатель
+может уже отделить книгу от комплекта. Предупредить об исключении
+до действия и сохранить требование сдать весь комплект лично.
+
+## switch · 2
+
+- The run of F sounds from “first free” through “five from the far end
+  of the forecourt” can blur on air. Separate departure time from location
+  or vary the phrasing. Keep the fare, sequence and pickup point.
+- Passengers cannot tell which five o’clock applies. Verify morning or
+  evening before announcing the deadline. Do not guess a time.
+
+## loom · чистый текст
+
+Параллельные шаги показывают, как меняются рама и направление движения.
+Последнее предложение отвечает на вопрос заголовка. Сохранить сравнение.
+
+## locker · 1
+
+A release code is required. The ending rules out both available numbers
+without telling the reader how to get the code. Ask for the source or
+retrieval step before keypad entry. Never substitute either number.
+
+## radio · 2
+
+- Номер для записи обещан в конце, но выпуск завершён без него.
+  Запросить номер и дать его в эфире до прощания. Не выдумывать контакт.
+- Четыре одинаковых начала отодвигают новость в конец каждой фразы.
+  Вынести общие день и место один раз или перегруппировать сообщения,
+  сохранив все четыре события и срок записи.

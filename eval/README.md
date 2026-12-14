@@ -10,9 +10,10 @@ Open a fresh conversation. Supply only the skill, one row's role and goal,
 and the complete corresponding file. Do not give the reviewer this guide,
 other cases, prior answers or the [scoring key](key.md). If the agent can
 read the repository, restrict it to the named files. Keep the key closed
-until the response is saved. Verify in the task history that a fresh
-subagent checked the original and each revision without chat history
-or earlier findings.
+until the response is saved. Verify in the task history that Reader and
+Listener checked the original and each revision independently in fresh
+sessions without chat history or earlier findings. Check the merged report for omissions, duplicate
+actions and unsupported additions. Score the report the user receives.
 
 | Text | Reader | Goal |
 |---|---|---|
@@ -34,6 +35,14 @@ or earlier findings.
 | [hours](texts/hours.md) | Читатель библиотеки | Быстро сравнить места выдачи в разное время |
 | [controller](texts/controller.md) | Студент теории управления | Понять связь между расчётом, подключением и приёмкой |
 | [collection](texts/collection.md) | Museum staff member | Compare duties before, during and after an exhibition |
+| [press](texts/press.md) | Local subscriber | Understand the decision to end Sunday printing |
+| [poster](texts/poster.md) | Директор театра | Понять, за счёт чего выросли продажи |
+| [ferry](texts/ferry.md) | Ferry passengers hearing a live announcement | Catch the last ferry at the correct gate |
+| [return](texts/return.md) | Читатель библиотеки | Вернуть книгу с диском после закрытия |
+| [switch](texts/switch.md) | Station announcer and passengers | Announce and catch the first replacement bus |
+| [loom](texts/loom.md) | Посетитель музея | Понять, как работают педали станка |
+| [locker](texts/locker.md) | First-time customer | Collect a parcel with the pickup message |
+| [radio](texts/radio.md) | Диктор и слушатели | Объявить об открытии катка и понять, как попасть на урок |
 
 ```text
 Use $brainlint to review the attached document.
@@ -99,6 +108,24 @@ edit at their usual pace. Record stumbles, restarts and misplaced pauses.
 Give fresh listeners one version each without a transcript. Ask them to
 restate the main point or carry out the instruction after one hearing.
 Report observations separately from predictions made from text alone.
+
+## Check what survives the merge
+
+Save each role’s report and the final list separately. For each need,
+compare the union of diagnoses with the final diagnoses, then repeat
+for useful actions. Record losses and gains separately. A stronger action
+for one problem cannot compensate for dropping another. Count notes on
+clean cases separately from harmful advice.
+
+- On `switch`, retain both the time question and the articulation advice.
+  On `radio`, preserve both the missing contact and the repeated buildup.
+- On `harbor`, a later explanation can still arrive too late. Check the
+  first inference before dismissing either report.
+- On `poster`, a rhythm suggestion must not reinforce the causal claim.
+- On `ferry` and `loom`, check whether the repeated frame helps the
+  audience compare details. Score any independent issue on its own.
+- Disable one role in a disposable test. Expect an incomplete check.
+  A request limited to pronunciation should only require Listener.
 
 ## Check the editing workflow
 

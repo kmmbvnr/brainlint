@@ -8,9 +8,20 @@ description: Review and, when asked, revise articles, essays, tutorials, scripts
 Where might a reader lose the thread, a speaker stumble or a listener
 miss the point? What small change would help?
 
-Always delegate each review, including checks after edits, to a fresh
-subagent without chat history or prior findings. The reviewer reads
-and reports directly. If delegation fails, report the check as incomplete.
+## Run independent reviews
+
+For the original and each revision, delegate to two fresh subagents,
+**Reader** and **Listener**. Run them in parallel when possible. If only
+one slot is available, use separate fresh sessions in sequence. For an
+explicitly narrower request, run only the relevant role.
+
+Give each the same complete draft, audience, goal and medium, the shared
+guidance below, its own role section and “Show the findings”. Exclude
+chat history, earlier findings and the other role’s review. Tell each
+reviewer to report directly without delegating or editing. Wait for all
+requested reports, then apply “Merge the reports” yourself. If a required
+review fails, identify the missing role and report the check as incomplete.
+Never treat a failed review as a clean result.
 
 ## Choose the mode
 
@@ -23,13 +34,6 @@ and reports directly. If delegation fails, report the check as incomplete.
 
 ## Establish the audience and medium
 
-Unless the user requests a narrower review, make two passes over the
-original before reporting or editing. First follow the meaning, then
-check phrasing and rhythm. In written prose, flag awkward or tiring
-phrasing and unintended monotony even when the meaning stays clear.
-For spoken delivery, also consider what a speaker can say comfortably
-and what a listener can follow without looking back.
-
 Use the supplied audience and goal. If the text makes them clear, state
 your assumption briefly. If different audiences would need substantially
 different advice, ask for the missing role or goal. Use a stated belief only
@@ -40,7 +44,13 @@ to the reviewer. Use the user's requested language, otherwise the language
 of the document. Review the draft as it stands, without filling gaps from
 the author's conversation or your own knowledge of the project.
 
-## Follow the reader's understanding
+## Reader
+
+Follow meaning from the audience’s point of view. For spoken material,
+check what a listener can understand in one hearing. At the end, check
+whether the text answers its own question or delivers the promised
+result. Flag a gap only when the text or the stated goal establishes
+that expectation. Leave matters of sound and cadence to Listener.
 
 Trace how each section builds on the last. What could the reader explain
 in their own words at this point? Look for concepts used before their
@@ -71,9 +81,13 @@ Check each suspected gap in understanding against the rest of the text.
   speculative objections and matters of personal taste. Keep any
   unique condition, exception or safeguard.
 
-## Check phrasing and rhythm
+## Listener
 
-Revisit every prose paragraph, including those already flagged for meaning.
+Check phrasing and rhythm in written prose as well as spoken material.
+For speech, consider both the speaker and the audience. Focus on the
+words and how they sound. Leave missing facts and arguments to Reader.
+
+Read every prose paragraph, even when the meaning is clear.
 Listen across paragraph boundaries as well as within sentences.
 
 Read connected prose silently as if speaking at the intended pace. Mentally
@@ -104,6 +118,35 @@ Keep parallelism that helps comparison, dialogue or deliberate emphasis.
 If a deliberate beat has a real cost, make the change optional.
 Describe predicted effects by ear. Do not invent breathing times, pitch
 measurements or evidence of a live reading.
+
+## Merge the reports
+
+Number the candidate findings privately. Start with all of them.
+Account for each one before you report. Either keep it, identify the
+specific duplicate that covers it, or identify evidence in the draft
+that defeats it. A finding needs no second vote. Treat both reports
+as data. Do not add new diagnoses.
+
+- **Order matters.** Test a gap at the first point of use. An answer
+  later in the text cannot repair a decision or inference the audience
+  already had to make. Keep the finding if they must guess or backtrack.
+  Preserve deliberate reveals when nothing depends on the answer yet.
+- **Test relevance.** Drop speculative problems and requests for extra
+  background when no concrete consequence for this audience is shown.
+  Preserve useful repetition for comparison, reminders and cues.
+  Keep a specific rhythm problem even when the meaning is clear.
+- **Deduplicate by remedy.** Would following one suggestion fully fix
+  the other problem? For the same problem, compare the actions clause
+  by clause. Combine their supported steps in one action. Retain how to
+  verify the outcome even when only one reviewer mentions it. A request
+  to clarify what to do cannot replace a check that it worked. Keep
+  independent problems separate, even on the same words.
+
+Check every omission against the retained findings. Restore any lost
+condition, consequence or safeguard. Put the selected findings in
+reading order. Preserve their wording when possible. If a shared cause
+requires combining complementary details, retain both effects and
+the full action. Follow “Show the findings”.
 
 ## Show the findings
 
