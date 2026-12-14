@@ -10,7 +10,9 @@ Open a fresh conversation. Supply only the skill, one row's role and goal,
 and the complete corresponding file. Do not give the reviewer this guide,
 other cases, prior answers or the [scoring key](key.md). If the agent can
 read the repository, restrict it to the named files. Keep the key closed
-until the response is saved.
+until the response is saved. Verify in the task history that a fresh
+subagent checked the original and each revision without chat history
+or earlier findings.
 
 | Text | Reader | Goal |
 |---|---|---|

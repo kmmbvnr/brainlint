@@ -25,7 +25,8 @@ mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/brainlint"
 cp SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/brainlint/SKILL.md"
 ```
 
-Start a fresh conversation with access to the draft.
+Use a host that supports subagents. A fresh subagent checks the draft
+and each revision without inheriting the conversation.
 
 **Review only** is the default. Brainlint shows findings in reading order
 and leaves your draft untouched.
@@ -51,17 +52,6 @@ grouped. It keeps the original on a tie and reports outstanding issues.
 
 To approve the plan before any edits, add “Wait for my approval after
 the review.”
-
-**Independent check** is optional. On hosts with isolated subagents,
-ask for a second reader to compare versions without seeing which is new.
-The reviewer checks whether the problem remains even in the better version.
-
-> $brainlint Проверь и исправь главу. Попроси независимого агента
-> сравнить ритм исходных и исправленных абзацев. Сохрани научный стиль.
-
-In a chat without skill support, paste the instructions from `SKILL.md`
-along with the reader, their goal and the text. The skill runs in the
-host model. It needs no separate service or credentials.
 
 ## Examples
 

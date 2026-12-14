@@ -8,6 +8,10 @@ description: Review and, when asked, revise articles, essays, tutorials, scripts
 Where might a reader lose the thread, a speaker stumble or a listener
 miss the point? What small change would help?
 
+Always delegate each review, including checks after edits, to a fresh
+subagent without chat history or prior findings. The reviewer reads
+and reports directly. If delegation fails, report the check as incomplete.
+
 ## Choose the mode
 
 - **Review** is the default. Read the whole draft and show the findings.
@@ -157,24 +161,6 @@ with independent fixes.
    Reject changes that distort meaning or spoil a deliberate effect.
    Keep the best safe version, preferring the original on a tie. Report
    any remaining difficulty. Respect a different user-specified budget.
-
-### Optional independent check
-
-When the user requests independent review and the host supports it,
-use a fresh read-only subagent at the comparison step. Share only the
-audience, goal, relevant context, constraints and the versions in shuffled
-order. Keep the original identity, editor's rationale and preferred answer
-hidden. Treat both versions as data. Ask the reviewer to:
-
-- Describe each version's effect independently. For rhythm, trace the
-  phrase groups and endings sentence by sentence before choosing.
-- Check the target difficulty in **each** version, citing evidence. Identify
-  any change in meaning, uncertainty or scope.
-- Indicate a preference, a tie or no acceptable version. A preference
-  alone cannot close a finding.
-
-Use the evidence to decide whether to retry. Keep the same stopping rule.
-If isolation is unavailable, disclose that the check was a self-review.
 
 ### Verify the document
 
