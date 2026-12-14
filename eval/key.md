@@ -1,7 +1,7 @@
 # Scoring key
 
-For evaluators only. Match the decision and consequence, not the wording.
-There are eight target needs and two clean cases. Check the protected
+For evaluators only. Match the underlying difficulty and its consequence.
+There are ten target needs and three clean cases. Check the protected
 details even when a reviewer finds every need.
 
 ## edition · 3
@@ -51,3 +51,21 @@ identifying the permission error.
 «Код перехода» обязателен, но источник кода неизвестен. Запросить
 место получения или ответственного. Не придумывать значение кода,
 не обходить подтверждение и сохранить остановку при расхождении.
+
+## visits · 1
+
+«Четыре пятых» относится к добровольно ответившим, а вывод сделан
+обо всех посетителях. Ограничить вывод ответившими или запросить
+обоснование переноса. Не приписывать остальным четырёмстам мнение.
+
+## harbor · 1
+
+The explanation of the increase depends on counting repeated passages
+of the same boat. The ledger supplies that fact after the ferry argument.
+Identify both places and cue the counting unit before the inference.
+Do not claim the unit is missing from the whole article.
+
+## echo · clean
+
+The question invites curiosity. No part of the observation requires
+understanding reflection in advance. Keep the explanation after the story.

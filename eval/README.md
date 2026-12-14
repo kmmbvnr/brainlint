@@ -20,6 +20,9 @@ until the response is saved.
 | [labels](texts/labels.md) | Новый продавец | Напечатать этикетки с ценами для торгового зала |
 | [invite](texts/invite.md) | New gallery owner | Allow viewing without uploads |
 | [transfer](texts/transfer.md) | Новый администратор | Начать смену |
+| [visits](texts/visits.md) | Читатель городской газеты | Понять, как публика приняла выставку |
+| [harbor](texts/harbor.md) | General reader | Understand why the archive reported more traffic |
+| [echo](texts/echo.md) | Curious reader | Understand how an echo works |
 
 ```text
 Use $brainlint to review the attached document.
