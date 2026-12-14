@@ -1,8 +1,8 @@
 # ![Brainlint](assets/brainlint.svg)
 
-[![Agent skill](https://img.shields.io/badge/agent-skill-265B55?style=flat-square)](SKILL.md)
-[![18 sample texts](https://img.shields.io/badge/sample_texts-18-D95C39?style=flat-square)](eval/texts/)
-[![MIT license](https://img.shields.io/badge/license-MIT-364354?style=flat-square)](LICENSE)
+[![Agent skill](https://img.shields.io/badge/agent-skill-EBCB8B?style=flat-square&labelColor=2E3440)](SKILL.md)
+[![18 sample texts](https://img.shields.io/badge/sample_texts-18-ECEFF4?style=flat-square&labelColor=2E3440)](eval/texts/)
+[![MIT license](https://img.shields.io/badge/license-MIT-ECEFF4?style=flat-square&labelColor=2E3440)](LICENSE)
 
 Brainlint is an agent skill that reviews your draft for places where a
 reader might lose the thread or a speaker might stumble.
@@ -28,7 +28,7 @@ Ask for an edit and the directions could read like this.
 
 ## How it works
 
-A fresh agent reads the draft without your chat history. It can’t fill
+A fresh [subagent](https://developers.openai.com/codex/subagents/) reads the draft without your chat history. It can’t fill
 in a missing step from something you explained three messages ago.
 As it reads, it checks what your audience knows at each point. A mystery
 can wait until the last page. A driving instruction has a shorter deadline.
@@ -44,36 +44,26 @@ A rehearsal will tell you where you actually stumble.
 
 ## Try it in Codex
 
-You’ll need an agent that supports skills and can launch fresh subagents.
-First, get a local copy of the skill and its sample texts.
+Run this in your project folder with [Node.js](https://nodejs.org/) installed.
 
 ```sh
-git clone https://github.com/kmmbvnr/brainlint.git
-cd brainlint
+npx skills add kmmbvnr/brainlint -a codex -y
 ```
 
-From the repository root, install Brainlint in your local Codex skills directory.
+Start a new Codex session in the same folder and try this prompt.
 
-```sh
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/brainlint"
-cp SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/brainlint/SKILL.md"
-```
-
-Start a new session in this repository and try a [sample bulletin](eval/texts/bulletin.md).
-
-> $brainlint Review eval/texts/bulletin.md for a radio presenter.
-> Will listeners know when and where to go?
+> $brainlint Review this radio announcement. Will listeners know when
+> to show up? “The sixth strict stress test starts at six.”
 
 By default, you get notes in reading order and your file stays untouched.
 If you ask for a JSON review, each item in the array has three string
 fields named `quote`, `reason` and `action`.
 
-For other agents, copy [SKILL.md](SKILL.md) into a folder named
-`brainlint` in the agent’s skills directory.
-
 ## Ask for edits
 
-> $brainlint Review and edit eval/texts/tour.md for museum visitors listening
+If your project contains a draft called `tour.md`, try this prompt.
+
+> $brainlint Review and edit tour.md for museum visitors listening
 > on headphones. Save the reveal for the last line.
 
 Brainlint shows you the findings before editing. To pause there, add
