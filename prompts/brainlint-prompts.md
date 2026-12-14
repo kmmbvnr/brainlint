@@ -94,12 +94,12 @@ lines without renumbering the rest. Preserve code and indentation.
 
 ### Paste a guide
 
-**Start with D** for an unnumbered article. Copy one whole block, fill
+**D is convenient** for an unnumbered article. Copy one whole block, fill
 in role and goal, leave the belief blank, and paste the complete document
 between the delimiters. Use E when you want explicit checks for later
 explanations and conditions that must survive an edit.
 
-#### D · Open question with searchable excerpts
+#### D · Exploratory, not confirmed · Open question with searchable excerpts
 
 ```text
 Reader role: <e.g., Python developer switching from unittest to pytest>
@@ -119,7 +119,7 @@ reason (why here), action (what to do next). Use [] if none. At most
 12 distinct findings. No Markdown fences.
 ```
 
-#### E · Check decisions and later explanations
+#### E · Exploratory, not confirmed · Check decisions and later explanations
 
 ```text
 Reader role: <e.g., Python developer switching from unittest to pytest>
@@ -152,6 +152,10 @@ with Astra, the numbered plain question covered 67% of previously marked
 reader needs with useful advice. D covered 64% and E 60%. D gave 62
 quotes that could all be found verbatim, 57 in just one place. E gave 54
 suggestions and both readers accepted all 54, though two quotes were inexact.
+The readers accepted 244 of 253 Astra comments and flagged none for harm.
+Those ratings barely distinguish the prompts. They cannot show that E is
+safer or more precise. Coverage increased with the number of comments.
+The data do not establish a winner among the plain question, D and E.
 
 These are exploratory results from one run per guide. D and E were tried
 after seeing the first results. The published 0A covered 32% and 0B 5%.

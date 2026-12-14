@@ -1,8 +1,6 @@
 # Can a prompt cover a long-guide review?
 
-**Use the plain question for general discovery on this panel.** P had
-the highest measured useful recall. D was close without preparing lines
-and matched more unique quotes. For an author pasting a whole guide,
+P, D and E are candidates for broad discovery. For an author pasting a whole guide,
 [D](../../../prompts/brainlint-prompts.md#paste-a-guide) is the simpler
 candidate. It needs fresh confirmation. Keep the CLI for repeatable
 diagnostics, source offsets and CI. No production changes.
@@ -17,6 +15,33 @@ diagnostics, source offsets and CI. No production changes.
 | L · CLI with Luna | 0.9% | 40/149 | 3 | Native positions |
 | D · exploratory paste | 63.9% | 60/62 | 0 | 62/62 |
 | E · exploratory paste with checks | 59.9% | 54/54 | 0 | 52/54 |
+
+**Limits of the ratings.** Two fresh GPT-6 Codex agents marked needs and
+later matched and rated the answers. Their exact model build was not logged.
+We cannot establish model independence from Astra. Both read Django in full
+before generation. The final 110-item Django packets were saved at 05:31:32
+Almaty time. The agents relied on their earlier read, marks and masked
+packets without reopening that source. The complete vote files followed at
+05:31:56 and 05:32:02. These rapid ratings are weak evidence for technical
+correctness. The local manifest dates to 05:18 before the first replies.
+Its digest became public at 05:30, after collection had begun.
+
+Both readers accepted 244/253 Astra comments, with no harm vote from
+either. This near-ceiling result does not distinguish precision or safety
+between the prompts. In #475 other judges accepted 57% for the plain
+question on different guides with Sonnet.
+
+| Prompt | P | D | E | Q | C | A | B |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Comments per guide | 10.5 | 10.3 | 9.0 | 5.3 | 3.8 | 2.8 | 0.3 |
+| Useful marked hits per comment, averaged over keys | 0.42 | 0.41 | 0.45 | 0.58 | 0.46 | 0.76 | 1.00 |
+
+Coverage generally rose with output volume. A covered fewer needs with
+shorter lists. P and D have no demonstrated advantage per comment.
+B emitted only two comments. The [reviewer's guide bootstrap within
+languages](https://github.com/kmmbvnr/brainlint/pull/478) gave P minus D
++3.4 points [−5.5, +13.6] and P minus E +7.4 [−4.0, +20.2]. These data
+do not establish an order among P, D and E.
 
 **The first revision failed the planned criterion.** C delivered more
 useful comments than A but covered fewer original needs. A was selective
