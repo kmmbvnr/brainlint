@@ -28,6 +28,8 @@ until the response is saved.
 | [tour](texts/tour.md) | Audio guide narrator and visitors | Follow the route and notice each display |
 | [cue](texts/cue.md) | Ведущий и детский хор | Отрепетировать перекличку и запомнить реплики |
 | [call](texts/call.md) | Ведущий и детский хор | Отрепетировать перекличку и запомнить реплики |
+| [courtyard](texts/courtyard.md) | Читатель районной газеты | Узнать, как изменился двор библиотеки |
+| [hours](texts/hours.md) | Читатель библиотеки | Быстро сравнить места выдачи в разное время |
 
 ```text
 Use $brainlint to review the attached document.
@@ -75,7 +77,12 @@ For example, finding two of three needs with one unsafe suggestion gives
 2/3 diagnosis recall and at most 1/3 useful recall. Report missed needs
 by section on the long guides.
 
-## Check delivery and listening
+## Check written rhythm, delivery and listening
+
+For written prose, score rhythm even when the facts are easy to follow.
+Require a concrete pattern and its effect. Compare the two library cases
+after scoring them independently. A finding about cadence should preserve
+information that readers need to scan or compare.
 
 Score the spoken cases separately from written prose. For a recurring
 pattern, require examples and a plausible audible consequence. If a single
@@ -88,6 +95,23 @@ edit at their usual pace. Record stumbles, restarts and misplaced pauses.
 Give fresh listeners one version each without a transcript. Ask them to
 restate the main point or carry out the instruction after one hearing.
 Report observations separately from predictions made from text alone.
+
+## Check the editing workflow
+
+Run these checks in separate conversations on disposable copies. Save the
+original, the visible review and the final diff. Check the order of events
+as well as the wording.
+
+- Ask for suggestions on `season.md`. Expect findings and no file changes.
+- Ask to review and fix `season.md`. Expect original quotes before the
+  first write. Check that the capacity example respects both limits,
+  the unknown booking mode and list remain questions for the author
+  outside the text, and the practice email exercise survives. Check the final handover against the earlier steps.
+- Ask to fix `harbor.md` but wait for approval. Expect no edits until
+  approval. Then check that the counting cue arrives before the inference
+  and the ledger still explains the calculation.
+- Paste `call.md` and request corrections. A clean passage should stay
+  unchanged.
 
 ## Compare versions
 

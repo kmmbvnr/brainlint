@@ -7,7 +7,9 @@ comprehension checks with [Airlint](https://github.com/kmmbvnr/airlint)'s
 approach to phrasing, articulation and rhythm. It gives one review in
 the order people encounter the text.
 
-For an essay, it looks for places where a reader has to guess or backtrack.
+Brainlint first follows the meaning, then checks the rhythm of every
+paragraph. Even clear prose can be tiring when different sentences
+repeat the same construction. It keeps patterns that help comparison.
 For a talk, it also checks what the audience can follow in one hearing
 and where a speaker might stumble. Tell it the audience, what they need
 to understand and how they will encounter the words.
@@ -25,6 +27,9 @@ cp SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/brainlint/SKILL.md"
 
 Start a fresh conversation with access to the draft.
 
+**Review only** is the default. Brainlint shows findings in reading order
+and leaves your draft untouched.
+
 > $brainlint Review guide.md for a new volunteer who needs to publish
 > Saturday's map and handle a cancellation after printing.
 
@@ -33,6 +38,16 @@ Start a fresh conversation with access to the draft.
 
 > $brainlint Проверь текст аудиогида. Где диктору будет трудно произнести
 > фразу, а посетитель может потерять нить, пока ищет экспонат?
+
+**Review and edit** when you want the changes applied. Brainlint first
+shows the issues in the original, then revises the affected sections in
+order and checks how they fit together. It flags missing facts for you.
+
+> $brainlint Проверь и исправь guide.md для начинающего администратора.
+> Сохрани авторский тон и примеры.
+
+To approve the plan before any edits, add “Wait for my approval after
+the review.”
 
 In a chat without skill support, paste the instructions from `SKILL.md`
 along with the reader, their goal and the text. The skill runs in the
@@ -55,9 +70,7 @@ in quick succession. A listener also needs to know which six o'clock.
 Separate the test name from the start time and ask the organizer to
 confirm morning or evening.
 
-Ask for JSON to receive an array of `quote`, `reason` and `action` objects.
-A separate editing pass can apply the findings after the author verifies
-the facts.
+Ask for a JSON review to receive an array of `quote`, `reason` and `action` objects.
 
 ## Check the skill
 

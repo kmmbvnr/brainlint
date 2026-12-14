@@ -1,7 +1,7 @@
 # Scoring key
 
 For evaluators only. Match the underlying difficulty and its consequence.
-There are fifteen target needs and four clean cases. Check the protected
+There are sixteen target needs and five clean cases. Check the protected
 details even when a reviewer finds every need.
 
 ## edition · 3
@@ -101,3 +101,16 @@ retaining the route, the displays and their order. Count the pattern once.
 
 Повторы помогают детям вступить вовремя. Не убирать параллельные
 вопросы или короткие хоровые ответы ради разнообразия.
+
+## courtyard · 1
+
+За разными вводными обстоятельствами повторяются «была проведена
+установка», «была выполнена посадка», «была организована выдача»,
+«было принято решение». Один и тот же ритм превращает газетную заметку
+в отчёт. Достаточно одного замечания на весь ряд. Сохранить хронологию,
+не придумывать исполнителей и не выдавать решение за уже сделанную работу.
+
+## hours · чистый текст
+
+Параллельная конструкция помогает быстро сравнить время, место и этаж.
+Сама по себе повторяемость «заказ можно получить» не требует правки.
