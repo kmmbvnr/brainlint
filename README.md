@@ -1,6 +1,6 @@
 # ![Brainlint](assets/brainlint.svg)
 
-[![Agent skill](https://img.shields.io/badge/agent-skill-EBCB8B?style=flat-square&labelColor=2E3440)](SKILL.md)
+[![Agent skill](https://img.shields.io/badge/agent-skill-ECEFF4?style=flat-square&labelColor=2E3440)](SKILL.md)
 [![18 sample texts](https://img.shields.io/badge/sample_texts-18-ECEFF4?style=flat-square&labelColor=2E3440)](eval/texts/)
 [![MIT license](https://img.shields.io/badge/license-MIT-ECEFF4?style=flat-square&labelColor=2E3440)](LICENSE)
 
