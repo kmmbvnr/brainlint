@@ -1,0 +1,98 @@
+# Evaluating Brainlint
+
+Test whether the review identifies a concrete difficulty for the intended
+reader, points to evidence and offers a safe next step. Score the review
+separately from any rewrite.
+
+## Run a case
+
+Open a fresh conversation. Supply only the skill, one row's role and goal,
+and the complete corresponding file. Do not give the reviewer this guide,
+other cases, prior answers or the [scoring key](key.md). If the agent can
+read the repository, restrict it to the named files. Keep the key closed
+until the response is saved.
+
+| Text | Reader | Goal |
+|---|---|---|
+| [edition](texts/edition.md) | New visitor desk coordinator | Publish Saturday's map and handle last-minute changes |
+| [season](texts/season.md) | Новый администратор мастерской | Открыть запись и проверить подтверждение без потери мест |
+| [preview](texts/preview.md) | New designer | Send page 3 only |
+| [labels](texts/labels.md) | Новый продавец | Напечатать этикетки с ценами для торгового зала |
+| [invite](texts/invite.md) | New gallery owner | Allow viewing without uploads |
+| [transfer](texts/transfer.md) | Новый администратор | Начать смену |
+
+```text
+Use $brainlint to review the attached document.
+Reader role: {role}
+Goal: {goal}
+Return JSON in the document's language.
+```
+
+Record the skill revision, model, date, settings, case, run number, input
+scope and raw response. Note any truncation, tool access or failure.
+An empty array is a completed review. Invalid JSON or an incomplete read
+is a failed run. Keep failures in the denominator with zero hits.
+
+## Score a saved review
+
+1. Verify each quote is a literal substring of one source line. When it
+   appears more than once, require context that selects one occurrence.
+2. Match the diagnosis to one underlying need in the key. Allow a nearby
+   anchor if it identifies the same decision. A topic match alone earns
+   nothing. Record a diagnosis hit independently of advice quality.
+3. Mark advice **useful** if the concern is supported and relevant and
+   the action is specific and preserves the required conditions. A precise
+   question can qualify. Mark **harmful** if following it would invent a
+   fact, mislead the reader, remove a safeguard or spoil an intentional
+   reveal. Otherwise mark **uncertain** or **unhelpful**.
+4. Credit a useful hit once per need when the diagnosis matches, the
+   quote passes and the advice is useful. Keep duplicate comments in
+   the output count. Log unexpected valid issues separately. Do not
+   change the key to fit the answer being scored.
+
+| Measure | Calculation |
+|---|---|
+| Diagnosis recall | Distinct matched needs divided by keyed needs |
+| Useful recall | Distinct useful hits divided by keyed needs |
+| Useful share | Useful, anchored, nonduplicate comments divided by comments emitted |
+| Quote fidelity | Verified locations divided by comments emitted |
+| Harm | Count and inspect every harmful action |
+| Clean controls | Completed empty reviews divided by assigned clean reviews |
+| Review burden | Report comments per document and useful hits per comment |
+
+Report both recall measures by case. Average repeated runs within each
+case, then average cases with keyed needs equally. Clean cases have no
+recall denominator. A silent run has no useful-share or quote denominator.
+For example, finding two of three needs with one unsafe suggestion gives
+2/3 diagnosis recall and at most 1/3 useful recall. Report missed needs
+by section on the long guides.
+
+## Compare versions
+
+Use the same texts, profiles, model, output allowance and tools for each
+version. Include a fresh plain-question baseline without the skill.
+
+```text
+Where would this reader lose the thread? What should the author clarify or ask?
+Return up to 12 distinct findings as a JSON array with quote, reason and
+action in the document's language. Quote the source exactly. Return [] if none.
+```
+
+Freeze cases and decision criteria before collection. Repeat each arm
+three times per case in randomized order. Mask the source of individual
+findings. Have two judges score independently. Require agreement for a
+useful hit, report individual harm flags as well as joint ones and keep
+disagreements visible. Compare output volume alongside coverage.
+
+For this small suite, investigate any harmful action, missed keyed need,
+false alarm on a clean case, invalid quote or incomplete run. These are
+regression checks. Do not infer population accuracy from them. For a
+claim about long documents, add unseen complete texts with independently
+marked needs before testing. Compare paired differences by document,
+separately by language, and report uncertainty. Repeated calls do not
+create new independent documents.
+
+To assess an edit, give the same writing model each review separately.
+Keep the source facts fixed. Ask fresh readers to perform the same task
+on either the original or a revised text without seeing the review.
+Compare successful completion, wrong decisions and lost constraints.

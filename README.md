@@ -1,60 +1,52 @@
-# brainlint
+# Brainlint
 
-Find the sentence where a reader may lose the thread of your draft. Brainlint reads one sentence at a time and points to explanations your audience may need earlier.
+**Where will this reader lose the thread?**
 
-## Check your draft
+Brainlint reviews a draft from the perspective of someone trying to do
+something. It returns the passage, the decision that has become difficult
+and a concrete question or next step for the author.
 
-From this checkout, use Python 3.12 or later and [uv](https://docs.astral.sh/uv/). Set `OPENAI_API_KEY` in your shell, then run:
+## Try it
 
-```sh
-uv run brainlint check article.md
-```
-
-No configuration is required. The default profile represents a general reader. Brainlint reads the draft strictly in order using its iterative `Decisions API + gpt-6-luna` decider (`decider: luna`, D28) with bounded lookahead for immediate definitions, returning grounded quotes and minimal edits (pass `--decider code` for the legacy deterministic rule decider). Your API account pays for new requests. Repeating an unchanged check reuses cached responses on disk.
-
-Check Markdown, plain text or reStructuredText. For Russian, add `--lang ru`. To describe what your own audience already knows, run `uv run brainlint init`. If you keep your key in a local `.env` file, use `uv run --env-file .env brainlint check article.md`.
-
-## See what an edit changes
-
-An astronomy passage starts with the conclusion that the Moon always shows Earth the same face. A reader needs one fact first. The Moon spins once in the time it takes to orbit Earth once.
-
-Try the passage without an API key. These commands use recorded OpenAI extractions from two versions of an OpenStax paragraph. The current rules compute the findings on each run. [Source and recording details](qa/samples/published-bridges/README.md)
+Copy [SKILL.md](SKILL.md) into a folder named `brainlint` in your agent's
+skills directory. For a personal Codex installation, run this from the
+repository root.
 
 ```sh
-sample=qa/samples/published-bridges/en
-uv run brainlint check "$sample/deleted.md" --backend replay --fixtures "$sample/deleted.json"
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/brainlint"
+cp SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/brainlint/SKILL.md"
 ```
 
-The first finding points to the conclusion:
+Start a fresh conversation with access to the draft.
 
-```text
-qa/samples/published-bridges/en/deleted.md:3:1: LOD002 [warning] For target readers, check whether the conclusion at “Moon” relies on “The Moon rotates once for each revolution around Earth, keeping the same side oriented toward Earth”. Explain the link or qualify the conclusion.
-```
+> $brainlint Review guide.md for a new volunteer who needs to publish
+> Saturday's map and handle a cancellation after printing.
 
-Restore the sentence about spin and orbit just before that conclusion. The edited passage clears the missing-step warning and exits 0:
+> $brainlint Проверь инструкцию для нового администратора. Ему нужно
+> открыть запись и проверить подтверждение, не потеряв свободные места.
 
-```sh
-uv run brainlint check "$sample/intact.md" --backend replay --fixtures "$sample/intact.json"
-```
+In a chat without skill support, paste the instructions from `SKILL.md`
+along with the reader, their goal and the text. The skill runs in the
+host model. It needs no separate service or credentials.
 
-## Rules
+## Example
 
-By default, Brainlint enables the rules with measured recall and clean control silence under `decider: luna` (`LOD002`, `LOD003`, `MIS001`, `REF001`, `RED001`). Experimental rules default to `enabled: false` and can be turned on in config with `rules: {ID: {enabled: true}}`.
+A draft says “Submit the request before the cutoff.” The next paragraph
+explains how to submit it but gives no deadline.
 
-| Id | Name | Default | What it flags |
-|---|---|---|---|
-| LOD002 | missing-bridge | enabled | A step that needs an unstated prerequisite or inference |
-| LOD003 | undefined-term | enabled | Uses a term the persona does not know as if it were known |
-| MIS001 | misconception-clash | enabled | Contradicts the persona's misconception without addressing it |
-| REF001 | dangling-reference | enabled | Refers to something the text never introduced: "these things", "the earlier renames" |
-| RED001 | redundant | enabled (`info`) | Adds nothing for this persona: empty filler or pure repetition (Stage 3 split from RED002 in #398; default severity lowered to `info` in #403 per #382/#398 decision matrix because narrow-goal controls still retain residual deletion risk — see #403) |
-| LOD001 | overload | experimental | Too many new or not-yet-integrated elements in one step |
-| MEM001 | cold-reference | experimental | A concept reused after it went cold, without a reminder |
-| RED002 | off-goal | experimental | Content irrelevant to the persona's reading goal |
-| QUD001 | unmotivated | experimental | Answers a question the reader does not have yet |
-| QUD002 | unanswered-question | experimental | Raises a question the text never answers by the end of the section |
-| QUD003 | open-question-overload | experimental | More open questions pending than the reader can hold; the reader loses the goal |
+- **Quote** — “before the cutoff”
+- **Reason** — A first-time applicant cannot tell if today's submission
+  will qualify.
+- **Action** — Ask the author where the current deadline and time zone
+  are published. Link that source before the submission step.
 
-Use `--explain` to see suggested edits in reading order. Use `--reader-summary` to see what the simulated reader takes away and which questions remain open. You decide which findings fit your readers.
+Ask for JSON to receive an array of `quote`, `reason` and `action` objects.
+A separate editing pass can apply the findings after the author verifies
+the facts.
 
-[CLI, settings and Python API](docs/reference.md) · [How the reader model works](docs/CONCEPT.md)
+## Check the skill
+
+[Evaluation guide](eval/README.md) · [Sample documents](eval/texts/)
+
+The examples test behavior on known cases. Real readers may struggle
+elsewhere. Check their task outcomes before claiming an edit helps.
