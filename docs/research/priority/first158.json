@@ -1,0 +1,180 @@
+{
+  "ru5": [
+    [
+      34,
+      1,
+      "Нужно сопоставить имя view с отдельным шаблоном и переданной переменной model. Где Yii ищет шаблон, здесь не сказано."
+    ],
+    [
+      268,
+      1,
+      "В карте снова есть view, но это другое действие. Только в описании жизненного цикла можно понять, что оно перехватит вызов actionView."
+    ]
+  ],
+  "en6": [
+    [
+      114,
+      2,
+      "The example combining an alias and a constraint gives the field a default of 1 despite gt=1. Only later is it clear that the default bypasses validation."
+    ],
+    [
+      275,
+      2,
+      "The example accepts username but leaves unclear whether name also works by default. With a default value this matters because an unrecognized input can look like an omitted value."
+    ]
+  ],
+  "en2": [
+    [
+      86,
+      1,
+      "The shared-client example ends the block after a single request. I have to combine the pooling and cleanup sections to work out that the block should span calls in my service."
+    ],
+    [
+      96,
+      2,
+      "Combined headers are shown only with different keys. It is unclear what is sent when a request supplies the same header as the client."
+    ],
+    [
+      158,
+      2,
+      "The claim about headers applying to every request leaves it unclear whether send adds them to a separately constructed Request or they need to be included at build time."
+    ]
+  ],
+  "ru4": [
+    [
+      156,
+      2,
+      "Предполагается, что повторяющееся падение заметят сразу. После исчерпания попыток в плане не хватает способа узнать, что API так и не запустился."
+    ],
+    [
+      166,
+      2,
+      "Неясно, достаточно ли настроить автозапуск или в том же инструменте нужно отдельно включить перезапуск при падении."
+    ],
+    [
+      236,
+      1,
+      "Нужно вернуться к разделу о внешнем компоненте, чтобы отличить контроль воркеров от восстановления самого менеджера Uvicorn."
+    ],
+    [
+      280,
+      2,
+      "Перезапуск скрипта вместе с приложением повторяет и предварительные шаги. Неясно, к какому событию привязать однократный запуск миграций."
+    ]
+  ],
+  "ru1": [
+    [
+      90,
+      2,
+      "Обещан пустой Cargo.lock. Запись о самом проекте можно принять за признак лишней зависимости."
+    ],
+    [
+      113,
+      2,
+      "Фраза «убедиться, что он компилируется» звучит как гарантия успешной сборки, хотя проверка пропускает генерацию исполняемого файла."
+    ]
+  ],
+  "en1": [
+    [
+      23,
+      1,
+      "Schema appears without its import. I need to trace it back to the model module to try the example."
+    ],
+    [
+      138,
+      2,
+      "The schema said to support formatting has empty strong and em specs. It is easy to miss that declaring these names alone does not tell the browser how to render formatted text."
+    ],
+    [
+      204,
+      1,
+      "Although the prose calls for DOM information for each node, doc and text omit toDOM. I have to infer which nodes need my own renderer."
+    ]
+  ],
+  "ru6": [
+    [
+      12,
+      2,
+      "Первый пример проверяет модель независимо от результата load. Не показано, как отличить первый показ формы от отправки с пустыми полями."
+    ],
+    [
+      20,
+      3,
+      "Пример останавливается на получении массива ошибок. Нет связи между неудачной серверной проверкой и повторным показом полей формы с сообщениями из той же модели."
+    ],
+    [
+      91,
+      2,
+      "Сказано, что атрибут требуется объявить в scenarios(), но в примерах есть лишь rules(). Неясно, нужно ли отдельно перечислять поля регистрации."
+    ],
+    [
+      308,
+      2,
+      "Здесь errors назван методом, а в первом примере ошибки читаются как свойство. Можно ошибиться при получении сообщений."
+    ],
+    [
+      650,
+      2,
+      "Пример проверки уникальности логина включает AJAX, но не показывает правило, которое будет проверять логин по базе. Включение AJAX легко принять за саму проверку."
+    ]
+  ],
+  "en5": [
+    [
+      30,
+      1,
+      "No example shows what form of time zone name belongs here. The admin later relies on this setting for the publication time."
+    ],
+    [
+      612,
+      2,
+      "Delete mentions confirmation but does not connect CASCADE on Choice to the loss of linked choices when deleting a question."
+    ],
+    [
+      615,
+      1,
+      "It sends me to part 1 to check the creation time even though I created the question in the shell in this part."
+    ]
+  ],
+  "en3": [],
+  "ru3": [
+    [
+      156,
+      2,
+      "После удаления локального состояния кнопка всё ещё вызывает setIsActive. Если по совету изменить isActive на false и нажать Show, возникнет ошибка до перехода к третьему шагу."
+    ]
+  ],
+  "en4": [
+    [
+      382,
+      2,
+      "Both database examples ignore the connection error and signal success. I cannot see how the later after handler would learn that routes lack a working connection."
+    ],
+    [
+      397,
+      2,
+      "The warning stops at calling ready or listen. Since connect runs asynchronously, it is unclear when it is safe to read db after that call."
+    ],
+    [
+      417,
+      1,
+      "The example passes parent.db as a plugin option without showing a route consuming it. I have to look back at decorator inheritance to decide whether routes require that extra option."
+    ],
+    [
+      434,
+      1,
+      "The async plugin omits the previously mandatory done callback without explaining how completion is signaled for an async database plugin."
+    ]
+  ],
+  "ru2": [
+    [
+      96,
+      2,
+      "Изменение количества книг с трёх до двух не изменит сообщение. Для проверки обновления нужно перейти от непустого массива к пустому или наоборот."
+    ],
+    [
+      233,
+      1,
+      "Для проверки сеттера присваивается то же имя, которое уже задано. Приходится сверить исходные значения, чтобы понять, почему обновления не видно."
+    ]
+  ]
+}
