@@ -1,0 +1,271 @@
+{
+  "en2": {
+    "needs": [
+      [
+        564,
+        "term",
+        "The purpose of tokio::pin! is not yet explained; its necessity for awaiting this future by reference is introduced later."
+      ],
+      [
+        568,
+        "step",
+        "Earlier, losing branches were dropped to cancel them. It is not yet clear why selecting on &mut operation instead preserves the underlying operation when the receive branch wins."
+      ],
+      [
+        673,
+        "step",
+        "The branch condition syntax is new, and why a completed operation must be disabled is explained only after the example."
+      ],
+      [
+        681,
+        "step",
+        "The loop does not explain what happens if the channel closes while done is true: both branches become disabled, and without an else branch select! panics rather than continuing to wait."
+      ],
+      [
+        684,
+        "step",
+        "Identifying set as a Pin method does not explain that it drops the previous future before replacing it, which is the crucial cancellation step in restarting the operation."
+      ]
+    ],
+    "clean": [
+      522,
+      535
+    ]
+  },
+  "ru4": {
+    "needs": [
+      [
+        90,
+        "term",
+        "Не объяснено, что такое эффект Effector и чем он отличается от обычной асинхронной функции."
+      ],
+      [
+        109,
+        "other",
+        "Комментарий предлагает проверить messagesLoadFx, хотя ниже определяется messageSendFx; указанный тип также не соответствует аргументу SendMessage."
+      ],
+      [
+        295,
+        "term",
+        "Не объяснено, как useUnit обрабатывает смешанный массив сторов и событий и что возвращает компоненту."
+      ],
+      [
+        305,
+        "step",
+        "Рендер useList использует внешнее состояние messageDeleting без объявления зависимости; необходимость keys объясняется только в конце."
+      ],
+      [
+        381,
+        "step",
+        "Импорт shared/api предполагает настройку абсолютных путей, но настройка разрешения таких импортов не приведена."
+      ],
+      [
+        432,
+        "other",
+        "Примечание разрешает опустить useEvent, которого в примере нет; непонятно, относится ли это к используемому useUnit."
+      ],
+      [
+        541,
+        "step",
+        "В эффект передается author типа Session | null вместо обязательного Author; при strictNullChecks код не проходит проверку. Фильтрация появляется позже."
+      ],
+      [
+        604,
+        "step",
+        "messageSendFx используется без объявления или импорта в model.ts, хотя ранее эффект доступен через messageApi."
+      ],
+      [
+        642,
+        "step",
+        "В исправленном компоненте вызывается необъявленный handleMessageDelete; ранее обработчик назывался onMessageDelete."
+      ]
+    ],
+    "clean": [
+      48,
+      53
+    ]
+  },
+  "ru1": {
+    "needs": [
+      [
+        62,
+        "other",
+        "Утверждение о сохранении специфичности противоречит показанному добавлению селектора атрибута, который её повышает. Позже допускается изменение специфичности в зависимости от scopedStyleStrategy; непонятно, какое правило использовать для разрешения конфликтов по умолчанию."
+      ],
+      [
+        395,
+        "step",
+        "Не указана стратегия локальных стилей, при которой заголовок будет фиолетовым: с показанной ранее стратегией по умолчанию локальный h1 получает селектор атрибута и становится специфичнее импортированного div > h1."
+      ],
+      [
+        738,
+        "other",
+        "Точка с запятой внутри объекта конфигурации делает пример синтаксически некорректным: при его использовании сборка не запустится."
+      ]
+    ],
+    "clean": [
+      97,
+      110
+    ]
+  },
+  "en3": {
+    "needs": [
+      [
+        419,
+        "step",
+        "This first chord example requires a chord-compatible result backend and tasks that retain results; those prerequisites are only explained later."
+      ],
+      [
+        711,
+        "other",
+        "Saying the tasks execute sequentially in the current process conflicts with the earlier parallel group examples, leaving unclear whether calling a group dispatches background tasks."
+      ],
+      [
+        1008,
+        "step",
+        "The chord has no body callback, so calling it cannot demonstrate the callback failure result described here."
+      ],
+      [
+        1112,
+        "step",
+        "For a single input value, the earlier group-unrolling rule would pass a scalar to total(), which expects an iterable. The variable-length example does not address this case."
+      ],
+      [
+        1184,
+        "other",
+        "A counter incremented once per header task reaches the task count but does not exceed it, leaving the callback's trigger condition unclear."
+      ]
+    ],
+    "clean": [
+      243,
+      266
+    ]
+  },
+  "ru3": {
+    "needs": [
+      [
+        11,
+        "term",
+        "The reader needs to understand labels as key–value pairs and selectors as conditions matching those pairs to choose nodes."
+      ],
+      [
+        26,
+        "step",
+        "The guide does not show how to inspect or assign node labels, which is needed before targeting the intended nodes."
+      ],
+      [
+        162,
+        "step",
+        "The namespace list is called optional, but selectors are then said to require namespaces. The default search scope is not explained until line 230."
+      ],
+      [
+        164,
+        "step",
+        "It is not yet clear that nodes sharing the same value of the topologyKey label form one domain, or how this makes hostname-based anti-affinity separate replicas."
+      ]
+    ],
+    "clean": [
+      203,
+      210
+    ]
+  },
+  "en1": {
+    "needs": [
+      [
+        95,
+        "step",
+        "The transform example does not explain what src and id contain or how the returned code is used, leaving the hook contract unclear for a first plugin."
+      ],
+      [
+        149,
+        "term",
+        "“Per-environment hooks” is not explained locally, leaving unclear how hook execution and plugin state are shared across dev and build environments."
+      ],
+      [
+        181,
+        "other",
+        "The signature assigns 'build' and 'serve' to mode, but later examples use those values for command. This makes the condition for distinguishing dev from build unclear."
+      ]
+    ],
+    "clean": [
+      629,
+      637
+    ]
+  },
+  "en4": {
+    "needs": [
+      [
+        505,
+        "term",
+        "Parametrized fixtures have not yet been explained, so the exception to once-per-scope reuse is unclear until the later parametrization section."
+      ],
+      [
+        527,
+        "step",
+        "The example reads a custom --keep-containers option without explaining how that option becomes available to pytest."
+      ],
+      [
+        747,
+        "step",
+        "Teardown order is attributed to parameter position without accounting for fixture dependencies and scopes, making this unsafe as a general ordering rule."
+      ],
+      [
+        887,
+        "step",
+        "The cleanup guarantee relies on operations not leaving partial state when they fail, but that premise is not established for the APIs used."
+      ],
+      [
+        1046,
+        "step",
+        "It is not explained how a fixture defined outside the test class can resolve the login fixture defined inside that class."
+      ],
+      [
+        1065,
+        "step",
+        "This test uses base_url without requesting it, so the shown fixture setup does not supply the value."
+      ],
+      [
+        1102,
+        "step",
+        "The added test requests login_page, but no fixture providing it or preparing the login page has been established."
+      ],
+      [
+        1927,
+        "other",
+        "The second test_username definition replaces the first, so this module does not demonstrate both fixture behaviors as presented."
+      ]
+    ],
+    "clean": [
+      16,
+      20
+    ]
+  },
+  "ru2": {
+    "needs": [
+      [
+        113,
+        "other",
+        "Для зависимостей приложения рекомендуется стадия install, но composer.lock предлагается привязать к beforeInstall. Позже выясняется, что beforeInstall вообще нельзя указать в stageDependencies; непонятно, какой настройке следовать."
+      ],
+      [
+        293,
+        "step",
+        "В разрешениях отсутствует AWS_SECRET_ACCESS_KEY, хотя предыдущая конфигурация объявляет эту переменную источником секрета. Не объяснено, как такой пример пройдет проверку гитерминизма."
+      ],
+      [
+        320,
+        "other",
+        "AWS_SHARED_CREDENTIALS_FILE должна содержать путь к файлу, но пример присваивает ей содержимое секрета. Это мешает использовать показанный способ аутентификации AWS."
+      ],
+      [
+        592,
+        "step",
+        "Не показано, как скачанный архив попадает в сборочный контейнер. Чтение файла через .Files.Get для расчета версии кэша само по себе не делает его доступным команде tar."
+      ]
+    ],
+    "clean": [
+      91,
+      95
+    ]
+  }
+}
