@@ -11,7 +11,25 @@ An optional path selects another SKILL.md. Each modeled passage must
 occur exactly once, including line breaks. Review the translation after
 any change to the surrounding instructions. New rules need manual modeling.
 
-## Results for 805b412 (#481)
+## Revised instructions (#481)
+
+All 12 output cases and all 8 merge cases now admit a response. Every
+modeled rule is reachable. Success requires an array, failure requires an
+incomplete status object and requested edits follow in a separate message.
+This assumes a host that supports multiple messages. The merger may record
+lack of audience impact as a reason for omission.
+
+The forced conflict below remains a negative control. To reproduce the
+original analysis with its matching model, run from the repository root.
+
+```sh
+baseline=$(mktemp -d)
+git show 5c67d0c:eval/audit/check.py > "$baseline/check.py"
+git show 5c67d0c:SKILL.md > "$baseline/SKILL.md"
+uv run "$baseline/check.py" "$baseline/SKILL.md"
+```
+
+## Original results for 805b412
 
 Six inputs expose conflicts under strict readings. All six admit a response
 under plausible alternative readings. The clearest practical risk is a
@@ -30,7 +48,7 @@ The controls deliberately vary the scope of the default at lines 13–16.
 The explicit exception supports the second reading. No unconditional
 contradiction or unreachable rule was established in the selected passages.
 
-## What to clarify and test
+## Original ambiguities and regression cases
 
 1. **Failed JSON review** (lines 22–24, 153–164, 171–174). Fail Reader,
    Listener or both with no surviving findings. A failure notice has no

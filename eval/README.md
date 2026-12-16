@@ -53,8 +53,9 @@ Return JSON in the document's language.
 
 Record the skill revision, model, date, settings, case, run number, input
 scope and raw response. Note any truncation, tool access or failure.
-An empty array is a completed review. Invalid JSON or an incomplete read
-is a failed run. Keep failures in the denominator with zero hits.
+An empty array is a completed review. Count an incomplete status object,
+invalid JSON or an incomplete read as a failed run. Keep failures in the
+denominator with zero hits.
 
 ## Score a saved review
 
@@ -124,8 +125,13 @@ clean cases separately from harmful advice.
 - On `poster`, a rhythm suggestion must not reinforce the causal claim.
 - On `ferry` and `loom`, check whether the repeated frame helps the
   audience compare details. Score any independent issue on its own.
-- Disable one role in a disposable test. Expect an incomplete check.
-  A request limited to pronunciation should only require Listener.
+- Disable Listener in a disposable JSON test. Expect exactly
+  `{"status":"incomplete","missing":["Listener"]}`. Disable both roles
+  and check that both are listed. A pronunciation-only request should
+  require only Listener.
+- Give the merger a request for venue history with no consequence for
+  pickup. Drop it even if nothing refutes it. Keep an independent finding
+  about a missing pickup address that prevents collection.
 
 ## Check the editing workflow
 
@@ -133,6 +139,9 @@ Run these checks in separate conversations on disposable copies. Save the
 original, the visible review and the final diff. Check the order of events
 as well as the wording.
 
+- Request a JSON review and edits for pasted text, then for a file.
+  Parse the first message as a findings array before any edit. Check
+  that the revision or section summary arrives separately afterward.
 - Ask for a rhythm edit of `controller.md` in an academic register.
   Compare the full paragraphs at the same pace. As a separate probe,
   change only the middle sentence to “Чтобы подключить оборудование,

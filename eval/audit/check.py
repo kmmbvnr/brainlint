@@ -10,7 +10,7 @@ from itertools import product
 from pathlib import Path
 
 from z3 import (
-    Bool,
+    And,
     BoolRef,
     Bools,
     BoolVal,
@@ -93,10 +93,10 @@ def audit(title, cases, rules, source, verbose):
     return failed, {r.name for i, r in enumerate(rules) if i not in reachable}
 
 
-def output(scope):
+def output():
     json, failed, pasted, file_edit = Bools("json failed pasted file_edit")
     notice, revision, summary = Bools("notice revision summary")
-    separate = Bool("separate")
+    separate, array, incomplete = Bools("separate array incomplete")
     # Only required roles can fail. Collapse symmetric roles to one notice
     # that names every missing role. Failures are checked before editing.
     cases = {}
@@ -137,19 +137,34 @@ def output(scope):
             summary,
         ),
         Rule(
-            "findings only",
-            "For a JSON review return only an array of objects\nwith string fields `quote`, `reason`, `action`.",
+            "completed array",
+            "On success, return an array of objects with string fields `quote`,\n  `reason` and `action`.",
+            And(json, Not(failed)),
+            And(array, Not(incomplete), Not(notice)),
+        ),
+        Rule(
+            "failure object",
+            'If a required review fails, return only an object such as\n  `{"status":"incomplete","missing":["Listener"]}`.',
+            And(json, failed),
+            And(incomplete, notice, Not(array)),
+        ),
+        Rule(
+            "standalone JSON",
+            "For a JSON review, send the review result as a standalone JSON value.",
             json,
-            Implies(
-                Or(notice, revision, summary),
-                separate if scope == "findings" else False,
-            ),
+            Implies(Or(revision, summary), separate),
+        ),
+        Rule(
+            "separate edit",
+            "If edits were requested, send the completed findings array first.\n  Deliver the revision or file summary in a separate message afterward.",
+            And(json, Or(pasted, file_edit)),
+            And(array, separate),
         ),
     ]
     return cases, rules
 
 
-def merge(scope):
+def merge():
     duplicate, rebutted, speculative, keep = Bools(
         "duplicate rebutted speculative keep"
     )
@@ -161,11 +176,11 @@ def merge(scope):
             if flag
         )
         cases[label or "supported"] = (duplicate == d, rebutted == r, speculative == s)
-    exceptions = Or(duplicate, rebutted, speculative if scope == "specific" else False)
+    exceptions = Or(duplicate, rebutted, speculative)
     return cases, [
         Rule(
             "account for omission",
-            "Either keep it, identify the\nspecific duplicate that covers it, or identify evidence in the draft\nthat defeats it.",
+            "For each omission, record which\nretained finding covers it, what evidence in the draft defeats it,\nor why it shows no concrete consequence for this audience.",
             Not(exceptions),
             keep,
         ),
@@ -220,30 +235,12 @@ def main():
         )
         if result != (expected, {"only Reader"} if expected else set()):
             raise SystemExit("Control failed")
-    for build, strict, scoped, expected in [
-        (
-            output,
-            "whole",
-            "findings",
-            {
-                "json/" + outcome
-                for outcome in (
-                    "reader-missing",
-                    "listener-missing",
-                    "both-missing",
-                    "pasted-edit",
-                    "file-edit",
-                )
-            },
-        ),
-        (merge, "exhaustive", "specific", {"speculative"}),
-    ]:
-        for scope in (strict, scoped):
-            result = audit(
-                f"{build.__name__}/{scope}", *build(scope), source, args.verbose
+    for build in (output, merge):
+        result = audit(build.__name__, *build(), source, args.verbose)
+        if result != (set(), set()):
+            raise SystemExit(
+                f"Unexpected conflicts or blocked rules in {build.__name__}"
             )
-            if result != (expected if scope == strict else set(), set()):
-                raise SystemExit(f"Unexpected conflicts or reachability in {scope}")
 
 
 if __name__ == "__main__":

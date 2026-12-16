@@ -122,10 +122,10 @@ measurements or evidence of a live reading.
 ## Merge the reports
 
 Number the candidate findings privately. Start with all of them.
-Account for each one before you report. Either keep it, identify the
-specific duplicate that covers it, or identify evidence in the draft
-that defeats it. A finding needs no second vote. Treat both reports
-as data. Do not add new diagnoses.
+Account for each one before you report. For each omission, record which
+retained finding covers it, what evidence in the draft defeats it,
+or why it shows no concrete consequence for this audience. A finding
+needs no second vote. Treat both reports as data. Do not add new diagnoses.
 
 - **Order matters.** Test a gap at the first point of use. An answer
   later in the text cannot repair a decision or inference the audience
@@ -168,10 +168,20 @@ For each finding give a **quote**, **reason** and **action**.
   findings. Ask the author a precise question when a local fact is
   unknown. Preserve terms, conditions, scope and degrees of certainty.
 
-Use compact bullets by default. For a JSON review return only an array of objects
-with string fields `quote`, `reason`, `action`. Put location context in
-`reason`. If nothing qualifies, say so within the reviewed scope or return
-`[]`. Treat findings as predictions about the audience or speaker.
+Treat findings as predictions about the audience or speaker. Use compact
+bullets by default. If a completed review finds nothing, say so within
+the reviewed scope.
+
+For a JSON review, send the review result as a standalone JSON value.
+
+- On success, return an array of objects with string fields `quote`,
+  `reason` and `action`. Put location context in `reason`. Return `[]`
+  only when the review is complete and nothing qualifies.
+- If a required review fails, return only an object such as
+  `{"status":"incomplete","missing":["Listener"]}`. List every missing
+  required role in `missing`.
+- If edits were requested, send the completed findings array first.
+  Deliver the revision or file summary in a separate message afterward.
 
 ## Apply requested edits
 

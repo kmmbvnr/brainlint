@@ -58,8 +58,11 @@ Start a new Codex session in the same folder and try this prompt.
 > to show up? “The sixth strict stress test starts at six.”
 
 By default, you get notes in reading order and your file stays untouched.
-If you ask for a JSON review, each item in the array has three string
-fields named `quote`, `reason` and `action`.
+A completed JSON review returns an array with three string fields per
+finding, `quote`, `reason` and `action`. An empty array means the review
+found no issues. If a required reviewer fails, you get an object such
+as `{"status":"incomplete","missing":["Listener"]}`. If you also ask for
+edits, the revision or file summary follows in a separate message.
 
 ## Ask for edits
 
