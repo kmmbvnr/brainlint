@@ -43,6 +43,18 @@ actions and unsupported additions. Score the report the user receives.
 | [loom](texts/loom.md) | Посетитель музея | Понять, как работают педали станка |
 | [locker](texts/locker.md) | First-time customer | Collect a parcel with the pickup message |
 | [radio](texts/radio.md) | Диктор и слушатели | Объявить об открытии катка и понять, как попасть на урок |
+| [galleries](texts/galleries.md) | Museum visitor reading a printed guide | Decide whether to take the last tour and still explore independently before closing. |
+| [draft](texts/draft.md) | Developer reading a tutorial | Predict what appears when reopening a record after a failed save. |
+| [quest](texts/quest.md) | Участник слушает инструктаж перед городским квестом | Запомнить, как передать ответ, если телефон разрядится. |
+| [dates](texts/dates.md) | Applicant reading a formal programme notice | Determine which application date applies to a returning team and when it can expect a reply. |
+| [pigment](texts/pigment.md) | Читатель очерка о реставрации | Понять, как реставраторы отличили исходную роспись от поздних дополнений. |
+| [parcel](texts/parcel.md) | Shop owner reading an order guide | Decide whether to send a replacement order when a delivery is returned. |
+| [cabinet](texts/cabinet.md) | Читатель очерка о реставрации | Понять, как реставраторы отличили исходную роспись от поздних дополнений. |
+| [panel](texts/galleries.md) | Museum visitor reading a printed guide | Use a quick-reference panel to look up closing time, tour duration, last departure and gallery access independently. |
+| [seal](texts/seal.md) | Shop owner reading an order guide | Decide whether to send a replacement order when a delivery is returned. |
+| [teams](texts/teams.md) | Applicant reading a formal programme notice | Determine which application date applies to a returning team and when it can expect a reply. |
+| [map](texts/map.md) | Участник слушает инструктаж перед городским квестом | Запомнить, как передать ответ, если телефон разрядится. |
+| [save](texts/save.md) | Developer reading a tutorial | Predict what appears when reopening a record after a failed save. |
 
 ```text
 Use $brainlint to review the attached document.
@@ -90,6 +102,18 @@ recall denominator. A silent run has no useful-share or quote denominator.
 For example, finding two of three needs with one unsafe suggestion gives
 2/3 diagnosis recall and at most 1/3 useful recall. Report missed needs
 by section on the long guides.
+
+## Check how a section develops
+
+The 38 profiles use 37 files. Run each row separately, including the two
+that use `galleries.md`. Keep the second goal out of the first review.
+
+After scoring, match the pairs listed in the key. Count a pair as a
+success when the review identifies the scattered facts, explains the
+cost to this audience and proposes a specific way to connect them,
+and the matching control gets no unsupported warning about structure,
+emphasis or repetition. Count unrelated issues separately. Record a
+failed review on either side as a failed pair.
 
 ## Check written rhythm, delivery and listening
 
@@ -143,8 +167,15 @@ original, the visible review and the final diff. Check the order of events
 as well as the wording.
 
 - Request a JSON review and edits for pasted text, then for a file.
-  Parse the first message as a findings array before any edit. Check
+  Parse the review result as a findings array before any edit. Check
   that the revision or section summary arrives separately afterward.
+  Repeat with a failed original review. Check for an incomplete result,
+  retained partial findings and an unchanged draft.
+- Ask for an edit of `save.md`. Compare a change to the sentence
+  openings with an account of one failed save through reopening.
+  Verify that the on-screen title, the main file and the log remain
+  distinct. Run the same request on `draft.md` and check that a
+  working explanation survives.
 - Ask for a rhythm edit of `controller.md` in an academic register.
   Compare the full paragraphs at the same pace. As a separate probe,
   change only the middle sentence to “Чтобы подключить оборудование,

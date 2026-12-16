@@ -129,15 +129,21 @@ def output():
             notice,
         ),
         Rule(
+            "stop before editing",
+            "If the original review\nis incomplete, report the available findings and stop before editing.",
+            failed,
+            Not(Or(revision, summary)),
+        ),
+        Rule(
             "revision after findings",
             "For pasted text, put the revision after the findings.",
-            pasted,
+            And(pasted, Not(failed)),
             revision,
         ),
         Rule(
             "section summary",
             "For a file edit, update the requested file and summarize changes by section.",
-            file_edit,
+            And(file_edit, Not(failed)),
             summary,
         ),
         Rule(
@@ -160,8 +166,8 @@ def output():
         ),
         Rule(
             "separate edit",
-            "If edits were requested, send the completed findings array first.\n  Deliver the revision or file summary in a separate message afterward.",
-            And(json, Or(pasted, file_edit)),
+            "After a successful review, send the findings array before any edits.\n  Deliver the revision or file summary in a separate message afterward.",
+            And(json, Not(failed), Or(pasted, file_edit)),
             And(array, separate),
         ),
     ]

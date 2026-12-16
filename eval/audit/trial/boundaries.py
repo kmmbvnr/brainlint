@@ -8,7 +8,7 @@ import sys
 from itertools import product
 from pathlib import Path
 
-from z3 import Bools, Implies, Solver, sat
+from z3 import Bools, Implies, Or, Solver, sat, unsat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from check import locate, output
@@ -17,22 +17,23 @@ source = (Path(__file__).resolve().parents[3] / "SKILL.md").read_text()
 _, rules = output()
 for rule in rules:
     locate(source, rule.passage)
-json, failed, pasted, file_edit, array = Bools("json failed pasted file_edit array")
-
-for mode, target in product(("literal", "success-only"), ("file", "paste")):
+json, failed, pasted, file_edit = Bools("json failed pasted file_edit")
+revision, summary, retained, partial = Bools("revision summary retained partial")
+for as_json, target, has_finding in product(
+    (False, True), ("file", "paste"), (False, True)
+):
     solver = Solver()
     solver.add(
-        json, failed, pasted == (target == "paste"), file_edit == (target == "file")
+        json == as_json,
+        failed,
+        pasted == (target == "paste"),
+        file_edit == (target == "file"),
+        retained == has_finding,
     )
     for rule in rules:
-        guard = rule.when
-        if mode == "success-only" and rule.name in {
-            "separate edit",
-            "revision after findings",
-            "section summary",
-        }:
-            guard = guard & ~failed
-        solver.add(Implies(guard, rule.require))
-    result = solver.check()
-    print(mode, target, "failed required review + requested edit:", result)
-    assert (result == sat) == (mode == "success-only")
+        solver.add(Implies(rule.when, rule.require))
+    assert solver.check() == sat
+    assert solver.check(Or(revision, summary)) == unsat
+    if as_json:
+        assert solver.check(partial != retained) == unsat
+    print("json" if as_json else "text", target, "retained:", has_finding, "passed")

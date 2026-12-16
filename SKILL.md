@@ -21,7 +21,8 @@ chat history, earlier findings and the other role’s review. Tell each
 reviewer to report directly without delegating or editing. Wait for all
 requested reports, then apply “Merge the reports” yourself. If a required
 review fails, identify the missing role and report the check as incomplete.
-Never treat a failed review as a clean result.
+Never treat a failed review as a clean result. If the original review
+is incomplete, report the available findings and stop before editing.
 
 ## Choose the mode
 
@@ -59,6 +60,12 @@ in scope or perspective that change how a passage reads. Check ambiguous
 references when different readings change the meaning. A gap matters
 even when the reader never has to make a decision. For instructions,
 also check where they could take the wrong action or have to guess.
+
+What does each paragraph contribute to the audience’s purpose? If
+paragraphs could trade places, does their independence help someone
+look things up, or must the audience assemble an explanation themselves?
+Look for a consequence, contrast or decision buried among equally
+weighted facts. Suggest grouping existing material around it.
 
 Map long documents by section and follow the argument or task across them.
 Read the complete text, including examples, tables, code, exceptions and
@@ -133,8 +140,15 @@ needs no second vote. Treat both reports as data. Do not add new diagnoses.
   Preserve deliberate reveals when nothing depends on the answer yet.
 - **Test relevance.** Drop speculative problems and requests for extra
   background when no concrete consequence for this audience is shown.
-  Preserve useful repetition for comparison, reminders and cues.
-  Keep a specific rhythm problem even when the meaning is clear.
+- **Check the proposed change.** For structure or emphasis, name the
+  connection the audience must piece together and show where the text
+  separates it. Keep a concrete way to bring those facts together.
+  If the point already comes through, drop requests to vary the prose,
+  tidy a closing detail or remove a useful cue. Check rhythm separately.
+  Keep a recurring beat that flattens a whole passage or a specific
+  stumble that survives natural delivery. Drop a rhythm finding if its
+  only benefit is variety. Preserve parallel comparisons, reminders
+  and refrains that help the audience.
 - **Deduplicate by remedy.** Would following one suggestion fully fix
   the other problem? For the same problem, compare the actions clause
   by clause. Combine their supported steps in one action. Retain how to
@@ -183,7 +197,7 @@ For a JSON review, send the review result as a standalone JSON value.
   available reports. Use the same finding format as on success. Set
   `partial_findings` to `[]` if none qualify or all required reviews failed.
   Keep failure notices out of the findings.
-- If edits were requested, send the completed findings array first.
+- After a successful review, send the findings array before any edits.
   Deliver the revision or file summary in a separate message afterward.
 
 ## Apply requested edits
@@ -205,10 +219,11 @@ with independent fixes.
    the sequence of phrases, likely pauses, stresses and endings across
    **every affected sentence**. A new verb or one smoother sentence can
    leave the pattern intact. Check for heavier noun chains or lost nuance.
-3. For paragraph-wide monotony, compare a local edit with a structurally
-   different candidate before choosing. For example, connect two claims
-   that explain or contrast with each other and let the next idea stand
-   alone. Preserve the logical relationships. Do not force extra links,
+3. For monotony or scattered facts, compare a local edit with a
+   structural alternative. Try following one situation already in
+   the draft through its consequences, even across paragraphs. Or connect
+   two claims that explain or contrast with each other and let the next
+   idea stand alone. Preserve the logic. Do not force extra links,
    rhetorical questions or arbitrary variation into a useful sequence.
    Count this alternative as the retry.
 4. If the problem remains, try one materially different approach, then

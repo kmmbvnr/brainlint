@@ -44,8 +44,9 @@ and logical assumptions. They do not observe model behavior.
   together yields UNSAT for both file and paste if the edit request alone
   activates the edit instructions. The failure object excludes an array
   that the edit instruction requires. Both become SAT if edits require
-  a completed review. Explicitly state whether to stop before editing on
-  failure. This conditional conflict is outside the initial 20 cases.
+  a completed review. The revised skill stops before editing on
+  an incomplete original review. The boundary check covers eight combinations
+  of format, edit target and presence of a retained finding.
 
 ## Observations on 2026-12-16
 
