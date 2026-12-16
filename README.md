@@ -83,7 +83,8 @@ Brainlint shows you the findings before editing. To pause there, add
 Each revision gets a fresh review. If a fix falls short, Brainlint
 may try one other approach. For a monotonous paragraph, that means
 comparing a small wording change with a different way of grouping the
-ideas. On a tie, it keeps the original. You get a summary of the changes
-and any issues still open.
+ideas. On a tie, it keeps the original. The editor then reads the full
+draft once more and checks that cuts preserve the argument and evidence.
+You get a summary of the changes and any issues still open.
 
 [Read the skill](SKILL.md) · [Explore the sample texts](eval/texts/) · [Evaluate a review](eval/README.md)

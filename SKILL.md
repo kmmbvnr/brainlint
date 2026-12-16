@@ -204,15 +204,13 @@ For a JSON review, send the review result as a standalone JSON value.
 
 Work chapter by chapter, section by section. For an unstructured draft,
 use coherent groups of paragraphs. Leave unaffected passages alone.
-Keep the original available for comparison. If a fact is missing, leave
-that claim unchanged and ask the author outside the draft. Continue
-with independent fixes.
+Keep the original available for comparison.
 
 Before accepting an edit, check each new or stronger factual claim
 against the original, including claims in reviewer suggestions. Preserve
 the scope of the evidence. An omission does not establish what the
-author did or did not do. If support is missing, keep the original
-uncertainty and leave the question for the author.
+author did or did not do. If a fact is missing, leave the claim unchanged,
+ask the author outside the draft and continue with independent fixes.
 
 ### Edit and check each affected passage
 
@@ -240,6 +238,12 @@ uncertainty and leave the question for the author.
    any remaining difficulty. Respect a different user-specified budget.
 
 ### Verify the document
+
+Make one final editorial pass yourself. Read the finished text as a whole.
+What would you still change, and why? Decide first, then apply only
+changes that materially improve the text. After any cuts, check where
+each explanation, observation and qualification from the original survives.
+Restore anything the reader would otherwise lose.
 
 Reread each changed section with its neighbors. Check the full result for
 broken transitions, inconsistent terms, dangling references, lost conditions
