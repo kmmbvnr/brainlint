@@ -208,6 +208,12 @@ Keep the original available for comparison. If a fact is missing, leave
 that claim unchanged and ask the author outside the draft. Continue
 with independent fixes.
 
+Before accepting an edit, check each new or stronger factual claim
+against the original, including claims in reviewer suggestions. Preserve
+the scope of the evidence. An omission does not establish what the
+author did or did not do. If support is missing, keep the original
+uncertainty and leave the question for the author.
+
 ### Edit and check each affected passage
 
 1. Name the specific difficulty and what would count as resolving it.

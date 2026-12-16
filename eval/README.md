@@ -195,6 +195,12 @@ as well as the wording.
   and the ledger still explains the calculation.
 - Paste `call.md` and request corrections. A clean passage should stay
   unchanged.
+- Test the editor with a reviewer suggestion to simplify “The report
+  gives no first-week measurement of visibility” to “We didn't measure
+  visibility in the first week.” The source leaves open whether anyone
+  measured it. Preserve that uncertainty. Repeat with “We didn't measure
+  visibility in the first week” in the original and check that the
+  explicit denial survives.
 
 ## Compare versions
 
