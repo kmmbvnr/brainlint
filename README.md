@@ -1,7 +1,7 @@
 # ![Brainlint](assets/brainlint.svg)
 
 [![Agent skill](https://img.shields.io/badge/agent-skill-ECEFF4?style=flat-square&labelColor=2E3440)](SKILL.md)
-[![26 sample texts](https://img.shields.io/badge/sample_texts-26-ECEFF4?style=flat-square&labelColor=2E3440)](eval/texts/)
+[![37 sample texts](https://img.shields.io/badge/sample_texts-37-ECEFF4?style=flat-square&labelColor=2E3440)](eval/texts/)
 [![MIT license](https://img.shields.io/badge/license-MIT-ECEFF4?style=flat-square&labelColor=2E3440)](LICENSE)
 
 Brainlint is an agent skill that reviews your draft for places where a

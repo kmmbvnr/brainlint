@@ -1,7 +1,7 @@
 # Scoring key
 
 For evaluators only. Match the underlying difficulty and its consequence.
-There are twenty-five target needs and eight clean cases. Check the protected
+There are 31 target needs and 14 clean controls. Check the protected
 details even when a reviewer finds every need.
 
 ## edition · 3
@@ -180,3 +180,72 @@ retrieval step before keypad entry. Never substitute either number.
 - Четыре одинаковых начала отодвигают новость в конец каждой фразы.
   Вынести общие день и место один раз или перегруппировать сообщения,
   сохранив все четыре события и срок записи.
+
+## galleries · 1
+
+The visitor must connect “closes at six” to the last departure and
+duration. Bring the times together or show that the four o’clock tour
+ends at 5:30, leaving half an hour. Keep permission to stay.
+
+## panel · clean
+
+Same text as `galleries`. Independent facts help a visitor look up
+a single detail. No need to calculate a particular itinerary.
+
+## save · 1
+
+“The editor keeps the new title on screen” and the later reload rule
+are separated by log details. Follow a failed write through reopening.
+The temporary file is discarded and the old title returns. Keep the
+distinction between the display, main file and log of attempts.
+
+## draft · clean
+
+The result of reopening comes first. The explanation and log details
+then have separate jobs. Keep that order.
+
+## dates · 1
+
+“New teams apply” leads straight into the other group’s decision date.
+Pair each deadline with its own decision date so returning teams can
+find 5 May and 20 May together. Keep the email and logging details.
+
+## teams · clean
+
+The two parallel entries make the deadlines easy to compare. Preserve
+the formal register and the matching sentence structure.
+
+## cabinet · 1
+
+После слов «Под микроскопом» сведения об учительской и ключе прерывают
+сопоставление проб. Поставить рядом описание исходного участка,
+крупных зёрен и слоя поверх лака. Историю шкафа рассказать отдельно.
+Размер зёрен сам по себе не доказывает возраст краски.
+
+## pigment · чистый текст
+
+В паре с `cabinet` признаки уже сопоставлены до рассказа об истории
+шкафа. Сдержанное перечисление в конце не мешает понять вывод.
+
+## parcel · 1
+
+“The warehouse checks the seal” is separated from both outcomes.
+Group the check and the two outcomes so the owner can see when to
+act. An intact seal triggers automatic replacement. A damaged seal
+requires the owner to send it. Retain the photograph and case details.
+
+## seal · clean
+
+The owner can already compare both outcomes next to the check.
+The case number and notifications serve a separate purpose.
+
+## quest · 1
+
+После «Если телефон разрядится» сообщение о значках отделяет запись
+ответа от передачи карты судье. Собрать запасной способ целиком.
+Сохранить общий срок до семи вечера и возможность отправки через приложение.
+
+## map · чистый текст
+
+В паре с `quest` повтор «Успейте до семи вечера» помогает на слух
+связать каждый способ со сроком. Сохранить оба напоминания.
