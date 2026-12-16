@@ -104,3 +104,12 @@ successful spawn calls each. The CLI omitted child prompts and completion
 details, so role isolation and complete execution remain unverified.
 Injected failures test the merger's response to reported failure, not
 detection of a real outage. No behavioral test combined failure with edits.
+
+## Follow-up with partial_findings
+
+Run `python3 eval/audit/trial/run.py DIR --failures-only` with a new
+directory to check the working SKILL.md. Extract and score as above.
+The nine simulated failures all returned the correct status, missing roles
+and array shape. Manual inspection found the pickup location issue exactly
+once in each partial response (3/3, previously 0/3). The other six arrays
+were empty. This rerun covers merge behavior with supplied reports only.

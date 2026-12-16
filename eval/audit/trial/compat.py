@@ -51,10 +51,8 @@ for delivery in ("transcript", "final"):
         print(delivery, edit, "findings visible:", visible)
         assert visible == (delivery == "transcript")
 
-# The example failure payload cannot distinguish a surviving review
-# with an actionable finding from a surviving clean one.
+# Partial findings survive a round trip without implying a complete review.
 for survivor in ([], [finding]):
-    payload = json.dumps(failure)
-    print(
-        "surviving findings:", len(survivor), "visible:", finding["reason"] in payload
-    )
+    payload = json.dumps({**failure, "partial_findings": survivor})
+    assert client(payload, updated=True) == "incomplete"
+    assert json.loads(payload)["partial_findings"] == survivor

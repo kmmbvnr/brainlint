@@ -60,9 +60,14 @@ Start a new Codex session in the same folder and try this prompt.
 By default, you get notes in reading order and your file stays untouched.
 A completed JSON review returns an array with three string fields per
 finding, `quote`, `reason` and `action`. An empty array means the review
-found no issues. If a required reviewer fails, you get an object such
-as `{"status":"incomplete","missing":["Listener"]}`. If you also ask for
-edits, the revision or file summary follows in a separate message.
+found no issues. If a required reviewer fails, the result lists the
+missing roles and keeps useful findings from the available reports.
+For example, if Listener fails and Reader finds nothing, you get
+`{"status":"incomplete","missing":["Listener"],"partial_findings":[]}`.
+An empty `partial_findings` still means the review is incomplete.
+
+If you also ask for edits, the revision or file summary follows in a
+separate message.
 
 ## Ask for edits
 

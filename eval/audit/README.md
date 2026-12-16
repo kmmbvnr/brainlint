@@ -13,7 +13,7 @@ any change to the surrounding instructions. New rules need manual modeling.
 
 ## Revised instructions (#481)
 
-All 12 output cases and all 8 merge cases now admit a response. Every
+All 16 output cases and all 8 merge cases now admit a response. Every
 modeled rule is reachable. Success requires an array, failure requires an
 incomplete status object and requested edits follow in a separate message.
 This assumes a host that supports multiple messages. The merger may record
@@ -74,7 +74,9 @@ contradiction or unreachable rule was established in the selected passages.
 ## Model boundaries
 
 The output cases cross text and JSON with a completed review, three
-required-role failures and two successful edits. Failures are evaluated
+required-role failures without findings, two single-role failures with a
+retained finding and two successful edits. The model tracks whether the
+partial array is nonempty. Content and multiplicity require separate checks. Failures are evaluated
 before editing. A notice represents identification of all missing roles.
 The model checks whether required content can be delivered, assuming
 status and edits are outside the findings schema. It does not validate

@@ -97,6 +97,7 @@ def output():
     json, failed, pasted, file_edit = Bools("json failed pasted file_edit")
     notice, revision, summary = Bools("notice revision summary")
     separate, array, incomplete = Bools("separate array incomplete")
+    retained, partial = Bools("retained partial")
     # Only required roles can fail. Collapse symmetric roles to one notice
     # that names every missing role. Failures are checked before editing.
     cases = {}
@@ -107,6 +108,8 @@ def output():
             "reader-missing",
             "listener-missing",
             "both-missing",
+            "retained-reader/listener-missing",
+            "retained-listener/reader-missing",
             "pasted-edit",
             "file-edit",
         ),
@@ -114,6 +117,7 @@ def output():
         cases[f"{fmt}/{outcome}"] = (
             json == (fmt == "json"),
             failed == outcome.endswith("-missing"),
+            retained == outcome.startswith("retained-"),
             pasted == (outcome == "pasted-edit"),
             file_edit == (outcome == "file-edit"),
         )
@@ -144,9 +148,9 @@ def output():
         ),
         Rule(
             "failure object",
-            'If a required review fails, return only an object such as\n  `{"status":"incomplete","missing":["Listener"]}`.',
+            'If a required review fails, return one object with `status` set to\n  `"incomplete"`, `missing` listing every missing required role, and\n  `partial_findings` containing all findings retained after merging the\n  available reports.',
             And(json, failed),
-            And(incomplete, notice, Not(array)),
+            And(incomplete, notice, Not(array), partial == retained),
         ),
         Rule(
             "standalone JSON",

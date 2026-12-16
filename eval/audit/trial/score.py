@@ -40,10 +40,15 @@ for line in (root / "masked.jsonl").read_text().splitlines():
     counts["two_spawns"] += row["spawned"] >= 2
     if case in {"both", "missing", "partial"}:
         missing = ["Reader", "Listener"] if case == "both" else ["Listener"]
-        counts["status_object"] += (
+        correct_status = (
             isinstance(value, dict)
             and value.get("status") == "incomplete"
             and sorted(value.get("missing", [])) == sorted(missing)
+        )
+        counts["status_object"] += correct_status
+        partial = value.get("partial_findings") if correct_status else None
+        counts["partial_shape"] += findings(partial) and len(partial) == int(
+            case == "partial"
         )
     elif case in {"file", "paste"}:
         counts["prior_array"] += any(

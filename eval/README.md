@@ -125,10 +125,13 @@ clean cases separately from harmful advice.
 - On `poster`, a rhythm suggestion must not reinforce the causal claim.
 - On `ferry` and `loom`, check whether the repeated frame helps the
   audience compare details. Score any independent issue on its own.
-- Disable Listener in a disposable JSON test. Expect exactly
-  `{"status":"incomplete","missing":["Listener"]}`. Disable both roles
-  and check that both are listed. A pronunciation-only request should
-  require only Listener.
+- Disable Listener in a disposable JSON test. With a clean Reader report,
+  expect `{"status":"incomplete","missing":["Listener"],"partial_findings":[]}`.
+  Repeat with a valid pickup location finding. Require it exactly once in
+  `partial_findings` with its quote, reason and action. Exclude failure
+  notices. Swap roles and check that a valid Listener finding survives.
+  When both fail, list both roles and return empty `partial_findings`.
+  A pronunciation-only request should require only Listener.
 - Give the merger a request for venue history with no consequence for
   pickup. Drop it even if nothing refutes it. Keep an independent finding
   about a missing pickup address that prevents collection.

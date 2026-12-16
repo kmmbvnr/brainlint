@@ -1,15 +1,23 @@
 """Run from the worktree root. Pass an empty directory for private logs."""
 
+import argparse
 import itertools
 import json
 import random
 import subprocess
-import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-out = Path(sys.argv[1]).resolve()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("directory", type=Path)
+parser.add_argument(
+    "--failures-only",
+    action="store_true",
+    help="Check the working SKILL.md on the three failure cases",
+)
+args = parser.parse_args()
+out = args.directory.resolve()
 out.mkdir(exist_ok=False)
 versions = ["5c67d0c", "ea3cef5"]
 cases = {}
@@ -65,6 +73,10 @@ for name in ["paste", "file"]:
         },
     )
 
+if args.failures_only:
+    versions = ["working"]
+    cases = {name: cases[name] for name in ("missing", "partial", "both")}
+
 jobs = list(itertools.product(cases, versions, range(3)))
 random.Random(481).shuffle(jobs)
 (out / "order.json").write_text(json.dumps(jobs))
@@ -73,7 +85,11 @@ random.Random(481).shuffle(jobs)
 def run(job):
     name, rev, rep = job
     goal, draft, reports = cases[name]
-    skill = subprocess.check_output(["git", "show", rev + ":SKILL.md"], text=True)
+    skill = (
+        Path("SKILL.md").read_text()
+        if rev == "working"
+        else subprocess.check_output(["git", "show", rev + ":SKILL.md"], text=True)
+    )
     prompt = (
         "Apply the enclosed skill exactly. Use only the supplied material, no repository or web access.\n"
         + skill

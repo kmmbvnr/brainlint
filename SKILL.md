@@ -177,9 +177,12 @@ For a JSON review, send the review result as a standalone JSON value.
 - On success, return an array of objects with string fields `quote`,
   `reason` and `action`. Put location context in `reason`. Return `[]`
   only when the review is complete and nothing qualifies.
-- If a required review fails, return only an object such as
-  `{"status":"incomplete","missing":["Listener"]}`. List every missing
-  required role in `missing`.
+- If a required review fails, return one object with `status` set to
+  `"incomplete"`, `missing` listing every missing required role, and
+  `partial_findings` containing all findings retained after merging the
+  available reports. Use the same finding format as on success. Set
+  `partial_findings` to `[]` if none qualify or all required reviews failed.
+  Keep failure notices out of the findings.
 - If edits were requested, send the completed findings array first.
   Deliver the revision or file summary in a separate message afterward.
 
