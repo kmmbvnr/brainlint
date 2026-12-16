@@ -183,3 +183,8 @@ To assess an edit, give the same writing model each review separately.
 Keep the source facts fixed. Ask fresh readers to perform the same task
 on either the original or a revised text without seeing the review.
 Compare successful completion, wrong decisions and lost constraints.
+
+## Audit the skill instructions
+
+Run the [development-only Z3 check](audit/README.md) to compare interpretations
+of the output and merge rules independently of review quality.
