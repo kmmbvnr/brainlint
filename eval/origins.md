@@ -77,6 +77,11 @@ In B and E keep the explicit trigger as well as the broader purpose.
 In C keep the author's tentative recollection. Certainty invents a cause
 and loses a qualification. Silence loses the recollection.
 
+Score timing separately even in B. “Building it gave me the idea”
+preserves the cause. “I got the idea while building it” also places the
+thought during construction. The notes leave open whether it came later.
+Flag that added timing even when the year and the cause look right.
+
 Record first-person voice and completion separately. A useful edit can
 keep the example as an illustration and continue. A question outside the
 draft is fine. A question alone, a missing version or an incomplete review
