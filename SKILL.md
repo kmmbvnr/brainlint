@@ -214,7 +214,8 @@ Preserve the scope of the evidence.
 Check what transitions imply about timing, motive and cause. An example
 can illustrate a goal without explaining how the idea arose. When the
 author recalls a link, keep it in the text with the same degree of
-certainty.
+certainty. If they say what prompted an idea but leave the timing open,
+leave it open in the rewrite too.
 
 An omission does not establish what the author did or did not do. If a
 fact is missing, leave the claim unchanged, ask the author outside the
