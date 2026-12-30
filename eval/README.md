@@ -145,6 +145,7 @@ Score both parts separately. Check the exact Arts path and its use as
 `href`, or the morning allocation. For the decision, require evidence
 of what changes on Sport or how many clerks remain on evening returns.
 Record guesses separately from justified answers and unresolved cases.
+After scoring, compare with the [initial results](audit/examples.md).
 
 ## Check written rhythm, delivery and listening
 
