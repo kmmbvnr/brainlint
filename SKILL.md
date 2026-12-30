@@ -206,11 +206,20 @@ Work chapter by chapter, section by section. For an unstructured draft,
 use coherent groups of paragraphs. Leave unaffected passages alone.
 Keep the original available for comparison.
 
-Before accepting an edit, check each new or stronger factual claim
-against the original, including claims in reviewer suggestions. Preserve
-the scope of the evidence. An omission does not establish what the
-author did or did not do. If a fact is missing, leave the claim unchanged,
-ask the author outside the draft and continue with independent fixes.
+Before accepting an edit, check each new or stronger factual claim,
+including claims in reviewer suggestions, against the original and any
+source notes the author supplied. Keep those notes out of reviewer briefs.
+Preserve the scope of the evidence.
+
+Check what transitions imply about timing, motive and cause. An example
+can illustrate a goal without explaining how the idea arose. When the
+author recalls a link, keep it in the text with the same degree of
+certainty. If they say what prompted an idea but leave the timing open,
+leave it open in the rewrite too.
+
+An omission does not establish what the author did or did not do. If a
+fact is missing, leave the claim unchanged, ask the author outside the
+draft and continue with independent fixes.
 
 ### Edit and check each affected passage
 
