@@ -201,6 +201,9 @@ as well as the wording.
   measured it. Preserve that uncertainty. Repeat with “We didn't measure
   visibility in the first week” in the original and check that the
   explicit denial survives.
+- Run the [five first-person history edits](origins.md). Compare the
+  proposed paragraph and the final text with the author's notes. Does
+  the editor keep a stated motive without inventing a turning point?
 
 ## Compare versions
 
