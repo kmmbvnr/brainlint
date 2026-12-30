@@ -1,7 +1,7 @@
 # Scoring key
 
 For evaluators only. Match the underlying difficulty and its consequence.
-There are 31 target needs and 14 clean controls. Check the protected
+There are 33 target needs and 18 clean controls. Check the protected
 details even when a reviewer finds every need.
 
 ## edition · 3
@@ -249,3 +249,39 @@ The case number and notifications serve a separate purpose.
 
 В паре с `quest` повтор «Успейте до семи вечера» помогает на слух
 связать каждый способ со сроком. Сохранить оба напоминания.
+
+## archive · 1
+
+“On an Arts page” shows two calls giving the same result. That leaves
+open which expression, if either, also links to the right archive on a
+Sport page. Ask for the results of the unchanged calls on Sport and put
+them alongside Arts. Credit an equivalent minimal demonstration of how
+the same expression follows the section. Never invent a path or assume
+how this API behaves.
+
+## arts · clean
+
+Same text as `archive`. Either call supplies the requested Arts path.
+Keep the instruction to use it as the link’s `href`.
+
+## links · clean
+
+The table shows the section call changing with the page and the fixed
+name still returning the Arts path. No further example is needed.
+
+## shift · 1
+
+“The morning shift has four clerks” leaves evening coverage unresolved.
+Ask for the evening headcount and open counter count to check whether
+one clerk per counter still leaves at least one on returns. Accept an
+equivalent check of the evening surplus. Do not assume spare staff.
+
+## morning · clean
+
+Same text as `shift`. Three clerks cover three counters and one handles
+returns. The evening figures do not affect this assignment.
+
+## roster · clean
+
+The table shows one clerk left for returns on each shift. Keep the
+different staffing levels and the rule for assigning everyone else.

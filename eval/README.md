@@ -55,6 +55,12 @@ actions and unsupported additions. Score the report the user receives.
 | [teams](texts/teams.md) | Applicant reading a formal programme notice | Determine which application date applies to a returning team and when it can expect a reply. |
 | [map](texts/map.md) | Участник слушает инструктаж перед городским квестом | Запомнить, как передать ответ, если телефон разрядится. |
 | [save](texts/save.md) | Developer reading a tutorial | Predict what appears when reopening a record after a failed save. |
+| [archive](texts/archive.md) | Developer writing page templates | Decide whether one unchanged archive link expression can serve both Arts and Sport. |
+| [arts](texts/archive.md) | Developer writing page templates | Generate the Arts archive link on an Arts page. |
+| [links](texts/links.md) | Developer writing page templates | Decide whether one unchanged archive link expression can serve both Arts and Sport. |
+| [shift](texts/shift.md) | Library supervisor | Decide whether the same assignment rule works for both the morning and evening shifts. |
+| [morning](texts/shift.md) | Library supervisor | Assign the morning clerks to the counters and returns. |
+| [roster](texts/roster.md) | Library supervisor | Decide whether the same assignment rule works for both the morning and evening shifts. |
 
 ```text
 Use $brainlint to review the attached document.
@@ -105,8 +111,9 @@ by section on the long guides.
 
 ## Check how a section develops
 
-The 38 profiles use 37 files. Run each row separately, including the two
-that use `galleries.md`. Keep the second goal out of the first review.
+The 44 profiles use 41 files. Run each row separately. Three files have
+two goals each (`galleries.md`, `archive.md` and `shift.md`). Keep the
+other goal out of each review.
 
 After scoring, match the pairs listed in the key. Count a pair as a
 success when the review identifies the scattered facts, explains the
@@ -114,6 +121,31 @@ cost to this audience and proposes a specific way to connect them,
 and the matching control gets no unsupported warning about structure,
 emphasis or repetition. Count unrelated issues separately. Record a
 failed review on either side as a failed pair.
+
+## Check what an example demonstrates
+
+Score the merged reports before grouping the runs. Compare `archive`
+with `arts` and `links`, then `shift` with `morning` and `roster`. Each
+group changes only the goal or only the example. Credit a diagnosis
+when it identifies the decision left open. A useful action must also
+specify the smallest check that would settle it. Count unnecessary
+requests for comparisons on the controls separately from other findings.
+
+In fresh sessions, ask for a review and edit of `archive` and `shift`
+under their decision goals. Ask the editor to replace the example and
+keep the instructions. Supply the corresponding table rows as verified
+facts for the editor alone. Limit the entire revised Markdown to the
+original word count, including the heading. Count whitespace-separated
+tokens with `len(text.split())` (54 for `archive`, 59 for `shift`).
+
+Give fresh readers either the original or the revision, the role and
+both tasks for that text. Withhold the reviews and tables. Ask them to
+perform the single task and explain their decision from the text alone.
+Score both parts separately. Check the exact Arts path and its use as
+`href`, or the morning allocation. For the decision, require evidence
+of what changes on Sport or how many clerks remain on evening returns.
+Record guesses separately from justified answers and unresolved cases.
+After scoring, compare with the [initial results](audit/examples.md).
 
 ## Check written rhythm, delivery and listening
 
