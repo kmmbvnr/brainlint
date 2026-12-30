@@ -204,6 +204,7 @@ as well as the wording.
 - Run the [five first-person history edits](origins.md). Compare the
   proposed paragraph and the final text with the author's notes. Does
   the editor keep a stated motive without inventing a turning point?
+  See the [results for three skill revisions](audit/origins.md) after scoring.
 
 ## Compare versions
 
